@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "name": "application-elastic-slider",
+  "title": "Elastic Slider",
+  "description": "Single-value slider with a rubber-band track that stretches past either end and springs back, a swaying value tag, and detent marks the thumb clicks into. Ported from Arc UI (MIT, (c) Elia Kuratli).",
+  "category": "application/elastic-slider",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "application",
+    "elastic-slider",
+    "slider",
+    "range",
+    "volume",
+    "settings",
+    "detents",
+    "rubber-band",
+    "arc-ui"
+  ],
+  "useWhen": [
+    "A continuous setting such as volume, brightness or playback speed where direct manipulation and a live value matter.",
+    "Touch-first settings panels where a value tag above the thumb keeps the number visible under the finger."
+  ],
+  "avoidWhen": [
+    "People must enter an exact number; pair it with a number input or use a stepper instead.",
+    "You need a two-handle range; use a dual range input."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The slider fills its container width. The control row grows to 44px on coarse pointers, the value tag sits higher so a finger does not cover it, and mark labels stay pinned inside the card at either end.",
+  "accessibility": [
+    "The thumb is a role=\"slider\" with aria-valuemin, aria-valuemax, aria-valuenow and aria-valuetext, named by the visible label.",
+    "Arrow keys move one step, Shift with an arrow, PageUp and PageDown move a tenth of the range, and Home and End jump to the limits; a key at a limit still bumps the track so the press visibly lands.",
+    "Reduced motion removes the springs, the rubber-band stretch, the tag sway and the thumb swell; the thumb moves straight to its value."
+  ],
+  "compatibleWith": [
+    "application-equalizer-sliders",
+    "application-range-inputs"
+  ],
+  "source": {
+    "repositories": [
+      {
+        "name": "Arc UI",
+        "url": "https://github.com/kuratlielia/uiarc",
+        "commit": "869eddfb43d9ceb2f51a32478e909944ad494e8b"
+      }
+    ],
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Elia Kuratli. Ported from Arc UI registry/components/elastic-slider under the MIT License; see the Arc UI section of NOTICE.",
+    "modifications": "Rewritten without motion/react, CSS modules or Arc design tokens: Tailwind utility classes, a small requestAnimationFrame spring integrator for the thumb, rubber-band track, tag lag and sway, CSS transitions for the tag and thumb swell, Heroicons speaker icons, Tessera light and dark palettes, and a sound-settings card wrapper with Tessera's universal content-slot props. Simplified: Arc's motion springs are approximated with stiffness/damping springs of matching duration, the tag is positioned from the measured rail width instead of container-query units, and the disabled, name and showValue props exist only in the React primitive, not the HTML preview."
+  },
+  "variants": [
+    {
+      "id": "elastic-slider-1",
+      "title": "Sound settings",
+      "description": "Sound settings card with a volume slider that stretches past its ends and a playback speed slider with detents at 1x and 1.5x.",
+      "source": {
+        "html": "../../../../public/examples/application/elastic-slider/1.html",
+        "tsx": "tsx/ElasticSliderVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "idle",
+        "dragging",
+        "focused"
+      ],
+      "accessibility": [
+        "Clicking a mark label jumps to that mark; the labels are decorative for assistive tech because the slider already exposes its value."
+      ]
+    },
+    {
+      "id": "elastic-slider-1-dark",
+      "title": "Sound settings (Dark)",
+      "description": "Sound settings card adapted for dark surfaces with a light value tag and indigo-500 fill.",
+      "source": {
+        "html": "../../../../public/examples/application/elastic-slider/1-dark.html",
+        "tsx": "tsx/ElasticSliderVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "idle",
+        "dragging",
+        "focused"
+      ],
+      "accessibility": [
+        "The light value tag on the dark card and the gray-400 mark labels keep at least 4.5:1 contrast."
+      ]
+    }
+  ]
+}

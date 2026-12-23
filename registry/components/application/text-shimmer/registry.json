@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "name": "application-text-shimmer",
+  "title": "Text Shimmer",
+  "description": "Status line with a calm light sweep that shows work is ongoing; changed text rises in place while the line eases to its new width, and finishing glides the band off and settles to solid text. Ported from Arc UI (MIT, (c) Elia Kuratli).",
+  "category": "application/text-shimmer",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "application",
+    "text-shimmer",
+    "shimmer",
+    "status",
+    "loading",
+    "thinking",
+    "ai",
+    "progress",
+    "arc-ui"
+  ],
+  "useWhen": [
+    "An AI or background task shows a short status line such as \"Thinking\" or \"Generating summary\" and needs a quiet cue that work is still running."
+  ],
+  "avoidWhen": [
+    "The wait has a known length; use a progress bar instead.",
+    "The text is long or several lines; the sweep is meant for one short line."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The status line is inline-sized and stays on one line; it never rewraps while the width eases between labels, and it clips at the container edge on very narrow cards.",
+  "accessibility": [
+    "The shimmering element carries aria-busy while work is ongoing; the outgoing label is aria-hidden during a swap and completion is announced from a separate role=status region.",
+    "Reduced motion stops the sweep and the rise, leaving a still muted line that becomes solid text when work finishes; forced-colors mode drops the gradient and shows plain text.",
+    "Text colours keep at least 4.5:1 contrast against the card surface in the resting state, in both light and dark."
+  ],
+  "compatibleWith": [
+    "application-typing-indicator"
+  ],
+  "source": {
+    "repositories": [
+      {
+        "name": "Arc UI",
+        "url": "https://github.com/kuratlielia/uiarc",
+        "commit": "869eddfb43d9ceb2f51a32478e909944ad494e8b"
+      }
+    ],
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Elia Kuratli. Ported from Arc UI registry/components/text-shimmer under the MIT License; see the Arc UI section of NOTICE.",
+    "modifications": "Rewritten without motion/react or CSS modules: Tailwind utility classes, one requestAnimationFrame loop that writes the band gradient directly, CSS transitions for the label rise and width easing, stacked absolute labels with data-state swaps instead of AnimatePresence, an IntersectionObserver and visibility pause, Tessera light and dark palettes (fixed highlight and base colours instead of Arc's color-mix against text-muted), the fixed 'as' tags kept, a status-card wrapper with Tessera's universal content-slot props, and a vanilla-JS HTML preview. The color-mix feature fallback is dropped; only forced-colors is handled."
+  },
+  "variants": [
+    {
+      "id": "text-shimmer-1",
+      "title": "Status card",
+      "description": "Report card with a status line that sweeps while work runs, cycles Thinking, Searching 14 sources and Drafting the summary with a rising label, and settles to solid Summary ready when stopped.",
+      "source": {
+        "html": "../../../../public/examples/application/text-shimmer/1.html",
+        "tsx": "tsx/TextShimmerVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "active",
+        "idle"
+      ],
+      "accessibility": [
+        "The status line sets aria-busy while active and the stop button toggles it; completion is announced through a role=status region."
+      ]
+    },
+    {
+      "id": "text-shimmer-1-dark",
+      "title": "Status card (Dark)",
+      "description": "Status card adapted for dark surfaces with a white band over a gray-400 base.",
+      "source": {
+        "html": "../../../../public/examples/application/text-shimmer/1-dark.html",
+        "tsx": "tsx/TextShimmerVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "active",
+        "idle"
+      ],
+      "accessibility": [
+        "The gray-400 resting text keeps AA contrast on the gray-950 panel."
+      ]
+    }
+  ]
+}

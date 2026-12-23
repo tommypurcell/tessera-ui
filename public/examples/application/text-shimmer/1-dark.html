@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en" class="dark font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="flex min-h-64 items-center justify-center bg-gray-950 p-6">
+    <!-- Ported from Arc UI (MIT, (c) Elia Kuratli, github.com/kuratlielia/uiarc) -->
+    <div data-shimmer-root class="w-full max-w-sm rounded-xl border border-white/10 bg-gray-900 p-5 shadow-sm">
+      <div class="flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <h2 class="text-base font-semibold text-gray-50">Quarterly report</h2>
+          <p class="mt-1 text-sm text-gray-400">Reading 14 sources and drafting a summary.</p>
+        </div>
+        <button
+          type="button"
+          data-shimmer-toggle
+          class="inline-flex h-8 flex-none cursor-pointer items-center rounded-md border border-white/15 bg-gray-800 px-3 text-sm font-medium text-gray-50 shadow-sm transition-colors duration-150 hover:bg-gray-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-300 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 motion-reduce:transition-none"
+        >Stop</button>
+      </div>
+
+      <div class="mt-4 rounded-lg border border-white/10 bg-gray-950 px-3.5 py-3">
+        <span
+          data-shimmer
+          data-duration="1.8"
+          aria-busy="true"
+          class="block text-sm font-medium [--ts-base:#9ca3af] [--ts-highlight:#ffffff]"
+        >
+          <span
+            data-shimmer-stage
+            class="relative inline-block max-w-full whitespace-nowrap transition-[width] duration-[240ms] ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none"
+          >
+            <span data-shimmer-sizer aria-hidden="true" class="invisible inline-block">Thinking</span>
+            <span
+              data-shimmer-label
+              data-state="shown"
+              style="background-image: linear-gradient(90deg, color-mix(in oklab, var(--ts-highlight) 0.0%, var(--ts-base)), color-mix(in oklab, var(--ts-highlight) 0.0%, color-mix(in oklab, var(--ts-highlight) 0.0%, var(--ts-base))) calc(0.00% + -4.400em), color-mix(in oklab, var(--ts-highlight) 50.0%, color-mix(in oklab, var(--ts-highlight) 0.0%, var(--ts-base))) calc(0.00% + -3.300em), color-mix(in oklab, var(--ts-highlight) 90.0%, color-mix(in oklab, var(--ts-highlight) 0.0%, var(--ts-base))) calc(0.00% + -2.640em), color-mix(in oklab, var(--ts-highlight) 100.0%, color-mix(in oklab, var(--ts-highlight) 0.0%, var(--ts-base))) calc(0.00% + -2.200em), color-mix(in oklab, var(--ts-highlight) 90.0%, color-mix(in oklab, var(--ts-highlight) 0.0%, var(--ts-base))) calc(0.00% + -1.760em), color-mix(in oklab, var(--ts-highlight) 50.0%, color-mix(in oklab, var(--ts-highlight) 0.0%, var(--ts-base))) calc(0.00% + -1.100em), color-mix(in oklab, var(--ts-highlight) 0.0%, color-mix(in oklab, var(--ts-highlight) 0.0%, var(--ts-base))) calc(0.00% + 0.000em), color-mix(in oklab, var(--ts-highlight) 0.0%, var(--ts-base)))"
+              class="absolute start-0 top-0 inline-block bg-no-repeat bg-clip-text whitespace-nowrap transition-[opacity,translate,filter] duration-200 ease-[cubic-bezier(.16,1,.3,1)] [-webkit-text-fill-color:transparent] selection:[-webkit-text-fill-color:currentColor] data-[state=gone]:-translate-y-[.45em] data-[state=gone]:opacity-0 data-[state=gone]:blur-[2px] data-[state=gone]:duration-150 data-[state=hidden]:translate-y-[.45em] data-[state=hidden]:opacity-0 data-[state=hidden]:blur-[2px] data-[state=hidden]:transition-none forced-colors:bg-none! forced-colors:[-webkit-text-fill-color:currentColor] motion-reduce:translate-y-0 motion-reduce:blur-none motion-reduce:transition-opacity"
+            >Thinking</span>
+          </span>
+        </span>
+        <div class="mt-3 space-y-2" aria-hidden="true">
+          <div class="h-2 w-full rounded-full bg-gray-800"></div>
+          <div class="h-2 w-4/5 rounded-full bg-gray-800"></div>
+          <div class="h-2 w-3/5 rounded-full bg-gray-800"></div>
+        </div>
+      </div>
+      <span data-shimmer-status role="status" class="sr-only"></span>
+    </div>
+
+    <script>
+      // A calm light sweep across a short status line. The band is the highlight colour over a muted base; when work
+      // finishes the band glides off and the text settles to solid. One requestAnimationFrame loop writes the
+      // gradient directly, and it only runs while the line is visible, the tab is shown and motion is allowed.
+      document.querySelectorAll('[data-shimmer-root]').forEach((root) => {
+        const shimmer = root.querySelector('[data-shimmer]')
+        const stage = root.querySelector('[data-shimmer-stage]')
+        const sizer = root.querySelector('[data-shimmer-sizer]')
+        const toggle = root.querySelector('[data-shimmer-toggle]')
+        const status = root.querySelector('[data-shimmer-status]')
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
+        const duration = Number(shimmer.dataset.duration) || 1.8
+        // Half width of the band in em, and a bell-shaped falloff as [offset, strength] stops.
+        const band = 2.2
+        const falloff = [[-1, 0], [-0.5, 0.5], [-0.2, 0.9], [0, 1], [0.2, 0.9], [0.5, 0.5], [1, 0]]
+        const percent = (value) => `${(value * 100).toFixed(1)}%`
+        let active = true
+        let sweep = 0
+        let settle = 0
+        let pausing = true
+        let pauseLeft = 0.12
+        let glideRate = 0
+        let inView = true
+        let last = 0
+        let frame = 0
+        let swapToken = 0
+
+        // Paints the band at sweep position t (0 left of the text, 1 right of it) over a base that is `settle` of the way to solid.
+        function image() {
+          const base = `color-mix(in oklab, var(--ts-highlight) ${percent(settle)}, var(--ts-base))`
+          const stops = falloff.map(
+            ([offset, strength]) =>
+              `color-mix(in oklab, var(--ts-highlight) ${percent(strength)}, ${base}) calc(${(sweep * 100).toFixed(2)}% + ${((2 * sweep - 1 + offset) * band).toFixed(3)}em)`,
+          )
+          return `linear-gradient(90deg, ${base}, ${stops.join(', ')}, ${base})`
+        }
+
+        function paint() {
+          const value = image()
+          stage.querySelectorAll('[data-shimmer-label]').forEach((label) => (label.style.backgroundImage = value))
+        }
+
+        function tick(now) {
+          const dt = Math.min(0.05, (now - last) / 1000)
+          last = now
+          if (reduced.matches) {
+            sweep = 0
+            settle = active ? 0 : 1
+            paint()
+            frame = 0
+            return
+          }
+          const running = active && inView && !document.hidden
+          if (running) {
+            if (pausing) {
+              pauseLeft -= dt
+              if (pauseLeft <= 0) {
+                pausing = false
+                sweep = 0
+              }
+            } else {
+              sweep += dt / duration
+              if (sweep >= 1) {
+                sweep = 1
+                pausing = true
+                pauseLeft = duration * 0.32
+              }
+            }
+          } else if (!active && sweep > 0 && sweep < 1) {
+            sweep = Math.min(1, sweep + glideRate * dt)
+          }
+          const target = active ? 0 : 1
+          const step = dt / (active ? 0.18 : 0.14)
+          settle = target > settle ? Math.min(target, settle + step) : Math.max(target, settle - step)
+          paint()
+          const moving = running || settle !== target || (!active && sweep > 0 && sweep < 1)
+          frame = moving ? requestAnimationFrame(tick) : 0
+        }
+
+        function start() {
+          if (frame) return
+          last = performance.now()
+          frame = requestAnimationFrame(tick)
+        }
+
+        function setActive(next) {
+          if (next === active) return
+          active = next
+          if (active) {
+            if (sweep >= 1) {
+              sweep = 0
+              pausing = true
+              pauseLeft = 0.12
+            } else {
+              pausing = false
+            }
+          } else if (sweep > 0 && sweep < 1) {
+            // A band in flight glides off while the base resolves to solid, so the text never hard cuts.
+            glideRate = (1 - sweep) / Math.min(0.18, duration * (1 - sweep) * 0.5)
+          }
+          shimmer.setAttribute('aria-busy', String(active))
+          if (!active) shimmer.removeAttribute('aria-busy')
+          start()
+        }
+
+        // A new label rises in place while the line eases to its new width, so text after it never jumps.
+        function setLabel(text) {
+          const current = stage.querySelector('[data-state="shown"]')
+          if (!current || current.textContent === text) return
+          const token = ++swapToken
+          if (reduced.matches) {
+            current.textContent = text
+            sizer.textContent = text
+            return
+          }
+          const from = stage.getBoundingClientRect().width
+          sizer.textContent = text
+          stage.style.width = ''
+          const to = stage.getBoundingClientRect().width
+          stage.style.width = `${from}px`
+          void stage.offsetWidth
+          stage.style.width = `${to}px`
+          const next = current.cloneNode(false)
+          next.textContent = text
+          next.dataset.state = 'hidden'
+          stage.querySelectorAll('[data-state="gone"]').forEach((node) => node.remove())
+          current.dataset.state = 'gone'
+          current.setAttribute('aria-hidden', 'true')
+          stage.append(next)
+          paint()
+          requestAnimationFrame(() => requestAnimationFrame(() => (next.dataset.state = 'shown')))
+          setTimeout(() => {
+            if (token !== swapToken) return
+            current.remove()
+            stage.style.width = ''
+          }, 260)
+        }
+
+        new IntersectionObserver(
+          (entries) => {
+            inView = entries[entries.length - 1].isIntersecting
+            if (inView) start()
+          },
+          { rootMargin: '64px' },
+        ).observe(shimmer)
+        document.addEventListener('visibilitychange', start)
+        reduced.addEventListener('change', start)
+
+        // Demo only: cycle through status lines while work is running, and let the button stop and restart it.
+        const lines = ['Thinking', 'Searching 14 sources', 'Drafting the summary']
+        let index = 0
+        setInterval(() => {
+          if (!active) return
+          index = (index + 1) % lines.length
+          setLabel(lines[index])
+        }, 2600)
+        toggle.addEventListener('click', () => {
+          if (active) {
+            setActive(false)
+            setLabel('Summary ready')
+            status.textContent = 'Summary ready'
+            toggle.textContent = 'Run again'
+          } else {
+            index = 0
+            setLabel(lines[0])
+            status.textContent = ''
+            setActive(true)
+            toggle.textContent = 'Stop'
+          }
+        })
+        start()
+      })
+    </script>
+  </body>
+</html>

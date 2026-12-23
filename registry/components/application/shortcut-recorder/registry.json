@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "name": "application-shortcut-recorder",
+  "title": "Shortcut Recorder",
+  "description": "Keyboard shortcut field that records a key combination: held modifiers appear as key caps while you build the chord, conflicts and reserved browser shortcuts ask before they are used, and reset and clear restore or remove the binding. Ported from Arc UI (MIT, (c) Elia Kuratli).",
+  "category": "application/shortcut-recorder",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "application",
+    "shortcut-recorder",
+    "keyboard-shortcut",
+    "hotkey",
+    "keybinding",
+    "key-capture",
+    "settings",
+    "kbd",
+    "arc-ui"
+  ],
+  "useWhen": [
+    "Settings screens where people rebind an action, such as a command menu, sidebar toggle or quick-find hotkey.",
+    "Apps that need to warn about duplicate or system-reserved shortcuts before saving a binding."
+  ],
+  "avoidWhen": [
+    "The shortcut is fixed and only needs displaying; use the kbd or keyboard-shortcut-cheatsheet component instead.",
+    "People must enter text such as \"Ctrl+K\" manually or on devices with no hardware keyboard."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The field fills its container and the conflict message wraps with its Use anyway and Cancel buttons below the text at narrow widths. Touch input gets 44px tall controls and 36px icon buttons.",
+  "accessibility": [
+    "The field is a toggle button named by its label; while recording it announces \"Recording\" and a polite status region announces the result, a cancelled recording or a conflict.",
+    "Plain Tab leaves the field while recording so keyboard users are never trapped; Escape cancels, Backspace or Delete clears, and the shortcut is also spoken in full (\"Command K\") rather than read as symbols.",
+    "Reduced motion removes the key cap scale-in, the press shift and the message height transition."
+  ],
+  "compatibleWith": [
+    "application-kbd",
+    "application-keyboard-shortcut-cheatsheet"
+  ],
+  "source": {
+    "repositories": [
+      {
+        "name": "Arc UI",
+        "url": "https://github.com/kuratlielia/uiarc",
+        "commit": "869eddfb43d9ceb2f51a32478e909944ad494e8b"
+      }
+    ],
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Elia Kuratli. Ported from Arc UI registry/components/shortcut-recorder under the MIT License; see the Arc UI section of NOTICE.",
+    "modifications": "Rewritten without motion/react, CSS modules or Arc's Button/Icon primitives: Tailwind utility classes, CSS transitions for key cap enter, press and message height, inline SVG icons, Tessera light and dark palettes, a settings card wrapper with Tessera's universal content-slot props, and a vanilla-JS HTML preview. Dropped Arc's ShortcutList cheatsheet, usePressedKeys held-key highlighting and the animated key cap exit; the key model helpers (keyId, normalizeShortcut, shortcutFromEvent, matchesShortcut, shortcutTokens, formatShortcut) are kept."
+  },
+  "variants": [
+    {
+      "id": "shortcut-recorder-1",
+      "title": "Settings recorder",
+      "description": "Settings card with two recorder fields: click to record, modifiers light up as key caps, a taken or reserved combination asks before it is used, and reset and clear buttons appear when they apply.",
+      "source": {
+        "html": "../../../../public/examples/application/shortcut-recorder/1.html",
+        "tsx": "tsx/ShortcutRecorderVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "idle",
+        "recording",
+        "conflict"
+      ],
+      "accessibility": [
+        "The recording field keeps focus so keys are captured, and a blur or a mouse click while recording cancels it without changing the binding."
+      ]
+    },
+    {
+      "id": "shortcut-recorder-1-dark",
+      "title": "Settings recorder (Dark)",
+      "description": "Settings recorder adapted for dark surfaces with indigo-400 recording and pressed accents and an amber conflict state.",
+      "source": {
+        "html": "../../../../public/examples/application/shortcut-recorder/1-dark.html",
+        "tsx": "tsx/ShortcutRecorderVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "idle",
+        "recording",
+        "conflict"
+      ],
+      "accessibility": [
+        "The dark key caps keep gray-100 text on gray-800 and the amber conflict dot is paired with text, so conflict is never colour alone."
+      ]
+    }
+  ]
+}

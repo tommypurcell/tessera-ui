@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "name": "application-slot-text",
+  "title": "Slot Text",
+  "description": "Text and numbers that spin into their new value like slot machine reels, with digits counting in the direction the number moved, letters shuffling through the alphabet and reels landing left to right. Ported from Arc UI (MIT, (c) Elia Kuratli).",
+  "category": "application/slot-text",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "application",
+    "slot-text",
+    "counter",
+    "number",
+    "odometer",
+    "stat",
+    "animated-text",
+    "reel",
+    "arc-ui"
+  ],
+  "useWhen": [
+    "A price, stat or headline figure changes and the change deserves a short, readable beat instead of an instant swap."
+  ],
+  "avoidWhen": [
+    "The value updates many times per second, as in a live ticker or timer; the reels would never settle.",
+    "The text is long body copy; reels suit short values of a few characters."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The value is inline-sized and never wraps; it inherits font size and weight from its parent, so scale it with text utilities. Slot widths follow their characters, so a longer number grows the line smoothly.",
+  "accessibility": [
+    "The animated reels are aria-hidden and mirrored by a visually hidden copy of the current value; set announce to read new values politely.",
+    "Reduced motion removes the spin, blur and width easing, so the value changes instantly."
+  ],
+  "compatibleWith": [],
+  "source": {
+    "repositories": [
+      {
+        "name": "Arc UI",
+        "url": "https://github.com/kuratlielia/uiarc",
+        "commit": "869eddfb43d9ceb2f51a32478e909944ad494e8b"
+      }
+    ],
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Elia Kuratli. Ported from Arc UI registry/components/slot-text under the MIT License; see the Arc UI section of NOTICE.",
+    "modifications": "Rewritten without motion/react or CSS modules: Tailwind utility classes, a requestAnimationFrame loop with a cubic-bezier landing instead of motion values, CSS transitions for slot width and fade, a mount-and-hold list that keeps removed reels until their slot closes, Tessera light and dark palettes, a revenue-card wrapper with Tessera's universal content-slot props, and a vanilla-JS HTML preview. The SlotText primitive keeps Arc's prop names (value, format, duration, stagger, spins, align, announce)."
+  },
+  "variants": [
+    {
+      "id": "slot-text-1",
+      "title": "Revenue card",
+      "description": "Revenue card whose month name and amount spin like slot reels each time Next month is pressed, growing a digit when the figure gains a place.",
+      "source": {
+        "html": "../../../../public/examples/application/slot-text/1.html",
+        "tsx": "tsx/SlotTextVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "idle",
+        "spinning"
+      ],
+      "accessibility": [
+        "The amount is mirrored by a visually hidden live region so screen readers hear the new value once the change lands."
+      ]
+    },
+    {
+      "id": "slot-text-1-dark",
+      "title": "Revenue card (Dark)",
+      "description": "Revenue card adapted for dark surfaces with a white action button and white figures on gray-900.",
+      "source": {
+        "html": "../../../../public/examples/application/slot-text/1-dark.html",
+        "tsx": "tsx/SlotTextVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "idle",
+        "spinning"
+      ],
+      "accessibility": [
+        "White and gray-400 text on gray-900 keeps AA contrast for the figure, label and counter."
+      ]
+    }
+  ]
+}
