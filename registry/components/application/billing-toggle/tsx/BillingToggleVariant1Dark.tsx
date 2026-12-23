@@ -209,7 +209,7 @@ export function BillingToggle({ value, onValueChange, options = DEFAULT_OPTIONS,
             tabIndex={selected ? 0 : -1}
             onClick={() => onValueChange(option.value)}
             onKeyDown={(event) => onKeyDown(event, index)}
-            className={`group relative inline-flex h-[34px] cursor-pointer items-center rounded-full font-medium whitespace-nowrap text-gray-400 transition-colors duration-150 hover:text-gray-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white aria-checked:cursor-default aria-checked:text-white motion-reduce:transition-none ${badgeText ? 'ps-3.5 pe-[5px]' : 'px-3.5'}`}
+            className={`group relative inline-flex h-[34px] cursor-pointer items-center rounded-full font-medium whitespace-nowrap text-gray-400 transition-colors duration-150 hover:text-gray-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 aria-checked:cursor-default aria-checked:text-white motion-reduce:transition-none ${badgeText ? 'ps-3.5 pe-[5px]' : 'px-3.5'}`}
           >
             {selected && !thumb ? (
               <span aria-hidden="true" className="absolute inset-0 -z-10 rounded-full bg-gray-800 shadow-sm ring-1 ring-white/10" />
@@ -217,7 +217,7 @@ export function BillingToggle({ value, onValueChange, options = DEFAULT_OPTIONS,
             <span className="inline-flex items-center gap-2 transition-transform duration-150 group-active:scale-[.97] group-aria-checked:group-active:scale-100">
               {option.label}
               {badgeText ? (
-                <span className="inline-flex h-6 items-center rounded-full bg-white/10 px-2 text-xs font-medium text-gray-300 tabular-nums transition-colors duration-200 group-aria-checked:bg-emerald-400/15 group-aria-checked:text-emerald-300 motion-reduce:transition-none">
+                <span className="inline-flex h-6 items-center rounded-full bg-white/10 px-2 text-xs font-medium text-gray-300 tabular-nums transition-colors duration-200 group-aria-checked:bg-blue-500/15 group-aria-checked:text-blue-300 motion-reduce:transition-none">
                   <StableSwap text={badgeText} candidates={candidates} />
                 </span>
               ) : null}

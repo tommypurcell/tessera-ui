@@ -72,20 +72,20 @@ const CHANNELS: Channel[] = [
   {
     key: 'organic',
     label: 'Organic',
-    swatch: 'bg-blue-600 dark:bg-blue-500',
-    fill: 'fill-blue-600 dark:fill-blue-500',
+    swatch: 'bg-blue-700 dark:bg-blue-800',
+    fill: 'fill-blue-700 dark:fill-blue-800',
   },
   {
     key: 'referral',
     label: 'Referral',
-    swatch: 'bg-blue-400 dark:bg-blue-700',
-    fill: 'fill-blue-400 dark:fill-blue-700',
+    swatch: 'bg-blue-400 dark:bg-blue-500',
+    fill: 'fill-blue-400 dark:fill-blue-500',
   },
   {
     key: 'paid',
     label: 'Paid',
-    swatch: 'bg-blue-200 dark:bg-blue-800',
-    fill: 'fill-blue-200 dark:fill-blue-800',
+    swatch: 'bg-blue-200 dark:bg-blue-300',
+    fill: 'fill-blue-200 dark:fill-blue-300',
   },
 ]
 
@@ -584,7 +584,12 @@ function SignupsChart({ start, months }: { start: number; months: string[] }) {
         >
           {areas
             .map((d, layer) => (
-              <path key={CHANNELS[layer].key} d={d} className={CHANNELS[layer].fill} />
+              <path
+                key={CHANNELS[layer].key}
+                d={d}
+                strokeWidth="1"
+                className={`${CHANNELS[layer].fill} stroke-white dark:stroke-gray-900`}
+              />
             ))
             .reverse()}
           {active !== null ? (

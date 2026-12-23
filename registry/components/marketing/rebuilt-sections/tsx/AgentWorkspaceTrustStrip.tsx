@@ -108,15 +108,15 @@ export function AgentWorkspaceTrustStrip({
 
           <div className="mt-20 grid overflow-hidden rounded-xl border border-gray-200 sm:grid-cols-3 dark:border-gray-800">
             {[
-              ['41%', 'fewer design review comments on agent pull requests'],
-              ['3.2×', 'faster from ticket to first reviewable draft'],
-              ['0', 'one-off sections merged since switching teams over'],
+              ['544', 'registry entries agents can search, each with useWhen and avoidWhen notes'],
+              ['3 projects', 'free on the Starter plan, with no credit card'],
+              ['HTML + TSX', 'source for every component, in light and dark variants'],
             ].map(([value, label], index) => (
               <div
                 key={value}
                 className={`bg-gray-50 p-6 dark:bg-gray-900 ${index > 0 ? 'border-t border-gray-200 sm:border-t-0 sm:border-l dark:border-gray-800' : ''}`}
               >
-                <p className="text-4xl font-semibold tracking-tight text-gray-950 tabular-nums dark:text-white">
+                <p className="text-3xl font-semibold tracking-tight text-gray-950 tabular-nums lg:text-4xl dark:text-white">
                   {value}
                 </p>
                 <p className="mt-2 text-sm leading-6 text-gray-600 dark:text-gray-400">{label}</p>

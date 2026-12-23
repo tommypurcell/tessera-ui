@@ -209,7 +209,7 @@ export function BillingToggle({ value, onValueChange, options = DEFAULT_OPTIONS,
             tabIndex={selected ? 0 : -1}
             onClick={() => onValueChange(option.value)}
             onKeyDown={(event) => onKeyDown(event, index)}
-            className={`group relative inline-flex h-[34px] cursor-pointer items-center rounded-full font-medium whitespace-nowrap text-gray-500 transition-colors duration-150 hover:text-gray-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 aria-checked:cursor-default aria-checked:text-gray-900 motion-reduce:transition-none ${badgeText ? 'ps-3.5 pe-[5px]' : 'px-3.5'}`}
+            className={`group relative inline-flex h-[34px] cursor-pointer items-center rounded-full font-medium whitespace-nowrap text-gray-500 transition-colors duration-150 hover:text-gray-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 aria-checked:cursor-default aria-checked:text-gray-900 motion-reduce:transition-none ${badgeText ? 'ps-3.5 pe-[5px]' : 'px-3.5'}`}
           >
             {selected && !thumb ? (
               <span aria-hidden="true" className="absolute inset-0 -z-10 rounded-full bg-white shadow-sm ring-1 ring-gray-200" />
@@ -217,7 +217,7 @@ export function BillingToggle({ value, onValueChange, options = DEFAULT_OPTIONS,
             <span className="inline-flex items-center gap-2 transition-transform duration-150 group-active:scale-[.97] group-aria-checked:group-active:scale-100">
               {option.label}
               {badgeText ? (
-                <span className="inline-flex h-6 items-center rounded-full bg-gray-900/5 px-2 text-xs font-medium text-gray-600 tabular-nums transition-colors duration-200 group-aria-checked:bg-emerald-500/15 group-aria-checked:text-emerald-700 motion-reduce:transition-none">
+                <span className="inline-flex h-6 items-center rounded-full bg-gray-900/5 px-2 text-xs font-medium text-gray-600 tabular-nums transition-colors duration-200 group-aria-checked:bg-blue-600/10 group-aria-checked:text-blue-700 motion-reduce:transition-none">
                   <StableSwap text={badgeText} candidates={candidates} />
                 </span>
               ) : null}
