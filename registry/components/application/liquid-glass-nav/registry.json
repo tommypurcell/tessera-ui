@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "name": "application-liquid-glass-nav",
+  "title": "Liquid Glass Nav",
+  "description": "Floating glass navigation bar that bends the page behind it with an SVG displacement map, plus a sheen band, bright rim and soft shadow. Chromium shows real refraction; Safari and Firefox get a frosted blur with the same sheen. Ported from Redline's landing nav.",
+  "category": "application/liquid-glass-nav",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "application",
+    "liquid-glass-nav",
+    "navigation",
+    "navbar",
+    "glass",
+    "glassmorphism",
+    "liquid-glass",
+    "refraction",
+    "backdrop-filter",
+    "tab-bar",
+    "floating"
+  ],
+  "useWhen": [
+    "A sticky or floating nav sits over colourful content (photos, gradients, product art) and should stay readable while hinting at what scrolls beneath it.",
+    "A marketing page or mobile app shell wants an iOS 26-style glass surface without a WebGL or canvas dependency."
+  ],
+  "avoidWhen": [
+    "The nav sits over flat, single-colour backgrounds; the refraction and sheen have nothing to bend and read as a plain border.",
+    "Dense app navigation with many items or nested menus; use a sidebar or a regular navbar instead.",
+    "Low-end devices are a priority: the refraction layer re-filters the backdrop on every scroll frame in Chromium."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "Variant 1 is a full-width pill capped at max-w-4xl that hides its text links below the md breakpoint and keeps the brand and call to action. Variant 2 is a bottom tab bar sized for 390px screens with 44px touch targets; inactive tabs collapse to icons and the active tab shows its label. Both respect the bottom safe-area inset where relevant.",
+  "accessibility": [
+    "Links use aria-current=\"page\" for the active item, so the highlight, the screen-reader state and the click handling share one source of truth.",
+    "The SVG filter is aria-hidden and unfocusable; icon-only tabs keep their names as sr-only text, and every control has a visible focus outline.",
+    "prefers-reduced-motion removes the entrance scale and fade animations; the glass itself is static.",
+    "Link text sits on the glass tint plus blur rather than the raw backdrop; check contrast against your own busiest content, since the backdrop shows through."
+  ],
+  "compatibleWith": [
+    "application-segmented-control",
+    "marketing-headers"
+  ],
+  "source": {
+    "repositories": [
+      {
+        "name": "Redline",
+        "url": "https://useredline.online",
+        "commit": "live-site-2026-12-24"
+      }
+    ],
+    "license": "MIT",
+    "notice": "Ported from the landing-page nav of Redline (useredline.online), written by Tommy Purcell, the author of Tessera UI. Redline has no public repository, so the source reference is the deployed site as of 2026-12-24 rather than a commit hash.",
+    "modifications": "Extracted the glass surface into a dependency-free CSS block and a LiquidGlassNav primitive with per-instance SVG filter ids, light and dark appearances, top and bottom placements, an auto/svg/blur refraction switch with a Chromium check, and an adjustable displacement scale. Added Tessera's universal content-slot props, a controlled or uncontrolled active index, two demo layouts and vanilla-JS HTML previews."
+  },
+  "variants": [
+    {
+      "id": "liquid-glass-nav-1",
+      "title": "Floating glass header",
+      "description": "Centered glass pill with brand, four links and a call to action, floating over a scrolling marketing page with a gradient hero and photo tiles.",
+      "source": {
+        "html": "../../../../public/examples/application/liquid-glass-nav/1.html",
+        "tsx": "tsx/LiquidGlassNavVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "default",
+        "active-link",
+        "scrolled"
+      ],
+      "accessibility": [
+        "Text links are hidden below the md breakpoint; the brand link and call to action remain reachable by keyboard."
+      ]
+    },
+    {
+      "id": "liquid-glass-nav-1-dark",
+      "title": "Floating glass header (Dark)",
+      "description": "The floating header on a charcoal page with a dusk hero; the glass uses a darker tint, a dimmer rim and a deeper shadow.",
+      "source": {
+        "html": "../../../../public/examples/application/liquid-glass-nav/1-dark.html",
+        "tsx": "tsx/LiquidGlassNavVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "default",
+        "active-link",
+        "scrolled"
+      ],
+      "accessibility": [
+        "Link text is gray-200 with white for the active item, so the active state does not rely on the pill background alone."
+      ]
+    },
+    {
+      "id": "liquid-glass-nav-2",
+      "title": "Glass tab bar",
+      "description": "Mobile bottom tab bar in a phone frame: four icon tabs where the active one expands to show its label, a divider and a round add button, over a photo grid.",
+      "source": {
+        "html": "../../../../public/examples/application/liquid-glass-nav/2.html",
+        "tsx": "tsx/LiquidGlassNavVariant2.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "default",
+        "active-tab",
+        "scrolled"
+      ],
+      "accessibility": [
+        "The bar is a nav landmark labelled Primary; inactive tab labels stay in the accessibility tree as sr-only text."
+      ]
+    },
+    {
+      "id": "liquid-glass-nav-2-dark",
+      "title": "Glass tab bar (Dark)",
+      "description": "The tab bar on a charcoal photo library; the glass keeps a bright top rim so its edge reads against dark photos.",
+      "source": {
+        "html": "../../../../public/examples/application/liquid-glass-nav/2-dark.html",
+        "tsx": "tsx/LiquidGlassNavVariant2Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "default",
+        "active-tab",
+        "scrolled"
+      ],
+      "accessibility": [
+        "Tab targets are at least 44 by 44 px and the add button has an accessible name."
+      ]
+    }
+  ]
+}
