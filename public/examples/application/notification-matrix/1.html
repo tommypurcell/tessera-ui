@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en" class="font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-5xl bg-white p-6">
+    <div id="notif-matrix" class="grid grid-cols-[minmax(0,1fr)] items-start gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
+      <section class="relative overflow-hidden rounded-xl border border-gray-200 bg-white">
+        <header class="flex items-start justify-between gap-4 border-b border-gray-100 px-4 py-3.5 sm:px-5">
+          <div>
+            <h2 class="text-sm font-medium text-gray-900">Notifications</h2>
+            <p class="mt-0.5 text-xs text-gray-500">Choose where Northwind reaches you for each kind of event.</p>
+          </div>
+          <label class="flex shrink-0 items-center gap-2 text-[13px] text-gray-600">
+            <span id="nm-mute-label">Mute all</span>
+            <button type="button" role="switch" aria-checked="false" aria-labelledby="nm-mute-label" data-mute class="group relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full bg-gray-200 transition-colors aria-checked:bg-blue-600 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:outline-none">
+              <span class="size-4 translate-x-0.5 rounded-full bg-[#fff] shadow-sm transition-transform group-aria-checked:translate-x-[18px]"></span>
+            </button>
+          </label>
+        </header>
+
+        <div class="grid grid-cols-[minmax(0,1fr)_repeat(4,2.5rem)] items-center gap-x-1 border-b border-gray-100 bg-gray-50 px-4 py-2 text-[11px] font-medium text-gray-500 sm:grid-cols-[minmax(0,1fr)_repeat(4,4.5rem)] sm:px-5 sm:text-xs">
+          <span>Event</span><span class="text-center">In-app</span><span class="text-center">Email</span><span class="text-center">Push</span><span class="text-center">Slack</span>
+        </div>
+
+        <div id="nm-rows" class="divide-y divide-gray-100 transition-opacity"></div>
+
+        <p class="flex items-center gap-1.5 px-4 py-3 text-xs text-gray-500 sm:px-5">
+          <svg class="size-3.5 text-gray-400" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5" /><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" /></svg>
+          Security email can't be turned off while two-factor sign-in is enabled.
+        </p>
+
+        <div data-savebar data-open="false" class="flex max-h-0 items-center justify-between gap-3 overflow-hidden border-t border-transparent bg-white px-4 py-0 opacity-0 transition-all duration-200 data-[open=true]:max-h-16 data-[open=true]:border-gray-200 data-[open=true]:py-2.5 data-[open=true]:opacity-100 sm:px-5" aria-hidden="true">
+          <span class="text-[13px] text-gray-600"><span data-count class="font-medium text-gray-900 tabular-nums">0</span> <span data-noun>unsaved changes</span></span>
+          <div class="flex gap-2">
+            <button type="button" data-discard class="rounded-lg px-3 py-1.5 text-[13px] font-medium text-gray-600 hover:bg-gray-100 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:outline-none">Discard</button>
+            <button type="button" data-save class="rounded-lg bg-blue-600 px-3 py-1.5 text-[13px] font-medium text-white hover:bg-blue-700 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:outline-none">Save changes</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="flex flex-col gap-2 lg:sticky lg:top-6">
+        <div class="flex items-center justify-between px-1">
+          <span class="text-xs font-medium text-gray-500">Preview</span>
+          <span data-pv-chip class="rounded-md bg-gray-100 px-1.5 py-0.5 font-mono text-[11px] text-gray-600">mentions · email</span>
+        </div>
+        <div class="min-h-50 rounded-xl border border-gray-200 bg-gray-50 p-3" aria-live="polite">
+          <div data-pv="off" hidden class="flex h-44 flex-col items-center justify-center gap-1 text-center">
+            <span class="text-[13px] font-medium text-gray-900" data-f="offTitle">Off</span>
+            <span class="max-w-52 text-xs text-gray-500" data-f="offBody"></span>
+          </div>
+          <div data-pv="inapp" hidden class="rounded-lg border border-gray-200 bg-white">
+            <div class="flex items-center justify-between border-b border-gray-100 px-3 py-2 text-xs font-medium text-gray-900">Inbox <span class="rounded bg-blue-50 px-1.5 text-[11px] text-blue-700 tabular-nums">3 new</span></div>
+            <div class="flex gap-2.5 bg-blue-50/40 px-3 py-2.5">
+              <span class="grid size-7 shrink-0 place-items-center rounded-full bg-gray-200 text-[11px] font-medium text-gray-700" data-f="initials">MC</span>
+              <div class="min-w-0 flex-1"><p class="text-[13px] text-gray-900" data-f="title"></p><p class="mt-0.5 line-clamp-2 text-xs text-gray-500" data-f="body"></p></div>
+              <span class="mt-1.5 size-1.5 shrink-0 rounded-full bg-blue-600"></span>
+            </div>
+            <div class="flex gap-2.5 px-3 py-2.5 opacity-60"><span class="size-7 shrink-0 rounded-full bg-gray-100"></span><div class="flex-1 space-y-1.5 pt-1"><div class="h-2 w-3/4 rounded bg-gray-100"></div><div class="h-2 w-1/2 rounded bg-gray-100"></div></div></div>
+          </div>
+          <div data-pv="email" hidden class="overflow-hidden rounded-lg border border-gray-200 bg-white">
+            <div class="space-y-0.5 border-b border-gray-100 px-3 py-2 text-xs text-gray-500">
+              <p><span class="text-gray-400">From</span> Northwind &lt;<span class="font-mono text-[11px]">notify@northwind.app</span>&gt;</p>
+              <p class="truncate"><span class="text-gray-400">Subject</span> <span class="text-gray-900" data-f="title"></span></p>
+            </div>
+            <div class="space-y-3 px-3 py-3">
+              <p class="text-[13px] text-gray-700" data-f="body"></p>
+              <span class="inline-block rounded-md bg-blue-600 px-2.5 py-1 text-xs font-medium text-white" data-f="cta">Open in Northwind</span>
+              <p class="border-t border-gray-100 pt-2 text-[11px] text-gray-400">You get this because Email is on for <span data-f="event">Mentions</span>.</p>
+            </div>
+          </div>
+          <div data-pv="push" hidden class="flex h-44 flex-col justify-start rounded-lg bg-gray-200 p-2.5">
+            <p class="pb-3 text-center text-2xl font-medium text-gray-700 tabular-nums">9:41</p>
+            <div class="flex gap-2.5 rounded-xl bg-white/90 p-2.5 shadow-sm">
+              <span class="grid size-8 shrink-0 place-items-center rounded-lg bg-gray-900 text-xs font-medium text-gray-50">N</span>
+              <div class="min-w-0 flex-1">
+                <p class="flex justify-between text-[11px] text-gray-500"><span>NORTHWIND</span><span>now</span></p>
+                <p class="truncate text-[13px] font-medium text-gray-900" data-f="title"></p>
+                <p class="line-clamp-2 text-xs text-gray-600" data-f="body"></p>
+              </div>
+            </div>
+          </div>
+          <div data-pv="slack" hidden class="rounded-lg border border-gray-200 bg-white p-3">
+            <p class="mb-2 font-mono text-[11px] text-gray-400">#northwind-alerts</p>
+            <div class="flex gap-2.5">
+              <span class="grid size-8 shrink-0 place-items-center rounded-md bg-gray-900 text-xs font-medium text-gray-50">N</span>
+              <div class="min-w-0 flex-1">
+                <p class="text-[13px] text-gray-900"><span class="font-medium">Northwind</span> <span class="rounded bg-gray-100 px-1 text-[10px] text-gray-500">APP</span> <span class="text-[11px] text-gray-400">9:41 AM</span></p>
+                <p class="mt-0.5 text-[13px] text-gray-700" data-f="title"></p>
+                <div class="mt-1.5 border-l-2 border-gray-300 pl-2 text-xs text-gray-500" data-f="body"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="px-1 text-xs text-gray-500">Touch any switch to preview that notification.</p>
+      </aside>
+      <div data-toast role="status" aria-live="polite" class="pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 rounded-lg bg-gray-900 px-3 py-2 text-[13px] text-gray-50 opacity-0 shadow-sm transition-opacity">Preferences saved</div>
+    </div>
+
+    <script>
+      ;(function () {
+        var root = document.getElementById('notif-matrix')
+        var CH = ['inapp', 'email', 'push', 'slack'], CHN = { inapp: 'In-app', email: 'Email', push: 'Push', slack: 'Slack' }
+        var EV = [
+          { id: 'mentions', name: 'Mentions', desc: 'Someone @mentions you', who: 'MC', title: 'Maya Chen mentioned you in #launch-q1', body: '@tommy can you sign off on the Q1 pricing copy before Friday?', on: [1, 1, 1, 0] },
+          { id: 'replies', name: 'Replies', desc: 'Replies to your threads', who: 'DA', title: 'Diego Alvarez replied to your comment', body: 'Agreed. Ship annual at $79 and revisit in March.', on: [1, 0, 1, 0] },
+          { id: 'assignments', name: 'Assignments', desc: 'Issues assigned to you', who: 'PN', title: 'Priya Nair assigned you NW-1842', body: 'Migrate billing webhooks to v2 · Due Jan 9, 2027', on: [1, 1, 0, 1] },
+          { id: 'billing', name: 'Billing', desc: 'Invoices and payment issues', who: '$', title: 'Invoice INV-2026-0412 paid', body: '$1,284.00 was charged to Visa ending 4242 on Dec 24.', on: [0, 1, 0, 0] },
+          { id: 'security', name: 'Security', desc: 'Sign-ins and key changes', who: '!', title: 'New sign-in from Chrome on macOS', body: 'Bangkok, TH at 12:41. Not you? Reset your password now.', on: [1, 1, 1, 0], lock: 1 },
+          { id: 'digest', name: 'Digest', desc: 'Summary of activity', who: 'NW', title: 'Your daily digest is ready', body: '14 updates across 3 projects. 4 items need your review.', on: [0, 1, 0, 0], freq: 'daily' }
+        ]
+        var state = {}, base, muted = false, last = { ev: 'mentions', ch: 'email' }
+        EV.forEach(function (e) { CH.forEach(function (c, i) { state[e.id + ':' + c] = !!e.on[i] }) })
+        state.freq = 'daily'
+        var snap = function () { return JSON.stringify(state) + muted }
+        base = snap()
+        var rows = root.querySelector('#nm-rows')
+        var sw = 'group relative mx-auto inline-flex h-[18px] w-8 cursor-pointer items-center rounded-full bg-gray-200 transition-colors aria-checked:bg-blue-600 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:outline-none'
+        var knob = '<span class="size-3.5 translate-x-0.5 rounded-full bg-[#fff] shadow-sm transition-transform group-aria-checked:translate-x-4"></span>'
+        rows.innerHTML = EV.map(function (e) {
+          return '<div class="grid grid-cols-[minmax(0,1fr)_repeat(4,2.5rem)] items-center gap-x-1 px-4 py-2.5 sm:grid-cols-[minmax(0,1fr)_repeat(4,4.5rem)] sm:px-5" data-row="' + e.id + '"><div class="min-w-0"><p class="text-[13px] font-medium text-gray-900">' + e.name + '</p><p class="truncate text-xs text-gray-500">' + e.desc + '</p>' +
+            (e.freq ? '<select data-freq aria-label="Digest frequency" class="mt-1.5 rounded-md border-gray-200 bg-white py-0.5 pr-7 pl-2 text-xs text-gray-700 focus:border-blue-600 focus:ring-blue-600"><option value="instant">Instant</option><option value="daily" selected>Daily</option><option value="weekly">Weekly</option></select>' : '') + '</div>' +
+            CH.map(function (c) { return '<button type="button" role="switch" data-ev="' + e.id + '" data-ch="' + c + '" aria-label="' + e.name + ' by ' + CHN[c] + '" class="' + sw + '">' + knob + '</button>' }).join('') + '</div>'
+        }).join('')
+        function evOf(id) { return EV.filter(function (e) { return e.id === id })[0] }
+        function render() {
+          rows.querySelectorAll('[role=switch]').forEach(function (b) {
+            var e = evOf(b.dataset.ev), locked = e.lock && b.dataset.ch === 'email'
+            b.setAttribute('aria-checked', locked || (state[e.id + ':' + b.dataset.ch] && !muted) ? 'true' : 'false')
+            b.disabled = locked || (muted && !e.lock)
+          })
+          rows.style.opacity = muted ? '0.55' : '1'
+          root.querySelector('[data-mute]').setAttribute('aria-checked', String(muted))
+          var dirty = 0, a = JSON.parse(base.slice(0, base.lastIndexOf('}') + 1))
+          Object.keys(state).forEach(function (k) { if (a[k] !== state[k]) dirty++ })
+          if (String(muted) !== base.slice(base.lastIndexOf('}') + 1)) dirty++
+          var bar = root.querySelector('[data-savebar]')
+          bar.dataset.open = String(!!dirty)
+          bar.setAttribute('aria-hidden', String(!dirty))
+          root.querySelector('[data-count]').textContent = dirty
+          root.querySelector('[data-noun]').textContent = dirty === 1 ? 'unsaved change' : 'unsaved changes'
+          preview()
+        }
+        function preview() {
+          var e = evOf(last.ev), on = (e.lock && last.ch === 'email') || (state[e.id + ':' + last.ch] && (!muted || e.lock)), kind = on ? last.ch : 'off'
+          root.querySelector('[data-pv-chip]').textContent = e.id + ' · ' + CHN[last.ch].toLowerCase()
+          root.querySelectorAll('[data-pv]').forEach(function (p) { p.hidden = p.dataset.pv !== kind })
+          var title = e.id === 'digest' ? 'Your ' + state.freq + ' digest is ready' : e.title
+          if (e.id === 'digest' && state.freq === 'instant') title = 'Digest: 1 new update in Launch Q1'
+          var f = { title: title, body: e.body, initials: e.who, event: e.name, cta: e.id === 'billing' ? 'View invoice' : e.id === 'security' ? 'Review sign-in' : 'Open in Northwind',
+            offTitle: muted ? 'All notifications paused' : CHN[last.ch] + ' is off for ' + e.name,
+            offBody: muted ? 'Only security alerts get through while Mute all is on.' : 'Turn it on to see what this notification would look like.' }
+          root.querySelectorAll('[data-pv="' + kind + '"] [data-f]').forEach(function (n) { n.textContent = f[n.dataset.f] })
+        }
+        rows.addEventListener('click', function (ev) {
+          var b = ev.target.closest('[role=switch]'); if (!b || b.disabled) return
+          var k = b.dataset.ev + ':' + b.dataset.ch
+          state[k] = !state[k]; last = { ev: b.dataset.ev, ch: b.dataset.ch }; render()
+        })
+        rows.addEventListener('change', function (ev) {
+          if (!ev.target.matches('[data-freq]')) return
+          state.freq = ev.target.value; last = { ev: 'digest', ch: state['digest:email'] ? 'email' : last.ch }; render()
+        })
+        root.querySelector('[data-mute]').addEventListener('click', function () { muted = !muted; render() })
+        root.querySelector('[data-discard]').addEventListener('click', function () {
+          var a = JSON.parse(base.slice(0, base.lastIndexOf('}') + 1)); state = a; muted = base.slice(base.lastIndexOf('}') + 1) === 'true'
+          rows.querySelector('[data-freq]').value = state.freq; render()
+        })
+        root.querySelector('[data-save]').addEventListener('click', function () {
+          base = snap(); render()
+          var t = root.querySelector('[data-toast]'); t.classList.remove('opacity-0'); setTimeout(function () { t.classList.add('opacity-0') }, 1600)
+        })
+        render()
+      })()
+    </script>
+  </body>
+</html>
