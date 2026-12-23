@@ -81,8 +81,8 @@ export function TeamSectionsVariant2({
               </div>
 
               <p className="mt-2 text-pretty text-gray-700">
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Impedit, placeat facere?
-                Iste nostrum odio magnam?
+                Designs calm, accessible interfaces and runs our weekly critique. Previously led
+                design at a health startup.
               </p>
             </div>
           </div>
@@ -98,10 +98,10 @@ export function TeamSectionsVariant2({
               <div className="flex items-center justify-between gap-4">
                 <div>
                   <h3 id="TeamMember2Name" className="text-lg/tight font-semibold text-gray-900">
-                    Eric Johnson
+                    Amara Okafor
                   </h3>
 
-                  <p className="mt-0.5 text-sm text-gray-700">Product Designer</p>
+                  <p className="mt-0.5 text-sm text-gray-700">Engineering Lead</p>
                 </div>
 
                 <a
@@ -131,8 +131,8 @@ export function TeamSectionsVariant2({
               </div>
 
               <p className="mt-2 text-pretty text-gray-700">
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Impedit, placeat facere?
-                Iste nostrum odio magnam?
+                Keeps our platform fast and reliable. Loves typed languages, good documentation, and
+                long weekend bike rides.
               </p>
             </div>
           </div>
@@ -148,10 +148,10 @@ export function TeamSectionsVariant2({
               <div className="flex items-center justify-between gap-4">
                 <div>
                   <h3 id="TeamMember3Name" className="text-lg/tight font-semibold text-gray-900">
-                    Eric Johnson
+                    Leo Brandt
                   </h3>
 
-                  <p className="mt-0.5 text-sm text-gray-700">Product Designer</p>
+                  <p className="mt-0.5 text-sm text-gray-700">Head of Research</p>
                 </div>
 
                 <a
@@ -181,8 +181,8 @@ export function TeamSectionsVariant2({
               </div>
 
               <p className="mt-2 text-pretty text-gray-700">
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Impedit, placeat facere?
-                Iste nostrum odio magnam?
+                Talks to customers every week and turns their feedback into clear, confident product
+                decisions.
               </p>
             </div>
           </div>

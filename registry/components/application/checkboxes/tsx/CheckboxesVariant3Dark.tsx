@@ -48,10 +48,10 @@ export function CheckboxesVariant3Dark({
                   />
       
                   <div>
-                    <span className="font-medium text-gray-700 dark:text-gray-200"> Option 1 </span>
+                    <span className="font-medium text-gray-700 dark:text-gray-200"> Comments </span>
       
                     <p className="mt-0.5 text-sm text-gray-700 dark:text-gray-200">
-                      Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ea, distinctio.
+                      Get notified when someone replies to one of your posts.
                     </p>
                   </div>
                 </label>
@@ -64,10 +64,10 @@ export function CheckboxesVariant3Dark({
                   />
       
                   <div>
-                    <span className="font-medium text-gray-700 dark:text-gray-200"> Option 2 </span>
+                    <span className="font-medium text-gray-700 dark:text-gray-200"> Mentions </span>
       
                     <p className="mt-0.5 text-sm text-gray-700 dark:text-gray-200">
-                      Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ea, distinctio.
+                      Get notified when a teammate mentions you by name.
                     </p>
                   </div>
                 </label>
@@ -80,10 +80,10 @@ export function CheckboxesVariant3Dark({
                   />
       
                   <div>
-                    <span className="font-medium text-gray-700 dark:text-gray-200"> Option 3 </span>
+                    <span className="font-medium text-gray-700 dark:text-gray-200"> Weekly digest </span>
       
                     <p className="mt-0.5 text-sm text-gray-700 dark:text-gray-200">
-                      Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ea, distinctio.
+                      A Monday summary of activity across all your projects.
                     </p>
                   </div>
                 </label>

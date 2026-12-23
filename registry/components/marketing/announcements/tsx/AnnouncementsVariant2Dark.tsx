@@ -39,10 +39,10 @@ export function AnnouncementsVariant2Dark({
         <span> </span>
 
         <p className="text-center font-medium">
-          Lorem, ipsum dolor
+          Free shipping on orders over $50.
           <a href="#" className="inline-block underline">
             {' '}
-            sit amet consectetur{' '}
+            Shop now{' '}
           </a>
         </p>
 

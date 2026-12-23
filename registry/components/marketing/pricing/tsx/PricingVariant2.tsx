@@ -45,7 +45,7 @@ export function PricingVariant2({
               </h2>
 
               <p className="mt-2 text-pretty text-gray-700">
-                Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                For individuals and small teams just getting started.
               </p>
 
               <p className="mt-2 sm:mt-4">
@@ -173,7 +173,7 @@ export function PricingVariant2({
               </h2>
 
               <p className="mt-2 text-pretty text-gray-700">
-                Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                For growing teams that need more room and control.
               </p>
 
               <p className="mt-2 sm:mt-4">
@@ -301,7 +301,7 @@ export function PricingVariant2({
               </h2>
 
               <p className="mt-2 text-pretty text-gray-700">
-                Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                For organizations with advanced security needs.
               </p>
 
               <p className="mt-2 sm:mt-4">

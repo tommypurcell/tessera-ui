@@ -43,9 +43,8 @@ export function ContactFormsVariant5Dark({
             </h2>
 
             <p className="mt-4 text-pretty text-gray-700 dark:text-gray-200">
-              Lorem, ipsum dolor sit amet consectetur adipisicing elit. Sed voluptas delectus alias
-              magni velit! Dicta corrupti dignissimos dolor consequatur illum tempore consectetur
-              hic a cupiditate sunt quam, earum nisi aperiam.
+              Have a question about pricing, a partnership idea, or just want to say hello? Send us
+              a message and someone from our team will get back to you within one business day.
             </p>
 
             <dl className="mt-6 space-y-3">

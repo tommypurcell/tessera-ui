@@ -58,15 +58,14 @@ export function BlogCardsVariant5Dark({
 
         <a href="#">
           <h3 className="mt-0.5 text-lg font-medium text-gray-900 dark:text-white">
-            Lorem ipsum dolor sit, amet consectetur adipisicing elit.
+            Five habits of product teams that ship weekly
           </h3>
         </a>
 
         <p className="mt-2 line-clamp-3 text-sm/relaxed text-gray-500 dark:text-gray-400">
-          Lorem ipsum dolor sit amet, consectetur adipisicing elit. Recusandae dolores, possimus
-          pariatur animi temporibus nesciunt praesentium dolore sed nulla ipsum eveniet corporis
-          quidem, mollitia itaque minus soluta, voluptates neque explicabo tempora nisi culpa eius
-          atque dignissimos. Molestias explicabo corporis voluptatem?
+          We studied forty product teams to find out what sets the fastest ones apart. The answer
+          was not more meetings or bigger budgets, but small batches, clear owners, and a release
+          checklist everyone actually uses.
         </p>
 
         <a

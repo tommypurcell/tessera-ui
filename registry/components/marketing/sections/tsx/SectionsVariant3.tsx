@@ -49,13 +49,12 @@ export function SectionsVariant3({
             <div className="md:col-span-1">
               <div className="max-w-prose md:max-w-none">
                 <h2 className="text-2xl font-semibold text-gray-900 sm:text-3xl">
-                  Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                  Your data stays yours, wherever you work
                 </h2>
 
                 <p className="mt-4 text-pretty text-gray-700">
-                  Lorem ipsum dolor sit amet consectetur adipisicing elit. Tenetur doloremque saepe
-                  architecto maiores repudiandae amet perferendis repellendus, reprehenderit
-                  voluptas sequi.
+                  End-to-end encryption, regional hosting, and granular access controls keep
+                  sensitive files safe without slowing anyone down.
                 </p>
               </div>
             </div>

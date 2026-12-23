@@ -39,10 +39,10 @@ export function AnnouncementsVariant4({
         <span> </span>
 
         <p className="text-center font-medium">
-          Lorem, ipsum dolor
+          Live product demo on March 12.
           <a href="#" className="inline-block underline">
             {' '}
-            sit amet consectetur{' '}
+            Save a seat{' '}
           </a>
         </p>
 

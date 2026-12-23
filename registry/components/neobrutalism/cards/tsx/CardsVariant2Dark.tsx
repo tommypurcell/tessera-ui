@@ -64,8 +64,8 @@ export function CardsVariant2Dark({
         </h3>
 
         <p className="mt-2 line-clamp-2 text-pretty">
-          Lorem ipsum dolor sit, amet consectetur adipisicing elit. At velit illum provident a, ipsa
-          maiores deleniti consectetur nobis et eaque.
+          From picking a framework to my first deploy, here is everything I learned building a fast
+          personal site in one weekend.
         </p>
       </a>
     </>

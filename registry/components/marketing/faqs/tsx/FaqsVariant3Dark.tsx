@@ -42,7 +42,7 @@ export function FaqsVariant3Dark({
         >
           <summary className="flex items-center justify-between gap-1.5 text-gray-900 dark:text-white">
             <h2 className="text-lg font-medium">
-              Lorem ipsum dolor sit amet consectetur adipisicing?
+              Can I change my plan later on?
             </h2>
 
             <svg
@@ -63,16 +63,16 @@ export function FaqsVariant3Dark({
           </summary>
 
           <p className="pt-4 text-gray-900 dark:text-white">
-            Lorem ipsum dolor sit amet consectetur, adipisicing elit. Ab hic veritatis molestias
-            culpa in, recusandae laboriosam neque aliquid libero nesciunt voluptate dicta quo
-            officiis explicabo consequuntur distinctio corporis earum similique!
+            Yes. You can upgrade or downgrade at any time from the billing page. Upgrades take
+            effect immediately, and when you downgrade, any remaining credit is applied to your next
+            invoice automatically.
           </p>
         </details>
 
         <details className="group border-s-4 border-gray-200 bg-gray-50 p-4 dark:border-gray-700 dark:bg-gray-800 [&_summary::-webkit-details-marker]:hidden">
           <summary className="flex items-center justify-between gap-1.5 text-gray-900 dark:text-white">
             <h2 className="text-lg font-medium">
-              Lorem ipsum dolor sit amet consectetur adipisicing?
+              Is there a free trial available?
             </h2>
 
             <svg
@@ -93,16 +93,15 @@ export function FaqsVariant3Dark({
           </summary>
 
           <p className="pt-4 text-gray-900 dark:text-white">
-            Lorem ipsum dolor sit amet consectetur, adipisicing elit. Ab hic veritatis molestias
-            culpa in, recusandae laboriosam neque aliquid libero nesciunt voluptate dicta quo
-            officiis explicabo consequuntur distinctio corporis earum similique!
+            Every plan comes with a 14-day free trial that includes all features. You do not need a
+            credit card to start, and we will send you a reminder three days before your trial ends.
           </p>
         </details>
 
         <details className="group border-s-4 border-gray-200 bg-gray-50 p-4 dark:border-gray-700 dark:bg-gray-800 [&_summary::-webkit-details-marker]:hidden">
           <summary className="flex items-center justify-between gap-1.5 text-gray-900 dark:text-white">
             <h2 className="text-lg font-medium">
-              Lorem ipsum dolor sit amet consectetur adipisicing?
+              How do you keep my data secure?
             </h2>
 
             <svg
@@ -123,9 +122,9 @@ export function FaqsVariant3Dark({
           </summary>
 
           <p className="pt-4 text-gray-900 dark:text-white">
-            Lorem ipsum dolor sit amet consectetur, adipisicing elit. Ab hic veritatis molestias
-            culpa in, recusandae laboriosam neque aliquid libero nesciunt voluptate dicta quo
-            officiis explicabo consequuntur distinctio corporis earum similique!
+            All data is encrypted in transit and at rest, backed up daily, and hosted in certified
+            data centers. We also offer single sign-on, audit logs, and role-based access on every
+            paid plan.
           </p>
         </details>
       </div>

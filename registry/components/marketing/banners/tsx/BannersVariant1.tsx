@@ -45,8 +45,8 @@ export function BannersVariant1({
             </h1>
 
             <p className="mt-4 text-base text-pretty text-gray-700 sm:text-lg/relaxed">
-              Lorem ipsum dolor sit amet, consectetur adipisicing elit. Eaque, nisi. Natus,
-              provident accusamus impedit minima harum corporis iusto.
+              See exactly where visitors drop off, test fixes in minutes, and turn more of your
+              traffic into paying customers.
             </p>
 
             <div className="mt-4 flex justify-center gap-4 sm:mt-6">

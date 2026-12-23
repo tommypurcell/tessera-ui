@@ -58,14 +58,14 @@ export function CardsVariant8({
             <h3 className="mt-4 text-lg font-medium sm:text-xl">
               <a href="#" className="hover:underline">
                 {' '}
-                Some Interesting Podcast Title{' '}
+                Shipping a Design System With a Team of Three{' '}
               </a>
             </h3>
 
             <p className="mt-1 text-sm text-gray-700">
-              Lorem ipsum, dolor sit amet consectetur adipisicing elit. Ipsam nulla amet voluptatum
-              sit rerum, atque, quo culpa ut necessitatibus eius suscipit eum accusamus, aperiam
-              voluptas exercitationem facere aliquid fuga. Sint.
+              We sit down with the lead designer at a fast-growing fintech to talk about building a
+              component library from scratch, getting engineers on board, and the one decision they
+              would make differently today.
             </p>
 
             <div className="mt-4 sm:flex sm:items-center sm:gap-2">

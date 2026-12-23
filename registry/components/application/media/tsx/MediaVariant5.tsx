@@ -43,11 +43,10 @@ export function MediaVariant5({
             />
       
             <div>
-              <h3 className="font-medium text-gray-900 sm:text-lg">Title goes here</h3>
+              <h3 className="font-medium text-gray-900 sm:text-lg">Studio tour this Saturday</h3>
       
               <p className="mt-0.5 text-gray-700">
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptates voluptas distinctio
-                nesciunt quas non animi.
+                Join us at 10am for coffee, a walk through the workshop, and a live glazing demo.
               </p>
             </div>
           </div>

@@ -48,8 +48,8 @@ export function TimelinesVariant2Dark({
               <h3 className="text-lg font-bold text-gray-900 dark:text-white">Kickoff</h3>
 
               <p className="mt-0.5 text-sm text-gray-700 dark:text-gray-200">
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Fuga officiis tempora ipsum
-                adipisci tenetur sunt quae exercitationem sed pariatur porro!
+                Team aligned on goals, scope, and budget. We interviewed twelve customers and agreed
+                on the three problems the beta must solve.
               </p>
             </div>
           </div>
@@ -69,8 +69,8 @@ export function TimelinesVariant2Dark({
               <h3 className="text-lg font-bold text-gray-900 dark:text-white">First Milestone</h3>
 
               <p className="mt-0.5 text-sm text-gray-700 dark:text-gray-200">
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Fuga officiis tempora ipsum
-                adipisci tenetur sunt quae exercitationem sed pariatur porro!
+                Private beta opened to 200 users. Early feedback shaped a simpler onboarding flow
+                and a new import tool for spreadsheets.
               </p>
             </div>
           </div>
@@ -90,8 +90,8 @@ export function TimelinesVariant2Dark({
               <h3 className="text-lg font-bold text-gray-900 dark:text-white">Launch</h3>
 
               <p className="mt-0.5 text-sm text-gray-700 dark:text-gray-200">
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Fuga officiis tempora ipsum
-                adipisci tenetur sunt quae exercitationem sed pariatur porro!
+                Version 1.0 shipped to everyone with a launch post, a demo video, and live office
+                hours for new customers all week.
               </p>
             </div>
           </div>

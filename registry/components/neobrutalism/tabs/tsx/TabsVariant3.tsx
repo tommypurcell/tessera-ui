@@ -65,10 +65,9 @@ export function TabsVariant3({
 
       <div role="tabpanel" className="mt-4">
         <p className="text-black">
-          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Deserunt similique, quae hic
-          dicta quo facere facilis praesentium a sunt, est quia pariatur nam, modi aut minus iste
-          odio consectetur molestias iusto cupiditate ullam laborum veniam quos officia. Quos,
-          temporibus perspiciatis!
+          Hey, I’m Sam. I design playful interfaces for indie games and small studios. When I’m not
+          pushing pixels, I’m restoring old bikes or hunting for the best noodle shop in town. Say
+          hi anytime, I love hearing about new projects.
         </p>
       </div>
     </>

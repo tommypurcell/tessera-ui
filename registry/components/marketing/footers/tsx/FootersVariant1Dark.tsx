@@ -61,8 +61,8 @@ export function FootersVariant1Dark({
                   </h2>
 
                   <p className="mt-4 text-gray-500 dark:text-gray-400">
-                    Lorem ipsum dolor, sit amet consectetur adipisicing elit. Esse non cupiditate
-                    quae nam molestias.
+                    Product updates, industry insights, and helpful guides delivered to your inbox
+                    twice a month.
                   </p>
                 </div>
               </div>

@@ -53,7 +53,7 @@ export function FootersVariant7Dark({
                   className="w-full rounded-full border-gray-200 bg-gray-100 p-4 pe-32 text-sm font-medium dark:border-gray-700 dark:bg-gray-800 dark:text-white"
                   id="email"
                   type="email"
-                  placeholder="john@doe.com"
+                  placeholder="hello@example.com"
                 />
 
                 <button className="absolute end-1 top-1/2 -translate-y-1/2 rounded-full bg-blue-600 px-5 py-3 text-sm font-medium text-white transition hover:bg-blue-700">
@@ -66,8 +66,8 @@ export function FootersVariant7Dark({
           <div className="mt-16 grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-32">
             <div className="mx-auto max-w-sm lg:max-w-none">
               <p className="mt-4 text-center text-gray-500 lg:text-left lg:text-lg dark:text-gray-400">
-                Lorem ipsum, dolor sit amet consectetur adipisicing elit. Praesentium natus quod
-                eveniet aut perferendis distinctio iusto repudiandae, provident velit earum?
+                One email a week with new releases, behind-the-scenes stories, and early access to
+                premiere tickets. Unsubscribe whenever you like.
               </p>
 
               <div className="mt-6 flex justify-center gap-4 lg:justify-start">

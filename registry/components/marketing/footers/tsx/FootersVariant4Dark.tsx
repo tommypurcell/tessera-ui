@@ -43,8 +43,8 @@ export function FootersVariant4Dark({
             </h2>
 
             <p className="mx-auto mt-4 max-w-sm text-gray-500 dark:text-gray-400">
-              Lorem ipsum dolor, sit amet consectetur adipisicing elit. Cum maiores ipsum eos
-              temporibus ea nihil.
+              Pick your colors, materials, and finishes, then preview your order in 3D before you
+              check out.
             </p>
 
             <a

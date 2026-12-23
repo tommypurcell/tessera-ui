@@ -43,11 +43,10 @@ export function MediaVariant1({
             />
       
             <div>
-              <h3 className="font-medium text-gray-900 sm:text-lg">Title goes here</h3>
+              <h3 className="font-medium text-gray-900 sm:text-lg">Weekend in the Dolomites</h3>
       
               <p className="mt-0.5 text-gray-700">
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptates voluptas distinctio
-                nesciunt quas non animi.
+                Four days of hiking, mountain huts, and the best apple strudel we have ever tasted.
               </p>
             </div>
           </div>

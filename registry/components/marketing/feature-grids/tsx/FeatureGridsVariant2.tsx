@@ -43,8 +43,8 @@ export function FeatureGridsVariant2({
             </h2>
 
             <p className="mt-4 text-lg text-pretty text-gray-700">
-              Lorem ipsum dolor sit, amet consectetur adipisicing elit. Veritatis tenetur, nemo quam
-              voluptas sunt impedit dolorem asperiores aliquid doloribus fugit.
+              Everything you need to grow from your first customer to your ten thousandth, without
+              switching tools or rebuilding your workflow.
             </p>
           </div>
 

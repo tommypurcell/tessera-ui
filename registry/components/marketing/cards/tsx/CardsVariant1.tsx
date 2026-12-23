@@ -50,11 +50,11 @@ export function CardsVariant1({
               How I built my first website with Nuxt, Tailwind CSS and Vercel
             </h3>
 
-            <p className="mt-1 text-sm text-gray-700">By John Doe</p>
+            <p className="mt-1 text-sm text-gray-700">By Maya Lindqvist</p>
 
             <p className="mt-4 line-clamp-2 text-sm text-pretty text-gray-700">
-              Lorem ipsum dolor sit, amet consectetur adipisicing elit. At velit illum provident a,
-              ipsa maiores deleniti consectetur nobis et eaque.
+              A step-by-step look at how I went from an empty folder to a fast, deployed portfolio
+              site in one weekend, mistakes included.
             </p>
           </div>
         </div>
@@ -81,7 +81,7 @@ export function CardsVariant1({
               </svg>
             </dt>
 
-            <dd className="text-xs text-gray-700">31/06/2025</dd>
+            <dd className="text-xs text-gray-700">14/06/2025</dd>
           </div>
 
           <div className="flex items-center gap-2">
