@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "name": "application-context-window-meter",
+  "title": "Context Window Meter",
+  "description": "A 200k token budget bar split into System, Tools, Files, Messages and Free with exact legend counts, segment tooltips, an amber low-space warning and a Compact history action.",
+  "category": "application/data-display",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "ai",
+    "tokens",
+    "context window",
+    "meter",
+    "usage"
+  ],
+  "useWhen": [
+    "Users of an agent or chat need to see what is filling the model context and how much room is left.",
+    "A specific category (attached files) should stand out while the rest stays neutral.",
+    "You offer an action such as compacting history and want to show its effect on the budget immediately."
+  ],
+  "avoidWhen": [
+    "You are showing plan quota or API usage over a billing period; use `usage-meter`.",
+    "The value is spend against a money budget; use `budget-progress-bar`.",
+    "The breakdown needs a time axis or many series; reach for `rich-tooltip-chart`."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The bar stays full width at any size; the legend is five columns from sm up and three columns at 390 px, and the footer status moves above the actions on narrow screens.",
+  "accessibility": [
+    "Each bar segment is focusable and shows the same tooltip on focus as on hover, and the legend repeats every exact count as text.",
+    "The low-space warning uses text (\"Low · 28k free\") plus color, and the compaction result is announced in a polite live region.",
+    "Files is the only accent color; other categories differ in lightness so the bar reads without hue discrimination."
+  ],
+  "compatibleWith": [
+    "application-usage-meter",
+    "application-budget-progress-bar",
+    "application-chat-bubbles"
+  ],
+  "variants": [
+    {
+      "id": "context-window-meter-1",
+      "title": "Context Window Meter",
+      "description": "200k context with System 4%, Tools 11%, Files 38% (accent), Messages 27% and Free 20%, an Attach error.log action and Compact history freeing 36k tokens.",
+      "source": {
+        "html": "../../../../public/examples/application/context-window-meter/1.html",
+        "tsx": "tsx/ContextWindowMeterVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "default",
+        "tooltip",
+        "low-space",
+        "compacted"
+      ],
+      "accessibility": [
+        "Every interaction in the preview updates real state, and ARIA attributes change together with the visible UI."
+      ]
+    },
+    {
+      "id": "context-window-meter-1-dark",
+      "title": "Context Window Meter (Dark)",
+      "description": "Context Window Meter on a gray-950 page with gray-900 surfaces and a blue-500 accent.",
+      "source": {
+        "html": "../../../../public/examples/application/context-window-meter/1-dark.html",
+        "tsx": "tsx/ContextWindowMeterVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "default",
+        "tooltip",
+        "low-space",
+        "compacted"
+      ],
+      "accessibility": [
+        "Text, status and accent colors are retuned for the dark surface (gray-100 / gray-400 text, 400-level status hues) to keep WCAG AA contrast."
+      ]
+    }
+  ]
+}
