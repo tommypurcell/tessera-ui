@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "platform": "ios",
+  "name": "ios-pop-out-cards",
+  "slug": "pop-out-cards",
+  "title": "Pop-out scroll cards",
+  "description": "Scrolling cards where each athlete grows as their card reaches the middle and breaks out over the card's top edge. SwiftUI remake of a popular web/X animation post.",
+  "type": "animation",
+  "category": "scroll",
+  "tier": "free",
+  "tags": [
+    "scroll",
+    "pop-out",
+    "visualEffect",
+    "mask",
+    "photos",
+    "remake"
+  ],
+  "useWhen": [
+    "Sports, fitness or people-focused feeds that need a strong hero moment on scroll.",
+    "Learning to clip a subject by its card and then let the head break out with a mask."
+  ],
+  "avoidWhen": [
+    "Without cut-out subject images: the effect needs transparent PNGs plus backgrounds.",
+    "Long feeds: every card runs its own effect."
+  ],
+  "accessibility": [
+    "The source has no accessibility labels and no Reduce Motion handling; add both before shipping.",
+    "Label each card with the sport and athlete.",
+    "Keep subjects inside their cards when Reduce Motion is on."
+  ],
+  "related": [
+    "scroll-reveal-grid",
+    "parallax-photo-strip"
+  ],
+  "requirements": {
+    "minIOS": "17.0",
+    "minIOSSource": "type-checked with swiftc at this deployment target and built with xcodebuild in the demo app (target 17.0) on 2026-12-24; run on the iOS 26.5 Simulator, not on iOS 17",
+    "projectTarget": "17.0",
+    "xcode": "26",
+    "frameworks": [
+      "SwiftUI"
+    ],
+    "packages": [],
+    "assets": [
+      "Image set \"pop_basketball\"",
+      "Image set \"pop_boxing\"",
+      "Image set \"pop_dance\"",
+      "Image set \"pop_run\"",
+      "Image set \"pop_tennis\"",
+      "Image set \"pop_volley\"",
+      "Image set \"venue_basketball\"",
+      "Image set \"venue_boxing\"",
+      "Image set \"venue_dance\"",
+      "Image set \"venue_run\"",
+      "Image set \"venue_tennis\"",
+      "Image set \"venue_volley\""
+    ],
+    "apis": [
+      "visualEffect",
+      "mask",
+      "ScrollView",
+      "TimelineView"
+    ]
+  },
+  "files": [
+    {
+      "path": "swift/PopOutScroll.swift",
+      "role": "component",
+      "language": "swift",
+      "lines": 139
+    },
+    {
+      "path": "swift/Reel.swift",
+      "role": "demo",
+      "language": "swift",
+      "lines": 107
+    }
+  ],
+  "integration": {
+    "kind": "drop-in",
+    "extract": [
+      "the card with its pop-out mask"
+    ],
+    "note": "Needs Reel.swift (included) for self-scrolling and FingerDot (hidden in the recording), plus 12 image sets: 6 transparent athlete cut-outs (pop_*) and 6 backgrounds (venue_*), not included. Launch with -reel 1 to make it scroll itself."
+  },
+  "preview": {
+    "video": "/ios/pop-out-cards.mp4",
+    "poster": "/ios/pop-out-cards.jpg",
+    "frame": "/ios/frame/iphone.png",
+    "width": 540,
+    "height": 1174,
+    "fps": 30,
+    "durationSeconds": 12.0,
+    "source": "Simulator recording (iPhone 17 Pro, iOS 26.5) of the SwiftAnimationsDemo app launched with -demo popout -reel 1 (it scrolls itself), scripted finger dot hidden; cut to a seamless loop"
+  },
+  "install": {
+    "paste": [
+      "Copy PopOutScroll.swift and Reel.swift into your Xcode target.",
+      "Add image sets named pop_basketball, pop_boxing, pop_dance, pop_run, pop_tennis, pop_volley, venue_basketball, venue_boxing, venue_dance, venue_run, venue_tennis, venue_volley to your asset catalog (not included; use your own images).",
+      "Show PopOutScroll() full screen; it fills the screen and sets its own background."
+    ],
+    "cli": {
+      "command": "npx tessera-ui add --swift pop-out-cards",
+      "status": "coming"
+    }
+  },
+  "source": {
+    "repo": "SwiftAnimationsDemo",
+    "path": "App/PopOutScroll.swift",
+    "license": "Owner's own code (license to confirm; recommended MIT like motion-lab)"
+  }
+}
