@@ -21,8 +21,9 @@ export type CandlestickChartVariant1DarkProps = Omit<HTMLAttributes<HTMLDivEleme
   errorContent?: ReactNode
 }
 
-// Candlestick chart: hover snaps a crosshair to the nearest session, dims the other candles, shows
-// open/high/low/close, change and volume, and the header price follows the hovered close.
+// Candlestick chart: the crosshair and tooltip follow the pointer with no easing; the session under
+// the pointer is highlighted, the tooltip shows its open/high/low/close, change and volume, and the
+// header price follows its close.
 function wireCandlestick(root: HTMLElement): () => void {
   const plot = root.querySelector<HTMLElement>('[data-plot]')
   const svg = plot?.querySelector('svg')
@@ -88,6 +89,9 @@ function wireCandlestick(root: HTMLElement): () => void {
   let frame = 0
   let hover = -1
   let pointerY = 0
+  let pointerX = 0
+  let tipWidth = 0
+  let tipHeight = 0
 
   const render = () => {
     frame = 0
@@ -116,13 +120,7 @@ function wireCandlestick(root: HTMLElement): () => void {
       month: 'short',
       day: 'numeric',
     })
-    vertical.style.transform = `translateX(${candle.x.toFixed(1)}px)`
     vertical.style.opacity = '1'
-    // The horizontal hair follows the pointer exactly, inside the price area only.
-    const scale = box.height / height
-    const y = Math.min(pointerY / scale, priceHeight)
-    horizontal.style.transform = `translateY(${y.toFixed(1)}px)`
-    horizontal.style.opacity = pointerY / scale <= priceHeight ? '1' : '0'
     if (fields.date) fields.date.textContent = day
     if (fields.open) fields.open.textContent = money(candle.open)
     if (fields.high) fields.high.textContent = money(candle.high)
@@ -138,15 +136,22 @@ function wireCandlestick(root: HTMLElement): () => void {
       change.textContent = `${sign}${Math.abs(percent).toFixed(1)}% (${day.replace(/^\w+, /, '')})`
       change.toggleAttribute('data-up', delta >= 0)
     }
-    const x = (candle.x * box.width) / width
-    const tipWidth = tooltip.offsetWidth
-    const tipHeight = tooltip.offsetHeight
-    const left = x + 16 + tipWidth > box.width ? x - 16 - tipWidth : x + 16
-    const top = Math.min(Math.max(pointerY - tipHeight / 2, 0), box.height - tipHeight)
-    tooltip.style.transitionProperty =
-      tooltip.style.opacity === '1' ? 'opacity, translate' : 'opacity'
-    tooltip.style.translate = `${left.toFixed(1)}px ${top.toFixed(1)}px`
+    tipWidth = tooltip.offsetWidth
+    tipHeight = tooltip.offsetHeight
+    place()
     tooltip.style.opacity = '1'
+  }
+  // Position only, written straight from the pointer event: no easing, no frame of lag.
+  const place = () => {
+    if (!box) return
+    const scale = box.height / height
+    const y = Math.min(pointerY / scale, priceHeight)
+    vertical.style.transform = `translateX(${((pointerX / box.width) * width).toFixed(2)}px)`
+    horizontal.style.transform = `translateY(${y.toFixed(2)}px)`
+    horizontal.style.opacity = pointerY / scale <= priceHeight ? '1' : '0'
+    const left = pointerX + 16 + tipWidth > box.width ? pointerX - 16 - tipWidth : pointerX + 16
+    const top = Math.min(Math.max(pointerY - tipHeight / 2, 0), box.height - tipHeight)
+    tooltip.style.translate = `${left.toFixed(1)}px ${top.toFixed(1)}px`
   }
   const schedule = () => {
     if (!frame) frame = requestAnimationFrame(render)
@@ -155,8 +160,12 @@ function wireCandlestick(root: HTMLElement): () => void {
     box ??= svg.getBoundingClientRect()
     const x = ((event.clientX - box.left) / box.width) * width
     pointerY = event.clientY - box.top
+    pointerX = Math.min(box.width, Math.max(0, event.clientX - box.left))
+    if (hover >= 0) place()
+    const last = hover
     hover = Math.min(candles.length - 1, Math.max(0, Math.floor(x / slot)))
-    schedule()
+    // Content only changes when the session under the pointer does.
+    if (hover !== last) schedule()
   }
   const onPointerLeave = () => {
     box = null
@@ -294,10 +303,10 @@ export function CandlestickChartVariant1Dark({
                 <rect data-volume="21" x="495.2" y="222.7" width="12.8" height="39.3" fill="#7f1d1d" className="transition-opacity duration-150 motion-reduce:transition-none" />
                 <rect data-volume="22" x="518.6" y="239.6" width="12.8" height="22.4" fill="#7f1d1d" className="transition-opacity duration-150 motion-reduce:transition-none" />
                 <rect data-volume="23" x="541.9" y="247.8" width="12.8" height="14.2" fill="#065f46" className="transition-opacity duration-150 motion-reduce:transition-none" />
-              <line data-crosshair-x x1="0" y1="0" x2="0" y2="262" stroke="#6b7280" strokeWidth="1" strokeDasharray="3 3" vectorEffect="non-scaling-stroke" className="pointer-events-none opacity-0 transition-[opacity,transform] duration-100 ease-out motion-reduce:transition-none" />
+              <line data-crosshair-x x1="0" y1="0" x2="0" y2="262" stroke="#6b7280" strokeWidth="1" strokeDasharray="3 3" vectorEffect="non-scaling-stroke" className="pointer-events-none opacity-0 transition-opacity duration-100 motion-reduce:transition-none" />
               <line data-crosshair-y x1="0" y1="0" x2="560" y2="0" stroke="#6b7280" strokeWidth="1" strokeDasharray="3 3" vectorEffect="non-scaling-stroke" className="pointer-events-none opacity-0" />
             </svg>
-              <div data-tooltip aria-hidden="true" className="pointer-events-none absolute top-0 left-0 z-10 w-44 rounded-lg border border-gray-700 bg-gray-800/95 px-3 py-2 text-xs opacity-0 shadow-lg backdrop-blur-sm transition-[opacity,translate] duration-150 ease-out motion-reduce:transition-none">
+              <div data-tooltip aria-hidden="true" className="pointer-events-none absolute top-0 left-0 z-10 w-44 rounded-lg border border-gray-700 bg-gray-800/95 px-3 py-2 text-xs opacity-0 shadow-lg backdrop-blur-sm transition-opacity duration-150 motion-reduce:transition-none">
                 <p data-tip="date" className="mb-1.5 font-medium text-gray-400">&nbsp;</p>
                 <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 tabular-nums">
                   <dt className="text-gray-400">Open</dt>

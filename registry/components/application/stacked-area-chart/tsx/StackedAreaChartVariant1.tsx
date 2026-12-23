@@ -21,8 +21,8 @@ export type StackedAreaChartVariant1Props = Omit<HTMLAttributes<HTMLDivElement>,
   errorContent?: ReactNode
 }
 
-// Stacked area chart: hover snaps a crosshair to the nearest month, shows every series' value and
-// emphasises the band under the pointer. Legend pills highlight a series on hover and toggle it
+// Stacked area chart: the crosshair and tooltip follow the pointer with no easing; the tooltip shows
+// the nearest month's value for every series and the band under the pointer is emphasised. Legend pills highlight a series on hover and toggle it
 // on click; the stack re-flows with a short tween.
 function wireStackedArea(root: HTMLElement): () => void {
   const plot = root.querySelector<HTMLElement>('[data-plot]')
@@ -77,6 +77,9 @@ function wireStackedArea(root: HTMLElement): () => void {
   let hoverSeries = -1
   let legendSeries = -1
   let pointerY = 0
+  let pointerX = 0
+  let tipWidth = 0
+  let tipHeight = 0
 
   const stackFor = () => {
     const base = new Array(count).fill(height)
@@ -135,7 +138,6 @@ function wireStackedArea(root: HTMLElement): () => void {
       crosshair.style.opacity = '0'
       return
     }
-    crosshair.style.transform = `translateX(${(hoverIndex * step).toFixed(2)}px)`
     crosshair.style.opacity = '1'
     if (title) title.textContent = `${months[hoverIndex] ?? ''} 2026`
     rows.forEach((row) => {
@@ -146,16 +148,18 @@ function wireStackedArea(root: HTMLElement): () => void {
       const value = row.querySelector('[data-value]')
       if (value) value.textContent = values[series][hoverIndex].toLocaleString('en-US')
     })
-    const x = (hoverIndex * step * box.width) / width
-    const tipWidth = tooltip.offsetWidth
-    const tipHeight = tooltip.offsetHeight
-    const left = x + 14 + tipWidth > box.width ? x - 14 - tipWidth : x + 14
-    const top = Math.min(Math.max(pointerY - tipHeight / 2, -8), box.height - tipHeight + 8)
-    const wasHidden = tooltip.style.opacity !== '1'
-    // Glide between months, but appear in place the first time.
-    tooltip.style.transitionProperty = wasHidden ? 'opacity' : 'opacity, translate'
-    tooltip.style.translate = `${left.toFixed(1)}px ${top.toFixed(1)}px`
+    tipWidth = tooltip.offsetWidth
+    tipHeight = tooltip.offsetHeight
+    place()
     tooltip.style.opacity = '1'
+  }
+  // Position only, written straight from the pointer event: no easing, no frame of lag.
+  const place = () => {
+    if (!box) return
+    crosshair.style.transform = `translateX(${((pointerX / box.width) * width).toFixed(2)}px)`
+    const left = pointerX + 14 + tipWidth > box.width ? pointerX - 14 - tipWidth : pointerX + 14
+    const top = Math.min(Math.max(pointerY - tipHeight / 2, -8), box.height - tipHeight + 8)
+    tooltip.style.translate = `${left.toFixed(1)}px ${top.toFixed(1)}px`
   }
   const schedule = () => {
     if (!frame) frame = requestAnimationFrame(render)
@@ -166,13 +170,18 @@ function wireStackedArea(root: HTMLElement): () => void {
     const x = ((event.clientX - box.left) / box.width) * width
     const y = ((event.clientY - box.top) / box.height) * height
     pointerY = event.clientY - box.top
+    pointerX = Math.min(box.width, Math.max(0, event.clientX - box.left))
+    if (hoverIndex >= 0) place()
+    const lastIndex = hoverIndex
+    const lastSeries = hoverSeries
     hoverIndex = Math.min(count - 1, Math.max(0, Math.round(x / step)))
     hoverSeries = -1
     for (let series = shown.length - 1; series >= 0; series -= 1) {
       const base = series === 0 ? height : shown[series - 1][hoverIndex]
       if (visible[series] && y >= shown[series][hoverIndex] && y <= base) hoverSeries = series
     }
-    schedule()
+    // Content only changes when the nearest month or the hovered band does.
+    if (hoverIndex !== lastIndex || hoverSeries !== lastSeries) schedule()
   }
   const onPointerLeave = () => {
     box = null
@@ -266,9 +275,9 @@ export function StackedAreaChartVariant1({
                 <path data-line data-series="0" d="M0.0,152.7 L43.6,137.5 L87.3,120.5 L130.9,137.5 L174.5,124.2 L218.2,145.1 L261.8,133.7 L305.5,150.8 L349.1,114.8 L392.7,133.7 L436.4,114.8 L480.0,131.8" fill="none" stroke="#1d4ed8" strokeWidth="1.5" className="transition-opacity duration-150 motion-reduce:transition-none" />
                 <path data-line data-series="1" d="M0.0,114.8 L43.6,78.8 L87.3,61.7 L130.9,95.8 L174.5,95.8 L218.2,116.7 L261.8,84.5 L305.5,88.3 L349.1,61.7 L392.7,101.5 L436.4,78.8 L480.0,90.2" fill="none" stroke="#3b82f6" strokeWidth="1.5" className="transition-opacity duration-150 motion-reduce:transition-none" />
                 <path data-line data-series="2" d="M0.0,82.6 L43.6,58.0 L87.3,18.2 L130.9,52.3 L174.5,50.4 L218.2,95.8 L261.8,46.6 L305.5,40.9 L349.1,37.1 L392.7,61.7 L436.4,59.8 L480.0,63.6" fill="none" stroke="#93c5fd" strokeWidth="1.5" className="transition-opacity duration-150 motion-reduce:transition-none" />
-              <line data-crosshair x1="0" y1="0" x2="0" y2="200" stroke="#6b7280" strokeWidth="1" vectorEffect="non-scaling-stroke" className="opacity-0 transition-[opacity,transform] duration-150 ease-out motion-reduce:transition-none" />
+              <line data-crosshair x1="0" y1="0" x2="0" y2="200" stroke="#6b7280" strokeWidth="1" vectorEffect="non-scaling-stroke" className="opacity-0 transition-opacity duration-150 motion-reduce:transition-none" />
             </svg>
-              <div data-tooltip aria-hidden="true" className="pointer-events-none absolute top-0 left-0 z-10 w-40 rounded-lg border border-gray-200 bg-white/95 px-3 py-2 text-xs opacity-0 shadow-lg backdrop-blur-sm transition-[opacity,translate] duration-150 ease-out motion-reduce:transition-none">
+              <div data-tooltip aria-hidden="true" className="pointer-events-none absolute top-0 left-0 z-10 w-40 rounded-lg border border-gray-200 bg-white/95 px-3 py-2 text-xs opacity-0 shadow-lg backdrop-blur-sm transition-opacity duration-150 motion-reduce:transition-none">
                 <p data-tooltip-title className="mb-1.5 font-medium text-gray-500">Jan 2026</p>
                 <div className="space-y-1">
                 <div data-row="2" className="flex items-center gap-2 transition-colors duration-150 text-gray-700 data-dim:text-gray-400 data-active:font-semibold data-active:text-gray-900">
