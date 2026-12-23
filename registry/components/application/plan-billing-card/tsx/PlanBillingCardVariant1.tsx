@@ -42,7 +42,7 @@ export function PlanBillingCard({
             <span className="text-sm text-gray-500">&middot; {price}</span>
           </div>
         </div>
-        <span className="rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-medium text-indigo-700">{status}</span>
+        <span className="rounded-full bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-700">{status}</span>
       </div>
 
       <div className="mt-4">
@@ -53,7 +53,7 @@ export function PlanBillingCard({
           </span>
         </div>
         <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-gray-100">
-          <div className="h-full rounded-full bg-indigo-600" style={{ width: `${percent}%` }} />
+          <div className="h-full rounded-full bg-blue-600" style={{ width: `${percent}%` }} />
         </div>
       </div>
 
@@ -65,7 +65,7 @@ export function PlanBillingCard({
         <button type="button" onClick={onManage} className="flex-1 rounded-md border border-gray-300 px-3 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50">
           Manage plan
         </button>
-        <button type="button" onClick={onUpgrade} className="flex-1 rounded-md bg-indigo-600 px-3 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-500">
+        <button type="button" onClick={onUpgrade} className="flex-1 rounded-md bg-blue-600 px-3 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-500">
           Upgrade
         </button>
       </div>
