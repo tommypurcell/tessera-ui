@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "name": "application-billing-overview",
+  "title": "Billing Overview",
+  "description": "A four-cell billing settings block: current plan with an inline plan switcher, payment method with an inline card form, usage meters, and the last three invoices.",
+  "category": "application/data-display",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "billing",
+    "settings",
+    "subscription",
+    "invoices",
+    "usage"
+  ],
+  "useWhen": [
+    "Building the main Billing page of a B2B settings area where plan, card, usage and invoices should be visible at once.",
+    "Admins need to change plan or update the card in place without leaving the page or opening a modal.",
+    "You want one compact block that summarises the account and links out to deeper billing screens."
+  ],
+  "avoidWhen": [
+    "You only need a full invoice history with filters and pagination; use `application-invoice-table` instead.",
+    "The page is a dedicated plan picker for new customers; use `application-pricing-calculator` or `application-subscription-tier-toggle`.",
+    "You only need a single quota bar; use `application-usage-meter` on its own."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "Two-by-two grid of cells from the sm breakpoint; below it the cells stack in a single column with hairline dividers, and the card-number field shrinks while the Save button keeps its width.",
+  "accessibility": [
+    "Change plan and Update are disclosure buttons with aria-expanded kept in sync; the plan choice is a role=\"radiogroup\" with aria-checked and arrow-key movement.",
+    "Usage bars are role=\"meter\" with aria-valuenow, aria-valuemax and a readable aria-valuetext.",
+    "Download buttons carry the invoice id in aria-label, and card updates or downloads are announced through a polite live region."
+  ],
+  "compatibleWith": [
+    "application-invoice-table",
+    "application-usage-meter",
+    "application-payment-method",
+    "application-plan-billing-card"
+  ],
+  "variants": [
+    {
+      "id": "billing-overview-1",
+      "title": "Billing Overview",
+      "description": "Light billing block: Team plan at $48/seat for 12 seats, Visa ending 4242, API and storage meters, and three paid invoices.",
+      "source": {
+        "html": "../../../../public/examples/application/billing-overview/1.html",
+        "tsx": "tsx/BillingOverviewVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "default",
+        "plan-switcher-open",
+        "card-form-open",
+        "downloaded"
+      ],
+      "accessibility": [
+        "Choosing Starter, Team or Business updates the plan name, price line, monthly total and the difference against the current plan together."
+      ]
+    },
+    {
+      "id": "billing-overview-1-dark",
+      "title": "Billing Overview (Dark)",
+      "description": "Billing Overview on a gray-950 page with gray-900 surfaces, gray-800 hairlines and a blue-500 accent.",
+      "source": {
+        "html": "../../../../public/examples/application/billing-overview/1-dark.html",
+        "tsx": "tsx/BillingOverviewVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "default",
+        "plan-switcher-open",
+        "card-form-open",
+        "downloaded"
+      ],
+      "accessibility": [
+        "Text, status colours and the accent are retuned for the dark surface (gray-100/gray-400 text, green-400/red-400 status) to keep WCAG AA contrast."
+      ]
+    }
+  ]
+}
