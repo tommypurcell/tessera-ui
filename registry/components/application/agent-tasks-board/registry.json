@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "name": "application-agent-tasks-board",
+  "title": "Agent Tasks Board",
+  "description": "A four-column Queued, Running, Review, Merged kanban for agent jobs with repo/branch, agent avatar, live elapsed time, PR chips and a Promote action that slides cards forward.",
+  "category": "application/developer-tools",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "agent",
+    "kanban",
+    "board",
+    "pull request",
+    "jobs"
+  ],
+  "useWhen": [
+    "Several coding agents run jobs in parallel and the team needs a status overview by stage.",
+    "Each job maps to a repo branch and, later, a pull request worth linking from the card.",
+    "Users need a quick manual way to advance a job (start, send to review, mark merged)."
+  ],
+  "avoidWhen": [
+    "You are building a general human task board with assignees and due dates; use `kanban-column` or `board-swimlane`.",
+    "Only one job runs at a time; a single `build-status-row` reads faster than a board.",
+    "Cards must be freely dragged between any columns; this board only promotes forward, so extend `kanban-column` with drag and drop."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "Four equal columns from sm up; at 390 px the columns become an edge-to-edge horizontal scroller with snap points and the Promote button is always visible instead of on hover.",
+  "accessibility": [
+    "Promote is a real button that appears on hover and on keyboard focus, and focus follows the moved card.",
+    "Each column count has an accessible label, and every move is announced in a polite live region.",
+    "Agent avatars carry aria-label with the agent name, so initials are never the only identifier."
+  ],
+  "compatibleWith": [
+    "application-kanban-column",
+    "application-board-swimlane",
+    "application-build-status-row"
+  ],
+  "variants": [
+    {
+      "id": "agent-tasks-board-1",
+      "title": "Agent Tasks Board",
+      "description": "Seven agent jobs across Queued, Running, Review and Merged with ticking elapsed times, #479/#481 PR chips and a hover Promote button.",
+      "source": {
+        "html": "../../../../public/examples/application/agent-tasks-board/1.html",
+        "tsx": "tsx/AgentTasksBoardVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "queued",
+        "running",
+        "review",
+        "merged"
+      ],
+      "accessibility": [
+        "Every interaction in the preview updates real state, and ARIA attributes change together with the visible UI."
+      ]
+    },
+    {
+      "id": "agent-tasks-board-1-dark",
+      "title": "Agent Tasks Board (Dark)",
+      "description": "Agent Tasks Board on a gray-950 page with gray-900 surfaces and a blue-500 accent.",
+      "source": {
+        "html": "../../../../public/examples/application/agent-tasks-board/1-dark.html",
+        "tsx": "tsx/AgentTasksBoardVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "queued",
+        "running",
+        "review",
+        "merged"
+      ],
+      "accessibility": [
+        "Text, status and accent colors are retuned for the dark surface (gray-100 / gray-400 text, 400-level status hues) to keep WCAG AA contrast."
+      ]
+    }
+  ]
+}
