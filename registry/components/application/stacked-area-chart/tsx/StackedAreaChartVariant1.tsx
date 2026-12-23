@@ -157,7 +157,7 @@ function wireStackedArea(root: HTMLElement): () => void {
   const place = () => {
     if (!box) return
     crosshair.style.transform = `translateX(${((pointerX / box.width) * width).toFixed(2)}px)`
-    const left = pointerX + 14 + tipWidth > box.width ? pointerX - 14 - tipWidth : pointerX + 14
+    const left = pointerX + 14 + tipWidth > box.width ? Math.max(-8, pointerX - 14 - tipWidth) : pointerX + 14
     const top = Math.min(Math.max(pointerY - tipHeight / 2, -8), box.height - tipHeight + 8)
     tooltip.style.translate = `${left.toFixed(1)}px ${top.toFixed(1)}px`
   }

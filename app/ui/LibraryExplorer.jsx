@@ -7,7 +7,7 @@ import { useState } from 'react'
 import ComponentCard from './ComponentCard'
 import CountTabs from './CountTabs'
 
-// Homepage "Explore the library": a curated Featured tab, then one tab per
+// Homepage "Browse the library": a curated Featured tab, then one tab per
 // collection. Each tab shows up to nine cards.
 export default function LibraryExplorer({ tabs }) {
   const [activeId, setActiveId] = useState(tabs[0].id)
@@ -17,7 +17,7 @@ export default function LibraryExplorer({ tabs }) {
     <section className="mx-auto max-w-7xl px-4 py-20">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h2 className="text-3xl font-normal tracking-[-0.045em] text-gray-950 md:text-[2.5rem] md:leading-[1.1]">
-          Explore the library
+          Browse the library
         </h2>
         <Link
           href={active.href}

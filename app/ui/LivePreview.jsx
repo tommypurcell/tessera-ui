@@ -26,8 +26,9 @@ function useIsDark() {
 
 // Renders a component's live, interactive example inside a card at natural
 // scale, centred on the card surface, and shrinks it only when it would not fit. Shows the
-// screenshot until the example has loaded and been measured.
-export default function LivePreview({ example, thumbnails, title }) {
+// screenshot until the example has loaded and been measured. `trim` drops the
+// example page's own body padding, for small tiles where every pixel counts.
+export default function LivePreview({ example, thumbnails, title, trim = false }) {
   const dark = useIsDark()
   const boxReference = useRef(null)
   const frameReference = useRef(null)
@@ -56,7 +57,7 @@ export default function LivePreview({ example, thumbnails, title }) {
       if (!doc.getElementById('card-preview-style')) {
         const style = doc.createElement('style')
         style.id = 'card-preview-style'
-        style.textContent = `:root{color-scheme:${dark ? 'dark' : 'normal'}!important}html,body{background:transparent!important;overflow:hidden!important;overscroll-behavior:none}body{min-height:0!important;height:auto!important}`
+        style.textContent = `:root{color-scheme:${dark ? 'dark' : 'normal'}!important}html,body{background:transparent!important;overflow:hidden!important;overscroll-behavior:none}body{min-height:0!important;height:auto!important${trim ? ';padding:0!important' : ''}}`
         doc.head.append(style)
         // The frame never scrolls, so hand wheel scrolling to the page.
         doc.addEventListener(
@@ -99,6 +100,10 @@ export default function LivePreview({ example, thumbnails, title }) {
         height = natural.height
         x = (cardWidth - layoutWidth * scale) / 2
         y = (cardHeight - height * scale) / 2
+        // Run the frame to the card's bottom edge, so content that grows
+        // after the fit (a toggle revealing a line, an opened menu) has
+        // room instead of being cut off at its first-measured height.
+        height = Math.max(height, (cardHeight - y) / scale)
       }
       frame.style.width = `${layoutWidth}px`
       frame.style.height = `${height}px`
@@ -134,7 +139,7 @@ export default function LivePreview({ example, thumbnails, title }) {
       cancelAnimationFrame(frameRequest)
       clearTimeout(settleTimer)
     }
-  }, [src, dark, example.width])
+  }, [src, dark, example.width, trim])
 
   return (
     <div ref={boxReference} className="absolute inset-0 overflow-hidden">

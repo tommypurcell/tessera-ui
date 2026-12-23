@@ -3,7 +3,7 @@ import { ArrowUpRight } from 'lucide-react'
 
 import LivePreview from './LivePreview'
 
-const surface =
+export const cardSurface =
   'overflow-hidden rounded-[20px] border border-[#ebebed] bg-white transition-[border-color,transform] duration-150 dark:border-[#27272a] dark:bg-[#161618]'
 
 function Footer({ component }) {
@@ -34,7 +34,7 @@ export default function ComponentCard({ component, live = false }) {
   if (live && component.example) {
     return (
       <li>
-        <div className={`${surface} hover:border-[#d4d4d8] dark:hover:border-[#3f3f46]`}>
+        <div className={`${cardSurface} hover:border-[#d4d4d8] dark:hover:border-[#3f3f46]`}>
           <div className="relative aspect-[16/10]">
             <LivePreview example={component.example} thumbnails={component.thumbnails} title={component.title} />
           </div>
@@ -48,7 +48,7 @@ export default function ComponentCard({ component, live = false }) {
 
   return (
     <li>
-      <Link href={href} className={`group block ${surface} hover:-translate-y-0.5 hover:border-[#d4d4d8] dark:hover:border-[#3f3f46]`}>
+      <Link href={href} className={`group block ${cardSurface} hover:-translate-y-0.5 hover:border-[#d4d4d8] dark:hover:border-[#3f3f46]`}>
         <div className="relative aspect-[16/10]">
           {light && <img src={light} alt="" loading="lazy" className={`${imageClass} ${dark ? 'dark:hidden' : ''}`} />}
           {dark && <img src={dark} alt="" loading="lazy" className={`${imageClass} ${light ? 'hidden dark:block' : ''}`} />}

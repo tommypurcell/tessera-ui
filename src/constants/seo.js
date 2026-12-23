@@ -2,8 +2,8 @@ export const SITE_DESCRIPTION = 'Free Open Source Tailwind CSS Components'
 export const SITE_TITLE = 'Tessera UI'
 
 export const SEO_DESCRIPTION_SITE =
-  'Free, open-source Tailwind CSS components for modern web development. Copy-paste ready components to build beautiful, responsive websites faster.'
-export const SEO_TITLE_SITE = 'Free Tailwind CSS Components'
+  'Free, MIT-licensed Tailwind CSS components. Each one ships when-to-use rules, typed props and accessibility notes your coding agent can read, plus HTML, JSX and TSX source you add with one command.'
+export const SEO_TITLE_SITE = 'Tailwind components your coding agent knows when to use'
 
 export const SEO_DESCRIPTION_APPLICATION_COMPONENTS =
   'Free Tailwind CSS components for dashboards, CMS, and eCommerce platforms. Build accessible, responsive admin panels and web applications quickly.'

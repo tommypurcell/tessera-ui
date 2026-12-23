@@ -2,26 +2,16 @@ import Link from 'next/link'
 import { Plus } from 'lucide-react'
 
 import { collectionTitles, getCollection, getCollectionNames } from '../src/lib/content'
-import { featuredComponents, hiddenFromHomepage, orderForBrowsing, toCardData } from '../src/lib/featured'
+import { featuredComponents, heroMosaic, hiddenFromHomepage, orderForBrowsing, toCardData } from '../src/lib/featured'
 import { SEO_DESCRIPTION_SITE, SEO_TITLE_SITE } from '../src/constants/seo'
 import CopyCommand from './ui/CopyCommand'
 import LibraryExplorer from './ui/LibraryExplorer'
+import MosaicHero from './ui/MosaicHero'
 
-export const metadata = { title: SEO_TITLE_SITE, description: SEO_DESCRIPTION_SITE }
-
-// Light card with a soft violet glow, the same in light and dark mode.
-function HeroCard({ children, compact }) {
-  return (
-    <div
-      className={`theme-fixed relative mx-auto max-w-[96rem] overflow-hidden rounded-[2rem] bg-[#f7f8fb] px-6 text-center ${compact ? 'py-20' : 'py-24 md:py-36'}`}
-    >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 -bottom-40 mx-auto h-72 max-w-5xl rounded-[100%] bg-[radial-gradient(closest-side,rgba(124,92,255,0.45),rgba(96,140,255,0.25),transparent)] blur-2xl"
-      />
-      <div className="relative">{children}</div>
-    </div>
-  )
+export const metadata = {
+  title: { absolute: `${SEO_TITLE_SITE} | Tessera UI` },
+  description: SEO_DESCRIPTION_SITE,
+  openGraph: { title: `${SEO_TITLE_SITE} | Tessera UI`, description: SEO_DESCRIPTION_SITE },
 }
 
 const questions = [
@@ -79,7 +69,24 @@ export default function HomePage() {
   }))
   const total = collections.reduce((sum, { items }) => sum + items.length, 0)
   const byPath = new Map(collections.flatMap(({ items }) => items.map((item) => [`${item.category}/${item.slug}`, item])))
-  const featured = featuredComponents.map((path) => byPath.get(path)).filter(Boolean)
+  // The hero already shows the mosaic picks, so the Featured tab leads with the rest.
+  const inMosaic = new Set(heroMosaic.flat().map(({ path }) => path))
+  const featured = [...featuredComponents]
+    .sort((a, b) => Number(inMosaic.has(a)) - Number(inMosaic.has(b)))
+    .map((path) => byPath.get(path))
+    .filter(Boolean)
+  const mosaic = heroMosaic.map((column) =>
+    column
+      .map(({ path, height, width, mobile }) => {
+        const item = byPath.get(path)
+        if (!item) {
+          return null
+        }
+        const card = toCardData(item)
+        return { ...card, height, mobile, example: card.example && { ...card.example, width } }
+      })
+      .filter((tile) => tile?.example),
+  )
   const tabs = [
     { id: 'featured', label: 'Featured', count: featured.length, href: '/components', linkLabel: 'All components', live: true, components: featured.map(toCardData) },
     ...collections.map(({ category, title, items }) => ({
@@ -97,31 +104,7 @@ export default function HomePage() {
 
   return (
     <main id="main-content">
-      <section className="px-4 pt-4">
-        <HeroCard>
-          <h1 className="mx-auto max-w-4xl text-[2.75rem] leading-[1.05] font-normal tracking-[-0.055em] text-balance text-[#111113] md:text-7xl">
-            The UI library your coding agents can build with
-          </h1>
-          <p className="mx-auto mt-6 max-w-xl text-lg leading-8 text-[#5f6368]">
-            {total} Tailwind CSS components with metadata agents can read. Add them with the CLI, or copy the code.
-          </p>
-          <div className="mt-9 flex flex-wrap justify-center gap-3">
-            <Link
-              href="/components"
-              className="inline-flex items-center rounded-xl bg-[#111113] px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-[#2a2a2d]"
-            >
-              Explore components
-            </Link>
-            <Link
-              href="/example-sites"
-              className="inline-flex items-center rounded-xl border border-[#e3e4e8] bg-white px-5 py-2.5 text-sm font-medium text-[#111113] shadow-sm transition-colors hover:bg-[#f3f4f6]"
-            >
-              See example websites
-            </Link>
-          </div>
-          <p className="mt-6 text-sm text-[#80868b]">Free and open source · MIT licensed</p>
-        </HeroCard>
-      </section>
+      <MosaicHero total={total} columns={mosaic} />
 
       <LibraryExplorer tabs={tabs} />
 
@@ -157,7 +140,7 @@ export default function HomePage() {
       </section>
       <section className="mx-auto grid max-w-7xl grid-cols-1 gap-10 border-t border-gray-200 px-4 py-20 md:grid-cols-[1fr_1.4fr]">
         <div>
-          <h2 className="text-2xl font-medium tracking-tight text-gray-950">Good questions</h2>
+          <h2 className="text-2xl font-medium tracking-tight text-gray-950">Common questions</h2>
           <p className="mt-2 text-sm text-gray-500">Installing, AI tools, dark mode and licensing</p>
           <Link
             href="/blog/faqs"
@@ -179,16 +162,16 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="px-4 pb-8">
-        <HeroCard compact>
-          <h2 className="text-3xl font-normal tracking-[-0.04em] text-[#111113] md:text-5xl">Start with one component</h2>
-          <p className="mx-auto mt-4 max-w-md text-base leading-7 text-[#5f6368]">
-            Try it on its page, then add it to your project with one command.
-          </p>
-          <div className="mt-7 flex justify-center">
-            <CopyCommand command="npx tessera-ui@latest init" />
+      <section className="mx-auto max-w-7xl px-4 pb-20">
+        <div className="flex flex-col items-start justify-between gap-6 rounded-[20px] border border-gray-200 bg-gray-50 px-6 py-10 md:flex-row md:items-center md:px-10">
+          <div>
+            <h2 className="text-2xl font-medium tracking-tight text-gray-950 md:text-3xl">Add your first component</h2>
+            <p className="mt-2 max-w-md text-base leading-7 text-gray-600">
+              Try it on its page, then add it to your project with one command.
+            </p>
           </div>
-        </HeroCard>
+          <CopyCommand command="npx tessera-ui@latest init" className="max-sm:w-full" />
+        </div>
       </section>
     </main>
   )
