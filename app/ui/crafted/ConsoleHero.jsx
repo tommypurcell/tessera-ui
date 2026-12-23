@@ -63,7 +63,8 @@ export default function ConsoleHero({ facts, cells, groups, scenes, tiles }) {
         const cardBox = card.getBoundingClientRect()
         const endX = cardBox.left - mapBox.left + cardBox.width * 0.5
         const endY = cardBox.bottom - mapBox.top
-        const midY = y - (y - endY) * 0.5
+        // Run the horizontal leg just above the index ruler, clear of its labels.
+        const midY = map.getBoundingClientRect().top - mapBox.top - 34
         wirePath.setAttribute('d', `M${x} ${y - box.height / 2 - 6} V${midY} H${endX} V${endY + 2}`)
         const length = wirePath.getTotalLength()
         wirePath.style.strokeDasharray = `${length}`
