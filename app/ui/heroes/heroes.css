@@ -1,0 +1,651 @@
+/* Hero prototypes (/hero-a, /hero-b, /hero-c). Plain CSS so each motion is
+   easy to read: one large slow motion per hero, everything else is short. */
+
+:root {
+  --hero-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --hero-blue: #2563eb;
+}
+
+/* ---------- Shared entrance: words rise once, 30ms apart ---------- */
+@keyframes hero-word-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+.hero-word {
+  display: inline-block;
+  animation: hero-word-in 520ms var(--hero-ease) both;
+  animation-delay: calc(var(--word-index, 0) * 30ms);
+}
+@keyframes hero-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hero-rise {
+  animation: hero-rise-in 600ms var(--hero-ease) both;
+  animation-delay: var(--rise-delay, 0ms);
+}
+
+/* =================== A: Component field =================== */
+.field-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #f7f7f8;
+}
+.dark .field-hero {
+  background: #0c0c0d;
+}
+
+/* The stage keeps a fixed design size (1440 x 840) and scales to the
+   viewport, so tile positions never reflow and nothing shifts on load. */
+.field-stage {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.field-layer {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+.field-drift {
+  position: absolute;
+  inset: 0;
+}
+
+/* The one large slow motion: each depth layer drifts on its own long loop,
+   the far layer slowest, so the field reads as depth, not as a slideshow. */
+@keyframes field-drift-far {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-14px, 10px, 0) scale(1.025);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+@keyframes field-drift-mid {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -12px, 0) scale(1.035);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+@keyframes field-drift-near {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-22px, -16px, 0) scale(1.045);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+.field-drift[data-depth='0'] {
+  animation: field-drift-far 38s ease-in-out infinite;
+}
+.field-drift[data-depth='1'] {
+  animation: field-drift-mid 30s ease-in-out infinite;
+}
+.field-drift[data-depth='2'] {
+  animation: field-drift-near 24s ease-in-out infinite;
+}
+
+.field-tile {
+  position: absolute;
+  translate: -50% -50%;
+  border-radius: 18px;
+  border: 1px solid #e7e7ea;
+  background: #fff;
+  overflow: hidden;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.04),
+    0 12px 32px -12px rgb(0 0 0 / 0.12);
+  transition:
+    transform 420ms var(--hero-ease),
+    filter 420ms var(--hero-ease),
+    opacity 420ms var(--hero-ease),
+    box-shadow 420ms var(--hero-ease),
+    border-color 200ms;
+  animation: field-tile-in 900ms var(--hero-ease) backwards;
+  animation-delay: calc(120ms + var(--tile-index, 0) * 45ms);
+}
+.dark .field-tile {
+  border-color: #232326;
+  background: #141416;
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.03) inset,
+    0 18px 40px -16px rgb(0 0 0 / 0.7);
+}
+@keyframes field-tile-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.field-tile[data-depth='0'] {
+  opacity: 0.5;
+  filter: blur(2.5px) saturate(0.7);
+  transform: scale(0.94);
+}
+.field-tile[data-depth='1'] {
+  opacity: 0.82;
+  filter: blur(0.6px);
+  transform: scale(0.97);
+}
+.field-tile[data-depth='2'] {
+  opacity: 1;
+}
+.dark .field-tile[data-depth='0'] {
+  opacity: 0.38;
+}
+.dark .field-tile[data-depth='1'] {
+  opacity: 0.7;
+}
+
+/* The tile nearest the pointer comes forward, sharpens and takes input. */
+.field-tile[data-near] {
+  opacity: 1;
+  filter: none;
+  transform: scale(1.06);
+  z-index: 5;
+  pointer-events: auto;
+  border-color: #d4d4d8;
+  box-shadow:
+    0 2px 4px rgb(0 0 0 / 0.05),
+    0 30px 60px -20px rgb(15 23 42 / 0.28);
+}
+.dark .field-tile[data-near] {
+  border-color: #3a3a3f;
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.05) inset,
+    0 34px 70px -18px rgb(0 0 0 / 0.9),
+    0 0 0 1px rgb(96 165 250 / 0.12);
+}
+
+/* Soft light the headline sits on: hides the field behind the copy. */
+.field-light {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1100px;
+  height: 760px;
+  translate: -50% -50%;
+  pointer-events: none;
+  background: radial-gradient(
+    closest-side,
+    rgb(255 255 255 / 1) 0%,
+    rgb(255 255 255 / 0.96) 42%,
+    rgb(255 255 255 / 0.7) 62%,
+    rgb(255 255 255 / 0) 100%
+  );
+}
+.field-light::after {
+  content: '';
+  position: absolute;
+  inset: 18% 22%;
+  background: radial-gradient(closest-side, rgb(37 99 235 / 0.09), transparent);
+  filter: blur(20px);
+  animation: field-glow 9s ease-in-out infinite;
+}
+.dark .field-light {
+  background: radial-gradient(
+    closest-side,
+    rgb(12 12 13 / 1) 0%,
+    rgb(12 12 13 / 0.95) 45%,
+    rgb(12 12 13 / 0.6) 66%,
+    rgb(12 12 13 / 0) 100%
+  );
+}
+.dark .field-light::after {
+  background: radial-gradient(
+    closest-side,
+    rgb(59 130 246 / 0.16),
+    rgb(255 255 255 / 0.025) 60%,
+    transparent
+  );
+}
+@keyframes field-glow {
+  0%,
+  100% {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+/* Phone: a strip of tiles under the copy drifts slowly side to side. */
+.field-strip {
+  position: relative;
+  height: 330px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.field-strip-track {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 760px;
+  animation: field-strip 26s ease-in-out infinite alternate;
+}
+@keyframes field-strip {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-760px + 100vw));
+  }
+}
+.field-strip .field-tile {
+  animation: field-tile-in 900ms var(--hero-ease) backwards;
+  animation-delay: calc(200ms + var(--tile-index, 0) * 60ms);
+  pointer-events: auto;
+}
+
+/* =================== B: Agent builds it =================== */
+.agent-panel-wrap {
+  position: relative;
+  isolation: isolate;
+}
+/* The large slow motion: a soft light turns slowly behind the panel. */
+.agent-aura {
+  position: absolute;
+  inset: -12% -8%;
+  z-index: -1;
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--aura-angle, 0deg) at 50% 50%,
+    rgb(37 99 235 / 0),
+    rgb(37 99 235 / 0.22),
+    rgb(148 163 184 / 0.12),
+    rgb(37 99 235 / 0) 60%,
+    rgb(37 99 235 / 0.16),
+    rgb(37 99 235 / 0)
+  );
+  filter: blur(60px);
+  opacity: 0.7;
+  animation: agent-aura 16s linear infinite;
+}
+.dark .agent-aura {
+  opacity: 0.9;
+}
+@property --aura-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes agent-aura {
+  to {
+    --aura-angle: 360deg;
+  }
+}
+
+.agent-panel {
+  border-radius: 22px;
+  border: 1px solid #e4e4e7;
+  background: rgb(255 255 255 / 0.92);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.04),
+    0 40px 80px -32px rgb(15 23 42 / 0.25);
+}
+.dark .agent-panel {
+  border-color: #26262a;
+  background: rgb(18 18 20 / 0.94);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.04) inset,
+    0 40px 90px -30px rgb(0 0 0 / 0.9);
+}
+
+/* Script steps: reserved space, shown only with opacity + transform, so the
+   loop never moves the layout. */
+.agent-step {
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 260ms var(--hero-ease),
+    transform 260ms var(--hero-ease);
+}
+.agent-step[data-on] {
+  opacity: 1;
+  transform: none;
+}
+.agent-caret {
+  display: inline-block;
+  width: 7px;
+  height: 1.05em;
+  margin-left: 1px;
+  vertical-align: -0.15em;
+  background: currentColor;
+  animation: agent-caret 1s steps(1) infinite;
+}
+@keyframes agent-caret {
+  50% {
+    opacity: 0;
+  }
+}
+.agent-row {
+  transition:
+    background-color 220ms,
+    border-color 220ms,
+    opacity 260ms var(--hero-ease),
+    transform 260ms var(--hero-ease);
+}
+.agent-row[data-picked] {
+  background: rgb(37 99 235 / 0.08);
+  border-color: rgb(37 99 235 / 0.35);
+}
+.dark .agent-row[data-picked] {
+  background: rgb(59 130 246 / 0.12);
+  border-color: rgb(96 165 250 / 0.35);
+}
+.agent-row[data-dim] {
+  opacity: 0.45;
+}
+
+.agent-stage {
+  position: relative;
+  overflow: hidden;
+}
+.agent-ghost {
+  transition: opacity 400ms;
+}
+.agent-ghost[data-on] {
+  opacity: 0;
+}
+.agent-mount {
+  opacity: 0;
+  transform: translateY(14px) scale(0.97);
+  filter: blur(8px);
+  transition:
+    opacity 600ms var(--hero-ease),
+    transform 700ms var(--hero-ease),
+    filter 600ms var(--hero-ease);
+}
+.agent-mount[data-on] {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+/* Light sweep across the component as it lands. */
+.agent-sweep {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    100deg,
+    transparent 30%,
+    rgb(255 255 255 / 0.55) 48%,
+    rgb(147 197 253 / 0.35) 52%,
+    transparent 70%
+  );
+  transform: translateX(-110%);
+  mix-blend-mode: soft-light;
+}
+.dark .agent-sweep {
+  background: linear-gradient(
+    100deg,
+    transparent 30%,
+    rgb(255 255 255 / 0.16) 48%,
+    rgb(96 165 250 / 0.22) 52%,
+    transparent 70%
+  );
+  mix-blend-mode: screen;
+}
+.agent-sweep[data-on] {
+  animation: agent-sweep 1100ms var(--hero-ease) both;
+}
+@keyframes agent-sweep {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: translateX(110%);
+  }
+}
+.agent-progress {
+  transform-origin: left;
+  transform: scaleX(0);
+}
+.agent-progress[data-run] {
+  animation: agent-progress linear both;
+  animation-duration: var(--loop, 10s);
+}
+@keyframes agent-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* =================== C: Big card =================== */
+.card-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 32px;
+  border: 1px solid #e8e8eb;
+  background: #f6f6f7;
+}
+.dark .card-hero {
+  border-color: #222225;
+  background: #111113;
+}
+/* The large slow motion: two soft lights orbit behind the product. */
+.card-lights {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.card-lights::before,
+.card-lights::after {
+  content: '';
+  position: absolute;
+  will-change: transform;
+}
+.card-lights::before {
+  width: 900px;
+  height: 600px;
+  left: 30%;
+  top: 30%;
+  background: radial-gradient(
+    closest-side,
+    rgb(37 99 235 / 0.26),
+    rgb(37 99 235 / 0.12) 45%,
+    rgb(37 99 235 / 0)
+  );
+  animation: card-light-a 22s ease-in-out infinite;
+}
+.card-lights::after {
+  width: 700px;
+  height: 500px;
+  left: 55%;
+  top: 50%;
+  background: radial-gradient(closest-side, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0));
+  animation: card-light-b 28s ease-in-out infinite;
+}
+.dark .card-lights::before {
+  background: radial-gradient(
+    closest-side,
+    rgb(37 99 235 / 0.3),
+    rgb(37 99 235 / 0.13) 45%,
+    rgb(37 99 235 / 0)
+  );
+}
+.dark .card-lights::after {
+  background: radial-gradient(closest-side, rgb(148 163 184 / 0.14), rgb(148 163 184 / 0));
+}
+@keyframes card-light-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(-220px, -60px, 0) scale(1.15);
+  }
+  66% {
+    transform: translate3d(120px, 40px, 0) scale(0.92);
+  }
+}
+@keyframes card-light-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-380px, -120px, 0);
+  }
+}
+/* Fine grid that fades toward the edges, for a sense of surface. */
+.card-grid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgb(0 0 0 / 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(0 0 0 / 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 60% 70%, #000, transparent);
+  mask-image: radial-gradient(ellipse 70% 60% at 60% 70%, #000, transparent);
+}
+.dark .card-grid {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+}
+
+.card-scene {
+  perspective: 1600px;
+  perspective-origin: 50% 0%;
+}
+/* --settle goes 0 -> 1 as the hero scrolls up (set by CardHero); the
+   product starts tipped back and lands flat, a little larger. */
+.card-product {
+  transform-origin: 50% 0%;
+  transform: rotateX(calc((1 - var(--settle, 0)) * 14deg))
+    translateY(calc((1 - var(--settle, 0)) * 24px)) scale(calc(0.96 + var(--settle, 0) * 0.04));
+  will-change: transform;
+}
+.card-product-in {
+  animation: card-product-in 1400ms var(--hero-ease) both;
+  animation-delay: 150ms;
+}
+@keyframes card-product-in {
+  from {
+    opacity: 0;
+    transform: translateY(80px) rotateX(28deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.card-window {
+  border-radius: 20px;
+  border: 1px solid #e4e4e7;
+  background: rgb(255 255 255 / 0.85);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.04),
+    0 50px 100px -40px rgb(15 23 42 / 0.35),
+    0 0 0 6px rgb(255 255 255 / 0.5);
+}
+.dark .card-window {
+  border-color: #2a2a2e;
+  background: rgb(20 20 22 / 0.9);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.05) inset,
+    0 60px 120px -40px rgb(0 0 0 / 0.95),
+    0 0 0 6px rgb(255 255 255 / 0.025);
+}
+.card-pane {
+  position: relative;
+  border-radius: 14px;
+  border: 1px solid #ececef;
+  background: #fff;
+  overflow: hidden;
+  transition:
+    border-color 160ms,
+    transform 200ms var(--hero-ease);
+}
+.card-pane:hover {
+  border-color: #d4d4d8;
+}
+.dark .card-pane {
+  border-color: #242427;
+  background: #151517;
+}
+.dark .card-pane:hover {
+  border-color: #38383c;
+}
+/* Soft highlight that follows the pointer across the window. */
+.card-spot {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, -20%),
+    rgb(37 99 235 / 0.1),
+    transparent 60%
+  );
+  opacity: var(--spot, 0);
+  transition: opacity 300ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-word,
+  .hero-rise,
+  .field-tile,
+  .field-strip .field-tile,
+  .card-product-in {
+    animation: none !important;
+  }
+  .field-drift,
+  .field-light::after,
+  .field-strip-track,
+  .agent-aura,
+  .card-lights::before,
+  .card-lights::after,
+  .agent-caret {
+    animation: none !important;
+  }
+  .field-tile,
+  .agent-step,
+  .agent-mount,
+  .agent-row {
+    transition: none !important;
+  }
+  .agent-sweep {
+    display: none;
+  }
+  .card-product {
+    transform: none !important;
+  }
+}
