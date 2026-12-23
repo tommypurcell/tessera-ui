@@ -4,14 +4,14 @@ const cx = (...classes: Array<string | false | undefined>) => classes.filter(Boo
 export const DashboardTemplate = ({ className, ...props }: Props) => (
   <div
     className={cx(
-      'grid min-h-72 grid-cols-[9rem_1fr] overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950',
+      'grid min-h-72 grid-cols-[9rem_1fr] overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-gray-800 dark:bg-gray-950',
       className,
     )}
     {...props}
   >
     <nav
       aria-label="Primary"
-      className="hidden border-r border-slate-200 p-3 sm:grid sm:content-start sm:gap-1 dark:border-slate-800"
+      className="hidden border-r border-slate-200 p-3 sm:grid sm:content-start sm:gap-1 dark:border-gray-800"
     >
       <strong className="mb-3 px-2 text-sm">Tessera</strong>
       {['Overview', 'Projects', 'Settings'].map((item, index) => (
@@ -35,15 +35,15 @@ export const DashboardTemplate = ({ className, ...props }: Props) => (
         <h1 className="text-xl font-semibold tracking-tight">Good morning, Alex</h1>
       </div>
       <div className="grid gap-3 sm:grid-cols-3">
-        <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-900">
+        <div className="rounded-xl bg-slate-50 p-3 dark:bg-gray-900">
           <p className="text-xs text-slate-500">Active projects</p>
           <strong className="text-xl">12</strong>
         </div>
-        <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-900">
+        <div className="rounded-xl bg-slate-50 p-3 dark:bg-gray-900">
           <p className="text-xs text-slate-500">Usage</p>
           <strong className="text-xl">68%</strong>
         </div>
-        <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-900">
+        <div className="rounded-xl bg-slate-50 p-3 dark:bg-gray-900">
           <p className="text-xs text-slate-500">Uptime</p>
           <strong className="text-xl">99.9%</strong>
         </div>
@@ -55,7 +55,7 @@ export const DashboardShell = DashboardTemplate
 export const SettingsLayout = ({ className, ...props }: Props) => (
   <div
     className={cx(
-      'grid gap-5 rounded-2xl border border-slate-200 bg-white p-5 sm:grid-cols-[10rem_1fr] dark:border-slate-800 dark:bg-slate-950',
+      'grid gap-5 rounded-2xl border border-slate-200 bg-white p-5 sm:grid-cols-[10rem_1fr] dark:border-gray-800 dark:bg-gray-950',
       className,
     )}
     {...props}

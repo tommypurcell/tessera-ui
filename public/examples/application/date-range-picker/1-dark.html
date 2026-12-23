@@ -7,40 +7,40 @@
     <script src="/component.js" defer></script>
   </head>
   <body class="flex min-h-96 items-start justify-center bg-gray-950 p-6">
-    <div class="w-full max-w-md">
+    <div data-date-range class="w-full max-w-md">
       <label for="date-range-input" class="mb-1.5 block text-sm font-medium text-gray-300">Report period</label>
 
       <button
         id="date-range-input"
         type="button"
         aria-haspopup="dialog"
-        aria-expanded="true"
-        class="flex w-full items-center gap-2.5 rounded-md border border-gray-700 bg-gray-900 px-3 py-2 text-left text-sm text-white shadow-sm focus:border-gray-500 focus:outline-none"
+        data-trigger aria-expanded="true"
+        class="flex w-full items-center gap-2.5 rounded-md border border-gray-700 bg-gray-900 px-3 py-2 text-left text-sm text-white shadow-sm focus:border-gray-500 focus:outline-none active:scale-[.99] transition"
       >
         <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-4 text-gray-500">
           <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" />
         </svg>
-        <span class="grow">Aug 3 – Aug 14, 2026</span>
+        <span data-trigger-label class="grow">Sep 11 – Sep 17, 2026</span>
       </button>
 
       <div role="dialog" aria-label="Choose date range" class="relative mt-2 flex w-full overflow-hidden rounded-xl border border-gray-800 bg-gray-900 shadow-lg shadow-black/40">
         <div class="flex w-36 shrink-0 flex-col gap-0.5 border-r border-gray-800 p-2">
-          <button type="button" class="rounded-md px-2.5 py-1.5 text-left text-sm text-gray-400 hover:bg-gray-800">Today</button>
-          <button type="button" aria-current="true" class="rounded-md bg-gray-800 px-2.5 py-1.5 text-left text-sm font-medium text-white">Last 7 days</button>
-          <button type="button" class="rounded-md px-2.5 py-1.5 text-left text-sm text-gray-400 hover:bg-gray-800">Last 30 days</button>
-          <button type="button" class="rounded-md px-2.5 py-1.5 text-left text-sm text-gray-400 hover:bg-gray-800">Month to date</button>
-          <button type="button" class="rounded-md px-2.5 py-1.5 text-left text-sm text-gray-400 hover:bg-gray-800">Custom</button>
+          <button type="button" data-preset="today" class="rounded-md px-2.5 py-1.5 text-left text-sm text-gray-400 transition-colors hover:bg-gray-800 aria-[current=true]:bg-gray-800 aria-[current=true]:font-medium aria-[current=true]:text-white">Today</button>
+          <button type="button" data-preset="last-7" aria-current="true" class="rounded-md px-2.5 py-1.5 text-left text-sm text-gray-400 transition-colors hover:bg-gray-800 aria-[current=true]:bg-gray-800 aria-[current=true]:font-medium aria-[current=true]:text-white">Last 7 days</button>
+          <button type="button" data-preset="last-30" class="rounded-md px-2.5 py-1.5 text-left text-sm text-gray-400 transition-colors hover:bg-gray-800 aria-[current=true]:bg-gray-800 aria-[current=true]:font-medium aria-[current=true]:text-white">Last 30 days</button>
+          <button type="button" data-preset="month-to-date" class="rounded-md px-2.5 py-1.5 text-left text-sm text-gray-400 transition-colors hover:bg-gray-800 aria-[current=true]:bg-gray-800 aria-[current=true]:font-medium aria-[current=true]:text-white">Month to date</button>
+          <button type="button" data-preset="custom" class="rounded-md px-2.5 py-1.5 text-left text-sm text-gray-400 transition-colors hover:bg-gray-800 aria-[current=true]:bg-gray-800 aria-[current=true]:font-medium aria-[current=true]:text-white">Custom</button>
         </div>
 
         <div class="flex-1 p-3">
           <div class="mb-2 flex items-center justify-between px-1">
-            <button type="button" aria-label="Previous month" class="rounded-md p-1 text-gray-500 hover:bg-gray-800 hover:text-gray-300">
+            <button type="button" data-previous-month aria-label="Previous month" class="rounded-md p-1 text-gray-500 hover:bg-gray-800 hover:text-gray-300">
               <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-4">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
               </svg>
             </button>
-            <span class="text-sm font-medium text-white">August 2026</span>
-            <button type="button" aria-label="Next month" class="rounded-md p-1 text-gray-500 hover:bg-gray-800 hover:text-gray-300">
+            <span data-month-label class="text-sm font-medium text-white">September 2026</span>
+            <button type="button" data-next-month aria-label="Next month" class="disabled:pointer-events-none disabled:opacity-40 rounded-md p-1 text-gray-500 hover:bg-gray-800 hover:text-gray-300">
               <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-4">
                 <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
               </svg>
@@ -56,36 +56,270 @@
             <span class="py-1 font-medium text-gray-500">F</span>
             <span class="py-1 font-medium text-gray-500">S</span>
 
-            <span></span><span></span><span></span><span></span><span></span>
-            <button type="button" class="mx-auto flex size-8 items-center justify-center rounded-full text-sm text-gray-300 hover:bg-gray-800">1</button>
-            <button type="button" class="mx-auto flex size-8 items-center justify-center rounded-full text-sm text-gray-300 hover:bg-gray-800">2</button>
+            <button type="button" data-day data-outside aria-pressed="false" disabled class="mx-auto flex size-8 items-center justify-center rounded-full text-sm text-gray-300 transition-colors duration-100 hover:bg-gray-800 disabled:text-gray-600 disabled:hover:bg-transparent data-outside:invisible data-range:w-full data-range:rounded-none data-range:bg-gray-800 data-range:text-gray-200 data-preview:w-full data-preview:rounded-none data-preview:bg-gray-800/50 data-preview:text-gray-200 data-edge:bg-white data-edge:font-medium data-edge:text-gray-900 data-edge:hover:bg-white">30</button>
+            <button type="button" data-day data-outside aria-pressed="false" disabled class="mx-auto flex size-8 items-center justify-center rounded-full text-sm text-gray-300 transition-colors duration-100 hover:bg-gray-800 disabled:text-gray-600 disabled:hover:bg-transparent data-outside:invisible data-range:w-full data-range:rounded-none data-range:bg-gray-800 data-range:text-gray-200 data-preview:w-full data-preview:rounded-none data-preview:bg-gray-800/50 data-preview:text-gray-200 data-edge:bg-white data-edge:font-medium data-edge:text-gray-900 data-edge:hover:bg-white">31</button>
+            <button type="button" data-day aria-pressed="false" class="mx-auto flex size-8 items-center justify-center rounded-full text-sm text-gray-300 transition-colors duration-100 hover:bg-gray-800 disabled:text-gray-600 disabled:hover:bg-transparent data-outside:invisible data-range:w-full data-range:rounded-none data-range:bg-gray-800 data-range:text-gray-200 data-preview:w-full data-preview:rounded-none data-preview:bg-gray-800/50 data-preview:text-gray-200 data-edge:bg-white data-edge:font-medium data-edge:text-gray-900 data-edge:hover:bg-white">1</button>
+            <button type="button" data-day aria-pressed="false" class="mx-auto flex size-8 items-center justify-center rounded-full text-sm text-gray-300 transition-colors duration-100 hover:bg-gray-800 disabled:text-gray-600 disabled:hover:bg-transparent data-outside:invisible data-range:w-full data-range:rounded-none data-range:bg-gray-800 data-range:text-gray-200 data-preview:w-full data-preview:rounded-none data-preview:bg-gray-800/50 data-preview:text-gray-200 data-edge:bg-white data-edge:font-medium data-edge:text-gray-900 data-edge:hover:bg-white">2</button>
+            <button type="button" data-day aria-pressed="false" class="mx-auto flex size-8 items-center justify-center rounded-full text-sm text-gray-300 transition-colors duration-100 hover:bg-gray-800 disabled:text-gray-600 disabled:hover:bg-transparent data-outside:invisible data-range:w-full data-range:rounded-none data-range:bg-gray-800 data-range:text-gray-200 data-preview:w-full data-preview:rounded-none data-preview:bg-gray-800/50 data-preview:text-gray-200 data-edge:bg-white data-edge:font-medium data-edge:text-gray-900 data-edge:hover:bg-white">3</button>
+            <button type="button" data-day aria-pressed="false" class="mx-auto flex size-8 items-center justify-center rounded-full text-sm text-gray-300 transition-colors duration-100 hover:bg-gray-800 disabled:text-gray-600 disabled:hover:bg-transparent data-outside:invisible data-range:w-full data-range:rounded-none data-range:bg-gray-800 data-range:text-gray-200 data-preview:w-full data-preview:rounded-none data-preview:bg-gray-800/50 data-preview:text-gray-200 data-edge:bg-white data-edge:font-medium data-edge:text-gray-900 data-edge:hover:bg-white">4</button>
+            <button type="button" data-day aria-pressed="false" class="mx-auto flex size-8 items-center justify-center rounded-full text-sm text-gray-300 transition-colors duration-100 hover:bg-gray-800 disabled:text-gray-600 disabled:hover:bg-transparent data-outside:invisible data-range:w-full data-range:rounded-none data-range:bg-gray-800 data-range:text-gray-200 data-preview:w-full data-preview:rounded-none data-preview:bg-gray-800/50 data-preview:text-gray-200 data-edge:bg-white data-edge:font-medium data-edge:text-gray-900 data-edge:hover:bg-white">5</button>
 
-            <button type="button" aria-selected="true" class="mx-auto flex size-8 items-center justify-center rounded-full bg-white text-sm font-medium text-gray-900">3</button>
-            <button type="button" class="mx-auto flex size-8 w-full items-center justify-center bg-gray-800 text-sm text-gray-200">4</button>
-            <button type="button" class="mx-auto flex size-8 w-full items-center justify-center bg-gray-800 text-sm text-gray-200">5</button>
-            <button type="button" class="mx-auto flex size-8 w-full items-center justify-center bg-gray-800 text-sm text-gray-200">6</button>
-            <button type="button" class="mx-auto flex size-8 w-full items-center justify-center bg-gray-800 text-sm text-gray-200">7</button>
-            <button type="button" class="mx-auto flex size-8 w-full items-center justify-center bg-gray-800 text-sm text-gray-200">8</button>
-            <button type="button" class="mx-auto flex size-8 w-full items-center justify-center bg-gray-800 text-sm text-gray-200">9</button>
+            <button type="button" data-day aria-pressed="false" class="mx-auto flex size-8 items-center justify-center rounded-full text-sm text-gray-300 transition-colors duration-100 hover:bg-gray-800 disabled:text-gray-600 disabled:hover:bg-transparent data-outside:invisible data-range:w-full data-range:rounded-none data-range:bg-gray-800 data-range:text-gray-200 data-preview:w-full data-preview:rounded-none data-preview:bg-gray-800/50 data-preview:text-gray-200 data-edge:bg-white data-edge:font-medium data-edge:text-gray-900 data-edge:hover:bg-white">6</button>
+            <button type="button" data-day aria-pressed="false" class="mx-auto flex size-8 items-center justify-center rounded-full text-sm text-gray-300 transition-colors duration-100 hover:bg-gray-800 disabled:text-gray-600 disabled:hover:bg-transparent data-outside:invisible data-range:w-full data-range:rounded-none data-range:bg-gray-800 data-range:text-gray-200 data-preview:w-full data-preview:rounded-none data-preview:bg-gray-800/50 data-preview:text-gray-200 data-edge:bg-white data-edge:font-medium data-edge:text-gray-900 data-edge:hover:bg-white">7</button>
+            <button type="button" data-day aria-pressed="false" class="mx-auto flex size-8 items-center justify-center rounded-full text-sm text-gray-300 transition-colors duration-100 hover:bg-gray-800 disabled:text-gray-600 disabled:hover:bg-transparent data-outside:invisible data-range:w-full data-range:rounded-none data-range:bg-gray-800 data-range:text-gray-200 data-preview:w-full data-preview:rounded-none data-preview:bg-gray-800/50 data-preview:text-gray-200 data-edge:bg-white data-edge:font-medium data-edge:text-gray-900 data-edge:hover:bg-white">8</button>
+            <button type="button" data-day aria-pressed="false" class="mx-auto flex size-8 items-center justify-center rounded-full text-sm text-gray-300 transition-colors duration-100 hover:bg-gray-800 disabled:text-gray-600 disabled:hover:bg-transparent data-outside:invisible data-range:w-full data-range:rounded-none data-range:bg-gray-800 data-range:text-gray-200 data-preview:w-full data-preview:rounded-none data-preview:bg-gray-800/50 data-preview:text-gray-200 data-edge:bg-white data-edge:font-medium data-edge:text-gray-900 data-edge:hover:bg-white">9</button>
+            <button type="button" data-day aria-pressed="false" class="mx-auto flex size-8 items-center justify-center rounded-full text-sm text-gray-300 transition-colors duration-100 hover:bg-gray-800 disabled:text-gray-600 disabled:hover:bg-transparent data-outside:invisible data-range:w-full data-range:rounded-none data-range:bg-gray-800 data-range:text-gray-200 data-preview:w-full data-preview:rounded-none data-preview:bg-gray-800/50 data-preview:text-gray-200 data-edge:bg-white data-edge:font-medium data-edge:text-gray-900 data-edge:hover:bg-white">10</button>
+            <button type="button" data-day data-edge aria-pressed="true" class="mx-auto flex size-8 items-center justify-center rounded-full text-sm text-gray-300 transition-colors duration-100 hover:bg-gray-800 disabled:text-gray-600 disabled:hover:bg-transparent data-outside:invisible data-range:w-full data-range:rounded-none data-range:bg-gray-800 data-range:text-gray-200 data-preview:w-full data-preview:rounded-none data-preview:bg-gray-800/50 data-preview:text-gray-200 data-edge:bg-white data-edge:font-medium data-edge:text-gray-900 data-edge:hover:bg-white">11</button>
+            <button type="button" data-day data-range aria-pressed="false" class="mx-auto flex size-8 items-center justify-center rounded-full text-sm text-gray-300 transition-colors duration-100 hover:bg-gray-800 disabled:text-gray-600 disabled:hover:bg-transparent data-outside:invisible data-range:w-full data-range:rounded-none data-range:bg-gray-800 data-range:text-gray-200 data-preview:w-full data-preview:rounded-none data-preview:bg-gray-800/50 data-preview:text-gray-200 data-edge:bg-white data-edge:font-medium data-edge:text-gray-900 data-edge:hover:bg-white">12</button>
 
-            <button type="button" class="mx-auto flex size-8 w-full items-center justify-center bg-gray-800 text-sm text-gray-200">10</button>
-            <button type="button" class="mx-auto flex size-8 w-full items-center justify-center bg-gray-800 text-sm text-gray-200">11</button>
-            <button type="button" class="mx-auto flex size-8 w-full items-center justify-center bg-gray-800 text-sm text-gray-200">12</button>
-            <button type="button" class="mx-auto flex size-8 w-full items-center justify-center bg-gray-800 text-sm text-gray-200">13</button>
-            <button type="button" aria-selected="true" class="mx-auto flex size-8 items-center justify-center rounded-full bg-white text-sm font-medium text-gray-900">14</button>
-            <button type="button" class="mx-auto flex size-8 items-center justify-center rounded-full text-sm text-gray-300 hover:bg-gray-800">15</button>
-            <button type="button" class="mx-auto flex size-8 items-center justify-center rounded-full text-sm text-gray-300 hover:bg-gray-800">16</button>
+            <button type="button" data-day data-range aria-pressed="false" class="mx-auto flex size-8 items-center justify-center rounded-full text-sm text-gray-300 transition-colors duration-100 hover:bg-gray-800 disabled:text-gray-600 disabled:hover:bg-transparent data-outside:invisible data-range:w-full data-range:rounded-none data-range:bg-gray-800 data-range:text-gray-200 data-preview:w-full data-preview:rounded-none data-preview:bg-gray-800/50 data-preview:text-gray-200 data-edge:bg-white data-edge:font-medium data-edge:text-gray-900 data-edge:hover:bg-white">13</button>
+            <button type="button" data-day data-range aria-pressed="false" class="mx-auto flex size-8 items-center justify-center rounded-full text-sm text-gray-300 transition-colors duration-100 hover:bg-gray-800 disabled:text-gray-600 disabled:hover:bg-transparent data-outside:invisible data-range:w-full data-range:rounded-none data-range:bg-gray-800 data-range:text-gray-200 data-preview:w-full data-preview:rounded-none data-preview:bg-gray-800/50 data-preview:text-gray-200 data-edge:bg-white data-edge:font-medium data-edge:text-gray-900 data-edge:hover:bg-white">14</button>
+            <button type="button" data-day data-range aria-pressed="false" class="mx-auto flex size-8 items-center justify-center rounded-full text-sm text-gray-300 transition-colors duration-100 hover:bg-gray-800 disabled:text-gray-600 disabled:hover:bg-transparent data-outside:invisible data-range:w-full data-range:rounded-none data-range:bg-gray-800 data-range:text-gray-200 data-preview:w-full data-preview:rounded-none data-preview:bg-gray-800/50 data-preview:text-gray-200 data-edge:bg-white data-edge:font-medium data-edge:text-gray-900 data-edge:hover:bg-white">15</button>
+            <button type="button" data-day data-range aria-pressed="false" class="mx-auto flex size-8 items-center justify-center rounded-full text-sm text-gray-300 transition-colors duration-100 hover:bg-gray-800 disabled:text-gray-600 disabled:hover:bg-transparent data-outside:invisible data-range:w-full data-range:rounded-none data-range:bg-gray-800 data-range:text-gray-200 data-preview:w-full data-preview:rounded-none data-preview:bg-gray-800/50 data-preview:text-gray-200 data-edge:bg-white data-edge:font-medium data-edge:text-gray-900 data-edge:hover:bg-white">16</button>
+            <button type="button" data-day data-edge aria-pressed="true" class="mx-auto flex size-8 items-center justify-center rounded-full text-sm text-gray-300 transition-colors duration-100 hover:bg-gray-800 disabled:text-gray-600 disabled:hover:bg-transparent data-outside:invisible data-range:w-full data-range:rounded-none data-range:bg-gray-800 data-range:text-gray-200 data-preview:w-full data-preview:rounded-none data-preview:bg-gray-800/50 data-preview:text-gray-200 data-edge:bg-white data-edge:font-medium data-edge:text-gray-900 data-edge:hover:bg-white">17</button>
+            <button type="button" data-day aria-pressed="false" disabled class="mx-auto flex size-8 items-center justify-center rounded-full text-sm text-gray-300 transition-colors duration-100 hover:bg-gray-800 disabled:text-gray-600 disabled:hover:bg-transparent data-outside:invisible data-range:w-full data-range:rounded-none data-range:bg-gray-800 data-range:text-gray-200 data-preview:w-full data-preview:rounded-none data-preview:bg-gray-800/50 data-preview:text-gray-200 data-edge:bg-white data-edge:font-medium data-edge:text-gray-900 data-edge:hover:bg-white">18</button>
+            <button type="button" data-day aria-pressed="false" disabled class="mx-auto flex size-8 items-center justify-center rounded-full text-sm text-gray-300 transition-colors duration-100 hover:bg-gray-800 disabled:text-gray-600 disabled:hover:bg-transparent data-outside:invisible data-range:w-full data-range:rounded-none data-range:bg-gray-800 data-range:text-gray-200 data-preview:w-full data-preview:rounded-none data-preview:bg-gray-800/50 data-preview:text-gray-200 data-edge:bg-white data-edge:font-medium data-edge:text-gray-900 data-edge:hover:bg-white">19</button>
+
+            <button type="button" data-day aria-pressed="false" disabled class="mx-auto flex size-8 items-center justify-center rounded-full text-sm text-gray-300 transition-colors duration-100 hover:bg-gray-800 disabled:text-gray-600 disabled:hover:bg-transparent data-outside:invisible data-range:w-full data-range:rounded-none data-range:bg-gray-800 data-range:text-gray-200 data-preview:w-full data-preview:rounded-none data-preview:bg-gray-800/50 data-preview:text-gray-200 data-edge:bg-white data-edge:font-medium data-edge:text-gray-900 data-edge:hover:bg-white">20</button>
+            <button type="button" data-day aria-pressed="false" disabled class="mx-auto flex size-8 items-center justify-center rounded-full text-sm text-gray-300 transition-colors duration-100 hover:bg-gray-800 disabled:text-gray-600 disabled:hover:bg-transparent data-outside:invisible data-range:w-full data-range:rounded-none data-range:bg-gray-800 data-range:text-gray-200 data-preview:w-full data-preview:rounded-none data-preview:bg-gray-800/50 data-preview:text-gray-200 data-edge:bg-white data-edge:font-medium data-edge:text-gray-900 data-edge:hover:bg-white">21</button>
+            <button type="button" data-day aria-pressed="false" disabled class="mx-auto flex size-8 items-center justify-center rounded-full text-sm text-gray-300 transition-colors duration-100 hover:bg-gray-800 disabled:text-gray-600 disabled:hover:bg-transparent data-outside:invisible data-range:w-full data-range:rounded-none data-range:bg-gray-800 data-range:text-gray-200 data-preview:w-full data-preview:rounded-none data-preview:bg-gray-800/50 data-preview:text-gray-200 data-edge:bg-white data-edge:font-medium data-edge:text-gray-900 data-edge:hover:bg-white">22</button>
+            <button type="button" data-day aria-pressed="false" disabled class="mx-auto flex size-8 items-center justify-center rounded-full text-sm text-gray-300 transition-colors duration-100 hover:bg-gray-800 disabled:text-gray-600 disabled:hover:bg-transparent data-outside:invisible data-range:w-full data-range:rounded-none data-range:bg-gray-800 data-range:text-gray-200 data-preview:w-full data-preview:rounded-none data-preview:bg-gray-800/50 data-preview:text-gray-200 data-edge:bg-white data-edge:font-medium data-edge:text-gray-900 data-edge:hover:bg-white">23</button>
+            <button type="button" data-day aria-pressed="false" disabled class="mx-auto flex size-8 items-center justify-center rounded-full text-sm text-gray-300 transition-colors duration-100 hover:bg-gray-800 disabled:text-gray-600 disabled:hover:bg-transparent data-outside:invisible data-range:w-full data-range:rounded-none data-range:bg-gray-800 data-range:text-gray-200 data-preview:w-full data-preview:rounded-none data-preview:bg-gray-800/50 data-preview:text-gray-200 data-edge:bg-white data-edge:font-medium data-edge:text-gray-900 data-edge:hover:bg-white">24</button>
+            <button type="button" data-day aria-pressed="false" disabled class="mx-auto flex size-8 items-center justify-center rounded-full text-sm text-gray-300 transition-colors duration-100 hover:bg-gray-800 disabled:text-gray-600 disabled:hover:bg-transparent data-outside:invisible data-range:w-full data-range:rounded-none data-range:bg-gray-800 data-range:text-gray-200 data-preview:w-full data-preview:rounded-none data-preview:bg-gray-800/50 data-preview:text-gray-200 data-edge:bg-white data-edge:font-medium data-edge:text-gray-900 data-edge:hover:bg-white">25</button>
+            <button type="button" data-day aria-pressed="false" disabled class="mx-auto flex size-8 items-center justify-center rounded-full text-sm text-gray-300 transition-colors duration-100 hover:bg-gray-800 disabled:text-gray-600 disabled:hover:bg-transparent data-outside:invisible data-range:w-full data-range:rounded-none data-range:bg-gray-800 data-range:text-gray-200 data-preview:w-full data-preview:rounded-none data-preview:bg-gray-800/50 data-preview:text-gray-200 data-edge:bg-white data-edge:font-medium data-edge:text-gray-900 data-edge:hover:bg-white">26</button>
+
+            <button type="button" data-day aria-pressed="false" disabled class="mx-auto flex size-8 items-center justify-center rounded-full text-sm text-gray-300 transition-colors duration-100 hover:bg-gray-800 disabled:text-gray-600 disabled:hover:bg-transparent data-outside:invisible data-range:w-full data-range:rounded-none data-range:bg-gray-800 data-range:text-gray-200 data-preview:w-full data-preview:rounded-none data-preview:bg-gray-800/50 data-preview:text-gray-200 data-edge:bg-white data-edge:font-medium data-edge:text-gray-900 data-edge:hover:bg-white">27</button>
+            <button type="button" data-day aria-pressed="false" disabled class="mx-auto flex size-8 items-center justify-center rounded-full text-sm text-gray-300 transition-colors duration-100 hover:bg-gray-800 disabled:text-gray-600 disabled:hover:bg-transparent data-outside:invisible data-range:w-full data-range:rounded-none data-range:bg-gray-800 data-range:text-gray-200 data-preview:w-full data-preview:rounded-none data-preview:bg-gray-800/50 data-preview:text-gray-200 data-edge:bg-white data-edge:font-medium data-edge:text-gray-900 data-edge:hover:bg-white">28</button>
+            <button type="button" data-day aria-pressed="false" disabled class="mx-auto flex size-8 items-center justify-center rounded-full text-sm text-gray-300 transition-colors duration-100 hover:bg-gray-800 disabled:text-gray-600 disabled:hover:bg-transparent data-outside:invisible data-range:w-full data-range:rounded-none data-range:bg-gray-800 data-range:text-gray-200 data-preview:w-full data-preview:rounded-none data-preview:bg-gray-800/50 data-preview:text-gray-200 data-edge:bg-white data-edge:font-medium data-edge:text-gray-900 data-edge:hover:bg-white">29</button>
+            <button type="button" data-day aria-pressed="false" disabled class="mx-auto flex size-8 items-center justify-center rounded-full text-sm text-gray-300 transition-colors duration-100 hover:bg-gray-800 disabled:text-gray-600 disabled:hover:bg-transparent data-outside:invisible data-range:w-full data-range:rounded-none data-range:bg-gray-800 data-range:text-gray-200 data-preview:w-full data-preview:rounded-none data-preview:bg-gray-800/50 data-preview:text-gray-200 data-edge:bg-white data-edge:font-medium data-edge:text-gray-900 data-edge:hover:bg-white">30</button>
+            <button type="button" data-day data-outside aria-pressed="false" disabled class="mx-auto flex size-8 items-center justify-center rounded-full text-sm text-gray-300 transition-colors duration-100 hover:bg-gray-800 disabled:text-gray-600 disabled:hover:bg-transparent data-outside:invisible data-range:w-full data-range:rounded-none data-range:bg-gray-800 data-range:text-gray-200 data-preview:w-full data-preview:rounded-none data-preview:bg-gray-800/50 data-preview:text-gray-200 data-edge:bg-white data-edge:font-medium data-edge:text-gray-900 data-edge:hover:bg-white">1</button>
+            <button type="button" data-day data-outside aria-pressed="false" disabled class="mx-auto flex size-8 items-center justify-center rounded-full text-sm text-gray-300 transition-colors duration-100 hover:bg-gray-800 disabled:text-gray-600 disabled:hover:bg-transparent data-outside:invisible data-range:w-full data-range:rounded-none data-range:bg-gray-800 data-range:text-gray-200 data-preview:w-full data-preview:rounded-none data-preview:bg-gray-800/50 data-preview:text-gray-200 data-edge:bg-white data-edge:font-medium data-edge:text-gray-900 data-edge:hover:bg-white">2</button>
+            <button type="button" data-day data-outside aria-pressed="false" disabled class="mx-auto flex size-8 items-center justify-center rounded-full text-sm text-gray-300 transition-colors duration-100 hover:bg-gray-800 disabled:text-gray-600 disabled:hover:bg-transparent data-outside:invisible data-range:w-full data-range:rounded-none data-range:bg-gray-800 data-range:text-gray-200 data-preview:w-full data-preview:rounded-none data-preview:bg-gray-800/50 data-preview:text-gray-200 data-edge:bg-white data-edge:font-medium data-edge:text-gray-900 data-edge:hover:bg-white">3</button>
+
+            <button type="button" data-day data-outside aria-pressed="false" disabled hidden class="mx-auto flex size-8 items-center justify-center rounded-full text-sm text-gray-300 transition-colors duration-100 hover:bg-gray-800 disabled:text-gray-600 disabled:hover:bg-transparent data-outside:invisible data-range:w-full data-range:rounded-none data-range:bg-gray-800 data-range:text-gray-200 data-preview:w-full data-preview:rounded-none data-preview:bg-gray-800/50 data-preview:text-gray-200 data-edge:bg-white data-edge:font-medium data-edge:text-gray-900 data-edge:hover:bg-white">4</button>
+            <button type="button" data-day data-outside aria-pressed="false" disabled hidden class="mx-auto flex size-8 items-center justify-center rounded-full text-sm text-gray-300 transition-colors duration-100 hover:bg-gray-800 disabled:text-gray-600 disabled:hover:bg-transparent data-outside:invisible data-range:w-full data-range:rounded-none data-range:bg-gray-800 data-range:text-gray-200 data-preview:w-full data-preview:rounded-none data-preview:bg-gray-800/50 data-preview:text-gray-200 data-edge:bg-white data-edge:font-medium data-edge:text-gray-900 data-edge:hover:bg-white">5</button>
+            <button type="button" data-day data-outside aria-pressed="false" disabled hidden class="mx-auto flex size-8 items-center justify-center rounded-full text-sm text-gray-300 transition-colors duration-100 hover:bg-gray-800 disabled:text-gray-600 disabled:hover:bg-transparent data-outside:invisible data-range:w-full data-range:rounded-none data-range:bg-gray-800 data-range:text-gray-200 data-preview:w-full data-preview:rounded-none data-preview:bg-gray-800/50 data-preview:text-gray-200 data-edge:bg-white data-edge:font-medium data-edge:text-gray-900 data-edge:hover:bg-white">6</button>
+            <button type="button" data-day data-outside aria-pressed="false" disabled hidden class="mx-auto flex size-8 items-center justify-center rounded-full text-sm text-gray-300 transition-colors duration-100 hover:bg-gray-800 disabled:text-gray-600 disabled:hover:bg-transparent data-outside:invisible data-range:w-full data-range:rounded-none data-range:bg-gray-800 data-range:text-gray-200 data-preview:w-full data-preview:rounded-none data-preview:bg-gray-800/50 data-preview:text-gray-200 data-edge:bg-white data-edge:font-medium data-edge:text-gray-900 data-edge:hover:bg-white">7</button>
+            <button type="button" data-day data-outside aria-pressed="false" disabled hidden class="mx-auto flex size-8 items-center justify-center rounded-full text-sm text-gray-300 transition-colors duration-100 hover:bg-gray-800 disabled:text-gray-600 disabled:hover:bg-transparent data-outside:invisible data-range:w-full data-range:rounded-none data-range:bg-gray-800 data-range:text-gray-200 data-preview:w-full data-preview:rounded-none data-preview:bg-gray-800/50 data-preview:text-gray-200 data-edge:bg-white data-edge:font-medium data-edge:text-gray-900 data-edge:hover:bg-white">8</button>
+            <button type="button" data-day data-outside aria-pressed="false" disabled hidden class="mx-auto flex size-8 items-center justify-center rounded-full text-sm text-gray-300 transition-colors duration-100 hover:bg-gray-800 disabled:text-gray-600 disabled:hover:bg-transparent data-outside:invisible data-range:w-full data-range:rounded-none data-range:bg-gray-800 data-range:text-gray-200 data-preview:w-full data-preview:rounded-none data-preview:bg-gray-800/50 data-preview:text-gray-200 data-edge:bg-white data-edge:font-medium data-edge:text-gray-900 data-edge:hover:bg-white">9</button>
+            <button type="button" data-day data-outside aria-pressed="false" disabled hidden class="mx-auto flex size-8 items-center justify-center rounded-full text-sm text-gray-300 transition-colors duration-100 hover:bg-gray-800 disabled:text-gray-600 disabled:hover:bg-transparent data-outside:invisible data-range:w-full data-range:rounded-none data-range:bg-gray-800 data-range:text-gray-200 data-preview:w-full data-preview:rounded-none data-preview:bg-gray-800/50 data-preview:text-gray-200 data-edge:bg-white data-edge:font-medium data-edge:text-gray-900 data-edge:hover:bg-white">10</button>
           </div>
 
           <div class="mt-3 flex items-center justify-between border-t border-gray-800 pt-3">
-            <span class="text-xs text-gray-400">12 nights selected</span>
+            <span data-summary class="text-xs text-gray-400">7 days selected</span>
             <div class="flex gap-2">
-              <button type="button" class="rounded-md border border-gray-700 px-3 py-1.5 text-xs font-medium text-gray-300 hover:bg-gray-800">Cancel</button>
-              <button type="button" class="rounded-md bg-white px-3 py-1.5 text-xs font-medium text-gray-900 hover:bg-gray-200">Apply</button>
+              <button type="button" data-cancel class="rounded-md border border-gray-700 px-3 py-1.5 text-xs font-medium text-gray-300 hover:bg-gray-800 transition active:scale-95">Cancel</button>
+              <button type="button" data-apply class="rounded-md bg-white px-3 py-1.5 text-xs font-medium text-gray-900 hover:bg-gray-200 transition active:scale-95 disabled:opacity-50">Apply</button>
             </div>
           </div>
         </div>
       </div>
     </div>
+
+    <script>
+      // Date range picker: presets apply a range, the first day click starts a range and hovering
+      // previews it until the second click, month arrows page the calendar, Apply writes the range to
+      // the trigger and Cancel restores the last applied range. The trigger opens and closes the panel.
+      function wireDateRange(root) {
+        const trigger = root.querySelector('[data-trigger]')
+        const triggerLabel = root.querySelector('[data-trigger-label]')
+        const dialog = root.querySelector('[role="dialog"]')
+        const monthLabel = root.querySelector('[data-month-label]')
+        const summary = root.querySelector('[data-summary]')
+        const days = Array.from(root.querySelectorAll('[data-day]'))
+        const presets = Array.from(root.querySelectorAll('[data-preset]'))
+        const previous = root.querySelector('[data-previous-month]')
+        const next = root.querySelector('[data-next-month]')
+        const apply = root.querySelector('[data-apply]')
+        const cancel = root.querySelector('[data-cancel]')
+        if (!dialog || days.length !== 42) return () => {}
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+        const dayMs = 86400000
+        // Days are counted as whole UTC days so daylight saving never shifts a range.
+        const toDay = (year, month, date) => Math.round(Date.UTC(year, month, date) / dayMs)
+        const parts = (day) => {
+          const date = new Date(day * dayMs)
+          return { year: date.getUTCFullYear(), month: date.getUTCMonth(), date: date.getUTCDate() }
+        }
+        const short = (day) =>
+          new Date(day * dayMs).toLocaleDateString('en-US', {
+            month: 'short',
+            day: 'numeric',
+            timeZone: 'UTC',
+          })
+        const today = toDay(2026, 8, 17)
+        const presetRanges = {
+          today: [today, today],
+          'last-7': [today - 6, today],
+          'last-30': [today - 29, today],
+          'month-to-date': [toDay(2026, 8, 1), today],
+          custom: null,
+        }
+        let start = today - 6
+        let end = today
+        let hover = null
+        let preset = 'last-7'
+        let view = { year: 2026, month: 8 }
+        let applied = { start, end, preset, view: { ...view } }
+        const label = (from, to) => {
+          const year = parts(to).year
+          return from === to ? `${short(from)}, ${year}` : `${short(from)} – ${short(to)}, ${year}`
+        }
+        const render = () => {
+          const first = toDay(view.year, view.month, 1)
+          const offset = new Date(first * dayMs).getUTCDay()
+          const rangeEnd = end ?? hover
+          const low = start !== null && rangeEnd !== null ? Math.min(start, rangeEnd) : start
+          const high = start !== null && rangeEnd !== null ? Math.max(start, rangeEnd) : start
+          const previewing = start !== null && end === null && hover !== null
+          days.forEach((button, index) => {
+            const day = first - offset + index
+            const inMonth = parts(day).month === view.month
+            button.textContent = String(parts(day).date)
+            button.dataset.day = String(day)
+            button.disabled = !inMonth || day > today
+            button.toggleAttribute('data-outside', !inMonth)
+            const edge = inMonth && (day === low || day === high)
+            const between = inMonth && low !== null && high !== null && day > low && day < high
+            button.toggleAttribute('data-edge', edge)
+            button.toggleAttribute('data-range', between && !previewing)
+            button.toggleAttribute('data-preview', between && previewing)
+            button.setAttribute('aria-pressed', String(edge))
+          })
+          // Drop a trailing week that belongs entirely to the next month.
+          days
+            .slice(35)
+            .forEach((button) => (button.hidden = parts(first - offset + 35).month !== view.month))
+          if (monthLabel) {
+            monthLabel.textContent = new Date(first * dayMs).toLocaleDateString('en-US', {
+              month: 'long',
+              year: 'numeric',
+              timeZone: 'UTC',
+            })
+          }
+          presets.forEach((button) => {
+            if (button.dataset.preset === preset) button.setAttribute('aria-current', 'true')
+            else button.removeAttribute('aria-current')
+          })
+          if (next) next.disabled = toDay(view.year, view.month + 1, 1) > today
+          if (summary) {
+            if (start === null) summary.textContent = 'Pick a start date'
+            else if (end === null) summary.textContent = 'Pick an end date'
+            else
+              summary.textContent = `${Math.abs(end - start) + 1} ${start === end ? 'day' : 'days'} selected`
+          }
+          if (apply) apply.disabled = start === null || end === null
+        }
+        const slide = (direction) => {
+          if (reducedMotion.matches) return
+          const grid = days[0].parentElement
+          grid?.animate(
+            [
+              { opacity: 0.2, transform: `translateX(${direction * 12}px)` },
+              { opacity: 1, transform: 'none' },
+            ],
+            { duration: 180, easing: 'cubic-bezier(.22,1,.36,1)' },
+          )
+        }
+        const showMonth = (year, month) => {
+          const target = parts(toDay(year, month, 1))
+          const direction = Math.sign(
+            toDay(target.year, target.month, 1) - toDay(view.year, view.month, 1),
+          )
+          view = { year: target.year, month: target.month }
+          render()
+          if (direction) slide(direction)
+        }
+        const onDayClick = (event) => {
+          const button = event.target.closest('[data-day]')
+          if (!button || button.disabled) return
+          const day = Number(button.dataset.day)
+          preset = 'custom'
+          if (start === null || end !== null) {
+            start = day
+            end = null
+          } else {
+            end = day
+            if (end < start) [start, end] = [end, start]
+          }
+          hover = null
+          render()
+        }
+        const onDayHover = (event) => {
+          const button = event.target.closest('[data-day]')
+          const day = button && !button.disabled ? Number(button.dataset.day) : null
+          if (day === hover || start === null || end !== null) return
+          hover = day
+          render()
+        }
+        const onPreset = (event) => {
+          const key = event.currentTarget.dataset.preset ?? 'custom'
+          preset = key
+          const range = presetRanges[key]
+          if (range) {
+            ;[start, end] = range
+            const { year, month } = parts(range[1])
+            showMonth(year, month)
+          } else {
+            start = null
+            end = null
+            render()
+          }
+        }
+        const onToggle = () => {
+          dialog.hidden = !dialog.hidden
+          trigger?.setAttribute('aria-expanded', String(!dialog.hidden))
+        }
+        const onApply = () => {
+          if (start === null || end === null) return
+          applied = { start, end, preset, view: { ...view } }
+          if (triggerLabel) triggerLabel.textContent = label(start, end)
+          if (!reducedMotion.matches) {
+            trigger?.animate(
+              [{ transform: 'scale(1)' }, { transform: 'scale(1.015)' }, { transform: 'scale(1)' }],
+              { duration: 260, easing: 'ease-out' },
+            )
+          }
+        }
+        const onCancel = () => {
+          ;({ start, end, preset } = applied)
+          hover = null
+          showMonth(applied.view.year, applied.view.month)
+        }
+        const onPrevious = () => showMonth(view.year, view.month - 1)
+        const onNext = () => showMonth(view.year, view.month + 1)
+        const grid = days[0].parentElement
+        const onGridLeave = () => {
+          if (hover === null) return
+          hover = null
+          render()
+        }
+        grid?.addEventListener('click', onDayClick)
+        grid?.addEventListener('pointerover', onDayHover)
+        grid?.addEventListener('focusin', onDayHover)
+        grid?.addEventListener('pointerleave', onGridLeave)
+        presets.forEach((button) => button.addEventListener('click', onPreset))
+        trigger?.addEventListener('click', onToggle)
+        apply?.addEventListener('click', onApply)
+        cancel?.addEventListener('click', onCancel)
+        previous?.addEventListener('click', onPrevious)
+        next?.addEventListener('click', onNext)
+        render()
+        return () => {
+          grid?.removeEventListener('click', onDayClick)
+          grid?.removeEventListener('pointerover', onDayHover)
+          grid?.removeEventListener('focusin', onDayHover)
+          grid?.removeEventListener('pointerleave', onGridLeave)
+          presets.forEach((button) => button.removeEventListener('click', onPreset))
+          trigger?.removeEventListener('click', onToggle)
+          apply?.removeEventListener('click', onApply)
+          cancel?.removeEventListener('click', onCancel)
+          previous?.removeEventListener('click', onPrevious)
+          next?.removeEventListener('click', onNext)
+        }
+      }
+
+      document.querySelectorAll('[data-date-range]').forEach((root) => wireDateRange(root))
+    </script>
   </body>
 </html>

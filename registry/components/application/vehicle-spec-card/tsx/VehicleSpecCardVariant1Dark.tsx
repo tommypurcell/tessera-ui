@@ -37,7 +37,7 @@ export function VehicleSpecCardVariant1Dark({
   const defaultContent = (
     <>
 <div className="w-full max-w-sm overflow-hidden rounded-lg border border-gray-700 bg-gray-900 shadow-sm">
-      <div className="relative aspect-[16/10] w-full bg-gradient-to-br from-slate-700 to-slate-900">
+      <div className="relative aspect-[16/10] w-full bg-gradient-to-br from-gray-700 to-gray-900">
         <span className="absolute right-3 top-3 inline-flex items-center rounded-full bg-gray-900/90 px-2 py-0.5 text-[11px] font-medium text-gray-200 shadow-sm ring-1 ring-gray-700">Certified</span>
       </div>
 

@@ -3,14 +3,14 @@ import type { HTMLAttributes, ReactNode } from 'react'
 type Props = HTMLAttributes<HTMLDivElement> & { children?: ReactNode }
 const cx = (...classes: Array<string | false | undefined>) => classes.filter(Boolean).join(' ')
 const field =
-  'rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 shadow-sm outline-none focus-visible:border-blue-600 focus-visible:ring-2 focus-visible:ring-blue-600/20 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100'
+  'rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 shadow-sm outline-none focus-visible:border-blue-600 focus-visible:ring-2 focus-visible:ring-blue-600/20 dark:border-gray-700 dark:bg-gray-950 dark:text-gray-100'
 const button =
-  'inline-flex h-10 items-center justify-center rounded-lg bg-blue-600 px-4 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950'
+  'inline-flex h-10 items-center justify-center rounded-lg bg-blue-600 px-4 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-950'
 
 export const CommandMenu = ({ children = 'Search actions', className, ...props }: Props) => (
   <div
     className={cx(
-      'grid w-72 gap-2 rounded-xl border border-slate-200 bg-white p-2 shadow-lg dark:border-slate-800 dark:bg-slate-900',
+      'grid w-72 gap-2 rounded-xl border border-slate-200 bg-white p-2 shadow-lg dark:border-gray-800 dark:bg-gray-900',
       className,
     )}
     {...props}
@@ -22,7 +22,7 @@ export const CommandMenu = ({ children = 'Search actions', className, ...props }
     />
     <button
       type="button"
-      className="rounded-md px-3 py-2 text-left text-sm text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
+      className="rounded-md px-3 py-2 text-left text-sm text-slate-700 hover:bg-slate-100 dark:text-gray-200 dark:hover:bg-gray-800"
     >
       Open project <kbd className="float-right font-mono text-xs text-slate-400">↵</kbd>
     </button>
@@ -62,11 +62,11 @@ export const OTPInput = ({ className, ...props }: Props) => (
 export const DragAndDropUpload = ({ className }: Props) => (
   <label
     className={cx(
-      'grid w-80 cursor-pointer place-items-center gap-1 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 p-6 text-center dark:border-slate-700 dark:bg-slate-900',
+      'grid w-80 cursor-pointer place-items-center gap-1 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 p-6 text-center dark:border-gray-700 dark:bg-gray-900',
       className,
     )}
   >
-    <span className="text-sm font-semibold text-slate-800 dark:text-slate-100">
+    <span className="text-sm font-semibold text-slate-800 dark:text-gray-100">
       Drop files here
     </span>
     <span className="text-xs text-slate-500">or choose from your device</span>
@@ -75,7 +75,7 @@ export const DragAndDropUpload = ({ className }: Props) => (
 )
 export const Combobox = ({ className, ...props }: Props) => (
   <div className={cx('grid w-72 gap-1', className)} {...props}>
-    <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Project</label>
+    <label className="text-xs font-semibold text-slate-700 dark:text-gray-300">Project</label>
     <input
       role="combobox"
       aria-expanded="true"
@@ -85,7 +85,7 @@ export const Combobox = ({ className, ...props }: Props) => (
     />
     <div
       role="listbox"
-      className="rounded-lg border border-slate-200 bg-white p-1 text-sm shadow-md dark:border-slate-800 dark:bg-slate-900"
+      className="rounded-lg border border-slate-200 bg-white p-1 text-sm shadow-md dark:border-gray-800 dark:bg-gray-900"
     >
       <div
         role="option"
@@ -94,7 +94,7 @@ export const Combobox = ({ className, ...props }: Props) => (
       >
         Tessera
       </div>
-      <div role="option" className="px-2 py-1.5 text-slate-600 dark:text-slate-300">
+      <div role="option" className="px-2 py-1.5 text-slate-600 dark:text-gray-300">
         Atlas
       </div>
     </div>
@@ -103,7 +103,7 @@ export const Combobox = ({ className, ...props }: Props) => (
 export const Calendar = ({ className, ...props }: Props) => (
   <div
     className={cx(
-      'w-64 rounded-xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900',
+      'w-64 rounded-xl border border-slate-200 bg-white p-3 dark:border-gray-800 dark:bg-gray-900',
       className,
     )}
     {...props}
@@ -121,7 +121,7 @@ export const Calendar = ({ className, ...props }: Props) => (
           type="button"
           key={index}
           className={cx(
-            'grid size-7 place-items-center rounded-md text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800',
+            'grid size-7 place-items-center rounded-md text-slate-700 hover:bg-slate-100 dark:text-gray-300 dark:hover:bg-gray-800',
             index === 14 && 'bg-blue-600 text-white hover:bg-blue-600',
           )}
         >
@@ -133,7 +133,7 @@ export const Calendar = ({ className, ...props }: Props) => (
 )
 export const DateField = ({ className }: Props) => (
   <label
-    className={cx('grid gap-1 text-xs font-semibold text-slate-700 dark:text-slate-300', className)}
+    className={cx('grid gap-1 text-xs font-semibold text-slate-700 dark:text-gray-300', className)}
   >
     Date
     <input type="text" placeholder="MM / DD / YYYY" className={cx(field, 'h-10 font-normal')} />
@@ -142,27 +142,27 @@ export const DateField = ({ className }: Props) => (
 export const ResizablePanels = ({ className, ...props }: Props) => (
   <div
     className={cx(
-      'flex h-32 w-96 overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800',
+      'flex h-32 w-96 overflow-hidden rounded-xl border border-slate-200 dark:border-gray-800',
       className,
     )}
     {...props}
   >
-    <div className="flex-1 bg-slate-50 p-4 text-sm dark:bg-slate-900">Preview</div>
+    <div className="flex-1 bg-slate-50 p-4 text-sm dark:bg-gray-900">Preview</div>
     <button
       type="button"
       role="separator"
       aria-label="Resize panels"
       aria-valuenow={50}
-      className="w-2 cursor-col-resize border-x border-slate-200 bg-white hover:bg-blue-50 focus-visible:bg-blue-50 dark:border-slate-800 dark:bg-slate-950"
+      className="w-2 cursor-col-resize border-x border-slate-200 bg-white hover:bg-blue-50 focus-visible:bg-blue-50 dark:border-gray-800 dark:bg-gray-950"
     />
-    <div className="flex-1 bg-white p-4 text-sm dark:bg-slate-950">Inspector</div>
+    <div className="flex-1 bg-white p-4 text-sm dark:bg-gray-950">Inspector</div>
   </div>
 )
 export const DashboardSidebar = ({ className, ...props }: Props) => (
   <nav
     aria-label="Dashboard"
     className={cx(
-      'grid w-56 gap-1 rounded-xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900',
+      'grid w-56 gap-1 rounded-xl border border-slate-200 bg-white p-3 dark:border-gray-800 dark:bg-gray-900',
       className,
     )}
     {...props}
@@ -176,7 +176,7 @@ export const DashboardSidebar = ({ className, ...props }: Props) => (
           'rounded-md px-2 py-2 text-sm',
           index === 0
             ? 'bg-blue-50 font-semibold text-blue-700 dark:bg-blue-950 dark:text-blue-300'
-            : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800',
+            : 'text-slate-600 hover:bg-slate-100 dark:text-gray-300 dark:hover:bg-gray-800',
         )}
       >
         {item}
@@ -192,7 +192,7 @@ export const DatePicker = ({ className, ...props }: Props) => (
       type="button"
       className={cx(
         button,
-        'justify-between bg-white text-slate-700 dark:bg-slate-900 dark:text-slate-200',
+        'justify-between bg-white text-slate-700 dark:bg-gray-900 dark:text-gray-200',
       )}
     >
       Jul 24, 2026 <span>⌄</span>
@@ -206,7 +206,7 @@ export const DateInput = ({ className }: Props) => (
 export const Dropdown = ({ className, ...props }: Props) => (
   <div
     className={cx(
-      'grid w-44 gap-1 rounded-xl border border-slate-200 bg-white p-1 shadow-md dark:border-slate-800 dark:bg-slate-900',
+      'grid w-44 gap-1 rounded-xl border border-slate-200 bg-white p-1 shadow-md dark:border-gray-800 dark:bg-gray-900',
       className,
     )}
     {...props}
@@ -215,7 +215,7 @@ export const Dropdown = ({ className, ...props }: Props) => (
       <button
         type="button"
         key={item}
-        className="rounded-md px-3 py-2 text-left text-sm hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
+        className="rounded-md px-3 py-2 text-left text-sm hover:bg-slate-100 dark:text-gray-200 dark:hover:bg-gray-800"
       >
         {item}
       </button>
@@ -226,7 +226,7 @@ export const Drawer = ({ className, ...props }: Props) => (
   <aside
     aria-label="Details"
     className={cx(
-      'w-72 rounded-xl border border-slate-200 bg-white p-5 shadow-lg dark:border-slate-800 dark:bg-slate-900',
+      'w-72 rounded-xl border border-slate-200 bg-white p-5 shadow-lg dark:border-gray-800 dark:bg-gray-900',
       className,
     )}
     {...props}
@@ -246,7 +246,7 @@ export const Modal = ({ className, ...props }: Props) => (
     aria-modal="true"
     aria-labelledby="modal-title"
     className={cx(
-      'w-80 rounded-xl border border-slate-200 bg-white p-5 shadow-xl dark:border-slate-800 dark:bg-slate-900',
+      'w-80 rounded-xl border border-slate-200 bg-white p-5 shadow-xl dark:border-gray-800 dark:bg-gray-900',
       className,
     )}
     {...props}

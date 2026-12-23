@@ -42,14 +42,14 @@ export function RadarChartDark({ title, axes, size = 220 }: RadarChartVariant1Da
             key={pct}
             points={axes.map((_, i) => pointAt(i, pct)).map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ')}
             fill="none"
-            stroke="#374151"
+            stroke="#353536"
             strokeWidth={1}
           />
         ))}
 
         {axes.map((_, i) => {
           const outer = pointAt(i, 100)
-          return <line key={i} x1={cx} y1={cy} x2={outer.x} y2={outer.y} stroke="#374151" strokeWidth={1} />
+          return <line key={i} x1={cx} y1={cy} x2={outer.x} y2={outer.y} stroke="#353536" strokeWidth={1} />
         })}
 
         <polygon points={dataPolygon} fill="#60a5fa" fillOpacity={0.25} stroke="#60a5fa" strokeWidth={2} />

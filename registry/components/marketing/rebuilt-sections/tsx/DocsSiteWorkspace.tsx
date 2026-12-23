@@ -27,7 +27,7 @@ function InlineText({ text }: { text: string }) {
     <>
       {parts.map((part, index) =>
         part.startsWith('`') && part.endsWith('`') ? (
-          <code key={index} className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[0.85em] text-slate-800 dark:bg-slate-800 dark:text-slate-200">
+          <code key={index} className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[0.85em] text-slate-800 dark:bg-gray-800 dark:text-gray-200">
             {part.slice(1, -1)}
           </code>
         ) : (
@@ -473,7 +473,7 @@ export function DocsSiteWorkspace({
               <NavGroupIcon icon={group.icon} />
               {group.label}
             </p>
-            <ul className="mt-1 space-y-0.5 border-l border-slate-200 dark:border-slate-800">
+            <ul className="mt-1 space-y-0.5 border-l border-slate-200 dark:border-gray-800">
               {group.pages.map((page) => (
                 <li key={page.id}>
                   <button
@@ -483,7 +483,7 @@ export function DocsSiteWorkspace({
                     className={`-ml-px block cursor-pointer border-l-2 px-3 py-1 text-left text-sm transition ${
                       activePage === page.id
                         ? 'border-emerald-600 font-medium text-emerald-700 dark:border-emerald-500 dark:text-emerald-400'
-                        : 'border-transparent text-slate-600 hover:border-slate-300 hover:text-slate-950 dark:text-slate-400 dark:hover:border-slate-700 dark:hover:text-white'
+                        : 'border-transparent text-slate-600 hover:border-slate-300 hover:text-slate-950 dark:text-gray-400 dark:hover:border-gray-700 dark:hover:text-white'
                     }`}
                   >
                     {page.label}
@@ -508,7 +508,7 @@ export function DocsSiteWorkspace({
                 type="button"
                 onClick={() => scrollToSection(section.id)}
                 className={`flex w-full cursor-pointer items-center gap-2 px-3 text-left text-sm transition ${
-                  isActive ? 'font-medium text-emerald-700 dark:text-emerald-400' : 'text-slate-500 hover:text-slate-950 dark:text-slate-500 dark:hover:text-white'
+                  isActive ? 'font-medium text-emerald-700 dark:text-emerald-400' : 'text-slate-500 hover:text-slate-950 dark:text-gray-500 dark:hover:text-white'
                 }`}
               >
                 <span className={`size-1.5 shrink-0 rounded-full ${isActive ? 'bg-emerald-600 dark:bg-emerald-400' : 'bg-transparent'}`} />
@@ -523,31 +523,31 @@ export function DocsSiteWorkspace({
 
   const defaultContent = (
     <>
-      <div className="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
+      <div className="border-b border-slate-200 bg-white dark:border-gray-800 dark:bg-gray-950">
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-6 px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-2">
-            <div className="grid size-8 place-items-center rounded-lg bg-slate-950 text-sm font-semibold text-white dark:bg-white dark:text-slate-950">D</div>
+            <div className="grid size-8 place-items-center rounded-lg bg-slate-950 text-sm font-semibold text-white dark:bg-white dark:text-gray-950">D</div>
             <span className="text-sm font-semibold text-slate-950 dark:text-white">Docs</span>
           </div>
-          <nav aria-label="Primary" className="hidden items-center gap-1 text-sm font-medium text-slate-600 sm:flex dark:text-slate-400">
-            <span className="rounded-full bg-slate-100 px-3 py-1.5 text-slate-950 dark:bg-slate-800 dark:text-white">Docs</span>
+          <nav aria-label="Primary" className="hidden items-center gap-1 text-sm font-medium text-slate-600 sm:flex dark:text-gray-400">
+            <span className="rounded-full bg-slate-100 px-3 py-1.5 text-slate-950 dark:bg-gray-800 dark:text-white">Docs</span>
             <span className="px-3 py-1.5">Components</span>
             <span className="px-3 py-1.5">Blog</span>
           </nav>
-          <div className="ml-auto hidden items-center gap-2 rounded-lg border border-slate-200 px-3 py-1.5 text-sm text-slate-500 sm:flex dark:border-slate-800 dark:text-slate-400">
+          <div className="ml-auto hidden items-center gap-2 rounded-lg border border-slate-200 px-3 py-1.5 text-sm text-slate-500 sm:flex dark:border-gray-800 dark:text-gray-400">
             <span>Search docs</span>
-            <span className="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-xs dark:border-slate-700 dark:bg-slate-800">/</span>
+            <span className="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-xs dark:border-gray-700 dark:bg-gray-800">/</span>
           </div>
         </div>
       </div>
 
-      <section className="bg-slate-50 dark:bg-slate-950">
+      <section className="bg-slate-50 dark:bg-gray-950">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
           <div className="mb-4 flex items-center gap-2 lg:hidden">
             <button
               type="button"
               onClick={() => setIsNavOpen(true)}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
+              className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-300"
             >
               <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.75" stroke="currentColor" className="size-4">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5" />
@@ -558,7 +558,7 @@ export function DocsSiteWorkspace({
               <button
                 type="button"
                 onClick={() => setIsOutlineOpen((open) => !open)}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-300"
               >
                 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.75" stroke="currentColor" className="size-4">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 6.75h12M8.25 12h12M8.25 17.25h12M3.75 6.75h.008v.008H3.75V6.75zm0 5.25h.008v.008H3.75V12zm0 5.25h.008v.008H3.75v-.008z" />
@@ -566,7 +566,7 @@ export function DocsSiteWorkspace({
                 On this page
               </button>
               {isOutlineOpen && (
-                <div className="absolute top-full right-0 z-20 mt-2 w-64 rounded-xl border border-slate-200 bg-white p-3 shadow-lg dark:border-slate-800 dark:bg-slate-900">
+                <div className="absolute top-full right-0 z-20 mt-2 w-64 rounded-xl border border-slate-200 bg-white p-3 shadow-lg dark:border-gray-800 dark:bg-gray-900">
                   {renderOutlineList()}
                 </div>
               )}
@@ -581,12 +581,12 @@ export function DocsSiteWorkspace({
                 onClick={() => setIsNavOpen(false)}
                 className="absolute inset-0 cursor-pointer bg-slate-950/40"
               />
-              <div className="absolute inset-y-0 left-0 w-72 max-w-[85vw] overflow-y-auto bg-white p-4 shadow-xl dark:bg-slate-950">
+              <div className="absolute inset-y-0 left-0 w-72 max-w-[85vw] overflow-y-auto bg-white p-4 shadow-xl dark:bg-gray-950">
                 <button
                   type="button"
                   onClick={() => setIsNavOpen(false)}
                   aria-label="Close menu"
-                  className="mb-4 inline-flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 px-3 py-1.5 text-sm text-slate-600 dark:border-slate-800 dark:text-slate-400"
+                  className="mb-4 inline-flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 px-3 py-1.5 text-sm text-slate-600 dark:border-gray-800 dark:text-gray-400"
                 >
                   <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.75" stroke="currentColor" className="size-4">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -601,16 +601,16 @@ export function DocsSiteWorkspace({
           <div className="grid gap-8 lg:grid-cols-[220px_minmax(0,1fr)_200px]">
             <aside className="hidden lg:sticky lg:top-8 lg:block lg:self-start">{renderNavList()}</aside>
 
-            <div className="min-w-0 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 dark:border-slate-800 dark:bg-slate-900">
+            <div className="min-w-0 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 dark:border-gray-800 dark:bg-gray-900">
               <div className="flex items-start justify-between gap-4">
-                <p className="flex items-center gap-1.5 text-sm text-slate-500 dark:text-slate-500">
+                <p className="flex items-center gap-1.5 text-sm text-slate-500 dark:text-gray-500">
                   <span>{active.eyebrow}</span>
                   <span aria-hidden="true">/</span>
                   <span>{active.title}</span>
                 </p>
                 <button
                   type="button"
-                  className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:border-slate-300 dark:border-slate-700 dark:text-slate-300 dark:hover:border-slate-600"
+                  className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:border-slate-300 dark:border-gray-700 dark:text-gray-300 dark:hover:border-gray-600"
                 >
                   <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.75" stroke="currentColor" className="size-4">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
@@ -622,7 +622,7 @@ export function DocsSiteWorkspace({
                 </button>
               </div>
               <h1 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-slate-950 dark:text-white">{active.title}</h1>
-              <p className="mt-3 max-w-2xl text-base leading-7 text-slate-600 dark:text-slate-400">{active.summary}</p>
+              <p className="mt-3 max-w-2xl text-base leading-7 text-slate-600 dark:text-gray-400">{active.summary}</p>
 
               <div className="mt-8 space-y-8">
                 {active.sections.map((section) => (
@@ -630,7 +630,7 @@ export function DocsSiteWorkspace({
                     <h2 className="font-serif text-xl font-semibold tracking-tight text-slate-950 dark:text-white">{section.heading}</h2>
                     <div className="mt-3 space-y-4">
                       {section.body.map((paragraph) => (
-                        <p key={paragraph} className="max-w-2xl text-sm leading-7 text-slate-700 dark:text-slate-300">
+                        <p key={paragraph} className="max-w-2xl text-sm leading-7 text-slate-700 dark:text-gray-300">
                           <InlineText text={paragraph} />
                         </p>
                       ))}
@@ -640,12 +640,12 @@ export function DocsSiteWorkspace({
                       <ol className="mt-4 max-w-2xl space-y-4">
                         {section.steps.map((step, index) => (
                           <li key={step.title} className="flex gap-3">
-                            <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-slate-950 text-xs font-semibold text-white dark:bg-white dark:text-slate-950">
+                            <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-slate-950 text-xs font-semibold text-white dark:bg-white dark:text-gray-950">
                               {index + 1}
                             </span>
                             <div>
                               <p className="text-sm font-semibold text-slate-950 dark:text-white">{step.title}</p>
-                              <p className="mt-0.5 text-sm leading-6 text-slate-600 dark:text-slate-400">{step.body}</p>
+                              <p className="mt-0.5 text-sm leading-6 text-slate-600 dark:text-gray-400">{step.body}</p>
                             </div>
                           </li>
                         ))}
@@ -653,12 +653,12 @@ export function DocsSiteWorkspace({
                     )}
 
                     {section.table && (
-                      <div className="mt-4 max-w-2xl overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-800">
+                      <div className="mt-4 max-w-2xl overflow-x-auto rounded-lg border border-slate-200 dark:border-gray-800">
                         <table className="w-full text-left text-sm">
                           <thead>
-                            <tr className="border-b border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-800/50">
+                            <tr className="border-b border-slate-200 bg-slate-50 dark:border-gray-800 dark:bg-gray-800/50">
                               {section.table.columns.map((column) => (
-                                <th key={column} className="px-4 py-2 font-semibold text-slate-700 dark:text-slate-300">
+                                <th key={column} className="px-4 py-2 font-semibold text-slate-700 dark:text-gray-300">
                                   {column}
                                 </th>
                               ))}
@@ -666,14 +666,14 @@ export function DocsSiteWorkspace({
                           </thead>
                           <tbody>
                             {section.table.rows.map((row, rowIndex) => (
-                              <tr key={rowIndex} className={rowIndex > 0 ? 'border-t border-slate-200 dark:border-slate-800' : ''}>
+                              <tr key={rowIndex} className={rowIndex > 0 ? 'border-t border-slate-200 dark:border-gray-800' : ''}>
                                 {row.map((cell, cellIndex) => (
                                   <td
                                     key={cellIndex}
                                     className={
                                       cellIndex === 0
-                                        ? 'px-4 py-2 font-mono text-xs text-slate-900 dark:text-slate-100'
-                                        : 'px-4 py-2 text-slate-600 dark:text-slate-400'
+                                        ? 'px-4 py-2 font-mono text-xs text-slate-900 dark:text-gray-100'
+                                        : 'px-4 py-2 text-slate-600 dark:text-gray-400'
                                     }
                                   >
                                     {cell}
@@ -701,7 +701,7 @@ export function DocsSiteWorkspace({
                 ))}
               </div>
 
-              <div className="mt-10 flex items-center justify-between border-t border-slate-200 pt-6 dark:border-slate-800">
+              <div className="mt-10 flex items-center justify-between border-t border-slate-200 pt-6 dark:border-gray-800">
                 {(() => {
                   const index = allPages.findIndex((page) => page.id === activePage)
                   const previous = allPages[index - 1]
@@ -712,9 +712,9 @@ export function DocsSiteWorkspace({
                         <button
                           type="button"
                           onClick={() => goToPage(previous.id)}
-                          className="cursor-pointer text-left text-sm text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white"
+                          className="cursor-pointer text-left text-sm text-slate-600 hover:text-slate-950 dark:text-gray-400 dark:hover:text-white"
                         >
-                          <span className="block text-xs text-slate-400 dark:text-slate-500">Previous</span>
+                          <span className="block text-xs text-slate-400 dark:text-gray-500">Previous</span>
                           <span className="font-medium">{previous.label}</span>
                         </button>
                       ) : (
@@ -724,9 +724,9 @@ export function DocsSiteWorkspace({
                         <button
                           type="button"
                           onClick={() => goToPage(next.id)}
-                          className="cursor-pointer text-right text-sm text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white"
+                          className="cursor-pointer text-right text-sm text-slate-600 hover:text-slate-950 dark:text-gray-400 dark:hover:text-white"
                         >
-                          <span className="block text-xs text-slate-400 dark:text-slate-500">Next</span>
+                          <span className="block text-xs text-slate-400 dark:text-gray-500">Next</span>
                           <span className="font-medium">{next.label}</span>
                         </button>
                       ) : (
@@ -739,7 +739,7 @@ export function DocsSiteWorkspace({
             </div>
 
             <aside className="hidden lg:sticky lg:top-8 lg:block lg:self-start">
-              <p className="px-3 text-xs font-semibold uppercase tracking-[0.16em] text-slate-400 dark:text-slate-500">On this page</p>
+              <p className="px-3 text-xs font-semibold uppercase tracking-[0.16em] text-slate-400 dark:text-gray-500">On this page</p>
               <div className="mt-2">{renderOutlineList()}</div>
             </aside>
           </div>
