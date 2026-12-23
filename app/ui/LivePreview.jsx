@@ -24,8 +24,8 @@ function useIsDark() {
   return dark
 }
 
-// Renders a component's live example inside a card at natural scale, centred
-// on the card surface, and shrinks it only when it would not fit. Shows the
+// Renders a component's live, interactive example inside a card at natural
+// scale, centred on the card surface, and shrinks it only when it would not fit. Shows the
 // screenshot until the example has loaded and been measured.
 export default function LivePreview({ example, thumbnails, title }) {
   const dark = useIsDark()
@@ -45,6 +45,7 @@ export default function LivePreview({ example, thumbnails, title }) {
       return undefined
     }
     let contentObserver
+    let settleTimer = 0
     let frameRequest = 0
 
     const fit = () => {
@@ -55,8 +56,17 @@ export default function LivePreview({ example, thumbnails, title }) {
       if (!doc.getElementById('card-preview-style')) {
         const style = doc.createElement('style')
         style.id = 'card-preview-style'
-        style.textContent = `:root{color-scheme:${dark ? 'dark' : 'normal'}!important}html,body{background:transparent!important;overflow:hidden!important}body{min-height:0!important;height:auto!important}`
+        style.textContent = `:root{color-scheme:${dark ? 'dark' : 'normal'}!important}html,body{background:transparent!important;overflow:hidden!important;overscroll-behavior:none}body{min-height:0!important;height:auto!important}`
         doc.head.append(style)
+        // The frame never scrolls, so hand wheel scrolling to the page.
+        doc.addEventListener(
+          'wheel',
+          (event) => {
+            event.preventDefault()
+            window.scrollBy({ left: event.deltaX, top: event.deltaY, behavior: 'instant' })
+          },
+          { passive: false },
+        )
       }
       const cardWidth = box.clientWidth
       const cardHeight = box.clientHeight
@@ -101,10 +111,14 @@ export default function LivePreview({ example, thumbnails, title }) {
     }
     const onLoad = () => {
       scheduleFit()
+      // Refit while fonts and images settle, then stop, so opening a menu or
+      // picker inside the preview doesn't rescale the card mid-interaction.
       const body = frame.contentDocument?.body
       if (body && 'ResizeObserver' in window) {
+        contentObserver?.disconnect()
         contentObserver = new ResizeObserver(scheduleFit)
         contentObserver.observe(body)
+        settleTimer = setTimeout(() => contentObserver?.disconnect(), 1500)
       }
     }
     frame.addEventListener('load', onLoad)
@@ -118,6 +132,7 @@ export default function LivePreview({ example, thumbnails, title }) {
       boxObserver.disconnect()
       contentObserver?.disconnect()
       cancelAnimationFrame(frameRequest)
+      clearTimeout(settleTimer)
     }
   }, [src, dark, example.width])
 
@@ -130,10 +145,9 @@ export default function LivePreview({ example, thumbnails, title }) {
           key={src}
           src={src}
           title={`${title} preview`}
-          aria-hidden="true"
           tabIndex={-1}
           scrolling="no"
-          className={`pointer-events-none absolute top-0 left-0 origin-top-left border-0 transition-opacity duration-200 ${ready ? 'opacity-100' : 'opacity-0'}`}
+          className={`absolute top-0 left-0 origin-top-left border-0 transition-opacity duration-200 ${ready ? 'opacity-100' : 'opacity-0'}`}
         />
       )}
     </div>
