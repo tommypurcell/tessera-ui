@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "name": "application-segmented-control",
+  "title": "Segmented Control",
+  "description": "Segmented control with one highlight that glides under the chosen option, a scrolling track with edge fades when options overflow, and tab-list style arrow-key navigation. Ported from Arc UI (MIT, (c) Elia Kuratli).",
+  "category": "application/segmented-control",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "application",
+    "segmented-control",
+    "segmented",
+    "toggle",
+    "range",
+    "filter",
+    "view-switcher",
+    "arc-ui"
+  ],
+  "useWhen": [
+    "People pick one of a few mutually exclusive views or ranges (Day / Week / Month) and the content below updates immediately."
+  ],
+  "avoidWhen": [
+    "There are more than about six options; use a select or tabs with panels.",
+    "The choice navigates to a different page; use tabs or links."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The control can stretch to the container width and share it equally. When the options are wider than the container the track scrolls inside itself, fades only the side with more to see, and keeps the selected option in view. Touch devices get 44px targets.",
+  "accessibility": [
+    "The control is a labelled group of buttons with aria-pressed; only the selected option is a tab stop and Arrow keys, Home and End move the selection, with arrows following reading direction in RTL.",
+    "Reduced motion removes the highlight glide, the scroll animation and the value swap, leaving instant changes."
+  ],
+  "compatibleWith": [],
+  "source": {
+    "repositories": [
+      {
+        "name": "Arc UI",
+        "url": "https://github.com/kuratlielia/uiarc",
+        "commit": "869eddfb43d9ceb2f51a32478e909944ad494e8b"
+      }
+    ],
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Elia Kuratli. Ported from Arc UI registry/components/segmented-control under the MIT License; see the Arc UI section of NOTICE.",
+    "modifications": "Rewritten without motion/react or CSS modules: Tailwind utility classes, a measured CSS-transitioned highlight in place of the shared layoutId animation, a mask-image scroll fade driven by data attributes, Tessera light and dark palettes, a stats-card wrapper with Tessera's universal content-slot props, and a vanilla-JS HTML preview. The indicatorTransition prop is dropped."
+  },
+  "variants": [
+    {
+      "id": "segmented-control-1",
+      "title": "Range switcher card",
+      "description": "Analytics card with a full-width Day / Week / Month / Year control; the highlight glides to the chosen range and the visitor count and trend swap.",
+      "source": {
+        "html": "../../../../public/examples/application/segmented-control/1.html",
+        "tsx": "tsx/SegmentedControlVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "default"
+      ],
+      "accessibility": [
+        "Each option is a button with aria-pressed inside a labelled group."
+      ]
+    },
+    {
+      "id": "segmented-control-1-dark",
+      "title": "Range switcher card (Dark)",
+      "description": "Range switcher card adapted for dark surfaces with a raised gray highlight and indigo-400 selected text.",
+      "source": {
+        "html": "../../../../public/examples/application/segmented-control/1-dark.html",
+        "tsx": "tsx/SegmentedControlVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "default"
+      ],
+      "accessibility": [
+        "Selected text uses indigo-400 on gray-800 to keep AA contrast."
+      ]
+    }
+  ]
+}

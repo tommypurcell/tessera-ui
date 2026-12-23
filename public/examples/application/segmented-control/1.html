@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" class="font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="flex min-h-64 items-center justify-center bg-gray-50 p-6">
+    <!-- Ported from Arc UI (MIT, (c) Elia Kuratli, github.com/kuratlielia/uiarc) -->
+    <div data-segmented-root class="w-full max-w-sm rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+      <h2 class="text-base font-semibold text-gray-900">Visitors</h2>
+      <p class="mt-1 text-sm text-gray-600">Unique people who opened your site.</p>
+
+      <div role="group" aria-label="Time range" class="mt-5 flex max-w-full min-w-0 rounded-xl border border-gray-200 bg-gray-100">
+        <div
+          data-segmented-track
+          class="relative isolate flex min-w-0 flex-1 gap-0.5 overflow-x-auto overscroll-x-contain rounded-[inherit] p-[3px] [mask-image:linear-gradient(to_right,transparent,#000_var(--fade-start),#000_calc(100%_-_var(--fade-end)),transparent)] [--fade-end:0px] [--fade-start:0px] [scrollbar-width:none] data-[fade-end]:[--fade-end:20px] data-[fade-start]:[--fade-start:20px] [&::-webkit-scrollbar]:hidden"
+        >
+          <span
+            data-segmented-thumb
+            aria-hidden="true"
+            class="pointer-events-none absolute top-[3px] bottom-[3px] left-0 -z-10 hidden rounded-lg border border-gray-200 bg-white data-[ready]:transition-[translate,width] data-[ready]:duration-[240ms] data-[ready]:ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none"
+          ></span>
+          <button type="button" data-value="day" aria-pressed="false" tabindex="-1" class="relative inline-flex h-9 min-w-max flex-[1_1_0] cursor-pointer items-center justify-center rounded-lg px-3 text-sm font-medium whitespace-nowrap text-gray-500 transition-colors duration-150 hover:text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-inset aria-pressed:text-indigo-600 motion-reduce:transition-none [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11">Day</button>
+          <button type="button" data-value="week" aria-pressed="true" tabindex="0" class="relative inline-flex h-9 min-w-max flex-[1_1_0] cursor-pointer items-center justify-center rounded-lg px-3 text-sm font-medium whitespace-nowrap text-gray-500 transition-colors duration-150 hover:text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-inset aria-pressed:text-indigo-600 motion-reduce:transition-none [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11">Week</button>
+          <button type="button" data-value="month" aria-pressed="false" tabindex="-1" class="relative inline-flex h-9 min-w-max flex-[1_1_0] cursor-pointer items-center justify-center rounded-lg px-3 text-sm font-medium whitespace-nowrap text-gray-500 transition-colors duration-150 hover:text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-inset aria-pressed:text-indigo-600 motion-reduce:transition-none [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11">Month</button>
+          <button type="button" data-value="year" aria-pressed="false" tabindex="-1" class="relative inline-flex h-9 min-w-max flex-[1_1_0] cursor-pointer items-center justify-center rounded-lg px-3 text-sm font-medium whitespace-nowrap text-gray-500 transition-colors duration-150 hover:text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-inset aria-pressed:text-indigo-600 motion-reduce:transition-none [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11">Year</button>
+        </div>
+      </div>
+
+      <div class="mt-5 flex flex-wrap items-end gap-x-3 gap-y-1">
+        <span data-segmented-value aria-live="polite" class="text-4xl leading-none font-semibold tracking-tight text-gray-900 tabular-nums">8,931</span>
+        <span data-segmented-delta class="pb-0.5 text-sm font-medium text-emerald-700 tabular-nums">+12.6% vs last week</span>
+      </div>
+    </div>
+
+    <script>
+      // Segmented control. One highlight glides under the chosen option; the track scrolls inside itself
+      // when the options are wider than the container, fading only the side with more to see.
+      document.querySelectorAll('[data-segmented-root]').forEach((root) => {
+        // Demo only: the numbers each range shows.
+        const data = {
+          day: ['1,284', '+4.2% vs yesterday'],
+          week: ['8,931', '+12.6% vs last week'],
+          month: ['36,402', '+8.1% vs last month'],
+          year: ['412,870', '+21.4% vs last year'],
+        }
+        const track = root.querySelector('[data-segmented-track]')
+        const thumb = track.querySelector('[data-segmented-thumb]')
+        const options = [...track.querySelectorAll('button')]
+        const valueText = root.querySelector('[data-segmented-value]')
+        const deltaText = root.querySelector('[data-segmented-delta]')
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+        let selected = options.findIndex((option) => option.getAttribute('aria-pressed') === 'true')
+        let keyboard = false
+        let first = true
+
+        function placeThumb() {
+          const node = options[selected]
+          thumb.classList.remove('hidden')
+          thumb.style.width = `${node.offsetWidth}px`
+          // Physical left: offsetLeft is measured from the same padding edge in LTR and RTL.
+          thumb.style.translate = `${node.offsetLeft}px 0`
+        }
+
+        function updateEdges() {
+          const rest = track.scrollWidth - track.clientWidth - Math.abs(track.scrollLeft)
+          track.toggleAttribute('data-fade-start', Math.abs(track.scrollLeft) > 1)
+          track.toggleAttribute('data-fade-end', rest > 1)
+        }
+
+        // The selected option is always scrolled fully into view, with a little room so it clears the fade.
+        function revealSelected() {
+          const node = options[selected]
+          if (track.scrollWidth <= track.clientWidth) return
+          const room = 20
+          const start = node.offsetLeft - room
+          const end = node.offsetLeft + node.offsetWidth + room - track.clientWidth
+          const left = track.scrollLeft > start ? start : track.scrollLeft < end ? end : track.scrollLeft
+          if (left !== track.scrollLeft) {
+            track.scrollTo({ left: Math.max(0, left), behavior: first || keyboard || reducedMotion.matches ? 'auto' : 'smooth' })
+          }
+        }
+
+        function render(animate) {
+          const [amount, delta] = data[options[selected].dataset.value]
+          valueText.textContent = amount
+          deltaText.textContent = delta
+          if (animate && !reducedMotion.matches) {
+            ;[valueText, deltaText].forEach((node) =>
+              node.animate([{ opacity: 0, translate: '0 .3em', filter: 'blur(2px)' }, { opacity: 1, translate: '0 0', filter: 'blur(0)' }], {
+                duration: 200,
+                easing: 'cubic-bezier(.16,1,.3,1)',
+              }),
+            )
+          }
+        }
+
+        function select(index, focus) {
+          if (index === selected) return
+          options[selected].setAttribute('aria-pressed', 'false')
+          options[selected].tabIndex = -1
+          selected = index
+          options[index].setAttribute('aria-pressed', 'true')
+          options[index].tabIndex = 0
+          if (focus) options[index].focus({ preventScroll: true })
+          placeThumb()
+          revealSelected()
+          render(true)
+          root.dispatchEvent(new CustomEvent('segmented-change', { bubbles: true, detail: { value: options[index].dataset.value } }))
+        }
+
+        options.forEach((option, index) => {
+          option.addEventListener('click', (event) => {
+            keyboard = event.detail === 0
+            select(index, false)
+          })
+          option.addEventListener('keydown', (event) => {
+            const flip = getComputedStyle(track).direction === 'rtl' ? -1 : 1
+            const step = { ArrowRight: flip, ArrowLeft: -flip, ArrowDown: 1, ArrowUp: -1 }[event.key] ?? 0
+            const last = options.length - 1
+            const target = event.key === 'Home' ? 0 : event.key === 'End' ? last : step ? (selected + step + options.length) % options.length : -1
+            if (target < 0) return
+            event.preventDefault()
+            keyboard = true
+            select(target, true)
+          })
+        })
+
+        track.addEventListener('scroll', updateEdges, { passive: true })
+        new ResizeObserver(() => {
+          placeThumb()
+          updateEdges()
+        }).observe(track)
+        placeThumb()
+        updateEdges()
+        revealSelected()
+        render(false)
+        first = false
+        requestAnimationFrame(() => (thumb.dataset.ready = ''))
+      })
+    </script>
+  </body>
+</html>
