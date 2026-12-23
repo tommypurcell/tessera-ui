@@ -7,6 +7,12 @@ import { useEffect, useRef, useState } from 'react'
 const MIN_LAYOUT_WIDTH = 440
 // Breathing room between the example's own padding and the card edge.
 const INSET = 12
+// `bare` previews: the tile is the only frame, so the example's own card
+// chrome is removed and its content fills 92% of the tile's width.
+const BARE_INSET_RATIO = 0.04
+const BARE_STYLE =
+  'body{padding:0!important;margin:0!important;max-width:none!important}' +
+  '[data-bare-root]{border-width:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;max-width:none!important}'
 // Full-page examples (templates, sections) are laid out at desktop width and
 // shown from the top, like a page thumbnail.
 const PAGE_LAYOUT_WIDTH = 1280
@@ -26,9 +32,11 @@ function useIsDark() {
 
 // Renders a component's live, interactive example inside a card at natural
 // scale, centred on the card surface, and shrinks it only when it would not fit. Shows the
-// screenshot until the example has loaded and been measured. `trim` drops the
-// example page's own body padding, for small tiles where every pixel counts.
-export default function LivePreview({ example, thumbnails, title, trim = false }) {
+// screenshot until the example has loaded and been measured. `bare` (opt-in,
+// homepage mosaic only) strips the example's page padding and, when the page
+// is a single card, that card's border, surface, shadow and padding, so the
+// preview card is the only frame. Library grid cards don't pass it.
+export default function LivePreview({ example, thumbnails, title, bare = false }) {
   const dark = useIsDark()
   const boxReference = useRef(null)
   const frameReference = useRef(null)
@@ -57,8 +65,15 @@ export default function LivePreview({ example, thumbnails, title, trim = false }
       if (!doc.getElementById('card-preview-style')) {
         const style = doc.createElement('style')
         style.id = 'card-preview-style'
-        style.textContent = `:root{color-scheme:${dark ? 'dark' : 'normal'}!important}html,body{background:transparent!important;overflow:hidden!important;overscroll-behavior:none}body{min-height:0!important;height:auto!important${trim ? ';padding:0!important' : ''}}`
+        style.textContent = `:root{color-scheme:${dark ? 'dark' : 'normal'}!important}html,body{background:transparent!important;overflow:hidden!important;overscroll-behavior:none}body{min-height:0!important;height:auto!important}${bare ? BARE_STYLE : ''}`
         doc.head.append(style)
+        if (bare) {
+          // Only a page whose content is one element is treated as a card.
+          const roots = [...doc.body.children].filter((element) => !['SCRIPT', 'STYLE', 'TEMPLATE'].includes(element.tagName))
+          if (roots.length === 1) {
+            roots[0].setAttribute('data-bare-root', '')
+          }
+        }
         // The frame never scrolls, so hand wheel scrolling to the page.
         doc.addEventListener(
           'wheel',
@@ -76,8 +91,9 @@ export default function LivePreview({ example, thumbnails, title, trim = false }
         frame.style.height = `${cardHeight}px`
         return { width: Math.max(width, doc.documentElement.scrollWidth), height: doc.body.scrollHeight }
       }
-      const availableWidth = cardWidth - INSET * 2
-      const availableHeight = cardHeight - INSET * 2
+      const inset = bare ? cardWidth * BARE_INSET_RATIO : INSET
+      const availableWidth = cardWidth - inset * 2
+      const availableHeight = cardHeight - inset * 2
       let layoutWidth = Math.max(availableWidth, example.width ?? MIN_LAYOUT_WIDTH)
       let natural = measure(layoutWidth)
       if (natural.width > layoutWidth) {
@@ -139,7 +155,7 @@ export default function LivePreview({ example, thumbnails, title, trim = false }
       cancelAnimationFrame(frameRequest)
       clearTimeout(settleTimer)
     }
-  }, [src, dark, example.width, trim])
+  }, [src, dark, example.width, bare])
 
   return (
     <div ref={boxReference} className="absolute inset-0 overflow-hidden">

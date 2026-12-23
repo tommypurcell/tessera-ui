@@ -17,22 +17,26 @@ export const featuredComponents = [
   'application/candlestick-chart',
 ]
 
-// Homepage hero mosaic: three columns of live tiles. `height` is the desktop
-// tile height in px, `width` the layout width the example is scaled down from
-// (smaller = larger on screen). `mobile` tiles are the only ones shown on
-// phones, as a single column. Every path must also be in featuredComponents.
+// Homepage hero mosaic: three columns of live tiles, two tall and four short.
+// Each example is laid out at `width` px and scaled to fill 92% of the tile;
+// `height` is its measured content height at that width (with the card
+// chrome removed), which sets the tile's aspect ratio. A narrower `width`
+// renders the example larger. Tiles with `mobile` are the only ones shown on
+// phones, as a single column; its value is the content height at a 330px
+// phone layout width, for the tile's phone aspect ratio. Every path must also be in featuredComponents.
 export const heroMosaic = [
   [
-    { path: 'application/billing-toggle', height: 206, width: 300, mobile: true },
-    { path: 'application/plan-billing-card', height: 192, width: 330 },
+    { path: 'application/stacked-area-chart', width: 230, height: 190, mobile: 228 },
+    { path: 'application/plan-billing-card', width: 300, height: 184 },
   ],
   [
-    { path: 'application/stacked-area-chart', height: 192, width: 300, mobile: true },
-    { path: 'application/comparison-slider', height: 152, width: 300, mobile: true },
+    { path: 'application/comparison-slider', width: 300, height: 172, mobile: 186 },
+    // Extra height leaves room for the line the yearly state adds.
+    { path: 'application/billing-toggle', width: 254, height: 210, mobile: 210 },
   ],
   [
-    { path: 'application/metric-trend-grid', height: 194, width: 420 },
-    { path: 'application/slider-range-histogram', height: 162, width: 300 },
+    { path: 'application/candlestick-chart', width: 300, height: 206 },
+    { path: 'application/slider-range-histogram', width: 300, height: 160 },
   ],
 ]
 

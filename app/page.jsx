@@ -77,13 +77,17 @@ export default function HomePage() {
     .filter(Boolean)
   const mosaic = heroMosaic.map((column) =>
     column
-      .map(({ path, height, width, mobile }) => {
+      .map(({ path, width, height, mobile }) => {
         const item = byPath.get(path)
         if (!item) {
           return null
         }
         const card = toCardData(item)
-        return { ...card, height, mobile, example: card.example && { ...card.example, width } }
+        // Tile height / width: content scaled to 92% of the width, plus the
+        // 4% inset above and below.
+        const ratio = 0.92 * (height / width) + 0.08
+        const mobileRatio = mobile ? 0.92 * (mobile / 330) + 0.08 : ratio
+        return { ...card, ratio, mobileRatio, mobile: Boolean(mobile), example: card.example && { ...card.example, width } }
       })
       .filter((tile) => tile?.example),
   )
