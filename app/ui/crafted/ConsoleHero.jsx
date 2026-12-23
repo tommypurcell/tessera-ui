@@ -83,8 +83,6 @@ export default function ConsoleHero({ facts, cells, groups, scenes, tiles }) {
       if (sceneIndex !== current) {
         current = sceneIndex
         lastT = -1
-        stages.forEach((stage) => stage.toggleAttribute('data-on', false))
-        ruleBlocks.forEach((block) => block.toggleAttribute('data-on', false))
         dots.forEach((dot, index) => dot.toggleAttribute('data-on', index === sceneIndex))
         root.removeAttribute('data-fit')
         placeReticle(scene.pick)
@@ -130,8 +128,9 @@ export default function ConsoleHero({ facts, cells, groups, scenes, tiles }) {
         root.setAttribute('data-fit', '')
       }
       if (lastT < T.mount && t >= T.mount) {
-        stages[sceneIndex]?.setAttribute('data-on', '')
-        ruleBlocks[sceneIndex]?.setAttribute('data-on', '')
+        // Swap at mount, so the previous component stays until the next lands.
+        stages.forEach((stage, index) => stage.toggleAttribute('data-on', index === sceneIndex))
+        ruleBlocks.forEach((block, index) => block.toggleAttribute('data-on', index === sceneIndex))
       }
       lastT = t
     }
