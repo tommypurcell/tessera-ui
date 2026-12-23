@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "platform": "ios",
+  "name": "ios-particle-heart",
+  "slug": "particle-heart",
+  "title": "Particle heart",
+  "description": "Three thousand dots fly from the center and settle on the classic heart curve, drawn with TimelineView and Canvas.",
+  "type": "animation",
+  "category": "creative",
+  "tier": "free",
+  "tags": [
+    "particles",
+    "canvas",
+    "timelineview",
+    "celebration",
+    "heart"
+  ],
+  "useWhen": [
+    "A one-off celebration moment: a like, a match, a completed goal.",
+    "Learning particle systems in pure SwiftUI: dots are value types and every position is computed from time."
+  ],
+  "avoidWhen": [
+    "Frequent or repeated feedback: 3,000 dots every frame is heavy for a small reward.",
+    "You want the editor too: the bottom half of the recording is XcodeLook.swift, a fake Xcode editor that types the code for the video."
+  ],
+  "accessibility": [
+    "The source has no accessibility labels and no Reduce Motion handling; add both before shipping.",
+    "Pair it with a text or haptic confirmation; the animation alone carries the meaning.",
+    "Show the finished heart without the fly-in when Reduce Motion is on."
+  ],
+  "related": [
+    "thinking-orb",
+    "koi"
+  ],
+  "requirements": {
+    "minIOS": "17.0",
+    "minIOSSource": "Heart.swift plus the 7-line Color(hex:) extension from ParticleHeartApp.swift type-checks at iOS 17.0; the full demo app needs iOS 18 (onScrollGeometryChange in XcodeLook.swift).",
+    "projectTarget": "18.0",
+    "xcode": "26",
+    "frameworks": [
+      "SwiftUI"
+    ],
+    "packages": [],
+    "assets": [],
+    "apis": [
+      "Canvas",
+      "TimelineView",
+      "onScrollGeometryChange (demo only)"
+    ]
+  },
+  "files": [
+    {
+      "path": "swift/Heart.swift",
+      "role": "component",
+      "language": "swift",
+      "lines": 139
+    },
+    {
+      "path": "swift/ParticleHeartApp.swift",
+      "role": "demo",
+      "language": "swift",
+      "lines": 146
+    },
+    {
+      "path": "swift/XcodeLook.swift",
+      "role": "demo",
+      "language": "swift",
+      "lines": 428
+    }
+  ],
+  "integration": {
+    "kind": "demo-app",
+    "extract": [
+      "ParticleHeart (everything in Heart.swift)"
+    ],
+    "note": "Heart.swift is the component, but it uses Color(hex:), a 7-line extension defined in ParticleHeartApp.swift: copy that extension too. The app and XcodeLook files build the live-coding video."
+  },
+  "preview": {
+    "video": "/ios/particle-heart.mp4",
+    "poster": "/ios/particle-heart.jpg",
+    "frame": "/ios/frame/iphone.png",
+    "width": 540,
+    "height": 1174,
+    "fps": 30,
+    "durationSeconds": 17.5,
+    "source": "Raw Simulator recording (iPhone 17 Pro, iOS 26.5) of the same app; loop closed with a short crossfade"
+  },
+  "install": {
+    "paste": [
+      "Copy Heart.swift into your Xcode target.",
+      "Copy the Color(hex:) extension from ParticleHeartApp.swift (7 lines) into the same target.",
+      "Use ParticleHeart in your view; delete the demo-only helpers named in the integration note."
+    ],
+    "cli": {
+      "command": "npx tessera-ui add --swift particle-heart",
+      "status": "coming"
+    }
+  },
+  "source": {
+    "repo": "motion-lab",
+    "path": "SwiftUI/ParticleHeart",
+    "license": "MIT",
+    "post": "https://x.com/purcelldev/status/2122198880985182243"
+  }
+}

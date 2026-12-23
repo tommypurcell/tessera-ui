@@ -14,6 +14,7 @@ const componentCategories = [
   ['Building Blocks', '/components/building-blocks', 'Small composable primitives for consistent product UI.'],
   ['Templates', '/components/templates', 'Full-page layouts for product and marketing surfaces.'],
   ['Neobrutalism', '/components/neobrutalism', 'Bold, high-contrast style-pack components.'],
+  ['iOS', '/ios', 'SwiftUI animations and components, shown on an iPhone.'],
 ]
 
 const resourceLinks = [

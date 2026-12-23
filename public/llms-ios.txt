@@ -1,0 +1,288 @@
+# Tessera UI: iOS / SwiftUI track (preview)
+
+SwiftUI components, animations and screens with the same when-to-use metadata as the web registry.
+Every piece was recorded in the iOS Simulator from the exact source listed here.
+
+How to use this file:
+1. Pick a piece by its "Use when" list, and rule it out with "Avoid when". Check "Min iOS" against the project.
+2. Most pieces are small demo apps: copy only the files marked component/app/shader, then drop the demo helpers named under Integration.
+3. Add the listed assets. No Swift packages are needed for any free piece.
+4. Read Accessibility and apply it; the original demos do not handle Reduce Motion.
+
+Index: https://www.tessera-ui.com/registry/ios.json · Web components: https://www.tessera-ui.com/llms.txt
+Pieces: 8 (8 free)
+
+## Parallax carousel (`parallax-carousel`)
+
+Horizontal card carousel where each photo slides slower than its card, using one visualEffect.
+
+- Type: Animation · Tier: free · Min iOS: 18.0 (project target 26.0) · Packages: none
+- Frameworks: SwiftUI · Key APIs: visualEffect, scrollPosition, contentMargins, scrollClipDisabled, @Observable
+- Assets you must supply: city; beach; court; mountains (4 photos in Assets.xcassets)
+- Page: https://www.tessera-ui.com/ios/parallax-carousel · Manifest: https://www.tessera-ui.com/registry/ios/parallax-carousel.json
+
+Use when:
+- A horizontally paged set of image cards (places, products, stories) where depth makes swiping feel physical.
+- You already have a ScrollView of fixed-size cards and want parallax without a gesture handler: the offset is computed from each card's position in the scroll view.
+
+Avoid when:
+- Cards carry dense text or controls: the moving photo competes with them.
+- You must support iOS 17: the demo drives scrolling with ScrollPosition (iOS 18). The parallax itself (visualEffect) works on iOS 17 if you drop the scripted scroll.
+- Images are smaller than ~2.4x the card width: the photo is drawn 690 pt wide for a 290 pt card so it has room to slide.
+
+Accessibility:
+- The source has no accessibility labels and no Reduce Motion handling; add both before shipping.
+- Respect Reduce Motion by returning content unchanged inside visualEffect when accessibilityReduceMotion is on.
+- Give each card an accessibilityLabel with the place name and location; the photo is decorative.
+
+Files:
+- ParallaxCarouselApp.swift (app, 267 lines): https://www.tessera-ui.com/registry/ios/parallax-carousel/ParallaxCarouselApp.swift
+
+Integration: The whole app is one file. PlaceCard holds the parallax; Show, FingerDot and FrameTicker only script the recording. Keep: PlaceCard; CardLabel; Carousel (drop Show, FingerDot and FrameTicker).
+
+Install (paste):
+1. Copy ParallaxCarouselApp.swift into your Xcode target.
+2. Delete the @main App struct from the pasted file if your project already has one.
+3. Add the image assets: city, beach, court, mountains (4 photos in Assets.xcassets).
+4. Use PlaceCard inside your own horizontal ScrollView, or Carousel without Show; delete the demo-only helpers named in the integration note.
+CLI (coming): `npx tessera-ui add --swift parallax-carousel`
+
+## AI thinking orb (`thinking-orb`)
+
+Chat screen where a dot orb morphs through searching, reading, planning and writing, then the answer and photo cards slide in.
+
+- Type: Animation · Tier: free · Min iOS: 17.0 (project target 26.0) · Packages: none
+- Frameworks: SwiftUI · Key APIs: Canvas, TimelineView, Layout
+- Assets you must supply: city; beach; mountains (3 photos)
+- Page: https://www.tessera-ui.com/ios/thinking-orb · Manifest: https://www.tessera-ui.com/registry/ios/thinking-orb.json
+
+Use when:
+- An AI or long-running request needs a waiting state that shows progress steps instead of a spinner.
+- You want a branded, drawn loader: every frame is a pure function of one clock in a Canvas, so it loops exactly.
+
+Avoid when:
+- The wait is under ~1 second: the step labels will flash by unread.
+- You need real streaming state: the step timing is scripted on a 22 s timeline, so wire the labels to your own request phases.
+- Battery-sensitive screens: the orb redraws ~190 dots every frame in a TimelineView.
+
+Accessibility:
+- The source has no accessibility labels and no Reduce Motion handling; add both before shipping.
+- Announce step changes (Searching, Reading, Planning, Writing) with an accessibility notification instead of relying on the orb.
+- Pause the TimelineView or show a static orb when Reduce Motion is on.
+
+Files:
+- ThinkingDotOrbApp.swift (app, 670 lines): https://www.tessera-ui.com/registry/ios/thinking-orb/ThinkingDotOrbApp.swift
+
+Integration: One file. DotOrb + drawOrb are the reusable orb; the screen, typing and cards are the scripted demo. Keep: DotOrb; drawOrb / orbFrame; ThinkingLabel; Flow (result layout).
+
+Install (paste):
+1. Copy ThinkingDotOrbApp.swift into your Xcode target.
+2. Delete the @main App struct from the pasted file if your project already has one.
+3. Add the image assets: city, beach, mountains (3 photos).
+4. Use DotOrb in your view; delete the demo-only helpers named in the integration note.
+CLI (coming): `npx tessera-ui add --swift thinking-orb`
+
+## Liquid glass card (`glass-card`)
+
+Draggable glass card that bends the photo behind it with a Metal layerEffect lens: zoom, rim refraction, rainbow fringe.
+
+- Type: Animation · Tier: free · Min iOS: 26.0 (project target 26.0) · Packages: none
+- Frameworks: SwiftUI, Metal (shader file in the target) · Key APIs: layerEffect, ShaderLibrary, glassEffect, TimelineView, DragGesture
+- Assets you must supply: bg-reef (background photo); c00 to c14 (cylinder photos, only for CylinderScreen)
+- Page: https://www.tessera-ui.com/ios/glass-card · Manifest: https://www.tessera-ui.com/registry/ios/glass-card.json
+
+Use when:
+- A showcase card over a rich photo background where the refraction itself is the point.
+- You want glass stronger than the system material: the Lens.metal shader controls zoom, rim bend and color split with one liquid value.
+
+Avoid when:
+- You need iOS 18 or earlier: it uses glassEffect (iOS 26) as well as the shader.
+- Plain or dark backgrounds: there is nothing to refract, so it reads as a blurry box.
+- Text-heavy cards: the rim distortion hurts legibility near the edges.
+
+Accessibility:
+- The source has no accessibility labels and no Reduce Motion handling; add both before shipping.
+- Dragging is the only way to move the card; add accessibility actions or keep it decorative.
+- Check text contrast over the busiest part of the background.
+
+Files:
+- App.swift (app, 486 lines): https://www.tessera-ui.com/registry/ios/glass-card/App.swift
+- Lens.metal (shader, 47 lines): https://www.tessera-ui.com/registry/ios/glass-card/Lens.metal
+
+Integration: App.swift also holds CylinderScreen (the 3D photo cylinder from the same post); the recording shows the glass card. Keep: GlassCardScreen (layerEffect call); Lens.metal glassCard shader; CardContent.
+
+Install (paste):
+1. Copy App.swift, Lens.metal into your Xcode target.
+2. Make sure Lens.metal is a member of the app target so ShaderLibrary.glassCard resolves.
+3. Delete the @main App struct from the pasted file if your project already has one.
+4. Add the image assets: bg-reef (background photo), c00 to c14 (cylinder photos, only for CylinderScreen).
+5. Use GlassCardScreen in your view; delete the demo-only helpers named in the integration note.
+CLI (coming): `npx tessera-ui add --swift glass-card`
+
+## 3D tilt card (`tilt-parallax-card`)
+
+Collectible card that tilts in 3D; each art layer shifts by its depth and the shine moves the other way.
+
+- Type: Animation · Tier: free · Min iOS: 17.0 (project target 26.0) · Packages: none
+- Frameworks: SwiftUI · Key APIs: rotation3DEffect, TimelineView, Shape
+- Assets you must supply: none
+- Page: https://www.tessera-ui.com/ios/tilt-parallax-card · Manifest: https://www.tessera-ui.com/registry/ios/tilt-parallax-card.json
+
+Use when:
+- A hero item (pass, ticket, reward, collectible) that should feel like a physical object.
+- Layered art you can split into depth planes: the effect is plain offsets times a depth value plus rotation3DEffect.
+
+Avoid when:
+- Flat single-image art: with one layer it is only a rotation.
+- You expect it to follow the device gyro out of the box: the demo tilts along a scripted path (the Simulator has no motion sensor); add CMMotionManager yourself.
+
+Accessibility:
+- The source has no accessibility labels and no Reduce Motion handling; add both before shipping.
+- Combine the card into one accessibility element with the title as its label.
+- Hold the card flat when Reduce Motion is on.
+
+Files:
+- TiltParallaxApp.swift (app, 366 lines): https://www.tessera-ui.com/registry/ios/tilt-parallax-card/TiltParallaxApp.swift
+
+Integration: One file. TiltCard is the component; StageView and pose(at:) script the recorded tilt. Keep: TiltCard; SkyLayer ... CliffLayer (the art); pose(at:) if you want the idle loop.
+
+Install (paste):
+1. Copy TiltParallaxApp.swift into your Xcode target.
+2. Delete the @main App struct from the pasted file if your project already has one.
+3. Use TiltCard in your view; delete the demo-only helpers named in the integration note.
+CLI (coming): `npx tessera-ui add --swift tilt-parallax-card`
+
+## Liquid tab bar (`liquid-tab-bar`)
+
+Tab bar with a colored bead floating on its top edge; the edge dips under it like water, and the bead stretches as it travels.
+
+- Type: Component · Tier: free · Min iOS: 17.0 (project target 17.0) · Packages: none
+- Frameworks: SwiftUI · Key APIs: Animatable, Shape, DragGesture
+- Assets you must supply: none
+- Page: https://www.tessera-ui.com/ios/liquid-tab-bar · Manifest: https://www.tessera-ui.com/registry/ios/liquid-tab-bar.json
+
+Use when:
+- A custom bottom tab bar with 3 to 5 tabs where the selection should feel playful.
+- You want one Animatable view: position and stretch animate together with a single spring, and the bar shape is a custom Shape.
+
+Avoid when:
+- Apps that should look native: on iOS 26 the system TabView already has Liquid Glass.
+- More than 5 tabs or tabs that change at runtime: slot math assumes a fixed count.
+
+Accessibility:
+- The source has no accessibility labels and no Reduce Motion handling; add both before shipping.
+- Make each tab a Button with a label and the selected trait; the bead drag needs an accessibility alternative (taps already work).
+- Shorten or skip the spring when Reduce Motion is on.
+
+Files:
+- LiquidTabBarApp.swift (app, 381 lines): https://www.tessera-ui.com/registry/ios/liquid-tab-bar/LiquidTabBarApp.swift
+
+Integration: One file. Launch with -demo to replay the recording; without it you drive it with taps and drags. Keep: LiquidTabBar; NotchedBar; Tab + color(at:).
+
+Install (paste):
+1. Copy LiquidTabBarApp.swift into your Xcode target.
+2. Delete the @main App struct from the pasted file if your project already has one.
+3. Use LiquidTabBar in your view; delete the demo-only helpers named in the integration note.
+CLI (coming): `npx tessera-ui add --swift liquid-tab-bar`
+
+## Depth lock screen (`lock-screen`)
+
+Lock screen remake: the clock tucks behind the mountain, widgets and notifications stack in, swipe to clear.
+
+- Type: Screen · Tier: free · Min iOS: 17.0 (project target 26.0) · Packages: none
+- Frameworks: SwiftUI · Key APIs: Canvas, contentTransition, @Observable
+- Assets you must supply: none
+- Page: https://www.tessera-ui.com/ios/lock-screen · Manifest: https://www.tessera-ui.com/registry/ios/lock-screen.json
+
+Use when:
+- Onboarding or marketing screens that preview widgets or notifications in a familiar lock-screen layout.
+- Learning the depth-effect trick: the clock is drawn between a back and front copy of the mountain.
+
+Avoid when:
+- Anything users could mistake for the real system lock screen inside your app.
+- You need interaction: the whole 16 s sequence (stacking, swipe, customize) is a function of one clock, not gestures.
+
+Accessibility:
+- The source has no accessibility labels and no Reduce Motion handling; add both before shipping.
+- Notifications should be real buttons with labels if you keep them tappable.
+- Clock digits use contentTransition(.numericText()); give the clock one combined label.
+
+Files:
+- LockScreenApp.swift (app, 475 lines): https://www.tessera-ui.com/registry/ios/lock-screen/LockScreenApp.swift
+
+Integration: One file, 475 lines; the Timeline struct scripts every movement. Keep: LockFace; WallBack / WallFront + the clock (depth effect); RingsWidget; WeatherWidget; Notif.
+
+Install (paste):
+1. Copy LockScreenApp.swift into your Xcode target.
+2. Delete the @main App struct from the pasted file if your project already has one.
+3. Start from LockFace (the screen at one moment t) and LockRoot (the clock that drives it); delete the demo-only helpers named in the integration note.
+CLI (coming): `npx tessera-ui add --swift lock-screen`
+
+## Koi follow (`koi`)
+
+Procedural koi: 14 spine points, each joint bends at most about 20 degrees, so the body stays one smooth curve as it chases your finger.
+
+- Type: Animation · Tier: free · Min iOS: 17.0 (project target 18.0) · Packages: none
+- Frameworks: SwiftUI · Key APIs: Canvas, TimelineView, DragGesture, onScrollGeometryChange (demo only)
+- Assets you must supply: none
+- Page: https://www.tessera-ui.com/ios/koi · Manifest: https://www.tessera-ui.com/registry/ios/koi.json
+
+Use when:
+- A playful empty state, splash or easter egg that reacts to touch.
+- Learning chain-follow motion: follow() in Fish.swift is about 20 lines and works for snakes, ropes and tails.
+
+Avoid when:
+- Productivity screens: it draws attention by design.
+- You want the editor too: the bottom half of the recording is XcodeLook.swift, a fake Xcode editor that types the code for the video.
+
+Accessibility:
+- The source has no accessibility labels and no Reduce Motion handling; add both before shipping.
+- Mark the stage as decorative (accessibilityHidden) if it carries no information.
+- Stop the wander loop when Reduce Motion is on.
+
+Files:
+- Fish.swift (component, 379 lines): https://www.tessera-ui.com/registry/ios/koi/Fish.swift
+- KoiApp.swift (demo, 186 lines): https://www.tessera-ui.com/registry/ios/koi/KoiApp.swift
+- XcodeLook.swift (demo, 428 lines): https://www.tessera-ui.com/registry/ios/koi/XcodeLook.swift
+
+Integration: Fish.swift is self-contained. KoiApp.swift and XcodeLook.swift build the live-coding video and are not needed. Keep: FishStage (everything in Fish.swift).
+
+Install (paste):
+1. Copy Fish.swift into your Xcode target.
+2. Use FishStage in your view; delete the demo-only helpers named in the integration note.
+CLI (coming): `npx tessera-ui add --swift koi`
+
+## Particle heart (`particle-heart`)
+
+Three thousand dots fly from the center and settle on the classic heart curve, drawn with TimelineView and Canvas.
+
+- Type: Animation · Tier: free · Min iOS: 17.0 (project target 18.0) · Packages: none
+- Frameworks: SwiftUI · Key APIs: Canvas, TimelineView, onScrollGeometryChange (demo only)
+- Assets you must supply: none
+- Page: https://www.tessera-ui.com/ios/particle-heart · Manifest: https://www.tessera-ui.com/registry/ios/particle-heart.json
+
+Use when:
+- A one-off celebration moment: a like, a match, a completed goal.
+- Learning particle systems in pure SwiftUI: dots are value types and every position is computed from time.
+
+Avoid when:
+- Frequent or repeated feedback: 3,000 dots every frame is heavy for a small reward.
+- You want the editor too: the bottom half of the recording is XcodeLook.swift, a fake Xcode editor that types the code for the video.
+
+Accessibility:
+- The source has no accessibility labels and no Reduce Motion handling; add both before shipping.
+- Pair it with a text or haptic confirmation; the animation alone carries the meaning.
+- Show the finished heart without the fly-in when Reduce Motion is on.
+
+Files:
+- Heart.swift (component, 139 lines): https://www.tessera-ui.com/registry/ios/particle-heart/Heart.swift
+- ParticleHeartApp.swift (demo, 146 lines): https://www.tessera-ui.com/registry/ios/particle-heart/ParticleHeartApp.swift
+- XcodeLook.swift (demo, 428 lines): https://www.tessera-ui.com/registry/ios/particle-heart/XcodeLook.swift
+
+Integration: Heart.swift is the component, but it uses Color(hex:), a 7-line extension defined in ParticleHeartApp.swift: copy that extension too. The app and XcodeLook files build the live-coding video. Keep: ParticleHeart (everything in Heart.swift).
+
+Install (paste):
+1. Copy Heart.swift into your Xcode target.
+2. Copy the Color(hex:) extension from ParticleHeartApp.swift (7 lines) into the same target.
+3. Use ParticleHeart in your view; delete the demo-only helpers named in the integration note.
+CLI (coming): `npx tessera-ui add --swift particle-heart`

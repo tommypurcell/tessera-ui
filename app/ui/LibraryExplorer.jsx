@@ -6,10 +6,11 @@ import { useState } from 'react'
 
 import ComponentCard from './ComponentCard'
 import CountTabs from './CountTabs'
+import IosCard from './IosCard'
 
 // Homepage "Explore the library": a curated Featured tab, then one tab per
-// collection. Each tab shows up to nine cards.
-export default function LibraryExplorer({ tabs }) {
+// collection, then iOS. Each web tab shows up to nine cards.
+export default function LibraryExplorer({ tabs, iosTypeLabels }) {
   const [activeId, setActiveId] = useState(tabs[0].id)
   const active = tabs.find(({ id }) => id === activeId)
 
@@ -30,11 +31,19 @@ export default function LibraryExplorer({ tabs }) {
       <div className="mt-6">
         <CountTabs label="Collections" tabs={tabs} active={activeId} onChange={setActiveId} />
       </div>
-      <ul className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {active.components.map((component) => (
-          <ComponentCard key={`${component.category}/${component.slug}`} component={component} live={active.live} />
-        ))}
-      </ul>
+      {active.ios ? (
+        <ul className="mt-5 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          {active.ios.map((piece) => (
+            <IosCard key={piece.slug} piece={piece} typeLabel={iosTypeLabels[piece.type]} />
+          ))}
+        </ul>
+      ) : (
+        <ul className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {active.components.map((component) => (
+            <ComponentCard key={`${component.category}/${component.slug}`} component={component} live={active.live} />
+          ))}
+        </ul>
+      )}
     </section>
   )
 }

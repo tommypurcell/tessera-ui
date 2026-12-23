@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { Plus } from 'lucide-react'
 
 import { collectionTitles, getCollection, getCollectionNames } from '../src/lib/content'
+import { getIosPieces, iosTypeLabels } from '../src/lib/ios-registry'
 import { featuredComponents, hiddenFromHomepage, orderForBrowsing, toCardData } from '../src/lib/featured'
 import { SEO_DESCRIPTION_SITE, SEO_TITLE_SITE } from '../src/constants/seo'
 import CopyCommand from './ui/CopyCommand'
@@ -94,6 +95,10 @@ export default function HomePage() {
         .map(toCardData),
     })),
   ]
+  const iosPieces = getIosPieces()
+  if (iosPieces.length > 0) {
+    tabs.push({ id: 'ios', label: 'iOS', count: iosPieces.length, href: '/ios', linkLabel: 'All iOS', ios: iosPieces })
+  }
 
   return (
     <main id="main-content">
@@ -123,7 +128,7 @@ export default function HomePage() {
         </HeroCard>
       </section>
 
-      <LibraryExplorer tabs={tabs} />
+      <LibraryExplorer tabs={tabs} iosTypeLabels={iosTypeLabels} />
 
       <section className="mx-auto max-w-7xl px-4 pb-24">
         <div className="flex flex-wrap items-end justify-between gap-4">
