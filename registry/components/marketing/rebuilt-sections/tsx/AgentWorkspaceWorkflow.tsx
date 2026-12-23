@@ -35,55 +35,76 @@ export function AgentWorkspaceWorkflow({
 }: AgentWorkspaceWorkflowProps) {
   const defaultContent = (
     <>
-      <section className="border-b border-slate-800 bg-slate-950 text-white">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-slate-400">
-              Agent workflow
-            </p>
-            <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
-              A stricter workflow makes better pages easier to repeat.
+      <section
+        id="workflow"
+        className="scroll-mt-32 border-y border-gray-200 bg-gray-50 dark:border-gray-800 dark:bg-gray-900"
+      >
+        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
+          <div className="max-w-2xl">
+            <h2 className="text-3xl font-semibold tracking-tight text-gray-950 sm:text-4xl dark:text-white">
+              From ticket to pull request in three steps
             </h2>
-            <p className="mt-4 text-lg leading-8 text-slate-300">
-              The path is simple: search the registry, choose known sections, and ship a page that
-              still feels deliberate because the system already carries hierarchy and spacing.
+            <p className="mt-4 text-lg leading-8 text-gray-600 dark:text-gray-400">
+              The agent searches the registry, composes known sections, and refines inside the
+              system. The page feels deliberate because the library already carries hierarchy and
+              spacing.
             </p>
           </div>
 
-          <div className="mt-12 grid gap-4 lg:grid-cols-3">
-            <article className="rounded-3xl border border-slate-800 bg-slate-900 p-6 shadow-lg shadow-black/10">
-              <div className="inline-flex size-10 items-center justify-center rounded-2xl bg-teal-400/10 text-sm font-semibold text-teal-300 ring-1 ring-inset ring-teal-400/20">
-                01
-              </div>
-              <h3 className="mt-5 text-xl font-semibold text-white">Search by intent</h3>
-              <p className="mt-3 text-sm leading-6 text-slate-300">
-                The agent starts from section metadata and chooses patterns by purpose, not by
-                trying to infer structure from screenshots.
-              </p>
-            </article>
-
-            <article className="rounded-3xl border border-slate-800 bg-slate-900 p-6 shadow-lg shadow-black/10">
-              <div className="inline-flex size-10 items-center justify-center rounded-2xl bg-teal-400/10 text-sm font-semibold text-teal-300 ring-1 ring-inset ring-teal-400/20">
-                02
-              </div>
-              <h3 className="mt-5 text-xl font-semibold text-white">Compose saved sections</h3>
-              <p className="mt-3 text-sm leading-6 text-slate-300">
-                Every visible block comes from a Tessera component, which keeps the page coherent
-                and prevents the usual drift into ad hoc markup.
-              </p>
-            </article>
-
-            <article className="rounded-3xl border border-slate-800 bg-slate-900 p-6 shadow-lg shadow-black/10">
-              <div className="inline-flex size-10 items-center justify-center rounded-2xl bg-teal-400/10 text-sm font-semibold text-teal-300 ring-1 ring-inset ring-teal-400/20">
-                03
-              </div>
-              <h3 className="mt-5 text-xl font-semibold text-white">Refine inside the system</h3>
-              <p className="mt-3 text-sm leading-6 text-slate-300">
-                If a page needs a stronger section, the fix is to save a better component back into
-                the library and reuse it from there.
-              </p>
-            </article>
-          </div>
+          <ol className="mt-14 grid gap-6 lg:grid-cols-3">
+            {[
+              {
+                title: 'Search by intent',
+                body: 'The agent reads component metadata and picks patterns by purpose, not by guessing structure from screenshots.',
+                code: [
+                  '$ tessera search "pricing yearly toggle"',
+                  'pricing-3        0.94',
+                  'billing-toggle-1 0.91',
+                  'pricing-1        0.72',
+                ],
+              },
+              {
+                title: 'Compose saved sections',
+                body: 'Every visible block comes from a registry component, so the page stays coherent and reviewable.',
+                code: [
+                  'import { Pricing3 } from "@/ui/pricing"',
+                  'import { BillingToggle } from "@/ui/billing"',
+                  '',
+                  '<Pricing3 plans={plans} />',
+                ],
+              },
+              {
+                title: 'Refine inside the system',
+                body: 'When a page needs a stronger section, the fix is saved back to the library and reused everywhere.',
+                code: [
+                  '$ tessera validate',
+                  '✓ registry schema   148 entries',
+                  '✓ prop contracts    0 changes',
+                  '✓ typecheck         0 errors',
+                ],
+              },
+            ].map((step, index) => (
+              <li
+                key={step.title}
+                className="flex min-w-0 flex-col rounded-xl border border-gray-200 bg-white p-6 dark:border-gray-800 dark:bg-gray-950"
+              >
+                <span className="text-sm font-medium text-blue-600 tabular-nums dark:text-blue-400">
+                  Step {index + 1}
+                </span>
+                <h3 className="mt-2 text-lg font-semibold text-gray-950 dark:text-white">
+                  {step.title}
+                </h3>
+                <p className="mt-2 text-base leading-7 text-gray-600 dark:text-gray-400">
+                  {step.body}
+                </p>
+                <div className="mt-auto pt-6">
+                  <pre className="overflow-x-auto rounded-lg bg-gray-950 p-4 font-mono text-xs leading-6 text-gray-300 ring-1 ring-gray-950 dark:bg-gray-900 dark:ring-gray-800">
+                    {step.code.join('\n')}
+                  </pre>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
     </>

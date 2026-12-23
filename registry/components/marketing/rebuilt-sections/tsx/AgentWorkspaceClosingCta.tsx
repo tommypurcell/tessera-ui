@@ -35,36 +35,27 @@ export function AgentWorkspaceClosingCta({
 }: AgentWorkspaceClosingCtaProps) {
   const defaultContent = (
     <>
-      <section className="border-b border-slate-200 bg-slate-50 dark:border-gray-800 dark:bg-gray-950">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-          <div className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm lg:flex lg:items-end lg:justify-between lg:gap-10 lg:p-10 dark:border-gray-800 dark:bg-gray-900">
-            <div className="max-w-2xl">
-              <p className="text-sm font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-gray-500">
-                Keep exploring
-              </p>
-              <h2 className="mt-4 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl dark:text-white">
-                Use the same registry sections to build the next site.
-              </h2>
-              <p className="mt-4 text-lg leading-8 text-slate-600 dark:text-gray-400">
-                The example is intentionally strict: saved sections, shared patterns, and no custom
-                page markup outside the library.
-              </p>
-            </div>
-
-            <div className="mt-8 flex flex-wrap gap-3 lg:mt-0 lg:shrink-0">
-              <a
-                href="/components/marketing/"
-                className="inline-flex items-center justify-center rounded-md bg-slate-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800 dark:bg-white dark:text-gray-950 dark:hover:bg-gray-200"
-              >
-                Explore marketing
-              </a>
-              <a
-                href="/components/building-blocks/"
-                className="inline-flex items-center justify-center rounded-md border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-900 transition hover:border-slate-300 dark:border-gray-700 dark:bg-gray-900 dark:text-white dark:hover:border-gray-600"
-              >
-                Explore building blocks
-              </a>
-            </div>
+      <section className="bg-white px-4 pb-20 sm:px-6 lg:px-8 lg:pb-28 dark:bg-gray-950">
+        <div className="mx-auto max-w-7xl overflow-hidden rounded-2xl bg-gray-950 px-6 py-14 text-center ring-1 ring-gray-950 sm:px-12 sm:py-20 dark:bg-gray-900 dark:ring-gray-800">
+          <h2 className="mx-auto max-w-2xl text-3xl font-semibold tracking-tight text-balance text-white sm:text-4xl">
+            Give your agents the library your designers already trust
+          </h2>
+          <p className="mx-auto mt-4 max-w-xl text-lg leading-8 text-gray-400">
+            Connect a registry in five minutes. The first three projects are free.
+          </p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <a
+              href="#pricing"
+              className="inline-flex h-11 items-center justify-center rounded-lg bg-blue-600 px-5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 dark:bg-blue-500 dark:hover:bg-blue-400"
+            >
+              Start free
+            </a>
+            <a
+              href="/components/marketing/"
+              className="inline-flex h-11 items-center justify-center rounded-lg px-5 text-sm font-medium text-white ring-1 ring-white/20 transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              Browse the components
+            </a>
           </div>
         </div>
       </section>

@@ -27,7 +27,10 @@ function InlineText({ text }: { text: string }) {
     <>
       {parts.map((part, index) =>
         part.startsWith('`') && part.endsWith('`') ? (
-          <code key={index} className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[0.85em] text-slate-800 dark:bg-gray-800 dark:text-gray-200">
+          <code
+            key={index}
+            className="rounded-md border border-gray-200 bg-gray-50 px-1.5 py-0.5 font-mono text-[0.85em] text-gray-800 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-200"
+          >
             {part.slice(1, -1)}
           </code>
         ) : (
@@ -84,21 +87,57 @@ const navGroups: Array<{
 function NavGroupIcon({ icon }: { icon: 'rocket' | 'book' | 'code' }) {
   if (icon === 'rocket') {
     return (
-      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.75" stroke="currentColor" className="size-3.5">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M15.59 14.37a6 6 0 01-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 006.16-12.12A14.98 14.98 0 009.63 8.72m5.96 5.65a14.98 14.98 0 01-5.96-5.65m0 0a14.98 14.98 0 00-5.85 2.58M9.63 8.72L5.7 4.79m4.83 15.16A6 6 0 015.7 12.87v4.79" />
+      <svg
+        aria-hidden="true"
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        strokeWidth="1.75"
+        stroke="currentColor"
+        className="size-3.5"
+      >
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          d="M15.59 14.37a6 6 0 01-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 006.16-12.12A14.98 14.98 0 009.63 8.72m5.96 5.65a14.98 14.98 0 01-5.96-5.65m0 0a14.98 14.98 0 00-5.85 2.58M9.63 8.72L5.7 4.79m4.83 15.16A6 6 0 015.7 12.87v4.79"
+        />
       </svg>
     )
   }
   if (icon === 'book') {
     return (
-      <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.75" stroke="currentColor" className="size-3.5">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+      <svg
+        aria-hidden="true"
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        strokeWidth="1.75"
+        stroke="currentColor"
+        className="size-3.5"
+      >
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"
+        />
       </svg>
     )
   }
   return (
-    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.75" stroke="currentColor" className="size-3.5">
-      <path strokeLinecap="round" strokeLinejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
+    <svg
+      aria-hidden="true"
+      xmlns="http://www.w3.org/2000/svg"
+      fill="none"
+      viewBox="0 0 24 24"
+      strokeWidth="1.75"
+      stroke="currentColor"
+      className="size-3.5"
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5"
+      />
     </svg>
   )
 }
@@ -125,7 +164,8 @@ const pageContent: Record<
   introduction: {
     eyebrow: 'Getting started',
     title: 'Introduction',
-    summary: 'A searchable component registry with structured metadata for humans and coding agents.',
+    summary:
+      'A searchable component registry with structured metadata for humans and coding agents.',
     sections: [
       {
         id: 'what-you-get',
@@ -133,6 +173,23 @@ const pageContent: Record<
         body: [
           'Every component ships as plain HTML and Tailwind classes, with a matching `.tsx` file you copy directly into your project. There is no runtime package to install and no dependency to keep in sync.',
         ],
+        table: {
+          columns: ['File', 'What it is'],
+          rows: [
+            [
+              '1.html',
+              'A standalone preview: plain HTML and Tailwind classes, works anywhere Tailwind runs',
+            ],
+            [
+              'PricingVariant1.tsx',
+              'The same markup as a typed React component with content slots and states',
+            ],
+            [
+              'registry.json',
+              'Metadata: when to use it, when to avoid it, accessibility notes, related components',
+            ],
+          ],
+        },
       },
       {
         id: 'structured-metadata',
@@ -151,10 +208,27 @@ const pageContent: Record<
         heading: 'Quickstart',
         body: ['Most people are copying their first component in under a minute.'],
         steps: [
-          { title: 'Install the CLI', body: 'Run it once with your package manager — nothing to configure first.' },
-          { title: 'Find a component', body: 'Browse by category or search by name, then open the variant you want.' },
-          { title: 'Copy it in', body: 'Add it with the CLI, or copy the HTML or TSX straight from the code panel.' },
+          {
+            title: 'Install the CLI',
+            body: 'Run it once with your package manager — nothing to configure first.',
+          },
+          {
+            title: 'Find a component',
+            body: 'Browse by category or search by name, then open the variant you want.',
+          },
+          {
+            title: 'Copy it in',
+            body: 'Add it with the CLI, or copy the HTML or TSX straight from the code panel.',
+          },
         ],
+        command: {
+          prompt: 'pnpm dlx tessera-ui add pricing',
+          output: [
+            'Fetching marketing/pricing...',
+            'Added 4 variants to src/components/pricing/',
+            'Done in 0.7s',
+          ],
+        },
       },
     ],
   },
@@ -171,7 +245,11 @@ const pageContent: Record<
         ],
         command: {
           prompt: 'pnpm dlx tessera-ui add badges',
-          output: ['Fetching application/badges...', 'Added 5 variants to src/components/badges/', 'Done in 0.6s'],
+          output: [
+            'Fetching application/badges...',
+            'Added 5 variants to src/components/badges/',
+            'Done in 0.6s',
+          ],
         },
       },
       {
@@ -192,7 +270,10 @@ const pageContent: Record<
         body: ['Confirm the CLI can see your project before pulling in more components.'],
         command: {
           prompt: 'pnpm dlx tessera-ui list',
-          output: ['6 categories, 148 components', 'application, marketing, building-blocks, templates, neobrutalism'],
+          output: [
+            '6 categories, 148 components',
+            'application, marketing, building-blocks, templates, neobrutalism',
+          ],
         },
       },
     ],
@@ -265,7 +346,8 @@ const pageContent: Record<
   theming: {
     eyebrow: 'Guides',
     title: 'Theming',
-    summary: 'Every component is plain Tailwind utility classes, so theming is just editing class names.',
+    summary:
+      'Every component is plain Tailwind utility classes, so theming is just editing class names.',
     sections: [
       {
         id: 'no-token-layer',
@@ -289,13 +371,15 @@ const pageContent: Record<
       {
         id: 'brand-colors',
         heading: 'Common brand colors',
-        body: ['Swap the gray/slate scale first — most rebrands only need these three colors changed.'],
+        body: [
+          'Swap the accent and the gray scale first — most rebrands only need these three colors changed.',
+        ],
         table: {
           columns: ['Utility', 'Default', 'Typical replacement'],
           rows: [
-            ['bg-slate-950', '#020617', 'Your primary brand color'],
-            ['text-slate-600', '#475569', 'A neutral body-text gray'],
-            ['border-slate-200', '#e2e8f0', 'A soft border matching your palette'],
+            ['bg-blue-600', '#2563eb', 'Your primary brand color'],
+            ['text-gray-600', '#525254', 'A neutral body-text gray'],
+            ['border-gray-200', '#e5e5e6', 'A soft border matching your palette'],
           ],
         },
       },
@@ -314,7 +398,10 @@ const pageContent: Record<
         ],
         command: {
           prompt: 'pnpm dlx tessera-ui list --category marketing',
-          output: ['22 components in marketing', 'buttons, cards, ctas, pricing, product-cards, ...'],
+          output: [
+            '22 components in marketing',
+            'buttons, cards, ctas, pricing, product-cards, ...',
+          ],
         },
       },
       {
@@ -371,7 +458,11 @@ const pageContent: Record<
         body: ['Every entry in variants points at the exact HTML and TSX files that back it.'],
         command: {
           prompt: 'cat registry/components/application/badges/registry.json',
-          output: ['"id": "badges-1"', '"appearance": "light"', '"source": { "html": "...", "tsx": "..." }'],
+          output: [
+            '"id": "badges-1"',
+            '"appearance": "light"',
+            '"source": { "html": "...", "tsx": "..." }',
+          ],
         },
       },
     ],
@@ -409,27 +500,89 @@ const pageContent: Record<
   },
 }
 
+const focusRing =
+  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:focus-visible:outline-blue-500'
+
 function TerminalBlock({ prompt, output }: { prompt: string; output?: string[] }) {
+  const [copied, setCopied] = useState(false)
+
+  function copy() {
+    void navigator.clipboard?.writeText(prompt).then(() => {
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 1600)
+    })
+  }
+
   return (
-    <div className="overflow-hidden rounded-xl border border-slate-800 bg-slate-950">
-      <div className="flex items-center gap-2 border-b border-slate-800 px-4 py-2.5">
-        <span className="size-2.5 rounded-full bg-red-500" />
-        <span className="size-2.5 rounded-full bg-amber-500" />
-        <span className="size-2.5 rounded-full bg-emerald-500" />
-        <span className="ml-2 font-mono text-xs text-slate-400">terminal</span>
+    <div className="overflow-hidden rounded-xl border border-gray-200 bg-gray-950 dark:border-gray-800">
+      <div className="flex items-center justify-between gap-3 border-b border-white/10 py-1.5 pr-1.5 pl-4">
+        <span className="font-mono text-xs text-gray-400">Terminal</span>
+        <button
+          type="button"
+          onClick={copy}
+          className={`inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-md px-2 text-xs font-medium text-gray-400 transition-colors hover:bg-white/10 hover:text-white ${focusRing}`}
+        >
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            strokeWidth="1.75"
+            stroke="currentColor"
+            className="size-3.5"
+          >
+            {copied ? (
+              <path strokeLinecap="round" strokeLinejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+            ) : (
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 0 1-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 0 1 1.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 0 0-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 0 1-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 0 0-3.375-3.375h-1.5a1.125 1.125 0 0 1-1.125-1.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H9.75"
+              />
+            )}
+          </svg>
+          {copied ? 'Copied' : 'Copy'}
+        </button>
       </div>
-      <div className="space-y-1.5 p-4 font-mono text-sm">
-        <p className="flex gap-2 text-slate-100">
-          <span className="select-none text-emerald-400">$</span>
+      <div className="space-y-1 overflow-x-auto p-4 font-mono text-[13px] leading-6">
+        <p className="flex gap-3 whitespace-nowrap text-gray-100">
+          <span aria-hidden="true" className="text-gray-500 select-none">
+            $
+          </span>
           <span>{prompt}</span>
         </p>
         {output?.map((line) => (
-          <p key={line} className="pl-5 text-slate-400">
+          <p key={line} className="pl-6 whitespace-nowrap text-gray-400">
             {line}
           </p>
         ))}
       </div>
     </div>
+  )
+}
+
+function BrandMark() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="size-6">
+      <rect x="2" y="2" width="9" height="9" rx="2.5" className="fill-gray-950 dark:fill-white" />
+      <rect
+        x="13"
+        y="2"
+        width="9"
+        height="9"
+        rx="2.5"
+        className="fill-blue-600 dark:fill-blue-500"
+      />
+      <rect
+        x="2"
+        y="13"
+        width="9"
+        height="9"
+        rx="2.5"
+        className="fill-gray-300 dark:fill-gray-600"
+      />
+      <rect x="13" y="13" width="9" height="9" rx="2.5" className="fill-gray-950 dark:fill-white" />
+    </svg>
   )
 }
 
@@ -446,16 +599,23 @@ export function DocsSiteWorkspace({
   ...props
 }: DocsSiteWorkspaceProps) {
   const [activePage, setActivePage] = useState<DocPage>('introduction')
-  const [activeSection, setActiveSection] = useState<string | null>(pageContent.introduction.sections[0]?.id ?? null)
+  const [activeSection, setActiveSection] = useState<string | null>(
+    pageContent.introduction.sections[0]?.id ?? null,
+  )
   const [isNavOpen, setIsNavOpen] = useState(false)
   const [isOutlineOpen, setIsOutlineOpen] = useState(false)
+  const [feedback, setFeedback] = useState<'yes' | 'no' | null>(null)
   const allPages = useMemo(() => navGroups.flatMap((group) => group.pages), [])
   const active = pageContent[activePage]
+  const pageIndex = allPages.findIndex((page) => page.id === activePage)
+  const previous = allPages[pageIndex - 1]
+  const next = allPages[pageIndex + 1]
 
   function goToPage(pageId: DocPage) {
     setActivePage(pageId)
     setActiveSection(pageContent[pageId].sections[0]?.id ?? null)
     setIsNavOpen(false)
+    setFeedback(null)
   }
 
   function scrollToSection(sectionId: string) {
@@ -469,27 +629,32 @@ export function DocsSiteWorkspace({
       <nav aria-label="Documentation navigation" className="space-y-6">
         {navGroups.map((group) => (
           <div key={group.label}>
-            <p className="flex items-center gap-1.5 px-3 text-sm font-semibold text-slate-950 dark:text-white">
-              <NavGroupIcon icon={group.icon} />
+            <p className="flex items-center gap-2 px-2 text-sm font-medium text-gray-950 dark:text-white">
+              <span className="text-gray-400 dark:text-gray-500">
+                <NavGroupIcon icon={group.icon} />
+              </span>
               {group.label}
             </p>
-            <ul className="mt-1 space-y-0.5 border-l border-slate-200 dark:border-gray-800">
-              {group.pages.map((page) => (
-                <li key={page.id}>
-                  <button
-                    type="button"
-                    onClick={() => goToPage(page.id)}
-                    aria-current={activePage === page.id ? 'page' : undefined}
-                    className={`-ml-px block cursor-pointer border-l-2 px-3 py-1 text-left text-sm transition ${
-                      activePage === page.id
-                        ? 'border-emerald-600 font-medium text-emerald-700 dark:border-emerald-500 dark:text-emerald-400'
-                        : 'border-transparent text-slate-600 hover:border-slate-300 hover:text-slate-950 dark:text-gray-400 dark:hover:border-gray-700 dark:hover:text-white'
-                    }`}
-                  >
-                    {page.label}
-                  </button>
-                </li>
-              ))}
+            <ul className="mt-2 ml-[0.9rem] space-y-0.5 border-l border-gray-200 dark:border-gray-800">
+              {group.pages.map((page) => {
+                const isActive = activePage === page.id
+                return (
+                  <li key={page.id}>
+                    <button
+                      type="button"
+                      onClick={() => goToPage(page.id)}
+                      aria-current={isActive ? 'page' : undefined}
+                      className={`-ml-px block w-full cursor-pointer border-l py-1.5 pr-2 pl-4 text-left text-sm transition-colors ${focusRing} ${
+                        isActive
+                          ? 'border-blue-600 font-medium text-blue-600 dark:border-blue-400 dark:text-blue-400'
+                          : 'border-transparent text-gray-600 hover:border-gray-400 hover:text-gray-950 dark:text-gray-400 dark:hover:border-gray-500 dark:hover:text-white'
+                      }`}
+                    >
+                      {page.label}
+                    </button>
+                  </li>
+                )
+              })}
             </ul>
           </div>
         ))}
@@ -499,7 +664,7 @@ export function DocsSiteWorkspace({
 
   function renderOutlineList() {
     return (
-      <ul className="space-y-1.5">
+      <ul className="space-y-0.5 border-l border-gray-200 dark:border-gray-800">
         {active.sections.map((section) => {
           const isActive = activeSection === section.id
           return (
@@ -507,11 +672,12 @@ export function DocsSiteWorkspace({
               <button
                 type="button"
                 onClick={() => scrollToSection(section.id)}
-                className={`flex w-full cursor-pointer items-center gap-2 px-3 text-left text-sm transition ${
-                  isActive ? 'font-medium text-emerald-700 dark:text-emerald-400' : 'text-slate-500 hover:text-slate-950 dark:text-gray-500 dark:hover:text-white'
+                className={`-ml-px block w-full cursor-pointer border-l py-1 pl-3 text-left text-sm transition-colors ${focusRing} ${
+                  isActive
+                    ? 'border-blue-600 text-gray-950 dark:border-blue-400 dark:text-white'
+                    : 'border-transparent text-gray-500 hover:text-gray-950 dark:text-gray-400 dark:hover:text-white'
                 }`}
               >
-                <span className={`size-1.5 shrink-0 rounded-full ${isActive ? 'bg-emerald-600 dark:bg-emerald-400' : 'bg-transparent'}`} />
                 {section.heading}
               </button>
             </li>
@@ -523,142 +689,271 @@ export function DocsSiteWorkspace({
 
   const defaultContent = (
     <>
-      <div className="border-b border-slate-200 bg-white dark:border-gray-800 dark:bg-gray-950">
-        <div className="mx-auto flex h-16 max-w-7xl items-center gap-6 px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-2">
-            <div className="grid size-8 place-items-center rounded-lg bg-slate-950 text-sm font-semibold text-white dark:bg-white dark:text-gray-950">D</div>
-            <span className="text-sm font-semibold text-slate-950 dark:text-white">Docs</span>
-          </div>
-          <nav aria-label="Primary" className="hidden items-center gap-1 text-sm font-medium text-slate-600 sm:flex dark:text-gray-400">
-            <span className="rounded-full bg-slate-100 px-3 py-1.5 text-slate-950 dark:bg-gray-800 dark:text-white">Docs</span>
-            <span className="px-3 py-1.5">Components</span>
-            <span className="px-3 py-1.5">Blog</span>
+      <header className="sticky top-16 z-30 border-b border-gray-200 bg-white/90 backdrop-blur dark:border-gray-800 dark:bg-gray-950/90">
+        <div className="mx-auto flex h-14 max-w-[1400px] items-center gap-3 px-4 sm:px-6 lg:px-8">
+          <button
+            type="button"
+            onClick={() => setIsNavOpen(true)}
+            aria-label="Open navigation"
+            className={`-ml-1.5 grid size-9 cursor-pointer place-items-center rounded-lg text-gray-600 hover:bg-gray-100 hover:text-gray-950 lg:hidden dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white ${focusRing}`}
+          >
+            <svg
+              aria-hidden="true"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              strokeWidth="1.75"
+              stroke="currentColor"
+              className="size-5"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5"
+              />
+            </svg>
+          </button>
+          <a
+            href="#introduction"
+            onClick={() => goToPage('introduction')}
+            className={`flex items-center gap-2 rounded-md ${focusRing}`}
+          >
+            <BrandMark />
+            <span className="text-[15px] font-semibold tracking-tight text-gray-950 dark:text-white">
+              Tessera
+            </span>
+            <span className="rounded-md bg-gray-100 px-1.5 py-0.5 text-xs font-medium text-gray-600 dark:bg-gray-800 dark:text-gray-300">
+              Docs
+            </span>
+          </a>
+          <nav aria-label="Primary" className="ml-4 hidden items-center gap-1 text-sm md:flex">
+            <a
+              href="#introduction"
+              onClick={() => goToPage('introduction')}
+              aria-current="page"
+              className={`rounded-md px-2.5 py-1.5 font-medium text-gray-950 dark:text-white ${focusRing}`}
+            >
+              Guides
+            </a>
+            <a
+              href="/components/"
+              className={`rounded-md px-2.5 py-1.5 text-gray-600 transition-colors hover:text-gray-950 dark:text-gray-400 dark:hover:text-white ${focusRing}`}
+            >
+              Components
+            </a>
+            <a
+              href="/blog/"
+              className={`rounded-md px-2.5 py-1.5 text-gray-600 transition-colors hover:text-gray-950 dark:text-gray-400 dark:hover:text-white ${focusRing}`}
+            >
+              Changelog
+            </a>
           </nav>
-          <div className="ml-auto hidden items-center gap-2 rounded-lg border border-slate-200 px-3 py-1.5 text-sm text-slate-500 sm:flex dark:border-gray-800 dark:text-gray-400">
-            <span>Search docs</span>
-            <span className="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-xs dark:border-gray-700 dark:bg-gray-800">/</span>
+          <button
+            type="button"
+            className={`ml-auto flex h-9 cursor-pointer items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 text-sm text-gray-500 transition-colors hover:border-gray-300 hover:text-gray-700 sm:w-64 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-400 dark:hover:border-gray-700 dark:hover:text-gray-200 ${focusRing}`}
+          >
+            <svg
+              aria-hidden="true"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              strokeWidth="1.75"
+              stroke="currentColor"
+              className="size-4"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"
+              />
+            </svg>
+            <span className="hidden sm:inline">Search docs</span>
+            <kbd className="ml-auto hidden rounded border border-gray-200 px-1.5 font-sans text-[11px] text-gray-400 sm:inline dark:border-gray-700">
+              ⌘K
+            </kbd>
+          </button>
+          <a
+            href="https://github.com/tommypurcell/tessera-ui"
+            className={`hidden h-9 items-center rounded-lg px-2.5 text-sm text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-950 sm:inline-flex dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white ${focusRing}`}
+          >
+            GitHub
+          </a>
+        </div>
+      </header>
+
+      {isNavOpen && (
+        <div className="fixed inset-0 z-[60] lg:hidden">
+          <button
+            type="button"
+            aria-label="Close menu"
+            onClick={() => setIsNavOpen(false)}
+            className="absolute inset-0 cursor-pointer bg-gray-950/40 backdrop-blur-sm"
+          />
+          <div className="absolute inset-y-0 left-0 w-72 max-w-[85vw] overflow-y-auto border-r border-gray-200 bg-white p-4 shadow-xl dark:border-gray-800 dark:bg-gray-950">
+            <div className="mb-6 flex items-center justify-between">
+              <span className="flex items-center gap-2">
+                <BrandMark />
+                <span className="text-[15px] font-semibold tracking-tight text-gray-950 dark:text-white">
+                  Tessera
+                </span>
+              </span>
+              <button
+                type="button"
+                onClick={() => setIsNavOpen(false)}
+                aria-label="Close menu"
+                className={`grid size-9 cursor-pointer place-items-center rounded-lg text-gray-500 hover:bg-gray-100 hover:text-gray-950 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white ${focusRing}`}
+              >
+                <svg
+                  aria-hidden="true"
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  strokeWidth="1.75"
+                  stroke="currentColor"
+                  className="size-5"
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+            {renderNavList()}
           </div>
         </div>
-      </div>
+      )}
 
-      <section className="bg-slate-50 dark:bg-gray-950">
-        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-          <div className="mb-4 flex items-center gap-2 lg:hidden">
-            <button
-              type="button"
-              onClick={() => setIsNavOpen(true)}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-300"
-            >
-              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.75" stroke="currentColor" className="size-4">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5" />
-              </svg>
-              Menu
-            </button>
-            <div className="relative ml-auto">
-              <button
-                type="button"
-                onClick={() => setIsOutlineOpen((open) => !open)}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-300"
-              >
-                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.75" stroke="currentColor" className="size-4">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 6.75h12M8.25 12h12M8.25 17.25h12M3.75 6.75h.008v.008H3.75V6.75zm0 5.25h.008v.008H3.75V12zm0 5.25h.008v.008H3.75v-.008z" />
-                </svg>
-                On this page
-              </button>
-              {isOutlineOpen && (
-                <div className="absolute top-full right-0 z-20 mt-2 w-64 rounded-xl border border-slate-200 bg-white p-3 shadow-lg dark:border-gray-800 dark:bg-gray-900">
-                  {renderOutlineList()}
-                </div>
-              )}
-            </div>
-          </div>
+      <section className="bg-white dark:bg-gray-950">
+        <div className="mx-auto grid max-w-[1400px] gap-10 px-4 sm:px-6 lg:grid-cols-[220px_minmax(0,1fr)] lg:px-8 xl:grid-cols-[220px_minmax(0,1fr)_200px]">
+          <aside className="hidden lg:sticky lg:top-[7.5rem] lg:block lg:max-h-[calc(100dvh-7.5rem)] lg:self-start lg:overflow-y-auto lg:py-10">
+            {renderNavList()}
+          </aside>
 
-          {isNavOpen && (
-            <div className="fixed inset-0 z-[60] lg:hidden">
-              <button
-                type="button"
-                aria-label="Close menu"
-                onClick={() => setIsNavOpen(false)}
-                className="absolute inset-0 cursor-pointer bg-slate-950/40"
-              />
-              <div className="absolute inset-y-0 left-0 w-72 max-w-[85vw] overflow-y-auto bg-white p-4 shadow-xl dark:bg-gray-950">
-                <button
-                  type="button"
-                  onClick={() => setIsNavOpen(false)}
-                  aria-label="Close menu"
-                  className="mb-4 inline-flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 px-3 py-1.5 text-sm text-slate-600 dark:border-gray-800 dark:text-gray-400"
-                >
-                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.75" stroke="currentColor" className="size-4">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-                  </svg>
-                  Close
-                </button>
-                {renderNavList()}
-              </div>
-            </div>
-          )}
-
-          <div className="grid gap-8 lg:grid-cols-[220px_minmax(0,1fr)_200px]">
-            <aside className="hidden lg:sticky lg:top-8 lg:block lg:self-start">{renderNavList()}</aside>
-
-            <div className="min-w-0 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 dark:border-gray-800 dark:bg-gray-900">
-              <div className="flex items-start justify-between gap-4">
-                <p className="flex items-center gap-1.5 text-sm text-slate-500 dark:text-gray-500">
+          <article className="min-w-0 py-8 lg:py-10">
+            <div className="mx-auto max-w-[720px]">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <p className="flex items-center gap-1.5 text-sm whitespace-nowrap text-gray-500 dark:text-gray-400">
                   <span>{active.eyebrow}</span>
-                  <span aria-hidden="true">/</span>
-                  <span>{active.title}</span>
+                  <svg
+                    aria-hidden="true"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    strokeWidth="2"
+                    stroke="currentColor"
+                    className="size-3 text-gray-300 dark:text-gray-600"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="m8.25 4.5 7.5 7.5-7.5 7.5"
+                    />
+                  </svg>
+                  <span className="text-gray-950 dark:text-white">{active.title}</span>
                 </p>
-                <button
-                  type="button"
-                  className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:border-slate-300 dark:border-gray-700 dark:text-gray-300 dark:hover:border-gray-600"
-                >
-                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.75" stroke="currentColor" className="size-4">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
-                  </svg>
-                  Copy page
-                  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="size-3.5">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
-                  </svg>
-                </button>
+                <div className="flex items-center gap-2">
+                  <div className="relative xl:hidden">
+                    <button
+                      type="button"
+                      onClick={() => setIsOutlineOpen((open) => !open)}
+                      aria-expanded={isOutlineOpen}
+                      className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border border-gray-200 px-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 dark:border-gray-800 dark:text-gray-300 dark:hover:bg-gray-900 ${focusRing}`}
+                    >
+                      On this page
+                      <svg
+                        aria-hidden="true"
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        strokeWidth="2"
+                        stroke="currentColor"
+                        className="size-3.5"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          d="m19.5 8.25-7.5 7.5-7.5-7.5"
+                        />
+                      </svg>
+                    </button>
+                    {isOutlineOpen && (
+                      <div className="absolute top-full right-0 z-20 mt-2 w-64 rounded-xl border border-gray-200 bg-white p-3 shadow-lg dark:border-gray-800 dark:bg-gray-900">
+                        {renderOutlineList()}
+                      </div>
+                    )}
+                  </div>
+                  <button
+                    type="button"
+                    className={`inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border border-gray-200 px-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 dark:border-gray-800 dark:text-gray-300 dark:hover:bg-gray-900 ${focusRing}`}
+                  >
+                    Copy page
+                  </button>
+                </div>
               </div>
-              <h1 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-slate-950 dark:text-white">{active.title}</h1>
-              <p className="mt-3 max-w-2xl text-base leading-7 text-slate-600 dark:text-gray-400">{active.summary}</p>
 
-              <div className="mt-8 space-y-8">
+              <h1 className="mt-6 text-3xl font-semibold tracking-tight text-gray-950 sm:text-4xl dark:text-white">
+                {active.title}
+              </h1>
+              <p className="mt-3 text-lg leading-8 text-gray-600 dark:text-gray-400">
+                {active.summary}
+              </p>
+
+              <div className="mt-10 space-y-12">
                 {active.sections.map((section) => (
-                  <div key={section.id} id={section.id} className="scroll-mt-8">
-                    <h2 className="font-serif text-xl font-semibold tracking-tight text-slate-950 dark:text-white">{section.heading}</h2>
+                  <div key={section.id} id={section.id} className="scroll-mt-36">
+                    <h2 className="text-xl font-semibold tracking-tight text-gray-950 dark:text-white">
+                      <a
+                        href={`#${section.id}`}
+                        onClick={() => setActiveSection(section.id)}
+                        className={`group inline-flex items-center gap-2 rounded-sm ${focusRing}`}
+                      >
+                        {section.heading}
+                        <span
+                          aria-hidden="true"
+                          className="text-gray-300 opacity-0 transition-opacity group-hover:opacity-100 dark:text-gray-600"
+                        >
+                          #
+                        </span>
+                      </a>
+                    </h2>
                     <div className="mt-3 space-y-4">
                       {section.body.map((paragraph) => (
-                        <p key={paragraph} className="max-w-2xl text-sm leading-7 text-slate-700 dark:text-gray-300">
+                        <p
+                          key={paragraph}
+                          className="text-base leading-7 text-gray-700 dark:text-gray-300"
+                        >
                           <InlineText text={paragraph} />
                         </p>
                       ))}
                     </div>
 
                     {section.steps && (
-                      <ol className="mt-4 max-w-2xl space-y-4">
+                      <ol className="mt-6 space-y-5 border-l border-gray-200 pl-6 dark:border-gray-800">
                         {section.steps.map((step, index) => (
-                          <li key={step.title} className="flex gap-3">
-                            <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-slate-950 text-xs font-semibold text-white dark:bg-white dark:text-gray-950">
+                          <li key={step.title} className="relative">
+                            <span className="absolute top-0 -left-[2.3rem] grid size-6 place-items-center rounded-full border border-gray-200 bg-white text-xs font-medium text-gray-700 tabular-nums dark:border-gray-700 dark:bg-gray-950 dark:text-gray-300">
                               {index + 1}
                             </span>
-                            <div>
-                              <p className="text-sm font-semibold text-slate-950 dark:text-white">{step.title}</p>
-                              <p className="mt-0.5 text-sm leading-6 text-slate-600 dark:text-gray-400">{step.body}</p>
-                            </div>
+                            <p className="text-base font-medium text-gray-950 dark:text-white">
+                              {step.title}
+                            </p>
+                            <p className="mt-1 text-base leading-7 text-gray-600 dark:text-gray-400">
+                              {step.body}
+                            </p>
                           </li>
                         ))}
                       </ol>
                     )}
 
                     {section.table && (
-                      <div className="mt-4 max-w-2xl overflow-x-auto rounded-lg border border-slate-200 dark:border-gray-800">
+                      <div className="mt-6 overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-800">
                         <table className="w-full text-left text-sm">
-                          <thead>
-                            <tr className="border-b border-slate-200 bg-slate-50 dark:border-gray-800 dark:bg-gray-800/50">
+                          <thead className="bg-gray-50 dark:bg-gray-900">
+                            <tr>
                               {section.table.columns.map((column) => (
-                                <th key={column} className="px-4 py-2 font-semibold text-slate-700 dark:text-gray-300">
+                                <th
+                                  key={column}
+                                  scope="col"
+                                  className="h-10 px-4 text-xs font-medium whitespace-nowrap text-gray-500 dark:text-gray-400"
+                                >
                                   {column}
                                 </th>
                               ))}
@@ -666,14 +961,17 @@ export function DocsSiteWorkspace({
                           </thead>
                           <tbody>
                             {section.table.rows.map((row, rowIndex) => (
-                              <tr key={rowIndex} className={rowIndex > 0 ? 'border-t border-slate-200 dark:border-gray-800' : ''}>
+                              <tr
+                                key={rowIndex}
+                                className="border-t border-gray-200 dark:border-gray-800"
+                              >
                                 {row.map((cell, cellIndex) => (
                                   <td
                                     key={cellIndex}
                                     className={
                                       cellIndex === 0
-                                        ? 'px-4 py-2 font-mono text-xs text-slate-900 dark:text-gray-100'
-                                        : 'px-4 py-2 text-slate-600 dark:text-gray-400'
+                                        ? 'px-4 py-3 align-top font-mono text-[13px] whitespace-nowrap text-gray-950 dark:text-white'
+                                        : 'px-4 py-3 align-top leading-6 text-gray-600 dark:text-gray-400'
                                     }
                                   >
                                     {cell}
@@ -687,13 +985,20 @@ export function DocsSiteWorkspace({
                     )}
 
                     {section.command && (
-                      <div className="mt-4 max-w-2xl">
-                        <TerminalBlock prompt={section.command.prompt} output={section.command.output} />
+                      <div className="mt-6">
+                        <TerminalBlock
+                          prompt={section.command.prompt}
+                          output={section.command.output}
+                        />
                       </div>
                     )}
 
                     {section.callout && (
-                      <Callout tone={section.callout.tone} title={section.callout.title} className="mt-4 max-w-2xl">
+                      <Callout
+                        tone={section.callout.tone}
+                        title={section.callout.title}
+                        className="mt-6"
+                      >
                         {section.callout.body}
                       </Callout>
                     )}
@@ -701,48 +1006,72 @@ export function DocsSiteWorkspace({
                 ))}
               </div>
 
-              <div className="mt-10 flex items-center justify-between border-t border-slate-200 pt-6 dark:border-gray-800">
-                {(() => {
-                  const index = allPages.findIndex((page) => page.id === activePage)
-                  const previous = allPages[index - 1]
-                  const next = allPages[index + 1]
-                  return (
+              <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-gray-200 pt-6 text-sm dark:border-gray-800">
+                <div className="flex items-center gap-3 text-gray-500 dark:text-gray-400">
+                  {feedback ? (
+                    <span role="status">Thanks for the feedback.</span>
+                  ) : (
                     <>
-                      {previous ? (
+                      <span>Was this page helpful?</span>
+                      {(['yes', 'no'] as const).map((answer) => (
                         <button
+                          key={answer}
                           type="button"
-                          onClick={() => goToPage(previous.id)}
-                          className="cursor-pointer text-left text-sm text-slate-600 hover:text-slate-950 dark:text-gray-400 dark:hover:text-white"
+                          onClick={() => setFeedback(answer)}
+                          className={`h-8 cursor-pointer rounded-lg border border-gray-200 px-3 font-medium text-gray-700 capitalize transition-colors hover:bg-gray-50 dark:border-gray-800 dark:text-gray-300 dark:hover:bg-gray-900 ${focusRing}`}
                         >
-                          <span className="block text-xs text-slate-400 dark:text-gray-500">Previous</span>
-                          <span className="font-medium">{previous.label}</span>
+                          {answer}
                         </button>
-                      ) : (
-                        <span />
-                      )}
-                      {next ? (
-                        <button
-                          type="button"
-                          onClick={() => goToPage(next.id)}
-                          className="cursor-pointer text-right text-sm text-slate-600 hover:text-slate-950 dark:text-gray-400 dark:hover:text-white"
-                        >
-                          <span className="block text-xs text-slate-400 dark:text-gray-500">Next</span>
-                          <span className="font-medium">{next.label}</span>
-                        </button>
-                      ) : (
-                        <span />
-                      )}
+                      ))}
                     </>
-                  )
-                })()}
+                  )}
+                </div>
+                <a
+                  href="https://github.com/tommypurcell/tessera-ui"
+                  className={`rounded-md text-gray-500 transition-colors hover:text-gray-950 dark:text-gray-400 dark:hover:text-white ${focusRing}`}
+                >
+                  Edit this page on GitHub
+                </a>
               </div>
-            </div>
 
-            <aside className="hidden lg:sticky lg:top-8 lg:block lg:self-start">
-              <p className="px-3 text-xs font-semibold uppercase tracking-[0.16em] text-slate-400 dark:text-gray-500">On this page</p>
-              <div className="mt-2">{renderOutlineList()}</div>
-            </aside>
-          </div>
+              <nav aria-label="Pagination" className="mt-8 grid gap-3 sm:grid-cols-2">
+                {previous ? (
+                  <button
+                    type="button"
+                    onClick={() => goToPage(previous.id)}
+                    className={`group cursor-pointer rounded-xl border border-gray-200 p-4 text-left transition-colors hover:border-blue-600 dark:border-gray-800 dark:hover:border-blue-500 ${focusRing}`}
+                  >
+                    <span className="block text-sm text-gray-500 dark:text-gray-400">Previous</span>
+                    <span className="mt-1 block font-medium text-gray-950 group-hover:text-blue-600 dark:text-white dark:group-hover:text-blue-400">
+                      ← {previous.label}
+                    </span>
+                  </button>
+                ) : (
+                  <span className="hidden sm:block" />
+                )}
+                {next ? (
+                  <button
+                    type="button"
+                    onClick={() => goToPage(next.id)}
+                    className={`group cursor-pointer rounded-xl border border-gray-200 p-4 text-right transition-colors hover:border-blue-600 dark:border-gray-800 dark:hover:border-blue-500 ${focusRing}`}
+                  >
+                    <span className="block text-sm text-gray-500 dark:text-gray-400">Next</span>
+                    <span className="mt-1 block font-medium text-gray-950 group-hover:text-blue-600 dark:text-white dark:group-hover:text-blue-400">
+                      {next.label} →
+                    </span>
+                  </button>
+                ) : null}
+              </nav>
+            </div>
+          </article>
+
+          <aside className="hidden xl:sticky xl:top-[7.5rem] xl:block xl:self-start xl:py-10">
+            <p className="text-sm font-medium text-gray-950 dark:text-white">On this page</p>
+            <div className="mt-3">{renderOutlineList()}</div>
+            <p className="mt-6 border-t border-gray-200 pt-4 text-xs text-gray-500 dark:border-gray-800 dark:text-gray-400">
+              Updated Dec 18, 2026
+            </p>
+          </aside>
         </div>
       </section>
     </>

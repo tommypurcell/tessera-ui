@@ -1,4 +1,14 @@
-import type { HTMLAttributes, ReactNode } from 'react'
+'use client'
+
+import { useState, type HTMLAttributes, type ReactNode } from 'react'
+import {
+  BillingPrice,
+  BillingToggle,
+} from '../../../application/billing-toggle/tsx/BillingToggleVariant1'
+import {
+  BillingPrice as BillingPriceDark,
+  BillingToggle as BillingToggleDark,
+} from '../../../application/billing-toggle/tsx/BillingToggleVariant1Dark'
 
 export type TesseraComponentState = 'default' | 'loading' | 'empty' | 'error'
 
@@ -18,6 +28,78 @@ export type AgentWorkspacePricingProps = Omit<HTMLAttributes<HTMLDivElement>, 'c
   errorContent?: ReactNode
 }
 
+type Period = 'monthly' | 'yearly'
+
+const billingOptions = [
+  { value: 'monthly', label: 'Monthly' },
+  { value: 'yearly', label: 'Yearly', badge: 'Save 20%', activeBadge: '2 months free' },
+]
+
+const plans: Array<{
+  name: string
+  description: string
+  prices: Record<Period, { amount: number; was?: number; period: string }> | null
+  priceNote?: string
+  features: string[]
+  cta: string
+  featured?: boolean
+}> = [
+  {
+    name: 'Starter',
+    description: 'For solo builders trying a registry-first workflow.',
+    prices: {
+      monthly: { amount: 0, period: 'free forever' },
+      yearly: { amount: 0, period: 'free forever' },
+    },
+    features: [
+      '3 active projects',
+      'Public Tessera registry',
+      'Claude Code and Cursor',
+      'Community support',
+    ],
+    cta: 'Start free',
+  },
+  {
+    name: 'Team',
+    description: 'For product teams that ship agent-built UI every week.',
+    prices: {
+      monthly: { amount: 30, period: 'per seat / month' },
+      yearly: { amount: 24, was: 30, period: 'per seat / month, billed yearly' },
+    },
+    features: [
+      'Unlimited projects',
+      'Private registry sync',
+      'Validation on every pull request',
+      'Priority support',
+    ],
+    cta: 'Start 14-day trial',
+    featured: true,
+  },
+  {
+    name: 'Enterprise',
+    description: 'For organizations governing a design system across teams.',
+    prices: null,
+    priceNote: 'Annual contract',
+    features: ['SSO and audit log', 'Multiple registries', 'Dedicated onboarding', 'Uptime SLA'],
+    cta: 'Talk to sales',
+  },
+]
+
+function CheckIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      className="mt-1 size-3.5 shrink-0 text-blue-600 dark:text-blue-400"
+    >
+      <path strokeLinecap="round" strokeLinejoin="round" d="m3.5 8.5 3 3 6-7" />
+    </svg>
+  )
+}
+
 /**
  * Copy-and-own Tailwind component. Add application-specific state and event handlers where needed.
  */
@@ -33,92 +115,107 @@ export function AgentWorkspacePricing({
   errorContent,
   ...props
 }: AgentWorkspacePricingProps) {
+  const [period, setPeriod] = useState<Period>('yearly')
+
   const defaultContent = (
     <>
-      <section className="border-b border-slate-200 bg-white dark:border-gray-800 dark:bg-gray-950">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <section id="pricing" className="scroll-mt-32 bg-white dark:bg-gray-950">
+        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-gray-500">
-              Pricing
-            </p>
-            <h2 className="mt-4 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl dark:text-white">
-              Clear plans for teams building with agents
+            <h2 className="text-3xl font-semibold tracking-tight text-balance text-gray-950 sm:text-4xl dark:text-white">
+              Simple pricing that scales with your team
             </h2>
-            <p className="mt-4 text-lg leading-8 text-slate-600 dark:text-gray-400">
-              Enough structure for reliable output, without turning the library into a closed
-              system.
+            <p className="mt-4 text-lg leading-8 text-gray-600 dark:text-gray-400">
+              Start free. Upgrade when agents are opening pull requests every day.
             </p>
-          </div>
-
-          <div className="mt-12 grid gap-6 lg:grid-cols-3">
-            <article className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm dark:border-gray-800 dark:bg-gray-900">
-              <p className="text-lg font-semibold text-slate-950 dark:text-white">Starter</p>
-              <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-gray-400">
-                For solo builders testing a registry-first workflow.
-              </p>
-              <p className="mt-6 text-5xl font-semibold tracking-tight text-slate-950 dark:text-white">$19</p>
-              <p className="mt-1 text-sm text-slate-500 dark:text-gray-500">per month</p>
-              <ul className="mt-8 space-y-3 text-sm text-slate-700 dark:text-gray-300">
-                <li>3 active projects</li>
-                <li>Registry browsing</li>
-                <li>Copy-and-own TSX sources</li>
-                <li>Email support</li>
-              </ul>
-              <a
-                href="#"
-                className="mt-8 inline-flex w-full items-center justify-center rounded-md border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-900 transition hover:border-slate-300 dark:border-gray-700 dark:bg-gray-900 dark:text-white dark:hover:border-gray-600"
-              >
-                Start with Starter
-              </a>
-            </article>
-
-            <article className="rounded-3xl border border-slate-950 bg-slate-950 p-8 text-white shadow-lg shadow-slate-950/10 dark:border-white dark:bg-white dark:text-gray-950 dark:shadow-none">
-              <div className="flex items-center justify-between gap-4">
-                <p className="text-lg font-semibold">Team</p>
-                <span className="rounded-full bg-teal-400/15 px-3 py-1 text-xs font-semibold text-teal-300 ring-1 ring-inset ring-teal-400/30 dark:bg-teal-500/15 dark:text-teal-700 dark:ring-teal-500/30">
-                  Recommended
-                </span>
+            <div className="mt-8 flex justify-center">
+              <div className="max-w-full dark:hidden">
+                <BillingToggle
+                  value={period}
+                  onValueChange={(value) => setPeriod(value as Period)}
+                  options={billingOptions}
+                />
               </div>
-              <p className="mt-2 text-sm leading-6 text-slate-300 dark:text-gray-600">
-                For small teams that need shared patterns and predictable delivery.
-              </p>
-              <p className="mt-6 text-5xl font-semibold tracking-tight">$59</p>
-              <p className="mt-1 text-sm text-slate-400 dark:text-gray-500">per month</p>
-              <ul className="mt-8 space-y-3 text-sm text-slate-200 dark:text-gray-700">
-                <li>Unlimited projects</li>
-                <li>Shared section library</li>
-                <li>Registry validation workflows</li>
-                <li>Priority support</li>
-              </ul>
-              <a
-                href="#"
-                className="mt-8 inline-flex w-full items-center justify-center rounded-md bg-white px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-slate-100 dark:bg-gray-950 dark:text-white dark:hover:bg-gray-800"
-              >
-                Start with Team
-              </a>
-            </article>
-
-            <article className="rounded-3xl border border-slate-200 bg-slate-50 p-8 shadow-sm dark:border-gray-800 dark:bg-gray-900">
-              <p className="text-lg font-semibold text-slate-950 dark:text-white">Enterprise</p>
-              <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-gray-400">
-                For organizations standardizing agent-built marketing and product UI.
-              </p>
-              <p className="mt-6 text-5xl font-semibold tracking-tight text-slate-950 dark:text-white">Custom</p>
-              <p className="mt-1 text-sm text-slate-500 dark:text-gray-500">annual contract</p>
-              <ul className="mt-8 space-y-3 text-sm text-slate-700 dark:text-gray-300">
-                <li>Custom component packs</li>
-                <li>Governed design system rollout</li>
-                <li>Dedicated implementation support</li>
-                <li>Migration planning</li>
-              </ul>
-              <a
-                href="#"
-                className="mt-8 inline-flex w-full items-center justify-center rounded-md border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-900 transition hover:border-slate-300 dark:border-gray-700 dark:bg-gray-900 dark:text-white dark:hover:border-gray-600"
-              >
-                Talk to sales
-              </a>
-            </article>
+              <div className="hidden max-w-full dark:block">
+                <BillingToggleDark
+                  value={period}
+                  onValueChange={(value) => setPeriod(value as Period)}
+                  options={billingOptions}
+                />
+              </div>
+            </div>
           </div>
+
+          <div className="mx-auto mt-12 grid max-w-md gap-6 lg:max-w-none lg:grid-cols-3">
+            {plans.map((plan) => (
+              <article
+                key={plan.name}
+                className={`flex min-w-0 flex-col rounded-xl border bg-white p-6 sm:p-8 dark:bg-gray-900 ${
+                  plan.featured
+                    ? 'border-blue-600 shadow-lg ring-1 shadow-blue-600/10 ring-blue-600 dark:border-blue-500 dark:ring-blue-500'
+                    : 'border-gray-200 dark:border-gray-800'
+                }`}
+              >
+                <div className="flex items-center justify-between gap-4">
+                  <h3 className="text-lg font-semibold text-gray-950 dark:text-white">
+                    {plan.name}
+                  </h3>
+                  {plan.featured ? (
+                    <span className="rounded-full bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">
+                      Most popular
+                    </span>
+                  ) : null}
+                </div>
+                <p className="mt-2 text-sm leading-6 text-gray-600 dark:text-gray-400">
+                  {plan.description}
+                </p>
+                <div className="mt-6 flex min-h-14 items-end">
+                  {plan.prices ? (
+                    <>
+                      <div className="min-w-0 dark:hidden">
+                        <BillingPrice {...plan.prices[period]} />
+                      </div>
+                      <div className="hidden min-w-0 dark:block">
+                        <BillingPriceDark {...plan.prices[period]} />
+                      </div>
+                    </>
+                  ) : (
+                    <span className="flex flex-wrap items-end gap-x-2.5">
+                      <span className="text-4xl leading-none font-semibold tracking-tight text-gray-950 dark:text-white">
+                        Custom
+                      </span>
+                      <span className="pb-[.3em] text-sm text-gray-500 dark:text-gray-400">
+                        {plan.priceNote}
+                      </span>
+                    </span>
+                  )}
+                </div>
+                <ul className="mt-8 space-y-3 text-sm text-gray-700 dark:text-gray-300">
+                  {plan.features.map((feature) => (
+                    <li key={feature} className="flex gap-3">
+                      <CheckIcon />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-auto pt-8">
+                  <a
+                    href="#pricing"
+                    className={`inline-flex h-10 w-full items-center justify-center rounded-lg px-4 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${
+                      plan.featured
+                        ? 'bg-blue-600 text-white shadow-sm hover:bg-blue-500 dark:bg-blue-500 dark:hover:bg-blue-400'
+                        : 'border border-gray-200 bg-white text-gray-950 hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-900 dark:text-white dark:hover:bg-gray-800'
+                    }`}
+                  >
+                    {plan.cta}
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+          <p className="mt-8 text-center text-sm text-gray-500 dark:text-gray-400">
+            Prices in USD. Taxes calculated at checkout.
+          </p>
         </div>
       </section>
     </>
