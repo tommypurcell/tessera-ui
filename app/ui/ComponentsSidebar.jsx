@@ -12,12 +12,21 @@ export default function ComponentsSidebar({ groups }) {
   const pathname = withoutTrailingSlash(usePathname())
   const activeItemRef = useRef(null)
 
+  const navReference = useRef(null)
+
+  // Scroll only the sidebar to the active item. scrollIntoView would also
+  // scroll the page, so visitors landed partway down every component page.
   useEffect(() => {
-    activeItemRef.current?.scrollIntoView({ block: 'center' })
+    const nav = navReference.current
+    const item = activeItemRef.current
+    if (!nav || !item) {
+      return
+    }
+    nav.scrollTop = item.offsetTop - nav.offsetTop - nav.clientHeight / 2 + item.clientHeight / 2
   }, [pathname])
 
   return (
-    <nav aria-label="All components" className="sticky top-16 hidden h-[calc(100vh-4rem)] w-64 shrink-0 overflow-y-auto border-r border-gray-200 px-4 py-8 lg:block">
+    <nav ref={navReference} aria-label="All components" className="sticky top-16 hidden h-[calc(100vh-4rem)] w-64 shrink-0 overflow-y-auto border-r border-gray-200 px-4 py-8 lg:block">
       <p className="px-2 text-xs font-semibold tracking-wide text-gray-400 uppercase">Components</p>
       <div className="mt-4 space-y-6">
         {groups.map((group) => {

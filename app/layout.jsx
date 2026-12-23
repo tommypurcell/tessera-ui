@@ -29,7 +29,7 @@ export default function RootLayout({ children }) {
   const searchItems = getSearchItems()
 
   return (
-    <html lang="en" className="scroll-smooth scroll-pt-16">
+    <html lang="en" className="scroll-smooth scroll-pt-16" suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{

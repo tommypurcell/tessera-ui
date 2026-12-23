@@ -12,7 +12,7 @@ export default function ComponentCard({ component }) {
         <div className="flex items-start justify-between gap-4">
           <h3 className="text-lg font-medium text-gray-950">{component.title}</h3>
           {component.updated && (
-            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-700">
+            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">
               <span className="size-1.5 rounded-full bg-blue-600" />
               Updated
             </span>

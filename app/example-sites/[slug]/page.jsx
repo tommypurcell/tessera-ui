@@ -28,7 +28,7 @@ export async function generateMetadata({ params }) {
 
 function AgentWorkspaceSite() {
   return (
-    <div className="bg-white">
+    <div className="site-example bg-white dark:bg-slate-950">
       <main id="main-content">
         <AgentWorkspaceHero />
         <AgentWorkspaceTrustStrip />
@@ -40,9 +40,10 @@ function AgentWorkspaceSite() {
   )
 }
 
+// Ops Console has no dark variants, so it always renders in light.
 function OpsConsoleSite() {
   return (
-    <div className="bg-white">
+    <div className="site-example light-only bg-white">
       <main id="main-content">
         <OpsDashboardWorkspace />
       </main>
@@ -52,7 +53,7 @@ function OpsConsoleSite() {
 
 function DocsSite() {
   return (
-    <div className="bg-white">
+    <div className="site-example bg-white dark:bg-slate-950">
       <main id="main-content">
         <DocsSiteWorkspace />
       </main>
