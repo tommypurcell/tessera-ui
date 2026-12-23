@@ -110,10 +110,9 @@ export default function ComponentPreview({
       previewDocument.documentElement.classList.remove('dark')
     }
 
-    const contentHeight = Math.max(
-      previewDocument.body?.scrollHeight ?? 0,
-      previewDocument.documentElement?.scrollHeight ?? 0,
-    )
+    // Measure the body, not the document: the document is always at least as
+    // tall as the iframe, so measuring it means the frame can only ever grow.
+    const contentHeight = previewDocument.body?.scrollHeight ?? 0
 
     if (contentHeight > 0) {
       setPreviewHeight(Math.max(256, contentHeight))
@@ -128,6 +127,20 @@ export default function ComponentPreview({
     const timeoutId = window.setTimeout(resizePreviewFrame, 100)
     return () => window.clearTimeout(timeoutId)
   }, [component.wrapper, isPreviewVisible, previewWidth])
+
+  // Re-measure whenever the preview content changes size (fonts and CSS load
+  // after the first measurement).
+  const resizeObserverReference = useRef(null)
+  function handlePreviewLoad() {
+    resizePreviewFrame()
+    resizeObserverReference.current?.disconnect()
+    const previewBody = iframeReference.current?.contentDocument?.body
+    if (previewBody && !component.wrapper) {
+      resizeObserverReference.current = new ResizeObserver(resizePreviewFrame)
+      resizeObserverReference.current.observe(previewBody)
+    }
+  }
+  useEffect(() => () => resizeObserverReference.current?.disconnect(), [])
 
   async function copyCode() {
     try {
@@ -192,7 +205,7 @@ export default function ComponentPreview({
           srcDoc={editableHtml}
           title={component.title}
           loading={component.index === 1 && !component.dark ? 'eager' : 'lazy'}
-          onLoad={resizePreviewFrame}
+          onLoad={handlePreviewLoad}
           className={`mx-auto block w-full ring-1 ring-gray-200 transition-[max-width] duration-300 ${component.wrapper ?? ''} ${component.dark ? 'bg-gray-900' : 'preview-frame--light bg-white'}`}
           style={{
             maxWidth: previewWidth,

@@ -11,7 +11,7 @@ export const metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: SITE_TITLE, template: `%s | ${SITE_TITLE}` },
   description: SITE_DESCRIPTION,
-  icons: { icon: '/favicon.svg' },
+  icons: { icon: '/favicon.svg', apple: '/apple-touch-icon.png' },
   openGraph: {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
