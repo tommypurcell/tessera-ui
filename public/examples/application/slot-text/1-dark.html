@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en" class="dark font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="flex min-h-64 items-center justify-center bg-gray-950 p-6">
+    <!-- Ported from Arc UI (MIT, (c) Elia Kuratli, github.com/kuratlielia/uiarc) -->
+    <div data-slot-demo class="w-full max-w-sm rounded-xl border border-gray-800 bg-gray-900 p-6 shadow-sm">
+      <h2 class="text-sm font-medium text-gray-400">Revenue</h2>
+      <p class="mt-1 text-sm text-gray-400"><span data-slot-text data-slot-role="label" data-value="October" class="font-medium text-white"></span> so far</p>
+      <p class="mt-4 text-5xl font-semibold tracking-tight text-white"><span data-slot-text data-slot-role="amount" data-value="12480" data-prefix="$" data-announce></span></p>
+      <div class="mt-6 flex items-center justify-between gap-3">
+        <button
+          type="button"
+          data-slot-next
+          class="inline-flex h-9 cursor-pointer items-center rounded-lg bg-white px-3.5 text-sm font-medium text-gray-900 transition-colors duration-150 hover:bg-gray-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 motion-reduce:transition-none"
+        >
+          Next month
+        </button>
+        <span data-slot-count class="text-xs text-gray-400 tabular-nums">1 of 4</span>
+      </div>
+    </div>
+
+    <script>
+      // Slot text: every character is a reel. Digits count through the wheel in the direction the number moved,
+      // letters shuffle through the alphabet, and reels stop one after another from left to right.
+      const DIGITS = '0123456789'
+      const LOWER = 'abcdefghijklmnopqrstuvwxyz'
+      const UPPER = LOWER.toUpperCase()
+      const CELL = 1.6 // cell pitch in em, matches the h-[1.6em] cell class
+      const EXIT_MS = 320
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+
+      // Cubic bezier easing (same maths as CSS): fast out, long soft landing, never past the target.
+      function bezier(x1, y1, x2, y2) {
+        const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx
+        const cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by
+        const sx = (t) => ((ax * t + bx) * t + cx) * t
+        const sy = (t) => ((ay * t + by) * t + cy) * t
+        return (x) => {
+          let low = 0, high = 1, t = x
+          for (let i = 0; i < 24; i++) {
+            const v = sx(t)
+            if (Math.abs(v - x) < 1e-5) break
+            if (v < x) low = t
+            else high = t
+            t = (low + high) / 2
+          }
+          return sy(t)
+        }
+      }
+      const landing = bezier(0.12, 0.8, 0.16, 1)
+      const classOf = (c) => (DIGITS.includes(c) ? DIGITS : LOWER.includes(c) ? LOWER : UPPER.includes(c) ? UPPER : null)
+
+      // Deterministic shuffle so the same change always spins the same letters.
+      function seeded(seed) {
+        let state = seed >>> 0 || 1
+        return () => ((state = (state * 1664525 + 1013904223) >>> 0) / 4294967296)
+      }
+
+      function buildSequence(from, to, spins, rising, seed) {
+        if (from === to) return [to]
+        const set = classOf(to)
+        if (!set) return [from, to]
+        if (set === DIGITS && classOf(from) === DIGITS) {
+          const a = Number(from), b = Number(to)
+          const steps = spins * 10 + (rising ? (b - a + 10) % 10 : (a - b + 10) % 10)
+          return Array.from({ length: steps + 1 }, (_, i) => String((a + (rising ? i : -i) + 100) % 10))
+        }
+        const random = seeded(seed)
+        const fillers = Array.from({ length: Math.max(2, spins * 5 + 2) }, () => set.charAt(Math.floor(random() * set.length)))
+        return [from, ...fillers, to]
+      }
+
+      // A rising value stacks the sequence top to bottom and the strip moves up (digits arrive from below);
+      // a falling value stacks it bottom to top and the strip moves down. offset keeps the sub-cell position.
+      function layReel(sequence, rising, offset = 0) {
+        const last = sequence.length - 1
+        return rising ? { strip: sequence, from: offset, to: last } : { strip: [...sequence].reverse(), from: last + offset, to: 0 }
+      }
+
+      function createReel(char, order, entering, rising, o) {
+        const slot = document.createElement('span')
+        slot.className =
+          'relative inline-block h-[1.15em] flex-none overflow-visible [transition-duration:240ms,150ms] [transition-property:width,opacity] [transition-timing-function:cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none'
+        slot.innerHTML =
+          '<span data-sizer class="pointer-events-none invisible inline-block whitespace-pre"></span>' +
+          '<span class="absolute inset-x-[-.08em] inset-y-[-.22em] overflow-hidden [-webkit-mask-image:linear-gradient(to_bottom,transparent,#000_.24em,#000_calc(100%_-_.24em),transparent)] [mask-image:linear-gradient(to_bottom,transparent,#000_.24em,#000_calc(100%_-_.24em),transparent)]">' +
+          '<span data-strip class="absolute top-[-.005em] right-[.08em] left-[.08em] flex flex-col items-center will-change-transform"></span></span>'
+        const sizer = slot.querySelector('[data-sizer]')
+        const strip = slot.querySelector('[data-strip]')
+        const reel = { slot, char: null, strip: [], pos: 0, frame: 0, lastWidth: 0, mounted: false, gone: false }
+
+        function write(value, blur) {
+          reel.pos = value
+          strip.style.transform = `translate3d(0, ${(-value * CELL).toFixed(4)}em, 0)`
+          strip.style.filter = blur < 0.15 ? 'none' : `blur(${blur.toFixed(2)}px)`
+        }
+
+        function spin(from, to, seconds) {
+          cancelAnimationFrame(reel.frame)
+          if (reducedMotion.matches) return write(to, 0)
+          write(from, 0)
+          const start = performance.now()
+          const length = seconds * 1000
+          let previous = from
+          let before = start
+          const tick = (now) => {
+            const progress = Math.min(1, (now - start) / length)
+            const value = from + (to - from) * landing(progress)
+            const dt = Math.max(0.001, (now - before) / 1000)
+            write(value, Math.min((Math.abs(value - previous) / dt) * 0.04, 2))
+            previous = value
+            before = now
+            if (progress < 1) reel.frame = requestAnimationFrame(tick)
+            else write(to, 0)
+          }
+          reel.frame = requestAnimationFrame(tick)
+        }
+
+        // The slot's width follows its character; a character that joins or leaves fades as its slot opens or closes.
+        function fit(grow) {
+          const target = sizer.getBoundingClientRect().width
+          if (!reel.mounted) {
+            reel.mounted = true
+            reel.lastWidth = target
+            if (grow && !reducedMotion.matches) {
+              slot.style.width = '0px'
+              slot.style.opacity = '0'
+              slot.getBoundingClientRect()
+              slot.style.width = `${target}px`
+              slot.style.opacity = '1'
+            }
+            return
+          }
+          if (!slot.style.width) {
+            slot.style.width = `${reel.lastWidth}px`
+            slot.getBoundingClientRect()
+          }
+          reel.lastWidth = target
+          slot.style.width = `${target}px`
+          slot.style.opacity = '1'
+        }
+
+        reel.set = (next, order, entering, rising, isFirst) => {
+          let sequence, offset = 0
+          if (isFirst) {
+            sequence = entering && !reducedMotion.matches ? buildSequence('', next, o.spins, rising, next.charCodeAt(0) + order) : [next]
+            const laid = layReel(sequence, rising)
+            reel.strip = laid.strip
+            reel.char = next
+            render()
+            sizer.textContent = next === ' ' ? ' ' : next
+            fit(entering)
+            spin(laid.from, laid.to, entering ? o.duration + order * o.stagger : o.duration)
+            return
+          }
+          reel.gone = false
+          const current = reel.pos
+          const index = Math.max(0, Math.min(reel.strip.length - 1, Math.round(current)))
+          const visible = reel.strip[index]
+          offset = current - index
+          const laid = reducedMotion.matches
+            ? layReel([next], true)
+            : layReel(buildSequence(visible, next, o.spins, rising, next.charCodeAt(0) * 31 + visible.charCodeAt(0) * 7 + order + reel.strip.length), rising, offset)
+          reel.strip = laid.strip
+          reel.char = next
+          render()
+          sizer.textContent = next === ' ' ? ' ' : next
+          fit(false)
+          spin(laid.from, laid.to, laid.strip.length === 1 ? 0.18 : o.duration + order * o.stagger)
+        }
+
+        function render() {
+          strip.replaceChildren(
+            ...reel.strip.map((cell) => {
+              const node = document.createElement('span')
+              node.className = 'box-border block h-[1.6em] pt-[.225em] leading-[1.15] whitespace-pre'
+              node.textContent = cell === ' ' ? ' ' : cell
+              return node
+            }),
+          )
+        }
+
+        reel.leave = () => {
+          reel.gone = true
+          if (!slot.style.width) {
+            slot.style.width = `${reel.lastWidth || sizer.getBoundingClientRect().width}px`
+            slot.getBoundingClientRect()
+          }
+          slot.style.width = '0px'
+          slot.style.opacity = '0'
+        }
+        return reel
+      }
+
+      function createSlotText(root) {
+        const o = { duration: 0.9, stagger: 0.07, spins: 1 }
+        const announce = root.hasAttribute('data-announce')
+        const prefixText = root.dataset.prefix || ''
+        root.classList.add('relative', 'inline-block', 'align-baseline', 'leading-[1.15]', 'whitespace-nowrap', 'tabular-nums')
+        const sr = document.createElement('span')
+        sr.className = 'sr-only'
+        if (announce) sr.setAttribute('aria-live', 'polite')
+        const reels = document.createElement('span')
+        reels.className = 'inline-flex h-[1.15em] items-start'
+        reels.setAttribute('aria-hidden', 'true')
+        root.replaceChildren(sr, reels)
+
+        let items = [] // { key, reel }
+        let changed = false
+        let last = null
+        let timer = 0
+
+        function show(value) {
+          const isNumber = typeof value === 'number'
+          const text = isNumber ? prefixText + value.toLocaleString('en-US') : String(value)
+          const fromEnd = isNumber
+          const chars = Array.from(text)
+          // A leading run of symbols (a currency sign) is keyed from the start and never spins into a digit; the rest is
+          // keyed from the end, so separators and suffixes stay on their own reels when the number grows.
+          const lead = fromEnd ? chars.findIndex((c) => /[\p{L}\p{N}]/u.test(c)) : 0
+          const prefix = lead < 0 ? chars.length : lead
+          const keyOf = (i) => (i < prefix ? `p${i}` : fromEnd ? `e${chars.length - 1 - i}` : `s${i}`)
+          const rising = isNumber && typeof last === 'number' ? value >= last : true
+          const first = last === null
+          if (!first) changed = true
+          last = value
+          sr.textContent = text
+
+          const next = chars.map((char, i) => ({ key: keyOf(i), char }))
+          const keys = new Set(next.map((n) => n.key))
+          const merged = next.map((n, i) => {
+            const old = items.find((item) => item.key === n.key)
+            const reel = old ? old.reel : createReel(n.char, i, changed, rising, o)
+            return { key: n.key, reel, char: n.char, fresh: !old, order: i }
+          })
+          // A removed reel stays in place, marked gone, until its slot has closed.
+          items.forEach((item, index) => {
+            if (keys.has(item.key)) return
+            let at = 0
+            for (let i = index - 1; i >= 0; i--) {
+              const found = merged.findIndex((entry) => entry.key === items[i].key)
+              if (found >= 0) { at = found + 1; break }
+            }
+            merged.splice(at, 0, { key: item.key, reel: item.reel, gone: true })
+          })
+          merged.forEach((entry) => {
+            if (entry.gone) {
+              entry.reel.leave()
+              return
+            }
+            if (entry.fresh) {
+              reels.append(entry.reel.slot)
+              entry.reel.set(entry.char, entry.order, changed && !reducedMotion.matches, rising, true)
+            } else if (entry.reel.char !== entry.char || entry.reel.gone) {
+              entry.reel.set(entry.char, entry.order, false, rising, false)
+            }
+          })
+          // Re-order the DOM to match, then drop gone reels once their slot has closed.
+          merged.forEach((entry, i) => {
+            if (reels.children[i] !== entry.reel.slot) reels.insertBefore(entry.reel.slot, reels.children[i] || null)
+          })
+          items = merged.map((entry) => ({ key: entry.key, reel: entry.reel }))
+          clearTimeout(timer)
+          if (merged.some((entry) => entry.gone)) {
+            timer = setTimeout(() => {
+              items = items.filter((item) => {
+                if (!item.reel.gone) return true
+                cancelAnimationFrame(item.reel.frame)
+                item.reel.slot.remove()
+                return false
+              })
+            }, reducedMotion.matches ? 0 : EXIT_MS)
+          }
+        }
+
+        const initial = root.dataset.value
+        show(root.dataset.slotRole === 'amount' ? Number(initial) : initial)
+        root.slotShow = show
+      }
+
+      document.querySelectorAll('[data-slot-demo]').forEach((demo) => {
+        // Demo only: the card cycles through a few months so the reels have something to spin to.
+        const entries = [
+          { label: 'October', amount: 12480 },
+          { label: 'November', amount: 18920 },
+          { label: 'December', amount: 31250 },
+          { label: 'January', amount: 104600 },
+        ]
+        const label = demo.querySelector('[data-slot-role="label"]')
+        const amount = demo.querySelector('[data-slot-role="amount"]')
+        const count = demo.querySelector('[data-slot-count]')
+        createSlotText(label)
+        createSlotText(amount)
+        let current = 0
+        demo.querySelector('[data-slot-next]').addEventListener('click', () => {
+          current = (current + 1) % entries.length
+          label.slotShow(entries[current].label)
+          amount.slotShow(entries[current].amount)
+          count.textContent = `${current + 1} of ${entries.length}`
+        })
+      })
+    </script>
+  </body>
+</html>

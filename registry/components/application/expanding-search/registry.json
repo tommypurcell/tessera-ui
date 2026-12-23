@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "name": "application-expanding-search",
+  "title": "Expanding Search",
+  "description": "Search that waits as an icon button, then morphs into a field with grouped, ranked results, a gliding highlight and full keyboard support, folding back when you pick a result or press Escape. Ported from Arc UI (MIT, (c) Elia Kuratli).",
+  "category": "application/expanding-search",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "application",
+    "expanding-search",
+    "search",
+    "combobox",
+    "autocomplete",
+    "toolbar",
+    "header",
+    "command-search",
+    "arc-ui"
+  ],
+  "useWhen": [
+    "A header or toolbar is tight on space and a full search field would crowd it, but search must stay one click away.",
+    "People search a known set of projects, documents or people and benefit from grouped, ranked suggestions."
+  ],
+  "avoidWhen": [
+    "Search is the main task of the page; use an always-visible search field instead.",
+    "Results come from a slow server query that needs pagination, filters or a loading state of its own."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The field grows to its expanded width or the space its container offers, whichever is smaller, and the results panel matches that width. The input uses 16px text on phones so focusing never zooms iOS Safari.",
+  "accessibility": [
+    "The field is an ARIA combobox with a listbox popup; ArrowUp and ArrowDown move the active option through aria-activedescendant, Enter chooses it and Escape folds the field back and returns focus to the button.",
+    "A polite status region announces the number of results or an empty result, and options are grouped with labelled group roles.",
+    "Reduced motion removes the width morph, the highlight glide and the panel slide; state changes still apply instantly."
+  ],
+  "compatibleWith": [
+    "application-command"
+  ],
+  "source": {
+    "repositories": [
+      {
+        "name": "Arc UI",
+        "url": "https://github.com/kuratlielia/uiarc",
+        "commit": "869eddfb43d9ceb2f51a32478e909944ad494e8b"
+      }
+    ],
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Elia Kuratli. Ported from Arc UI registry/components/expanding-search under the MIT License; see the Arc UI section of NOTICE.",
+    "modifications": "Rewritten without motion/react, CSS modules or Arc's Button/Icon primitives: Tailwind utility classes, CSS transitions for the width and radius morph and the panel reveal, one translating highlight element instead of layout animations, Heroicons for the glass, clear and result icons, Tessera light and dark palettes, and a vanilla-JS HTML preview. Dropped: the panel height spring and the per-row and per-group enter and exit animations, the blur crossfade between suggestions, results and empty views, and the larger touch sizing on coarse pointers."
+  },
+  "variants": [
+    {
+      "id": "expanding-search-1",
+      "title": "Workspace header search",
+      "description": "Workspace card whose header holds an icon button that expands into a search field with grouped documents, projects and people.",
+      "source": {
+        "html": "../../../../public/examples/application/expanding-search/1.html",
+        "tsx": "tsx/ExpandingSearchVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "collapsed",
+        "expanded",
+        "results",
+        "empty"
+      ],
+      "accessibility": [
+        "Focus stays in the field while the pointer hovers or presses a result, so typing is never interrupted."
+      ]
+    },
+    {
+      "id": "expanding-search-1-dark",
+      "title": "Workspace header search (Dark)",
+      "description": "Workspace header search adapted for dark surfaces with a soft white highlight and indigo-400 focus accents.",
+      "source": {
+        "html": "../../../../public/examples/application/expanding-search/1-dark.html",
+        "tsx": "tsx/ExpandingSearchVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "collapsed",
+        "expanded",
+        "results",
+        "empty"
+      ],
+      "accessibility": [
+        "Placeholder and meta text use gray-400 on gray-900, above 4.5:1."
+      ]
+    }
+  ]
+}

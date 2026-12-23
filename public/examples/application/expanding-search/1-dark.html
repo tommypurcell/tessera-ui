@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en" class="dark font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="flex min-h-[30rem] items-center justify-center bg-gray-950 p-6">
+    <!-- Ported from Arc UI (MIT, (c) Elia Kuratli, github.com/kuratlielia/uiarc) -->
+    <div data-es-card class="w-full max-w-xl rounded-lg border border-gray-800 bg-gray-900 shadow-sm">
+      <div class="flex items-center gap-3 border-b border-gray-800 px-4 py-3">
+        <h2 class="text-sm font-semibold text-gray-100">Workspace</h2>
+        <!-- The lane the search may grow into. It only takes pointer events on the button, field and results. -->
+        <div data-es-root data-expanded-width="360" class="pointer-events-none relative h-10 min-w-10 flex-1">
+          <div
+            data-es-shell
+            class="group pointer-events-auto absolute end-0 top-0 h-10 w-10 overflow-hidden rounded-[20px] border border-gray-800 bg-gray-900 text-gray-400 transition-[width,border-radius,background-color,border-color,color,box-shadow] duration-[240ms] ease-[cubic-bezier(.22,1,.36,1)] has-[:focus-visible]:border-indigo-400 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-indigo-400/25 data-[expanded]:rounded-xl data-[expanded]:border-gray-600 data-[expanded]:text-gray-100 motion-reduce:transition-none [&:not([data-expanded]):hover]:bg-gray-800 [&:not([data-expanded]):hover]:text-gray-100"
+          >
+            <button type="button" data-es-trigger aria-label="Search projects and docs" class="absolute inset-0 cursor-pointer rounded-[inherit] focus:outline-none"></button>
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" class="pointer-events-none absolute start-[10px] top-[10px] size-[18px] transition-colors duration-150 group-data-[expanded]:text-indigo-400 motion-reduce:transition-none">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+            </svg>
+            <input
+              data-es-input
+              type="text"
+              role="combobox"
+              inert
+              aria-label="Search projects and docs"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              aria-autocomplete="list"
+              placeholder="Search projects and docs"
+              autocomplete="off"
+              autocorrect="off"
+              spellcheck="false"
+              enterkeyhint="search"
+              class="absolute inset-0 size-full truncate bg-transparent pe-10 ps-[38px] text-base text-gray-100 placeholder:text-gray-400 focus:outline-none sm:text-sm opacity-0 transition-opacity duration-[80ms] ease-out group-data-[expanded]:opacity-100 group-data-[expanded]:duration-200 motion-reduce:transition-none"
+            />
+            <button type="button" data-es-clear tabindex="-1" aria-label="Clear search" class="absolute end-1 top-1 hidden size-7 cursor-pointer place-items-center rounded-full text-gray-400 transition-colors duration-150 hover:bg-gray-800 hover:text-gray-100 data-[show]:grid motion-reduce:transition-none">
+              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-3.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <div
+            data-es-panel
+            class="pointer-events-auto invisible absolute end-0 top-[calc(100%+8px)] z-40 -translate-y-1 overflow-hidden rounded-xl border border-gray-800 bg-gray-900 opacity-0 shadow-lg shadow-black/40 transition-[opacity,translate,visibility] duration-150 ease-[cubic-bezier(.16,1,.3,1)] data-[open]:visible data-[open]:translate-y-0 data-[open]:opacity-100 motion-reduce:translate-y-0 motion-reduce:transition-none"
+          >
+            <div class="max-h-[min(22rem,60vh)] overflow-y-auto overflow-x-hidden overscroll-contain p-1.5">
+              <div data-es-list role="listbox" aria-label="Results" class="relative isolate flex flex-col gap-1"></div>
+              <div data-es-empty hidden class="grid gap-0.5 px-3 pb-3.5 pt-3">
+                <p data-es-empty-title class="break-words text-sm font-medium text-gray-100"></p>
+                <p class="text-xs text-gray-400">Try a shorter word or check the spelling.</p>
+              </div>
+            </div>
+          </div>
+          <span data-es-status role="status" aria-live="polite" class="sr-only"></span>
+        </div>
+      </div>
+
+      <div class="divide-y divide-gray-800 px-4 text-sm">
+        <div class="flex items-center justify-between py-3"><span class="text-gray-100">Q3 roadmap</span><span class="text-xs text-gray-400">Edited 2h ago</span></div>
+        <div class="flex items-center justify-between py-3"><span class="text-gray-100">Acme marketing site</span><span class="text-xs text-gray-400">12 members</span></div>
+        <div class="flex items-center justify-between py-3"><span class="text-gray-100">Design system</span><span class="text-xs text-gray-400">Edited yesterday</span></div>
+      </div>
+      <p class="border-t border-gray-800 px-4 py-3 text-xs text-gray-400">Last opened: <span data-es-result class="font-medium text-gray-100">nothing yet</span></p>
+    </div>
+
+    <script>
+      // Expanding search. One shell is both the icon button and the field: its width and corner radius
+      // transition together. Results are ranked client-side (title start, word start, inside a word, then
+      // meta/keywords) and grouped. The highlight is one element that glides between rows. Arrow keys move
+      // it, Enter chooses, Escape or choosing folds the field back into the icon.
+      const ICONS = {
+        doc: '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-[18px]"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" /></svg>',
+        folder: '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-[18px]"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75V12A2.25 2.25 0 0 1 4.5 9.75h15A2.25 2.25 0 0 1 21.75 12v.75m-8.69-6.44-2.12-2.12a1.5 1.5 0 0 0-1.061-.44H4.5A2.25 2.25 0 0 0 2.25 6v12a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18V9a2.25 2.25 0 0 0-2.25-2.25h-5.379a1.5 1.5 0 0 1-1.06-.44Z" /></svg>',
+        person: '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-[18px]"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" /></svg>',
+      }
+      const ITEMS = [
+        { id: 'roadmap', title: 'Q3 roadmap', meta: 'Doc · edited 2h ago', group: 'Documents', icon: 'doc', keywords: ['plan'] },
+        { id: 'pricing', title: 'Pricing page copy', meta: 'Doc · edited yesterday', group: 'Documents', icon: 'doc' },
+        { id: 'onboarding', title: 'Onboarding checklist', meta: 'Doc · edited 3 days ago', group: 'Documents', icon: 'doc' },
+        { id: 'release', title: 'Release notes 2.4', meta: 'Doc · edited last week', group: 'Documents', icon: 'doc' },
+        { id: 'brand', title: 'Brand guidelines', meta: 'Doc · edited last month', group: 'Documents', icon: 'doc' },
+        { id: 'acme', title: 'Acme marketing site', meta: 'Project · 12 members', group: 'Projects', icon: 'folder', keywords: ['website'] },
+        { id: 'mobile', title: 'Mobile app redesign', meta: 'Project · 8 members', group: 'Projects', icon: 'folder' },
+        { id: 'billing', title: 'Billing migration', meta: 'Project · 5 members', group: 'Projects', icon: 'folder' },
+        { id: 'design', title: 'Design system', meta: 'Project · 14 members', group: 'Projects', icon: 'folder', keywords: ['components'] },
+        { id: 'maya', title: 'Maya Chen', meta: 'Design lead', group: 'People', icon: 'person' },
+        { id: 'priya', title: 'Priya Raman', meta: 'Engineering', group: 'People', icon: 'person' },
+        { id: 'marcus', title: 'Marcus Webb', meta: 'Customer success', group: 'People', icon: 'person' },
+      ]
+      const SUGGESTIONS = ['roadmap', 'design', 'maya'].map((id) => ({ ...ITEMS.find((item) => item.id === id), group: '' }))
+      const MAX_RESULTS = 6
+
+      const escapeHtml = (text) => text.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
+
+      // Title starts beat word starts, which beat matches inside a word, which beat keyword and meta matches.
+      function rank(items, query, limit) {
+        const q = query.toLocaleLowerCase()
+        const scored = []
+        items.forEach((item, order) => {
+          const title = item.title.toLocaleLowerCase()
+          const at = title.indexOf(q)
+          const extra = [item.meta || '', ...(item.keywords || [])].some((word) => word.toLocaleLowerCase().includes(q))
+          const score = at === 0 ? 0 : at > 0 && /[\s\-/]/.test(title[at - 1]) ? 1 : at > 0 ? 2 : extra ? 3 : -1
+          if (score >= 0) scored.push({ item, score, order })
+        })
+        return scored.sort((a, b) => a.score - b.score || a.order - b.order).slice(0, limit).map((entry) => entry.item)
+      }
+
+      function groupBy(list, source) {
+        const first = new Map()
+        source.forEach((item, index) => {
+          const name = item.group || ''
+          if (!first.has(name)) first.set(name, index)
+        })
+        const groups = new Map()
+        list.forEach((item) => {
+          const name = item.group || ''
+          groups.set(name, [...(groups.get(name) || []), item])
+        })
+        return [...groups].sort((a, b) => first.get(a[0]) - first.get(b[0])).map(([name, items]) => ({ name, items }))
+      }
+
+      function markMatch(text, query) {
+        const at = query ? text.toLocaleLowerCase().indexOf(query.toLocaleLowerCase()) : -1
+        if (at < 0) return escapeHtml(text)
+        return `${escapeHtml(text.slice(0, at))}<mark class="bg-transparent font-medium text-gray-100">${escapeHtml(text.slice(at, at + query.length))}</mark>${escapeHtml(text.slice(at + query.length))}`
+      }
+
+      document.querySelectorAll('[data-es-root]').forEach((root, index) => {
+        const shell = root.querySelector('[data-es-shell]')
+        const trigger = root.querySelector('[data-es-trigger]')
+        const input = root.querySelector('[data-es-input]')
+        const clear = root.querySelector('[data-es-clear]')
+        const panel = root.querySelector('[data-es-panel]')
+        const list = root.querySelector('[data-es-list]')
+        const empty = root.querySelector('[data-es-empty]')
+        const emptyTitle = root.querySelector('[data-es-empty-title]')
+        const status = root.querySelector('[data-es-status]')
+        const result = root.closest('[data-es-card]')?.querySelector('[data-es-result]')
+        const expandedWidth = Number(root.dataset.expandedWidth) || 360
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+        const uid = `esd${index}`
+        let open = false
+        let focused = false
+        let query = ''
+        let active = -1
+        let flat = []
+        let mode = null
+        let highlight = null
+
+        const collapsedWidth = () => shell.offsetHeight || 40
+        const fullWidth = () => Math.max(collapsedWidth(), Math.min(expandedWidth, root.clientWidth))
+
+        function applyWidth() {
+          shell.style.width = `${open ? fullWidth() : collapsedWidth()}px`
+          panel.style.width = `${fullWidth()}px`
+        }
+
+        const optionId = (item) => `${uid}-${item.id}`
+
+        function placeHighlight(animate) {
+          const row = flat[active] && document.getElementById(optionId(flat[active]))
+          if (!highlight) return
+          if (!row) {
+            highlight.style.opacity = '0'
+            return
+          }
+          // Offsets ignore scroll, so the highlight rides its row inside the scrolling body.
+          if (!animate || reducedMotion.matches) highlight.style.transition = 'none'
+          highlight.style.translate = `0 ${row.offsetTop}px`
+          highlight.style.height = `${row.offsetHeight}px`
+          highlight.style.opacity = '1'
+          if (!animate || reducedMotion.matches) {
+            highlight.getBoundingClientRect()
+            highlight.style.transition = ''
+          }
+        }
+
+        function syncActive(animate, scroll) {
+          list.querySelectorAll('[data-es-option]').forEach((row, i) => {
+            const on = i === active
+            row.setAttribute('aria-selected', String(on))
+            row.querySelector('[data-es-option-icon]')?.classList.toggle('text-gray-100', on)
+            row.querySelector('[data-es-option-icon]')?.classList.toggle('text-gray-400', !on)
+          })
+          const item = flat[active]
+          if (item && panel.hasAttribute('data-open')) input.setAttribute('aria-activedescendant', optionId(item))
+          else input.removeAttribute('aria-activedescendant')
+          placeHighlight(animate)
+          if (scroll && item) document.getElementById(optionId(item))?.scrollIntoView({ block: 'nearest' })
+        }
+
+        function setPanel() {
+          const trimmed = query.trim()
+          const shown = open && focused && mode !== null
+          panel.toggleAttribute('data-open', shown)
+          input.setAttribute('aria-expanded', String(shown))
+          if (shown && mode !== 'empty') input.setAttribute('aria-controls', list.id)
+          else input.removeAttribute('aria-controls')
+          status.textContent = !shown
+            ? ''
+            : mode === 'empty'
+              ? `No results for ${trimmed}`
+              : mode === 'results'
+                ? `${flat.length} ${flat.length === 1 ? 'result' : 'results'}`
+                : `${flat.length} recent items`
+          syncActive(false, false)
+        }
+
+        function render() {
+          const trimmed = query.trim()
+          const results = trimmed ? rank(ITEMS, trimmed, MAX_RESULTS) : []
+          mode = !trimmed ? (SUGGESTIONS.length ? 'suggestions' : null) : results.length ? 'results' : 'empty'
+          const groups = mode === 'suggestions' ? [{ name: 'Recent', items: SUGGESTIONS }] : mode === 'results' ? groupBy(results, ITEMS) : []
+          flat = groups.flatMap((group) => group.items)
+          active = Math.min(active, flat.length - 1)
+          list.id = `${uid}-${mode}-listbox`
+          list.setAttribute('aria-label', mode === 'suggestions' ? 'Recent' : `Results for ${trimmed}`)
+          list.hidden = mode === 'empty'
+          empty.hidden = mode !== 'empty'
+          emptyTitle.textContent = `No results for “${trimmed}”`
+          let position = 0
+          list.innerHTML =
+            '<span data-es-highlight aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 rounded-lg bg-white/10 opacity-0 transition-[translate,height,opacity] duration-150 ease-out motion-reduce:transition-none"></span>' +
+            groups
+              .map((group) => {
+                const headingId = `${list.id}-${group.name || 'results'}`.replace(/\s+/g, '-')
+                const rows = group.items
+                  .map((item) => {
+                    const html = `<div id="${optionId(item)}" role="option" aria-selected="false" data-es-option data-index="${position}" class="relative flex min-h-12 cursor-pointer items-center gap-3 rounded-lg px-3 py-1.5 select-none">
+                      <span data-es-option-icon aria-hidden="true" class="grid w-[18px] flex-none place-items-center text-gray-400 transition-colors duration-150 motion-reduce:transition-none">${ICONS[item.icon] || ''}</span>
+                      <span class="grid min-w-0"><span class="truncate text-sm text-gray-100">${markMatch(item.title, mode === 'results' ? trimmed : '')}</span>${item.meta ? `<span class="truncate text-xs text-gray-400">${escapeHtml(item.meta)}</span>` : ''}</span>
+                    </div>`
+                    position += 1
+                    return html
+                  })
+                  .join('')
+                return `<div role="group"${group.name ? ` aria-labelledby="${headingId}"` : ''}>${group.name ? `<div id="${headingId}" role="presentation" class="px-3 pb-1 pt-2 text-xs font-medium text-gray-400">${escapeHtml(group.name)}</div>` : ''}${rows}</div>`
+              })
+              .join('')
+          highlight = list.querySelector('[data-es-highlight]')
+          setPanel()
+        }
+
+        function expand() {
+          if (open) return
+          open = true
+          shell.setAttribute('data-expanded', '')
+          trigger.hidden = true
+          input.inert = false
+          // Focus inside the same click so touch keyboards open.
+          input.focus({ preventScroll: true })
+          focused = true
+          applyWidth()
+          render()
+        }
+
+        function collapse(returnFocus) {
+          if (!open) return
+          open = false
+          focused = false
+          query = ''
+          active = -1
+          input.value = ''
+          clear.removeAttribute('data-show')
+          shell.removeAttribute('data-expanded')
+          trigger.hidden = false
+          input.inert = true
+          if (returnFocus) trigger.focus({ preventScroll: true })
+          applyWidth()
+          render()
+        }
+
+        function choose(item) {
+          collapse(true)
+          if (result) result.textContent = item.title
+          root.dispatchEvent(new CustomEvent('search-select', { bubbles: true, detail: item }))
+        }
+
+        trigger.addEventListener('click', expand)
+        input.addEventListener('focus', () => {
+          focused = true
+          setPanel()
+        })
+        input.addEventListener('blur', () => {
+          // Switching windows keeps the search as it was.
+          if (!document.hasFocus()) return
+          focused = false
+          setPanel()
+          if (open && !input.value.trim()) collapse(false)
+        })
+        input.addEventListener('input', () => {
+          query = input.value
+          active = query.trim() ? 0 : -1
+          clear.toggleAttribute('data-show', Boolean(query))
+          render()
+        })
+        input.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape') {
+            event.preventDefault()
+            collapse(true)
+            return
+          }
+          if (!panel.hasAttribute('data-open') || !flat.length) return
+          if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+            event.preventDefault()
+            const step = event.key === 'ArrowDown' ? 1 : -1
+            active = active < 0 ? (step > 0 ? 0 : flat.length - 1) : (active + step + flat.length) % flat.length
+            syncActive(true, true)
+          } else if (event.key === 'Enter' && flat[active]) {
+            event.preventDefault()
+            choose(flat[active])
+          }
+        })
+        clear.addEventListener('mousedown', (event) => event.preventDefault())
+        clear.addEventListener('click', () => {
+          query = ''
+          active = -1
+          input.value = ''
+          clear.removeAttribute('data-show')
+          input.focus({ preventScroll: true })
+          render()
+        })
+        list.addEventListener('pointermove', (event) => {
+          const row = event.target.closest('[data-es-option]')
+          if (!row) return
+          const next = Number(row.dataset.index)
+          if (next !== active) {
+            active = next
+            syncActive(true, false)
+          }
+        })
+        // Keep focus in the field while a row is pressed.
+        list.addEventListener('mousedown', (event) => event.preventDefault())
+        list.addEventListener('click', (event) => {
+          const row = event.target.closest('[data-es-option]')
+          if (row && flat[Number(row.dataset.index)]) choose(flat[Number(row.dataset.index)])
+        })
+
+        // The field grows to its own limit or its container, whichever is smaller.
+        new ResizeObserver(applyWidth).observe(root)
+        applyWidth()
+        render()
+      })
+    </script>
+  </body>
+</html>
