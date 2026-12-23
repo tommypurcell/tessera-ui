@@ -146,9 +146,23 @@ export default function LivePreview({ example, thumbnails, title, bare = false }
     if (frame.contentDocument?.readyState === 'complete' && frame.contentDocument.body?.childElementCount) {
       onLoad()
     }
+    // Show the example as soon as its DOM and styles are in, without waiting
+    // for web fonts (the load event can trail by a second on a cold cache).
+    // The content observer refits when the font swaps in.
+    let pollRequest = 0
+    const poll = () => {
+      const doc = frame.contentDocument
+      if (doc && doc.URL !== 'about:blank' && doc.readyState !== 'loading' && doc.body?.childElementCount) {
+        onLoad()
+        return
+      }
+      pollRequest = requestAnimationFrame(poll)
+    }
+    pollRequest = requestAnimationFrame(poll)
     const boxObserver = new ResizeObserver(scheduleFit)
     boxObserver.observe(box)
     return () => {
+      cancelAnimationFrame(pollRequest)
       frame.removeEventListener('load', onLoad)
       boxObserver.disconnect()
       contentObserver?.disconnect()
@@ -168,6 +182,7 @@ export default function LivePreview({ example, thumbnails, title, bare = false }
           title={`${title} preview`}
           tabIndex={-1}
           scrolling="no"
+          loading="lazy"
           className={`absolute top-0 left-0 origin-top-left border-0 transition-opacity duration-200 ${ready ? 'opacity-100' : 'opacity-0'}`}
         />
       )}

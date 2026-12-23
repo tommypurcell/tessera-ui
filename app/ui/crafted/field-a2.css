@@ -1,0 +1,410 @@
+/* A2 "Component field" (/hero-a2). Loaded after crafted.css: the page root
+   carries .crafted--d so it inherits D's masthead header, serif CTA and
+   paper styling of the sections below, and .crafted--a2 swaps D's warm
+   paper for neutral charcoal and its violet for the library blue (the
+   tiles already use that blue, so the page has one accent). */
+
+:root:has(.crafted--a2) {
+  --paper: #f4f4f5;
+  --paper-2: #ebebed;
+  --card: #ffffff;
+  --ink: #111113;
+  --ink-2: #4b4b51;
+  --ink-3: #6e6e75;
+  --ink-4: #a1a1a8;
+  --rule: rgb(17 17 19 / 0.12);
+  --rule-strong: rgb(17 17 19 / 0.8);
+  --accent: #2563eb;
+  --accent-soft: rgb(37 99 235 / 0.12);
+  --a2-tile: #ffffff;
+  --a2-tile-line: rgb(17 17 19 / 0.09);
+  --a2-light: rgb(255 255 255 / 1);
+  --a2-light-tint: rgb(37 99 235 / 0.07);
+}
+:root.dark:has(.crafted--a2) {
+  --paper: #0e0e0f;
+  --paper-2: #151516;
+  --card: #151516;
+  --ink: #ededee;
+  --ink-2: #a8a8ae;
+  --ink-3: #85858c;
+  --ink-4: #56565c;
+  --rule: rgb(255 255 255 / 0.1);
+  --rule-strong: rgb(255 255 255 / 0.78);
+  --accent: #6d9eff;
+  --accent-soft: rgb(109 158 255 / 0.14);
+  --a2-tile: #151516;
+  --a2-tile-line: rgb(255 255 255 / 0.08);
+  --a2-light: rgb(255 255 255 / 0.055);
+  --a2-light-tint: rgb(109 158 255 / 0.08);
+}
+
+.a2 {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+}
+@media (min-width: 1024px) {
+  .a2 {
+    height: clamp(720px, calc(100svh - 64px), 900px);
+  }
+}
+
+/* ---------- Field ---------- */
+.a2-stage {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.a2-layer,
+.a2-drift {
+  position: absolute;
+  inset: 0;
+}
+.a2-layer {
+  will-change: transform;
+}
+/* The one slow motion: each depth drifts on its own long loop. */
+@keyframes a2-drift-back {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-10px, 7px, 0);
+  }
+}
+@keyframes a2-drift-mid {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(14px, -10px, 0);
+  }
+}
+@keyframes a2-drift-front {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-18px, -12px, 0);
+  }
+}
+.a2-drift[data-depth='0'] {
+  animation: a2-drift-back 60s ease-in-out infinite;
+}
+.a2-drift[data-depth='1'] {
+  animation: a2-drift-mid 52s ease-in-out infinite;
+}
+.a2-drift[data-depth='2'] {
+  animation: a2-drift-front 44s ease-in-out infinite;
+}
+.a2[data-offscreen] .a2-drift {
+  animation-play-state: paused;
+}
+
+.a2-tile {
+  position: absolute;
+  translate: -50% -50%;
+  transition:
+    transform 380ms var(--ease-expo),
+    opacity 380ms var(--ease-out),
+    filter 380ms var(--ease-out);
+  animation: a2-tile-in 900ms var(--ease-expo) backwards;
+  /* Front tiles land first, the back settles last. */
+  animation-delay: calc(260ms + (2 - var(--depth-n, 2)) * 140ms + var(--tile-index, 0) * 30ms);
+}
+.a2-tile[data-depth='0'] {
+  --depth-n: 0;
+  opacity: 0.42;
+  filter: saturate(0.35);
+  transform: scale(0.94);
+}
+.a2-tile[data-depth='1'] {
+  --depth-n: 1;
+  opacity: 0.74;
+  filter: saturate(0.8);
+  transform: scale(0.97);
+}
+.a2-tile[data-depth='2'] {
+  --depth-n: 2;
+}
+:root:not(.dark) .a2-tile[data-depth='0'] {
+  opacity: 0.55;
+}
+@keyframes a2-tile-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+}
+.a2-tile-card {
+  position: relative;
+  aspect-ratio: var(--ratio);
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--a2-tile-line);
+  background: var(--a2-tile);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.04),
+    0 18px 40px -22px rgb(0 0 0 / 0.22);
+  transition:
+    border-color 240ms,
+    box-shadow 380ms var(--ease-out);
+}
+.dark .a2-tile-card {
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.03) inset,
+    0 24px 48px -24px rgb(0 0 0 / 0.85);
+}
+.a2-tile-label {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 2px;
+  display: flex;
+  gap: 10px;
+  font-family: var(--font-mono-stack);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  white-space: nowrap;
+  transition: color 240ms;
+}
+.a2-tile-label span + span::before {
+  content: '— ';
+}
+
+/* The tile nearest the pointer comes forward, lights up and takes input. */
+.a2-tile[data-near] {
+  z-index: 5;
+  opacity: 1;
+  filter: none;
+  transform: scale(1.045);
+  pointer-events: auto;
+}
+.a2-tile[data-near] .a2-tile-card {
+  border-color: color-mix(in oklab, var(--accent) 45%, transparent);
+  box-shadow:
+    0 0 0 4px var(--accent-soft),
+    0 30px 60px -26px rgb(0 0 0 / 0.4);
+}
+.a2-tile[data-near] .a2-tile-label {
+  color: var(--accent);
+}
+
+/* Soft light behind the copy; edges fade to the ground so nothing crops. */
+.a2-light {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1060px;
+  height: 760px;
+  translate: -50% -50%;
+  pointer-events: none;
+  background:
+    radial-gradient(closest-side, var(--a2-light-tint), transparent 70%),
+    radial-gradient(
+      closest-side,
+      var(--paper) 0%,
+      color-mix(in oklab, var(--paper) 92%, transparent) 46%,
+      transparent 100%
+    );
+}
+.a2-light::before {
+  content: '';
+  position: absolute;
+  inset: 14% 20%;
+  background: radial-gradient(closest-side, var(--a2-light), transparent);
+}
+.a2-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, var(--paper), transparent 9%, transparent 91%, var(--paper)),
+    linear-gradient(to right, var(--paper), transparent 6%, transparent 94%, var(--paper)),
+    radial-gradient(
+      ellipse 75% 70% at 50% 50%,
+      transparent 62%,
+      color-mix(in oklab, var(--paper) 55%, transparent) 100%
+    );
+}
+
+/* ---------- Copy ---------- */
+/* The copy column spans the hero, so it lets the pointer through to the
+   tiles; only its own text and links take input. */
+.a2-copy {
+  pointer-events: none;
+  position: relative;
+  z-index: 10;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px;
+  text-align: center;
+}
+.a2-copy > * {
+  pointer-events: auto;
+}
+.a2-eyebrow {
+  font-family: var(--font-mono-stack);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  animation: crafted-fade 700ms var(--ease-out) both;
+}
+.a2-eyebrow > span:not(.a2-dot) {
+  color: var(--ink-4);
+}
+.a2-dot {
+  color: var(--ink-4);
+}
+.a2-title {
+  margin-top: 26px;
+  font-family: var(--font-serif), 'Times New Roman', serif;
+  font-weight: 400;
+  font-size: clamp(3rem, 0.8rem + 5.2vw, 5.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.022em;
+  color: var(--ink);
+}
+.a2-line {
+  display: block;
+  overflow: hidden;
+  padding: 0 0.08em 0.1em;
+  margin-bottom: -0.1em;
+}
+.a2-line-inner {
+  display: inline-block;
+  animation: crafted-mask-up 820ms var(--ease-expo) both;
+  animation-delay: calc(60ms + var(--line) * 80ms);
+}
+.a2-accent {
+  font-style: italic;
+  color: var(--accent);
+  padding-right: 0.04em;
+}
+.a2-sub {
+  max-width: 34rem;
+  text-wrap: balance;
+  margin-top: 28px;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  animation: crafted-rise 800ms var(--ease-out) 380ms both;
+}
+.a2-actions {
+  margin-top: 36px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 20px 44px;
+  animation: crafted-rise 800ms var(--ease-out) 480ms both;
+}
+.a2 .spec-cta {
+  font-size: 30px;
+}
+
+/* ---------- Phone strip ---------- */
+.a2-strip {
+  display: none;
+}
+@media (max-width: 1023px) {
+  .a2-stage,
+  .a2-light,
+  .a2-vignette {
+    display: none;
+  }
+  .a2-copy {
+    height: auto;
+    padding: 56px 16px 0;
+  }
+  .a2-title {
+    margin-top: 20px;
+    text-wrap: balance;
+  }
+  .a2-sub {
+    font-size: 16.5px;
+    margin-top: 20px;
+  }
+  .a2-actions {
+    margin-top: 28px;
+    flex-direction: column;
+    gap: 22px;
+  }
+  .a2 .spec-cta {
+    font-size: 26px;
+  }
+  .a2-strip {
+    display: block;
+    position: relative;
+    height: 300px;
+    margin-top: 48px;
+    margin-bottom: 40px;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  }
+  .a2-strip-track {
+    position: absolute;
+    top: 8px;
+    left: 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 0 24px;
+    animation: a2-strip 40s ease-in-out infinite alternate;
+  }
+  .a2-strip .a2-tile {
+    position: relative;
+    translate: none;
+    flex: none;
+    pointer-events: auto;
+  }
+  .a2-strip .a2-tile:nth-child(2) {
+    margin-top: 28px;
+  }
+}
+@keyframes a2-strip {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(100vw - 100%));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a2-drift,
+  .a2-strip-track,
+  .a2-tile,
+  .a2-line-inner,
+  .a2-eyebrow,
+  .a2-sub,
+  .a2-actions {
+    animation: none !important;
+  }
+  .a2-tile,
+  .a2-tile-card {
+    transition: none !important;
+  }
+}
+
+/* Stored screenshots can lag the live components (older palettes), so the
+   field never shows them: a tile stays a quiet surface until its live frame
+   has loaded and fades in. */
+.a2-tile-card img {
+  display: none;
+}
+.a2-tile-card iframe {
+  transition-duration: 450ms !important;
+}

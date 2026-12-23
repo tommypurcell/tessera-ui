@@ -45,3 +45,51 @@ export const cardTiles = {
 
 // B: the component the scripted agent installs.
 export const agentTile = { path: 'application/billing-toggle', lw: 300, h: 210 }
+
+// A2: seven tiles on a three-depth composition around centred copy. Every
+// tile sits fully inside the hero (no edge crops). x/y are centres in % of
+// a 1440 x 836 stage, w the width in px at 1440. depth 0 = back (dimmed),
+// 1 = mid, 2 = front. `fig` labels the front and mid tiles.
+export const fieldA2Tiles = [
+  { path: 'application/billing-toggle', x: 12.4, y: 62, w: 262, depth: 2, lw: 254, h: 228, fig: 1 },
+  {
+    path: 'application/stacked-area-chart',
+    x: 87.2,
+    y: 31,
+    w: 272,
+    depth: 2,
+    lw: 300,
+    h: 240,
+    fig: 2,
+  },
+  {
+    path: 'application/plan-billing-card',
+    x: 13.2,
+    y: 24.5,
+    w: 244,
+    depth: 1,
+    lw: 300,
+    h: 184,
+    fig: 3,
+  },
+  {
+    path: 'application/slider-range-histogram',
+    x: 86.6,
+    y: 72,
+    w: 248,
+    depth: 1,
+    lw: 300,
+    h: 175,
+    fig: 4,
+  },
+  { path: 'application/candlestick-chart', x: 30, y: 11.6, w: 212, depth: 0, lw: 300, h: 206 },
+  { path: 'application/comparison-slider', x: 30, y: 89, w: 220, depth: 0, lw: 300, h: 172 },
+  { path: 'application/metric-trend-grid', x: 69, y: 12, w: 300, depth: 0, lw: 520, h: 230 },
+]
+
+// A2 on phones: one strip of three tiles drifting side to side.
+export const fieldA2StripTiles = [
+  { path: 'application/billing-toggle', w: 236, lw: 254, h: 228, fig: 1 },
+  { path: 'application/stacked-area-chart', w: 236, lw: 300, h: 240, fig: 2 },
+  { path: 'application/plan-billing-card', w: 236, lw: 300, h: 184, fig: 3 },
+]
