@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "name": "application-provider-keys",
+  "title": "Provider Keys",
+  "description": "API key manager for model providers with masked keys, Valid / Invalid / Not set badges, a timed reveal, inline rotate with a verifying state, and two-step remove.",
+  "category": "application/developer-tools",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tier": "pro",
+  "tags": [
+    "api keys",
+    "llm",
+    "providers",
+    "secrets",
+    "settings",
+    "byok"
+  ],
+  "useWhen": [
+    "An AI product lets people bring their own keys for Anthropic, OpenAI, Google or other model providers.",
+    "Each key needs a visible health state and a quick way to rotate it without leaving the settings page.",
+    "Keys must stay masked by default and only show in full briefly, on request."
+  ],
+  "avoidWhen": [
+    "You issue keys to your own users with scopes and creation dates; use `api-key-manager` instead.",
+    "You only need to show one secret for copying; use `copy-field`.",
+    "The settings page is about which tools or servers are active rather than credentials; use `mcp-server-list`."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "Below the sm breakpoint the Reveal / Rotate / Remove actions drop onto their own line under the key, and the inline key form keeps the input flexible so Save never overflows at 390px.",
+  "accessibility": [
+    "Reveal is a toggle button with aria-pressed and a visible countdown; Rotate exposes aria-expanded for its inline form.",
+    "Key inputs are password fields with aria-label, autocomplete off and spellcheck off, and Save stays disabled until a plausible key is pasted.",
+    "Verification results and removals are announced through a polite live region, and status is always written as text in the badge."
+  ],
+  "compatibleWith": [
+    "application-api-key-manager",
+    "application-mcp-server-list",
+    "application-model-picker"
+  ],
+  "variants": [
+    {
+      "id": "provider-keys-1",
+      "title": "Provider Keys",
+      "description": "Anthropic key valid, OpenAI key invalid after a 401, and Google not set with an inline Add key input.",
+      "source": {
+        "html": "../../../../public/examples/application/provider-keys/1.html",
+        "tsx": "tsx/ProviderKeysVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "valid",
+        "invalid",
+        "not-set",
+        "revealed",
+        "rotating",
+        "verifying"
+      ],
+      "accessibility": [
+        "Saving a rotated or new key flips the badge to Verifying\u2026 and then Valid, and the live region announces the result."
+      ]
+    },
+    {
+      "id": "provider-keys-1-dark",
+      "title": "Provider Keys (Dark)",
+      "description": "Provider Keys adapted for dark surfaces, with status colors and the accent re-tuned for contrast on gray-900.",
+      "source": {
+        "html": "../../../../public/examples/application/provider-keys/1-dark.html",
+        "tsx": "tsx/ProviderKeysVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "valid",
+        "invalid",
+        "not-set",
+        "revealed",
+        "rotating",
+        "verifying"
+      ],
+      "accessibility": [
+        "Text, status colors and focus rings are tuned to meet WCAG AA contrast against the gray-900 card and gray-950 page."
+      ]
+    }
+  ]
+}
