@@ -57,12 +57,12 @@ const agentFeatures = [
 
 // Everything on the homepage below the hero. Shared by the live homepage and
 // the /hero-a, /hero-b, /hero-c prototypes so each hero is seen in context.
-export default function HomeSections({ tabs }) {
+export default function HomeSections({ tabs, skipAgentFeatures = false }) {
   return (
     <>
       <LibraryExplorer tabs={tabs} />
 
-      <section className="mx-auto max-w-7xl px-4 pb-24">
+      {!skipAgentFeatures && <section className="mx-auto max-w-7xl px-4 pb-24">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 className="text-3xl font-medium tracking-tight text-gray-950 md:text-4xl">
@@ -94,7 +94,7 @@ export default function HomeSections({ tabs }) {
             </li>
           ))}
         </ul>
-      </section>
+      </section>}
       <section className="mx-auto grid max-w-7xl grid-cols-1 gap-10 border-t border-gray-200 px-4 py-20 md:grid-cols-[1fr_1.4fr]">
         <div>
           <h2 className="text-2xl font-medium tracking-tight text-gray-950">Common questions</h2>
