@@ -22,7 +22,12 @@ export default function CopyLine({ command, className = '' }) {
         $
       </span>
       <code className="copy-line-code">{command}</code>
-      <button type="button" onClick={copy} className="copy-line-button" aria-label="Copy install command">
+      <button
+        type="button"
+        onClick={copy}
+        className="copy-line-button"
+        aria-label="Copy install command"
+      >
         <span aria-hidden="true">[</span>
         <span aria-live="polite" className="copy-line-word">
           {copied ? 'copied' : 'copy'}

@@ -2,9 +2,8 @@
 
 import { useEffect } from 'react'
 
-// The scripted agent session from hero B, as a hook so the crafted
-// directions (/hero-d, /hero-e) can give it their own markup. The markup
-// provides [data-type], [data-caret], [data-step], [data-row], [data-stage],
+// The homepage's scripted agent session, as a hook driving AgentDemo's
+// markup. The markup provides [data-type], [data-caret], [data-step], [data-row], [data-stage],
 // optional [data-progress] and an iframe (the live component).
 // Everything is derived from the elapsed time, so pausing or jumping never
 // leaves a half-done state. The root also gets data-phase, for step lists.

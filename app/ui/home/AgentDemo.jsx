@@ -5,10 +5,10 @@ import { useRef } from 'react'
 import LivePreview from '../LivePreview'
 import useAgentScript from './useAgentScript'
 
-// Second section of /hero-d and /hero-e: the scripted agent session from
-// hero B (real CLI commands, real search results, real rules) beside a step
-// list that follows it. `variant` only switches the stylesheet (crafted.css).
-export default function AgentDemo({ variant, tile, results, rules, heading, intro }) {
+// Homepage section under the hero: a scripted agent session (real CLI
+// commands, real search results, real rules) beside a step list that
+// follows it. Styles in home.css.
+export default function AgentDemo({ tile, results, rules, heading, intro }) {
   const rootReference = useRef(null)
   useAgentScript(rootReference)
   const prompt = <span className="demo-prompt select-none">$ </span>
@@ -34,13 +34,13 @@ export default function AgentDemo({ variant, tile, results, rules, heading, intr
   ]
 
   return (
-    <section id="how-it-picks" className={`demo demo--${variant}`} aria-labelledby={`demo-title-${variant}`}>
+    <section id="how-it-picks" className="demo" aria-labelledby="demo-title">
       <div ref={rootReference} className="demo-grid" data-phase="prompt">
         <div className="demo-copy">
           <p className="demo-eyebrow">
             <span className="demo-eyebrow-index">02</span> How the pick works
           </p>
-          <h2 id={`demo-title-${variant}`} className="demo-title">
+          <h2 id="demo-title" className="demo-title">
             {heading}
           </h2>
           <p className="demo-intro">{intro}</p>
@@ -106,7 +106,8 @@ export default function AgentDemo({ variant, tile, results, rules, heading, intr
                 Avoid when
               </dt>
               <dd className="demo-line" data-step="rule-avoid">
-                {rules.avoidWhen[0].split(';')[0]}. <span className="demo-muted">Two periods, ok.</span>
+                {rules.avoidWhen[0].split(';')[0]}.{' '}
+                <span className="demo-muted">Two periods, ok.</span>
               </dd>
             </dl>
             <p className="demo-line" data-step="add-line">
@@ -123,7 +124,12 @@ export default function AgentDemo({ variant, tile, results, rules, heading, intr
             <span className="demo-stage-hint">Try it</span>
             <div className="demo-ghost" data-step="mount" />
             <div className="demo-mount" data-step="mount">
-              <LivePreview example={tile.example} thumbnails={tile.thumbnails} title={tile.title} bare />
+              <LivePreview
+                example={tile.example}
+                thumbnails={tile.thumbnails}
+                title={tile.title}
+                bare
+              />
               <div className="demo-sweep" data-sweep />
             </div>
           </div>

@@ -1,13 +1,13 @@
 import { collectionTitles, getCollection, getCollectionNames } from './content'
 import {
   featuredComponents,
-  heroMosaic,
+  heroField,
   hiddenFromHomepage,
   orderForBrowsing,
   toCardData,
 } from './featured'
 
-// Homepage data shared by the live homepage and the hero prototypes.
+// Data for the homepage.
 export function getHomeData() {
   const collections = getCollectionNames().map((category) => ({
     category,
@@ -20,10 +20,10 @@ export function getHomeData() {
       items.map((item) => [`${item.category}/${item.slug}`, item]),
     ),
   )
-  // The hero already shows the mosaic picks, so the Featured tab leads with the rest.
-  const inMosaic = new Set(heroMosaic.flat().map(({ path }) => path))
+  // The hero already shows its picks, so the Featured tab leads with the rest.
+  const inHero = new Set(heroField.map(({ path }) => path))
   const featured = [...featuredComponents]
-    .sort((a, b) => Number(inMosaic.has(a)) - Number(inMosaic.has(b)))
+    .sort((a, b) => Number(inHero.has(a)) - Number(inHero.has(b)))
     .map((path) => byPath.get(path))
     .filter(Boolean)
   const tabs = [

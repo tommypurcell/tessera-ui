@@ -17,28 +17,86 @@ export const featuredComponents = [
   'application/candlestick-chart',
 ]
 
-// Homepage hero mosaic: three columns of live tiles, two tall and four short.
-// Each example is laid out at `width` px and scaled to fill 92% of the tile;
-// `height` is its measured content height at that width (with the card
-// chrome removed), which sets the tile's aspect ratio. A narrower `width`
-// renders the example larger. Tiles with `mobile` are the only ones shown on
-// phones, as a single column; its value is the content height at a 330px
-// phone layout width, for the tile's phone aspect ratio. Every path must also be in featuredComponents.
-export const heroMosaic = [
-  [
-    { path: 'application/stacked-area-chart', width: 230, height: 190, mobile: 228 },
-    { path: 'application/plan-billing-card', width: 300, height: 184 },
-  ],
-  [
-    { path: 'application/comparison-slider', width: 300, height: 172, mobile: 186 },
-    // Extra height leaves room for the line the yearly state adds.
-    { path: 'application/billing-toggle', width: 254, height: 210, mobile: 210 },
-  ],
-  [
-    { path: 'application/candlestick-chart', width: 300, height: 206 },
-    { path: 'application/slider-range-histogram', width: 300, height: 160 },
-  ],
+// Homepage hero field: live tiles floating around the headline on three
+// depths (0 back, 1 mid, 2 front). x/y are tile centres in % of a 1440 x 836
+// stage, w the tile width in px at a 1440px viewport. Each example is laid
+// out at `lw` px; `h` is its content height at that width (card chrome
+// removed), which sets the tile's aspect ratio. `float` is the tile's own bob
+// period in seconds. Keep every tile fully inside the stage and clear of the
+// copy in the middle. Every path must also be in featuredComponents or render
+// well small.
+export const heroField = [
+  {
+    path: 'application/billing-toggle',
+    x: 15,
+    y: 67,
+    w: 290,
+    depth: 2,
+    lw: 254,
+    h: 228,
+    float: 7.2,
+  },
+  {
+    path: 'application/stacked-area-chart',
+    x: 85.4,
+    y: 30,
+    w: 300,
+    depth: 2,
+    lw: 300,
+    h: 240,
+    float: 8.4,
+  },
+  {
+    path: 'application/plan-billing-card',
+    x: 13.8,
+    y: 23,
+    w: 270,
+    depth: 1,
+    lw: 300,
+    h: 184,
+    float: 6.6,
+  },
+  {
+    path: 'application/slider-range-histogram',
+    x: 85.8,
+    y: 72,
+    w: 272,
+    depth: 1,
+    lw: 300,
+    h: 175,
+    float: 7.8,
+  },
+  {
+    path: 'application/candlestick-chart',
+    x: 37.4,
+    y: 15,
+    w: 284,
+    depth: 0,
+    lw: 300,
+    h: 206,
+    float: 8.8,
+  },
+  {
+    path: 'application/metric-trend-grid',
+    x: 61.6,
+    y: 14.6,
+    w: 340,
+    depth: 0,
+    lw: 520,
+    h: 230,
+    float: 6.2,
+  },
 ]
+
+// Phones: one strip of three tiles under the copy, drifting side to side.
+export const heroStrip = [
+  { path: 'application/billing-toggle', w: 240, lw: 254, h: 228, float: 7.2 },
+  { path: 'application/stacked-area-chart', w: 240, lw: 300, h: 240, float: 8.4 },
+  { path: 'application/plan-billing-card', w: 240, lw: 300, h: 184, float: 6.6 },
+]
+
+// Tile height / width: content at 92% of the width plus a 4% inset.
+export const tileRatio = (layoutWidth, contentHeight) => 0.92 * (contentHeight / layoutWidth) + 0.08
 
 // Layout width for components that need more room than a card to look right
 // (the card scales them down). Others are laid out at the card's width.
@@ -48,7 +106,8 @@ export const previewWidths = {
 }
 
 // Slugs kept out of the auto-filled collection tabs on the homepage.
-export const hiddenFromHomepage = /(error|404|not-found|permission-denied|maintenance|auth|login|sign-?in|sign-?up|two-factor|otp|magic-link|password|skeleton|loading|empty)/
+export const hiddenFromHomepage =
+  /(error|404|not-found|permission-denied|maintenance|auth|login|sign-?in|sign-?up|two-factor|otp|magic-link|password|skeleton|loading|empty)/
 
 // Browse order for library grids: featured picks first, then everything else
 // as given, with error pages, auth forms and similar plain screens last.
@@ -79,7 +138,11 @@ export function toCardData({ slug, category, title, description, terms, componen
     terms,
     thumbnails,
     example: first
-      ? { light: `${base}.html`, dark: first.dark ? `${base}-dark.html` : null, width: previewWidths[`${category}/${slug}`] ?? null }
+      ? {
+          light: `${base}.html`,
+          dark: first.dark ? `${base}-dark.html` : null,
+          width: previewWidths[`${category}/${slug}`] ?? null,
+        }
       : null,
     components: components.map(({ title: variantTitle }) => ({ title: variantTitle })),
   }

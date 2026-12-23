@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from 'react'
 import LivePreview from '../LivePreview'
 import CopyLine from './CopyLine'
 
-// A3, "Component field": one headline, one button, the install line, and
+// Homepage hero, "component field": one headline, one button, the install line, and
 // seven live components floating around them on three depths. Each depth
 // drifts on a long loop and each tile bobs on its own period, so the field
 // reads as alive. The pointer moves the depths apart and the tile nearest
@@ -29,13 +29,13 @@ function Arrow() {
 
 function Tile({ tile, index, style }) {
   return (
-    <div className="a3-tile" data-depth={tile.depth} data-tile style={style}>
-      <div className="a3-enter" style={{ '--enter': index }}>
+    <div className="field-tile" data-depth={tile.depth} data-tile style={style}>
+      <div className="field-enter" style={{ '--enter': index }}>
         <div
-          className="a3-float"
+          className="field-float"
           style={{ '--float': `${tile.float}s`, '--float-delay': `${-index * 1.3}s` }}
         >
-          <div className="a3-card" style={{ '--ratio': `1 / ${tile.ratio.toFixed(4)}` }}>
+          <div className="field-card" style={{ '--ratio': `1 / ${tile.ratio.toFixed(4)}` }}>
             <LivePreview
               example={tile.example}
               thumbnails={tile.thumbnails}
@@ -43,7 +43,7 @@ function Tile({ tile, index, style }) {
               bare
             />
           </div>
-          <p className="a3-tile-label" aria-hidden="true">
+          <p className="field-tile-label" aria-hidden="true">
             {tile.title}
           </p>
         </div>
@@ -52,7 +52,7 @@ function Tile({ tile, index, style }) {
   )
 }
 
-export function ScrollToast({ total, heroSelector = '#a3-hero' }) {
+export function ScrollToast({ total, heroSelector = '#home-hero' }) {
   const [visible, setVisible] = useState(false)
   const [dismissed, setDismissed] = useState(true)
 
@@ -109,21 +109,21 @@ export function ScrollToast({ total, heroSelector = '#a3-hero' }) {
   }
   return (
     <aside
-      className="a3-toast"
+      className="field-toast"
       data-visible={visible || undefined}
       aria-label="Install Tessera UI"
       aria-hidden={!visible}
     >
-      <CopyLine command="npx tessera-ui@latest init" className="a3-toast-copy" />
-      <span className="a3-toast-sep" aria-hidden="true" />
-      <Link href="/components" className="a3-toast-link" tabIndex={visible ? 0 : -1}>
+      <CopyLine command="npx tessera-ui@latest init" className="field-toast-copy" />
+      <span className="field-toast-sep" aria-hidden="true" />
+      <Link href="/components" className="field-toast-link" tabIndex={visible ? 0 : -1}>
         Browse {total} components
         <Arrow />
       </Link>
       <button
         type="button"
         onClick={dismiss}
-        className="a3-toast-close"
+        className="field-toast-close"
         aria-label="Dismiss"
         tabIndex={visible ? 0 : -1}
       >
@@ -141,7 +141,7 @@ export function ScrollToast({ total, heroSelector = '#a3-hero' }) {
   )
 }
 
-export default function FieldHeroA3({ total, tiles, stripTiles }) {
+export default function HomeHero({ total, tiles, stripTiles }) {
   const sectionReference = useRef(null)
   const layerReferences = useRef([])
   const [mode, setMode] = useState(null)
@@ -180,7 +180,7 @@ export default function FieldHeroA3({ total, tiles, stripTiles }) {
       if (pointer) {
         let bestScore = Infinity
         section.querySelectorAll('[data-tile]').forEach((tile) => {
-          const rect = tile.querySelector('.a3-card').getBoundingClientRect()
+          const rect = tile.querySelector('.field-card').getBoundingClientRect()
           const dx = Math.max(rect.left - pointer.x, 0, pointer.x - rect.right)
           const dy = Math.max(rect.top - pointer.y, 0, pointer.y - rect.bottom)
           const distance = Math.hypot(dx, dy)
@@ -244,16 +244,16 @@ export default function FieldHeroA3({ total, tiles, stripTiles }) {
 
   let wordIndex = 0
   return (
-    <section ref={sectionReference} id="a3-hero" className="a3" aria-labelledby="a3-title">
-      <div className="a3-stage" aria-hidden="true">
+    <section ref={sectionReference} id="home-hero" className="field" aria-labelledby="field-title">
+      <div className="field-stage" aria-hidden="true">
         {mode === 'field' &&
           [0, 1, 2].map((depth) => (
             <div
               key={depth}
               ref={(element) => (layerReferences.current[depth] = element)}
-              className="a3-layer"
+              className="field-layer"
             >
-              <div className="a3-drift" data-depth={depth}>
+              <div className="field-drift" data-depth={depth}>
                 {tiles.map(
                   (tile, index) =>
                     tile.depth === depth && (
@@ -273,20 +273,20 @@ export default function FieldHeroA3({ total, tiles, stripTiles }) {
             </div>
           ))}
       </div>
-      <div className="a3-light" aria-hidden="true" />
+      <div className="field-light" aria-hidden="true" />
 
-      <div className="a3-copy">
+      <div className="field-copy">
         <h1
-          id="a3-title"
-          className="a3-title"
+          id="field-title"
+          className="field-title"
           aria-label="Components your coding agent knows when to use."
         >
           {lines.map((words, lineIndex) => (
-            <span key={lineIndex} className="a3-line" aria-hidden="true">
+            <span key={lineIndex} className="field-line" aria-hidden="true">
               {words.map((word, index) => (
                 <span key={word}>
                   <span
-                    className={`a3-word ${word === 'when' ? 'a3-accent' : ''}`}
+                    className={`field-word ${word === 'when' ? 'field-accent' : ''}`}
                     style={{ '--word': wordIndex++ }}
                   >
                     {word}
@@ -297,16 +297,16 @@ export default function FieldHeroA3({ total, tiles, stripTiles }) {
             </span>
           ))}
         </h1>
-        <Link href="/components" className="a3-cta">
+        <Link href="/components" className="field-cta">
           Browse {total} components
           <Arrow />
         </Link>
-        <CopyLine command="npx tessera-ui@latest init" className="a3-command" />
+        <CopyLine command="npx tessera-ui@latest init" className="field-command" />
       </div>
 
-      <div className="a3-strip" aria-label="Live component previews">
+      <div className="field-strip" aria-label="Live component previews">
         {mode === 'strip' && (
-          <div className="a3-strip-track">
+          <div className="field-strip-track">
             {stripTiles.map((tile, index) => (
               <Tile
                 key={tile.slug}
