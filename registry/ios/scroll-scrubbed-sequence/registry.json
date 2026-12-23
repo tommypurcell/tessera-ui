@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "platform": "ios",
+  "name": "ios-scroll-scrubbed-sequence",
+  "slug": "scroll-scrubbed-sequence",
+  "title": "Scroll-scrubbed sequence",
+  "description": "A product reveal scrubbed by scroll: a white earbud case opens, the buds float out and the lid lifts off, drawn per scroll progress. SwiftUI remake of a popular web/X animation post.",
+  "type": "animation",
+  "category": "scroll",
+  "tier": "free",
+  "tags": [
+    "scroll",
+    "scrub",
+    "product",
+    "canvas",
+    "storytelling",
+    "remake"
+  ],
+  "useWhen": [
+    "A product landing or feature tour where scrolling drives a staged reveal.",
+    "Learning to map scroll offset to 0...1 progress and draw each frame from it."
+  ],
+  "avoidWhen": [
+    "Short pages: it needs a long scroll (3000 pt) to play.",
+    "You want real image frames: the earbuds are drawn with shapes in Canvas."
+  ],
+  "accessibility": [
+    "The source has no accessibility labels and no Reduce Motion handling; add both before shipping.",
+    "Describe the product with a label; the scrub is visual only.",
+    "Offer the final frame without scrolling when Reduce Motion is on."
+  ],
+  "related": [
+    "scroll-reveal-grid",
+    "pop-out-cards"
+  ],
+  "requirements": {
+    "minIOS": "17.0",
+    "minIOSSource": "type-checked with swiftc at this deployment target and built with xcodebuild in the demo app (target 17.0) on 2026-12-24; run on the iOS 26.5 Simulator, not on iOS 17",
+    "projectTarget": "17.0",
+    "xcode": "26",
+    "frameworks": [
+      "SwiftUI"
+    ],
+    "packages": [],
+    "assets": [],
+    "apis": [
+      "ScrollView",
+      "Canvas",
+      "GeometryReader"
+    ]
+  },
+  "files": [
+    {
+      "path": "swift/ImageSequenceScroll.swift",
+      "role": "component",
+      "language": "swift",
+      "lines": 72
+    }
+  ],
+  "integration": {
+    "kind": "drop-in",
+    "extract": [
+      "ImageSequenceScroll",
+      "the per-progress drawing"
+    ],
+    "note": "One file, no helpers. Swap the Canvas drawing for your own frames (images or shapes) indexed by progress."
+  },
+  "preview": {
+    "video": "/ios/scroll-scrubbed-sequence.mp4",
+    "poster": "/ios/scroll-scrubbed-sequence.jpg",
+    "frame": "/ios/frame/iphone.png",
+    "width": 540,
+    "height": 1174,
+    "fps": 30,
+    "durationSeconds": 11.7,
+    "source": "Simulator recording (iPhone 17 Pro, iOS 26.5) of the SwiftAnimationsDemo app launched with -demo ImageSequenceScroll, scrolled down and back by a UI test (no touch indicator); played back at 2x; cut to a seamless loop"
+  },
+  "install": {
+    "paste": [
+      "Copy ImageSequenceScroll.swift into your Xcode target.",
+      "Show ImageSequenceScroll() full screen; it fills the screen and sets its own background."
+    ],
+    "cli": {
+      "command": "npx tessera-ui add --swift scroll-scrubbed-sequence",
+      "status": "coming"
+    }
+  },
+  "source": {
+    "repo": "SwiftAnimationsDemo",
+    "path": "App/Animations/ImageSequenceScroll.swift",
+    "license": "Owner's own code (license to confirm; recommended MIT like motion-lab)"
+  }
+}
