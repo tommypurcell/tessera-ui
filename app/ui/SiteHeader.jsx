@@ -18,6 +18,7 @@ const componentCategories = [
 ]
 
 const resourceLinks = [
+  ['SwiftUI', '/ios'],
   ['Example Websites', '/example-sites'],
   ['Tools', '/tools'],
   ['Blog', '/blog'],
