@@ -58,7 +58,7 @@ export default function SiteFooter() {
         src="/logo-mark.svg"
         alt=""
         aria-hidden="true"
-        className="pointer-events-none mx-auto -mb-24 block w-[min(70vw,36rem)] opacity-[0.06] grayscale"
+        className="pointer-events-none mx-auto -mb-24 block w-[min(70vw,36rem)] opacity-[0.07] dark:opacity-[0.11]"
       />
       <div className="relative border-t border-gray-200">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-6 text-xs text-gray-500">

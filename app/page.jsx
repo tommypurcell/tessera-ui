@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { Plus } from 'lucide-react'
 
 import { collectionTitles, getCollection, getCollectionNames } from '../src/lib/content'
+import { featuredComponents, hiddenFromHomepage, orderForBrowsing } from '../src/lib/featured'
 import { SEO_DESCRIPTION_SITE, SEO_TITLE_SITE } from '../src/constants/seo'
 import CopyCommand from './ui/CopyCommand'
 import LibraryExplorer from './ui/LibraryExplorer'
@@ -69,28 +70,34 @@ const agentFeatures = [
   },
 ]
 
+// Only what a card needs, so the client explorer stays small.
+function toCardData({ slug, category, title, thumbnails, components }) {
+  return { slug, category, title, thumbnails, components: components.map(({ title: variantTitle }) => ({ title: variantTitle })) }
+}
+
 export default function HomePage() {
-  const collections = getCollectionNames().map((category) => {
-    const items = getCollection(category)
-    return {
-      category,
-      title: collectionTitles[category] ?? category,
+  const collections = getCollectionNames().map((category) => ({
+    category,
+    title: collectionTitles[category] ?? category,
+    items: getCollection(category),
+  }))
+  const total = collections.reduce((sum, { items }) => sum + items.length, 0)
+  const byPath = new Map(collections.flatMap(({ items }) => items.map((item) => [`${item.category}/${item.slug}`, item])))
+  const featured = featuredComponents.map((path) => byPath.get(path)).filter(Boolean)
+  const tabs = [
+    { id: 'featured', label: 'Featured', count: featured.length, href: '/components', linkLabel: 'All components', components: featured.map(toCardData) },
+    ...collections.map(({ category, title, items }) => ({
+      id: category,
+      label: title,
       count: items.length,
-      components: items
-        .filter((item) => item.thumbnails)
-        .slice(0, 6)
-        .map(({ slug, title, description, components, thumbnails, updated }) => ({
-          slug,
-          category,
-          title,
-          description,
-          thumbnails,
-          updated,
-          components: components.map(({ title: variantTitle }) => ({ title: variantTitle })),
-        })),
-    }
-  })
-  const total = collections.reduce((sum, { count }) => sum + count, 0)
+      href: `/components/${category}`,
+      linkLabel: `All ${title}`,
+      components: orderForBrowsing(items)
+        .filter((item) => item.thumbnails && !hiddenFromHomepage.test(item.slug))
+        .slice(0, 9)
+        .map(toCardData),
+    })),
+  ]
 
   return (
     <main id="main-content">
@@ -120,7 +127,7 @@ export default function HomePage() {
         </HeroCard>
       </section>
 
-      <LibraryExplorer collections={collections} />
+      <LibraryExplorer tabs={tabs} />
 
       <section className="mx-auto max-w-7xl px-4 pb-24">
         <div className="flex flex-wrap items-end justify-between gap-4">

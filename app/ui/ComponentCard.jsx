@@ -1,43 +1,29 @@
 import Link from 'next/link'
+import { ArrowUpRight } from 'lucide-react'
 
+// One surface, one hairline border: preview on top, name + kind below.
 export default function ComponentCard({ component }) {
   const count = component.components.length
   const { light, dark } = component.thumbnails ?? {}
+  const imageClass = 'absolute inset-0 size-full object-contain'
   return (
     <li>
       <Link
         href={`/components/${component.category}/${component.slug}`}
-        className="group block overflow-hidden rounded-2xl border border-gray-200 bg-white transition hover:border-gray-300"
+        className="group block overflow-hidden rounded-[20px] border border-[#ebebed] bg-white transition-[border-color,transform] duration-150 hover:-translate-y-0.5 hover:border-[#d4d4d8] dark:border-[#232325] dark:bg-[#151516] dark:hover:border-[#38383b]"
       >
-        <div className="relative aspect-[16/9] overflow-hidden border-b border-gray-200 bg-gray-50">
-          {light && (
-            <img
-              src={light}
-              alt=""
-              loading="lazy"
-              className={`size-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02] ${dark ? 'dark:hidden' : ''}`}
-            />
-          )}
-          {dark && (
-            <img
-              src={dark}
-              alt=""
-              loading="lazy"
-              className={`size-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02] ${light ? 'hidden dark:block' : ''}`}
-            />
-          )}
+        <div className="relative aspect-[16/10]">
+          {light && <img src={light} alt="" loading="lazy" className={`${imageClass} ${dark ? 'dark:hidden' : ''}`} />}
+          {dark && <img src={dark} alt="" loading="lazy" className={`${imageClass} ${light ? 'hidden dark:block' : ''}`} />}
         </div>
-        <div className="p-4">
-          <div className="flex items-start justify-between gap-3">
-            <h3 className="font-medium text-gray-950">{component.title}</h3>
-            {component.updated && (
-              <span className="shrink-0 text-xs font-medium text-blue-600 dark:text-blue-400">Updated</span>
-            )}
-          </div>
-          <p className="mt-1 line-clamp-1 text-sm text-gray-500">
-            {count} {count === 1 ? 'variant' : 'variants'}
-            {component.description ? ` · ${component.description}` : ''}
-          </p>
+        <div className="flex h-11 items-center justify-between gap-3 border-t border-[#ebebed] px-4 dark:border-[#232325]">
+          <h3 className="truncate font-sans text-sm font-medium tracking-[-0.005em] text-[#18181b] dark:text-[#ededed]">
+            {component.title}
+          </h3>
+          <span className="flex shrink-0 items-center gap-1.5 text-[13px] text-[#71717a] transition-colors group-hover:text-[#3f3f46] dark:text-[#9a9a9f] dark:group-hover:text-[#d4d4d8]">
+            {count > 1 ? `${count} variants` : 'Component'}
+            <ArrowUpRight className="size-3.5" strokeWidth={1.75} />
+          </span>
         </div>
       </Link>
     </li>
