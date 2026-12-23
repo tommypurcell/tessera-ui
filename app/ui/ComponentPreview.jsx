@@ -1,7 +1,9 @@
 'use client'
 
-import { Check, Copy, Hash, Monitor, RotateCcw, Smartphone, Tablet } from 'lucide-react'
+import { Check, Copy, Hash, Monitor, Pencil, RotateCcw, Smartphone, Tablet } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
+
+import CodeBlock from './CodeBlock'
 
 const previewWidths = [
   { label: 'Mobile', width: '340px', icon: Smartphone },
@@ -76,6 +78,7 @@ export default function ComponentPreview({
   const [hasCopiedCode, setHasCopiedCode] = useState(false)
   const [previewHeight, setPreviewHeight] = useState(320)
   const [editableHtml, setEditableHtml] = useState(markup)
+  const [isEditing, setIsEditing] = useState(false)
   const iframeReference = useRef(null)
   const componentName = toPascalCase(`${slug}-${component.index}${component.dark ? '-dark' : ''}`)
 
@@ -190,6 +193,7 @@ export default function ComponentPreview({
                 <Icon className="size-4" />
               </button>
             ))}
+          {isPreviewVisible && (
           <button
             type="button"
             onClick={copyCode}
@@ -199,6 +203,7 @@ export default function ComponentPreview({
           >
             {hasCopiedCode ? <Check className="size-4 text-green-600" /> : <Copy className="size-4" />}
           </button>
+          )}
         </div>
       </div>
 
@@ -218,11 +223,7 @@ export default function ComponentPreview({
         />
       ) : (
         <div>
-          <div
-            role="tablist"
-            aria-label="Code format"
-            className="flex gap-1 border-b border-gray-800 bg-gray-950 px-4 pt-3"
-          >
+          <div role="tablist" aria-label="Code format" className="flex gap-1 border-b border-gray-200 px-3 pt-2">
             {codeFormats.map(({ id, label }) => (
               <button
                 type="button"
@@ -231,46 +232,59 @@ export default function ComponentPreview({
                 aria-selected={selectedCodeFormat === id}
                 aria-controls={`${component.id}-code-panel`}
                 key={id}
-                onClick={() => setSelectedCodeFormat(id)}
-                className={`rounded-t-md px-3 py-2 text-xs font-medium ${selectedCodeFormat === id ? 'bg-gray-800 text-white' : 'text-gray-400 hover:bg-gray-900 hover:text-gray-200'}`}
+                onClick={() => {
+                  setSelectedCodeFormat(id)
+                  setIsEditing(false)
+                }}
+                className={`-mb-px border-b-2 px-3 py-2 text-sm font-medium transition-colors ${selectedCodeFormat === id ? 'border-gray-950 text-gray-950 dark:border-gray-100' : 'border-transparent text-gray-500 hover:text-gray-950'}`}
               >
                 {label}
               </button>
             ))}
           </div>
-          {selectedCodeFormat === 'html' && (
-            <div className="flex items-center justify-between gap-4 border-b border-gray-800 bg-gray-950 px-4 py-2 text-xs text-gray-400">
-              <span>Edit the HTML, then open Preview to see your changes.</span>
-              <button
-                type="button"
-                onClick={() => setEditableHtml(markup)}
-                disabled={editableHtml === markup}
-                className="inline-flex items-center gap-1 rounded px-2 py-1 font-medium text-gray-200 hover:bg-gray-800 disabled:cursor-not-allowed disabled:opacity-40"
-              >
-                <RotateCcw className="size-3.5" />
-                Reset
-              </button>
+          {isEditing ? (
+            <div id={`${component.id}-code-panel`} role="tabpanel" aria-labelledby={`${component.id}-html-tab`}>
+              <div className="flex items-center justify-between gap-4 border-b border-gray-200 px-4 py-2 text-xs text-gray-500">
+                <span>Edit the HTML, then open Preview to see your changes.</span>
+                <div className="flex items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={() => setEditableHtml(markup)}
+                    disabled={editableHtml === markup}
+                    className="inline-flex items-center gap-1 rounded px-2 py-1 font-medium text-gray-700 hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40"
+                  >
+                    <RotateCcw className="size-3.5" />
+                    Reset
+                  </button>
+                  <button type="button" onClick={() => setIsEditing(false)} className="rounded px-2 py-1 font-medium text-gray-700 hover:bg-gray-100">
+                    Done
+                  </button>
+                </div>
+              </div>
+              <textarea
+                value={formattedCode}
+                onChange={(event) => setEditableHtml(event.target.value)}
+                spellCheck="false"
+                aria-label="Edit HTML"
+                className="block h-96 w-full resize-y bg-[#fbfbfb] p-5 font-mono text-[13px] leading-6 text-gray-800 outline-none focus:ring-2 focus:ring-indigo-400 focus:ring-inset dark:bg-[#1a1a1b] dark:text-gray-200"
+              />
             </div>
-          )}
-          {selectedCodeFormat === 'html' ? (
-            <textarea
-              id={`${component.id}-code-panel`}
-              role="tabpanel"
-              aria-labelledby={`${component.id}-${selectedCodeFormat}-tab`}
-              value={formattedCode}
-              onChange={(event) => setEditableHtml(event.target.value)}
-              spellCheck="false"
-              className="block h-96 w-full resize-y bg-gray-950 p-5 font-mono text-sm leading-6 text-gray-100 outline-none focus:ring-2 focus:ring-indigo-400 focus:ring-inset"
-            />
           ) : (
-            <pre
-              id={`${component.id}-code-panel`}
-              role="tabpanel"
-              aria-labelledby={`${component.id}-${selectedCodeFormat}-tab`}
-              className="max-h-[36rem] overflow-auto bg-gray-950 p-5 text-sm leading-6 text-gray-100"
-            >
-              <code>{formattedCode}</code>
-            </pre>
+            <CodeBlock
+              code={formattedCode}
+              language={selectedCodeFormat}
+              filename={`components/ui/${componentName}.${selectedCodeFormat}`}
+              panelId={`${component.id}-code-panel`}
+              labelledBy={`${component.id}-${selectedCodeFormat}-tab`}
+              actions={
+                selectedCodeFormat === 'html' && (
+                  <button type="button" onClick={() => setIsEditing(true)} className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-sm text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-950">
+                    <Pencil className="size-4" />
+                    Edit
+                  </button>
+                )
+              }
+            />
           )}
         </div>
       )}

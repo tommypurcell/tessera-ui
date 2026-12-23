@@ -1,0 +1,135 @@
+'use client'
+
+import { Check, ChevronDown, Copy, FileCode2 } from 'lucide-react'
+import { useState } from 'react'
+
+const collapsedLineCount = 18
+
+const keywords = new Set([
+  'import', 'export', 'from', 'as', 'type', 'interface', 'extends', 'function', 'return', 'const', 'let',
+  'var', 'if', 'else', 'default', 'new', 'typeof', 'null', 'undefined', 'true', 'false',
+])
+
+// One pass over the source: comments, strings, tags/attributes, keywords and
+// capitalised names (types and components). Good enough for HTML, JSX and TSX.
+const tokenPattern =
+  /(<!--[\s\S]*?-->|\{\/\*[\s\S]*?\*\/\}|\/\*[\s\S]*?\*\/|\/\/[^\n]*)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|`(?:[^`\\]|\\.)*`)|(<\/?[A-Za-z][\w.-]*|\/?>)|([A-Za-z_:@-][\w:.-]*)(?==)|\b([A-Za-z_$][\w$]*)\b/g
+
+function tokenize(code, language) {
+  const tokens = []
+  let lastIndex = 0
+  for (const match of code.matchAll(tokenPattern)) {
+    if (match.index > lastIndex) {
+      tokens.push({ text: code.slice(lastIndex, match.index) })
+    }
+    const [text, comment, string, tag, attribute, matchedWord] = match
+    const word = language === 'html' ? undefined : matchedWord
+    let kind
+    if (comment) {kind = 'comment'}
+    else if (string) {kind = 'string'}
+    else if (tag) {kind = 'tag'}
+    else if (attribute) {kind = 'attribute'}
+    else if (word && keywords.has(word)) {kind = 'keyword'}
+    else if (word && /^[A-Z]/.test(word)) {kind = 'type'}
+    tokens.push({ text, kind })
+    lastIndex = match.index + text.length
+  }
+  if (lastIndex < code.length) {
+    tokens.push({ text: code.slice(lastIndex) })
+  }
+  return tokens
+}
+
+// Split tokens into lines so each line can carry its number.
+function toLines(tokens) {
+  const lines = [[]]
+  for (const token of tokens) {
+    token.text.split('\n').forEach((part, index) => {
+      if (index > 0) {lines.push([])}
+      if (part) {lines[lines.length - 1].push({ ...token, text: part })}
+    })
+  }
+  return lines
+}
+
+const tokenClasses = {
+  comment: 'italic text-gray-400 dark:text-gray-500',
+  string: 'text-emerald-700 dark:text-[#a5d6a7]',
+  tag: 'text-sky-700 dark:text-[#7cc4fa]',
+  attribute: 'text-amber-700 dark:text-[#f0c987]',
+  keyword: 'text-fuchsia-700 dark:text-[#f2a7e0]',
+  type: 'text-indigo-700 dark:text-[#9cb8ff]',
+}
+
+export default function CodeBlock({ code, language, filename, panelId, labelledBy, actions }) {
+  const [isExpanded, setIsExpanded] = useState(false)
+  const [hasCopied, setHasCopied] = useState(false)
+  const lines = toLines(tokenize(code, language))
+  const canCollapse = lines.length > collapsedLineCount
+  const visibleLines = canCollapse && !isExpanded ? lines.slice(0, collapsedLineCount) : lines
+
+  async function copyCode() {
+    try {
+      await navigator.clipboard.writeText(code)
+      setHasCopied(true)
+      window.setTimeout(() => setHasCopied(false), 1600)
+    } catch {
+      setHasCopied(false)
+    }
+  }
+
+  return (
+    <div id={panelId} role="tabpanel" aria-labelledby={labelledBy}>
+      <div className="flex items-center justify-between gap-4 border-b border-gray-200 px-4 py-3">
+        <span className="flex min-w-0 items-center gap-2 font-mono text-sm text-gray-600">
+          <FileCode2 className="size-4 shrink-0" />
+          <span className="truncate">{filename}</span>
+        </span>
+        <div className="flex shrink-0 items-center gap-1">
+          {actions}
+          <button
+            type="button"
+            onClick={copyCode}
+            className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-sm text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-950"
+          >
+            {hasCopied ? <Check className="size-4 text-green-600" /> : <Copy className="size-4" />}
+            {hasCopied ? 'Copied' : 'Copy'}
+          </button>
+        </div>
+      </div>
+      <div className="relative">
+        <pre className="overflow-x-auto bg-[#fbfbfb] py-4 font-mono text-[13px] leading-6 text-gray-800 dark:bg-[#1a1a1b] dark:text-gray-200">
+          <code className="grid">
+            {visibleLines.map((line, lineIndex) => (
+              <span key={lineIndex} className="flex">
+                <span className="w-12 shrink-0 pr-4 text-right text-gray-400 select-none dark:text-gray-600">{lineIndex + 1}</span>
+                <span className="pr-6 whitespace-pre">
+                  {line.map((token, tokenIndex) =>
+                    token.kind ? (
+                      <span key={tokenIndex} className={tokenClasses[token.kind]}>{token.text}</span>
+                    ) : (
+                      token.text
+                    ),
+                  )}
+                </span>
+              </span>
+            ))}
+          </code>
+        </pre>
+        {canCollapse && !isExpanded && (
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#fbfbfb] to-transparent dark:from-[#1a1a1b]" />
+        )}
+      </div>
+      {canCollapse && (
+        <button
+          type="button"
+          onClick={() => setIsExpanded(!isExpanded)}
+          className="flex w-full items-center justify-center gap-1.5 border-t border-gray-200 py-3 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100 hover:text-gray-950"
+        >
+          {isExpanded ? 'Show less' : `Show all ${lines.length} lines`}
+          <ChevronDown className={`size-4 transition-transform ${isExpanded ? 'rotate-180' : ''}`} />
+        </button>
+      )}
+    </div>
+  )
+}
