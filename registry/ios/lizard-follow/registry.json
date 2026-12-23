@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "platform": "ios",
+  "name": "ios-lizard-follow",
+  "slug": "lizard-follow",
+  "title": "Follow-the-finger lizard",
+  "description": "A procedural lizard skeleton that chases your finger: each bone follows the one in front, and the legs use two-bone IK and step when they fall behind.",
+  "type": "animation",
+  "category": "creative",
+  "tier": "free",
+  "tags": [
+    "canvas",
+    "procedural",
+    "inverse-kinematics",
+    "drag",
+    "creative-coding"
+  ],
+  "useWhen": [
+    "A playful empty state, loading screen or easter egg that reacts to touch.",
+    "Learning follow-the-leader chains and two-bone IK: follow and knee are short, commented functions."
+  ],
+  "avoidWhen": [
+    "Battery-sensitive screens: a TimelineView(.animation) Canvas redraws every frame even when idle (it wanders).",
+    "Anywhere it competes with content: it roams the whole stage."
+  ],
+  "accessibility": [
+    "It is pure decoration: hide it from VoiceOver with accessibilityHidden(true).",
+    "Stop the wander and show a still pose when accessibilityReduceMotion is on."
+  ],
+  "related": [
+    "sprite-sheet-octopus",
+    "solar-system"
+  ],
+  "requirements": {
+    "minIOS": "17.0",
+    "minIOSSource": "compiled with xcodebuild at this deployment target (2026-12-24); not run on that OS",
+    "projectTarget": "18.0",
+    "xcode": "26",
+    "frameworks": [
+      "SwiftUI"
+    ],
+    "packages": [],
+    "assets": [],
+    "apis": [
+      "Canvas",
+      "TimelineView",
+      "DragGesture",
+      "GraphicsContext"
+    ]
+  },
+  "files": [
+    {
+      "path": "swift/Lizard.swift",
+      "role": "component",
+      "language": "swift",
+      "lines": 279
+    },
+    {
+      "path": "swift/LizardScreen.swift",
+      "role": "demo",
+      "language": "swift",
+      "lines": 32
+    }
+  ],
+  "integration": {
+    "kind": "drop-in",
+    "extract": [
+      "LizardStage",
+      "follow / moveFeet / knee / drawLizard"
+    ],
+    "note": "Lizard.swift is everything that makes the lizard and compiles on its own; the original app's Xcode-style editor (LizardApp.swift, XcodeLook.swift) is left out. LizardScreen.swift (added by Tessera) feeds LizardStage a looping scripted finger. LizardStage draws a gray touch marker where the finger is; the recording hides it."
+  },
+  "preview": {
+    "video": "/ios/lizard-follow.mp4",
+    "poster": "/ios/lizard-follow.jpg",
+    "frame": "/ios/frame/iphone.png",
+    "width": 540,
+    "height": 1174,
+    "fps": 30,
+    "durationSeconds": 9.6,
+    "source": "Simulator recording (iPhone 17 Pro, iOS 26.5) of LizardScreen.swift (added for the library) with the touch marker hidden; trimmed to a seamless loop"
+  },
+  "install": {
+    "paste": [
+      "Copy Lizard.swift into your Xcode target.",
+      "Show LizardStage(finger: { _, _ in nil }) to let it wander and follow real touches; pass a closure to script it."
+    ],
+    "cli": {
+      "command": "npx tessera-ui add --swift lizard-follow",
+      "status": "coming"
+    }
+  },
+  "source": {
+    "repo": "motion-lab",
+    "path": "SwiftUI/Lizard",
+    "license": "MIT",
+    "post": "https://x.com/purcelldev/status/2122786869515849993"
+  }
+}
