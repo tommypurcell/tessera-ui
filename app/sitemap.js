@@ -1,4 +1,4 @@
-import { getBlogPosts, getCollection, getCollectionNames } from '../src/lib/content'
+import { getBlogPosts, getCollection, getCollectionNames, getDocs } from '../src/lib/content'
 import { getExampleSites } from '../src/data/example-sites'
 import { absoluteUrl } from '../src/lib/site'
 
@@ -22,7 +22,9 @@ export default function sitemap() {
 
   const exampleSiteUrls = getExampleSites().map((site) => site.route)
 
-  return [...base, ...componentUrls, ...exampleSiteUrls, ...getBlogPosts().map((post) => `/blog/${post.slug}`)].map((path) => ({
+  const docUrls = getDocs().map((doc) => doc.href)
+
+  return [...base, ...docUrls, ...componentUrls, ...exampleSiteUrls, ...getBlogPosts().map((post) => `/blog/${post.slug}`)].map((path) => ({
     url: absoluteUrl(path || '/'),
     lastModified: new Date().toISOString(),
   }))

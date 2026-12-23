@@ -17,7 +17,8 @@ const componentCategories = [
 ]
 
 const resourceLinks = [
-  ['Example Websites', '/example-sites'],
+  ['Docs', '/docs'],
+  ['Examples', '/example-sites'],
   ['Tools', '/tools'],
   ['Blog', '/blog'],
 ]

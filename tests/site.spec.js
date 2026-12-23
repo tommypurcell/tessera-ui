@@ -218,3 +218,19 @@ test('renders neobrutalism select previews without a nested 404 page', async ({ 
     0,
   )
 })
+
+test('renders docs pages with their navigation and a Markdown version', async ({ page, request }) => {
+  await page.goto('/docs/installation')
+  await expect(page).toHaveTitle('Installation · Docs | Tessera UI')
+  await expect(page.getByRole('heading', { level: 1, name: 'Installation' })).toBeVisible()
+  await expect(page.getByRole('navigation', { name: 'Docs', exact: true }).getByRole('link', { name: 'Installation' })).toHaveAttribute(
+    'aria-current',
+    'page',
+  )
+
+  await page.getByRole('navigation', { name: 'More docs' }).getByRole('link', { name: /CLI reference/ }).click()
+  await expect(page.getByRole('heading', { level: 1, name: 'CLI reference' })).toBeVisible()
+
+  const markdown = await request.get('/docs/installation/markdown.md')
+  expect(await markdown.text()).toContain('# Installation')
+})

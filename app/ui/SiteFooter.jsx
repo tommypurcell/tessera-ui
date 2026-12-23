@@ -5,6 +5,7 @@ const columns = [
     title: 'Library',
     links: [
       ['Components', '/components'],
+      ['Docs', '/docs'],
       ['Example websites', '/example-sites'],
       ['Tools', '/tools'],
       ['Blog', '/blog'],

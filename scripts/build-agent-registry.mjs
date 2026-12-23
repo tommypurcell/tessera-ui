@@ -2,6 +2,8 @@ import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 
+import matter from 'gray-matter'
+
 import { componentRegistrySchema } from '../src/lib/registry-schema.js'
 
 const projectRoot = process.cwd()
@@ -478,7 +480,77 @@ function componentSchema() {
   }
 }
 
-function buildInstructionFiles(manifests) {
+const collectionTitles = {
+  application: 'Product UI',
+  marketing: 'Marketing',
+  'building-blocks': 'Building Blocks',
+  templates: 'Templates',
+  neobrutalism: 'Neobrutalism',
+}
+
+const commandLines = [
+  '- Registry index: `/registry.json`',
+  '- Component manifest: `/registry/components/{component-id}.json`',
+  '- Source files: URLs listed in each manifest `files` field',
+  '- Search locally: `npx tessera-ui search "your intent"`',
+  '- Inspect: `npx tessera-ui info {component-id}`',
+  '- Install: `npx tessera-ui add {component-id} --variant {variant-id} --yes`',
+  '- Validate: `npx tessera-ui validate {component-id}`',
+]
+
+const policyLines = [
+  '## Decision policy',
+  '',
+  '1. Search by user intent, page type, responsive need, and accessibility requirement.',
+  '2. Read the selected manifest before installation: especially `intent`, `dependencies`, `behavior`, and `accessibility`.',
+  '3. Select an explicit variant when a component has multiple options.',
+  '4. Run the install plan before writing files; do not overwrite a destination file automatically.',
+  '5. Run validation after installation and resolve every reported requirement.',
+  '',
+  '## Current source model',
+  '',
+  'HTML source remains canonical for the original catalog. TSX files are supplied where available; a manifest explicitly reports source formats and dependencies so an agent never needs to guess.',
+]
+
+function firstSentence(text) {
+  const match = text.match(/^.*?[.!?](?=\s|$)/)
+  return match ? match[0] : text
+}
+
+function bulletGroup(label, items) {
+  return items?.length ? [`- ${label}:`, ...items.map((item) => `  - ${item}`)] : []
+}
+
+// Docs pages (src/content/docs), in reading order, with their Markdown URLs.
+function readDocs() {
+  const docsRoot = path.join(projectRoot, 'src', 'content', 'docs')
+  if (!fs.existsSync(docsRoot)) {
+    return []
+  }
+  return fs
+    .readdirSync(docsRoot)
+    .filter((name) => name.endsWith('.mdx'))
+    .map((name) => {
+      const { data, content } = matter(fs.readFileSync(path.join(docsRoot, name), 'utf8'))
+      const slug = path.basename(name, '.mdx')
+      return { ...data, content, markdownPath: slug === 'introduction' ? '/docs/markdown.md' : `/docs/${slug}/markdown.md` }
+    })
+    .sort((a, b) => a.order - b.order)
+}
+
+// Components grouped by site collection, in the site's order.
+function groupByCollection(manifests, pages) {
+  return Object.entries(collectionTitles)
+    .map(([category, title]) => ({
+      title,
+      items: manifests
+        .filter((manifest) => pages.get(manifest.id)?.category === category)
+        .sort((a, b) => a.title.localeCompare(b.title)),
+    }))
+    .filter(({ items }) => items.length > 0)
+}
+
+function buildInstructionFiles(manifests, pages) {
   const index = manifests.map(
     ({ id, title, summary, category, intent, installation, variants }) => ({
       id,
@@ -490,36 +562,83 @@ function buildInstructionFiles(manifests) {
       screenshotUrl: variants[0]?.screenshotUrl,
     }),
   )
-  const shortInstructions = [
+  const agentInstructions = [
     '# Tessera UI',
     '',
     'Use the machine-readable registry instead of scraping the website.',
     '',
-    '- Registry index: `/registry.json`',
-    '- Component manifest: `/registry/components/{component-id}.json`',
-    '- Source files: URLs listed in each manifest `files` field',
-    '- Search locally: `npx tessera-ui search "your intent"`',
-    '- Inspect: `npx tessera-ui info {component-id}`',
-    '- Install: `npx tessera-ui add {component-id} --variant {variant-id} --yes`',
-    '- Validate: `npx tessera-ui validate {component-id}`',
+    ...commandLines,
     '',
     `The registry currently contains ${manifests.length} component collections.`,
+    '',
+    ...policyLines,
   ].join('\n')
+
+  const docs = readDocs()
+  const groups = groupByCollection(manifests, pages)
+  const componentLink = (manifest) => {
+    const page = pages.get(manifest.id)
+    return `- [${manifest.title}](${publicSiteUrl}/components/${page.category}/${page.slug}/markdown.md): ${firstSentence(manifest.summary)}`
+  }
+
+  // llms.txt: a short index an agent can read in one request. See llmstxt.org.
+  const shortInstructions = [
+    '# Tessera UI',
+    '',
+    `> Tessera UI is a copy-and-own registry of ${manifests.length} Tailwind CSS components for product interfaces and marketing sites. Each component ships as HTML, most also as React TSX with typed props, and each records when to use it, when not to, and its accessibility requirements. The \`tessera-ui\` CLI searches the registry by intent and copies a component's source into your project. Free and open source under the MIT license.`,
+    '',
+    'Prefer the CLI and the JSON registry over scraping pages. Component links below point to the Markdown version of each page.',
+    '',
+    '## Docs',
+    '',
+    ...docs.map((doc) => `- [${doc.title}](${publicSiteUrl}${doc.markdownPath}): ${doc.description}`),
+    '',
+    '## Agent resources',
+    '',
+    `- [SKILL.md](${publicSiteUrl}/SKILL.md): The agent skill with the safe workflow for finding, installing and validating components.`,
+    `- [llms-full.txt](${publicSiteUrl}/llms-full.txt): The docs and every component's use cases, limits and install command in one file.`,
+    `- [Registry index](${publicSiteUrl}/registry.json): Every component id, summary, install command and screenshot URL as JSON.`,
+    `- [Manifest schema](${publicSiteUrl}/registry/schema/component-v1.json): The JSON schema each component manifest follows.`,
+    `- Component manifest: \`${publicSiteUrl}/registry/components/{component-id}.json\``,
+    '',
+    '## Commands',
+    '',
+    ...commandLines.slice(3),
+    '',
+    ...groups.flatMap(({ title, items }) => [`## ${title}`, '', ...items.map(componentLink), '']),
+  ]
+    .join('\n')
+    .trimEnd()
+
+  // llms-full.txt: the docs in full, then every component's rules.
+  const componentSection = (manifest) => {
+    const page = pages.get(manifest.id)
+    const details = [
+      `- Page: ${publicSiteUrl}/components/${page.category}/${page.slug}`,
+      `- Install: \`${manifest.installation.command}\``,
+      `- Variants: ${manifest.variants.map((variant) => `\`${variant.id}\` (${variant.title})`).join(', ')}`,
+      manifest.dependencies.npm.length > 0 && `- npm dependencies: ${manifest.dependencies.npm.join(', ')}`,
+      ...bulletGroup('Use for', manifest.intent.useFor),
+      ...bulletGroup('Do not use for', manifest.intent.doNotUseFor),
+      ...bulletGroup('Accessibility', manifest.accessibility.requirements),
+      manifest.behavior.responsive && `- Responsive: ${manifest.behavior.responsive}`,
+    ].filter(Boolean)
+    return [`### ${manifest.title} (\`${manifest.id}\`)`, '', manifest.summary, '', ...details].join('\n')
+  }
   const fullInstructions = [
-    shortInstructions,
+    '# Tessera UI',
     '',
-    '## Decision policy',
+    `> The complete Tessera UI reference for coding agents: the docs, then all ${manifests.length} components with their use cases, limits and install commands.`,
     '',
-    '1. Search by user intent, page type, responsive need, and accessibility requirement.',
-    '2. Read the selected manifest before installation: especially `intent`, `dependencies`, `behavior`, and `accessibility`.',
-    '3. Select an explicit variant when a component has multiple options.',
-    '4. Run the install plan before writing files; do not overwrite a destination file automatically.',
-    '5. Run validation after installation and resolve every reported requirement.',
+    ...policyLines,
     '',
-    '## Current source model',
+    ...docs.flatMap((doc) => [`# ${doc.title}`, '', doc.description, '', doc.content.trim(), '']),
+    '# Components',
     '',
-    'HTML source remains canonical for the original catalog. TSX files are supplied where available; a manifest explicitly reports source formats and dependencies so an agent never needs to guess.',
-  ].join('\n')
+    ...groups.flatMap(({ title, items }) => [`## ${title}`, '', ...items.flatMap((manifest) => [componentSection(manifest), '']) ]),
+  ]
+    .join('\n')
+    .trimEnd()
 
   const indexManifest = {
     schemaVersion: 1,
@@ -537,7 +656,7 @@ function buildInstructionFiles(manifests) {
   })
   fs.writeFileSync(path.join(projectRoot, 'public', 'llms.txt'), `${shortInstructions}\n`)
   fs.writeFileSync(path.join(projectRoot, 'public', 'llms-full.txt'), `${fullInstructions}\n`)
-  fs.writeFileSync(path.join(projectRoot, 'public', 'agent-instructions.md'), `${fullInstructions}\n`)
+  fs.writeFileSync(path.join(projectRoot, 'public', 'agent-instructions.md'), `${agentInstructions}\n`)
 }
 
 const categoryFilter = getSelectedCategories()
@@ -568,12 +687,17 @@ if (!categoryFilter) {
   fs.rmSync(outputRoot, { recursive: true, force: true })
 }
 
+// Site page for each component: registry/components/{category}/{slug}.
+const pages = new Map()
+
 const manifests = registryFiles.map((registryFilePath) => {
   const registryDirectory = path.dirname(registryFilePath)
   const parsedRegistry = componentRegistrySchema.parse(
     JSON.parse(fs.readFileSync(registryFilePath, 'utf8')),
   )
   const manifest = toManifest(parsedRegistry, registryDirectory)
+  const [category, slug] = path.relative(registryRoot, registryDirectory).split(path.sep)
+  pages.set(manifest.id, { category, slug })
   writeJson(path.join(outputRoot, 'components', `${manifest.id}.json`), manifest)
   writeJson(path.join(outputRoot, `${manifest.id}.json`), manifest)
   return manifest
@@ -582,7 +706,7 @@ const manifests = registryFiles.map((registryFilePath) => {
 writeJson(path.join(outputRoot, 'schema', 'component-v1.json'), componentSchema())
 
 if (!categoryFilter) {
-  buildInstructionFiles(manifests)
+  buildInstructionFiles(manifests, pages)
 }
 
 console.log(`Built ${manifests.length} agent registry manifests.`)
