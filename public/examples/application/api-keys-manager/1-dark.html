@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en" class="dark bg-gray-950 font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-5xl bg-gray-950 p-6 text-gray-100 scheme-dark">
+    <section id="api-keys" class="rounded-xl border border-gray-800 bg-gray-900">
+      <div class="flex flex-wrap items-start justify-between gap-3 p-4 sm:p-5">
+        <div>
+          <h2 class="text-[15px] font-medium text-gray-100">API keys</h2>
+          <p class="mt-0.5 text-[13px] text-gray-400">Keys authenticate requests to the Northwind API. Treat them like passwords.</p>
+        </div>
+        <button type="button" aria-expanded="false" aria-controls="create-key" class="js-open inline-flex h-8 items-center gap-1.5 rounded-lg bg-blue-500 px-3 text-[13px] font-medium text-white hover:bg-blue-400 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 focus-visible:ring-offset-gray-900">
+          <svg class="size-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke-linecap="round" /></svg>
+          Create key
+        </button>
+      </div>
+
+      <form id="create-key" class="js-form border-t border-gray-800 bg-gray-950/40 px-4 py-4 sm:px-5" hidden>
+        <div class="grid gap-4 sm:grid-cols-[minmax(0,1fr)_auto_10rem] sm:items-start">
+          <label class="block">
+            <span class="text-xs font-medium text-gray-300">Name</span>
+            <input type="text" name="name" placeholder="e.g. Billing sync worker" class="js-name mt-1.5 h-9 w-full rounded-lg border-gray-700 bg-gray-950 text-[13px] text-gray-100 placeholder:text-gray-500 focus:border-blue-500 focus:ring-1 focus:ring-blue-500" />
+          </label>
+          <fieldset>
+            <legend class="text-xs font-medium text-gray-300">Scopes</legend>
+            <div class="mt-1.5 flex h-9 items-center gap-4">
+              <label class="flex items-center gap-1.5 font-mono text-[13px] text-gray-200"><input type="checkbox" value="read" checked class="size-4 rounded border-gray-600 text-blue-600 focus:ring-blue-500 bg-gray-800 checked:bg-blue-500 focus:ring-offset-gray-900" />read</label>
+              <label class="flex items-center gap-1.5 font-mono text-[13px] text-gray-200"><input type="checkbox" value="write" class="size-4 rounded border-gray-600 text-blue-600 focus:ring-blue-500 bg-gray-800 checked:bg-blue-500 focus:ring-offset-gray-900" />write</label>
+              <label class="flex items-center gap-1.5 font-mono text-[13px] text-gray-200"><input type="checkbox" value="admin" class="size-4 rounded border-gray-600 text-blue-600 focus:ring-blue-500 bg-gray-800 checked:bg-blue-500 focus:ring-offset-gray-900" />admin</label>
+            </div>
+          </fieldset>
+          <label class="block">
+            <span class="text-xs font-medium text-gray-300">Expires</span>
+            <select name="expiry" class="js-expiry mt-1.5 h-9 w-full rounded-lg border-gray-700 bg-gray-950 py-0 pl-3 text-[13px] text-gray-200 focus:border-blue-500 focus:ring-1 focus:ring-blue-500">
+              <option value="30">In 30 days</option>
+              <option value="90" selected>In 90 days</option>
+              <option value="365">In 1 year</option>
+              <option value="0">Never</option>
+            </select>
+          </label>
+        </div>
+        <div class="mt-4 flex gap-2">
+          <button type="submit" disabled class="js-create h-8 rounded-lg bg-blue-500 px-3 text-[13px] font-medium text-white hover:bg-blue-400 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 focus-visible:ring-offset-gray-900">Create</button>
+          <button type="button" class="js-cancel h-8 rounded-lg px-3 text-[13px] font-medium text-gray-300 hover:bg-gray-800">Cancel</button>
+        </div>
+      </form>
+
+      <div class="js-reveal border-t border-gray-800 px-4 py-4 sm:px-5" hidden>
+        <p class="text-[13px] font-medium text-gray-100"><span class="js-reveal-name"></span> is ready</p>
+        <div class="mt-2 flex items-center gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 py-1 pr-1 pl-3">
+          <code class="js-full min-w-0 flex-1 font-mono text-[13px] break-all text-gray-100"></code>
+          <button type="button" class="js-copy h-7 shrink-0 rounded-md border border-amber-500/30 bg-gray-900 px-2.5 text-xs font-medium text-gray-200 hover:bg-gray-800">Copy</button>
+        </div>
+        <p class="mt-2 flex items-center gap-1.5 text-xs text-amber-400">
+          <svg class="size-3.5 shrink-0" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8.9 2.5a1 1 0 0 0-1.8 0L1.6 12.6A1 1 0 0 0 2.5 14h11a1 1 0 0 0 .9-1.4L8.9 2.5ZM8 6a.75.75 0 0 1 .75.75v2.5a.75.75 0 0 1-1.5 0v-2.5A.75.75 0 0 1 8 6Zm0 6.25a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8Z" /></svg>
+          You won’t see this again. Store it in your secrets manager now.
+        </p>
+        <button type="button" class="js-done mt-3 h-8 rounded-lg border border-gray-700 bg-gray-900 px-3 text-[13px] font-medium text-gray-200 hover:bg-gray-800 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none">Done</button>
+      </div>
+
+      <div class="overflow-x-auto border-t border-gray-800">
+        <table class="w-full text-left text-[13px]">
+          <thead class="bg-gray-950/40 text-xs text-gray-400">
+            <tr>
+              <th scope="col" class="px-4 py-2 font-medium sm:pl-5">Name</th>
+              <th scope="col" class="hidden px-3 py-2 font-medium md:table-cell">Key</th>
+              <th scope="col" class="hidden px-3 py-2 font-medium sm:table-cell">Scopes</th>
+              <th scope="col" class="hidden px-3 py-2 font-medium lg:table-cell">Created</th>
+              <th scope="col" class="hidden px-3 py-2 font-medium sm:table-cell">Last used</th>
+              <th scope="col" class="hidden px-3 py-2 font-medium lg:table-cell">Expires</th>
+              <th scope="col" class="px-4 py-2 sm:pr-5"><span class="sr-only">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody class="js-rows divide-y divide-gray-800"></tbody>
+        </table>
+      </div>
+      <p class="js-live sr-only" role="status" aria-live="polite"></p>
+    </section>
+
+    <script>
+      ;(function () {
+        var root = document.getElementById('api-keys')
+        var $ = function (s) { return root.querySelector(s) }
+        var keys = [
+          { id: 1, name: 'Production server', prefix: 'tsk_live_8f2a', scopes: ['read', 'write'], created: 'Oct 2, 2026', used: '3 min ago', expires: 'Apr 2, 2027' },
+          { id: 2, name: 'CI deploy · GitHub Actions', prefix: 'tsk_live_c41e', scopes: ['read', 'write', 'admin'], created: 'Aug 18, 2026', used: '2 hr ago', expires: 'Never' },
+          { id: 3, name: 'Analytics export', prefix: 'tsk_live_19bd', scopes: ['read'], created: 'Nov 30, 2026', used: '', expires: 'Feb 28, 2027' },
+          { id: 4, name: 'Staging smoke tests', prefix: 'tsk_test_7a03', scopes: ['read', 'write'], created: 'Jun 4, 2026', used: 'Dec 12, 2026', expires: 'Jan 4, 2027' }
+        ]
+        var CHIP = 'rounded px-1.5 py-0.5 font-mono text-[11px] bg-gray-800 text-gray-300'
+        var CHIP_ADMIN = 'rounded px-1.5 py-0.5 font-mono text-[11px] bg-amber-500/10 text-amber-400'
+        var NAME = 'font-medium text-gray-100 group-data-[revoked]:text-gray-500 group-data-[revoked]:line-through'
+        var MUTED = 'whitespace-nowrap text-gray-400 tabular-nums'
+        var NEVER = 'whitespace-nowrap text-gray-500'
+        var BTN = 'h-7 rounded-md border border-gray-700 px-2.5 text-xs font-medium text-gray-300 hover:border-red-500/30 hover:bg-red-500/10 hover:text-red-400'
+        var CONFIRM = 'h-7 rounded-md bg-red-500 px-2.5 text-xs font-medium text-white hover:bg-red-400'
+        var CANCEL = 'h-7 rounded-md px-2 text-xs font-medium text-gray-300 hover:bg-gray-800'
+        var NEW_ROW = 'group transition-colors duration-700 data-[fresh]:bg-blue-500/10'
+        var confirming = null, fresh = null, pending = null
+
+        function chips(k) { return k.scopes.map(function (s) { return '<span class="' + (s === 'admin' ? CHIP_ADMIN : CHIP) + '">' + s + '</span>' }).join('') }
+        function used(k) { return k.used ? '<span class="' + MUTED + '">' + k.used + '</span>' : '<span class="' + NEVER + '">Never</span>' }
+        function action(k) {
+          if (k.revoked) return '<span class="text-xs ' + NEVER + '">Revoked</span>'
+          if (confirming === k.id) return '<span class="inline-flex items-center gap-1"><span class="mr-1 hidden text-xs text-gray-500 sm:inline">Revoke key?</span><button type="button" data-confirm="' + k.id + '" class="' + CONFIRM + '">Confirm</button><button type="button" data-cancel="' + k.id + '" class="' + CANCEL + '">Cancel</button></span>'
+          return '<button type="button" data-revoke="' + k.id + '" aria-label="Revoke ' + k.name + '" class="' + BTN + '">Revoke</button>'
+        }
+        function render(focusSel) {
+          $('.js-rows').innerHTML = keys.map(function (k) {
+            return '<tr class="' + NEW_ROW + '"' + (k.revoked ? ' data-revoked' : '') + (fresh === k.id ? ' data-fresh' : '') + '>' +
+              '<td class="px-4 py-3 align-top sm:pl-5"><p class="' + NAME + '">' + k.name + '</p>' +
+              '<p class="mt-0.5 font-mono text-xs text-gray-400 md:hidden">' + k.prefix + '…<span class="font-sans whitespace-nowrap sm:hidden"> · ' + (k.used ? 'Used ' + k.used : 'Never used') + '</span></p>' +
+              '<div class="mt-1.5 flex flex-wrap gap-1 group-data-[revoked]:opacity-50 sm:hidden">' + chips(k) + '</div></td>' +
+              '<td class="hidden px-3 py-3 align-top font-mono text-xs text-gray-300 group-data-[revoked]:line-through md:table-cell">' + k.prefix + '…</td>' +
+              '<td class="hidden px-3 py-3 align-top sm:table-cell"><div class="flex flex-wrap gap-1 group-data-[revoked]:opacity-50">' + chips(k) + '</div></td>' +
+              '<td class="hidden px-3 py-3 align-top lg:table-cell"><span class="' + MUTED + '">' + k.created + '</span></td>' +
+              '<td class="hidden px-3 py-3 align-top sm:table-cell">' + used(k) + '</td>' +
+              '<td class="hidden px-3 py-3 align-top lg:table-cell">' + (k.expires === 'Never' ? '<span class="' + NEVER + '">Never</span>' : '<span class="' + MUTED + '">' + k.expires + '</span>') + '</td>' +
+              '<td class="px-4 py-3 text-right align-top whitespace-nowrap sm:pr-5">' + action(k) + '</td></tr>'
+          }).join('')
+          if (focusSel) { var el = $(focusSel); if (el) el.focus() }
+        }
+
+        var form = $('.js-form'), open = $('.js-open'), nameInput = $('.js-name')
+        function scopes() { return Array.prototype.filter.call(form.querySelectorAll('input[type=checkbox]'), function (c) { return c.checked }).map(function (c) { return c.value }) }
+        function validate() { $('.js-create').disabled = !nameInput.value.trim() || !scopes().length }
+        function showForm(show) { form.hidden = !show; open.setAttribute('aria-expanded', String(show)); open.disabled = show; if (show) nameInput.focus() }
+        open.addEventListener('click', function () { showForm(true) })
+        $('.js-cancel').addEventListener('click', function () { form.reset(); validate(); showForm(false); open.focus() })
+        form.addEventListener('input', validate)
+        form.addEventListener('change', validate)
+        form.addEventListener('submit', function (e) {
+          e.preventDefault()
+          var chars = 'abcdefghijklmnopqrstuvwxyz0123456789', secret = 'tsk_live_'
+          for (var i = 0; i < 32; i++) secret += chars.charAt(Math.floor(Math.random() * chars.length))
+          var days = +$('.js-expiry').value, exp = 'Never'
+          if (days) { var d = new Date(2026, 11, 24 + days); exp = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) }
+          pending = { id: Date.now(), name: nameInput.value.trim(), prefix: secret.slice(0, 13), scopes: scopes(), created: 'Dec 24, 2026', used: '', expires: exp }
+          $('.js-full').textContent = secret
+          $('.js-reveal-name').textContent = '“' + pending.name + '”'
+          form.reset(); validate(); form.hidden = true
+          $('.js-reveal').hidden = false
+          $('.js-copy').focus()
+          $('.js-live').textContent = 'Key created. Copy it now, it will not be shown again.'
+        })
+        $('.js-copy').addEventListener('click', function () {
+          var btn = this
+          if (navigator.clipboard) navigator.clipboard.writeText($('.js-full').textContent)
+          btn.textContent = 'Copied'
+          setTimeout(function () { btn.textContent = 'Copy' }, 1500)
+        })
+        $('.js-done').addEventListener('click', function () {
+          $('.js-reveal').hidden = true
+          $('.js-full').textContent = ''
+          keys.unshift(pending); fresh = pending.id
+          render(); open.disabled = false; open.setAttribute('aria-expanded', 'false'); open.focus()
+          setTimeout(function () { fresh = null; var row = $('.js-rows tr[data-fresh]'); if (row) row.removeAttribute('data-fresh') }, 900)
+        })
+        $('.js-rows').addEventListener('click', function (e) {
+          var b = e.target.closest('button')
+          if (!b) return
+          if (b.dataset.revoke) { confirming = +b.dataset.revoke; render('[data-confirm="' + confirming + '"]') }
+          if (b.dataset.cancel) { confirming = null; render('[data-revoke="' + b.dataset.cancel + '"]') }
+          if (b.dataset.confirm) {
+            keys.forEach(function (k) { if (k.id === +b.dataset.confirm) { k.revoked = true; $('.js-live').textContent = k.name + ' was revoked.' } })
+            confirming = null; render()
+          }
+        })
+        render()
+      })()
+    </script>
+  </body>
+</html>

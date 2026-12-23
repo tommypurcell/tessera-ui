@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "name": "application-api-keys-manager",
+  "title": "API Keys Manager",
+  "description": "Scoped API keys table with mono key prefixes, scope chips, created, last used and expiry columns, an inline create form, a show-once secret reveal and inline revoke confirmation.",
+  "category": "application/developer-tools",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tier": "pro",
+  "tags": [
+    "api keys",
+    "developer",
+    "tokens",
+    "scopes",
+    "security",
+    "settings"
+  ],
+  "useWhen": [
+    "Developers need to create, scope and revoke API keys from a settings page.",
+    "Secrets must be shown exactly once after creation with a clear warning.",
+    "You want to show when each key was last used so stale keys are easy to spot."
+  ],
+  "avoidWhen": [
+    "There is a single unscoped key to show and copy — `api-key-manager` or `copy-field` is simpler.",
+    "You need to show request quotas rather than keys — use `api-rate-limit-meter` instead.",
+    "You are configuring outgoing webhooks rather than incoming keys — use `webhook-deliveries`."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "All columns show from 1024 px. Created and Expires hide below lg, the Key column folds under the name below md, and at 390 px scopes and last used move under the name so each row is a compact card with Revoke on the right and no horizontal scroll.",
+  "accessibility": [
+    "Revoke buttons carry an aria-label with the key name, and the confirm step moves focus to Confirm.",
+    "The Create key button exposes aria-expanded and aria-controls for the inline form; Create stays disabled until a name and at least one scope are set.",
+    "The one-time secret warning is visible text with an icon, not color alone, and creation and revocation are announced in a polite live region.",
+    "Revoked rows keep their text (struck through and dimmed) and show a \"Revoked\" label so the state is not conveyed by styling alone."
+  ],
+  "compatibleWith": [
+    "application-webhook-deliveries",
+    "application-copy-field",
+    "application-api-rate-limit-meter",
+    "application-roles-permissions-matrix"
+  ],
+  "variants": [
+    {
+      "id": "api-keys-manager-1",
+      "title": "API Keys Manager",
+      "description": "API keys card with four keys, read, write and admin scope chips, a Never last-used state, and a Create key button.",
+      "source": {
+        "html": "../../../../public/examples/application/api-keys-manager/1.html",
+        "tsx": "tsx/ApiKeysManagerVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "default",
+        "create-form",
+        "secret-revealed",
+        "confirm-revoke",
+        "revoked",
+        "never-used"
+      ],
+      "accessibility": [
+        "Create key opens the inline form; Create shows the full key once with Copy; Done adds the row; Revoke asks inline and strikes the row."
+      ]
+    },
+    {
+      "id": "api-keys-manager-1-dark",
+      "title": "API Keys Manager (Dark)",
+      "description": "API Keys Manager on a gray-950 page with a gray-900 card, blue-500 accent and status colors tuned for dark surfaces.",
+      "source": {
+        "html": "../../../../public/examples/application/api-keys-manager/1-dark.html",
+        "tsx": "tsx/ApiKeysManagerVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "default",
+        "create-form",
+        "secret-revealed",
+        "confirm-revoke",
+        "revoked",
+        "never-used"
+      ],
+      "accessibility": [
+        "Text, chips and status pills use gray-100/gray-400 text and 10% tinted status fills on gray-900 to keep AA contrast in dark mode."
+      ]
+    }
+  ]
+}
