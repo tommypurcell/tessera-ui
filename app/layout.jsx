@@ -1,11 +1,16 @@
 import './globals.css'
 
 import { Analytics } from '@vercel/analytics/next'
+import { Geist, Inter } from 'next/font/google'
 import { getSearchItems } from '../src/lib/content'
 import { SITE_DESCRIPTION, SITE_TITLE } from '../src/constants/seo'
 import { siteUrl } from '../src/lib/site'
 import SiteFooter from './ui/SiteFooter'
 import SiteHeader from './ui/SiteHeader'
+
+// Inter for text, Geist for headings (same pairing as Arc UI).
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' })
+const geist = Geist({ subsets: ['latin'], variable: '--font-geist', display: 'swap' })
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
@@ -29,7 +34,7 @@ export default function RootLayout({ children }) {
   const searchItems = getSearchItems()
 
   return (
-    <html lang="en" className="scroll-smooth scroll-pt-16" suppressHydrationWarning>
+    <html lang="en" className={`scroll-smooth scroll-pt-16 ${inter.variable} ${geist.variable}`} suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{

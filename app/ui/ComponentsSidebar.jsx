@@ -2,7 +2,8 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useEffect, useRef } from 'react'
+import { Search } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
 
 function withoutTrailingSlash(value) {
   return value.length > 1 && value.endsWith('/') ? value.slice(0, -1) : value
@@ -11,6 +12,8 @@ function withoutTrailingSlash(value) {
 export default function ComponentsSidebar({ groups }) {
   const pathname = withoutTrailingSlash(usePathname())
   const activeItemRef = useRef(null)
+  const [query, setQuery] = useState('')
+  const search = query.trim().toLowerCase()
 
   const navReference = useRef(null)
 
@@ -26,10 +29,26 @@ export default function ComponentsSidebar({ groups }) {
   }, [pathname])
 
   return (
-    <nav ref={navReference} aria-label="All components" className="sticky top-16 hidden h-[calc(100vh-4rem)] w-64 shrink-0 overflow-y-auto border-r border-gray-200 px-4 py-8 lg:block">
-      <p className="px-2 text-xs font-semibold tracking-wide text-gray-400 uppercase">Components</p>
-      <div className="mt-4 space-y-6">
+    <nav ref={navReference} aria-label="All components" className="sticky top-16 hidden h-[calc(100vh-4rem)] w-64 shrink-0 overflow-y-auto border-r border-gray-200 px-4 py-6 lg:block">
+      <label className="relative block">
+        <span className="sr-only">Search components</span>
+        <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-gray-400" />
+        <input
+          type="search"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder="Search library"
+          className="w-full rounded-xl border border-gray-200 bg-white py-2 pr-3 pl-9 text-sm placeholder:text-gray-400 focus:border-gray-400 focus:ring-0"
+        />
+      </label>
+      <div className="mt-6 space-y-6">
         {groups.map((group) => {
+          const components = search
+            ? group.components.filter(({ title }) => title.toLowerCase().includes(search))
+            : group.components
+          if (search && components.length === 0) {
+            return null
+          }
           const groupHref = `/components/${group.category}`
           const isGroupActive = pathname === groupHref
           return (
@@ -44,7 +63,7 @@ export default function ComponentsSidebar({ groups }) {
                 {group.title}
               </Link>
               <ul className="mt-1 space-y-0.5">
-                {group.components.map((component) => {
+                {components.map((component) => {
                   const href = `/components/${group.category}/${component.slug}`
                   const isActive = pathname === href
                   return (

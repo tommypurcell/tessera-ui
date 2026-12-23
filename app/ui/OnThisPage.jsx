@@ -1,9 +1,10 @@
 'use client'
 
+import { FileText } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
 // Right-hand "On this page" list. Highlights the section nearest the top of the screen.
-export default function OnThisPage({ items }) {
+export default function OnThisPage({ items, markdownHref }) {
   const [activeId, setActiveId] = useState(items[0]?.id)
 
   useEffect(() => {
@@ -36,6 +37,12 @@ export default function OnThisPage({ items }) {
           </li>
         ))}
       </ul>
+      {markdownHref && (
+        <a href={markdownHref} className="mt-8 inline-flex items-center gap-2 text-sm text-gray-500 hover:text-gray-950">
+          <FileText className="size-4" />
+          View as Markdown
+        </a>
+      )}
     </nav>
   )
 }

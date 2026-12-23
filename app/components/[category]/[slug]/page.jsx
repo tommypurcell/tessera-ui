@@ -11,11 +11,13 @@ import {
   getExampleMarkup,
   getRegistryEntry,
   getRegistryTsxSource,
+  getSidebarGroups,
 } from '../../../../src/lib/content'
 import ComponentCard from '../../../ui/ComponentCard'
 import ComponentPreview from '../../../ui/ComponentPreview'
 import ComponentsSidebar from '../../../ui/ComponentsSidebar'
 import CopyCommand from '../../../ui/CopyCommand'
+import CopyPageButton from '../../../ui/CopyPageButton'
 import OnThisPage from '../../../ui/OnThisPage'
 
 export const dynamicParams = false
@@ -78,11 +80,7 @@ export default async function ComponentPage({ params }) {
       (item) => item.slug !== slug && item.terms.some((term) => component.terms.includes(term)),
     )
     .slice(0, 5)
-  const sidebarGroups = getCollectionNames().map((collectionCategory) => ({
-    category: collectionCategory,
-    title: collectionTitles[collectionCategory] ?? collectionCategory,
-    components: getCollection(collectionCategory),
-  }))
+  const sidebarGroups = getSidebarGroups()
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
@@ -175,7 +173,10 @@ export default async function ComponentPage({ params }) {
               </div>
             </div>
 
-            <h1 className="mt-8 text-4xl font-semibold tracking-tight text-gray-950 md:text-5xl">{component.title}</h1>
+            <div className="mt-8 flex flex-wrap items-start justify-between gap-4">
+              <h1 className="text-4xl font-semibold tracking-tight text-gray-950 md:text-5xl">{component.title}</h1>
+              <CopyPageButton markdownHref={`/components/${category}/${slug}/markdown.md`} />
+            </div>
             <p className="mt-4 max-w-2xl text-lg leading-8 text-gray-600">{component.description}</p>
             <div className="mt-4 flex flex-wrap items-center gap-2 text-sm text-gray-500">
               <span>
@@ -251,7 +252,7 @@ export default async function ComponentPage({ params }) {
               </Link>
             </section>
           </div>
-          <OnThisPage items={tocItems} />
+          <OnThisPage items={tocItems} markdownHref={`/components/${category}/${slug}/markdown.md`} />
         </main>
       </div>
     </>

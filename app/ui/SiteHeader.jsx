@@ -93,7 +93,7 @@ export default function SiteHeader({ searchItems }) {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-gray-200 bg-white/90 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-7xl items-center gap-6 px-4">
+      <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:gap-6">
         <Link href="/" className="flex shrink-0 items-center gap-2 whitespace-nowrap text-lg font-semibold tracking-tight transition-opacity hover:opacity-80">
           <img src="/logo-mark.svg" alt="" width="28" height="28" className="size-7" />
           Tessera UI
