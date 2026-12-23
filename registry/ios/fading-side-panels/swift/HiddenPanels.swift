@@ -56,8 +56,8 @@ private struct DocsWindow: View, Animatable {
     var body: some View {
         VStack(spacing: 0) {
             HStack(spacing: 4) {  // browser bar
-                Text("fluidfunctionalism.com").foregroundStyle(.black)
-                Text("/ Fluid Functionalism").foregroundStyle(.gray)
+                Text("Northwind").foregroundStyle(.black)
+                Text("/ Docs").foregroundStyle(.gray)
                 Spacer()
             }
             .font(.system(size: 9)).padding(.horizontal, 10).frame(height: 28)
@@ -85,10 +85,10 @@ private struct DocsWindow: View, Animatable {
     private var content: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Scrollbars").font(.system(size: 20, weight: .bold)).foregroundStyle(.black)
-            Text("A scrollbar that stays out of the way but never disappears, over shadcn's scroll-fade as the baseline edge treatment, restyled to the shape system.")
+            Text("A scrollbar that stays out of the way but never disappears, with a soft fade at each edge so you always know there is more.")
                 .font(.system(size: 8.5)).foregroundStyle(.black.opacity(0.6))
             Text("Installation").font(.system(size: 11, weight: .semibold)).foregroundStyle(.black).padding(.top, 6)
-            Text("npx shadcn@latest add https://www.fluidfunctionalism.com/r/base/scroll-area.json")
+            Text("Northwind: calm components for busy screens.")
                 .font(.system(size: 7.5, design: .monospaced)).foregroundStyle(.black.opacity(0.8)).lineLimit(2)
             Text("The problem").font(.system(size: 11, weight: .semibold)).foregroundStyle(.black).padding(.top, 6)
             Text("macOS hides the scrollbar until you start scrolling, so a clipped list gives no sign it has more below.")

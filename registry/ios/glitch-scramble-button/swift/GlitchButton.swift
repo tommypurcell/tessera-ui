@@ -4,7 +4,7 @@ import SwiftUI
 /// symbols, staggered left to right. A finger taps it and the text cycles; press-and-hold also works.
 /// SwiftUI take on @jh3yy's CSS pseudo-element content flip.
 struct GlitchButton: View {
-    private let words = ["Tap Me", "Follow for more"]   // "tap", never "click": this is an iPhone
+    private let words = ["Tap Me", "Continue"]   // "tap", never "click": this is an iPhone
     private let symbols = Array("x$≈çπ&#@%¥§∆Ω?!≡≻")
     private let period = 7.5, flip = 0.5
     @State private var pressedAt = -100.0

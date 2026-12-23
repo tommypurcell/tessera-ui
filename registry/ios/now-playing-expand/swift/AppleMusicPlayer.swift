@@ -50,8 +50,8 @@ struct AppleMusicPlayer: View {
 
     private var titles: some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text("You Right").font(.system(size: expanded ? 28 : 16, weight: expanded ? .regular : .semibold)).foregroundStyle(.white)
-            Text("Doja Cat & The Weeknd").font(.system(size: expanded ? 26 : 13)).foregroundStyle(lilac)
+            Text("Paper Lanterns").font(.system(size: expanded ? 28 : 16, weight: expanded ? .regular : .semibold)).foregroundStyle(.white)
+            Text("Juniper & The Tides").font(.system(size: expanded ? 26 : 13)).foregroundStyle(lilac)
         }
         .lineLimit(1).minimumScaleFactor(0.6)
         .matchedGeometryEffect(id: "titles", in: ns)
