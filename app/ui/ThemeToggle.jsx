@@ -19,7 +19,17 @@ export default function ThemeToggle() {
   function toggleTheme() {
     const nextTheme = !isDark
     setIsDark(nextTheme)
-    applyTheme(nextTheme)
+
+    // The new theme rises up from the bottom of the screen. Browsers without
+    // view transitions (or with reduced motion) just switch instantly.
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (!document.startViewTransition || reduceMotion) {
+      applyTheme(nextTheme)
+      return
+    }
+    document.documentElement.dataset.themeMotion = 'rise'
+    const transition = document.startViewTransition(() => applyTheme(nextTheme))
+    transition.finished.finally(() => delete document.documentElement.dataset.themeMotion)
   }
 
   return (

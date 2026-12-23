@@ -48,6 +48,26 @@ function sortByTitle(items) {
   return [...items].sort((a, b) => a.title.localeCompare(b.title))
 }
 
+let screenshotsByComponent
+
+// First light and dark screenshot of a component, for cards. Screenshots are
+// keyed by the registry entry name, which is not always the slug.
+function getThumbnails(category, slug) {
+  if (!screenshotsByComponent) {
+    const manifestPath = path.join(process.cwd(), 'public', 'screenshots', 'manifest.json')
+    const manifest = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, 'utf8')) : { screenshots: [] }
+    screenshotsByComponent = new Map()
+    for (const screenshot of manifest.screenshots) {
+      const entry = screenshotsByComponent.get(screenshot.componentId) ?? {}
+      entry[screenshot.appearance] ??= screenshot.url
+      screenshotsByComponent.set(screenshot.componentId, entry)
+    }
+  }
+  const registryFilePath = path.join(registryRoot, category, slug, 'registry.json')
+  const name = fs.existsSync(registryFilePath) ? JSON.parse(fs.readFileSync(registryFilePath, 'utf8')).name : slug
+  return screenshotsByComponent.get(name) ?? null
+}
+
 export function getCollectionNames() {
   return collections
 }
@@ -70,6 +90,7 @@ export function getCollection(category) {
         ...data,
         category,
         slug,
+        thumbnails: getThumbnails(category, slug),
         components: data.components ?? [],
         terms: data.terms ?? [],
         content,
@@ -162,4 +183,18 @@ export function getRegistryTsxSource(category, slug, index, dark) {
 
   const tsxSourcePath = path.resolve(path.dirname(registryFilePath), registryVariant.source.tsx)
   return fs.readFileSync(tsxSourcePath, 'utf8').trim()
+}
+
+export function getRegistryEntry(category, slug) {
+  const registryFilePath = path.join(registryRoot, category, slug, 'registry.json')
+  return fs.existsSync(registryFilePath) ? JSON.parse(fs.readFileSync(registryFilePath, 'utf8')) : null
+}
+
+// Sidebar data: names and links only, so pages don't ship every MDX body.
+export function getSidebarGroups() {
+  return getCollectionNames().map((category) => ({
+    category,
+    title: collectionTitles[category] ?? category,
+    components: getCollection(category).map(({ slug, title }) => ({ slug, title })),
+  }))
 }

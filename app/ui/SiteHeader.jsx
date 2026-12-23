@@ -93,13 +93,16 @@ export default function SiteHeader({ searchItems }) {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-gray-200 bg-white/90 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-7xl items-center gap-6 px-4">
-        <Link href="/" className="text-lg font-semibold tracking-tight transition-opacity hover:opacity-80">Tessera UI</Link>
-        <nav className="hidden items-center gap-5 lg:flex" aria-label="Primary navigation">
+      <div className="relative mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:gap-6">
+        <Link href="/" className="flex shrink-0 items-center gap-2 whitespace-nowrap text-lg font-semibold tracking-tight transition-opacity hover:opacity-80">
+          <img src="/logo-mark.svg" alt="" width="28" height="28" className="size-7" />
+          Tessera UI
+        </Link>
+        <nav className="hidden items-center gap-0.5 rounded-xl border border-gray-200 bg-gray-100 p-1 lg:flex xl:absolute xl:left-1/2 xl:-translate-x-1/2" aria-label="Primary navigation">
           <div className="group relative">
             <button
               type="button"
-              className="inline-flex items-center rounded-md px-2 py-1 text-sm font-medium text-gray-700 transition-colors hover:text-gray-950"
+              className="inline-flex items-center rounded-lg px-3 py-1.5 text-sm font-medium text-gray-600 transition-colors hover:bg-white hover:text-gray-950 dark:hover:bg-white/10"
               aria-haspopup="true"
             >
               Components
@@ -123,7 +126,7 @@ export default function SiteHeader({ searchItems }) {
             </div>
           </div>
           {resourceLinks.map(([label, href]) => (
-            <Link key={href} href={href} className="text-sm font-medium text-gray-600 transition-colors hover:text-gray-950">
+            <Link key={href} href={href} className="rounded-lg px-3 py-1.5 text-sm font-medium text-gray-600 transition-colors hover:bg-white hover:text-gray-950 dark:hover:bg-white/10">
               {label}
             </Link>
           ))}
@@ -174,7 +177,7 @@ export default function SiteHeader({ searchItems }) {
         <nav className="border-t border-gray-200 bg-white px-4 py-4 lg:hidden" aria-label="Mobile navigation">
           <div className="mx-auto max-w-7xl space-y-5">
             <section>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-gray-500">Components</h2>
+              <h2 className="text-xs font-medium uppercase tracking-[0.16em] text-gray-500">Components</h2>
               <ul className="mt-3 space-y-2">
                 {componentCategories.map(([label, href, description]) => (
                   <li key={href}>
@@ -191,7 +194,7 @@ export default function SiteHeader({ searchItems }) {
               </ul>
             </section>
             <section>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-gray-500">Resources</h2>
+              <h2 className="text-xs font-medium uppercase tracking-[0.16em] text-gray-500">Resources</h2>
               <div className="mt-3 flex flex-wrap gap-3">
                 {resourceLinks.map(([label, href]) => (
                   <Link
