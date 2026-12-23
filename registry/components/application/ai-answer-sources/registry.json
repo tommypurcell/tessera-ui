@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "name": "application-ai-answer-sources",
+  "title": "AI Answer Sources",
+  "description": "An AI answer paragraph with numbered citation markers linked to a row of source cards; hovering a marker highlights its card, clicking a card opens a two-line excerpt, and an expander reveals more sources.",
+  "category": "application/data-display",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "ai",
+    "citations",
+    "sources",
+    "answer",
+    "search"
+  ],
+  "useWhen": [
+    "An assistant answer is grounded in web or document sources that users should be able to verify.",
+    "Inline citation numbers need a visible link to the matching source without leaving the answer.",
+    "There are more sources than fit in one row and the extra ones can be revealed on demand."
+  ],
+  "avoidWhen": [
+    "The answer is a plain chat message without sources; use `chat-bubbles`.",
+    "Sources need rich previews on hover only; a `hover-card` per link is enough.",
+    "Users discuss and reply to the answer; a `comment-thread` fits threaded discussion better."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "Source cards sit three across from sm up and wrap when expanded; at 390 px they become a snapping horizontal row that bleeds to the screen edge, with the excerpt panel full width below.",
+  "accessibility": [
+    "Citation markers are buttons labelled with their source domain, and the matching card highlights on both hover and keyboard focus.",
+    "Source cards use aria-pressed for the Open state, and the excerpt panel is a polite live region.",
+    "The \"Show 4 more sources\" expander keeps aria-expanded and aria-controls in sync with the list."
+  ],
+  "compatibleWith": [
+    "application-chat-bubbles",
+    "application-hover-card",
+    "application-comment-thread"
+  ],
+  "variants": [
+    {
+      "id": "ai-answer-sources-1",
+      "title": "AI Answer Sources",
+      "description": "React 19 form-actions answer with three citations, three source cards, an Open state with excerpt and a Show 4 more sources expander.",
+      "source": {
+        "html": "../../../../public/examples/application/ai-answer-sources/1.html",
+        "tsx": "tsx/AiAnswerSourcesVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "default",
+        "marker-hover",
+        "source-open",
+        "expanded"
+      ],
+      "accessibility": [
+        "Every interaction in the preview updates real state, and ARIA attributes change together with the visible UI."
+      ]
+    },
+    {
+      "id": "ai-answer-sources-1-dark",
+      "title": "AI Answer Sources (Dark)",
+      "description": "AI Answer Sources on a gray-950 page with gray-900 surfaces and a blue-500 accent.",
+      "source": {
+        "html": "../../../../public/examples/application/ai-answer-sources/1-dark.html",
+        "tsx": "tsx/AiAnswerSourcesVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "default",
+        "marker-hover",
+        "source-open",
+        "expanded"
+      ],
+      "accessibility": [
+        "Text, status and accent colors are retuned for the dark surface (gray-100 / gray-400 text, 400-level status hues) to keep WCAG AA contrast."
+      ]
+    }
+  ]
+}
