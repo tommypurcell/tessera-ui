@@ -60,7 +60,9 @@ export function ScrollToast({ total, heroSelector = '#a3-hero' }) {
     let stored = false
     try {
       stored = sessionStorage.getItem('tessera-toast-dismissed') === '1'
-    } catch {}
+    } catch {
+      // Storage blocked: show the toast; dismissal lasts for this page only.
+    }
     setDismissed(stored)
     if (stored) {
       return undefined
@@ -97,7 +99,9 @@ export function ScrollToast({ total, heroSelector = '#a3-hero' }) {
     setDismissed(true)
     try {
       sessionStorage.setItem('tessera-toast-dismissed', '1')
-    } catch {}
+    } catch {
+      // Storage blocked: the toast stays hidden until the page reloads.
+    }
   }
 
   if (dismissed) {
