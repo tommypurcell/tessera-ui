@@ -7,13 +7,19 @@ export const exampleSites = [
       'This example website is a portfolio-ready landing page composed strictly from Tessera UI registry sections and marketing components. It shows an agent using the open source library as the source of truth instead of creating bespoke interface sections.',
     category: 'SaaS landing page',
     componentsUsed: [
+      'rebuilt-sections-agent-workspace-header',
       'rebuilt-sections-agent-workspace-hero',
       'rebuilt-sections-agent-workspace-trust-strip',
       'rebuilt-sections-agent-workspace-workflow',
       'rebuilt-sections-agent-workspace-pricing',
       'rebuilt-sections-agent-workspace-closing-cta',
+      'application-billing-toggle',
     ],
     route: '/example-sites/agent-workspace',
+    thumbnail: {
+      light: '/images/example-sites/agent-workspace.jpg',
+      dark: '/images/example-sites/agent-workspace-dark.jpg',
+    },
   },
   {
     slug: 'ops-console',
@@ -26,6 +32,10 @@ export const exampleSites = [
       'rebuilt-dashboard-ops-dashboard-workspace',
     ],
     route: '/example-sites/ops-console',
+    thumbnail: {
+      light: '/images/example-sites/ops-console.jpg',
+      dark: '/images/example-sites/ops-console-dark.jpg',
+    },
   },
   {
     slug: 'docs-site',
@@ -36,8 +46,57 @@ export const exampleSites = [
     category: 'Documentation site',
     componentsUsed: [
       'rebuilt-sections-docs-site-workspace',
+      'building-blocks-callouts',
     ],
     route: '/example-sites/docs-site',
+    thumbnail: {
+      light: '/images/example-sites/docs-site.jpg',
+      dark: '/images/example-sites/docs-site-dark.jpg',
+    },
+  },
+  {
+    slug: 'analytics',
+    title: 'Analytics Dashboard',
+    summary: 'A product analytics dashboard built from Tessera UI charts, metric grids, tables, and a date-range picker.',
+    description:
+      'This example website is a SaaS product analytics dashboard composed from Tessera UI application components: a sidebar layout shell, a date-range picker, a metric trend grid, stacked area and line charts, a retention curve, and a sortable data table. It shows how an agent can assemble a dense, data-first surface from the component library.',
+    category: 'Analytics dashboard',
+    componentsUsed: [
+      'application-sidebar-layout-shell',
+      'application-date-range-picker',
+      'application-metric-trend-grid',
+      'application-stacked-area-chart',
+      'application-charts',
+      'application-retention-curve-chart',
+      'application-data-table',
+    ],
+    route: '/example-sites/analytics',
+    thumbnail: {
+      light: '/images/example-sites/analytics.jpg',
+      dark: '/images/example-sites/analytics-dark.jpg',
+    },
+  },
+  {
+    slug: 'crm',
+    title: 'Sales CRM',
+    summary: 'A sales CRM with a deal pipeline, contacts table, and billing settings built from Tessera UI components.',
+    description:
+      'This example website is a sales CRM composed from Tessera UI application components: a sidebar layout shell, deal pipeline stages, a contacts table, an activity feed, and a billing settings view with a plan billing card, billing toggle, and invoice table. It shows how an agent can build a multi-view workspace from the component library.',
+    category: 'CRM and billing',
+    componentsUsed: [
+      'application-sidebar-layout-shell',
+      'application-deal-pipeline-stage',
+      'application-data-table',
+      'application-activity-feed',
+      'application-plan-billing-card',
+      'application-billing-toggle',
+      'application-invoice-table',
+    ],
+    route: '/example-sites/crm',
+    thumbnail: {
+      light: '/images/example-sites/crm.jpg',
+      dark: '/images/example-sites/crm-dark.jpg',
+    },
   },
 ]
 
