@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en" class="font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-4xl bg-white p-6 text-gray-900">
+    <section id="matrix" class="rounded-xl border border-gray-200 bg-white">
+      <div class="flex flex-wrap items-start justify-between gap-3 p-4 sm:p-5">
+        <div>
+          <h2 class="text-[15px] font-medium text-gray-900">Roles &amp; permissions</h2>
+          <p class="mt-0.5 text-[13px] text-gray-500">Choose what each role can do across the Northwind workspace.</p>
+        </div>
+        <button type="button" class="js-add inline-flex h-8 items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 text-[13px] font-medium text-gray-700 hover:bg-gray-50 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:outline-none">
+          <svg class="size-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke-linecap="round" /></svg>
+          Custom role
+        </button>
+      </div>
+
+      <div class="overflow-x-auto border-t border-gray-100">
+        <table class="js-table w-full border-separate border-spacing-0 text-[13px]">
+          <thead class="js-head"></thead>
+          <tbody class="js-body"></tbody>
+        </table>
+      </div>
+
+      <div class="js-footer sticky bottom-0 z-20 flex items-center justify-between gap-3 rounded-b-xl border-t border-gray-200 bg-white px-4 py-3 sm:px-5" hidden>
+        <p class="text-[13px] text-gray-600"><span class="js-changes font-medium text-gray-900 tabular-nums">0 changes</span> <span class="hidden sm:inline">· not saved yet</span></p>
+        <div class="flex gap-2">
+          <button type="button" class="js-discard h-8 rounded-lg px-3 text-[13px] font-medium text-gray-600 hover:bg-gray-100 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none">Discard</button>
+          <button type="button" class="js-save h-8 rounded-lg bg-blue-600 px-3 text-[13px] font-medium text-white hover:bg-blue-700 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:outline-none">Save changes</button>
+        </div>
+      </div>
+      <p class="js-live sr-only" role="status" aria-live="polite"></p>
+    </section>
+
+    <script>
+      ;(function () {
+        var root = document.getElementById('matrix')
+        var $ = function (s) { return root.querySelector(s) }
+        var groups = [
+          ['Projects', [['proj.view', 'View projects', 'Browse projects and read files'], ['proj.edit', 'Create and edit projects', 'Change content, settings and files'], ['proj.delete', 'Delete projects', 'Permanently remove a project'], ['proj.int', 'Manage integrations', 'Connect GitHub, Slack and Linear']]],
+          ['Billing', [['bill.view', 'View invoices', 'Download past invoices and receipts'], ['bill.card', 'Update payment method', 'Change the card on file'], ['bill.plan', 'Change plan', 'Upgrade, downgrade or cancel']]],
+          ['Members', [['mem.invite', 'Invite members', 'Send invites by email'], ['mem.role', 'Change member roles', 'Promote or demote teammates'], ['mem.remove', 'Remove members', 'Revoke workspace access']]],
+          ['API', [['api.keys', 'Create API keys', 'Issue scoped keys for scripts'], ['api.hooks', 'Manage webhooks', 'Add endpoints and rotate secrets']]]
+        ]
+        var all = []
+        groups.forEach(function (g) { g[1].forEach(function (p) { all.push(p[0]) }) })
+        var roles = [{ id: 'viewer', name: 'Viewer' }, { id: 'editor', name: 'Editor' }, { id: 'admin', name: 'Admin' }, { id: 'owner', name: 'Owner', locked: true }]
+        var grants = {
+          viewer: 'proj.view bill.view', editor: 'proj.view proj.edit proj.int bill.view mem.invite api.keys',
+          admin: all.join(' ').replace(' bill.plan', ''), owner: all.join(' ')
+        }
+        var state = {}
+        roles.forEach(function (r) { grants[r.id].split(' ').forEach(function (p) { state[r.id + ':' + p] = true }) })
+        var baseline = { roles: JSON.stringify(roles), state: JSON.stringify(state) }
+        var BOX = 'size-4 rounded border-gray-300 text-blue-600 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50'
+        var STICKY = 'sticky left-0 z-10 border-r border-gray-100 bg-white'
+        var HEAD_TH = STICKY + ' min-w-44 px-4 py-3 text-left text-xs font-medium text-gray-500 sm:min-w-64 sm:px-5'
+        var ROW_TH = STICKY + ' px-4 py-2.5 text-left font-normal group-hover:bg-gray-50 sm:px-5'
+        var custom = 0
+
+        function changes() {
+          var base = JSON.parse(baseline.state), baseRoles = JSON.parse(baseline.roles), n = 0
+          var known = baseRoles.map(function (r) { return r.id })
+          roles.forEach(function (r) {
+            var old = baseRoles[known.indexOf(r.id)]
+            if (!old) n++
+            else if (old.name !== r.name) n++
+            all.forEach(function (p) { if (!!state[r.id + ':' + p] !== !!base[r.id + ':' + p]) n++ })
+          })
+          return n
+        }
+        function isChanged(key) { return !!state[key] !== !!JSON.parse(baseline.state)[key] }
+
+        function render(focusKey) {
+          var h = '<tr><th scope="col" class="' + HEAD_TH + '">Permission</th>'
+          roles.forEach(function (r) {
+            var on = all.filter(function (p) { return state[r.id + ':' + p] }).length
+            h += '<th scope="col" class="min-w-24 px-3 py-3 align-bottom font-normal"><div class="flex flex-col items-center gap-2">'
+            h += r.isNew
+              ? '<span class="flex items-center gap-1"><input type="text" value="' + r.name + '" data-rename="' + r.id + '" aria-label="Custom role name" class="h-7 w-24 rounded-md border-gray-200 bg-white px-2 text-center text-xs font-medium text-gray-900 focus:border-blue-500 focus:ring-1 focus:ring-blue-500" /></span>'
+              : '<span class="flex items-center gap-1 text-xs font-medium text-gray-700">' + r.name + (r.locked ? '<svg class="size-3 text-gray-400" viewBox="0 0 16 16" fill="currentColor" aria-label="Locked"><path d="M5 7V5a3 3 0 1 1 6 0v2h.5A1.5 1.5 0 0 1 13 8.5v5a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 3 13.5v-5A1.5 1.5 0 0 1 4.5 7H5Zm1.5 0h3V5a1.5 1.5 0 0 0-3 0v2Z"/></svg>' : '') + '</span>'
+            h += '<input type="checkbox" data-col="' + r.id + '" data-key="col:' + r.id + '" aria-label="Grant every permission to ' + r.name + '" class="' + BOX + '"' + (on === all.length ? ' checked' : '') + (r.locked ? ' disabled' : '') + ' data-partial="' + (on > 0 && on < all.length) + '" />'
+            h += '</div></th>'
+          })
+          $('.js-head').innerHTML = h + '</tr>'
+          var b = ''
+          groups.forEach(function (g) {
+            b += '<tr><th colspan="' + (roles.length + 1) + '" scope="colgroup" class="border-y border-gray-100 bg-gray-50 px-0 py-1.5 text-left text-xs font-medium text-gray-500"><span class="sticky left-0 px-4 sm:px-5">' + g[0] + '</span></th></tr>'
+            g[1].forEach(function (p) {
+              b += '<tr class="group"><th scope="row" class="' + ROW_TH + '"><span class="block text-gray-900">' + p[1] + '</span><span class="hidden text-xs text-gray-500 sm:block">' + p[2] + '</span></th>'
+              roles.forEach(function (r) {
+                var key = r.id + ':' + p[0]
+                b += '<td class="px-3 py-2.5 text-center group-hover:bg-gray-50 data-[changed]:bg-blue-50"' + (isChanged(key) ? ' data-changed' : '') + '><input type="checkbox" data-key="' + key + '" aria-label="' + r.name + ': ' + p[1] + '" class="' + BOX + '"' + (state[key] ? ' checked' : '') + (r.locked ? ' disabled title="Owners always have every permission"' : '') + ' /></td>'
+              })
+              b += '</tr>'
+            })
+          })
+          $('.js-body').innerHTML = b
+          root.querySelectorAll('[data-partial="true"]').forEach(function (el) { el.indeterminate = true })
+          var n = changes()
+          $('.js-footer').hidden = n === 0
+          $('.js-changes').textContent = n + (n === 1 ? ' change' : ' changes')
+          if (focusKey) { var el = root.querySelector('[data-key="' + focusKey + '"], [data-rename="' + focusKey + '"]'); if (el) { el.focus(); if (el.select && el.type === 'text') el.select() } }
+        }
+
+        root.addEventListener('change', function (e) {
+          var t = e.target
+          if (t.dataset.col) {
+            all.forEach(function (p) { state[t.dataset.col + ':' + p] = t.checked })
+          } else if (t.dataset.key) {
+            state[t.dataset.key] = t.checked
+          } else return
+          render(t.dataset.key)
+        })
+        root.addEventListener('input', function (e) {
+          var id = e.target.dataset.rename
+          if (!id) return
+          roles.forEach(function (r) { if (r.id === id) r.name = e.target.value || 'Untitled role' })
+          var n = changes()
+          $('.js-changes').textContent = n + (n === 1 ? ' change' : ' changes')
+        })
+        $('.js-add').addEventListener('click', function () {
+          custom++
+          var id = 'custom' + custom
+          roles.splice(roles.length - 1, 0, { id: id, name: 'Custom role', isNew: true })
+          render(id)
+          $('.js-live').textContent = 'Custom role column added. Name it, then pick its permissions.'
+        })
+        $('.js-discard').addEventListener('click', function () {
+          roles = JSON.parse(baseline.roles); state = JSON.parse(baseline.state)
+          render()
+          $('.js-live').textContent = 'Changes discarded.'
+        })
+        $('.js-save').addEventListener('click', function () {
+          var n = changes()
+          baseline = { roles: JSON.stringify(roles), state: JSON.stringify(state) }
+          render()
+          $('.js-live').textContent = n + (n === 1 ? ' change' : ' changes') + ' saved.'
+        })
+        render()
+      })()
+    </script>
+  </body>
+</html>

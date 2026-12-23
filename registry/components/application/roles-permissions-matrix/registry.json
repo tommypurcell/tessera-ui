@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "name": "application-roles-permissions-matrix",
+  "title": "Roles Permissions Matrix",
+  "description": "Grouped permission matrix with Viewer, Editor, Admin and a locked Owner column, column-wide toggles, editable custom role columns and a sticky footer that counts unsaved changes.",
+  "category": "application/forms-and-layout",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tier": "pro",
+  "tags": [
+    "roles",
+    "permissions",
+    "rbac",
+    "matrix",
+    "access control",
+    "settings"
+  ],
+  "useWhen": [
+    "Admins need to see and edit what every role can do across several permission groups at once.",
+    "Teams can define their own custom roles next to the built-in ones.",
+    "Edits should be staged and reviewed as a change count before they are saved."
+  ],
+  "avoidWhen": [
+    "Each member just picks one role and nobody edits what roles mean — the role select in `team-invite-roster` is enough.",
+    "You need to tell a user they lack access to a page — use `permission-denied` instead.",
+    "There are only one or two on/off settings — a list of switches in `settings-nav-list` style rows is simpler than a grid."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The matrix keeps its columns and scrolls horizontally inside the card at 390 px while the permission column stays sticky on the left. Permission descriptions are hidden below 640 px and the unsaved-changes footer stays pinned to the bottom of the viewport.",
+  "accessibility": [
+    "Every checkbox has an aria-label that names both the role and the permission, for example \"Editor: Delete projects\".",
+    "Column header checkboxes reflect a partial selection with the native indeterminate state.",
+    "Owner checkboxes are disabled with a title explaining that owners always have every permission, and the lock icon is labelled.",
+    "Adding a role, discarding and saving are announced in a polite live region, and focus moves to the new role name input."
+  ],
+  "compatibleWith": [
+    "application-team-invite-roster",
+    "application-permission-denied",
+    "application-api-keys-manager",
+    "application-security-settings"
+  ],
+  "variants": [
+    {
+      "id": "roles-permissions-matrix-1",
+      "title": "Roles Permissions Matrix",
+      "description": "Roles and permissions card with four permission groups, Viewer, Editor, Admin and a locked Owner column, and a Custom role button.",
+      "source": {
+        "html": "../../../../public/examples/application/roles-permissions-matrix/1.html",
+        "tsx": "tsx/RolesPermissionsMatrixVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "default",
+        "cell-changed",
+        "column-partial",
+        "column-all",
+        "custom-role",
+        "unsaved-footer",
+        "saved"
+      ],
+      "accessibility": [
+        "Toggling cells highlights them and shows the sticky \"N changes · Discard / Save\" footer; Discard restores the saved state and Save makes it the new baseline."
+      ]
+    },
+    {
+      "id": "roles-permissions-matrix-1-dark",
+      "title": "Roles Permissions Matrix (Dark)",
+      "description": "Roles Permissions Matrix on a gray-950 page with a gray-900 card, blue-500 accent and status colors tuned for dark surfaces.",
+      "source": {
+        "html": "../../../../public/examples/application/roles-permissions-matrix/1-dark.html",
+        "tsx": "tsx/RolesPermissionsMatrixVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "default",
+        "cell-changed",
+        "column-partial",
+        "column-all",
+        "custom-role",
+        "unsaved-footer",
+        "saved"
+      ],
+      "accessibility": [
+        "Text, chips and status pills use gray-100/gray-400 text and 10% tinted status fills on gray-900 to keep AA contrast in dark mode."
+      ]
+    }
+  ]
+}
