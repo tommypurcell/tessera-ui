@@ -75,7 +75,7 @@ export default function ComponentsPage() {
       <ComponentsSidebar groups={getSidebarGroups()} />
       <main id="main-content" className="min-w-0 flex-1 px-4 py-10 xl:px-8">
         <div className="mx-auto max-w-6xl">
-          <h1 className="text-3xl font-semibold tracking-tight text-gray-950 md:text-4xl">All components</h1>
+          <h1 className="text-3xl font-medium tracking-tight text-gray-950 md:text-4xl">All components</h1>
           <p className="mt-3 max-w-2xl text-base leading-7 text-gray-600">
             Pick a collection, search by what you are building, or start from a common need below.
           </p>

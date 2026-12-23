@@ -163,7 +163,7 @@ export default function ComponentPreview({
   return (
     <section id={component.id} className={`scroll-mt-24 ${themeVisibility ?? ''}`}>
       <a href={`#${component.id}`} className="group inline-flex items-center gap-2">
-        <h2 className="text-xl font-semibold tracking-tight text-gray-950">{component.title}</h2>
+        <h2 className="text-xl font-medium tracking-tight text-gray-950">{component.title}</h2>
         <Hash className="size-4 text-gray-400 opacity-0 transition-opacity group-hover:opacity-100" />
       </a>
       {component.description && <p className="mt-1.5 text-sm text-gray-600">{component.description}</p>}

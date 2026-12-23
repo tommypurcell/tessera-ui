@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowRight } from 'lucide-react'
+import { Plus } from 'lucide-react'
 
 import { collectionTitles, getCollection, getCollectionNames } from '../src/lib/content'
 import { SEO_DESCRIPTION_SITE, SEO_TITLE_SITE } from '../src/constants/seo'
@@ -7,6 +7,44 @@ import CopyCommand from './ui/CopyCommand'
 import LibraryExplorer from './ui/LibraryExplorer'
 
 export const metadata = { title: SEO_TITLE_SITE, description: SEO_DESCRIPTION_SITE }
+
+// Light card with a soft violet glow, the same in light and dark mode.
+function HeroCard({ children, compact }) {
+  return (
+    <div
+      className={`theme-fixed relative mx-auto max-w-[96rem] overflow-hidden rounded-[2rem] bg-[#f7f8fb] px-6 text-center ${compact ? 'py-20' : 'py-24 md:py-36'}`}
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 -bottom-40 mx-auto h-72 max-w-5xl rounded-[100%] bg-[radial-gradient(closest-side,rgba(124,92,255,0.45),rgba(96,140,255,0.25),transparent)] blur-2xl"
+      />
+      <div className="relative">{children}</div>
+    </div>
+  )
+}
+
+const questions = [
+  {
+    question: 'How do I add a component?',
+    answer: 'Run the add command shown on its page, or copy the HTML, JSX or TSX from the Code tab. The files land in components/ui and are yours to edit.',
+  },
+  {
+    question: 'Can my AI tool use Tessera?',
+    answer: 'Yes. Every component page has a Markdown version, there is an llms.txt index and a SKILL.md, and the CLI can search and describe components as JSON.',
+  },
+  {
+    question: 'Does it work in dark mode?',
+    answer: 'Most components ship a matching dark variant. The page shows the light or dark version to match your theme.',
+  },
+  {
+    question: 'Do I need React?',
+    answer: 'No. Every component is plain HTML with Tailwind classes. React JSX and TSX versions with typed props are there when you want them.',
+  },
+  {
+    question: 'Is it free?',
+    answer: 'Yes. Tessera UI is open source under the MIT license, built from HyperUI as a starting point.',
+  },
+]
 
 const agentFeatures = [
   {
@@ -56,49 +94,49 @@ export default function HomePage() {
 
   return (
     <main id="main-content">
-      <section className="px-4 pt-6">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] border border-gray-200 bg-gray-50 px-6 py-20 text-center md:py-28">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 -bottom-32 mx-auto h-64 max-w-4xl rounded-full bg-violet-400/30 blur-3xl dark:bg-violet-500/20"
-          />
-          <div className="relative">
-            <p className="text-sm font-medium text-gray-500">Open-source component registry</p>
-            <h1 className="mx-auto mt-5 max-w-4xl text-5xl font-normal tracking-tight text-balance text-gray-950 md:text-7xl">
-              The UI library your coding agents can build with
-            </h1>
-            <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-gray-600">
-              {total} Tailwind CSS components with metadata agents can read. Install one with a command, or copy the code.
-            </p>
-            <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <Link
-                href="/components"
-                className="inline-flex items-center gap-2 rounded-xl bg-gray-950 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-gray-800 dark:!bg-gray-100 dark:!text-gray-950 dark:hover:!bg-white"
-              >
-                Explore components
-                <ArrowRight className="size-4" />
-              </Link>
-              <Link
-                href="/example-sites"
-                className="inline-flex items-center rounded-xl border border-gray-300 bg-white px-5 py-2.5 text-sm font-medium text-gray-950 transition-colors hover:bg-gray-100"
-              >
-                See example websites
-              </Link>
-            </div>
-            <div className="mt-8 flex justify-center">
-              <CopyCommand command="npx tessera-ui@latest init" />
-            </div>
+      <section className="px-4 pt-4">
+        <HeroCard>
+          <h1 className="mx-auto max-w-4xl text-[2.75rem] leading-[1.05] font-normal tracking-[-0.055em] text-balance text-[#111113] md:text-7xl">
+            The UI library your coding agents can build with
+          </h1>
+          <p className="mx-auto mt-6 max-w-xl text-lg leading-8 text-[#5f6368]">
+            {total} Tailwind CSS components with metadata agents can read. Add them with the CLI, or copy the code.
+          </p>
+          <div className="mt-9 flex flex-wrap justify-center gap-3">
+            <Link
+              href="/components"
+              className="inline-flex items-center rounded-xl bg-[#111113] px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-[#2a2a2d]"
+            >
+              Explore components
+            </Link>
+            <Link
+              href="/example-sites"
+              className="inline-flex items-center rounded-xl border border-[#e3e4e8] bg-white px-5 py-2.5 text-sm font-medium text-[#111113] shadow-sm transition-colors hover:bg-[#f3f4f6]"
+            >
+              See example websites
+            </Link>
           </div>
-        </div>
+          <p className="mt-6 text-sm text-[#80868b]">Free and open source · MIT licensed</p>
+        </HeroCard>
       </section>
 
       <LibraryExplorer collections={collections} />
 
       <section className="mx-auto max-w-7xl px-4 pb-24">
-        <h2 className="text-3xl font-medium tracking-tight text-gray-950 md:text-4xl">Built for coding agents</h2>
-        <p className="mt-3 max-w-2xl text-base leading-7 text-gray-600">
-          The same registry that powers this site gives agents enough context to pick the right component the first time.
-        </p>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 className="text-3xl font-medium tracking-tight text-gray-950 md:text-4xl">Give your agents Tessera</h2>
+            <p className="mt-3 max-w-2xl text-base leading-7 text-gray-600">
+              The same registry that powers this site gives agents enough context to pick the right component the first time.
+            </p>
+          </div>
+          <a
+            href="/SKILL.md"
+            className="rounded-lg border border-gray-200 px-3 py-1.5 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100 hover:text-gray-950"
+          >
+            Read SKILL.md
+          </a>
+        </div>
         <ul className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
           {agentFeatures.map(({ title, description, code }) => (
             <li key={title} className="rounded-2xl border border-gray-200 bg-white p-6">
@@ -113,6 +151,41 @@ export default function HomePage() {
             </li>
           ))}
         </ul>
+      </section>
+      <section className="mx-auto grid max-w-7xl grid-cols-1 gap-10 border-t border-gray-200 px-4 py-20 md:grid-cols-[1fr_1.4fr]">
+        <div>
+          <h2 className="text-2xl font-medium tracking-tight text-gray-950">Good questions</h2>
+          <p className="mt-2 text-sm text-gray-500">Installing, AI tools, dark mode and licensing</p>
+          <Link
+            href="/blog/faqs"
+            className="mt-6 inline-flex rounded-lg border border-gray-200 px-3 py-1.5 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100 hover:text-gray-950"
+          >
+            Read the FAQ
+          </Link>
+        </div>
+        <div className="divide-y divide-gray-200 border-y border-gray-200">
+          {questions.map(({ question, answer }, index) => (
+            <details key={question} open={index === 0} className="group py-4 [&_summary::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer items-center justify-between gap-4 text-sm font-medium text-gray-950">
+                {question}
+                <Plus className="size-4 shrink-0 text-gray-400 transition-transform group-open:rotate-45" />
+              </summary>
+              <p className="mt-3 max-w-xl text-sm leading-6 text-gray-600">{answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section className="px-4 pb-8">
+        <HeroCard compact>
+          <h2 className="text-3xl font-normal tracking-[-0.04em] text-[#111113] md:text-5xl">Start with one component</h2>
+          <p className="mx-auto mt-4 max-w-md text-base leading-7 text-[#5f6368]">
+            Try it on its page, then add it to your project with one command.
+          </p>
+          <div className="mt-7 flex justify-center">
+            <CopyCommand command="npx tessera-ui@latest init" />
+          </div>
+        </HeroCard>
       </section>
     </main>
   )

@@ -174,7 +174,7 @@ export default async function ComponentPage({ params }) {
             </div>
 
             <div className="mt-8 flex flex-wrap items-start justify-between gap-4">
-              <h1 className="text-4xl font-semibold tracking-tight text-gray-950 md:text-5xl">{component.title}</h1>
+              <h1 className="text-4xl font-medium tracking-tight text-gray-950 md:text-5xl">{component.title}</h1>
               <CopyPageButton markdownHref={`/components/${category}/${slug}/markdown.md`} />
             </div>
             <p className="mt-4 max-w-2xl text-lg leading-8 text-gray-600">{component.description}</p>
@@ -223,7 +223,7 @@ export default async function ComponentPage({ params }) {
 
             {notes.map(({ id, label, items }) => (
               <section key={id} id={id} className="mt-14 scroll-mt-24">
-                <h2 className="text-2xl font-semibold tracking-tight text-gray-950">{label}</h2>
+                <h2 className="text-2xl font-medium tracking-tight text-gray-950">{label}</h2>
                 <ul className="mt-4 list-disc space-y-2 pl-5 text-base leading-7 text-gray-600">
                   {items.map((text) => (
                     <li key={text}>{text}</li>
@@ -235,7 +235,7 @@ export default async function ComponentPage({ params }) {
             <section id="related" className="mt-16 scroll-mt-24 border-t border-gray-200 pt-10">
               {related.length > 0 && (
                 <>
-                  <h2 className="text-2xl font-semibold tracking-tight">Related components</h2>
+                  <h2 className="text-2xl font-medium tracking-tight">Related components</h2>
                   <ul className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
                     {related.map((item) => (
                       <ComponentCard key={item.slug} component={item} />
