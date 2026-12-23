@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "platform": "ios",
+  "name": "ios-dither-toggle",
+  "slug": "dither-toggle",
+  "title": "Dither toggle",
+  "description": "A glowing black-hole disk that switches to a grey Bayer-dot dither when a checkbox is ticked, and back, via a Metal color shader. SwiftUI remake of a popular web/X animation post.",
+  "type": "animation",
+  "category": "shaders",
+  "tier": "free",
+  "tags": [
+    "dither",
+    "metal",
+    "shader",
+    "colorEffect",
+    "retro",
+    "remake"
+  ],
+  "useWhen": [
+    "A retro or print-style filter you can toggle on any SwiftUI view.",
+    "A small, readable example of a Metal colorEffect wired to SwiftUI."
+  ],
+  "avoidWhen": [
+    "Text-heavy views: the dither makes small text unreadable.",
+    "iOS 16 or older: colorEffect needs iOS 17."
+  ],
+  "accessibility": [
+    "The source has no accessibility labels and no Reduce Motion handling; add both before shipping.",
+    "The checkbox needs the toggle trait and its on/off value.",
+    "The dithered state lowers contrast; avoid it for content people must read."
+  ],
+  "related": [
+    "dot-creature-spinner",
+    "finger-warp-text"
+  ],
+  "requirements": {
+    "minIOS": "17.0",
+    "minIOSSource": "type-checked with swiftc at this deployment target and built with xcodebuild in the demo app (target 17.0) on 2026-12-24; run on the iOS 26.5 Simulator, not on iOS 17",
+    "projectTarget": "17.0",
+    "xcode": "26",
+    "frameworks": [
+      "SwiftUI",
+      "Metal"
+    ],
+    "packages": [],
+    "assets": [],
+    "apis": [
+      "colorEffect",
+      "ShaderLibrary",
+      "Canvas",
+      "TimelineView"
+    ]
+  },
+  "files": [
+    {
+      "path": "swift/DitherEffect.swift",
+      "role": "component",
+      "language": "swift",
+      "lines": 80
+    },
+    {
+      "path": "swift/Dither.metal",
+      "role": "shader",
+      "language": "metal",
+      "lines": 15
+    }
+  ],
+  "integration": {
+    "kind": "drop-in",
+    "extract": [
+      "DitherEffect",
+      "Dither.metal (ditherEffect)"
+    ],
+    "note": "Two files: DitherEffect.swift plus the shader Dither.metal (add both to the target). The source draws a grey cursorarrow that clicks the checkbox; the recording hides it. Remove it and bind the toggle to your state."
+  },
+  "preview": {
+    "video": "/ios/dither-toggle.mp4",
+    "poster": "/ios/dither-toggle.jpg",
+    "frame": "/ios/frame/iphone.png",
+    "width": 540,
+    "height": 1174,
+    "fps": 30,
+    "durationSeconds": 9.0,
+    "source": "Simulator recording (iPhone 17 Pro, iOS 26.5) of the SwiftAnimationsDemo app launched with -demo DitherEffect, its fake cursor arrow hidden; cut to a loop that ends with a 0.4 s crossfade"
+  },
+  "install": {
+    "paste": [
+      "Copy DitherEffect.swift and Dither.metal into your Xcode target.",
+      "Show DitherEffect() full screen; it fills the screen and sets its own background."
+    ],
+    "cli": {
+      "command": "npx tessera-ui add --swift dither-toggle",
+      "status": "coming"
+    }
+  },
+  "source": {
+    "repo": "SwiftAnimationsDemo",
+    "path": "App/Animations/DitherEffect.swift",
+    "license": "Owner's own code (license to confirm; recommended MIT like motion-lab)"
+  }
+}
