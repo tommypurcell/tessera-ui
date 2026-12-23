@@ -10,7 +10,7 @@ How to use this file:
 4. Read Accessibility and apply it; the original demos do not handle Reduce Motion.
 
 Index: https://www.tessera-ui.com/registry/ios.json · Web components: https://www.tessera-ui.com/llms.txt
-Pieces: 8 (8 free)
+Pieces: 37 (37 free)
 
 ## Parallax carousel (`parallax-carousel`)
 
@@ -285,3 +285,961 @@ Install (paste):
 2. Delete the @main App struct from the pasted file if your project already has one.
 3. Use Dock in your view, and drive it from a gesture instead of the scripted timeline (see the integration note).
 CLI (coming): `npx tessera-ui add --swift dock-magnify`
+
+## Auto snap carousel (`auto-snap-carousel`)
+
+A paging carousel that snaps each slide to its leading edge and advances by itself, shown under a code card of the snap rules. SwiftUI remake of a popular web/X animation post.
+
+- Type: Component · Tier: free · Min iOS: 17.0 (project target 17.0) · Packages: none
+- Frameworks: SwiftUI · Key APIs: scrollTargetBehavior, scrollPosition(id:), Task
+- Assets you must supply: Image set "surf"; Image set "ski"; Image set "climb"; Image set "dance"; Image set "run"
+- Page: https://www.tessera-ui.com/ios/auto-snap-carousel · Manifest: https://www.tessera-ui.com/registry/ios/auto-snap-carousel.json
+
+Use when:
+- A simple auto-advancing banner or onboarding pager with native snapping.
+- Learning scrollTargetBehavior(.viewAligned) with scrollPosition(id:) on iOS 17.
+
+Avoid when:
+- Content people need time to read: it advances on a fixed timer.
+- You need the code card: it is decoration from the original post.
+
+Accessibility:
+- The source has no accessibility labels and no Reduce Motion handling; add both before shipping.
+- Pause autoplay while VoiceOver is running and give each slide a label.
+- Stop auto-advancing when Reduce Motion is on.
+
+Files:
+- ImageCarousel.swift (component, 69 lines): https://www.tessera-ui.com/registry/ios/auto-snap-carousel/ImageCarousel.swift
+
+Integration: One file. Needs image sets surf, ski, climb, dance, run (transparent athlete cut-outs; not included). Keep: the carousel ScrollView; the advance Task.
+
+Install (paste):
+1. Copy ImageCarousel.swift into your Xcode target.
+2. Add image sets named surf, ski, climb, dance, run to your asset catalog (not included; use your own images).
+3. Show ImageCarousel() full screen; it fills the screen and sets its own background.
+CLI (coming): `npx tessera-ui add --swift auto-snap-carousel`
+
+## Directional overlay grid (`directional-overlay-grid`)
+
+A photo grid where a dark caption overlay slides in from the edge your finger enters and leaves through the edge it exits. SwiftUI remake of a popular web/X animation post.
+
+- Type: Component · Tier: free · Min iOS: 17.0 (project target 17.0) · Packages: none
+- Frameworks: SwiftUI · Key APIs: DragGesture, Task, GeometryReader
+- Assets you must supply: Image set "photo_autumn"; Image set "photo_bridge"; Image set "photo_city"; Image set "photo_desert"; Image set "photo_fog"; Image set "photo_forest"; Image set "photo_lighthouse"; Image set "photo_moss"; Image set "photo_mountain"; Image set "photo_ocean"; Image set "photo_strawberry"
+- Page: https://www.tessera-ui.com/ios/directional-overlay-grid · Manifest: https://www.tessera-ui.com/registry/ios/directional-overlay-grid.json
+
+Use when:
+- A gallery where dragging across tiles should preview captions with a sense of direction.
+- Learning edge detection: the nearest edge of each tile decides where the overlay comes from.
+
+Avoid when:
+- Tap-only galleries: on a phone the effect needs a drag across tiles to read.
+- The autoplay pointer path (a Task) runs until you remove it.
+
+Accessibility:
+- The source has no accessibility labels and no Reduce Motion handling; add both before shipping.
+- Expose each tile's caption as its accessibility label so VoiceOver users get the text without dragging.
+- Fade the overlay instead of sliding it when Reduce Motion is on.
+
+Files:
+- DirectionalHover.swift (component, 118 lines): https://www.tessera-ui.com/registry/ios/directional-overlay-grid/DirectionalHover.swift
+
+Integration: One file. Needs 11 photo image sets (photo_autumn ... photo_strawberry) in your asset catalog; images are not included. The source draws a fake cursorarrow pointer for its autoplay; the recording hides it. Remove the pointer and the autoplay Task for real use. Keep: DirectionalHover; the nearest-edge helper.
+
+Install (paste):
+1. Copy DirectionalHover.swift into your Xcode target.
+2. Add image sets named photo_autumn, photo_bridge, photo_city, photo_desert, photo_fog, photo_forest, photo_lighthouse, photo_moss, photo_mountain, photo_ocean, photo_strawberry to your asset catalog (not included; use your own images).
+3. Show DirectionalHover() full screen; it fills the screen and sets its own background.
+CLI (coming): `npx tessera-ui add --swift directional-overlay-grid`
+
+## Dither toggle (`dither-toggle`)
+
+A glowing black-hole disk that switches to a grey Bayer-dot dither when a checkbox is ticked, and back, via a Metal color shader. SwiftUI remake of a popular web/X animation post.
+
+- Type: Animation · Tier: free · Min iOS: 17.0 (project target 17.0) · Packages: none
+- Frameworks: SwiftUI, Metal · Key APIs: colorEffect, ShaderLibrary, Canvas, TimelineView
+- Assets you must supply: none
+- Page: https://www.tessera-ui.com/ios/dither-toggle · Manifest: https://www.tessera-ui.com/registry/ios/dither-toggle.json
+
+Use when:
+- A retro or print-style filter you can toggle on any SwiftUI view.
+- A small, readable example of a Metal colorEffect wired to SwiftUI.
+
+Avoid when:
+- Text-heavy views: the dither makes small text unreadable.
+- iOS 16 or older: colorEffect needs iOS 17.
+
+Accessibility:
+- The source has no accessibility labels and no Reduce Motion handling; add both before shipping.
+- The checkbox needs the toggle trait and its on/off value.
+- The dithered state lowers contrast; avoid it for content people must read.
+
+Files:
+- DitherEffect.swift (component, 80 lines): https://www.tessera-ui.com/registry/ios/dither-toggle/DitherEffect.swift
+- Dither.metal (shader, 15 lines): https://www.tessera-ui.com/registry/ios/dither-toggle/Dither.metal
+
+Integration: Two files: DitherEffect.swift plus the shader Dither.metal (add both to the target). The source draws a grey cursorarrow that clicks the checkbox; the recording hides it. Remove it and bind the toggle to your state. Keep: DitherEffect; Dither.metal (ditherEffect).
+
+Install (paste):
+1. Copy DitherEffect.swift and Dither.metal into your Xcode target.
+2. Show DitherEffect() full screen; it fills the screen and sets its own background.
+CLI (coming): `npx tessera-ui add --swift dither-toggle`
+
+## Dot creature spinner (`dot-creature-spinner`)
+
+A game-style loading spinner: a grid of dots where a pixel creature morphs between a butterfly, dust, a capsule and a moth, all in a Metal shader. SwiftUI remake of a popular web/X animation post.
+
+- Type: Animation · Tier: free · Min iOS: 17.0 (project target 17.0) · Packages: none
+- Frameworks: SwiftUI, Metal · Key APIs: colorEffect, ShaderLibrary, TimelineView
+- Assets you must supply: none
+- Page: https://www.tessera-ui.com/ios/dot-creature-spinner · Manifest: https://www.tessera-ui.com/registry/ios/dot-creature-spinner.json
+
+Use when:
+- A loading screen with personality for a game or creative app.
+- Learning a time-driven colorEffect shader that draws shapes from distance functions.
+
+Avoid when:
+- Short waits in productivity apps: it is a full-screen statement.
+- iOS 16 or older: colorEffect needs iOS 17.
+
+Accessibility:
+- The source has no accessibility labels and no Reduce Motion handling; add both before shipping.
+- Label it "Loading" and mark it as updating.
+- Show a static frame when Reduce Motion is on.
+
+Files:
+- ShaderSpinner.swift (component, 42 lines): https://www.tessera-ui.com/registry/ios/dot-creature-spinner/ShaderSpinner.swift
+- ShaderSpinner.metal (shader, 114 lines): https://www.tessera-ui.com/registry/ios/dot-creature-spinner/ShaderSpinner.metal
+- Reel.swift (demo, 107 lines): https://www.tessera-ui.com/registry/ios/dot-creature-spinner/Reel.swift
+
+Integration: ShaderSpinner.swift plus the shader ShaderSpinner.metal, and Reel.swift (included) only for Reel.slow. Keep: ShaderSpinner; ShaderSpinner.metal (shaderSpinner).
+
+Install (paste):
+1. Copy ShaderSpinner.swift, ShaderSpinner.metal and Reel.swift into your Xcode target.
+2. Show ShaderSpinner() full screen; it fills the screen and sets its own background.
+CLI (coming): `npx tessera-ui add --swift dot-creature-spinner`
+
+## Easing speed graphs (`easing-speed-graphs`)
+
+A grid of speed graphs, one per easing curve, each with a playhead sweeping the graph and a dot sliding along the top using that easing. SwiftUI remake of a popular web/X animation post.
+
+- Type: Animation · Tier: free · Min iOS: 17.0 (project target 17.0) · Packages: none
+- Frameworks: SwiftUI · Key APIs: KeyframeAnimator, Canvas, GeometryReader
+- Assets you must supply: none
+- Page: https://www.tessera-ui.com/ios/easing-speed-graphs · Manifest: https://www.tessera-ui.com/registry/ios/easing-speed-graphs.json
+
+Use when:
+- A motion-design reference screen or a settings preview for picking an easing.
+- Learning KeyframeAnimator alongside hand-written easing functions.
+
+Avoid when:
+- Product UI: it is a reference chart, not a component.
+- Small screens with many curves: labels get tight.
+
+Accessibility:
+- The source has no accessibility labels and no Reduce Motion handling; add both before shipping.
+- Label each graph with its easing name.
+- Show static curves without the playhead when Reduce Motion is on.
+
+Files:
+- Keyframes.swift (component, 100 lines): https://www.tessera-ui.com/registry/ios/easing-speed-graphs/Keyframes.swift
+
+Integration: One file, no helpers. Add or remove entries in the easing list to change the grid. Keep: the Easing list; the speed-graph Canvas.
+
+Install (paste):
+1. Copy Keyframes.swift into your Xcode target.
+2. Show Keyframes() full screen; it fills the screen and sets its own background.
+CLI (coming): `npx tessera-ui add --swift easing-speed-graphs`
+
+## Fading side panels (`fading-side-panels`)
+
+A docs window whose side panels fade out instead of popping as it narrows, then return as it widens; drag its edge handle to resize. SwiftUI remake of a popular web/X animation post.
+
+- Type: Component · Tier: free · Min iOS: 17.0 (project target 17.0) · Packages: none
+- Frameworks: SwiftUI · Key APIs: Task, DragGesture, opacity transitions
+- Assets you must supply: Image set "photo_desert"
+- Page: https://www.tessera-ui.com/ios/fading-side-panels · Manifest: https://www.tessera-ui.com/registry/ios/fading-side-panels.json
+
+Use when:
+- Adaptive layouts (iPad split views, resizable windows) where columns should fade rather than jump.
+- Learning width thresholds per panel with opacity transitions.
+
+Avoid when:
+- Fixed-width iPhone screens: there is no window resizing there, so the effect only shows in a resizable container.
+- The autoplay width loop (a Task) must be removed for real use.
+
+Accessibility:
+- The source has no accessibility labels and no Reduce Motion handling; add both before shipping.
+- Hidden panels should also leave the accessibility tree, not just go transparent.
+- Switch panels instantly when Reduce Motion is on.
+
+Files:
+- HiddenPanels.swift (component, 123 lines): https://www.tessera-ui.com/registry/ios/fading-side-panels/HiddenPanels.swift
+
+Integration: One file. Needs an image set named photo_desert for the backdrop (not included). DocsWindow(width:) is the reusable part. Keep: DocsWindow.
+
+Install (paste):
+1. Copy HiddenPanels.swift into your Xcode target.
+2. Add image sets named photo_desert to your asset catalog (not included; use your own images).
+3. Show HiddenPanels() full screen; it fills the screen and sets its own background.
+CLI (coming): `npx tessera-ui add --swift fading-side-panels`
+
+## Finger warp text (`finger-warp-text`)
+
+Rows of bold text that bend and smear with colour fringes under your finger, following drag velocity, using a Metal layer effect. SwiftUI remake of a popular web/X animation post.
+
+- Type: Animation · Tier: free · Min iOS: 17.0 (project target 17.0) · Packages: none
+- Frameworks: SwiftUI, Metal · Key APIs: layerEffect, ShaderLibrary, TimelineView, DragGesture
+- Assets you must supply: none
+- Page: https://www.tessera-ui.com/ios/finger-warp-text · Manifest: https://www.tessera-ui.com/registry/ios/finger-warp-text.json
+
+Use when:
+- A tactile hero or splash where touching the screen should feel physical.
+- Learning layerEffect: the shader samples the layer around the finger, offset by velocity.
+
+Avoid when:
+- Reading content: the warp is purely expressive.
+- iOS 16 or older: layerEffect needs iOS 17.
+
+Accessibility:
+- The source has no accessibility labels and no Reduce Motion handling; add both before shipping.
+- Expose the underlying text as a plain label; the warp is visual only.
+- Disable the warp when Reduce Motion is on.
+
+Files:
+- FingerWarp.swift (component, 76 lines): https://www.tessera-ui.com/registry/ios/finger-warp-text/FingerWarp.swift
+- FingerWarp.metal (shader, 16 lines): https://www.tessera-ui.com/registry/ios/finger-warp-text/FingerWarp.metal
+- Reel.swift (demo, 107 lines): https://www.tessera-ui.com/registry/ios/finger-warp-text/Reel.swift
+
+Integration: FingerWarp.swift plus the shader FingerWarp.metal, and Reel.swift (included) for the idle figure-8 and its FingerDot. The recording hides the finger dot; touch takes over from the autoplay. Keep: FingerWarp; FingerWarp.metal (fingerWarp).
+
+Install (paste):
+1. Copy FingerWarp.swift, FingerWarp.metal and Reel.swift into your Xcode target.
+2. Show FingerWarp() full screen; it fills the screen and sets its own background.
+CLI (coming): `npx tessera-ui add --swift finger-warp-text`
+
+## Focus snap cards (`focus-snap-cards`)
+
+Dark snapping cards where the centred card grows, gains colour and shows its word while the others shrink, grey out and dim. SwiftUI remake of a popular web/X animation post.
+
+- Type: Component · Tier: free · Min iOS: 17.0 (project target 17.0) · Packages: none
+- Frameworks: SwiftUI · Key APIs: scrollTransition, visualEffect, scrollTargetBehavior, TimelineView
+- Assets you must supply: Image set "photo_bridge"; Image set "photo_city"; Image set "photo_fog"; Image set "photo_forest"; Image set "photo_lighthouse"; Image set "photo_mountain"; Image set "photo_ocean"; Image set "photo_strawberry"
+- Page: https://www.tessera-ui.com/ios/focus-snap-cards · Manifest: https://www.tessera-ui.com/registry/ios/focus-snap-cards.json
+
+Use when:
+- A horizontal picker or category strip where the focused item should stand out.
+- Learning scrollTransition and visualEffect for per-card progress.
+
+Avoid when:
+- Long text on cards: only the centred card shows its label.
+- Light themes: the colours are tuned for black.
+
+Accessibility:
+- The source has no accessibility labels and no Reduce Motion handling; add both before shipping.
+- Every card needs a label, not only the centred one.
+- Skip the scale and colour change when Reduce Motion is on.
+
+Files:
+- InlineScrollCards.swift (component, 91 lines): https://www.tessera-ui.com/registry/ios/focus-snap-cards/InlineScrollCards.swift
+- Reel.swift (demo, 107 lines): https://www.tessera-ui.com/registry/ios/focus-snap-cards/Reel.swift
+
+Integration: Needs Reel.swift (included) and 8 photo image sets (not included). Launch with -reel 1 to make it flick itself (that is how it was recorded, finger dot hidden); otherwise it is a normal scroll view. Keep: the card strip; card styling by phase.
+
+Install (paste):
+1. Copy InlineScrollCards.swift and Reel.swift into your Xcode target.
+2. Add image sets named photo_bridge, photo_city, photo_fog, photo_forest, photo_lighthouse, photo_mountain, photo_ocean, photo_strawberry to your asset catalog (not included; use your own images).
+3. Show InlineScrollCards() full screen; it fills the screen and sets its own background.
+CLI (coming): `npx tessera-ui add --swift focus-snap-cards`
+
+## Glass drop (`glass-drop`)
+
+A glossy water-drop blob built only from rounded shapes, inner shadows and highlights; it floats, squishes gently and can be dragged around. SwiftUI remake of a popular web/X animation post.
+
+- Type: Animation · Tier: free · Min iOS: 17.0 (project target 17.0) · Packages: none
+- Frameworks: SwiftUI · Key APIs: Canvas, TimelineView, DragGesture, blur
+- Assets you must supply: none
+- Page: https://www.tessera-ui.com/ios/glass-drop · Manifest: https://www.tessera-ui.com/registry/ios/glass-drop.json
+
+Use when:
+- A playful hero object or loading state on a light background.
+- Learning how far layered shadows and blurs go to fake depth without images or shaders.
+
+Avoid when:
+- Dark backgrounds: the highlights and shadows are tuned for light grey.
+- Dense UI: it is a decorative centerpiece.
+
+Accessibility:
+- The source has no accessibility labels and no Reduce Motion handling; add both before shipping.
+- Hide it from VoiceOver (decorative).
+- Stop the float and squish when Reduce Motion is on.
+
+Files:
+- CSSDrop.swift (component, 83 lines): https://www.tessera-ui.com/registry/ios/glass-drop/CSSDrop.swift
+
+Integration: One file, no helpers. Drag pushes the drop; it floats back on its own. Keep: CSSDrop.
+
+Install (paste):
+1. Copy CSSDrop.swift into your Xcode target.
+2. Show CSSDrop() full screen; it fills the screen and sets its own background.
+CLI (coming): `npx tessera-ui add --swift glass-drop`
+
+## Glitch scramble button (`glitch-scramble-button`)
+
+A button whose letters flip through underscores and random symbols, staggered left to right, while a grey box fades in behind it. SwiftUI remake of a popular web/X animation post.
+
+- Type: Component · Tier: free · Min iOS: 17.0 (project target 17.0) · Packages: none
+- Frameworks: SwiftUI · Key APIs: Canvas, TimelineView, DragGesture
+- Assets you must supply: none
+- Page: https://www.tessera-ui.com/ios/glitch-scramble-button · Manifest: https://www.tessera-ui.com/registry/ios/glitch-scramble-button.json
+
+Use when:
+- A techy or developer-themed call to action that rewards a press.
+- Learning per-letter staggered text effects drawn in Canvas.
+
+Avoid when:
+- Labels people must read quickly: the label is unreadable while it scrambles.
+- Formal or calm interfaces.
+
+Accessibility:
+- The source has no accessibility labels and no Reduce Motion handling; add both before shipping.
+- Keep the real title as the accessibility label; VoiceOver should never read the symbols.
+- Skip the scramble when Reduce Motion is on.
+
+Files:
+- GlitchButton.swift (component, 86 lines): https://www.tessera-ui.com/registry/ios/glitch-scramble-button/GlitchButton.swift
+- Reel.swift (demo, 107 lines): https://www.tessera-ui.com/registry/ios/glitch-scramble-button/Reel.swift
+
+Integration: Needs Reel.swift (included) for the autoplay tap loop and its FingerDot; the recording hides the dot. Press-and-hold works by touch. Keep: GlitchButton.
+
+Install (paste):
+1. Copy GlitchButton.swift and Reel.swift into your Xcode target.
+2. Show GlitchButton() full screen; it fills the screen and sets its own background.
+CLI (coming): `npx tessera-ui add --swift glitch-scramble-button`
+
+## Glitch text (`glitch-text`)
+
+Text that glitches in short bursts with a red and cyan channel split and a sliced band jumping sideways. SwiftUI remake of a popular web/X animation post.
+
+- Type: Animation · Tier: free · Min iOS: 17.0 (project target 17.0) · Packages: none
+- Frameworks: SwiftUI · Key APIs: TimelineView, mask, GeometryReader
+- Assets you must supply: none
+- Page: https://www.tessera-ui.com/ios/glitch-text · Manifest: https://www.tessera-ui.com/registry/ios/glitch-text.json
+
+Use when:
+- A bold title, splash or error state with a digital, broken-signal feel.
+- Learning masks and offset copies to fake channel splitting.
+
+Avoid when:
+- Body text or anything people must read during the burst.
+- Calm or formal interfaces.
+
+Accessibility:
+- The source has no accessibility labels and no Reduce Motion handling; add both before shipping.
+- VoiceOver reads the text once; hide the duplicate glitch layers.
+- Turn the bursts off when Reduce Motion is on (flashing content).
+
+Files:
+- GlitchText.swift (component, 70 lines): https://www.tessera-ui.com/registry/ios/glitch-text/GlitchText.swift
+
+Integration: One file, no helpers. GlitchText(text:) sizes to its text; place it on a dark background. Keep: GlitchText(text:).
+
+Install (paste):
+1. Copy GlitchText.swift into your Xcode target.
+2. Show GlitchText(text: "GLITCH") on a dark background.
+CLI (coming): `npx tessera-ui add --swift glitch-text`
+
+## Gooey tab pull (`gooey-tab-pull`)
+
+A tab you pull off its bar like goo: a thick neck stretches, thins and tears, then the tab springs back with a wobble or swaps places. SwiftUI remake of a popular web/X animation post.
+
+- Type: Animation · Tier: free · Min iOS: 17.0 (project target 17.0) · Packages: none
+- Frameworks: SwiftUI · Key APIs: TimelineView, DragGesture, Shape
+- Assets you must supply: none
+- Page: https://www.tessera-ui.com/ios/gooey-tab-pull · Manifest: https://www.tessera-ui.com/registry/ios/gooey-tab-pull.json
+
+Use when:
+- Reorderable tabs or chips where dragging should feel elastic.
+- Learning a custom Shape (an hourglass neck) driven by a damped spring.
+
+Avoid when:
+- Standard tab bars: the effect suits drag-to-reorder, not plain switching.
+- Busy screens: the stretch is large and draws the eye.
+
+Accessibility:
+- The source has no accessibility labels and no Reduce Motion handling; add both before shipping.
+- Offer reorder through accessibility actions (move left/right), not only by dragging.
+- Snap tabs into place without the wobble when Reduce Motion is on.
+
+Files:
+- GooeyTabs.swift (component, 177 lines): https://www.tessera-ui.com/registry/ios/gooey-tab-pull/GooeyTabs.swift
+- Reel.swift (demo, 107 lines): https://www.tessera-ui.com/registry/ios/gooey-tab-pull/Reel.swift
+
+Integration: Needs Reel.swift (included) for the scripted pull and FingerDot; the recording hides the dot. Touch and drag takes over. Keep: GooeyTabs; the neck Shape and damped spring.
+
+Install (paste):
+1. Copy GooeyTabs.swift and Reel.swift into your Xcode target.
+2. Show GooeyTabs() full screen; it fills the screen and sets its own background.
+CLI (coming): `npx tessera-ui add --swift gooey-tab-pull`
+
+## Gradient borders (`gradient-borders`)
+
+Four rotating gradient-border styles cycling every few seconds: a soft button, a dark window, striped outline text and an icon pill. SwiftUI remake of a popular web/X animation post.
+
+- Type: Animation · Tier: free · Min iOS: 17.0 (project target 17.0) · Packages: none
+- Frameworks: SwiftUI · Key APIs: AngularGradient, mask, TimelineView
+- Assets you must supply: none
+- Page: https://www.tessera-ui.com/ios/gradient-borders · Manifest: https://www.tessera-ui.com/registry/ios/gradient-borders.json
+
+Use when:
+- A highlighted button, card or badge that needs a moving gradient outline.
+- A pattern sheet: four ways to mask an AngularGradient into a border.
+
+Avoid when:
+- Many bordered elements on one screen: constant motion competes for attention.
+- You want one component: this is four scenes on a timer.
+
+Accessibility:
+- The source has no accessibility labels and no Reduce Motion handling; add both before shipping.
+- The borders are decorative; keep the text contrast of each control on its own.
+- Hold the gradient still when Reduce Motion is on.
+
+Files:
+- GradientBorder.swift (component, 104 lines): https://www.tessera-ui.com/registry/ios/gradient-borders/GradientBorder.swift
+
+Integration: One file, no helpers. GradientBorder cycles the four scenes; pick the scene you need. The button scene draws a grey cursorarrow; the recording hides it, delete it in your copy. Keep: ButtonScene; WindowScene; TextScene; PillScene.
+
+Install (paste):
+1. Copy GradientBorder.swift into your Xcode target.
+2. Show GradientBorder() full screen; it fills the screen and sets its own background.
+CLI (coming): `npx tessera-ui add --swift gradient-borders`
+
+## Gyro photo cards (`gyro-photo-cards`)
+
+Photo cards whose layers (photo, title, sheen) shift at different depths as the phone tilts, read from CoreMotion, paging between three places. SwiftUI remake of a popular web/X animation post.
+
+- Type: Animation · Tier: free · Min iOS: 17.0 (project target 17.0) · Packages: none
+- Frameworks: SwiftUI, CoreMotion · Key APIs: CMMotionManager, TimelineView, DragGesture
+- Assets you must supply: Image set "photo_mountain"; Image set "photo_lighthouse"; Image set "photo_desert"
+- Page: https://www.tessera-ui.com/ios/gyro-photo-cards · Manifest: https://www.tessera-ui.com/registry/ios/gyro-photo-cards.json
+
+Use when:
+- A travel or collection screen where real device tilt should add depth to photo cards.
+- Learning CoreMotion with a fallback: real motion first, then drag, then a scripted idle tilt.
+
+Avoid when:
+- You want illustrated depth layers: see tilt-parallax-card for a layered-art version.
+- Motion-sensitive audiences unless Reduce Motion is honoured.
+
+Accessibility:
+- The source has no accessibility labels and no Reduce Motion handling; add both before shipping.
+- Label each card with its place name.
+- Stop reading device motion when Reduce Motion is on.
+
+Files:
+- TiltParallax.swift (component, 124 lines): https://www.tessera-ui.com/registry/ios/gyro-photo-cards/TiltParallax.swift
+- Reel.swift (demo, 107 lines): https://www.tessera-ui.com/registry/ios/gyro-photo-cards/Reel.swift
+
+Integration: Needs Reel.swift (included) for the page stepping and 3 photo image sets (not included). On the Simulator there is no motion data, so the recording shows the scripted idle tilt; on a device it follows the gyro. Keep: the card view; TiltMotion (CoreMotion wrapper).
+
+Install (paste):
+1. Copy TiltParallax.swift and Reel.swift into your Xcode target.
+2. Add image sets named photo_mountain, photo_lighthouse, photo_desert to your asset catalog (not included; use your own images).
+3. Show TiltParallax() full screen; it fills the screen and sets its own background.
+CLI (coming): `npx tessera-ui add --swift gyro-photo-cards`
+
+## Keycap keyboard (`keycap-keyboard`)
+
+A soft pastel keyboard whose keys sink when pressed; an autoplay loop types words and any key can be tapped. SwiftUI remake of a popular web/X animation post.
+
+- Type: Component · Tier: free · Min iOS: 17.0 (project target 17.0) · Packages: none
+- Frameworks: SwiftUI · Key APIs: Task, onTapGesture, GeometryReader
+- Assets you must supply: none
+- Page: https://www.tessera-ui.com/ios/keycap-keyboard · Manifest: https://www.tessera-ui.com/registry/ios/keycap-keyboard.json
+
+Use when:
+- An onboarding or marketing screen that shows typing, or a playful custom key pad.
+- A reference for press-down key styling with stacked shadows.
+
+Avoid when:
+- Real text input: it is not a system keyboard and has no input handling beyond the press animation.
+- The autoplay typing loop (a Task) must be removed for real use.
+
+Accessibility:
+- The source has no accessibility labels and no Reduce Motion handling; add both before shipping.
+- Each key needs a label and the button trait.
+- Skip the sink animation when Reduce Motion is on.
+
+Files:
+- CSSKeyboard.swift (component, 90 lines): https://www.tessera-ui.com/registry/ios/keycap-keyboard/CSSKeyboard.swift
+
+Integration: One file, no helpers. The .task loop types demo words; delete it and call press(_:) from your own input. Keep: CSSKeyboard (key rows and the press state).
+
+Install (paste):
+1. Copy CSSKeyboard.swift into your Xcode target.
+2. Show CSSKeyboard() full screen; it fills the screen and sets its own background.
+CLI (coming): `npx tessera-ui add --swift keycap-keyboard`
+
+## Magnetic bento (`magnetic-bento`)
+
+A bento grid where a tinted highlight glides between cards and leans toward your finger as it moves across them. SwiftUI remake of a popular web/X animation post.
+
+- Type: Component · Tier: free · Min iOS: 17.0 (project target 17.0) · Packages: none
+- Frameworks: SwiftUI · Key APIs: Canvas, TimelineView, DragGesture
+- Assets you must supply: none
+- Page: https://www.tessera-ui.com/ios/magnetic-bento · Manifest: https://www.tessera-ui.com/registry/ios/magnetic-bento.json
+
+Use when:
+- A feature grid or dashboard where the focused tile should be tracked by one shared highlight.
+- Learning a single animated highlight that follows hit-tested tiles.
+
+Avoid when:
+- Tap-only grids: the effect reads best while dragging.
+- Many small tiles: the gliding highlight gets busy.
+
+Accessibility:
+- The source has no accessibility labels and no Reduce Motion handling; add both before shipping.
+- Each tile needs a label; move the highlight on VoiceOver focus too.
+- Jump the highlight instead of gliding when Reduce Motion is on.
+
+Files:
+- MagneticBento.swift (component, 167 lines): https://www.tessera-ui.com/registry/ios/magnetic-bento/MagneticBento.swift
+- Reel.swift (demo, 107 lines): https://www.tessera-ui.com/registry/ios/magnetic-bento/Reel.swift
+
+Integration: Needs Reel.swift (included) for the autoplay tour and FingerDot; the recording hides the dot. Touch and drag takes over. Keep: MagneticBento; the tile content view.
+
+Install (paste):
+1. Copy MagneticBento.swift and Reel.swift into your Xcode target.
+2. Show MagneticBento() full screen; it fills the screen and sets its own background.
+CLI (coming): `npx tessera-ui add --swift magnetic-bento`
+
+## Morphing navbar (`morphing-navbar`)
+
+A sticky top bar that morphs from a flat full-width bar into a floating frosted pill as soon as the page scrolls. SwiftUI remake of a popular web/X animation post.
+
+- Type: Component · Tier: free · Min iOS: 17.0 (project target 17.0) · Packages: none
+- Frameworks: SwiftUI · Key APIs: onGeometryChange, ScrollView, material
+- Assets you must supply: Image set "photo_forest"
+- Page: https://www.tessera-ui.com/ios/morphing-navbar · Manifest: https://www.tessera-ui.com/registry/ios/morphing-navbar.json
+
+Use when:
+- A landing or content page whose header should shrink into a floating pill on scroll.
+- Learning onGeometryChange to read scroll offset and interpolate a bar's shape.
+
+Avoid when:
+- Screens that already use a NavigationStack bar: this replaces it with a custom one.
+- Very short pages that never scroll.
+
+Accessibility:
+- The source has no accessibility labels and no Reduce Motion handling; add both before shipping.
+- Mark the bar as a header and label its buttons.
+- Switch bar styles without the morph when Reduce Motion is on.
+
+Files:
+- MorphingNavbar.swift (component, 117 lines): https://www.tessera-ui.com/registry/ios/morphing-navbar/MorphingNavbar.swift
+
+Integration: One file. Needs an image set named photo_forest (backdrop; not included). Bar(p:) takes 0 (top) ... 1 (stuck). Keep: Bar(p:); the scroll offset reading.
+
+Install (paste):
+1. Copy MorphingNavbar.swift into your Xcode target.
+2. Add image sets named photo_forest to your asset catalog (not included; use your own images).
+3. Show MorphingNavbar() full screen; it fills the screen and sets its own background.
+CLI (coming): `npx tessera-ui add --swift morphing-navbar`
+
+## Now-playing expand (`now-playing-expand`)
+
+A mini player that springs open into a full now-playing screen (artwork, scrubber, transport, volume) and back, with the artwork shrinking on pause. SwiftUI remake of a popular web/X animation post.
+
+- Type: Screen · Tier: free · Min iOS: 17.0 (project target 17.0) · Packages: none
+- Frameworks: SwiftUI · Key APIs: matchedGeometryEffect, contentTransition, symbolEffect, Timer.publish
+- Assets you must supply: Image set "dance"
+- Page: https://www.tessera-ui.com/ios/now-playing-expand · Manifest: https://www.tessera-ui.com/registry/ios/now-playing-expand.json
+
+Use when:
+- A music or podcast app that needs the mini-player to full-player expansion with shared artwork.
+- Learning matchedGeometryEffect: artwork, title and controls fly between two layouts under one Namespace.
+
+Avoid when:
+- You need real playback: the times, track and controls are placeholders with no AVPlayer wiring.
+- The idle loop (Timer every 2 s: pause, play, collapse, expand) must be removed for real use.
+
+Accessibility:
+- The source has no accessibility labels and no Reduce Motion handling; add both before shipping.
+- Give play/pause, skip and the scrubber proper labels and an adjustable action for the scrubber.
+- With Reduce Motion on, cross-fade between mini and full player instead of the shared-geometry flight.
+
+Files:
+- AppleMusicPlayer.swift (component, 151 lines): https://www.tessera-ui.com/registry/ios/now-playing-expand/AppleMusicPlayer.swift
+
+Integration: One file. Needs an image set named "dance" (a transparent cut-out used as artwork); the image is not included, add your own with that name. Delete the two Timer publishers and the onReceive idle loop to drive it from real playback state; tap toggles expanded. Keep: AppleMusicPlayer (mini and full layouts); the matchedGeometryEffect ids.
+
+Install (paste):
+1. Copy AppleMusicPlayer.swift into your Xcode target.
+2. Add image sets named dance to your asset catalog (not included; use your own images).
+3. Show AppleMusicPlayer() full screen; it fills the screen and sets its own background.
+CLI (coming): `npx tessera-ui add --swift now-playing-expand`
+
+## One-shape morph flow (`one-shape-morph`)
+
+One black shape that never cuts: a button becomes a loader, music player, volume slider, toggle, tabs, chart card, command palette and toast in one loop. SwiftUI remake of a popular web/X animation post.
+
+- Type: App flow · Tier: free · Min iOS: 17.0 (project target 17.0) · Packages: none
+- Frameworks: SwiftUI · Key APIs: Task, spring animations, contentTransition, GeometryReader
+- Assets you must supply: none
+- Page: https://www.tessera-ui.com/ios/one-shape-morph · Manifest: https://www.tessera-ui.com/registry/ios/one-shape-morph.json
+
+Use when:
+- A showcase or onboarding reel that demonstrates fluid, continuous UI.
+- Learning to interpolate one container's size and corners between unrelated contents.
+
+Avoid when:
+- Shipping as a control: it is a scripted showreel (about 14 s) driven by a Task.
+- You need each control to work: they are visual states.
+
+Accessibility:
+- The source has no accessibility labels and no Reduce Motion handling; add both before shipping.
+- As a showreel, hide it from VoiceOver or describe it in one label.
+- Do not autoplay it when Reduce Motion is on.
+
+Files:
+- OpusMotion.swift (component, 323 lines): https://www.tessera-ui.com/registry/ios/one-shape-morph/OpusMotion.swift
+- Reel.swift (demo, 107 lines): https://www.tessera-ui.com/registry/ios/one-shape-morph/Reel.swift
+
+Integration: Needs Reel.swift (included) for Animation.reel and FingerDot; the recording hides the dot. The autoplay Task scripts every stage. Keep: the morphing container; the stage list.
+
+Install (paste):
+1. Copy OpusMotion.swift and Reel.swift into your Xcode target.
+2. Show OpusMotion() full screen; it fills the screen and sets its own background.
+CLI (coming): `npx tessera-ui add --swift one-shape-morph`
+
+## Parallax photo strip (`parallax-photo-strip`)
+
+A dark strip of small portrait cards whose photos slide sideways inside each card as it crosses the screen. SwiftUI remake of a popular web/X animation post.
+
+- Type: Component · Tier: free · Min iOS: 17.0 (project target 17.0) · Packages: none
+- Frameworks: SwiftUI · Key APIs: scrollTransition, visualEffect, TimelineView
+- Assets you must supply: Image set "photo_autumn"; Image set "photo_bridge"; Image set "photo_city"; Image set "photo_desert"; Image set "photo_fog"; Image set "photo_forest"; Image set "photo_keyboard"; Image set "photo_lighthouse"; Image set "photo_moss"; Image set "photo_mountain"; Image set "photo_ocean"; Image set "photo_strawberry"
+- Page: https://www.tessera-ui.com/ios/parallax-photo-strip · Manifest: https://www.tessera-ui.com/registry/ios/parallax-photo-strip.json
+
+Use when:
+- A horizontal gallery strip that should feel deep with a single effect.
+- Learning parallax inside a clipped card with scrollTransition.
+
+Avoid when:
+- Large hero carousels: see parallax-carousel for a full-screen version.
+- Images that must show fully: they are cropped to move.
+
+Accessibility:
+- The source has no accessibility labels and no Reduce Motion handling; add both before shipping.
+- Label each card.
+- Keep photos still when Reduce Motion is on.
+
+Files:
+- ParallaxCards.swift (component, 61 lines): https://www.tessera-ui.com/registry/ios/parallax-photo-strip/ParallaxCards.swift
+- Reel.swift (demo, 107 lines): https://www.tessera-ui.com/registry/ios/parallax-photo-strip/Reel.swift
+
+Integration: Needs Reel.swift (included) and 12 photo image sets (not included). Launch with -reel 1 to make it scroll itself (how it was recorded). Keep: the card strip.
+
+Install (paste):
+1. Copy ParallaxCards.swift and Reel.swift into your Xcode target.
+2. Add image sets named photo_autumn, photo_bridge, photo_city, photo_desert, photo_fog, photo_forest, photo_keyboard, photo_lighthouse, photo_moss, photo_mountain, photo_ocean, photo_strawberry to your asset catalog (not included; use your own images).
+3. Show ParallaxCards() full screen; it fills the screen and sets its own background.
+CLI (coming): `npx tessera-ui add --swift parallax-photo-strip`
+
+## Pop-out scroll cards (`pop-out-cards`)
+
+Scrolling cards where each athlete grows as their card reaches the middle and breaks out over the card's top edge. SwiftUI remake of a popular web/X animation post.
+
+- Type: Animation · Tier: free · Min iOS: 17.0 (project target 17.0) · Packages: none
+- Frameworks: SwiftUI · Key APIs: visualEffect, mask, ScrollView, TimelineView
+- Assets you must supply: Image set "pop_basketball"; Image set "pop_boxing"; Image set "pop_dance"; Image set "pop_run"; Image set "pop_tennis"; Image set "pop_volley"; Image set "venue_basketball"; Image set "venue_boxing"; Image set "venue_dance"; Image set "venue_run"; Image set "venue_tennis"; Image set "venue_volley"
+- Page: https://www.tessera-ui.com/ios/pop-out-cards · Manifest: https://www.tessera-ui.com/registry/ios/pop-out-cards.json
+
+Use when:
+- Sports, fitness or people-focused feeds that need a strong hero moment on scroll.
+- Learning to clip a subject by its card and then let the head break out with a mask.
+
+Avoid when:
+- Without cut-out subject images: the effect needs transparent PNGs plus backgrounds.
+- Long feeds: every card runs its own effect.
+
+Accessibility:
+- The source has no accessibility labels and no Reduce Motion handling; add both before shipping.
+- Label each card with the sport and athlete.
+- Keep subjects inside their cards when Reduce Motion is on.
+
+Files:
+- PopOutScroll.swift (component, 139 lines): https://www.tessera-ui.com/registry/ios/pop-out-cards/PopOutScroll.swift
+- Reel.swift (demo, 107 lines): https://www.tessera-ui.com/registry/ios/pop-out-cards/Reel.swift
+
+Integration: Needs Reel.swift (included) for self-scrolling and FingerDot (hidden in the recording), plus 12 image sets: 6 transparent athlete cut-outs (pop_*) and 6 backgrounds (venue_*), not included. Launch with -reel 1 to make it scroll itself. Keep: the card with its pop-out mask.
+
+Install (paste):
+1. Copy PopOutScroll.swift and Reel.swift into your Xcode target.
+2. Add image sets named pop_basketball, pop_boxing, pop_dance, pop_run, pop_tennis, pop_volley, venue_basketball, venue_boxing, venue_dance, venue_run, venue_tennis, venue_volley to your asset catalog (not included; use your own images).
+3. Show PopOutScroll() full screen; it fills the screen and sets its own background.
+CLI (coming): `npx tessera-ui add --swift pop-out-cards`
+
+## Ring light tree (`ring-light-tree`)
+
+A wireframe Christmas tree: stacked ellipse rings grow into a cone, a star pops on top, then red and green lights orbit each ring with a staggered delay. SwiftUI remake of a popular web/X animation post.
+
+- Type: Animation · Tier: free · Min iOS: 17.0 (project target 17.0) · Packages: none
+- Frameworks: SwiftUI · Key APIs: Canvas, TimelineView
+- Assets you must supply: none
+- Page: https://www.tessera-ui.com/ios/ring-light-tree · Manifest: https://www.tessera-ui.com/registry/ios/ring-light-tree.json
+
+Use when:
+- A seasonal splash, empty state or holiday promo screen.
+- A compact example of drawing a looping 3D-ish scene in Canvas from one clock.
+
+Avoid when:
+- Anywhere outside a holiday context.
+- Battery-sensitive screens: the TimelineView redraws the Canvas every frame.
+
+Accessibility:
+- The source has no accessibility labels and no Reduce Motion handling; add both before shipping.
+- Mark the tree as decorative (accessibilityHidden) or give it a single label.
+- Show a static finished tree when Reduce Motion is on.
+
+Files:
+- ChristmasTree.swift (component, 65 lines): https://www.tessera-ui.com/registry/ios/ring-light-tree/ChristmasTree.swift
+- Reel.swift (demo, 107 lines): https://www.tessera-ui.com/registry/ios/ring-light-tree/Reel.swift
+
+Integration: Needs Reel.swift (included) only for Reel.slow, the recording speed switch; replace Reel.slow with 1 to drop it. Keep: ChristmasTree.
+
+Install (paste):
+1. Copy ChristmasTree.swift and Reel.swift into your Xcode target.
+2. Show ChristmasTree() full screen; it fills the screen and sets its own background.
+CLI (coming): `npx tessera-ui add --swift ring-light-tree`
+
+## Scroll reveal grid (`scroll-reveal-grid`)
+
+A staggered two-column photo grid under a big title where every tile scales and fades in as it enters from the bottom. SwiftUI remake of a popular web/X animation post.
+
+- Type: Animation · Tier: free · Min iOS: 17.0 (project target 17.0) · Packages: none
+- Frameworks: SwiftUI · Key APIs: visualEffect, ScrollView, TimelineView
+- Assets you must supply: Image set "photo_autumn"; Image set "photo_bridge"; Image set "photo_city"; Image set "photo_desert"; Image set "photo_fog"; Image set "photo_forest"; Image set "photo_keyboard"; Image set "photo_lighthouse"; Image set "photo_moss"; Image set "photo_mountain"; Image set "photo_ocean"; Image set "photo_strawberry"
+- Page: https://www.tessera-ui.com/ios/scroll-reveal-grid · Manifest: https://www.tessera-ui.com/registry/ios/scroll-reveal-grid.json
+
+Use when:
+- Galleries and feeds that should feel alive as content enters.
+- Learning visualEffect to read a tile's position and animate on entry.
+
+Avoid when:
+- Long data lists: per-tile effects add cost and distraction.
+- Content people scan quickly: tiles are faint until they settle.
+
+Accessibility:
+- The source has no accessibility labels and no Reduce Motion handling; add both before shipping.
+- Label each photo.
+- Show tiles at full size and opacity when Reduce Motion is on.
+
+Files:
+- ScrollListReveal.swift (component, 63 lines): https://www.tessera-ui.com/registry/ios/scroll-reveal-grid/ScrollListReveal.swift
+- Reel.swift (demo, 107 lines): https://www.tessera-ui.com/registry/ios/scroll-reveal-grid/Reel.swift
+
+Integration: Needs Reel.swift (included) and 12 photo image sets (not included). Launch with -reel 1 to make it scroll itself (how it was recorded). Keep: the grid with its entry visualEffect.
+
+Install (paste):
+1. Copy ScrollListReveal.swift and Reel.swift into your Xcode target.
+2. Add image sets named photo_autumn, photo_bridge, photo_city, photo_desert, photo_fog, photo_forest, photo_keyboard, photo_lighthouse, photo_moss, photo_mountain, photo_ocean, photo_strawberry to your asset catalog (not included; use your own images).
+3. Show ScrollListReveal() full screen; it fills the screen and sets its own background.
+CLI (coming): `npx tessera-ui add --swift scroll-reveal-grid`
+
+## Scroll shadow list (`scroll-shadow-list`)
+
+A monospace list whose soft top and bottom shadows appear only when there is more to scroll, hidden by covers that scroll with the content. SwiftUI remake of a popular web/X animation post.
+
+- Type: Component · Tier: free · Min iOS: 17.0 (project target 17.0) · Packages: none
+- Frameworks: SwiftUI · Key APIs: ScrollView, Canvas, blur
+- Assets you must supply: none
+- Page: https://www.tessera-ui.com/ios/scroll-shadow-list · Manifest: https://www.tessera-ui.com/registry/ios/scroll-shadow-list.json
+
+Use when:
+- Short scroll areas inside cards or sheets where people need a hint that more content exists.
+- Learning the cover-strip trick: shadows behind, covers that move with the content.
+
+Avoid when:
+- Full-screen lists: the system bars already signal scroll.
+- Busy backgrounds: the covers must match the list background.
+
+Accessibility:
+- The source has no accessibility labels and no Reduce Motion handling; add both before shipping.
+- The shadows are decorative; nothing extra is needed for VoiceOver.
+- No motion of its own, so Reduce Motion needs no change.
+
+Files:
+- ScrollIndicators.swift (component, 55 lines): https://www.tessera-ui.com/registry/ios/scroll-shadow-list/ScrollIndicators.swift
+
+Integration: One file, no helpers. Match the cover colour to your list background. Keep: the scroller (list + shadows + covers).
+
+Install (paste):
+1. Copy ScrollIndicators.swift into your Xcode target.
+2. Show ScrollIndicators() full screen; it fills the screen and sets its own background.
+CLI (coming): `npx tessera-ui add --swift scroll-shadow-list`
+
+## Scroll-scrubbed sequence (`scroll-scrubbed-sequence`)
+
+A product reveal scrubbed by scroll: a white earbud case opens, the buds float out and the lid lifts off, drawn per scroll progress. SwiftUI remake of a popular web/X animation post.
+
+- Type: Animation · Tier: free · Min iOS: 17.0 (project target 17.0) · Packages: none
+- Frameworks: SwiftUI · Key APIs: ScrollView, Canvas, GeometryReader
+- Assets you must supply: none
+- Page: https://www.tessera-ui.com/ios/scroll-scrubbed-sequence · Manifest: https://www.tessera-ui.com/registry/ios/scroll-scrubbed-sequence.json
+
+Use when:
+- A product landing or feature tour where scrolling drives a staged reveal.
+- Learning to map scroll offset to 0...1 progress and draw each frame from it.
+
+Avoid when:
+- Short pages: it needs a long scroll (3000 pt) to play.
+- You want real image frames: the earbuds are drawn with shapes in Canvas.
+
+Accessibility:
+- The source has no accessibility labels and no Reduce Motion handling; add both before shipping.
+- Describe the product with a label; the scrub is visual only.
+- Offer the final frame without scrolling when Reduce Motion is on.
+
+Files:
+- ImageSequenceScroll.swift (component, 72 lines): https://www.tessera-ui.com/registry/ios/scroll-scrubbed-sequence/ImageSequenceScroll.swift
+
+Integration: One file, no helpers. Swap the Canvas drawing for your own frames (images or shapes) indexed by progress. Keep: ImageSequenceScroll; the per-progress drawing.
+
+Install (paste):
+1. Copy ImageSequenceScroll.swift into your Xcode target.
+2. Show ImageSequenceScroll() full screen; it fills the screen and sets its own background.
+CLI (coming): `npx tessera-ui add --swift scroll-scrubbed-sequence`
+
+## Snake focus form (`snake-focus-form`)
+
+A login form where a magenta-to-red line under the focused field slithers to the next field as you type, then wraps the submit button. SwiftUI remake of a popular web/X animation post.
+
+- Type: Component · Tier: free · Min iOS: 17.0 (project target 17.0) · Packages: none
+- Frameworks: SwiftUI · Key APIs: Shape.trim, TimelineView, GeometryReader
+- Assets you must supply: none
+- Page: https://www.tessera-ui.com/ios/snake-focus-form · Manifest: https://www.tessera-ui.com/registry/ios/snake-focus-form.json
+
+Use when:
+- Sign-in or short forms where focus movement should feel connected.
+- Learning one long Path trimmed to move a highlight between fields.
+
+Avoid when:
+- Long forms: the serpentine path is laid out for two fields and a button.
+- You need working fields: the typing is a scripted timeline.
+
+Accessibility:
+- The source has no accessibility labels and no Reduce Motion handling; add both before shipping.
+- Use real TextFields with labels; the snake is decoration.
+- Move the underline without the slither when Reduce Motion is on.
+
+Files:
+- SnakeLoginForm.swift (component, 116 lines): https://www.tessera-ui.com/registry/ios/snake-focus-form/SnakeLoginForm.swift
+- Reel.swift (demo, 107 lines): https://www.tessera-ui.com/registry/ios/snake-focus-form/Reel.swift
+
+Integration: Needs Reel.swift (included) only for Reel.slow. The fields and typing are scripted; drive the trim range from your FocusState. Keep: the serpentine path; trim ranges per step.
+
+Install (paste):
+1. Copy SnakeLoginForm.swift and Reel.swift into your Xcode target.
+2. Show SnakeLoginForm() full screen; it fills the screen and sets its own background.
+CLI (coming): `npx tessera-ui add --swift snake-focus-form`
+
+## Texture progress bars (`texture-progress-bars`)
+
+Six progress bars filling on a loop, each with its own material (ember, ocean, hex, grass, smoke) plus a black liquid-drop loader. SwiftUI remake of a popular web/X animation post.
+
+- Type: Component · Tier: free · Min iOS: 17.0 (project target 17.0) · Packages: none
+- Frameworks: SwiftUI · Key APIs: Canvas, TimelineView, alphaThreshold, blur
+- Assets you must supply: none
+- Page: https://www.tessera-ui.com/ios/texture-progress-bars · Manifest: https://www.tessera-ui.com/registry/ios/texture-progress-bars.json
+
+Use when:
+- Themed progress for games, uploads or onboarding where a plain bar is too dull.
+- Learning Canvas fills and alphaThreshold metaballs.
+
+Avoid when:
+- Precise progress reporting next to text: the textures are busy.
+- Several bars at once in a real app: each animates every frame.
+
+Accessibility:
+- The source has no accessibility labels and no Reduce Motion handling; add both before shipping.
+- Expose each bar's value (accessibilityValue) as a percentage.
+- Drop the moving textures when Reduce Motion is on.
+
+Files:
+- ProgressBars.swift (component, 207 lines): https://www.tessera-ui.com/registry/ios/texture-progress-bars/ProgressBars.swift
+- Reel.swift (demo, 107 lines): https://www.tessera-ui.com/registry/ios/texture-progress-bars/Reel.swift
+
+Integration: Needs Reel.swift (included) for Reel.slow and Reel.smoothstep. Feed BarCard your own progress p in 0...1. Keep: BarCard(kind:t:p:fade:); the Kind styles.
+
+Install (paste):
+1. Copy ProgressBars.swift and Reel.swift into your Xcode target.
+2. Show ProgressBars() full screen; it fills the screen and sets its own background.
+CLI (coming): `npx tessera-ui add --swift texture-progress-bars`
+
+## Tilted snap carousel (`tilted-snap-carousel`)
+
+A centre-snapping carousel on a light page where side cards tilt in 3D, shrink and dim, auto-advancing in a two-flick rhythm. SwiftUI remake of a popular web/X animation post.
+
+- Type: Component · Tier: free · Min iOS: 17.0 (project target 17.0) · Packages: none
+- Frameworks: SwiftUI · Key APIs: scrollPosition(id:), scrollTargetBehavior, visualEffect, rotation3DEffect
+- Assets you must supply: Image set "photo_autumn"; Image set "photo_bridge"; Image set "photo_city"; Image set "photo_fog"; Image set "photo_forest"; Image set "photo_lighthouse"; Image set "photo_moss"; Image set "photo_mountain"; Image set "photo_ocean"; Image set "photo_strawberry"
+- Page: https://www.tessera-ui.com/ios/tilted-snap-carousel · Manifest: https://www.tessera-ui.com/registry/ios/tilted-snap-carousel.json
+
+Use when:
+- A featured-content carousel that should feel more dimensional than a plain pager.
+- Learning scrollPosition(id:) plus per-card rotation3DEffect from visualEffect.
+
+Avoid when:
+- Dense content on cards: side cards are tilted and dimmed.
+- The autoplay Task must be removed for real use.
+
+Accessibility:
+- The source has no accessibility labels and no Reduce Motion handling; add both before shipping.
+- Label each card and pause autoplay under VoiceOver.
+- Keep cards flat and stop autoplay when Reduce Motion is on.
+
+Files:
+- SnapCarousel.swift (component, 129 lines): https://www.tessera-ui.com/registry/ios/tilted-snap-carousel/SnapCarousel.swift
+- Reel.swift (demo, 107 lines): https://www.tessera-ui.com/registry/ios/tilted-snap-carousel/Reel.swift
+
+Integration: Needs Reel.swift (included) for the flick rhythm and FingerDot (hidden in the recording), and 10 photo image sets (not included). Keep: the carousel ScrollView.
+
+Install (paste):
+1. Copy SnapCarousel.swift and Reel.swift into your Xcode target.
+2. Add image sets named photo_autumn, photo_bridge, photo_city, photo_fog, photo_forest, photo_lighthouse, photo_moss, photo_mountain, photo_ocean, photo_strawberry to your asset catalog (not included; use your own images).
+3. Show SnapCarousel() full screen; it fills the screen and sets its own background.
+CLI (coming): `npx tessera-ui add --swift tilted-snap-carousel`
+
+## Toast stack morph (`toast-stack-morph`)
+
+A toast stack that morphs between a collapsed pile and an expanded list as buttons add neutral, success, error and info toasts. SwiftUI remake of a popular web/X animation post.
+
+- Type: Component · Tier: free · Min iOS: 17.0 (project target 17.0) · Packages: none
+- Frameworks: SwiftUI · Key APIs: Task, spring animations, contentTransition, PreferenceKey
+- Assets you must supply: none
+- Page: https://www.tessera-ui.com/ios/toast-stack-morph · Manifest: https://www.tessera-ui.com/registry/ios/toast-stack-morph.json
+
+Use when:
+- In-app notifications that pile up and expand on demand.
+- Learning a stacked-to-list layout morph with springs and contentTransition.
+
+Avoid when:
+- System-level alerts: use native notifications for anything outside the app.
+- The autoplay Task and fake finger must be removed for real use.
+
+Accessibility:
+- The source has no accessibility labels and no Reduce Motion handling; add both before shipping.
+- Post an announcement when a toast appears and give the close button a label.
+- Swap the morph for a fade when Reduce Motion is on.
+
+Files:
+- ViewTransitions.swift (component, 247 lines): https://www.tessera-ui.com/registry/ios/toast-stack-morph/ViewTransitions.swift
+- Reel.swift (demo, 107 lines): https://www.tessera-ui.com/registry/ios/toast-stack-morph/Reel.swift
+
+Integration: Needs Reel.swift (included) for Animation.reel and FingerDot; the recording hides the dot. The buttons are real Buttons. Keep: the toast stack; VTToast.
+
+Install (paste):
+1. Copy ViewTransitions.swift and Reel.swift into your Xcode target.
+2. Show ViewTransitions() full screen; it fills the screen and sets its own background.
+CLI (coming): `npx tessera-ui add --swift toast-stack-morph`
