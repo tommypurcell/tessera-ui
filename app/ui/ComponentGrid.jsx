@@ -6,6 +6,9 @@ import { useState } from 'react'
 import ComponentCard from './ComponentCard'
 import CountTabs from './CountTabs'
 
+// The first cards render the live example; the rest use screenshots.
+const LIVE_CARDS = 9
+
 // Card grid with a search box that filters by name, description and tags.
 export default function ComponentGrid({ components, tabs }) {
   const [query, setQuery] = useState('')
@@ -46,8 +49,8 @@ export default function ComponentGrid({ components, tabs }) {
       </div>
       {visible.length > 0 ? (
         <ul className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {visible.map((component) => (
-            <ComponentCard key={`${component.category}/${component.slug}`} component={component} />
+          {visible.map((component, index) => (
+            <ComponentCard key={`${component.category}/${component.slug}`} component={component} live={index < LIVE_CARDS} />
           ))}
         </ul>
       ) : (

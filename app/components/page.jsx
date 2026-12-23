@@ -2,7 +2,7 @@ import Link from 'next/link'
 
 import ComponentGrid from '../ui/ComponentGrid'
 import ComponentsSidebar from '../ui/ComponentsSidebar'
-import { orderForBrowsing } from '../../src/lib/featured'
+import { orderForBrowsing, toCardData } from '../../src/lib/featured'
 import { collectionTitles, getCollection, getCollectionNames, getSidebarGroups } from '../../src/lib/content'
 
 const commonNeeds = [
@@ -58,9 +58,6 @@ export const metadata = {
     'Browse every Tessera UI component by collection, or search by what you are building.',
 }
 
-function toCardData({ slug, category, title, description, terms, components, thumbnails }) {
-  return { slug, category, title, description, terms, thumbnails, components: components.map(({ title: variantTitle }) => ({ title: variantTitle })) }
-}
 
 export default function ComponentsPage() {
   const collections = getCollectionNames().map((category) => ({

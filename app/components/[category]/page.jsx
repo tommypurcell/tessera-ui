@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation'
 
 import { collectionTitles, getCollection, getCollectionNames, getSidebarGroups } from '../../../src/lib/content'
-import { orderForBrowsing } from '../../../src/lib/featured'
+import { orderForBrowsing, toCardData } from '../../../src/lib/featured'
 import ComponentGrid from '../../ui/ComponentGrid'
 import ComponentsSidebar from '../../ui/ComponentsSidebar'
 
@@ -20,10 +20,6 @@ const descriptions = {
     'Small, composable Tailwind CSS building blocks for assembling consistent interfaces without starting from raw utilities.',
 }
 
-// Only what a card needs, so the client grid doesn't ship every page's MDX.
-function toCardData({ slug, category, title, description, terms, components, thumbnails }) {
-  return { slug, category, title, description, terms, thumbnails, components: components.map(({ title: variantTitle }) => ({ title: variantTitle })) }
-}
 
 export function generateStaticParams() {
   return getCollectionNames().map((category) => ({ category: String(category) }))
