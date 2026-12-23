@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "name": "application-hold-to-confirm",
+  "title": "Hold to Confirm",
+  "description": "Press-and-hold button that commits a destructive action only after a full hold, with a fill that tracks progress, rewinds on early release, and morphs into a done state. Ported from Arc UI (MIT, (c) Elia Kuratli).",
+  "category": "application/hold-to-confirm",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "application",
+    "hold-to-confirm",
+    "hold",
+    "press-and-hold",
+    "confirm",
+    "destructive",
+    "delete",
+    "danger-zone",
+    "arc-ui"
+  ],
+  "useWhen": [
+    "A destructive or hard-to-undo action where a stray tap must not count, and the consequence is already visible on screen.",
+    "Mobile or touch surfaces where a confirmation dialog would interrupt the flow."
+  ],
+  "avoidWhen": [
+    "People need to read consequences or type a resource name first; use a confirmation dialog or confirmation input instead.",
+    "The action is frequent and reversible; a regular button with undo is faster."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The button hugs its label and never wraps; at small widths the card stacks naturally. Touch input gets a 36px minimum height and a short vibration on completion where supported.",
+  "accessibility": [
+    "The hold works with Space or Enter held down as well as pointer press; early release or blur cancels and rewinds.",
+    "A visually hidden description announces the hold duration and keyboard instructions, and a status region announces the confirmed label.",
+    "Reduced motion removes the press scale, label crossfade and rewind animation; the linear progress fill stays because it carries the hold timing."
+  ],
+  "compatibleWith": [
+    "application-confirmation-input",
+    "application-alert-dialog"
+  ],
+  "source": {
+    "repositories": [
+      {
+        "name": "Arc UI",
+        "url": "https://github.com/kuratlielia/uiarc",
+        "commit": "869eddfb43d9ceb2f51a32478e909944ad494e8b"
+      }
+    ],
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Elia Kuratli. Ported from Arc UI registry/components/hold-to-confirm under the MIT License; see the Arc UI section of NOTICE.",
+    "modifications": "Rewritten without motion/react, CSS modules or Arc's Button/Icon primitives: Tailwind utility classes, a requestAnimationFrame fill, CSS transitions for press/label/icon morphs, Heroicons trash icon, Tessera light and dark palettes, a danger-zone card wrapper with Tessera's universal content-slot props, and a vanilla-JS HTML preview."
+  },
+  "variants": [
+    {
+      "id": "hold-to-confirm-1",
+      "title": "Danger zone hold",
+      "description": "Danger-zone card with a red hold-to-delete button; the inverted fill reveals left to right and the label morphs to Deleted with a drawn check.",
+      "source": {
+        "html": "../../../../public/examples/application/hold-to-confirm/1.html",
+        "tsx": "tsx/HoldToConfirmVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "idle",
+        "holding",
+        "done"
+      ],
+      "accessibility": [
+        "Space and Enter start the hold on keydown and cancel on keyup; repeated keydown events are ignored."
+      ]
+    },
+    {
+      "id": "hold-to-confirm-1-dark",
+      "title": "Danger zone hold (Dark)",
+      "description": "Danger-zone card adapted for dark surfaces with a red fill and dark text on the filled face.",
+      "source": {
+        "html": "../../../../public/examples/application/hold-to-confirm/1-dark.html",
+        "tsx": "tsx/HoldToConfirmVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "idle",
+        "holding",
+        "done"
+      ],
+      "accessibility": [
+        "The dark fill pairs red-500 with gray-950 text so the label stays readable at the fill edge."
+      ]
+    }
+  ]
+}

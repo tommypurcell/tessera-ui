@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "name": "application-billing-toggle",
+  "title": "Billing Toggle",
+  "description": "Monthly and yearly billing switch with a gliding thumb, a savings badge that tints and rewrites itself when chosen, and a price that rolls to the new amount. Ported from Arc UI (MIT, (c) Elia Kuratli).",
+  "category": "application/billing-toggle",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "application",
+    "billing-toggle",
+    "billing",
+    "pricing",
+    "monthly",
+    "yearly",
+    "segmented",
+    "radio",
+    "arc-ui"
+  ],
+  "useWhen": [
+    "A pricing card or checkout step lets people pick a billing period and should show the price and savings for it immediately."
+  ],
+  "avoidWhen": [
+    "There are more than three periods or plans; use a select or a full pricing table.",
+    "The period choice does not change any visible price."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The toggle is inline-sized and stays on one line; the price row wraps the period text under the amount on narrow cards. The thumb re-measures on resize.",
+  "accessibility": [
+    "The switch is a radiogroup of radio buttons with roving tabindex; Arrow keys, Home and End move the selection, and arrows follow reading direction in RTL.",
+    "The rolling digits are hidden from assistive tech and mirrored by a visually hidden amount; the inactive badge text is aria-hidden.",
+    "Reduced motion removes the glide, digit roll and text rise, leaving instant swaps."
+  ],
+  "compatibleWith": [
+    "application-plan-billing-card"
+  ],
+  "source": {
+    "repositories": [
+      {
+        "name": "Arc UI",
+        "url": "https://github.com/kuratlielia/uiarc",
+        "commit": "869eddfb43d9ceb2f51a32478e909944ad494e8b"
+      }
+    ],
+    "license": "MIT",
+    "notice": "Copyright (c) 2026 Elia Kuratli. Ported from Arc UI registry/components/billing-toggle under the MIT License; see the Arc UI section of NOTICE.",
+    "modifications": "Rewritten without motion/react, CSS modules or Arc's AnimatedCounter: Tailwind utility classes, CSS transitions for the thumb glide and width easing, a CSS 0-9 digit-column roll instead of AnimatedCounter, stacked grid text swaps via data-state, Tessera light and dark palettes, a pricing-card wrapper with Tessera's universal content-slot props, and a vanilla-JS HTML preview."
+  },
+  "variants": [
+    {
+      "id": "billing-toggle-1",
+      "title": "Pricing card toggle",
+      "description": "Pricing card with a Monthly / Yearly switch; choosing Yearly glides the thumb, swaps Save 20% for You save $60, rolls $25 to $20 and reveals the struck-through old price.",
+      "source": {
+        "html": "../../../../public/examples/application/billing-toggle/1.html",
+        "tsx": "tsx/BillingToggleVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "monthly",
+        "yearly"
+      ],
+      "accessibility": [
+        "Each option is a role=radio button with aria-checked, inside a labelled radiogroup."
+      ]
+    },
+    {
+      "id": "billing-toggle-1-dark",
+      "title": "Pricing card toggle (Dark)",
+      "description": "Pricing card toggle adapted for dark surfaces with a raised gray thumb and an emerald savings badge.",
+      "source": {
+        "html": "../../../../public/examples/application/billing-toggle/1-dark.html",
+        "tsx": "tsx/BillingToggleVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "monthly",
+        "yearly"
+      ],
+      "accessibility": [
+        "The selected badge uses emerald-300 text on a tinted emerald background to keep AA contrast on gray-900."
+      ]
+    }
+  ]
+}

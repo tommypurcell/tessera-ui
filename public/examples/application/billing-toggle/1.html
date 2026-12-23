@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en" class="font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="flex min-h-64 items-center justify-center bg-gray-50 p-6">
+    <!-- Ported from Arc UI (MIT, (c) Elia Kuratli, github.com/kuratlielia/uiarc) -->
+    <div data-billing-root class="w-full max-w-sm rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+      <h2 class="text-base font-semibold text-gray-900">Pro</h2>
+      <p class="mt-1 text-sm text-gray-600">Unlimited projects, priority support, and team roles.</p>
+
+      <div
+        data-billing-toggle
+        role="radiogroup"
+        aria-label="Billing period"
+        class="relative isolate mt-5 inline-flex max-w-full items-center rounded-full border border-gray-200 bg-gray-100 p-[3px] text-sm leading-none"
+      >
+        <span
+          data-billing-thumb
+          aria-hidden="true"
+          class="pointer-events-none absolute top-[3px] bottom-[3px] left-0 -z-10 hidden rounded-full bg-white shadow-sm ring-1 ring-gray-200 data-[ready]:transition-[translate,width] data-[ready]:duration-[240ms] data-[ready]:ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none"
+        ></span>
+
+        <button
+          type="button"
+          role="radio"
+          aria-checked="true"
+          tabindex="0"
+          data-value="monthly"
+          class="group inline-flex h-[34px] cursor-pointer items-center rounded-full px-3.5 font-medium whitespace-nowrap text-gray-500 transition-colors duration-150 hover:text-gray-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 aria-checked:cursor-default aria-checked:text-gray-900 motion-reduce:transition-none"
+        >
+          <span class="inline-flex items-center gap-2 transition-transform duration-150 group-active:scale-[.97] group-aria-checked:group-active:scale-100">Monthly</span>
+        </button>
+
+        <button
+          type="button"
+          role="radio"
+          aria-checked="false"
+          tabindex="-1"
+          data-value="yearly"
+          class="group inline-flex h-[34px] cursor-pointer items-center rounded-full ps-3.5 pe-[5px] font-medium whitespace-nowrap text-gray-500 transition-colors duration-150 hover:text-gray-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 aria-checked:cursor-default aria-checked:text-gray-900 motion-reduce:transition-none"
+        >
+          <span class="inline-flex items-center gap-2 transition-transform duration-150 group-active:scale-[.97] group-aria-checked:group-active:scale-100">
+            Yearly
+            <span
+              class="inline-flex h-6 items-center rounded-full bg-gray-900/5 px-2 text-xs font-medium text-gray-600 tabular-nums transition-colors duration-200 group-aria-checked:bg-emerald-500/15 group-aria-checked:text-emerald-700 motion-reduce:transition-none"
+            >
+              <!-- Every candidate sits in the same grid cell, so the badge keeps the width of the longest one. -->
+              <span class="relative inline-grid justify-items-center overflow-y-clip">
+                <span data-swap-text data-when="idle" data-state="shown" class="col-start-1 row-start-1 transition-[opacity,translate,filter] duration-200 ease-[cubic-bezier(.16,1,.3,1)] data-[state=gone]:-translate-y-[.45em] data-[state=gone]:opacity-0 data-[state=gone]:blur-[2px] data-[state=gone]:duration-150 data-[state=hidden]:translate-y-[.45em] data-[state=hidden]:opacity-0 data-[state=hidden]:blur-[2px] data-[state=hidden]:transition-none motion-reduce:translate-y-0 motion-reduce:blur-none motion-reduce:transition-opacity">Save 20%</span>
+                <span data-swap-text data-when="active" data-state="hidden" aria-hidden="true" class="col-start-1 row-start-1 transition-[opacity,translate,filter] duration-200 ease-[cubic-bezier(.16,1,.3,1)] data-[state=gone]:-translate-y-[.45em] data-[state=gone]:opacity-0 data-[state=gone]:blur-[2px] data-[state=gone]:duration-150 data-[state=hidden]:translate-y-[.45em] data-[state=hidden]:opacity-0 data-[state=hidden]:blur-[2px] data-[state=hidden]:transition-none motion-reduce:translate-y-0 motion-reduce:blur-none motion-reduce:transition-opacity">You save $60</span>
+              </span>
+            </span>
+          </span>
+        </button>
+      </div>
+
+      <div class="mt-5 flex min-w-0 flex-wrap items-end gap-x-2.5 gap-y-1">
+        <span class="inline-flex items-start text-4xl leading-none font-semibold tracking-tight text-gray-900 tabular-nums">
+          <span class="mt-[.12em] me-[.04em] text-[.55em] font-medium text-gray-500">$</span>
+          <span data-billing-amount class="sr-only">25</span>
+          <span data-billing-digits aria-hidden="true" class="inline-flex"></span>
+        </span>
+        <span class="inline-flex items-baseline pb-[.3em] text-sm whitespace-nowrap text-gray-500">
+          <span data-billing-was class="inline-block w-0 overflow-x-clip opacity-0 transition-[width,opacity] duration-[240ms] ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none">
+            <del class="inline-block pe-1.5 tabular-nums">$25</del>
+          </span>
+          <span data-billing-period class="relative inline-block overflow-x-clip transition-[width] duration-[240ms] ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none">per month</span>
+        </span>
+      </div>
+    </div>
+
+    <script>
+      // Billing period switch. One thumb glides between the options; the savings badge tints and
+      // rewrites itself in place once its option is chosen; the price rolls and the period swaps.
+      document.querySelectorAll('[data-billing-root]').forEach((root) => {
+        const plans = {
+          monthly: { amount: 25, was: null, period: 'per month' },
+          yearly: { amount: 20, was: 25, period: 'per month, billed yearly' },
+        }
+        const group = root.querySelector('[data-billing-toggle]')
+        const thumb = group.querySelector('[data-billing-thumb]')
+        const options = [...group.querySelectorAll('[role="radio"]')]
+        const amountText = root.querySelector('[data-billing-amount]')
+        const digits = root.querySelector('[data-billing-digits]')
+        const was = root.querySelector('[data-billing-was]')
+        const period = root.querySelector('[data-billing-period]')
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+        let selected = options.findIndex((option) => option.getAttribute('aria-checked') === 'true')
+
+        function placeThumb() {
+          const node = options[selected]
+          thumb.classList.remove('hidden')
+          thumb.style.width = `${node.offsetWidth}px`
+          // Physical left: offsetLeft is measured from the same padding edge in LTR and RTL.
+          thumb.style.translate = `${node.offsetLeft}px 0`
+        }
+
+        // Swap stacked text: the outgoing line rises and blurs away, the incoming one rises into place.
+        function swapBadges(option, active) {
+          option.querySelectorAll('[data-swap-text]').forEach((text) => {
+            const visible = text.dataset.when === (active ? 'active' : 'idle')
+            if (visible) {
+              text.dataset.state = 'hidden'
+              text.removeAttribute('aria-hidden')
+              text.getBoundingClientRect()
+              text.dataset.state = 'shown'
+            } else if (text.dataset.state === 'shown') {
+              text.dataset.state = 'gone'
+              text.setAttribute('aria-hidden', 'true')
+            }
+          })
+        }
+
+        // Rolling digits: each place is a 0-9 column translated to its digit.
+        function renderDigits(value) {
+          const chars = String(value).split('')
+          while (digits.children.length > chars.length) digits.firstElementChild.remove()
+          while (digits.children.length < chars.length) {
+            const slot = document.createElement('span')
+            slot.className = 'relative inline-block h-[1em] overflow-y-clip'
+            const column = document.createElement('span')
+            column.className =
+              'flex flex-col transition-[translate] duration-[600ms] ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none'
+            column.innerHTML = '0123456789'
+              .split('')
+              .map((digit) => `<span class="block h-[1em] leading-none">${digit}</span>`)
+              .join('')
+            slot.append(column)
+            digits.prepend(slot)
+          }
+          chars.forEach((char, index) => {
+            digits.children[index].firstElementChild.style.translate = `0 -${Number(char)}em`
+          })
+          amountText.textContent = String(value)
+        }
+
+        function setWidthSmoothly(node, update) {
+          const from = node.offsetWidth
+          node.style.width = 'auto'
+          update()
+          const to = node.offsetWidth
+          node.style.width = `${from}px`
+          node.getBoundingClientRect()
+          node.style.width = `${to}px`
+        }
+
+        function renderPrice(value, animate) {
+          const plan = plans[value]
+          renderDigits(plan.amount)
+          const showWas = plan.was !== null && plan.was > plan.amount
+          was.style.width = showWas ? `${was.firstElementChild.offsetWidth}px` : '0px'
+          was.style.opacity = showWas ? '1' : '0'
+          if (!animate || reducedMotion.matches) {
+            period.textContent = plan.period
+            return
+          }
+          period.animate([{ opacity: 0, translate: '0 .45em', filter: 'blur(2px)' }, { opacity: 1, translate: '0 0', filter: 'blur(0)' }], {
+            duration: 200,
+            easing: 'cubic-bezier(.16,1,.3,1)',
+          })
+          setWidthSmoothly(period, () => (period.textContent = plan.period))
+        }
+
+        function select(index, focus) {
+          if (index === selected) return
+          options[selected].setAttribute('aria-checked', 'false')
+          options[selected].tabIndex = -1
+          swapBadges(options[selected], false)
+          selected = index
+          options[index].setAttribute('aria-checked', 'true')
+          options[index].tabIndex = 0
+          swapBadges(options[index], true)
+          if (focus) options[index].focus()
+          placeThumb()
+          renderPrice(options[index].dataset.value, true)
+          root.dispatchEvent(new CustomEvent('billing-change', { bubbles: true, detail: { value: options[index].dataset.value } }))
+        }
+
+        options.forEach((option, index) => {
+          option.addEventListener('click', () => select(index, false))
+          option.addEventListener('keydown', (event) => {
+            const flip = getComputedStyle(group).direction === 'rtl' ? -1 : 1
+            const step = { ArrowRight: flip, ArrowLeft: -flip, ArrowDown: 1, ArrowUp: -1 }[event.key] ?? 0
+            const last = options.length - 1
+            const target =
+              event.key === 'Home' ? 0 : event.key === 'End' ? last : step ? (index + step + options.length) % options.length : -1
+            if (target < 0) return
+            event.preventDefault()
+            select(target, true)
+          })
+        })
+
+        placeThumb()
+        renderPrice(options[selected].dataset.value, false)
+        requestAnimationFrame(() => (thumb.dataset.ready = ''))
+        new ResizeObserver(placeThumb).observe(group)
+      })
+    </script>
+  </body>
+</html>
