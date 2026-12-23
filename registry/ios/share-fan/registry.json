@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "platform": "ios",
+  "name": "ios-share-fan",
+  "slug": "share-fan",
+  "title": "Share fan",
+  "description": "Share button that fans five actions out in an arc with staggered springs; each icon lights up in turn and the button swaps to a close icon.",
+  "type": "component",
+  "category": "buttons",
+  "tier": "free",
+  "tags": [
+    "share",
+    "floating-action",
+    "spring",
+    "stagger",
+    "symbolEffect"
+  ],
+  "useWhen": [
+    "A floating share or create button with 3 to 5 actions.",
+    "You want a stagger without timers: each icon gets .delay(i × 0.05) on the same spring."
+  ],
+  "avoidWhen": [
+    "More than 5 actions, or long labels: icons only, placed on a fixed 290 pt arc.",
+    "Near the top or side edges: the fan opens up and to both sides of the button."
+  ],
+  "accessibility": [
+    "Icons have no labels; make each a Button with an accessibilityLabel (Messages, Mail, Copy link…).",
+    "Announce the open state on the main button and move focus into the fan when it opens.",
+    "Replace the spring with a fade when accessibilityReduceMotion is on."
+  ],
+  "related": [
+    "menu-styles",
+    "jelly-button",
+    "application-floating-action-menu",
+    "application-share-dialog"
+  ],
+  "requirements": {
+    "minIOS": "18.0",
+    "minIOSSource": "compiled with xcodebuild at this deployment target (2026-12-24); 17.0 fails only on MeshGradient in Kit.swift (Backdrop, unused by the fan); not run on that OS",
+    "projectTarget": "26.0",
+    "xcode": "26",
+    "frameworks": [
+      "SwiftUI"
+    ],
+    "packages": [],
+    "assets": [],
+    "apis": [
+      "spring",
+      "delay",
+      "offset",
+      "contentTransition(.symbolEffect(.replace))",
+      "TimelineView"
+    ]
+  },
+  "files": [
+    {
+      "path": "swift/ShareFanApp.swift",
+      "role": "app",
+      "language": "swift",
+      "lines": 165
+    },
+    {
+      "path": "swift/Kit.swift",
+      "role": "app",
+      "language": "swift",
+      "lines": 144
+    },
+    {
+      "path": "swift/ShareFanScreen.swift",
+      "role": "demo",
+      "language": "swift",
+      "lines": 54
+    }
+  ],
+  "integration": {
+    "kind": "demo-app",
+    "extract": [
+      "Fan",
+      "ShareIcon"
+    ],
+    "note": "ShareFanApp.swift holds Fan, ShareIcon, the 6 s script and the X-post layout (ShareDemo draws its own finger); Kit.swift has hex() and the reel frame. ShareFanScreen.swift (added by Tessera) is the same button and fan without the finger."
+  },
+  "preview": {
+    "video": "/ios/share-fan.mp4",
+    "poster": "/ios/share-fan.jpg",
+    "frame": "/ios/frame/iphone.png",
+    "width": 540,
+    "height": 1174,
+    "fps": 30,
+    "durationSeconds": 6.0,
+    "source": "Simulator recording (iPhone 17 Pro, iOS 26.5) of ShareFanScreen.swift (added for the library) built with the files above; trimmed to a seamless loop"
+  },
+  "install": {
+    "paste": [
+      "Copy ShareFanApp.swift, Kit.swift and ShareFanScreen.swift into your Xcode target.",
+      "Delete the @main App struct if your project already has one, and show ShareFanScreen().",
+      "In your app keep Fan and ShareIcon and toggle open from a Button."
+    ],
+    "cli": {
+      "command": "npx tessera-ui add --swift share-fan",
+      "status": "coming"
+    }
+  },
+  "source": {
+    "repo": "motion-lab",
+    "path": "SwiftUI/ShareFan",
+    "license": "MIT",
+    "post": "https://x.com/purcelldev/status/2122785542400307455"
+  }
+}
