@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "platform": "ios",
+  "name": "ios-jelly-button",
+  "slug": "jelly-button",
+  "title": "Jelly buttons",
+  "description": "Quick-log tiles that squish when pressed, stretch when dragged and wobble back, each driven by a tiny spring simulation.",
+  "type": "component",
+  "category": "buttons",
+  "tier": "free",
+  "tags": [
+    "button",
+    "spring",
+    "jelly",
+    "haptic-feel",
+    "tiles",
+    "timelineview"
+  ],
+  "useWhen": [
+    "Big tap targets for a fast logging or shortcut screen where a squishy press makes each tap feel rewarding.",
+    "Learning spring physics by hand: each tile integrates its own spring (position and velocity) instead of relying on withAnimation."
+  ],
+  "avoidWhen": [
+    "Dense forms or lists: the wobble is distracting when there are many controls.",
+    "You expect working touch handling: the demo has no gesture code; the presses and drags come from a TOUCHES timeline.",
+    "Low-power contexts: simulate(upTo:) re-runs the spring from t = 0 every frame."
+  ],
+  "accessibility": [
+    "The source has no accessibility labels and no Reduce Motion handling; add both before shipping.",
+    "Each tile should be a Button with a label; the squish is visual feedback only, so pair it with a haptic.",
+    "Skip the wobble (snap back) when Reduce Motion is on."
+  ],
+  "related": [
+    "liquid-tab-bar",
+    "application-buttons"
+  ],
+  "requirements": {
+    "minIOS": "17.0",
+    "minIOSSource": "type-checked with swiftc at this deployment target (2026-12-24); not run on that OS",
+    "projectTarget": "26.0",
+    "xcode": "26",
+    "frameworks": [
+      "SwiftUI"
+    ],
+    "packages": [],
+    "assets": [],
+    "apis": [
+      "TimelineView",
+      "custom spring integration"
+    ]
+  },
+  "files": [
+    {
+      "path": "swift/JellyButtonProofApp.swift",
+      "role": "app",
+      "language": "swift",
+      "lines": 245
+    }
+  ],
+  "integration": {
+    "kind": "demo-app",
+    "extract": [
+      "JellyTile",
+      "Jelly + simulate(upTo:) (the spring)",
+      "Stage only as a reference"
+    ],
+    "note": "One file. JellyTile draws one tile from a Jelly state; simulate(upTo:) runs the springs for the scripted TOUCHES. For real use, step the spring per frame from a gesture instead of re-simulating from zero."
+  },
+  "preview": {
+    "video": "/ios/jelly-button.mp4",
+    "poster": "/ios/jelly-button.jpg",
+    "frame": "/ios/frame/iphone.png",
+    "width": 540,
+    "height": 1174,
+    "fps": 30,
+    "durationSeconds": 16.0,
+    "source": "Simulator recording (iPhone 17 Pro, iOS 26.5) of the same app with the scripted finger dot hidden; trimmed to a seamless loop"
+  },
+  "install": {
+    "paste": [
+      "Copy JellyButtonProofApp.swift into your Xcode target.",
+      "Delete the @main App struct from the pasted file if your project already has one.",
+      "Use JellyTile in your view, and drive it from a gesture instead of the scripted timeline (see the integration note)."
+    ],
+    "cli": {
+      "command": "npx tessera-ui add --swift jelly-button",
+      "status": "coming"
+    }
+  },
+  "source": {
+    "repo": "SwiftUI-Styles-Figma",
+    "path": "JellyButtonProof",
+    "license": "Owner's own code (license to confirm; recommended MIT like motion-lab)"
+  }
+}

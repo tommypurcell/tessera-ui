@@ -77,11 +77,11 @@ const order = [
   'parallax-carousel',
   'thinking-orb',
   'glass-card',
+  'jelly-button',
   'tilt-parallax-card',
   'liquid-tab-bar',
   'lock-screen',
-  'koi',
-  'particle-heart',
+  'dock-magnify',
 ]
 
 export const iosTypeLabels = {
