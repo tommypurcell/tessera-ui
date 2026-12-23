@@ -42,7 +42,7 @@ export function ApiKeyManagerDark({
         </button>
       </div>
 
-      <div className="overflow-x-auto">
+      <div className="relative overflow-x-auto">
         <table className="min-w-full divide-y divide-gray-800">
           <thead className="bg-gray-900">
             <tr>

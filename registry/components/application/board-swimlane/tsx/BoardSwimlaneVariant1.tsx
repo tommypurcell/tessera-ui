@@ -36,15 +36,15 @@ export function BoardSwimlaneVariant1({
 }: BoardSwimlaneVariant1Props) {
   const defaultContent = (
     <>
-<div className="w-full max-w-2xl overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
-      <div className="grid grid-cols-[140px_1fr_1fr_1fr] border-b border-gray-200 bg-gray-50 text-xs font-semibold uppercase tracking-wide text-gray-500">
+<div className="w-full max-w-2xl overflow-x-auto rounded-lg border border-gray-200 bg-white shadow-sm">
+      <div className="grid min-w-[36rem] grid-cols-[140px_1fr_1fr_1fr] border-b border-gray-200 bg-gray-50 text-xs font-semibold uppercase tracking-wide text-gray-500">
         <div className="px-3 py-2">Team</div>
         <div className="border-l border-gray-200 px-3 py-2">To Do</div>
         <div className="border-l border-gray-200 px-3 py-2">In Progress</div>
         <div className="border-l border-gray-200 px-3 py-2">Done</div>
       </div>
 
-      <div className="grid grid-cols-[140px_1fr_1fr_1fr] border-b border-gray-200">
+      <div className="grid min-w-[36rem] grid-cols-[140px_1fr_1fr_1fr] border-b border-gray-200">
         <div className="flex items-center gap-2 px-3 py-3">
           <span className="size-2 rounded-full bg-violet-500"></span>
           <span className="text-sm font-medium text-gray-900">Design</span>
@@ -61,7 +61,7 @@ export function BoardSwimlaneVariant1({
         </div>
       </div>
 
-      <div className="grid grid-cols-[140px_1fr_1fr_1fr]">
+      <div className="grid min-w-[36rem] grid-cols-[140px_1fr_1fr_1fr]">
         <div className="flex items-center gap-2 px-3 py-3">
           <span className="size-2 rounded-full bg-blue-500"></span>
           <span className="text-sm font-medium text-gray-900">Engineering</span>

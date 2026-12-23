@@ -36,7 +36,7 @@ export function DataGridCellEditorVariant1({
 }: DataGridCellEditorVariant1Props) {
   const defaultContent = (
     <>
-<div className="w-full max-w-xl overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
+<div className="relative w-full max-w-xl overflow-x-auto rounded-lg border border-gray-200 bg-white shadow-sm">
       <table className="w-full border-collapse text-sm">
         <thead>
           <tr className="bg-gray-50">

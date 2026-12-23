@@ -38,8 +38,8 @@ export function GanttBarChart({ columns, tasks, todayCol, className }: GanttBarC
   const pct = (n: number) => `${(n / colCount) * 100}%`
 
   return (
-    <div className={`overflow-hidden rounded-lg border border-gray-200 bg-white ${className ?? ''}`}>
-      <div className="relative grid grid-cols-[10rem_1fr]">
+    <div className={`overflow-x-auto rounded-lg border border-gray-200 bg-white ${className ?? ''}`}>
+      <div className="relative grid min-w-[36rem] grid-cols-[10rem_1fr]">
         <div className="border-r border-b border-gray-200 bg-gray-50 px-3 py-2 text-xs font-semibold text-gray-500 uppercase">Task</div>
         <div className="grid border-b border-gray-200 bg-gray-50" style={{ gridTemplateColumns: `repeat(${colCount}, 1fr)` }}>
           {columns.map((col, i) => (

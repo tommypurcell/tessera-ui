@@ -33,7 +33,7 @@ export function ImportWizard({
   return (
     <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
       <div className="border-b border-gray-200 px-6 py-5">
-        <ol className="flex items-center">
+        <ol className="flex flex-wrap items-center gap-y-2 sm:flex-nowrap">
           <li className="flex items-center">
             <div className="flex items-center gap-2">
               <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-gray-900 text-xs font-medium text-white">
@@ -49,9 +49,9 @@ export function ImportWizard({
                   <path strokeLinecap="round" strokeLinejoin="round" d="m4.5 12.75 6 6 9-13.5" />
                 </svg>
               </span>
-              <span className="text-sm font-medium text-gray-900">Upload</span>
+              <span className="text-sm font-medium text-gray-900 max-sm:sr-only">Upload</span>
             </div>
-            <div className="mx-3 h-px w-8 bg-gray-900 sm:w-12" />
+            <div className="mx-1.5 h-px w-4 sm:mx-3 bg-gray-900 sm:w-12" />
           </li>
 
           <li className="flex items-center">
@@ -64,14 +64,14 @@ export function ImportWizard({
               </span>
               <span className="text-sm font-medium text-gray-900">Map columns</span>
             </div>
-            <div className="mx-3 h-px w-8 bg-gray-200 sm:w-12" />
+            <div className="mx-1.5 h-px w-4 sm:mx-3 bg-gray-200 sm:w-12" />
           </li>
 
           <li className="flex items-center">
             <span className="flex size-7 shrink-0 items-center justify-center rounded-full border-2 border-gray-200 text-xs font-medium text-gray-400">
               3
             </span>
-            <span className="ml-2 text-sm font-medium text-gray-400">Review</span>
+            <span className="ml-2 text-sm font-medium text-gray-400 max-sm:sr-only">Review</span>
           </li>
         </ol>
       </div>

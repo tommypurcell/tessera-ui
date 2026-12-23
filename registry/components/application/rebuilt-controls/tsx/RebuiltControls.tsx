@@ -142,7 +142,7 @@ export const DateField = ({ className }: Props) => (
 export const ResizablePanels = ({ className, ...props }: Props) => (
   <div
     className={cx(
-      'flex h-32 w-96 overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800',
+      'flex h-32 w-96 max-w-full overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800',
       className,
     )}
     {...props}

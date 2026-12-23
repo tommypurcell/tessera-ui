@@ -78,8 +78,8 @@ export function DateRangePicker({
       </button>
 
       {open ? (
-        <div role="dialog" aria-label="Choose date range" className="relative mt-2 flex w-full overflow-hidden rounded-xl border border-gray-200 bg-white shadow-lg shadow-gray-900/10">
-          <div className="flex w-36 shrink-0 flex-col gap-0.5 border-r border-gray-100 p-2">
+        <div role="dialog" aria-label="Choose date range" className="relative mt-2 flex w-full flex-col overflow-hidden rounded-xl sm:flex-row border border-gray-200 bg-white shadow-lg shadow-gray-900/10">
+          <div className="flex shrink-0 flex-wrap gap-0.5 border-b sm:w-36 sm:flex-col sm:flex-nowrap sm:border-r sm:border-b-0 border-gray-100 p-2">
             {presets.map((preset) => (
               <button
                 key={preset.id}

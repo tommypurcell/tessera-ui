@@ -36,7 +36,7 @@ export function MetricTrendGridVariant1Dark({
 }: MetricTrendGridVariant1DarkProps) {
   const defaultContent = (
     <>
-<div className="grid w-full max-w-2xl grid-cols-3 gap-3">
+<div className="grid w-full max-w-2xl grid-cols-1 gap-3 sm:grid-cols-3">
         <div className="rounded-lg border border-gray-700 bg-gray-900 p-4">
           <p className="text-xs font-medium text-gray-400">Revenue</p>
           <div className="mt-2 flex items-end justify-between gap-2">
