@@ -48,24 +48,36 @@ function sortByTitle(items) {
   return [...items].sort((a, b) => a.title.localeCompare(b.title))
 }
 
-let screenshotsByComponent
+let thumbnailsByComponent
 
-// First light and dark screenshot of a component, for cards. Screenshots are
-// keyed by the registry entry name, which is not always the slug.
+// Light and dark card thumbnails of a component, keyed by registry entry name
+// (not always the slug). Card thumbnails come from public/screenshots/cards.json
+// (pnpm thumbnails:generate); the first variant screenshot is the fallback.
 function getThumbnails(category, slug) {
-  if (!screenshotsByComponent) {
-    const manifestPath = path.join(process.cwd(), 'public', 'screenshots', 'manifest.json')
-    const manifest = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, 'utf8')) : { screenshots: [] }
-    screenshotsByComponent = new Map()
-    for (const screenshot of manifest.screenshots) {
-      const entry = screenshotsByComponent.get(screenshot.componentId) ?? {}
+  if (!thumbnailsByComponent) {
+    const readJson = (filePath, fallback) =>
+      fs.existsSync(filePath) ? JSON.parse(fs.readFileSync(filePath, 'utf8')) : fallback
+    const screenshotRoot = path.join(process.cwd(), 'public', 'screenshots')
+    thumbnailsByComponent = new Map()
+    for (const screenshot of readJson(path.join(screenshotRoot, 'manifest.json'), { screenshots: [] }).screenshots) {
+      const entry = thumbnailsByComponent.get(screenshot.componentId) ?? {}
       entry[screenshot.appearance] ??= screenshot.url
-      screenshotsByComponent.set(screenshot.componentId, entry)
+      thumbnailsByComponent.set(screenshot.componentId, entry)
+    }
+    for (const card of readJson(path.join(screenshotRoot, 'cards.json'), { cards: [] }).cards) {
+      const entry = {}
+      if (card.light) {
+        entry.light = card.light.url
+      }
+      if (card.dark) {
+        entry.dark = card.dark.url
+      }
+      thumbnailsByComponent.set(card.componentId, entry)
     }
   }
   const registryFilePath = path.join(registryRoot, category, slug, 'registry.json')
   const name = fs.existsSync(registryFilePath) ? JSON.parse(fs.readFileSync(registryFilePath, 'utf8')).name : slug
-  return screenshotsByComponent.get(name) ?? null
+  return thumbnailsByComponent.get(name) ?? null
 }
 
 export function getCollectionNames() {

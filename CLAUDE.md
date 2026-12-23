@@ -48,6 +48,7 @@ Dark variants can be generated using the browser-based dark mode generator tool 
 1. Add an entry to the `components` array in the relevant MDX file under `src/content/collection/`.
 2. Create the corresponding HTML file(s) in `public/examples/{category}/{slug}/`.
 3. If dark mode is supported, add `dark: true` to the frontmatter entry and provide a `{n}-dark.html` file.
+4. Run `pnpm thumbnails:generate --component <registry-name>` to build its library card thumbnail. If the card looks wrong, tune it with a `preview` block in the MDX frontmatter (see "Card thumbnails" in CONTRIBUTING.md).
 
 ### Theme system (CLI)
 

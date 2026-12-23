@@ -1,6 +1,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
+import { cardTasks, cardsManifestPath, sha256File } from './lib/card-thumbnails.mjs'
+
 const projectRoot = process.cwd()
 const registryRoot = path.join(projectRoot, 'public', 'registry')
 const screenshotRoot = path.join(projectRoot, 'public', 'screenshots')
@@ -54,4 +56,60 @@ if (screenshots.size !== expectedCount || screenshotManifest.screenshotCount !==
   )
 }
 
-console.log(`Verified ${expectedCount} component variant screenshots.`)
+// Library card thumbnails: one per component, matching its MDX `preview` options.
+const cardsPath = cardsManifestPath(projectRoot)
+if (!fs.existsSync(cardsPath)) {
+  throw new Error('Card thumbnail manifest is missing. Run pnpm thumbnails:generate.')
+}
+const cardsManifest = JSON.parse(fs.readFileSync(cardsPath, 'utf8'))
+const cards = new Map(cardsManifest.cards.map((entry) => [entry.componentId, entry]))
+const expectedCards = cardTasks(projectRoot)
+for (const task of expectedCards) {
+  const card = cards.get(task.componentId)
+  if (!card) {
+    throw new Error(
+      `Missing card thumbnail for ${task.componentId}. Run pnpm thumbnails:generate --component ${task.componentId}.`,
+    )
+  }
+  if (JSON.stringify(card.preview) !== JSON.stringify(task.options)) {
+    throw new Error(
+      `Card thumbnail for ${task.componentId} does not match its MDX preview options.`,
+    )
+  }
+  for (const appearance of ['light', 'dark']) {
+    const source = task[appearance]
+    const image = card[appearance]
+    if (Boolean(source) !== Boolean(image) || (source && image.variantId !== source.variantId)) {
+      throw new Error(
+        `Card thumbnail for ${task.componentId} (${appearance}) shows the wrong variant.`,
+      )
+    }
+    if (!source) {
+      continue
+    }
+    if (image.sourceSha256 !== sha256File(path.join(projectRoot, 'public', source.previewPath))) {
+      throw new Error(`Stale ${appearance} card thumbnail for ${task.componentId}.`)
+    }
+    const imagePath = path.join(
+      projectRoot,
+      'public',
+      image.url.replace(/^\//, '').replace(/\?.*$/, ''),
+    )
+    if (!fs.existsSync(imagePath) || fs.statSync(imagePath).size < 1000) {
+      throw new Error(`Missing or empty ${appearance} card thumbnail for ${task.componentId}.`)
+    }
+    const bytes = fs.readFileSync(imagePath).subarray(0, 12)
+    if (bytes.subarray(0, 4).toString() !== 'RIFF' || bytes.subarray(8, 12).toString() !== 'WEBP') {
+      throw new Error(`Invalid WebP card thumbnail for ${task.componentId} (${appearance}).`)
+    }
+  }
+}
+if (cards.size !== expectedCards.length || cardsManifest.cardCount !== expectedCards.length) {
+  throw new Error(
+    `Card thumbnail count mismatch: expected ${expectedCards.length}, found ${cards.size}.`,
+  )
+}
+
+console.log(
+  `Verified ${expectedCount} component variant screenshots and ${expectedCards.length} card thumbnails.`,
+)

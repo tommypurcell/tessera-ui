@@ -4,6 +4,8 @@ import path from 'node:path'
 
 import { chromium } from '@playwright/test'
 
+import { captureCards, writeCardsManifest } from './lib/card-thumbnails.mjs'
+
 const projectRoot = process.cwd()
 const publicRoot = path.join(projectRoot, 'public')
 const registryRoot = path.join(publicRoot, 'registry')
@@ -26,6 +28,7 @@ function contentType(filePath) {
       '.jpg': 'image/jpeg',
       '.png': 'image/png',
       '.svg': 'image/svg+xml',
+      '.webp': 'image/webp',
     }[extension] ?? 'application/octet-stream'
   )
 }
@@ -227,6 +230,7 @@ const baseUrl = `http://127.0.0.1:${address.port}`
 const browser = await chromium.launch({ headless: true })
 const queue = [...tasks]
 const completed = []
+const completedCards = []
 
 if (!selectedComponent) {
   fs.rmSync(outputRoot, { recursive: true, force: true })
@@ -237,6 +241,10 @@ try {
     Array.from({ length: Math.min(concurrency, tasks.length) }, (_, index) =>
       capture(index + 1, browser, baseUrl, queue, completed, tasks.length),
     ),
+  )
+  // Library card thumbnails (public/screenshots/cards), see scripts/lib/card-thumbnails.mjs.
+  completedCards.push(
+    ...(await captureCards({ browser, baseUrl, projectRoot, selectedComponent, concurrency })),
   )
 } finally {
   await browser.close()
@@ -285,3 +293,8 @@ fs.writeFileSync(
 )
 
 console.log(`Wrote ${entries.length} screenshots and ${screenshotManifestPath}.`)
+
+const cardCount = writeCardsManifest(projectRoot, completedCards, {
+  partial: Boolean(selectedComponent),
+})
+console.log(`Wrote ${completedCards.length} card thumbnails (${cardCount} in the cards manifest).`)
