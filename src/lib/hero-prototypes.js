@@ -93,3 +93,22 @@ export const fieldA2StripTiles = [
   { path: 'application/stacked-area-chart', w: 236, lw: 300, h: 240, fig: 2 },
   { path: 'application/plan-billing-card', w: 236, lw: 300, h: 184, fig: 3 },
 ]
+
+// A3: seven readable tiles, bigger than A2's, around shorter copy. Same
+// stage as A2 (x/y centres in % of 1440 x 836, w px at 1440). `float` is the
+// tile's own bob period in seconds.
+export const fieldA3Tiles = [
+  { path: 'application/billing-toggle', x: 15, y: 67, w: 290, depth: 2, lw: 254, h: 228, float: 7.2 },
+  { path: 'application/stacked-area-chart', x: 85.4, y: 30, w: 300, depth: 2, lw: 300, h: 240, float: 8.4 },
+  { path: 'application/plan-billing-card', x: 13.8, y: 23, w: 270, depth: 1, lw: 300, h: 184, float: 6.6 },
+  { path: 'application/slider-range-histogram', x: 85.8, y: 72, w: 272, depth: 1, lw: 300, h: 175, float: 7.8 },
+  { path: 'application/candlestick-chart', x: 38.6, y: 13.6, w: 236, depth: 0, lw: 300, h: 206, float: 8.8 },
+  { path: 'application/metric-trend-grid', x: 62.6, y: 13, w: 300, depth: 0, lw: 520, h: 230, float: 6.2 },
+  { path: 'application/segmented-control', x: 50, y: 86, w: 250, depth: 0, lw: 340, h: 218, float: 7.5 },
+]
+
+export const fieldA3StripTiles = [
+  { path: 'application/billing-toggle', w: 240, lw: 254, h: 228, float: 7.2 },
+  { path: 'application/stacked-area-chart', w: 240, lw: 300, h: 240, float: 8.4 },
+  { path: 'application/plan-billing-card', w: 240, lw: 300, h: 184, float: 6.6 },
+]
