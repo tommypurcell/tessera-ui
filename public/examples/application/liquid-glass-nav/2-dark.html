@@ -7,16 +7,18 @@
     <script src="/component.js" defer></script>
     <style>
       /* Liquid glass surface (ported from Redline's landing nav).
-         ::before = the lens: backdrop blur + saturate, bent by an SVG displacement map.
+         ::before = the frosted pane: heavy backdrop blur + tint, with an SVG displacement
+         map that bends only the rims (the middle stays flat, like Redline's).
          ::after  = the sheen band and the opposing edge tones that make it read as curved.
          Without data-refraction="on" (Safari, Firefox, no JS) it falls back to a
          frosted blur with the same sheen, rim and shadow. */
       .lgn-glass {
-        --lgn-tint: rgb(255 255 255 / 0.05);
-        --lgn-fallback-tint: rgb(255 255 255 / 0.5);
+        --lgn-tint: rgb(255 255 255 / 0.55);
+        --lgn-fallback-tint: rgb(255 255 255 / 0.6);
         --lgn-sheen: rgb(255 255 255 / 0.3);
         --lgn-sheen-soft: rgb(255 255 255 / 0.18);
         --lgn-shade: rgb(14 14 15 / 0.08);
+        --lgn-pane: transparent;
         position: relative;
         isolation: isolate;
         overflow: hidden;
@@ -29,15 +31,20 @@
         animation: lgn-enter 560ms cubic-bezier(0.16, 1, 0.3, 1) both;
       }
       .lgn-glass[data-appearance="dark"] {
-        --lgn-tint: rgb(14 14 15 / 0.03);
-        --lgn-fallback-tint: rgb(21 21 22 / 0.5);
-        --lgn-sheen: rgb(255 255 255 / 0.22);
-        --lgn-sheen-soft: rgb(161 161 162 / 0.08);
+        --lgn-tint: rgb(14 14 15 / 0.5);
+        --lgn-fallback-tint: rgb(14 14 15 / 0.58);
+        --lgn-sheen: rgb(255 255 255 / 0.1);
+        --lgn-sheen-soft: rgb(161 161 162 / 0.06);
         border-color: rgb(255 255 255 / 0.18);
         box-shadow:
           0 12px 40px -12px rgb(0 0 0 / 0.4),
           inset 0 1px 0 0 rgb(255 255 255 / 0.28),
           inset 0 -1px 0 0 rgb(0 0 0 / 0.08);
+      }
+      /* The displacement map leaves its outermost pixels empty, so the tint lives on the
+         undisplaced ::after layer: the pane stays evenly frosted right up to the rim. */
+      .lgn-glass[data-refraction="on"] {
+        --lgn-pane: var(--lgn-tint);
       }
       .lgn-glass[data-placement="bottom"] {
         animation-name: lgn-enter-up;
@@ -58,14 +65,14 @@
       .lgn-glass::before {
         z-index: 0;
         background: var(--lgn-fallback-tint);
-        -webkit-backdrop-filter: blur(14px) saturate(170%);
-        backdrop-filter: blur(14px) saturate(170%);
+        -webkit-backdrop-filter: blur(20px) saturate(160%);
+        backdrop-filter: blur(20px) saturate(160%);
         animation: lgn-fade 320ms ease-out 120ms both;
       }
       .lgn-glass[data-refraction="on"]::before {
-        background: var(--lgn-tint);
-        -webkit-backdrop-filter: blur(3px) saturate(185%);
-        backdrop-filter: blur(3px) saturate(185%);
+        background: transparent;
+        -webkit-backdrop-filter: blur(20px) saturate(160%);
+        backdrop-filter: blur(20px) saturate(160%);
         filter: var(--lgn-filter);
         isolation: isolate;
         transform: translateZ(0);
@@ -75,7 +82,8 @@
         z-index: 1;
         background:
           linear-gradient(-58deg, transparent 34%, var(--lgn-sheen) 47%, var(--lgn-sheen) 51%, transparent 62%),
-          linear-gradient(180deg, var(--lgn-sheen-soft), transparent 48%, var(--lgn-shade));
+          linear-gradient(180deg, var(--lgn-sheen-soft), transparent 48%, var(--lgn-shade)),
+          linear-gradient(var(--lgn-pane), var(--lgn-pane));
         box-shadow:
           inset 0 1px 0 rgb(255 255 255 / 0.2),
           inset 0 -1px 0 var(--lgn-shade);
@@ -99,71 +107,36 @@
         }
       }
 
-      /* Demo backdrop only: hard-edged painted photos so the refraction is visible. */
-      .lgn-demo-sky { background: linear-gradient(180deg, #bfdbfe 0%, #dbeafe 26%, #fef3c7 50%, #fdba74 72%, #f43f5e 100%); }
-      .lgn-demo-sky-dark { background: linear-gradient(180deg, #0b1026 0%, #1e1b4b 32%, #5b21b6 58%, #ea580c 82%, #fbbf24 100%); }
-      .lgn-demo-grid {
-        background-image: linear-gradient(to right, var(--lgn-demo-line) 1px, transparent 1px), linear-gradient(to bottom, var(--lgn-demo-line) 1px, transparent 1px);
-        background-size: 56px 56px;
-        -webkit-mask-image: linear-gradient(#000 0 35%, transparent 75%);
-        mask-image: linear-gradient(#000 0 35%, transparent 75%);
-      }
-      .lgn-demo-ocean { background: radial-gradient(circle at 72% 30%, #fde68a 0 10%, transparent 10.5%), linear-gradient(180deg, #7dd3fc 0%, #38bdf8 50%, #0369a1 50.5%, #0c4a6e 100%); }
-      .lgn-demo-forest { background: repeating-linear-gradient(90deg, rgb(5 46 22 / 0.35) 0 7px, transparent 7px 26px), linear-gradient(170deg, #bbf7d0 0%, #22c55e 45%, #14532d 100%); }
-      .lgn-demo-neon { background: radial-gradient(circle at 30% 68%, #f0abfc 0 13%, transparent 13.5%), linear-gradient(135deg, #4c1d95 0%, #db2777 55%, #f97316 100%); }
-      .lgn-demo-desert { background: radial-gradient(circle at 50% 36%, #fff7ed 0 11%, transparent 11.5%), linear-gradient(180deg, #fdba74 0 56%, #c2410c 56% 72%, #7c2d12 72%); }
-      .lgn-demo-glacier { background: linear-gradient(115deg, transparent 0 48%, rgb(255 255 255 / 0.55) 48% 52%, transparent 52%), linear-gradient(200deg, #e0f2fe 0%, #7dd3fc 45%, #1d4ed8 100%); }
-      .lgn-demo-citrus { background: radial-gradient(circle at 40% 42%, #fef08a 0 20%, #facc15 20.5% 28%, transparent 28.5%), linear-gradient(135deg, #65a30d 0%, #14b8a6 100%); }
+      /* Demo backdrop only: a calm neutral page with one blue, so the pane visibly frosts text and a photo. */
+      .lgn-demo-mesh { background: radial-gradient(55% 60% at 18% 8%, rgb(37 99 235 / 0.22), transparent 70%), radial-gradient(45% 55% at 88% 22%, rgb(212 212 213 / 0.9), transparent 72%), linear-gradient(180deg, #fafafb 0%, #f5f5f6 100%); }
+      .lgn-demo-mesh-dark { background: radial-gradient(55% 60% at 18% 8%, rgb(59 130 246 / 0.24), transparent 70%), radial-gradient(45% 55% at 88% 22%, rgb(53 53 54 / 0.9), transparent 72%), linear-gradient(180deg, #0e0e0f 0%, #151516 100%); }
     </style>
   </head>
   <body class="bg-black sm:py-6">
     <!-- Liquid glass nav: ported from Redline (useredline.online, Tommy Purcell). SVG displacement refraction in Chromium; frosted blur fallback elsewhere. -->
     <div class="relative mx-auto h-dvh max-w-[390px] overflow-hidden sm:h-[calc(100dvh-3rem)] sm:rounded-[2.25rem] sm:border sm:shadow-xl bg-gray-950 sm:border-gray-800">
-      <div data-lgn-scroll class="h-full overflow-y-auto overscroll-contain text-gray-100">
-        <header class="px-5 pt-8 pb-4">
-          <p class="text-xs font-medium text-gray-400">Tuesday, 24 December</p>
-          <h1 class="mt-1 text-3xl font-semibold tracking-tight text-white">Library</h1>
-          <div class="mt-4 flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm bg-gray-800 text-gray-400"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" class="size-4"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" /></svg><span>Search 4,812 photos</span></div>
-        </header>
-        <section class="px-3 pb-4">
-          <h2 class="px-2 pb-2 text-sm font-semibold text-white">Graded this week</h2>
-          <div class="grid grid-cols-2 gap-2">
-            <div class="grid content-start gap-2">
-              <figure class="relative aspect-[3/4] overflow-hidden rounded-2xl lgn-demo-neon">
-                <figcaption class="absolute bottom-2 left-2 rounded-full px-2 py-0.5 text-[11px] font-medium bg-gray-950/70 text-gray-100">Shibuya, 23:40</figcaption>
-              </figure>
-              <figure class="relative aspect-square overflow-hidden rounded-2xl lgn-demo-citrus">
-                <figcaption class="absolute bottom-2 left-2 rounded-full px-2 py-0.5 text-[11px] font-medium bg-gray-950/70 text-gray-100">Market day</figcaption>
-              </figure>
-              <figure class="relative aspect-[3/4] overflow-hidden rounded-2xl lgn-demo-desert">
-                <figcaption class="absolute bottom-2 left-2 rounded-full px-2 py-0.5 text-[11px] font-medium bg-gray-950/70 text-gray-100">Joshua Tree</figcaption>
-              </figure>
-              <figure class="relative aspect-square overflow-hidden rounded-2xl lgn-demo-ocean">
-                <figcaption class="absolute bottom-2 left-2 rounded-full px-2 py-0.5 text-[11px] font-medium bg-gray-950/70 text-gray-100">Ko Lipe</figcaption>
-              </figure>
-            </div>
-            <div class="grid content-start gap-2">
-              <figure class="relative aspect-square overflow-hidden rounded-2xl lgn-demo-ocean">
-                <figcaption class="absolute bottom-2 left-2 rounded-full px-2 py-0.5 text-[11px] font-medium bg-gray-950/70 text-gray-100">Big Sur</figcaption>
-              </figure>
-              <figure class="relative aspect-[3/4] overflow-hidden rounded-2xl lgn-demo-glacier">
-                <figcaption class="absolute bottom-2 left-2 rounded-full px-2 py-0.5 text-[11px] font-medium bg-gray-950/70 text-gray-100">Vatnajökull</figcaption>
-              </figure>
-              <figure class="relative aspect-square overflow-hidden rounded-2xl lgn-demo-forest">
-                <figcaption class="absolute bottom-2 left-2 rounded-full px-2 py-0.5 text-[11px] font-medium bg-gray-950/70 text-gray-100">Hoh rainforest</figcaption>
-              </figure>
-              <figure class="relative aspect-[3/4] overflow-hidden rounded-2xl lgn-demo-neon">
-                <figcaption class="absolute bottom-2 left-2 rounded-full px-2 py-0.5 text-[11px] font-medium bg-gray-950/70 text-gray-100">Seoul rooftops</figcaption>
-              </figure>
-            </div>
-          </div>
-        </section>
+      <div data-lgn-scroll class="h-full overflow-y-auto overscroll-contain text-gray-100 lgn-demo-mesh-dark">
+        <article class="px-5 pt-10 pb-6">
+          <p class="text-xs font-semibold text-blue-400">Tuesday, 24 December · Day two</p>
+          <h1 class="mt-2 text-4xl font-semibold tracking-tight text-balance text-white">Rain all morning, then the light came in sideways.</h1>
+          <p class="mt-4 text-base leading-relaxed text-pretty text-gray-400">We walked the Hall of Mosses before breakfast. Everything was wet and green and nobody else was on the trail.</p>
+          <figure class="relative mt-6 overflow-hidden rounded-3xl ring-1 ring-white/10">
+            <img src="https://images.unsplash.com/photo-1731690415686-e68f78e2b5bd?auto=format&fit=crop&q=80&w=800&h=1000" alt="A hiker on a fern-lined trail through tall rainforest trees" class="aspect-[4/5] w-full object-cover" />
+            <figcaption class="absolute bottom-3 left-3 rounded-full px-2.5 py-1 text-[11px] font-medium bg-gray-950/80 text-gray-100">Hoh rainforest, 08:12</figcaption>
+          </figure>
+          <h2 class="mt-8 text-lg font-semibold text-white">Graded on the drive back</h2>
+          <p class="mt-2 text-[15px] leading-relaxed text-gray-300">Forty frames from the trail, matched to the first one with the Evergreen matte look. The greens stayed green instead of going teal, and the skin tones survived the shade.</p>
+          <p class="mt-4 text-[15px] leading-relaxed text-gray-300">Tomorrow is Ruby Beach at low tide. The forecast says clear by four, which would put the sun right on the sea stacks.</p>
+          <h2 class="mt-8 text-lg font-semibold text-white">Notes for tomorrow</h2>
+          <p class="mt-2 text-[15px] leading-relaxed text-gray-300">Bring the 35 mm and the polariser. Park at the upper lot before three; the lower one floods at high tide and the ranger said the trail steps are slick after rain.</p>
+          <p class="mt-4 text-[15px] leading-relaxed text-gray-300">If the fog stays in, shoot the driftwood close and grade it cool. If it burns off, wait for the last twenty minutes and let the warm light do the work.</p>
+        </article>
         <nav aria-label="Primary" class="pointer-events-none sticky bottom-0 z-30 flex justify-center px-4 pt-2 pb-[max(1rem,env(safe-area-inset-bottom))]">
           <svg aria-hidden="true" focusable="false" class="absolute size-0" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <filter id="lgn-refraction-2-dark" x="0%" y="0%" width="100%" height="100%" filterUnits="objectBoundingBox" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-              <feImage href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%22%20height%3D%22100%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22x%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22rgb(0%2C0%2C0)%22%2F%3E%3Cstop%20offset%3D%220.018%22%20stop-color%3D%22rgb(70%2C70%2C70)%22%2F%3E%3Cstop%20offset%3D%220.04%22%20stop-color%3D%22rgb(112%2C112%2C112)%22%2F%3E%3Cstop%20offset%3D%220.07%22%20stop-color%3D%22rgb(128%2C128%2C128)%22%2F%3E%3Cstop%20offset%3D%220.93%22%20stop-color%3D%22rgb(128%2C128%2C128)%22%2F%3E%3Cstop%20offset%3D%220.96%22%20stop-color%3D%22rgb(144%2C144%2C144)%22%2F%3E%3Cstop%20offset%3D%220.982%22%20stop-color%3D%22rgb(190%2C190%2C190)%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22rgb(255%2C255%2C255)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22url(%23x)%22%2F%3E%3C%2Fsvg%3E" x="0%" y="0%" width="100%" height="100%" preserveAspectRatio="none" result="rampX" />
-              <feImage href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%22%20height%3D%22100%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22y%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22rgb(128%2C128%2C128)%22%2F%3E%3Cstop%20offset%3D%220.12%22%20stop-color%3D%22rgb(128%2C128%2C128)%22%2F%3E%3Cstop%20offset%3D%220.32%22%20stop-color%3D%22rgb(132%2C132%2C132)%22%2F%3E%3Cstop%20offset%3D%220.54%22%20stop-color%3D%22rgb(148%2C148%2C148)%22%2F%3E%3Cstop%20offset%3D%220.76%22%20stop-color%3D%22rgb(190%2C190%2C190)%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22rgb(255%2C255%2C255)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22url(%23y)%22%2F%3E%3C%2Fsvg%3E" x="0%" y="0%" width="100%" height="100%" preserveAspectRatio="none" result="rampY" />
+              <feImage href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%22%20height%3D%22100%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22x%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22rgb(60%2C60%2C60)%22%2F%3E%3Cstop%20offset%3D%220.018%22%20stop-color%3D%22rgb(86%2C86%2C86)%22%2F%3E%3Cstop%20offset%3D%220.04%22%20stop-color%3D%22rgb(112%2C112%2C112)%22%2F%3E%3Cstop%20offset%3D%220.07%22%20stop-color%3D%22rgb(128%2C128%2C128)%22%2F%3E%3Cstop%20offset%3D%220.93%22%20stop-color%3D%22rgb(128%2C128%2C128)%22%2F%3E%3Cstop%20offset%3D%220.96%22%20stop-color%3D%22rgb(144%2C144%2C144)%22%2F%3E%3Cstop%20offset%3D%220.982%22%20stop-color%3D%22rgb(176%2C176%2C176)%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22rgb(196%2C196%2C196)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22url(%23x)%22%2F%3E%3C%2Fsvg%3E" x="0%" y="0%" width="100%" height="100%" preserveAspectRatio="none" result="rampX" />
+              <feImage href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%22%20height%3D%22100%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22y%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22rgb(128%2C128%2C128)%22%2F%3E%3Cstop%20offset%3D%220.7%22%20stop-color%3D%22rgb(128%2C128%2C128)%22%2F%3E%3Cstop%20offset%3D%220.84%22%20stop-color%3D%22rgb(146%2C146%2C146)%22%2F%3E%3Cstop%20offset%3D%220.94%22%20stop-color%3D%22rgb(176%2C176%2C176)%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22rgb(196%2C196%2C196)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22url(%23y)%22%2F%3E%3C%2Fsvg%3E" x="0%" y="0%" width="100%" height="100%" preserveAspectRatio="none" result="rampY" />
               <feColorMatrix in="rampX" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0 1" result="mapX" />
               <feColorMatrix in="rampY" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 0 1" result="mapY" />
               <feComposite in="mapX" in2="mapY" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="map" />

@@ -30,14 +30,14 @@ const REFRACTION_X_MAP = toSvgDataUri(`
   <svg xmlns="http://www.w3.org/2000/svg" width="100" height="100">
     <defs>
     <linearGradient id="x" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0" stop-color="rgb(0,0,0)"/>
-    <stop offset="0.018" stop-color="rgb(70,70,70)"/>
+    <stop offset="0" stop-color="rgb(60,60,60)"/>
+    <stop offset="0.018" stop-color="rgb(86,86,86)"/>
     <stop offset="0.04" stop-color="rgb(112,112,112)"/>
     <stop offset="0.07" stop-color="rgb(128,128,128)"/>
     <stop offset="0.93" stop-color="rgb(128,128,128)"/>
     <stop offset="0.96" stop-color="rgb(144,144,144)"/>
-    <stop offset="0.982" stop-color="rgb(190,190,190)"/>
-    <stop offset="1" stop-color="rgb(255,255,255)"/>
+    <stop offset="0.982" stop-color="rgb(176,176,176)"/>
+    <stop offset="1" stop-color="rgb(196,196,196)"/>
     </linearGradient>
     </defs>
     <rect width="100" height="100" fill="url(#x)"/>
@@ -49,11 +49,10 @@ const REFRACTION_Y_MAP = toSvgDataUri(`
     <defs>
     <linearGradient id="y" x1="0" y1="0" x2="0" y2="1">
     <stop offset="0" stop-color="rgb(128,128,128)"/>
-    <stop offset="0.12" stop-color="rgb(128,128,128)"/>
-    <stop offset="0.32" stop-color="rgb(132,132,132)"/>
-    <stop offset="0.54" stop-color="rgb(148,148,148)"/>
-    <stop offset="0.76" stop-color="rgb(190,190,190)"/>
-    <stop offset="1" stop-color="rgb(255,255,255)"/>
+    <stop offset="0.7" stop-color="rgb(128,128,128)"/>
+    <stop offset="0.84" stop-color="rgb(146,146,146)"/>
+    <stop offset="0.94" stop-color="rgb(176,176,176)"/>
+    <stop offset="1" stop-color="rgb(196,196,196)"/>
     </linearGradient>
     </defs>
     <rect width="100" height="100" fill="url(#y)"/>
@@ -62,16 +61,18 @@ const REFRACTION_Y_MAP = toSvgDataUri(`
 
 const GLASS_CSS = `
 /* Liquid glass surface (ported from Redline's landing nav).
-   ::before = the lens: backdrop blur + saturate, bent by an SVG displacement map.
+   ::before = the frosted pane: heavy backdrop blur + tint, with an SVG displacement
+   map that bends only the rims (the middle stays flat, like Redline's).
    ::after  = the sheen band and the opposing edge tones that make it read as curved.
    Without data-refraction="on" (Safari, Firefox, no JS) it falls back to a
    frosted blur with the same sheen, rim and shadow. */
 .lgn-glass {
-  --lgn-tint: rgb(255 255 255 / 0.05);
-  --lgn-fallback-tint: rgb(255 255 255 / 0.5);
+  --lgn-tint: rgb(255 255 255 / 0.55);
+  --lgn-fallback-tint: rgb(255 255 255 / 0.6);
   --lgn-sheen: rgb(255 255 255 / 0.3);
   --lgn-sheen-soft: rgb(255 255 255 / 0.18);
   --lgn-shade: rgb(14 14 15 / 0.08);
+  --lgn-pane: transparent;
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -84,15 +85,20 @@ const GLASS_CSS = `
   animation: lgn-enter 560ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 .lgn-glass[data-appearance="dark"] {
-  --lgn-tint: rgb(14 14 15 / 0.03);
-  --lgn-fallback-tint: rgb(21 21 22 / 0.5);
-  --lgn-sheen: rgb(255 255 255 / 0.22);
-  --lgn-sheen-soft: rgb(161 161 162 / 0.08);
+  --lgn-tint: rgb(14 14 15 / 0.5);
+  --lgn-fallback-tint: rgb(14 14 15 / 0.58);
+  --lgn-sheen: rgb(255 255 255 / 0.1);
+  --lgn-sheen-soft: rgb(161 161 162 / 0.06);
   border-color: rgb(255 255 255 / 0.18);
   box-shadow:
     0 12px 40px -12px rgb(0 0 0 / 0.4),
     inset 0 1px 0 0 rgb(255 255 255 / 0.28),
     inset 0 -1px 0 0 rgb(0 0 0 / 0.08);
+}
+/* The displacement map leaves its outermost pixels empty, so the tint lives on the
+   undisplaced ::after layer: the pane stays evenly frosted right up to the rim. */
+.lgn-glass[data-refraction="on"] {
+  --lgn-pane: var(--lgn-tint);
 }
 .lgn-glass[data-placement="bottom"] {
   animation-name: lgn-enter-up;
@@ -113,14 +119,14 @@ const GLASS_CSS = `
 .lgn-glass::before {
   z-index: 0;
   background: var(--lgn-fallback-tint);
-  -webkit-backdrop-filter: blur(14px) saturate(170%);
-  backdrop-filter: blur(14px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
   animation: lgn-fade 320ms ease-out 120ms both;
 }
 .lgn-glass[data-refraction="on"]::before {
-  background: var(--lgn-tint);
-  -webkit-backdrop-filter: blur(3px) saturate(185%);
-  backdrop-filter: blur(3px) saturate(185%);
+  background: transparent;
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
   filter: var(--lgn-filter);
   isolation: isolate;
   transform: translateZ(0);
@@ -130,7 +136,8 @@ const GLASS_CSS = `
   z-index: 1;
   background:
     linear-gradient(-58deg, transparent 34%, var(--lgn-sheen) 47%, var(--lgn-sheen) 51%, transparent 62%),
-    linear-gradient(180deg, var(--lgn-sheen-soft), transparent 48%, var(--lgn-shade));
+    linear-gradient(180deg, var(--lgn-sheen-soft), transparent 48%, var(--lgn-shade)),
+    linear-gradient(var(--lgn-pane), var(--lgn-pane));
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.2),
     inset 0 -1px 0 var(--lgn-shade);
@@ -154,21 +161,9 @@ const GLASS_CSS = `
   }
 }
 
-/* Demo backdrop only: hard-edged painted photos so the refraction is visible. */
-.lgn-demo-sky { background: linear-gradient(180deg, #bfdbfe 0%, #dbeafe 26%, #fef3c7 50%, #fdba74 72%, #f43f5e 100%); }
-.lgn-demo-sky-dark { background: linear-gradient(180deg, #0b1026 0%, #1e1b4b 32%, #5b21b6 58%, #ea580c 82%, #fbbf24 100%); }
-.lgn-demo-grid {
-  background-image: linear-gradient(to right, var(--lgn-demo-line) 1px, transparent 1px), linear-gradient(to bottom, var(--lgn-demo-line) 1px, transparent 1px);
-  background-size: 56px 56px;
-  -webkit-mask-image: linear-gradient(#000 0 35%, transparent 75%);
-  mask-image: linear-gradient(#000 0 35%, transparent 75%);
-}
-.lgn-demo-ocean { background: radial-gradient(circle at 72% 30%, #fde68a 0 10%, transparent 10.5%), linear-gradient(180deg, #7dd3fc 0%, #38bdf8 50%, #0369a1 50.5%, #0c4a6e 100%); }
-.lgn-demo-forest { background: repeating-linear-gradient(90deg, rgb(5 46 22 / 0.35) 0 7px, transparent 7px 26px), linear-gradient(170deg, #bbf7d0 0%, #22c55e 45%, #14532d 100%); }
-.lgn-demo-neon { background: radial-gradient(circle at 30% 68%, #f0abfc 0 13%, transparent 13.5%), linear-gradient(135deg, #4c1d95 0%, #db2777 55%, #f97316 100%); }
-.lgn-demo-desert { background: radial-gradient(circle at 50% 36%, #fff7ed 0 11%, transparent 11.5%), linear-gradient(180deg, #fdba74 0 56%, #c2410c 56% 72%, #7c2d12 72%); }
-.lgn-demo-glacier { background: linear-gradient(115deg, transparent 0 48%, rgb(255 255 255 / 0.55) 48% 52%, transparent 52%), linear-gradient(200deg, #e0f2fe 0%, #7dd3fc 45%, #1d4ed8 100%); }
-.lgn-demo-citrus { background: radial-gradient(circle at 40% 42%, #fef08a 0 20%, #facc15 20.5% 28%, transparent 28.5%), linear-gradient(135deg, #65a30d 0%, #14b8a6 100%); }
+/* Demo backdrop only: a calm neutral page with one blue, so the pane visibly frosts text and a photo. */
+.lgn-demo-mesh { background: radial-gradient(55% 60% at 18% 8%, rgb(37 99 235 / 0.22), transparent 70%), radial-gradient(45% 55% at 88% 22%, rgb(212 212 213 / 0.9), transparent 72%), linear-gradient(180deg, #fafafb 0%, #f5f5f6 100%); }
+.lgn-demo-mesh-dark { background: radial-gradient(55% 60% at 18% 8%, rgb(59 130 246 / 0.24), transparent 70%), radial-gradient(45% 55% at 88% 22%, rgb(53 53 54 / 0.9), transparent 72%), linear-gradient(180deg, #0e0e0f 0%, #151516 100%); }
 `
 
 const noopSubscribe = () => () => {}
@@ -225,12 +220,7 @@ export function LiquidGlassNav({
   return (
     <>
       <style>{GLASS_CSS}</style>
-      <svg
-        aria-hidden="true"
-        focusable="false"
-        className="absolute size-0"
-        xmlns="http://www.w3.org/2000/svg"
-      >
+      <svg aria-hidden="true" focusable="false" className="absolute size-0" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <filter
             id={filterId}
@@ -242,53 +232,12 @@ export function LiquidGlassNav({
             primitiveUnits="userSpaceOnUse"
             colorInterpolationFilters="sRGB"
           >
-            <feImage
-              href={REFRACTION_X_MAP}
-              x="0%"
-              y="0%"
-              width="100%"
-              height="100%"
-              preserveAspectRatio="none"
-              result="rampX"
-            />
-            <feImage
-              href={REFRACTION_Y_MAP}
-              x="0%"
-              y="0%"
-              width="100%"
-              height="100%"
-              preserveAspectRatio="none"
-              result="rampY"
-            />
-            <feColorMatrix
-              in="rampX"
-              type="matrix"
-              values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0 1"
-              result="mapX"
-            />
-            <feColorMatrix
-              in="rampY"
-              type="matrix"
-              values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 0 1"
-              result="mapY"
-            />
-            <feComposite
-              in="mapX"
-              in2="mapY"
-              operator="arithmetic"
-              k1="0"
-              k2="1"
-              k3="1"
-              k4="0"
-              result="map"
-            />
-            <feDisplacementMap
-              in="SourceGraphic"
-              in2="map"
-              scale={displacement}
-              xChannelSelector="R"
-              yChannelSelector="G"
-            />
+            <feImage href={REFRACTION_X_MAP} x="0%" y="0%" width="100%" height="100%" preserveAspectRatio="none" result="rampX" />
+            <feImage href={REFRACTION_Y_MAP} x="0%" y="0%" width="100%" height="100%" preserveAspectRatio="none" result="rampY" />
+            <feColorMatrix in="rampX" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0 1" result="mapX" />
+            <feColorMatrix in="rampY" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 0 1" result="mapY" />
+            <feComposite in="mapX" in2="mapY" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="map" />
+            <feDisplacementMap in="SourceGraphic" in2="map" scale={displacement} xChannelSelector="R" yChannelSelector="G" />
           </filter>
         </defs>
       </svg>
@@ -315,27 +264,23 @@ export type LiquidGlassNavLink = {
 const defaultLinks: LiquidGlassNavLink[] = [
   {
     label: 'Product',
-    href: '#product',
+    href: '#product'
   },
   {
     label: 'Film looks',
-    href: '#looks',
+    href: '#looks'
   },
   {
     label: 'Pricing',
-    href: '#pricing',
+    href: '#pricing'
   },
   {
     label: 'Changelog',
-    href: '#changelog',
-  },
+    href: '#changelog'
+  }
 ]
 
-function useActiveIndex(
-  activeIndex: number | undefined,
-  defaultActiveIndex: number,
-  onActiveChange?: (index: number) => void,
-) {
+function useActiveIndex(activeIndex: number | undefined, defaultActiveIndex: number, onActiveChange?: (index: number) => void) {
   const [ownIndex, setOwnIndex] = useState(defaultActiveIndex)
   const current = activeIndex ?? ownIndex
   const select = (event: MouseEvent<HTMLAnchorElement>, index: number, href: string) => {
@@ -405,31 +350,11 @@ export function LiquidGlassNavVariant1Dark({
   const [current, select] = useActiveIndex(activeIndex, defaultActiveIndex, onActiveChange)
   const defaultContent = (
     <>
-      <div
-        data-lgn-scroll
-        className="h-dvh overflow-y-auto overscroll-contain bg-gray-950 text-gray-100"
-      >
+      <div data-lgn-scroll className="h-dvh overflow-y-auto overscroll-contain bg-gray-950 text-gray-100">
         <header className="pointer-events-none sticky top-0 z-30 -mb-[70px] flex justify-center px-3 pt-3">
-          <LiquidGlassNav
-            appearance="dark"
-            placement="top"
-            className="pointer-events-auto flex w-full max-w-4xl items-center gap-3 rounded-2xl border py-2.5 pr-2.5 pl-4 sm:gap-6 sm:pl-5"
-          >
-            <a
-              href="#"
-              aria-label={`${brand} home`}
-              className="flex shrink-0 items-center gap-2 rounded-lg text-[15px] font-semibold tracking-tight text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
-            >
-              <svg aria-hidden="true" viewBox="0 0 24 24" className="size-6">
-                <circle cx="12" cy="12" r="11" className="fill-blue-500" />
-                <path d="M1.5 13.5h21a10.5 10.5 0 0 1-21 0Z" className="fill-gray-950" />
-                <path
-                  d="M5 16.5h14M8 19.5h8"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  className="stroke-blue-500"
-                />
-              </svg>
+          <LiquidGlassNav appearance="dark" placement="top" className="pointer-events-auto flex w-full max-w-4xl items-center gap-3 rounded-2xl border py-2.5 pr-2.5 pl-4 sm:gap-6 sm:pl-5">
+            <a href="#" aria-label={`${brand} home`} className="flex shrink-0 items-center gap-2 rounded-lg text-[15px] font-semibold tracking-tight text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400">
+              <svg aria-hidden="true" viewBox="0 0 24 24" className="size-6"><circle cx="12" cy="12" r="11" className="fill-blue-500" /><path d="M1.5 13.5h21a10.5 10.5 0 0 1-21 0Z" className="fill-gray-950" /><path d="M5 16.5h14M8 19.5h8" strokeWidth="1.5" strokeLinecap="round" className="stroke-blue-500" /></svg>
               <span>{brand}</span>
             </a>
             <nav aria-label="Primary" className="ml-auto hidden items-center gap-1 text-sm md:flex">
@@ -440,215 +365,65 @@ export function LiquidGlassNavVariant1Dark({
                   data-lgn-link=""
                   aria-current={index === current ? 'page' : undefined}
                   onClick={(event) => select(event, index, link.href)}
-                  className="rounded-lg px-3 py-1.5 font-medium text-gray-200 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 aria-[current=page]:bg-white/10 aria-[current=page]:text-white"
+                  className="rounded-lg px-3 py-1.5 font-medium transition-colors text-gray-200 hover:text-white aria-[current=page]:bg-white/10 aria-[current=page]:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
                 >
                   {link.label}
                 </a>
               ))}
             </nav>
-            <a
-              href={ctaHref}
-              className="ml-auto shrink-0 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 md:ml-0"
-            >
+            <a href={ctaHref} className="ml-auto shrink-0 rounded-lg px-4 py-2 text-sm font-semibold transition-colors md:ml-0 bg-blue-600 text-white hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400">
               {ctaLabel}
             </a>
           </LiquidGlassNav>
         </header>
 
-        <main>
-          <section className="px-3 pt-3">
-            <div className="lgn-demo-sky-dark relative isolate overflow-hidden rounded-[28px]">
-              <div
-                aria-hidden="true"
-                className="lgn-demo-grid absolute inset-0 [--lgn-demo-line:rgb(255_255_255/0.1)]"
-              ></div>
-              <div
-                aria-hidden="true"
-                className="absolute -top-10 right-[16%] size-32 rounded-full bg-gray-100 ring-[18px] ring-white/10"
-              ></div>
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 1200 220"
-                preserveAspectRatio="none"
-                className="absolute inset-x-0 bottom-0 h-44 w-full sm:h-56"
-              >
-                <path
-                  d="M0 220V120l140-70 120 60 160-96 180 110 130-64 170 92 150-82 150 70v80Z"
-                  className="fill-violet-950"
-                />
-                <path
-                  d="M0 220v-58l180-62 150 70 190-90 170 96 160-56 180 64 170-40v76Z"
-                  className="fill-gray-950"
-                />
-                <path
-                  d="M0 220v-24l260-46 220 40 240-36 260 42 220-26v50Z"
-                  className="fill-black"
-                />
-              </svg>
-              <div className="relative px-6 pt-36 pb-56 text-center sm:pt-44 sm:pb-72">
-                <p className="mx-auto inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-gray-100 ring-1 ring-white/15">
-                  Halcyon 4 is here · Film looks for every RAW
-                </p>
-                <h1 className="mx-auto mt-5 max-w-3xl text-4xl font-semibold tracking-tight text-balance text-white sm:text-6xl">
-                  Colour grading that keeps up with your shoot.
-                </h1>
-                <p className="mx-auto mt-5 max-w-xl text-base text-pretty text-gray-200 sm:text-lg">
-                  Match a look once and Halcyon carries it across every frame, every camera and
-                  every lighting change in the set.
-                </p>
-                <div className="mt-8 flex flex-wrap justify-center gap-3">
-                  <a
-                    href="#"
-                    className="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
-                  >
-                    Start free trial
-                  </a>
-                  <a
-                    href="#"
-                    className="rounded-lg bg-white/10 px-5 py-2.5 text-sm font-semibold text-white ring-1 ring-white/20 hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
-                  >
-                    Watch the 2-minute tour
-                  </a>
-                </div>
+        <main className="lgn-demo-mesh-dark">
+          <section className="mx-auto max-w-5xl px-6 pt-36 pb-16 sm:pt-44">
+            <p className="text-sm font-semibold text-blue-400">Halcyon 4 · Film looks for every RAW</p>
+            <h1 className="mt-4 max-w-4xl text-5xl font-semibold tracking-tight text-balance sm:text-7xl text-white">Colour grading that keeps up with your shoot.</h1>
+            <p className="mt-6 max-w-2xl text-lg text-pretty text-gray-400">Match a look once and Halcyon carries it across every frame, every camera and every lighting change in the set. No masks, no per-image fixes, no second pass the night before delivery.</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href="#" className="rounded-lg px-5 py-2.5 text-sm font-semibold bg-blue-600 text-white hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400">Start free trial</a>
+              <a href="#" className="rounded-lg px-5 py-2.5 text-sm font-semibold ring-1 bg-gray-900 text-white ring-gray-700 hover:bg-gray-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400">Watch the 2-minute tour</a>
+            </div>
+          </section>
+
+          <section id="looks" className="mx-auto max-w-5xl px-6">
+            <figure className="relative overflow-hidden rounded-[28px] ring-1 ring-white/10">
+              <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&q=80&w=1600&h=900" alt="Snow-capped mountains above a pine valley under a blue sky" className="aspect-[16/9] w-full object-cover" />
+              <figcaption className="absolute bottom-4 left-4 rounded-full px-3 py-1 text-xs font-medium bg-gray-950/80 text-gray-100">Kluane, graded with Coastal 400</figcaption>
+            </figure>
+          </section>
+
+          <section id="product" className="mx-auto max-w-5xl px-6 pt-20">
+            <h2 className="max-w-2xl text-3xl font-semibold tracking-tight text-balance sm:text-4xl text-white">One reference frame. Every camera matched.</h2>
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-gray-300">Shoots mix bodies, lenses and light. Halcyon reads the colour science of each file, builds a per-camera profile and grades everything toward the frame you picked, so a phone clip and a full-frame RAW sit side by side without a visible seam.</p>
+            <div className="mt-12 grid gap-8 border-t pt-10 md:grid-cols-3 border-gray-800">
+              <div>
+                <span className="inline-flex size-10 items-center justify-center rounded-xl bg-blue-500/10 text-blue-400"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.75" stroke="currentColor" className="size-5"><path strokeLinecap="round" strokeLinejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456Z" /></svg></span>
+                <h3 className="mt-4 font-semibold text-white">Auto-match a reference</h3>
+                <p className="mt-2 text-sm leading-relaxed text-gray-400">Drop in any frame you love and Halcyon matches its curves, split tones and grain across the whole shoot.</p>
+              </div>
+              <div>
+                <span className="inline-flex size-10 items-center justify-center rounded-xl bg-blue-500/10 text-blue-400"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.75" stroke="currentColor" className="size-5"><path strokeLinecap="round" strokeLinejoin="round" d="M4.098 19.902a3.75 3.75 0 0 0 5.304 0l6.401-6.402M6.75 21A3.75 3.75 0 0 1 3 17.25V4.125C3 3.504 3.504 3 4.125 3h5.25c.621 0 1.125.504 1.125 1.125v4.072M6.75 21a3.75 3.75 0 0 0 3.75-3.75V8.197M6.75 21h13.125c.621 0 1.125-.504 1.125-1.125v-5.25c0-.621-.504-1.125-1.125-1.125h-4.072M10.5 8.197l2.88-2.88c.438-.439 1.15-.439 1.59 0l3.712 3.713c.44.44.44 1.152 0 1.59l-2.879 2.88M6.75 17.25h.008v.008H6.75v-.008Z" /></svg></span>
+                <h3 className="mt-4 font-semibold text-white">Film looks, tuned by hand</h3>
+                <p className="mt-2 text-sm leading-relaxed text-gray-400">Forty looks built from scanned negatives, each with a strength dial that stays natural at 100%.</p>
+              </div>
+              <div>
+                <span className="inline-flex size-10 items-center justify-center rounded-xl bg-blue-500/10 text-blue-400"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.75" stroke="currentColor" className="size-5"><path strokeLinecap="round" strokeLinejoin="round" d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z" /></svg></span>
+                <h3 className="mt-4 font-semibold text-white">Batch 2,000 RAWs in minutes</h3>
+                <p className="mt-2 text-sm leading-relaxed text-gray-400">Grades render on your GPU while you cull, so the set is ready before the client gallery is.</p>
               </div>
             </div>
           </section>
 
-          <section id="looks" className="mx-auto max-w-6xl px-6 pt-20">
-            <h2 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-              Graded in one pass
-            </h2>
-            <p className="mt-2 max-w-2xl text-gray-400">
-              Four shoots, four cameras, one reference frame each. No masks, no per-image fixes.
-            </p>
-            <div className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
-              <figure className="lgn-demo-ocean relative aspect-[4/5] overflow-hidden rounded-2xl">
-                <figcaption className="absolute bottom-3 left-3 rounded-full bg-gray-950/70 px-2.5 py-1 text-xs font-medium text-gray-100">
-                  Coastal Kodak 400
-                </figcaption>
-              </figure>
-              <figure className="lgn-demo-forest relative aspect-[4/5] overflow-hidden rounded-2xl">
-                <figcaption className="absolute bottom-3 left-3 rounded-full bg-gray-950/70 px-2.5 py-1 text-xs font-medium text-gray-100">
-                  Evergreen matte
-                </figcaption>
-              </figure>
-              <figure className="lgn-demo-neon relative aspect-[4/5] overflow-hidden rounded-2xl">
-                <figcaption className="absolute bottom-3 left-3 rounded-full bg-gray-950/70 px-2.5 py-1 text-xs font-medium text-gray-100">
-                  Tokyo night
-                </figcaption>
-              </figure>
-              <figure className="lgn-demo-desert relative aspect-[4/5] overflow-hidden rounded-2xl">
-                <figcaption className="absolute bottom-3 left-3 rounded-full bg-gray-950/70 px-2.5 py-1 text-xs font-medium text-gray-100">
-                  Mojave warm
-                </figcaption>
-              </figure>
-            </div>
+          <section id="pricing" className="mx-auto max-w-5xl px-6 pt-24 pb-8">
+            <h2 className="text-3xl font-semibold tracking-tight text-white">Free for 14 days, then $12 a month.</h2>
+            <p className="mt-3 max-w-xl text-gray-300">Every film look, unlimited batches and the Lightroom plugin. Cancel from the app.</p>
+            <a href="#" className="mt-7 inline-flex rounded-lg px-5 py-2.5 text-sm font-semibold bg-blue-600 text-white hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400">Start free trial</a>
           </section>
 
-          <section id="product" className="mx-auto grid max-w-6xl gap-4 px-6 pt-20 md:grid-cols-3">
-            <div className="rounded-2xl border border-gray-800 bg-gray-900 p-6">
-              <span className="inline-flex size-10 items-center justify-center rounded-xl bg-blue-500/10 text-blue-400">
-                <svg
-                  aria-hidden="true"
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  strokeWidth="1.75"
-                  stroke="currentColor"
-                  className="size-5"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456Z"
-                  />
-                </svg>
-              </span>
-              <h3 className="mt-4 font-semibold text-white">Auto-match a reference</h3>
-              <p className="mt-2 text-sm leading-relaxed text-gray-400">
-                Drop in any frame you love and Halcyon matches its curves, split tones and grain
-                across the whole shoot.
-              </p>
-            </div>
-            <div className="rounded-2xl border border-gray-800 bg-gray-900 p-6">
-              <span className="inline-flex size-10 items-center justify-center rounded-xl bg-blue-500/10 text-blue-400">
-                <svg
-                  aria-hidden="true"
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  strokeWidth="1.75"
-                  stroke="currentColor"
-                  className="size-5"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M4.098 19.902a3.75 3.75 0 0 0 5.304 0l6.401-6.402M6.75 21A3.75 3.75 0 0 1 3 17.25V4.125C3 3.504 3.504 3 4.125 3h5.25c.621 0 1.125.504 1.125 1.125v4.072M6.75 21a3.75 3.75 0 0 0 3.75-3.75V8.197M6.75 21h13.125c.621 0 1.125-.504 1.125-1.125v-5.25c0-.621-.504-1.125-1.125-1.125h-4.072M10.5 8.197l2.88-2.88c.438-.439 1.15-.439 1.59 0l3.712 3.713c.44.44.44 1.152 0 1.59l-2.879 2.88M6.75 17.25h.008v.008H6.75v-.008Z"
-                  />
-                </svg>
-              </span>
-              <h3 className="mt-4 font-semibold text-white">Film looks, tuned by hand</h3>
-              <p className="mt-2 text-sm leading-relaxed text-gray-400">
-                Forty looks built from scanned negatives, each with a strength dial that stays
-                natural at 100%.
-              </p>
-            </div>
-            <div className="rounded-2xl border border-gray-800 bg-gray-900 p-6">
-              <span className="inline-flex size-10 items-center justify-center rounded-xl bg-blue-500/10 text-blue-400">
-                <svg
-                  aria-hidden="true"
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  strokeWidth="1.75"
-                  stroke="currentColor"
-                  className="size-5"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z"
-                  />
-                </svg>
-              </span>
-              <h3 className="mt-4 font-semibold text-white">Batch 2,000 RAWs in minutes</h3>
-              <p className="mt-2 text-sm leading-relaxed text-gray-400">
-                Grades render on your GPU while you cull, so the set is ready before the client
-                gallery is.
-              </p>
-            </div>
-          </section>
-
-          <section className="mx-auto max-w-3xl px-6 pt-24 text-center">
-            <p className="text-2xl font-medium tracking-tight text-balance text-gray-100 sm:text-3xl">
-              “We shot a wedding on three bodies and two phones. Halcyon made it look like one
-              camera by midnight.”
-            </p>
-            <p className="mt-4 text-sm text-gray-400">Maya Okafor, Okafor &amp; Lin Studio</p>
-          </section>
-
-          <section id="pricing" className="px-3 pt-24">
-            <div className="mx-auto max-w-6xl rounded-[28px] bg-white px-6 py-14 text-center text-gray-950">
-              <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-                Free for 14 days, then $12 a month.
-              </h2>
-              <p className="mx-auto mt-3 max-w-md text-gray-600">
-                Every film look, unlimited batches and the Lightroom plugin. Cancel from the app.
-              </p>
-              <a
-                href="#"
-                className="mt-7 inline-flex rounded-lg bg-gray-950 px-5 py-2.5 text-sm font-semibold text-white hover:bg-gray-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
-              >
-                Start free trial
-              </a>
-            </div>
-          </section>
-
-          <footer
-            id="changelog"
-            className="mx-auto mt-20 flex max-w-6xl flex-wrap justify-between gap-4 border-t border-gray-800 px-6 py-8 text-sm text-gray-500"
-          >
+          <footer id="changelog" className="mx-auto mt-16 flex max-w-5xl flex-wrap justify-between gap-4 border-t px-6 py-8 text-sm border-gray-800 text-gray-500">
             <p>© 2026 Halcyon Labs</p>
             <p>Version 4.2 · Released 18 December</p>
           </footer>
