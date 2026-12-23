@@ -76,7 +76,7 @@ export function MapListingSplitVariant1Dark({
       </div>
 
       <div className="relative flex-1 bg-gray-800">
-        <div className="absolute inset-0" style={{backgroundImage: 'linear-gradient(#374151 1px, transparent 1px), linear-gradient(90deg, #374151 1px, transparent 1px)', backgroundSize: '24px 24px'}}></div>
+        <div className="absolute inset-0" style={{backgroundImage: 'linear-gradient(#353536 1px, transparent 1px), linear-gradient(90deg, #353536 1px, transparent 1px)', backgroundSize: '24px 24px'}}></div>
 
         <span className="absolute left-[22%] top-[30%] flex size-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[11px] font-bold text-gray-900 shadow">1</span>
         <span className="absolute left-[52%] top-[42%] flex size-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-xs font-bold text-gray-900 shadow-lg ring-4 ring-white/20">2</span>

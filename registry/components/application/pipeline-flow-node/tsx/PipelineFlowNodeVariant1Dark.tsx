@@ -36,7 +36,7 @@ export function PipelineFlowNodeVariant1Dark({
 }: PipelineFlowNodeVariant1DarkProps) {
   const defaultContent = (
     <>
-<div className="relative w-full max-w-lg" style={{backgroundImage: 'radial-gradient(#374151 1px, transparent 1px)', backgroundSize: '18px 18px'}}>
+<div className="relative w-full max-w-lg" style={{backgroundImage: 'radial-gradient(#353536 1px, transparent 1px)', backgroundSize: '18px 18px'}}>
       <div className="flex items-center justify-center gap-16 py-10">
         <div className="relative">
           <span className="absolute right-0 top-1/2 size-2.5 -translate-y-1/2 translate-x-1/2 rounded-full border-2 border-gray-900 bg-gray-500 shadow"></span>
