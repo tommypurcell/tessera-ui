@@ -163,3 +163,8 @@ export function getRegistryTsxSource(category, slug, index, dark) {
   const tsxSourcePath = path.resolve(path.dirname(registryFilePath), registryVariant.source.tsx)
   return fs.readFileSync(tsxSourcePath, 'utf8').trim()
 }
+
+export function getRegistryEntry(category, slug) {
+  const registryFilePath = path.join(registryRoot, category, slug, 'registry.json')
+  return fs.existsSync(registryFilePath) ? JSON.parse(fs.readFileSync(registryFilePath, 'utf8')) : null
+}

@@ -40,10 +40,9 @@ function AgentWorkspaceSite() {
   )
 }
 
-// Ops Console has no dark variants, so it always renders in light.
 function OpsConsoleSite() {
   return (
-    <div className="site-example light-only bg-white">
+    <div className="site-example bg-white dark:bg-slate-950">
       <main id="main-content">
         <OpsDashboardWorkspace />
       </main>

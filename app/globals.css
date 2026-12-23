@@ -62,3 +62,14 @@
   .light-only { color-scheme: light; }
   .dark .preview-frame--light { filter: invert(0.92) hue-rotate(180deg); }
 }
+
+/* Theme switch: the new theme rises up over the old one (see ThemeToggle). */
+html[data-theme-motion]::view-transition-old(root) { animation: none; }
+html[data-theme-motion]::view-transition-new(root) {
+  animation: theme-rise 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes theme-rise {
+  from { clip-path: inset(100% 0 0 0); }
+  to { clip-path: inset(0); }
+}
+

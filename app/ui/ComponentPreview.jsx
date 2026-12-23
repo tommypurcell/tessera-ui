@@ -1,11 +1,11 @@
 'use client'
 
-import { Check, Code2, Copy, Eye, Hash, Monitor, RotateCcw, Smartphone } from 'lucide-react'
+import { Check, Copy, Hash, Monitor, RotateCcw, Smartphone, Tablet } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 
 const previewWidths = [
   { label: 'Mobile', width: '340px', icon: Smartphone },
-  { label: 'Tablet', width: '768px', icon: Monitor },
+  { label: 'Tablet', width: '768px', icon: Tablet },
   { label: 'Full', width: '100%', icon: Monitor },
 ]
 
@@ -152,53 +152,57 @@ export default function ComponentPreview({
     }
   }
 
+  const tabClass = (isActive) =>
+    `rounded-lg px-3.5 py-1.5 text-sm font-medium transition-colors ${isActive ? 'bg-white text-gray-950 shadow-sm' : 'text-gray-500 hover:text-gray-950'}`
+  const iconButtonClass = (isActive) =>
+    `rounded-lg p-2 transition-colors ${isActive ? 'bg-gray-100 text-gray-950' : 'text-gray-500 hover:bg-gray-100 hover:text-gray-950'}`
+
   return (
-    <section
-      id={component.id}
-      className={`overflow-hidden rounded-lg border border-gray-200 bg-gray-50 ${themeVisibility ?? ''}`}
-    >
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-gray-200 p-4">
-        <a href={`#${component.id}`} className="group flex items-center gap-2">
-          <h2 className="text-lg font-medium text-gray-950">{component.title}</h2>
-          <Hash className="size-4 text-gray-400 opacity-0 transition-opacity group-hover:opacity-100" />
-        </a>
+    <section id={component.id} className={`scroll-mt-24 ${themeVisibility ?? ''}`}>
+      <a href={`#${component.id}`} className="group inline-flex items-center gap-2">
+        <h2 className="text-xl font-semibold tracking-tight text-gray-950">{component.title}</h2>
+        <Hash className="size-4 text-gray-400 opacity-0 transition-opacity group-hover:opacity-100" />
+      </a>
+      {component.description && <p className="mt-1.5 text-sm text-gray-600">{component.description}</p>}
+
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+        <div role="tablist" aria-label="Preview or code" className="inline-flex rounded-xl border border-gray-200 bg-gray-100 p-1">
+          <button type="button" role="tab" aria-selected={isPreviewVisible} onClick={() => setIsPreviewVisible(true)} className={tabClass(isPreviewVisible)}>
+            Preview
+          </button>
+          <button type="button" role="tab" aria-selected={!isPreviewVisible} onClick={() => setIsPreviewVisible(false)} className={tabClass(!isPreviewVisible)}>
+            Code
+          </button>
+        </div>
 
         <div className="flex items-center gap-1">
-          {previewWidths.map(({ label, width, icon: Icon }) => (
-            <button
-              type="button"
-              title={label}
-              aria-label={`${label} preview`}
-              key={width}
-              onClick={() => setPreviewWidth(width)}
-              className={`rounded p-2 ${previewWidth === width ? 'bg-gray-200 text-gray-950' : 'text-gray-600 hover:bg-gray-100'}`}
-            >
-              <Icon className="size-4" />
-            </button>
-          ))}
-          <button
-            type="button"
-            onClick={() => setIsPreviewVisible(!isPreviewVisible)}
-            className="ml-1 rounded p-2 text-gray-600 hover:bg-gray-100"
-            aria-label="Toggle preview and code"
-          >
-            {isPreviewVisible ? <Code2 className="size-4" /> : <Eye className="size-4" />}
-          </button>
+          {isPreviewVisible &&
+            previewWidths.map(({ label, width, icon: Icon }) => (
+              <button
+                type="button"
+                title={label}
+                aria-label={`${label} preview`}
+                aria-pressed={previewWidth === width}
+                key={width}
+                onClick={() => setPreviewWidth(width)}
+                className={iconButtonClass(previewWidth === width)}
+              >
+                <Icon className="size-4" />
+              </button>
+            ))}
           <button
             type="button"
             onClick={copyCode}
-            className="rounded p-2 text-gray-600 hover:bg-gray-100"
+            title={`Copy ${selectedCodeFormat.toUpperCase()}`}
+            className={iconButtonClass(false)}
             aria-label={`Copy ${selectedCodeFormat.toUpperCase()} code`}
           >
-            {hasCopiedCode ? (
-              <Check className="size-4 text-green-700" />
-            ) : (
-              <Copy className="size-4" />
-            )}
+            {hasCopiedCode ? <Check className="size-4 text-green-600" /> : <Copy className="size-4" />}
           </button>
         </div>
       </div>
 
+      <div className="mt-3 overflow-hidden rounded-2xl border border-gray-200 bg-gray-50">
       {isPreviewVisible ? (
         <iframe
           ref={iframeReference}
@@ -206,7 +210,7 @@ export default function ComponentPreview({
           title={component.title}
           loading={component.index === 1 && !component.dark ? 'eager' : 'lazy'}
           onLoad={handlePreviewLoad}
-          className={`mx-auto block w-full ring-1 ring-gray-200 transition-[max-width] duration-300 ${component.wrapper ?? ''} ${component.dark ? 'bg-gray-900' : 'preview-frame--light bg-white'}`}
+          className={`mx-auto block w-full transition-[max-width] duration-300 ${component.wrapper ?? ''} ${component.dark ? 'bg-gray-900' : 'preview-frame--light bg-white'}`}
           style={{
             maxWidth: previewWidth,
             ...(component.wrapper ? {} : { height: `${previewHeight}px` }),
@@ -236,7 +240,7 @@ export default function ComponentPreview({
           </div>
           {selectedCodeFormat === 'html' && (
             <div className="flex items-center justify-between gap-4 border-b border-gray-800 bg-gray-950 px-4 py-2 text-xs text-gray-400">
-              <span>Edit HTML, then select the eye icon to preview your changes.</span>
+              <span>Edit the HTML, then open Preview to see your changes.</span>
               <button
                 type="button"
                 onClick={() => setEditableHtml(markup)}
@@ -270,12 +274,7 @@ export default function ComponentPreview({
           )}
         </div>
       )}
-
-      {component.description && (
-        <p className="border-t border-gray-200 bg-white px-4 py-3 text-sm text-gray-600">
-          {component.description}
-        </p>
-      )}
+      </div>
     </section>
   )
 }
