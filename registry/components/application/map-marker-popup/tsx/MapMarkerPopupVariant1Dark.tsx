@@ -37,7 +37,7 @@ export function MapMarkerPopupVariant1Dark({
   const defaultContent = (
     <>
       <div
-            className="relative flex h-64 w-full max-w-md items-center justify-center overflow-hidden rounded-lg border border-gray-700 bg-[radial-gradient(circle_at_1px_1px,#374151_1px,transparent_0)] [background-size:18px_18px]"
+            className="relative flex h-64 w-full max-w-md items-center justify-center overflow-hidden rounded-lg border border-gray-700 bg-[radial-gradient(circle_at_1px_1px,#353536_1px,transparent_0)] [background-size:18px_18px]"
           >
             <div className="relative">
               <div className="absolute left-1/2 top-full flex -translate-x-1/2 flex-col items-center">

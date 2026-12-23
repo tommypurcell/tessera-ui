@@ -21,9 +21,9 @@ const cx = (...classes: Array<string | false | null | undefined>) =>
   classes.filter(Boolean).join(' ')
 const atom = 'inline-flex items-center justify-center'
 const focus =
-  'outline-none focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950'
+  'outline-none focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-950'
 const tone = {
-  neutral: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200',
+  neutral: 'bg-slate-100 text-slate-700 dark:bg-gray-800 dark:text-gray-200',
   brand: 'bg-blue-600 text-white dark:bg-blue-500 dark:text-white',
   information: 'bg-sky-50 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300',
   success: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300',
@@ -31,7 +31,7 @@ const tone = {
   danger: 'bg-red-50 text-red-700 dark:bg-red-950/60 dark:text-red-300',
 } satisfies Record<AtomTone, string>
 const solidTone = {
-  neutral: 'bg-slate-900 text-white dark:bg-white dark:text-slate-950',
+  neutral: 'bg-slate-900 text-white dark:bg-white dark:text-gray-950',
   brand: 'bg-blue-600 text-white hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-400',
   information: 'bg-sky-600 text-white hover:bg-sky-700 dark:bg-sky-500',
   success: 'bg-emerald-600 text-white hover:bg-emerald-700 dark:bg-emerald-500',
@@ -123,7 +123,7 @@ export const KeyboardKey = ({ children, className, ...props }: BoxProps) => (
   <kbd
     className={cx(
       atom,
-      'min-h-5 min-w-5 rounded border border-slate-300 bg-slate-50 px-1.5 font-mono text-[11px] font-medium text-slate-700 shadow-[0_1px_0_#cbd5e1] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:shadow-[0_1px_0_#0f172a]',
+      'min-h-5 min-w-5 rounded border border-slate-300 bg-slate-50 px-1.5 font-mono text-[11px] font-medium text-slate-700 shadow-[0_1px_0_#cbd5e1] dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200 dark:shadow-[0_1px_0_#0f172a]',
       className,
     )}
     {...props}
@@ -155,7 +155,7 @@ export const NotificationDot = ({ children, className, ...props }: BoxProps) => 
     role="status"
     className={cx(
       atom,
-      'min-size-2 size-2 rounded-full bg-red-500 ring-2 ring-white dark:ring-slate-950',
+      'min-size-2 size-2 rounded-full bg-red-500 ring-2 ring-white dark:ring-gray-950',
       children ? 'h-5 w-auto px-1.5 text-[10px] font-bold text-white' : false,
       className,
     )}
@@ -179,7 +179,7 @@ export const Avatar = ({
   <span
     className={cx(
       atom,
-      'relative shrink-0 overflow-hidden rounded-full bg-slate-100 font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-200',
+      'relative shrink-0 overflow-hidden rounded-full bg-slate-100 font-semibold text-slate-700 dark:bg-gray-800 dark:text-gray-200',
       sizeClass[size],
       className,
     )}
@@ -209,14 +209,14 @@ export const AvatarBadge = ({
     aria-label={`${badgeTone} status`}
     tone={badgeTone}
     size="xs"
-    className={cx('absolute right-0 bottom-0 ring-2 ring-white dark:ring-slate-950', className)}
+    className={cx('absolute right-0 bottom-0 ring-2 ring-white dark:ring-gray-950', className)}
     {...props}
   />
 )
 export const AvatarGroup = ({ children, className, ...props }: DivProps) => (
   <div
     className={cx(
-      'flex -space-x-2 [&>*]:ring-2 [&>*]:ring-white dark:[&>*]:ring-slate-950',
+      'flex -space-x-2 [&>*]:ring-2 [&>*]:ring-white dark:[&>*]:ring-gray-950',
       className,
     )}
     {...props}
@@ -255,7 +255,7 @@ export const ImagePlaceholder = ({ children = 'No image', className, ...props }:
     role="img"
     className={cx(
       atom,
-      'aspect-square size-14 rounded-md bg-slate-100 text-xs text-slate-500 dark:bg-slate-800 dark:text-slate-400',
+      'aspect-square size-14 rounded-md bg-slate-100 text-xs text-slate-500 dark:bg-gray-800 dark:text-gray-400',
       className,
     )}
     {...props}
@@ -272,7 +272,7 @@ export const ColorSwatch = ({
     role="img"
     aria-label={`${swatchTone} color`}
     className={cx(
-      'inline-block size-8 rounded-full ring-2 ring-white ring-offset-1 ring-offset-slate-300 dark:ring-slate-950',
+      'inline-block size-8 rounded-full ring-2 ring-white ring-offset-1 ring-offset-slate-300 dark:ring-gray-950',
       dotTone[swatchTone],
       className,
     )}
@@ -282,7 +282,7 @@ export const ColorSwatch = ({
 export const AspectRatioFrame = ({ children, className, ...props }: DivProps) => (
   <div
     className={cx(
-      'aspect-video overflow-hidden rounded-lg bg-slate-100 dark:bg-slate-900 [&>*]:size-full',
+      'aspect-video overflow-hidden rounded-lg bg-slate-100 dark:bg-gray-900 [&>*]:size-full',
       className,
     )}
     {...props}
@@ -297,14 +297,14 @@ export const Label = ({
   ...props
 }: LabelHTMLAttributes<HTMLLabelElement> & Children) => (
   <label
-    className={cx('text-sm leading-5 font-semibold text-slate-900 dark:text-slate-100', className)}
+    className={cx('text-sm leading-5 font-semibold text-slate-900 dark:text-gray-100', className)}
     {...props}
   >
     {children}
   </label>
 )
 const field =
-  'h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-950 shadow-sm placeholder:text-slate-400 outline-none transition-colors focus-visible:border-blue-600 focus-visible:ring-2 focus-visible:ring-blue-600/20 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500 dark:disabled:bg-slate-900'
+  'h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-950 shadow-sm placeholder:text-slate-400 outline-none transition-colors focus-visible:border-blue-600 focus-visible:ring-2 focus-visible:ring-blue-600/20 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500 dark:border-gray-700 dark:bg-gray-950 dark:text-gray-100 dark:placeholder:text-gray-500 dark:disabled:bg-gray-900'
 export const TextInput = ({ className, ...props }: InputHTMLAttributes<HTMLInputElement>) => (
   <input className={cx(field, focus, className)} {...props} />
 )
@@ -326,7 +326,7 @@ export const Checkbox = ({ className, ...props }: InputHTMLAttributes<HTMLInputE
   <input
     type="checkbox"
     className={cx(
-      'size-4 rounded border-slate-300 text-blue-600 accent-blue-600 focus-visible:ring-2 focus-visible:ring-blue-600/30 disabled:opacity-50 dark:border-slate-600',
+      'size-4 rounded border-slate-300 text-blue-600 accent-blue-600 focus-visible:ring-2 focus-visible:ring-blue-600/30 disabled:opacity-50 dark:border-gray-600',
       className,
     )}
     {...props}
@@ -336,7 +336,7 @@ export const Radio = ({ className, ...props }: InputHTMLAttributes<HTMLInputElem
   <input
     type="radio"
     className={cx(
-      'size-4 border-slate-300 text-blue-600 accent-blue-600 focus-visible:ring-2 focus-visible:ring-blue-600/30 disabled:opacity-50 dark:border-slate-600',
+      'size-4 border-slate-300 text-blue-600 accent-blue-600 focus-visible:ring-2 focus-visible:ring-blue-600/30 disabled:opacity-50 dark:border-gray-600',
       className,
     )}
     {...props}
@@ -353,7 +353,7 @@ export const Switch = ({ checked, className, ...props }: InputHTMLAttributes<HTM
     <input type="checkbox" role="switch" checked={checked} className="peer sr-only" {...props} />
     <span
       aria-hidden="true"
-      className="h-5 w-9 rounded-full bg-slate-300 transition-colors peer-checked:bg-blue-600 peer-focus-visible:ring-2 peer-focus-visible:ring-blue-600/30 peer-disabled:opacity-50 after:absolute after:top-0.5 after:left-0.5 after:size-4 after:rounded-full after:bg-white after:shadow-sm after:transition-transform peer-checked:after:translate-x-4 dark:bg-slate-700"
+      className="h-5 w-9 rounded-full bg-slate-300 transition-colors peer-checked:bg-blue-600 peer-focus-visible:ring-2 peer-focus-visible:ring-blue-600/30 peer-disabled:opacity-50 after:absolute after:top-0.5 after:left-0.5 after:size-4 after:rounded-full after:bg-white after:shadow-sm after:transition-transform peer-checked:after:translate-x-4 dark:bg-gray-700"
     />
   </label>
 )
@@ -364,7 +364,7 @@ export const FileInput = ({ className, ...props }: InputHTMLAttributes<HTMLInput
   <input
     type="file"
     className={cx(
-      'block w-full text-sm text-slate-600 file:mr-3 file:rounded-md file:border-0 file:bg-slate-900 file:px-3 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-slate-700 disabled:opacity-50 dark:text-slate-300 dark:file:bg-white dark:file:text-slate-950',
+      'block w-full text-sm text-slate-600 file:mr-3 file:rounded-md file:border-0 file:bg-slate-900 file:px-3 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-slate-700 disabled:opacity-50 dark:text-gray-300 dark:file:bg-white dark:file:text-gray-950',
       className,
     )}
     {...props}
@@ -377,7 +377,7 @@ export const OTPSlot = ({ className, ...props }: InputHTMLAttributes<HTMLInputEl
     aria-label={props['aria-label'] ?? 'Verification code digit'}
     className={cx(
       atom,
-      'size-11 rounded-lg border border-slate-300 bg-white text-center text-xl font-semibold text-slate-950 tabular-nums shadow-sm outline-none focus-visible:border-blue-600 focus-visible:ring-2 focus-visible:ring-blue-600/20 dark:border-slate-700 dark:bg-slate-950 dark:text-white',
+      'size-11 rounded-lg border border-slate-300 bg-white text-center text-xl font-semibold text-slate-950 tabular-nums shadow-sm outline-none focus-visible:border-blue-600 focus-visible:ring-2 focus-visible:ring-blue-600/20 dark:border-gray-700 dark:bg-gray-950 dark:text-white',
       className,
     )}
     {...props}
@@ -386,7 +386,7 @@ export const OTPSlot = ({ className, ...props }: InputHTMLAttributes<HTMLInputEl
 export const SliderTrack = ({ children, className, ...props }: BoxProps) => (
   <span
     className={cx(
-      'relative inline-flex h-1.5 w-48 rounded-full bg-slate-200 dark:bg-slate-700',
+      'relative inline-flex h-1.5 w-48 rounded-full bg-slate-200 dark:bg-gray-700',
       className,
     )}
     {...props}
@@ -409,7 +409,7 @@ export const SliderThumb = ({ className, ...props }: BoxProps) => (
     aria-valuenow={66}
     tabIndex={0}
     className={cx(
-      'absolute top-1/2 left-2/3 size-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-blue-600 bg-white shadow-sm outline-none focus-visible:ring-2 focus-visible:ring-blue-600/30 dark:bg-slate-950',
+      'absolute top-1/2 left-2/3 size-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-blue-600 bg-white shadow-sm outline-none focus-visible:ring-2 focus-visible:ring-blue-600/30 dark:bg-gray-950',
       className,
     )}
     {...props}
@@ -419,7 +419,7 @@ export const InputPrefix = ({ children, className, ...props }: BoxProps) => (
   <span
     className={cx(
       atom,
-      'h-10 shrink-0 rounded-l-lg border border-r-0 border-slate-300 bg-slate-50 px-3 text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400',
+      'h-10 shrink-0 rounded-l-lg border border-r-0 border-slate-300 bg-slate-50 px-3 text-sm text-slate-500 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-400',
       className,
     )}
     {...props}
@@ -431,7 +431,7 @@ export const InputSuffix = ({ children, className, ...props }: BoxProps) => (
   <span
     className={cx(
       atom,
-      'h-10 shrink-0 rounded-r-lg border border-l-0 border-slate-300 bg-slate-50 px-3 text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400',
+      'h-10 shrink-0 rounded-r-lg border border-l-0 border-slate-300 bg-slate-50 px-3 text-sm text-slate-500 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-400',
       className,
     )}
     {...props}
@@ -460,7 +460,7 @@ export const RequiredIndicator = ({ className, ...props }: BoxProps) => (
 )
 export const CharacterCounter = ({ children = '24 / 160', className, ...props }: BoxProps) => (
   <span
-    className={cx('text-xs text-slate-500 tabular-nums dark:text-slate-400', className)}
+    className={cx('text-xs text-slate-500 tabular-nums dark:text-gray-400', className)}
     {...props}
   >
     {children}
@@ -495,7 +495,7 @@ export const ProgressTrack = ({ children, className, ...props }: BoxProps) => (
     aria-valuemax={100}
     aria-valuenow={66}
     className={cx(
-      'relative inline-flex h-2 w-48 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700',
+      'relative inline-flex h-2 w-48 overflow-hidden rounded-full bg-slate-200 dark:bg-gray-700',
       className,
     )}
     {...props}
@@ -528,14 +528,14 @@ export const CircularProgress = ({
     style={{ background: `conic-gradient(#2563eb ${value}%, #e2e8f0 0)`, ...props.style }}
     {...props}
   >
-    <span className="size-7 rounded-full bg-white dark:bg-slate-950" />
+    <span className="size-7 rounded-full bg-white dark:bg-gray-950" />
   </span>
 )
 export const SkeletonLine = ({ className, ...props }: BoxProps) => (
   <span
     aria-hidden="true"
     className={cx(
-      'skeleton-shimmer inline-flex h-3 w-48 rounded-full bg-slate-200 motion-safe:animate-pulse dark:bg-slate-800',
+      'skeleton-shimmer inline-flex h-3 w-48 rounded-full bg-slate-200 motion-safe:animate-pulse dark:bg-gray-800',
       className,
     )}
     {...props}
@@ -545,7 +545,7 @@ export const SkeletonBlock = ({ className, ...props }: BoxProps) => (
   <span
     aria-hidden="true"
     className={cx(
-      'skeleton-shimmer inline-flex h-24 w-48 rounded-md bg-slate-200 motion-safe:animate-pulse dark:bg-slate-800',
+      'skeleton-shimmer inline-flex h-24 w-48 rounded-md bg-slate-200 motion-safe:animate-pulse dark:bg-gray-800',
       className,
     )}
     {...props}
@@ -555,7 +555,7 @@ export const SkeletonCircle = ({ className, ...props }: BoxProps) => (
   <span
     aria-hidden="true"
     className={cx(
-      'skeleton-shimmer inline-flex size-10 rounded-full bg-slate-200 motion-safe:animate-pulse dark:bg-slate-800',
+      'skeleton-shimmer inline-flex size-10 rounded-full bg-slate-200 motion-safe:animate-pulse dark:bg-gray-800',
       className,
     )}
     {...props}
@@ -581,21 +581,21 @@ export const ActivityPulse = ({
 
 export const Separator = ({ className, ...props }: HTMLAttributes<HTMLHRElement>) => (
   <hr
-    className={cx('border-0 border-t border-slate-200 dark:border-slate-800', className)}
+    className={cx('border-0 border-t border-slate-200 dark:border-gray-800', className)}
     {...props}
   />
 )
 export const VerticalSeparator = ({ className, ...props }: BoxProps) => (
   <span
     aria-hidden="true"
-    className={cx('inline-block h-5 w-px bg-slate-200 dark:bg-slate-800', className)}
+    className={cx('inline-block h-5 w-px bg-slate-200 dark:bg-gray-800', className)}
     {...props}
   />
 )
 export const DividerWithLabel = ({ children, className, ...props }: DivProps) => (
   <div
     className={cx(
-      'flex items-center gap-3 text-xs font-medium text-slate-500 dark:text-slate-400',
+      'flex items-center gap-3 text-xs font-medium text-slate-500 dark:text-gray-400',
       className,
     )}
     {...props}
@@ -631,7 +631,7 @@ export const Container = ({ children, className, ...props }: DivProps) => (
 export const Surface = ({ children, className, ...props }: DivProps) => (
   <div
     className={cx(
-      'rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900',
+      'rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-gray-800 dark:bg-gray-900',
       className,
     )}
     {...props}
@@ -642,7 +642,7 @@ export const Surface = ({ children, className, ...props }: DivProps) => (
 export const InsetSurface = ({ children, className, ...props }: DivProps) => (
   <div
     className={cx(
-      'rounded-lg border border-slate-200/80 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-950',
+      'rounded-lg border border-slate-200/80 bg-slate-50 p-3 dark:border-gray-800 dark:bg-gray-950',
       className,
     )}
     {...props}
@@ -653,7 +653,7 @@ export const InsetSurface = ({ children, className, ...props }: DivProps) => (
 export const FocusRing = ({ children, className, ...props }: BoxProps) => (
   <span
     className={cx(
-      'rounded-md focus-within:ring-2 focus-within:ring-blue-600 focus-within:ring-offset-2 dark:focus-within:ring-offset-slate-950',
+      'rounded-md focus-within:ring-2 focus-within:ring-blue-600 focus-within:ring-offset-2 dark:focus-within:ring-offset-gray-950',
       className,
     )}
     {...props}

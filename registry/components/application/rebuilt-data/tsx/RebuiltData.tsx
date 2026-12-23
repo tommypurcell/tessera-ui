@@ -5,7 +5,7 @@ const cx = (...classes: Array<string | false | undefined>) => classes.filter(Boo
 export const Chart = ({ className, ...props }: Props) => (
   <div
     className={cx(
-      'grid gap-3 rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900',
+      'grid gap-3 rounded-xl border border-slate-200 bg-white p-4 dark:border-gray-800 dark:bg-gray-900',
       className,
     )}
     {...props}
@@ -22,7 +22,7 @@ export const Chart = ({ className, ...props }: Props) => (
     <div
       role="img"
       aria-label="Revenue trend rising over six months"
-      className="flex h-28 items-end gap-2 border-b border-l border-slate-200 px-3 dark:border-slate-700"
+      className="flex h-28 items-end gap-2 border-b border-l border-slate-200 px-3 dark:border-gray-700"
     >
       {[35, 48, 42, 62, 58, 84, 72, 96].map((height, index) => (
         <span
@@ -37,14 +37,14 @@ export const Chart = ({ className, ...props }: Props) => (
 export const DataTable = ({ className, ...props }: Props) => (
   <div
     className={cx(
-      'overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900',
+      'overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-gray-800 dark:bg-gray-900',
       className,
     )}
     {...props}
   >
     <table className="w-full text-left text-sm">
       <caption className="sr-only">Recent projects</caption>
-      <thead className="bg-slate-50 text-xs font-semibold text-slate-500 dark:bg-slate-950">
+      <thead className="bg-slate-50 text-xs font-semibold text-slate-500 dark:bg-gray-950">
         <tr>
           <th scope="col" className="px-4 py-3">
             Project
@@ -57,7 +57,7 @@ export const DataTable = ({ className, ...props }: Props) => (
           </th>
         </tr>
       </thead>
-      <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+      <tbody className="divide-y divide-slate-100 dark:divide-gray-800">
         <tr>
           <th scope="row" className="px-4 py-3 font-medium">
             Atlas

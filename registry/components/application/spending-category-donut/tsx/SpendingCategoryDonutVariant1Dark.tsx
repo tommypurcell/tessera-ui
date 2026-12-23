@@ -43,7 +43,7 @@ export function SpendingCategoryDonutVariant1Dark({
       <div className="mt-4 flex items-center gap-6">
         <div className="relative shrink-0" style={{width: '180px', height: '180px'}}>
           <svg viewBox="0 0 180 180" className="size-full">
-            <circle cx="90.0" cy="90.0" r="70" fill="none" stroke="#374151" strokeWidth="22" />
+            <circle cx="90.0" cy="90.0" r="70" fill="none" stroke="#353536" strokeWidth="22" />
             <circle cx="90.0" cy="90.0" r="70" fill="none" stroke="#60a5fa" strokeWidth="22" strokeDasharray="227.77 212.06" strokeDashoffset="0.00" transform="rotate(-90 90.0 90.0)" />
           <circle cx="90.0" cy="90.0" r="70" fill="none" stroke="#a78bfa" strokeWidth="22" strokeDasharray="97.39 342.43" strokeDashoffset="-227.77" transform="rotate(-90 90.0 90.0)" />
           <circle cx="90.0" cy="90.0" r="70" fill="none" stroke="#f472b6" strokeWidth="22" strokeDasharray="53.41 386.42" strokeDashoffset="-325.15" transform="rotate(-90 90.0 90.0)" />

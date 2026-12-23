@@ -49,11 +49,11 @@ export function SprintBurndownChartVariant1Dark({
       </div>
 
       <svg viewBox="0 0 480 200" className="mt-4 w-full">
-          <line x1="0" y1="0.0" x2="480" y2="0.0" stroke="#374151" strokeWidth="1" />
-          <line x1="0" y1="50.0" x2="480" y2="50.0" stroke="#374151" strokeWidth="1" />
-          <line x1="0" y1="100.0" x2="480" y2="100.0" stroke="#374151" strokeWidth="1" />
-          <line x1="0" y1="150.0" x2="480" y2="150.0" stroke="#374151" strokeWidth="1" />
-          <line x1="0" y1="200.0" x2="480" y2="200.0" stroke="#374151" strokeWidth="1" />
+          <line x1="0" y1="0.0" x2="480" y2="0.0" stroke="#353536" strokeWidth="1" />
+          <line x1="0" y1="50.0" x2="480" y2="50.0" stroke="#353536" strokeWidth="1" />
+          <line x1="0" y1="100.0" x2="480" y2="100.0" stroke="#353536" strokeWidth="1" />
+          <line x1="0" y1="150.0" x2="480" y2="150.0" stroke="#353536" strokeWidth="1" />
+          <line x1="0" y1="200.0" x2="480" y2="200.0" stroke="#353536" strokeWidth="1" />
           <line x1="288.0" y1="0" x2="288.0" y2="200" stroke="#f87171" strokeWidth="1.5" strokeDasharray="4 4" />
           <path d="M0.0,0.0 L48.0,20.0 L96.0,40.0 L144.0,60.0 L192.0,80.0 L240.0,100.0 L288.0,120.0 L336.0,140.0 L384.0,160.0 L432.0,180.0 L480.0,200.0" fill="none" stroke="#4b5563" strokeWidth="1.5" strokeDasharray="5 4" />
           <path d="M0.0,0.0 L48.0,15.0 L96.0,30.0 L144.0,37.5 L192.0,55.0 L240.0,75.0 L288.0,90.0" fill="none" stroke="#60a5fa" strokeWidth="2" />

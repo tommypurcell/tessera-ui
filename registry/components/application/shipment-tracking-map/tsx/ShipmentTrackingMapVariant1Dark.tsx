@@ -38,7 +38,7 @@ export function ShipmentTrackingMapVariant1Dark({
     <>
 <div className="w-full max-w-lg overflow-hidden rounded-lg border border-gray-700 bg-gray-900 shadow-sm">
       <div className="relative h-56 bg-gray-800">
-        <div className="absolute inset-0" style={{backgroundImage: 'linear-gradient(#374151 1px, transparent 1px), linear-gradient(90deg, #374151 1px, transparent 1px)', backgroundSize: '24px 24px'}}></div>
+        <div className="absolute inset-0" style={{backgroundImage: 'linear-gradient(#353536 1px, transparent 1px), linear-gradient(90deg, #353536 1px, transparent 1px)', backgroundSize: '24px 24px'}}></div>
 
         <svg viewBox="0 0 400 224" className="absolute inset-0 h-full w-full">
           <path d="M60,180 Q140,60 220,110 T340,50" fill="none" stroke="#60a5fa" strokeWidth="2.5" strokeDasharray="6 5" />
