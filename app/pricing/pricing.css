@@ -1,8 +1,8 @@
-/* /pricing, after Arc UI's paywall: one rounded shell holding two cards one
-   step lighter than it, a giant tabular price, a hairline, then features.
+/* /pricing, a 1:1 copy of Arc UI's paywall cards in the Tessera violet:
+   one rounded shell, two tall airy cards, a neutral segmented toggle, huge
+   prices, a 4-row feature list, and a full-width CTA pinned to the bottom.
    Tokens live on .pricing so light and dark only swap values. */
 .pricing {
-  --pr-page: #ffffff;
   --pr-shell: #f5f5f6;
   --pr-card: #ffffff;
   --pr-line: rgb(14 14 16 / 0.08);
@@ -11,39 +11,46 @@
   --ink-2: #4b4b51;
   --ink-3: #6e6e75;
   --pr-brand: #7c3aed;
-  --pr-brand-ink: #ffffff;
-  --pr-brand-soft: rgb(124 58 237 / 0.08);
-  --pr-glow: rgb(124 58 237 / 0.06);
-  --pr-soon: #ececee;
-  --pr-soon-ink: #4b4b51;
+  --pr-brand-hover: #6d28d9;
+  --pr-icon: #7c3aed;
+  --pr-track: #f5f5f6;
+  --pr-seg: #ffffff;
+  --pr-seg-shadow: 0 1px 2px rgb(14 14 16 / 0.08), 0 1px 1px rgb(14 14 16 / 0.04);
+  --pr-pill: #f0f0f1;
+  --pr-outline-bg: #ffffff;
+  --pr-outline-line: #e5e5e6;
+  --pr-glow: rgb(124 58 237 / 0.12);
+  --pr-glow-faint: rgb(124 58 237 / 0.05);
 
   width: 100%;
-  max-width: 64rem;
+  max-width: 90rem;
   margin-inline: auto;
-  padding: 72px 16px 24px;
+  padding: 72px 32px 24px;
   color: var(--ink-1);
 }
 .dark .pricing {
-  --pr-page: #0f0f10;
-  --pr-shell: #151516;
-  --pr-card: #1b1b1d;
+  --pr-shell: #121213;
+  --pr-card: #18181a;
   --pr-line: rgb(255 255 255 / 0.07);
   --pr-line-strong: rgb(255 255 255 / 0.12);
-  --ink-1: #ededee;
+  --ink-1: #ffffff;
   --ink-2: #a9a9ae;
-  --ink-3: #8a8a90;
-  --pr-brand: #a78bfa;
-  --pr-brand-ink: #160a2e;
-  --pr-brand-soft: rgb(167 139 250 / 0.12);
-  --pr-glow: rgb(167 139 250 / 0.07);
-  --pr-soon: #252527;
-  --pr-soon-ink: #c4c4c8;
+  --ink-3: #85858b;
+  --pr-icon: #a78bfa;
+  --pr-track: #1a1a1b;
+  --pr-seg: #2a2a2c;
+  --pr-seg-shadow: none;
+  --pr-pill: #2a2a2c;
+  --pr-outline-bg: #141416;
+  --pr-outline-line: rgb(255 255 255 / 0.12);
+  --pr-glow: rgb(124 58 237 / 0.18);
+  --pr-glow-faint: rgb(124 58 237 / 0.07);
 }
 
 /* Hero */
 .pr-hero {
   max-width: 40rem;
-  margin: 0 auto 48px;
+  margin: 0 auto 56px;
   text-align: center;
 }
 .pr-hero h1 {
@@ -68,79 +75,58 @@
   gap: 8px;
   padding: 8px;
   border: 1px solid var(--pr-line);
-  border-radius: 28px;
+  border-radius: 32px;
   background: var(--pr-shell);
 }
 .pr-card {
   position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
+  min-height: 1080px;
   overflow: hidden;
-  padding: 28px;
+  padding: 72px;
   border: 1px solid var(--pr-line);
-  border-radius: 20px;
+  border-radius: 26px;
   background: var(--pr-card);
 }
-.pr-card > * {
-  position: relative;
-}
+/* Violet glow behind the lifetime CTA (bottom-right) plus a fainter one top-right. */
 .pr-card--lifetime::before {
   content: '';
   position: absolute;
   inset: 0;
+  z-index: -1;
   pointer-events: none;
-  background: radial-gradient(120% 90% at 100% 0%, var(--pr-glow), transparent 60%);
-}
-.pr-card-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  height: 36px;
-}
-.pr-card-title {
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  color: var(--ink-1);
-}
-.pr-pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: var(--pr-brand-soft);
-  color: var(--pr-brand);
-  font-size: 12px;
-  font-weight: 500;
-}
-.dark .pr-pill {
-  color: #c4b5fd;
+  background:
+    radial-gradient(600px circle at 100% 100%, var(--pr-glow), transparent 70%),
+    radial-gradient(520px circle at 100% 0%, var(--pr-glow-faint), transparent 70%);
 }
 
-/* Segmented toggle */
+/* Segmented toggle: neutral, like Arc's. */
 .pr-toggle {
   display: inline-flex;
   gap: 2px;
-  padding: 3px;
+  padding: 4px;
   border: 1px solid var(--pr-line);
   border-radius: 999px;
-  background: var(--pr-shell);
+  background: var(--pr-track);
 }
 .pr-toggle button {
-  padding: 5px 14px;
+  padding: 8px 18px;
   border-radius: 999px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 500;
-  color: var(--ink-2);
+  color: var(--ink-3);
   transition: background-color 160ms ease-out, color 160ms ease-out;
 }
 .pr-toggle button:hover {
   color: var(--ink-1);
 }
 .pr-toggle button[aria-pressed='true'] {
-  background: var(--pr-brand);
-  color: var(--pr-brand-ink);
+  background: var(--pr-seg);
+  box-shadow: var(--pr-seg-shadow);
+  color: var(--ink-1);
 }
 .pr-toggle button:focus-visible,
 .pr-cta:focus-visible {
@@ -148,105 +134,135 @@
   outline-offset: 2px;
 }
 
-/* Price block */
-.pr-lede {
+.pr-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--pr-pill);
+  color: var(--ink-1);
+  font-size: 15px;
+  font-weight: 500;
+}
+.pr-card-title {
   margin-top: 24px;
-  font-size: 14px;
+  font-size: 52px;
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  color: var(--ink-1);
+}
+
+.pr-lede {
+  margin-top: 48px;
+  font-size: 17px;
+  line-height: 1.5;
   color: var(--ink-2);
 }
+
+/* Price row */
 .pr-price {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 4px 12px;
-  margin-top: 8px;
+  gap: 4px 16px;
   font-family: var(--font-display);
   font-variant-numeric: tabular-nums;
 }
+.pr-price--md {
+  margin-top: 110px;
+}
+.pr-price--lg {
+  margin-top: 90px;
+}
 .pr-price-amount {
-  font-size: clamp(56px, 7vw, 96px);
-  line-height: 1;
-  font-weight: 600;
-  letter-spacing: -0.04em;
+  line-height: 0.9;
+  font-weight: 500;
+  letter-spacing: -0.05em;
   color: var(--ink-1);
 }
-.pr-price-compare {
-  font-size: 22px;
-  letter-spacing: -0.02em;
-  color: var(--ink-3);
-  text-decoration-thickness: 1.5px;
+.pr-price--md .pr-price-amount {
+  font-size: clamp(56px, 8.4vw, 120px);
 }
+.pr-price--lg .pr-price-amount {
+  font-size: clamp(56px, 10.4vw, 150px);
+}
+.pr-price-compare,
 .pr-price-unit {
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: 20px;
+  letter-spacing: -0.01em;
   color: var(--ink-3);
 }
+.pr-price--lg .pr-price-compare,
+.pr-price--lg .pr-price-unit {
+  font-size: 22px;
+}
+.pr-price-compare {
+  text-decoration-thickness: 1.5px;
+}
 .pr-note {
-  margin-top: 12px;
-  min-height: 3em;
-  font-size: 14px;
+  margin-top: 28px;
+  font-size: 17px;
   line-height: 1.5;
   color: var(--ink-3);
   text-wrap: pretty;
 }
 
-/* Call to action */
-.pr-cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 44px;
-  margin-top: 20px;
-  padding-inline: 20px;
-  border: 1px solid var(--pr-line-strong);
-  border-radius: 12px;
-  background: var(--pr-card);
-  color: var(--ink-1);
-  font-size: 15px;
-  font-weight: 500;
-  transition: background-color 160ms ease-out, opacity 160ms ease-out;
-}
-.pr-cta:hover {
-  background: var(--pr-shell);
-}
-.pr-cta--primary {
-  border-color: transparent;
-  background: var(--pr-brand);
-  color: var(--pr-brand-ink);
-}
-.pr-cta--primary:hover {
-  background: var(--pr-brand);
-  opacity: 0.9;
-}
-/* No checkout yet: still a button, just quieter than the live CTA. */
-.pr-cta--soon,
-.pr-cta--soon:hover {
-  border-color: transparent;
-  background: var(--pr-soon);
-  color: var(--pr-soon-ink);
-  cursor: default;
-}
-
 .pr-rule {
-  margin: 28px 0 24px;
+  align-self: stretch;
+  margin: 40px 0;
   border: 0;
   border-top: 1px solid var(--pr-line);
 }
 
 .pr-features {
   display: grid;
-  gap: 12px;
-  font-size: 14px;
-  color: var(--ink-2);
+  margin-bottom: 56px;
+  font-size: 18px;
+  color: var(--ink-1);
 }
 .pr-features li {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 14px;
+  min-height: 36px;
 }
 .pr-icon {
   flex: none;
-  color: var(--ink-3);
+  color: var(--pr-icon);
+}
+
+/* Full-width CTA, pinned to the card bottom with at least 56px above it. */
+.pr-cta {
+  display: flex;
+  align-self: stretch;
+  align-items: center;
+  justify-content: center;
+  height: 84px;
+  margin-top: auto;
+  padding-inline: 24px;
+  border: 1px solid var(--pr-outline-line);
+  border-radius: 18px;
+  background: var(--pr-outline-bg);
+  color: var(--ink-1);
+  font-size: 20px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 160ms ease-out, border-color 160ms ease-out;
+}
+.pr-cta:hover {
+  border-color: var(--pr-line-strong);
+  background: var(--pr-shell);
+}
+.pr-cta--solid,
+.pr-cta--solid:hover {
+  border-color: transparent;
+  background: var(--pr-brand);
+  color: #ffffff;
+}
+.pr-cta--solid:hover {
+  background: var(--pr-brand-hover);
 }
 
 .pr-preview-note {
@@ -265,6 +281,76 @@
 .pr-preview-note a:hover,
 .pr-faq a:hover {
   text-decoration-color: currentColor;
+}
+
+/* Below 1100 the cards get narrower: scale the air down. */
+@media (max-width: 1100px) {
+  .pr-card {
+    min-height: 0;
+    padding: 48px;
+  }
+  .pr-price--md {
+    margin-top: 72px;
+  }
+  .pr-price--lg {
+    margin-top: 56px;
+  }
+}
+
+@media (max-width: 720px) {
+  .pricing {
+    padding: 48px 16px 24px;
+  }
+  .pr-shell {
+    grid-template-columns: minmax(0, 1fr);
+    border-radius: 28px;
+  }
+  .pr-card {
+    padding: 24px;
+    border-radius: 22px;
+  }
+  .pr-lede {
+    margin-top: 32px;
+  }
+  .pr-card-title {
+    margin-top: 16px;
+    font-size: 40px;
+  }
+  .pr-price--md,
+  .pr-price--lg {
+    margin-top: 40px;
+  }
+  .pr-price--md .pr-price-amount,
+  .pr-price--lg .pr-price-amount {
+    font-size: 72px;
+  }
+  .pr-price-compare,
+  .pr-price-unit,
+  .pr-price--lg .pr-price-compare,
+  .pr-price--lg .pr-price-unit {
+    font-size: 17px;
+  }
+  .pr-note {
+    margin-top: 20px;
+    font-size: 16px;
+  }
+  .pr-rule {
+    margin: 28px 0;
+  }
+  .pr-features {
+    font-size: 16px;
+  }
+  .pr-features li {
+    min-height: 32px;
+  }
+  .pr-features {
+    margin-bottom: 32px;
+  }
+  .pr-cta {
+    height: 64px;
+    border-radius: 16px;
+    font-size: 17px;
+  }
 }
 
 /* Compare + FAQ */
@@ -362,19 +448,6 @@
 }
 
 @media (max-width: 720px) {
-  .pricing {
-    padding-top: 48px;
-  }
-  .pr-shell {
-    grid-template-columns: minmax(0, 1fr);
-    border-radius: 24px;
-  }
-  .pr-card {
-    padding: 24px 20px;
-  }
-  .pr-note {
-    min-height: 0;
-  }
   .pr-section {
     margin-top: 72px;
   }
