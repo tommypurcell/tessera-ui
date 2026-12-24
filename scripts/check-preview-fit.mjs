@@ -31,7 +31,7 @@ for (const path of web) {
     let maxRight = 0
     for (const element of document.querySelectorAll('body *')) {
       const rect = element.getBoundingClientRect()
-      if (rect.width === 0 && rect.height === 0) continue
+      if (rect.width === 0 && rect.height === 0) {continue}
       if (rect.right > viewport + 1) {
         spill += 1
         maxRight = Math.max(maxRight, rect.right)
