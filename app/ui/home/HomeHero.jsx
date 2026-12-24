@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
-import { screenBox, screenMask } from '../IosPhone'
+import { cardMedia, screenBox, screenMask } from '../IosPhone'
 import LivePreview from '../LivePreview'
 import CopyLine from './CopyLine'
 import QuickLook, { QUICK_LOOK_EVENT } from './QuickLook'
@@ -70,14 +70,17 @@ function HeroPhone({ tile }) {
     return () => observer.disconnect()
   }, [])
 
+  // The tile is ~120 px wide, so the 300 px card copy is plenty (a third of
+  // the bytes of the full recording, which the quick look still plays).
+  const media = cardMedia(tile.preview)
   return (
     <Link href={`/ios/${tile.slug}`} tabIndex={-1} className="field-phone">
       <span className="field-phone-screen" style={{ ...screenBox, ...screenMask }}>
-        <img src={tile.preview.poster} alt="" draggable="false" />
+        <img src={media.poster} alt="" draggable="false" />
         <video
           ref={videoReference}
-          src={tile.preview.video}
-          poster={tile.preview.poster}
+          src={media.video}
+          poster={media.poster}
           muted
           loop
           playsInline

@@ -14,7 +14,7 @@ export const screenBox = {
 
 // Card-size copy of a recording: /ios/x.mp4 -> /ios/card/x.mp4 (same for the poster).
 const toCard = (url) => url.replace(/^\/ios\/([^/]+)$/, '/ios/card/$1')
-function cardMedia(preview) {
+export function cardMedia(preview) {
   return { video: toCard(preview.video), poster: toCard(preview.poster) }
 }
 
