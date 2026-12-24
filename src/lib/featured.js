@@ -57,7 +57,7 @@ export const heroField = [
     h: 512,
     float: 7.2,
   },
-  { ios: 'glass-weather-carousel', x: 9.6, y: 70, w: 136, depth: 2, float: 8.2 },
+  { ios: 'parallax-carousel', x: 9.6, y: 70, w: 136, depth: 2, float: 8.2 },
   {
     path: 'application/context-window-meter',
     x: 25.4,
@@ -99,15 +99,15 @@ export const heroField = [
     h: 471,
     float: 7.8,
   },
-  { ios: 'now-playing-expand', x: 73.6, y: 81, w: 116, depth: 1, float: 6.9 },
+  { ios: 'thinking-orb', x: 73.6, y: 81, w: 116, depth: 1, float: 6.9 },
 ]
 
 // Phones: one strip under the copy, drifting side to side.
 export const heroStrip = [
   { path: 'application/usage-forecast', w: 236, lw: 520, h: 417, float: 7.2 },
-  { ios: 'glass-weather-carousel', w: 112, float: 8.2 },
+  { ios: 'parallax-carousel', w: 112, float: 8.2 },
   { path: 'application/agent-run', w: 214, lw: 460, h: 512, float: 8.4 },
-  { ios: 'solar-system', w: 112, float: 6.9 },
+  { ios: 'thinking-orb', w: 112, float: 6.9 },
   { path: 'application/provider-status-board', w: 236, lw: 520, h: 418, float: 6.6 },
 ]
 

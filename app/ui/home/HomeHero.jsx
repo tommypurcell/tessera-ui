@@ -27,6 +27,8 @@ const EDGE_GAP = 12
 const COPY_GAP = 28
 const TILE_GAP = 16
 const RESUME_MS = 2400
+// How fast a tile's velocity turns toward its new heading after a bounce (1/s).
+const TURN_RATE = 6
 
 function Arrow() {
   return (
@@ -336,12 +338,36 @@ export default function HomeHero({ total, tiles, stripTiles }) {
           y: baseY,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
+          // Where the velocity is heading; vx/vy ease toward it so bounces
+          // round off instead of snapping.
+          tx: Math.cos(angle) * speed,
+          ty: Math.sin(angle) * speed,
+          hw: element.offsetWidth / 2,
+          hh: element.offsetHeight / 2,
           pauseUntil: 0,
           dragging: false,
         }
       })
     }
     build()
+    // Geometry reads (sizes, copy block) happen a few times a second, not
+    // every frame, so the loop never forces layout mid-animation.
+    let block = { left: 0, right: 0, top: 0, bottom: 0 }
+    let measuredAt = 0
+    const measure = () => {
+      const stageRect = stage.getBoundingClientRect()
+      const copyRect = copy.getBoundingClientRect()
+      block = {
+        left: copyRect.left - stageRect.left - COPY_GAP,
+        right: copyRect.right - stageRect.left + COPY_GAP,
+        top: copyRect.top - stageRect.top - COPY_GAP,
+        bottom: copyRect.bottom - stageRect.top + COPY_GAP,
+      }
+      bodies.forEach((body) => {
+        body.hw = body.element.offsetWidth / 2
+        body.hh = body.element.offsetHeight / 2
+      })
+    }
     const held = (body, now) => body.dragging || now < body.pauseUntil
     const apply = (body) => {
       body.element.style.translate = `calc(-50% + ${(body.x - body.baseX).toFixed(2)}px) calc(-50% + ${(body.y - body.baseY).toFixed(2)}px)`
@@ -355,34 +381,32 @@ export default function HomeHero({ total, tiles, stripTiles }) {
       if (!section.hasAttribute('data-offscreen') && !document.hidden) {
         const W = stage.clientWidth
         const H = stage.clientHeight
-        const stageRect = stage.getBoundingClientRect()
-        const copyRect = copy.getBoundingClientRect()
-        const block = {
-          left: copyRect.left - stageRect.left - COPY_GAP,
-          right: copyRect.right - stageRect.left + COPY_GAP,
-          top: copyRect.top - stageRect.top - COPY_GAP,
-          bottom: copyRect.bottom - stageRect.top + COPY_GAP,
+        if (now - measuredAt > 400) {
+          measure()
+          measuredAt = now
         }
+        const ease = 1 - Math.exp(-dt * TURN_RATE)
         bodies.forEach((body) => {
-          const hw = body.element.offsetWidth / 2
-          const hh = body.element.offsetHeight / 2
+          const { hw, hh } = body
           if (!held(body, now)) {
+            body.vx += (body.tx - body.vx) * ease
+            body.vy += (body.ty - body.vy) * ease
             body.x += body.vx * dt
             body.y += body.vy * dt
           }
           if (body.x - hw < EDGE_GAP) {
             body.x = EDGE_GAP + hw
-            body.vx = Math.abs(body.vx)
+            body.tx = Math.abs(body.tx)
           } else if (body.x + hw > W - EDGE_GAP) {
             body.x = W - EDGE_GAP - hw
-            body.vx = -Math.abs(body.vx)
+            body.tx = -Math.abs(body.tx)
           }
           if (body.y - hh < EDGE_GAP) {
             body.y = EDGE_GAP + hh
-            body.vy = Math.abs(body.vy)
+            body.ty = Math.abs(body.ty)
           } else if (body.y + hh > H - EDGE_GAP) {
             body.y = H - EDGE_GAP - hh
-            body.vy = -Math.abs(body.vy)
+            body.ty = -Math.abs(body.ty)
           }
           if (body.dragging) {
             return
@@ -394,11 +418,11 @@ export default function HomeHero({ total, tiles, stripTiles }) {
             if (overlapX < overlapY) {
               const fromLeft = body.x < (block.left + block.right) / 2
               body.x += fromLeft ? -overlapX : overlapX
-              body.vx = fromLeft ? -Math.abs(body.vx) : Math.abs(body.vx)
+              body.tx = fromLeft ? -Math.abs(body.tx) : Math.abs(body.tx)
             } else {
               const fromTop = body.y < (block.top + block.bottom) / 2
               body.y += fromTop ? -overlapY : overlapY
-              body.vy = fromTop ? -Math.abs(body.vy) : Math.abs(body.vy)
+              body.ty = fromTop ? -Math.abs(body.ty) : Math.abs(body.ty)
             }
           }
         })
@@ -407,8 +431,8 @@ export default function HomeHero({ total, tiles, stripTiles }) {
           for (let j = i + 1; j < bodies.length; j += 1) {
             const a = bodies[i]
             const b = bodies[j]
-            const hw = (a.element.offsetWidth + b.element.offsetWidth) / 2 + TILE_GAP
-            const hh = (a.element.offsetHeight + b.element.offsetHeight) / 2 + TILE_GAP
+            const hw = a.hw + b.hw + TILE_GAP
+            const hh = a.hh + b.hh + TILE_GAP
             const dx = b.x - a.x
             const dy = b.y - a.y
             const overlapX = hw - Math.abs(dx)
@@ -427,14 +451,14 @@ export default function HomeHero({ total, tiles, stripTiles }) {
               const sign = dx < 0 ? -1 : 1
               a.x -= sign * overlapX * shareA
               b.x += sign * overlapX * shareB
-              a.vx = -sign * Math.abs(a.vx)
-              b.vx = sign * Math.abs(b.vx)
+              a.tx = -sign * Math.abs(a.tx)
+              b.tx = sign * Math.abs(b.tx)
             } else {
               const sign = dy < 0 ? -1 : 1
               a.y -= sign * overlapY * shareA
               b.y += sign * overlapY * shareB
-              a.vy = -sign * Math.abs(a.vy)
-              b.vy = sign * Math.abs(b.vy)
+              a.ty = -sign * Math.abs(a.ty)
+              b.ty = sign * Math.abs(b.ty)
             }
           }
         }
@@ -508,7 +532,10 @@ export default function HomeHero({ total, tiles, stripTiles }) {
         body.pauseUntil = performance.now() + RESUME_MS
       }
     }
-    const onResize = () => build()
+    const onResize = () => {
+      build()
+      measuredAt = 0
+    }
     section.addEventListener('pointerdown', onDown)
     section.addEventListener('pointermove', onMove)
     section.addEventListener('pointerup', onUp)
