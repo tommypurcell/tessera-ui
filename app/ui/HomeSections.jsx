@@ -33,10 +33,10 @@ const questions = [
 ]
 
 // Everything on the homepage below the hero and the agent demo.
-export default function HomeSections({ tabs }) {
+export default function HomeSections({ tabs, iosTypeLabels }) {
   return (
     <>
-      <LibraryExplorer tabs={tabs} />
+      <LibraryExplorer tabs={tabs} iosTypeLabels={iosTypeLabels} />
 
       <section className="mx-auto grid max-w-7xl grid-cols-1 gap-10 border-t border-gray-200 px-4 py-20 md:grid-cols-[1fr_1.4fr]">
         <div>

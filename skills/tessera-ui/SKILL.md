@@ -237,6 +237,22 @@ Then:
 4. Report the installed path, variant, dependencies, verification results, and any remaining
    integration work.
 
+## SwiftUI / iOS (preview)
+
+For an iOS or SwiftUI project, read `/llms-ios.txt` (or `/registry/ios.json` and
+`/registry/ios/{slug}.json`) instead of the web registry. Each piece has the same `useWhen` /
+`avoidWhen` / `accessibility` fields plus `requirements.minIOS`, `files[].role` and
+`integration.extract`.
+
+1. Check `requirements.minIOS` against the project's deployment target before choosing.
+2. Copy only files whose role is `component`, `app` or `shader`; skip `demo` files.
+3. Most pieces are recorded demo apps: keep the types in `integration.extract`, drop the scripted
+   finger and timeline helpers, and remove the `@main` App struct if the project already has one.
+4. Add the listed `requirements.assets`; free pieces need no Swift packages.
+5. Apply the `accessibility` notes (the demos do not handle Reduce Motion), then build in Xcode.
+
+`npx tessera-ui add --swift <slug>` is planned and not available yet; paste the files for now.
+
 ## Troubleshoot
 
 - If `theme scan` reports no sources or few tokens, the project has little to infer from: set the

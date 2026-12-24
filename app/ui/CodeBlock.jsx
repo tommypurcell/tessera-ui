@@ -10,8 +10,17 @@ const keywords = new Set([
   'var', 'if', 'else', 'default', 'new', 'typeof', 'null', 'undefined', 'true', 'false',
 ])
 
+const swiftKeywords = new Set([
+  'import', 'struct', 'class', 'final', 'enum', 'case', 'extension', 'protocol', 'func', 'let', 'var', 'return',
+  'if', 'else', 'guard', 'switch', 'default', 'for', 'in', 'while', 'repeat', 'break', 'continue', 'some', 'any',
+  'private', 'fileprivate', 'public', 'internal', 'static', 'mutating', 'inout', 'init', 'self', 'Self', 'nil',
+  'true', 'false', 'async', 'await', 'try', 'throws', 'where', 'as', 'is', 'typealias', 'get', 'set', 'defer',
+  // Metal shading language
+  'float', 'float2', 'float3', 'float4', 'half', 'half4', 'constant', 'device', 'using', 'namespace',
+])
+
 // One pass over the source: comments, strings, tags/attributes, keywords and
-// capitalised names (types and components). Good enough for HTML, JSX and TSX.
+// capitalised names (types and components). Good enough for HTML, JSX, TSX and Swift.
 const tokenPattern =
   /(<!--[\s\S]*?-->|\{\/\*[\s\S]*?\*\/\}|\/\*[\s\S]*?\*\/|\/\/[^\n]*)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|`(?:[^`\\]|\\.)*`)|(<\/?[A-Za-z][\w.-]*|\/?>)|([A-Za-z_:@-][\w:.-]*)(?==)|\b([A-Za-z_$][\w$]*)\b/g
 
@@ -27,9 +36,9 @@ function tokenize(code, language) {
     let kind
     if (comment) {kind = 'comment'}
     else if (string) {kind = 'string'}
-    else if (tag) {kind = 'tag'}
+    else if (tag && language !== 'swift' && language !== 'metal') {kind = 'tag'}
     else if (attribute) {kind = 'attribute'}
-    else if (word && keywords.has(word)) {kind = 'keyword'}
+    else if (word && (language === 'swift' || language === 'metal' ? swiftKeywords : keywords).has(word)) {kind = 'keyword'}
     else if (word && /^[A-Z]/.test(word)) {kind = 'type'}
     tokens.push({ text, kind })
     lastIndex = match.index + text.length

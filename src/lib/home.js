@@ -6,6 +6,7 @@ import {
   orderForBrowsing,
   toCardData,
 } from './featured'
+import { getIosPieces, iosTypeLabels } from './ios-registry'
 
 // Data for the homepage.
 export function getHomeData() {
@@ -48,6 +49,17 @@ export function getHomeData() {
         .map(toCardData),
     })),
   ]
+  const iosPieces = getIosPieces()
+  if (iosPieces.length > 0) {
+    tabs.push({
+      id: 'ios',
+      label: 'iOS',
+      count: iosPieces.length,
+      href: '/ios',
+      linkLabel: 'All iOS',
+      ios: iosPieces,
+    })
+  }
   // Card data for any component path, or null when it doesn't exist.
   const card = (path, width) => {
     const item = byPath.get(path)
@@ -59,5 +71,5 @@ export function getHomeData() {
       ? { ...data, example: { ...data.example, width: width ?? data.example.width } }
       : null
   }
-  return { total, byPath, tabs, card }
+  return { total, byPath, tabs, card, iosTypeLabels }
 }

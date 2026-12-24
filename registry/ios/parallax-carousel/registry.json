@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "platform": "ios",
+  "name": "ios-parallax-carousel",
+  "slug": "parallax-carousel",
+  "title": "Parallax carousel",
+  "description": "Horizontal card carousel where each photo slides slower than its card, using one visualEffect.",
+  "type": "animation",
+  "category": "carousels",
+  "tier": "free",
+  "tags": [
+    "carousel",
+    "parallax",
+    "scrollview",
+    "visualEffect",
+    "travel",
+    "cards"
+  ],
+  "useWhen": [
+    "A horizontally paged set of image cards (places, products, stories) where depth makes swiping feel physical.",
+    "You already have a ScrollView of fixed-size cards and want parallax without a gesture handler: the offset is computed from each card's position in the scroll view."
+  ],
+  "avoidWhen": [
+    "Cards carry dense text or controls: the moving photo competes with them.",
+    "You must support iOS 17: the demo drives scrolling with ScrollPosition (iOS 18). The parallax itself (visualEffect) works on iOS 17 if you drop the scripted scroll.",
+    "Images are smaller than ~2.4x the card width: the photo is drawn 690 pt wide for a 290 pt card so it has room to slide."
+  ],
+  "accessibility": [
+    "The source has no accessibility labels and no Reduce Motion handling; add both before shipping.",
+    "Respect Reduce Motion by returning content unchanged inside visualEffect when accessibilityReduceMotion is on.",
+    "Give each card an accessibilityLabel with the place name and location; the photo is decorative."
+  ],
+  "related": [
+    "glass-card",
+    "tilt-parallax-card",
+    "marketing-carousels"
+  ],
+  "requirements": {
+    "minIOS": "18.0",
+    "minIOSSource": "compiled with xcodebuild at this deployment target (2026-12-24); not run on that OS",
+    "projectTarget": "26.0",
+    "xcode": "26",
+    "frameworks": [
+      "SwiftUI"
+    ],
+    "packages": [],
+    "assets": [
+      "city",
+      "beach",
+      "court",
+      "mountains (4 photos in Assets.xcassets)"
+    ],
+    "apis": [
+      "visualEffect",
+      "scrollPosition",
+      "contentMargins",
+      "scrollClipDisabled",
+      "@Observable"
+    ]
+  },
+  "files": [
+    {
+      "path": "swift/ParallaxCarouselApp.swift",
+      "role": "app",
+      "language": "swift",
+      "lines": 267
+    }
+  ],
+  "integration": {
+    "kind": "demo-app",
+    "extract": [
+      "PlaceCard",
+      "CardLabel",
+      "Carousel (drop Show, FingerDot and FrameTicker)"
+    ],
+    "note": "The whole app is one file. PlaceCard holds the parallax; Show, FingerDot and FrameTicker only script the recording."
+  },
+  "preview": {
+    "video": "/ios/parallax-carousel.mp4",
+    "poster": "/ios/parallax-carousel.jpg",
+    "frame": "/ios/frame/iphone.png",
+    "width": 540,
+    "height": 1174,
+    "fps": 30,
+    "durationSeconds": 15.9,
+    "source": "Simulator recording (iPhone 17 Pro, iOS 26.5) of the same app with the scripted finger dot hidden; trimmed to a seamless loop"
+  },
+  "install": {
+    "paste": [
+      "Copy ParallaxCarouselApp.swift into your Xcode target.",
+      "Delete the @main App struct from the pasted file if your project already has one.",
+      "Add the image assets: city, beach, court, mountains (4 photos in Assets.xcassets).",
+      "Use PlaceCard inside your own horizontal ScrollView, or Carousel without Show; delete the demo-only helpers named in the integration note."
+    ],
+    "cli": {
+      "command": "npx tessera-ui add --swift parallax-carousel",
+      "status": "coming"
+    }
+  },
+  "source": {
+    "repo": "motion-lab",
+    "path": "SwiftUI/ParallaxCarousel",
+    "license": "MIT",
+    "post": "https://x.com/purcelldev/status/2122811366650364387"
+  }
+}

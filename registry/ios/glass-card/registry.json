@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "platform": "ios",
+  "name": "ios-glass-card",
+  "slug": "glass-card",
+  "title": "Liquid glass card",
+  "description": "Draggable glass card that bends the photo behind it with a Metal layerEffect lens: zoom, rim refraction, rainbow fringe.",
+  "type": "animation",
+  "category": "glass",
+  "tier": "free",
+  "tags": [
+    "liquid-glass",
+    "metal",
+    "shader",
+    "layerEffect",
+    "drag",
+    "card"
+  ],
+  "useWhen": [
+    "A showcase card over a rich photo background where the refraction itself is the point.",
+    "You want glass stronger than the system material: the Lens.metal shader controls zoom, rim bend and color split with one liquid value."
+  ],
+  "avoidWhen": [
+    "You need iOS 18 or earlier: it uses glassEffect (iOS 26) as well as the shader.",
+    "Plain or dark backgrounds: there is nothing to refract, so it reads as a blurry box.",
+    "Text-heavy cards: the rim distortion hurts legibility near the edges."
+  ],
+  "accessibility": [
+    "The source has no accessibility labels and no Reduce Motion handling; add both before shipping.",
+    "Dragging is the only way to move the card; add accessibility actions or keep it decorative.",
+    "Check text contrast over the busiest part of the background."
+  ],
+  "related": [
+    "parallax-carousel",
+    "tilt-parallax-card"
+  ],
+  "requirements": {
+    "minIOS": "26.0",
+    "minIOSSource": "compiled with xcodebuild at this deployment target (2026-12-24); not run on that OS",
+    "projectTarget": "26.0",
+    "xcode": "26",
+    "frameworks": [
+      "SwiftUI",
+      "Metal (shader file in the target)"
+    ],
+    "packages": [],
+    "assets": [
+      "bg-reef (background photo)",
+      "c00 to c14 (cylinder photos, only for CylinderScreen)"
+    ],
+    "apis": [
+      "layerEffect",
+      "ShaderLibrary",
+      "glassEffect",
+      "TimelineView",
+      "DragGesture"
+    ]
+  },
+  "files": [
+    {
+      "path": "swift/App.swift",
+      "role": "app",
+      "language": "swift",
+      "lines": 486
+    },
+    {
+      "path": "swift/Lens.metal",
+      "role": "shader",
+      "language": "metal",
+      "lines": 47
+    }
+  ],
+  "integration": {
+    "kind": "demo-app",
+    "extract": [
+      "GlassCardScreen (layerEffect call)",
+      "Lens.metal glassCard shader",
+      "CardContent"
+    ],
+    "note": "App.swift also holds CylinderScreen (the 3D photo cylinder from the same post); the recording shows the glass card."
+  },
+  "preview": {
+    "video": "/ios/glass-card.mp4",
+    "poster": "/ios/glass-card.jpg",
+    "frame": "/ios/frame/iphone.png",
+    "width": 540,
+    "height": 1174,
+    "fps": 30,
+    "durationSeconds": 16.0,
+    "source": "Simulator recording (iPhone 17 Pro, iOS 26.5) of the same app with the scripted finger dot hidden; trimmed to a seamless loop"
+  },
+  "install": {
+    "paste": [
+      "Copy App.swift, Lens.metal into your Xcode target.",
+      "Make sure Lens.metal is a member of the app target so ShaderLibrary.glassCard resolves.",
+      "Delete the @main App struct from the pasted file if your project already has one.",
+      "Add the image assets: bg-reef (background photo), c00 to c14 (cylinder photos, only for CylinderScreen).",
+      "Use GlassCardScreen in your view; delete the demo-only helpers named in the integration note."
+    ],
+    "cli": {
+      "command": "npx tessera-ui add --swift glass-card",
+      "status": "coming"
+    }
+  },
+  "source": {
+    "repo": "motion-lab",
+    "path": "SwiftUI/GlassCardAndCylinder",
+    "license": "MIT",
+    "post": "https://x.com/purcelldev/status/2123707779508801901"
+  }
+}

@@ -3,6 +3,7 @@ import Link from 'next/link'
 import ComponentGrid from '../ui/ComponentGrid'
 import ComponentsSidebar from '../ui/ComponentsSidebar'
 import { orderForBrowsing, toCardData } from '../../src/lib/featured'
+import { getIosPieces } from '../../src/lib/ios-registry'
 import { collectionTitles, getCollection, getCollectionNames, getSidebarGroups } from '../../src/lib/content'
 
 const commonNeeds = [
@@ -67,6 +68,10 @@ export default function ComponentsPage() {
   }))
   const components = orderForBrowsing(collections.flatMap(({ components: items }) => items)).map(toCardData)
   const tabs = collections.map(({ category, title, components: items }) => ({ id: category, label: title, count: items.length }))
+  const iosCount = getIosPieces().length
+  if (iosCount > 0) {
+    tabs.push({ id: 'ios', label: 'iOS', count: iosCount, link: '/ios' })
+  }
 
   return (
     <div className="flex w-full items-start">

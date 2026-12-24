@@ -23,7 +23,7 @@ export const metadata = {
 }
 
 export default function HomePage() {
-  const { total, tabs, card } = getHomeData()
+  const { total, tabs, card, iosTypeLabels } = getHomeData()
   const resolve = (list) =>
     list
       .map(({ path, lw, h, ...rest }) => {
@@ -35,7 +35,7 @@ export default function HomePage() {
   return (
     <main id="main-content" className={`home ${mono.variable}`}>
       <HomeHero total={total} tiles={resolve(heroField)} stripTiles={resolve(heroStrip)} />
-      <HomeSections tabs={tabs} />
+      <HomeSections tabs={tabs} iosTypeLabels={iosTypeLabels} />
       <ScrollToast total={total} />
     </main>
   )

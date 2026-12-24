@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "platform": "ios",
+  "name": "ios-tilt-parallax-card",
+  "slug": "tilt-parallax-card",
+  "title": "3D tilt card",
+  "description": "Collectible card that tilts in 3D; each art layer shifts by its depth and the shine moves the other way.",
+  "type": "animation",
+  "category": "cards",
+  "tier": "free",
+  "tags": [
+    "card",
+    "3d",
+    "tilt",
+    "parallax",
+    "rotation3DEffect",
+    "collectible"
+  ],
+  "useWhen": [
+    "A hero item (pass, ticket, reward, collectible) that should feel like a physical object.",
+    "Layered art you can split into depth planes: the effect is plain offsets times a depth value plus rotation3DEffect."
+  ],
+  "avoidWhen": [
+    "Flat single-image art: with one layer it is only a rotation.",
+    "You expect it to follow the device gyro out of the box: the demo tilts along a scripted path (the Simulator has no motion sensor); add CMMotionManager yourself."
+  ],
+  "accessibility": [
+    "The source has no accessibility labels and no Reduce Motion handling; add both before shipping.",
+    "Combine the card into one accessibility element with the title as its label.",
+    "Hold the card flat when Reduce Motion is on."
+  ],
+  "related": [
+    "parallax-carousel",
+    "glass-card"
+  ],
+  "requirements": {
+    "minIOS": "17.0",
+    "minIOSSource": "compiled with xcodebuild at this deployment target (2026-12-24); not run on that OS",
+    "projectTarget": "26.0",
+    "xcode": "26",
+    "frameworks": [
+      "SwiftUI"
+    ],
+    "packages": [],
+    "assets": [],
+    "apis": [
+      "rotation3DEffect",
+      "TimelineView",
+      "Shape"
+    ]
+  },
+  "files": [
+    {
+      "path": "swift/TiltParallaxApp.swift",
+      "role": "app",
+      "language": "swift",
+      "lines": 366
+    }
+  ],
+  "integration": {
+    "kind": "demo-app",
+    "extract": [
+      "TiltCard",
+      "SkyLayer ... CliffLayer (the art)",
+      "pose(at:) if you want the idle loop"
+    ],
+    "note": "One file. TiltCard is the component; StageView and pose(at:) script the recorded tilt."
+  },
+  "preview": {
+    "video": "/ios/tilt-parallax-card.mp4",
+    "poster": "/ios/tilt-parallax-card.jpg",
+    "frame": "/ios/frame/iphone.png",
+    "width": 540,
+    "height": 1174,
+    "fps": 30,
+    "durationSeconds": 16.0,
+    "source": "Simulator recording (iPhone 17 Pro, iOS 26.5) of the same app with the scripted finger dot hidden; trimmed to a seamless loop"
+  },
+  "install": {
+    "paste": [
+      "Copy TiltParallaxApp.swift into your Xcode target.",
+      "Delete the @main App struct from the pasted file if your project already has one.",
+      "Use TiltCard in your view; delete the demo-only helpers named in the integration note."
+    ],
+    "cli": {
+      "command": "npx tessera-ui add --swift tilt-parallax-card",
+      "status": "coming"
+    }
+  },
+  "source": {
+    "repo": "motion-lab",
+    "path": "SwiftUI/TiltParallax",
+    "license": "MIT",
+    "post": "https://x.com/purcelldev/status/2123148508438172115"
+  }
+}
