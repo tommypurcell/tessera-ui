@@ -18,10 +18,10 @@ export default function CopyCommand({ command, className = '' }) {
 
   return (
     <div
-      className={`inline-flex h-11 max-w-full items-center gap-3 rounded-xl border border-gray-200 bg-gray-50 pr-1.5 pl-4 font-mono text-[13px] text-gray-950 ${className}`}
+      className={`inline-flex min-h-11 max-w-full items-center gap-3 py-1.5 rounded-xl border border-gray-200 bg-gray-50 pr-1.5 pl-4 font-mono text-[13px] text-gray-950 ${className}`}
     >
       <span className="text-gray-400 select-none">$</span>
-      <code className="min-w-0 grow truncate">{command}</code>
+      <code className="min-w-0 grow leading-5 [overflow-wrap:anywhere] sm:overflow-x-auto sm:whitespace-nowrap sm:[scrollbar-width:none]">{command}</code>
       <button
         type="button"
         onClick={copyCommand}

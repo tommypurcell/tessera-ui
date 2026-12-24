@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { Check, Copy, Github, Menu, MoreVertical, Search, X } from 'lucide-react'
+import { Check, Copy, FileText, Github, Menu, MoreVertical, Search, X } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import ThemeToggle from './ThemeToggle'
@@ -16,6 +16,7 @@ const componentCategories = [
   ['Templates', '/components/templates', 'Full-page layouts for apps and marketing.'],
   ['Neobrutalism', '/components/neobrutalism', 'Bold, high-contrast style-pack components.'],
   ['SwiftUI', '/ios', 'Animations and screens on an iPhone.'],
+  ['Example websites', '/example-sites', 'Whole sites built from Tessera parts.'],
 ]
 
 const resourceLinks = [
@@ -25,24 +26,54 @@ const resourceLinks = [
   ['Blog', '/blog'],
 ]
 
+// Search groups, in display order, and how many results each shows.
+const searchGroups = [
+  { kind: 'component', label: 'Components', limit: 6 },
+  { kind: 'swiftui', label: 'SwiftUI', limit: 4 },
+  { kind: 'page', label: 'Pages', limit: 4 },
+]
+
 function getResults(items, query) {
   const normalized = query.trim().toLowerCase()
-  if (!normalized) {return items.slice(0, 8)}
-  const tokens = [normalized, ...(aliases[normalized] ?? [])]
-
-  return items
-    .map((item) => {
-      const haystack = `${item.title} ${item.description} ${(item.terms ?? []).join(' ')}`.toLowerCase()
-      const score = tokens.reduce((value, token) => value + (item.title.toLowerCase().startsWith(token) ? 4 : haystack.includes(token) ? 1 : 0), 0)
-      return { item, score }
-    })
-    .filter(({ score }) => score > 0)
-    .sort((a, b) => b.score - a.score || a.item.title.localeCompare(b.item.title))
-    .slice(0, 8)
-    .map(({ item }) => item)
+  let ranked = items
+  if (normalized) {
+    const tokens = [normalized, ...(aliases[normalized] ?? [])]
+    ranked = items
+      .map((item) => {
+        const haystack = `${item.title} ${item.description} ${(item.terms ?? []).join(' ')}`.toLowerCase()
+        const score = tokens.reduce((value, token) => value + (item.title.toLowerCase().startsWith(token) ? 4 : haystack.includes(token) ? 1 : 0), 0)
+        return { item, score }
+      })
+      .filter(({ score }) => score > 0)
+      .sort((a, b) => b.score - a.score || a.item.title.localeCompare(b.item.title))
+      .map(({ item }) => item)
+  }
+  // With no query, a few of each kind as suggestions.
+  return searchGroups
+    .map((group) => ({ ...group, items: ranked.filter((item) => item.kind === group.kind).slice(0, normalized ? group.limit : 3) }))
+    .filter((group) => group.items.length > 0)
 }
 
-export default function SiteHeader({ searchItems }) {
+// 56x36 preview beside a search result; a plain tile when there is no image.
+function ResultThumb({ item }) {
+  const box = 'h-9 w-14 shrink-0 overflow-hidden rounded-md border border-gray-200 bg-gray-100'
+  if (!item.thumb) {
+    return (
+      <span className={`${box} flex items-center justify-center text-gray-400`} aria-hidden="true">
+        <FileText className="size-4" />
+      </span>
+    )
+  }
+  const fit = item.kind === 'swiftui' ? 'object-cover object-top' : 'object-cover object-left-top'
+  return (
+    <span className={box} aria-hidden="true">
+      <img src={item.thumb} alt="" loading="lazy" className={`size-full ${fit} ${item.thumbDark ? 'dark:hidden' : ''}`} />
+      {item.thumbDark && <img src={item.thumbDark} alt="" loading="lazy" className={`hidden size-full ${fit} dark:block`} />}
+    </span>
+  )
+}
+
+export default function SiteHeader() {
   const [open, setOpen] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [skillCopied, setSkillCopied] = useState(false)
@@ -50,7 +81,10 @@ export default function SiteHeader({ searchItems }) {
   const dialog = useRef(null)
   const input = useRef(null)
   const router = useRouter()
-  const results = useMemo(() => getResults(searchItems, query), [searchItems, query])
+  // The index loads the first time search opens (see app/search-index.json).
+  const [searchItems, setSearchItems] = useState(null)
+  const groups = useMemo(() => getResults(searchItems ?? [], query), [searchItems, query])
+  const results = groups.flatMap((group) => group.items)
 
   useEffect(() => {
     const onKeyDown = (event) => {
@@ -62,6 +96,16 @@ export default function SiteHeader({ searchItems }) {
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [])
+
+  useEffect(() => {
+    if (!open || searchItems) {
+      return
+    }
+    fetch('/search-index.json')
+      .then((response) => response.json())
+      .then(setSearchItems)
+      .catch(() => setSearchItems([]))
+  }, [open, searchItems])
 
   useEffect(() => {
     if (open) {
@@ -216,9 +260,62 @@ export default function SiteHeader({ searchItems }) {
           </div>
         </nav>
       )}
-      <dialog ref={dialog} data-search-dialog onClose={() => setOpen(false)} className="fixed inset-0 m-auto w-[min(92vw,42rem)] rounded-xl border border-gray-200 p-0 shadow-2xl backdrop:bg-gray-950/40">
-        <form method="dialog" className="border-b border-gray-200"><div className="flex items-center gap-3 p-4"><Search className="size-5 text-gray-500" /><input ref={input} value={query} onChange={(event) => setQuery(event.target.value)} onKeyDown={(event) => { if (event.key === 'Enter') {search(event)} }} placeholder="Search components and articles" className="w-full border-0 p-0 text-base outline-none ring-0" /><button type="button" aria-label="Close search" onClick={() => setOpen(false)}><X className="size-5 text-gray-500" /></button></div></form>
-        <form onSubmit={search} className="p-2"><p className="px-3 py-2 text-xs font-medium uppercase tracking-wide text-gray-500">{query ? 'Results' : 'Suggestions'}</p>{results.length ? <ul role="listbox">{results.map((item) => <li key={item.href}><button type="button" onClick={() => { setOpen(false); router.push(item.href) }} className="block w-full rounded-lg px-3 py-3 text-left hover:bg-gray-50"><span className="block text-sm font-medium text-gray-950">{item.title}</span><span className="mt-1 block text-sm text-gray-600">{item.description}</span><span className="mt-1 block text-xs text-gray-500">{item.type}</span></button></li>)}</ul> : <p className="px-3 py-6 text-sm text-gray-600">No matching components or articles.</p>}</form>
+      <dialog ref={dialog} data-search-dialog onClose={() => setOpen(false)} className="fixed inset-x-0 top-[12svh] mx-auto mt-0 w-[min(92vw,40rem)] rounded-xl border border-gray-200 bg-white p-0 text-gray-950 shadow-2xl backdrop:bg-gray-950/40 backdrop:backdrop-blur-[2px]">
+        <form method="dialog" className="border-b border-gray-200">
+          <div className="flex items-center gap-3 px-4 py-3.5">
+            <Search className="size-5 shrink-0 text-gray-500" aria-hidden="true" />
+            <input
+              ref={input}
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter') {
+                  search(event)
+                }
+              }}
+              placeholder="Search components, SwiftUI and pages"
+              aria-label="Search"
+              className="w-full border-0 bg-transparent p-0 text-base outline-none ring-0 placeholder:text-gray-400 focus:ring-0"
+            />
+            <button type="button" aria-label="Close search" onClick={() => setOpen(false)} className="rounded-md p-1 text-gray-500 hover:bg-gray-100 hover:text-gray-950">
+              <X className="size-5" />
+            </button>
+          </div>
+        </form>
+        <form onSubmit={search} className="max-h-[min(60svh,32rem)] overflow-y-auto p-2">
+          {searchItems === null ? (
+            <p className="px-3 py-6 text-sm text-gray-500">Loading…</p>
+          ) : groups.length > 0 ? (
+            groups.map((group) => (
+              <section key={group.kind} aria-label={group.label} className="pb-1">
+                <h2 className="px-3 pt-2 pb-1.5 text-xs font-medium text-gray-500">{group.label}</h2>
+                <ul>
+                  {group.items.map((item) => (
+                    <li key={item.href}>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setOpen(false)
+                          router.push(item.href)
+                        }}
+                        className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left hover:bg-gray-100 focus-visible:bg-gray-100 focus-visible:outline-none"
+                      >
+                        <ResultThumb item={item} />
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate text-sm font-medium text-gray-950">{item.title}</span>
+                          <span className="mt-0.5 block truncate text-[13px] text-gray-500">{item.description}</span>
+                        </span>
+                        <span className="shrink-0 text-xs text-gray-500 ">{item.type}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))
+          ) : (
+            <p className="px-3 py-6 text-sm text-gray-600">Nothing matches “{query}”.</p>
+          )}
+        </form>
       </dialog>
     </header>
   )

@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation'
 
 import { collectionTitles, getCollection, getCollectionNames, getSidebarGroups } from '../../../src/lib/content'
 import { orderForBrowsing, toCardData } from '../../../src/lib/featured'
-import ComponentGrid from '../../ui/ComponentGrid'
+import BrowseGrid from '../BrowseGrid'
 import ComponentsSidebar from '../../ui/ComponentsSidebar'
 
 export const dynamicParams = false
@@ -51,7 +51,7 @@ export default async function CollectionPage({ params }) {
             <h1 className="text-3xl font-medium tracking-tight text-gray-950 md:text-4xl">{title}</h1>
             <p className="mt-3 max-w-2xl text-base leading-7 text-gray-600">{descriptions[category]}</p>
             <div className="mt-8">
-              <ComponentGrid components={orderForBrowsing(components).map(toCardData)} />
+              <BrowseGrid components={orderForBrowsing(components).map(toCardData)} />
             </div>
           </div>
         </main>

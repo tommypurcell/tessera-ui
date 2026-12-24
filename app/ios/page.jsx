@@ -2,6 +2,7 @@ import Link from 'next/link'
 
 import IosGrid from '../ui/IosGrid'
 import { getIosPieces, iosTypeLabels } from '../../src/lib/ios-registry'
+import { toIosCardData } from '../../src/lib/featured'
 
 export const metadata = {
   title: 'SwiftUI components for iOS',
@@ -27,7 +28,7 @@ export default function IosPage() {
         </Link>
       </p>
       <div className="mt-8">
-        <IosGrid pieces={pieces} typeLabels={iosTypeLabels} />
+        <IosGrid pieces={pieces.map(toIosCardData)} typeLabels={iosTypeLabels} />
       </div>
     </main>
   )

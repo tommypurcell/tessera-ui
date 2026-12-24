@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 // Our iPhone 17 Pro bezel (from the SwiftUI-Styles Figma mockup) over a real
 // Simulator recording. The frame PNG is 667x1402 with the screen at 20,21
@@ -12,6 +12,12 @@ export const screenBox = {
   height: `${(1360 / 1402) * 100}%`,
 }
 
+// Card-size copy of a recording: /ios/x.mp4 -> /ios/card/x.mp4 (same for the poster).
+const toCard = (url) => url.replace(/^\/ios\/([^/]+)$/, '/ios/card/$1')
+function cardMedia(preview) {
+  return { video: toCard(preview.video), poster: toCard(preview.poster) }
+}
+
 export const screenMask = {
   WebkitMaskImage: 'url(/ios/frame/screen-mask.png)',
   maskImage: 'url(/ios/frame/screen-mask.png)',
@@ -20,9 +26,34 @@ export const screenMask = {
 }
 
 // Plays while on screen and pauses when scrolled away. With Reduce Motion it
-// shows the poster and plays only while hovered or focused.
-export default function IosPhone({ piece, className = '', eager = false }) {
+// shows the poster and plays only while hovered or focused. Off-screen phones
+// cost nothing: the poster loads within 600px of the viewport and the video
+// only once the phone is on screen. Grid phones play the 300px-wide copies in
+// public/ios/card/ (a third of the bytes); `full` (the piece's own page) plays
+// the original recording.
+export default function IosPhone({ piece, className = '', eager = false, full = false }) {
   const videoRef = useRef(null)
+  const [near, setNear] = useState(eager)
+  const [useOriginal, setUseOriginal] = useState(full)
+  const media = useOriginal ? piece.preview : cardMedia(piece.preview)
+
+  useEffect(() => {
+    const video = videoRef.current
+    if (near || !video) {
+      return undefined
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setNear(true)
+          observer.disconnect()
+        }
+      },
+      { rootMargin: '600px 0px' },
+    )
+    observer.observe(video)
+    return () => observer.disconnect()
+  }, [near])
 
   useEffect(() => {
     const video = videoRef.current
@@ -59,7 +90,7 @@ export default function IosPhone({ piece, className = '', eager = false }) {
           video.pause()
         }
       },
-      { rootMargin: '200px 0px' },
+      { threshold: 0.25 },
     )
     observer.observe(video)
     return () => observer.disconnect()
@@ -71,8 +102,9 @@ export default function IosPhone({ piece, className = '', eager = false }) {
         <video
           ref={videoRef}
           className="size-full object-cover"
-          src={piece.preview.video}
-          poster={piece.preview.poster}
+          src={media.video}
+          poster={near ? media.poster : undefined}
+          onError={() => setUseOriginal(true)}
           muted
           loop
           playsInline

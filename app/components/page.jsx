@@ -1,6 +1,6 @@
 import Link from 'next/link'
 
-import ComponentGrid from '../ui/ComponentGrid'
+import BrowseGrid from './BrowseGrid'
 import ComponentsSidebar from '../ui/ComponentsSidebar'
 import { orderForBrowsing, toCardData } from '../../src/lib/featured'
 import { getIosPieces } from '../../src/lib/ios-registry'
@@ -97,7 +97,7 @@ export default function ComponentsPage() {
             ))}
           </div>
           <div className="mt-10">
-            <ComponentGrid components={components} tabs={tabs} />
+            <BrowseGrid components={components} tabs={tabs} />
           </div>
         </div>
       </main>
