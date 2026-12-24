@@ -24,7 +24,7 @@ const NEAR_RADIUS = 56
 // Bounce speeds in px/s per depth (back layer slowest), plus the gap kept
 // from the stage edges. Tiles drift behind the headline; only the four
 // walls and the other tiles turn them.
-const SPEED = [36, 44, 54]
+const SPEED = [22, 28, 34]
 const EDGE_GAP = 12
 const TILE_GAP = 16
 const RESUME_MS = 2400
@@ -406,10 +406,10 @@ export default function HomeHero({ total, tiles, stripTiles, quickItems }) {
     }
     const held = (body, now) => body.dragging || now < body.pauseUntil
     const apply = (body) => {
-      // Snap to half pixels (one device pixel at 2x) so a slow drift steps
-      // evenly instead of shimmering between sub-pixel positions.
-      const dx = Math.round((body.x - body.baseX) * 2) / 2
-      const dy = Math.round((body.y - body.baseY) * 2) / 2
+      // Fractional positions: the tiles are composited layers, so sub-pixel
+      // translation renders smoothly at these slow speeds.
+      const dx = +(body.x - body.baseX).toFixed(2)
+      const dy = +(body.y - body.baseY).toFixed(2)
       body.element.style.translate = `calc(-50% + ${dx}px) calc(-50% + ${dy}px)`
     }
 
