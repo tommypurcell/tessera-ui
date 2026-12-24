@@ -70,7 +70,7 @@ export default function ComponentsPage() {
   const tabs = collections.map(({ category, title, components: items }) => ({ id: category, label: title, count: items.length }))
   const iosCount = getIosPieces().length
   if (iosCount > 0) {
-    tabs.push({ id: 'ios', label: 'iOS', count: iosCount, link: '/ios' })
+    tabs.push({ id: 'ios', label: 'SwiftUI', count: iosCount, link: '/ios' })
   }
 
   return (
