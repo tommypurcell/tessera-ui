@@ -231,6 +231,9 @@ export default function HomeHero({ total, tiles, stripTiles, quickItems }) {
   const sectionReference = useRef(null)
   const layerReferences = useRef([])
   const [mode, setMode] = useState(null)
+  // Short windows (stage under ~780 px tall) drop the back-layer tiles and
+  // scale the rest down, so the field never jams against the headline.
+  const [compact, setCompact] = useState(false)
   // Quick look: the bounce loop reads this ref so it holds still while the
   // modal is up. Tiles open it with the page-wide event (see QuickLook.jsx).
   const quickReference = useRef(false)
@@ -250,10 +253,23 @@ export default function HomeHero({ total, tiles, stripTiles, quickItems }) {
 
   useEffect(() => {
     const query = matchMedia('(min-width: 1024px)')
-    const update = () => setMode(query.matches ? 'field' : 'strip')
+    const short = matchMedia('(max-height: 843px)')
+    const update = () => {
+      setMode(query.matches ? 'field' : 'strip')
+      setCompact(short.matches)
+      const section = sectionReference.current
+      if (section) {
+        const fit = Math.min(1, Math.max(0.72, (window.innerHeight - 64) / 836))
+        section.style.setProperty('--field-fit', fit.toFixed(3))
+      }
+    }
+    short.addEventListener('change', update)
     update()
     query.addEventListener('change', update)
-    return () => query.removeEventListener('change', update)
+    return () => {
+      query.removeEventListener('change', update)
+      short.removeEventListener('change', update)
+    }
   }, [])
 
   // Pause the motion while the hero is off screen.
@@ -414,7 +430,7 @@ export default function HomeHero({ total, tiles, stripTiles, quickItems }) {
     // Impact: squash along the contact axis, at most once per 500 ms per tile.
     const bumpedAt = new WeakMap()
     const bump = (body, axis, now) => {
-      if (now - (bumpedAt.get(body) ?? -1000) < 500) {
+      if (now - (bumpedAt.get(body) ?? -1000) < 500 || body.element.hasAttribute('data-bump')) {
         return
       }
       bumpedAt.set(body, now)
@@ -487,6 +503,9 @@ export default function HomeHero({ total, tiles, stripTiles, quickItems }) {
             const fromTop = body.y < (block.top + block.bottom) / 2
             const xOk = fromLeft ? block.left - hw * 2 >= EDGE_GAP : W - EDGE_GAP - block.right >= hw * 2
             const yOk = fromTop ? block.top - hh * 2 >= EDGE_GAP : H - EDGE_GAP - block.bottom >= hh * 2
+            if (!xOk && !yOk) {
+              return
+            }
             let axis = overlapX < overlapY ? 'x' : 'y'
             if (axis === 'x' && !xOk && yOk) {
               axis = 'y'
@@ -654,7 +673,7 @@ export default function HomeHero({ total, tiles, stripTiles, quickItems }) {
       elements.forEach((element) => element.removeEventListener('pointerleave', onLeaveTile))
       window.removeEventListener('resize', onResize)
     }
-  }, [mode])
+  }, [mode, compact])
 
   let wordIndex = 0
   return (
@@ -670,7 +689,8 @@ export default function HomeHero({ total, tiles, stripTiles, quickItems }) {
               <div className="field-drift" data-depth={depth}>
                 {tiles.map(
                   (tile, index) =>
-                    tile.depth === depth && (
+                    tile.depth === depth &&
+                    !(compact && depth === 0) && (
                       <Tile
                         key={tile.slug}
                         tile={tile}
@@ -682,7 +702,7 @@ export default function HomeHero({ total, tiles, stripTiles, quickItems }) {
                           // Full size at 1440, shrinking faster than the
                           // viewport below it (60% at 1024), so the larger
                           // tiles still clear the copy on a small laptop.
-                          width: `clamp(${Math.round(tile.w * 0.6)}px, calc(${(tile.w / 1040).toFixed(4)} * (100vw - 400px)), ${Math.round(tile.w * 1.14)}px)`,
+                          width: `calc(clamp(${Math.round(tile.w * 0.6)}px, calc(${(tile.w / 1040).toFixed(4)} * (100vw - 400px)), ${Math.round(tile.w * 1.14)}px) * var(--field-fit, 1))`,
                         }}
                       />
                     ),
