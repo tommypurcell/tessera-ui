@@ -112,6 +112,7 @@ export default async function IosPiecePage({ params }) {
             <IosPhone
               piece={piece}
               eager
+              full
               className="h-[min(560px,68vh)] min-h-[420px] drop-shadow-[0_16px_28px_rgba(0,0,0,0.14)] dark:drop-shadow-[0_16px_28px_rgba(0,0,0,0.55)]"
             />
           </div>
