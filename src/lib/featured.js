@@ -329,12 +329,13 @@ export function toCardData({
 }
 
 // Only what an iPhone card or hero tile needs from an iOS registry entry.
-export function toIosCardData({ slug, title, type, preview }) {
+export function toIosCardData({ slug, title, type, preview, tier }) {
   return {
     kind: 'ios',
     slug,
     title,
     type,
+    pro: tier === 'pro',
     preview: { video: preview.video, poster: preview.poster, frame: preview.frame },
   }
 }

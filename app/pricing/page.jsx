@@ -13,12 +13,14 @@ export const metadata = {
 
 export default function PricingPage() {
   const tiers = getTierCounts()
-  const counts = { ...tiers, ios: getIosPieces().length }
+  const iosPieces = getIosPieces()
+  const iosPro = iosPieces.filter((piece) => piece.tier === 'pro').length
+  const counts = { ...tiers, ios: iosPieces.length, iosPro, iosFree: iosPieces.length - iosPro }
 
   const compare = [
     ['Components', `${counts.free}`, `${counts.total}`],
-    ['SwiftUI pieces', `${counts.ios}`, `${counts.ios}`],
-    ['Pro pieces', '—', `${counts.pro}, plus every new one`],
+    ['SwiftUI pieces', `${counts.iosFree}`, `${counts.ios}`],
+    ['Pro pieces', '—', `${counts.pro + counts.iosPro}, plus every new one`],
     ['Updates', 'Free pieces as they ship', 'Free and Pro pieces as they ship'],
     ['Licence', 'MIT', 'MIT core, Pro for commercial use'],
     ['Support', 'GitHub issues', 'GitHub issues'],
@@ -29,7 +31,7 @@ export default function PricingPage() {
       <header className="pr-hero">
         <h1>Own every Pro piece.</h1>
         <p>
-          The core library is free and MIT. Pro adds {counts.pro} agent-grade components, with source you keep.
+          The core library is free and MIT. Pro adds {counts.pro} agent-grade components and {counts.iosPro} SwiftUI pieces, with source you keep.
         </p>
       </header>
 

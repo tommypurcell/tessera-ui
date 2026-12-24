@@ -106,12 +106,12 @@ export default function PricingCards({ counts }) {
 
   const proFeatures = [
     ['grid', `${counts.pro} Pro components`],
-    ['code', 'React + Tailwind source you keep'],
+    ['phone', `${counts.iosPro} Pro SwiftUI pieces`],
     ['terminal', 'CLI and SKILL.md installs'],
   ]
   const freeFeatures = [
     ['grid', `${counts.free} components`],
-    ['phone', `${counts.ios} SwiftUI pieces`],
+    ['phone', `${counts.iosFree} SwiftUI pieces`],
     ['window', 'Every example site'],
     ['scale', 'MIT licence'],
   ]

@@ -11,6 +11,7 @@ export default function IosCard({ piece, typeLabel, quickLook = false }) {
       href={href}
       title={piece.title}
       label={typeLabel}
+      tag={piece.pro || piece.tier === 'pro' ? 'pro' : undefined}
       compact
       wellClassName="lib-card-well-phone aspect-[4/5]"
       cardProps={{ 'data-ios-hover': true }}

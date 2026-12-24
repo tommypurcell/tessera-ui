@@ -114,16 +114,23 @@ function Window({ title, children, className = '' }) {
   )
 }
 
-function SearchMock() {
+function FlowMock() {
+  // One terminal, one story: search by intent, then add the pick. Plays once
+  // when it scrolls into view; reduced motion shows the finished state.
   const ref = useRef(null)
-  const typeEnd = SEARCH_COMMAND.length * TYPE_MS
-  const elapsed = usePlayOnce(ref, typeEnd + 300 + SEARCH_RESULTS.length * 140 + 200)
+  const searchEnd = SEARCH_COMMAND.length * TYPE_MS
+  const rowsEnd = searchEnd + 300 + SEARCH_RESULTS.length * 140 + 200
+  const addStart = rowsEnd + 700
+  const addEnd = addStart + ADD_COMMAND.length * 18
+  const elapsed = usePlayOnce(ref, addEnd + 300 + ADD_LINES.length * LINE_MS)
   const typed = Math.floor(elapsed / TYPE_MS)
-  const rows = Math.max(0, Math.floor((elapsed - typeEnd - 300) / 140) + 1)
+  const rows = Math.max(0, Math.floor((elapsed - searchEnd - 300) / 140) + 1)
+  const addTyped = elapsed >= addStart ? Math.floor((elapsed - addStart) / 18) : 0
+  const lines = Math.max(0, Math.floor((elapsed - addEnd - 300) / LINE_MS) + 1)
   return (
-    <div ref={ref} className="agent-mock">
+    <div ref={ref} className="agent-mock agent-flow">
       <Window title="~/my-app">
-        <div className="agent-term" aria-label={`${SEARCH_COMMAND}, ${SEARCH_TOTAL} results`}>
+        <div className="agent-term" aria-label={`${SEARCH_COMMAND}, ${SEARCH_TOTAL} results, then ${ADD_COMMAND}`}>
           <Prompt command={SEARCH_COMMAND} typed={typed} />
           <div className="agent-results">
             {SEARCH_RESULTS.map(([title, id, kind], index) => (
@@ -137,147 +144,18 @@ function SearchMock() {
               + {SEARCH_TOTAL - SEARCH_RESULTS.length} more · {SEARCH_TOTAL} results
             </div>
           </div>
-        </div>
-      </Window>
-    </div>
-  )
-}
-
-function AddMock() {
-  const ref = useRef(null)
-  const typeEnd = ADD_COMMAND.length * 18
-  const elapsed = usePlayOnce(ref, typeEnd + 300 + ADD_LINES.length * LINE_MS)
-  const typed = Math.floor(elapsed / 18)
-  const lines = Math.max(0, Math.floor((elapsed - typeEnd - 300) / LINE_MS) + 1)
-  return (
-    <div ref={ref} className="agent-mock">
-      <Window title="~/my-app">
-        <div className="agent-term">
-          <Prompt command={ADD_COMMAND} typed={typed} />
-          <div className="agent-add-lines">
-            {ADD_LINES.map(({ text, tone }, index) => (
-              <div
-                key={text}
-                className={`agent-term-out ${tone ? `agent-term-${tone}` : ''}`}
-                data-shown={index < lines || undefined}
-              >
-                {text}
-              </div>
-            ))}
-          </div>
-        </div>
-      </Window>
-    </div>
-  )
-}
-
-function FilesMock({ files }) {
-  const [active, setActive] = useState(0)
-  const file = files[active]
-  if (!file) {
-    return null
-  }
-  return (
-    <div className="agent-mock">
-      <div className="agent-window">
-        <div className="agent-tabs" role="tablist" aria-label="Agent docs">
-          {files.map(({ name }, index) => (
-            <button
-              key={name}
-              type="button"
-              role="tab"
-              aria-selected={index === active}
-              className="agent-tab"
-              onClick={() => setActive(index)}
-            >
-              {name}
-            </button>
-          ))}
-          <span className="agent-tab-path" aria-hidden="true">
-            {file.path}
-          </span>
-        </div>
-        <pre className="agent-file" role="tabpanel" aria-label={file.name}>
-          {file.lines.map((line, index) => (
-            <span key={index} className="agent-file-line">
-              <span className="agent-file-num" aria-hidden="true">
-                {index + 1}
-              </span>
-              <span className="agent-file-text">{line || ' '}</span>
-            </span>
-          ))}
-        </pre>
-      </div>
-    </div>
-  )
-}
-
-function Caret() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-      <path strokeLinecap="round" strokeLinejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
-    </svg>
-  )
-}
-
-// `theme scan` read --color-brand from app/globals.css, `theme apply --colors
-// indigo` rewrote the split button's indigo classes to the brand variable
-// (with the old hex as fallback). The registry ships indigo-600, so "before"
-// is indigo, not the site violet.
-function ThemeMock() {
-  const ref = useRef(null)
-  const elapsed = usePlayOnce(ref, 1800)
-  const applied = elapsed >= 1400
-  return (
-    <div ref={ref} className="agent-mock">
-      <Window title="~/my-app">
-        <div className="agent-term agent-theme">
-          <div className="agent-theme-cmds">
-            <div className="agent-term-line">
-              <span className="agent-term-prompt" aria-hidden="true">
-                $
-              </span>
-              <span>npx tessera-ui theme scan</span>
-            </div>
-            <div className="agent-term-out agent-term-dim" data-shown={elapsed >= 500 || undefined}>
-              Sources: app/globals.css · colors.brand = #0f766e
-            </div>
-            <div className="agent-term-line agent-term-later" data-shown={elapsed >= 900 || undefined}>
-              <span className="agent-term-prompt" aria-hidden="true">
-                $
-              </span>
-              <span>npx tessera-ui theme apply --colors indigo</span>
-            </div>
-            <div className="agent-term-out agent-term-ok" data-shown={applied || undefined}>
-              Rewrote: 4 color.
-            </div>
-          </div>
-          <div className="agent-theme-compare">
-            <div className="agent-theme-col">
-              <span className="agent-theme-label">Before</span>
-              <span className="agent-split" style={{ '--split': '#4f46e5' }} aria-hidden="true">
-                <span>Deploy</span>
-                <span>
-                  <Caret />
-                </span>
-              </span>
-              <code className="agent-theme-class">bg-indigo-600</code>
-            </div>
-            <div className="agent-theme-col" data-applied={applied || undefined}>
-              <span className="agent-theme-label">After</span>
-              <span
-                className="agent-split agent-split-after"
-                style={{ '--split': applied ? '#0f766e' : '#4f46e5' }}
-                aria-hidden="true"
-              >
-                <span>Deploy</span>
-                <span>
-                  <Caret />
-                </span>
-              </span>
-              <code className="agent-theme-class">
-                {applied ? 'bg-[var(--color-brand,#4f46e5)]' : 'bg-indigo-600'}
-              </code>
+          <div className="agent-flow-add" data-shown={elapsed >= addStart || undefined}>
+            <Prompt command={ADD_COMMAND} typed={addTyped} />
+            <div className="agent-add-lines">
+              {ADD_LINES.map(({ text, tone }, index) => (
+                <div
+                  key={text}
+                  className={`agent-term-out ${tone ? `agent-term-${tone}` : ''}`}
+                  data-shown={index < lines || undefined}
+                >
+                  {text}
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -288,75 +166,63 @@ function ThemeMock() {
 
 const TOOLS = ['Claude Code', 'Cursor', 'Codex', 'Copilot', 'Windsurf', 'Zed', 'Gemini CLI']
 
-export default function AgentSection({ files }) {
-  const cards = [
-    {
-      title: 'Search the whole library',
-      body: 'Your agent asks by intent and gets ids it can install.',
-      mock: <SearchMock />,
-    },
-    {
-      title: 'Add it in one command',
-      body: 'The source file is copied into your repo. No runtime package.',
-      mock: <AddMock />,
-    },
-    {
-      title: 'Teach it once',
-      body: 'SKILL.md and llms.txt tell any agent how to use the CLI.',
-      mock: <FilesMock files={files} />,
-    },
-    {
-      title: 'Your tokens, not ours',
-      body: 'Scan your CSS for brand tokens, then rewrite installed components to use them.',
-      mock: <ThemeMock />,
-    },
-  ]
+const STEPS = [
+  ['Teach it once', 'npx tessera-ui@latest init writes the config; SKILL.md and llms.txt do the rest.'],
+  ['Search by intent', 'It asks for what it needs and gets ids it can install.'],
+  ['Add in one command', 'The source lands in your repo. Yours to edit, no runtime package.'],
+]
 
+export default function AgentSection() {
   return (
     <section className="agent-section mx-auto max-w-7xl px-4 py-20" aria-labelledby="agent-heading">
-      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-5">
-        <div className="max-w-xl">
+      <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+        <div>
           <h2
             id="agent-heading"
             className="text-3xl font-normal tracking-[-0.045em] text-gray-950 md:text-[2.5rem] md:leading-[1.1]"
           >
             Built for your coding agent.
           </h2>
-          <p className="mt-3 text-base leading-7 text-gray-600">
-            One command teaches it the whole library. Then it searches, adds and themes components
-            without leaving your repo.
+          <p className="mt-3 max-w-md text-base leading-7 text-gray-600">
+            One command teaches it the whole library. Then it searches and adds components without
+            leaving your repo.
           </p>
+          <ol className="agent-steps mt-8">
+            {STEPS.map(([title, body], index) => (
+              <li key={title} className="agent-step">
+                <span className="agent-step-n border-gray-200 text-gray-500" aria-hidden="true">
+                  {index + 1}
+                </span>
+                <div>
+                  <h3 className="agent-step-title text-gray-950">{title}</h3>
+                  <p className="agent-step-body text-gray-600">{body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <a
+            href="/SKILL.md"
+            className="group mt-8 inline-flex h-10 items-center gap-2 rounded-[14px] border border-[#e4e4e7] bg-white px-4 text-[14px] font-medium text-[#18181b] transition-colors hover:border-[#d4d4d8] dark:border-[#2a2a2d] dark:bg-[#151516] dark:text-[#ededed] dark:hover:border-[#3a3a3d]"
+          >
+            Read the agent guide
+            <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+          </a>
+          <div className="agent-tools mt-8">
+            <span className="agent-tools-label">Works in</span>
+            <ul className="agent-tools-list">
+              {TOOLS.map((tool) => (
+                <li key={tool} className="lib-tag lib-tag-swift agent-tool">
+                  {tool}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
-        <a
-          href="/SKILL.md"
-          className="group inline-flex h-9 items-center gap-2 rounded-[14px] border border-[#e4e4e7] bg-white px-3.5 text-[13px] font-medium text-[#18181b] transition-colors hover:border-[#d4d4d8] dark:border-[#2a2a2d] dark:bg-[#151516] dark:text-[#ededed] dark:hover:border-[#3a3a3d]"
-        >
-          Read the agent guide
-          <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
-        </a>
-      </div>
-
-      <ul className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
-        {cards.map(({ title, body, mock }) => (
-          <li key={title} className="lib-card agent-card">
-            <div className="lib-card-well agent-card-well">{mock}</div>
-            <div className="agent-card-strip">
-              <h3 className="agent-card-title">{title}</h3>
-              <p className="agent-card-body">{body}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
-
-      <div className="agent-tools">
-        <span className="agent-tools-label">Works in</span>
-        <ul className="agent-tools-list">
-          {TOOLS.map((tool) => (
-            <li key={tool} className="lib-tag lib-tag-swift agent-tool">
-              {tool}
-            </li>
-          ))}
-        </ul>
+        <div className="lib-card agent-card agent-card--flow">
+          <div className="lib-card-well agent-card-well">
+            <FlowMock />
+          </div>
+        </div>
       </div>
     </section>
   )
