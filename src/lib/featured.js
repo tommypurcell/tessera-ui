@@ -6,22 +6,27 @@
 // as a small preview and have a dark variant: the cards render the live
 // example, and a light-only page shows up as a white block in dark mode.
 export const featuredComponents = [
-  // Pro + SwiftUI, six rows of three on desktop.
-  'application/ai-chat-thread',
+  // Motion showpieces first: they play their demo loop while on screen.
+  'application/agent-swarm',
+  'application/agent-timeline',
+  'application/pipeline-flow',
+  // Pro + SwiftUI, one phone per row of three on desktop.
+  'application/diff-morph',
   'ios/lock-screen',
+  'application/ai-chat-thread',
   'application/data-grid',
+  'ios/jelly-button',
   'application/pricing-calculator',
   'application/api-keys-manager',
-  'ios/jelly-button',
-  'ios/parallax-carousel',
   'application/webhook-deliveries',
+  'ios/parallax-carousel',
   'application/billing-overview',
-  'application/security-settings',
   'ios/glass-card',
+  'application/security-settings',
   'application/agent-tasks-board',
   'application/onboarding-tour',
-  'application/agent-plan-editor',
   'ios/thinking-orb',
+  'application/agent-plan-editor',
   'ios/dock-magnify',
   'application/agent-run',
   'application/usage-forecast',
@@ -59,13 +64,13 @@ export const heroField = [
   },
   { ios: 'parallax-carousel', x: 9.6, y: 70, w: 136, depth: 2, float: 8.2 },
   {
-    path: 'application/context-window-meter',
-    x: 25.4,
-    y: 82.5,
-    w: 272,
+    path: 'application/agent-timeline',
+    x: 26.4,
+    y: 83,
+    w: 296,
     depth: 0,
-    lw: 480,
-    h: 280,
+    lw: 560,
+    h: 297,
     float: 6.6,
   },
   {
@@ -79,36 +84,36 @@ export const heroField = [
     float: 8.8,
   },
   {
-    path: 'application/provider-status-board',
+    path: 'application/agent-swarm',
     x: 62.4,
-    y: 16,
-    w: 266,
-    depth: 0,
+    y: 17,
+    w: 270,
+    depth: 1,
     lw: 520,
-    h: 418,
+    h: 417,
     float: 6.2,
   },
   { ios: 'koi', x: 88, y: 28, w: 136, depth: 2, float: 7.6 },
   {
-    path: 'application/model-picker',
-    x: 86.4,
-    y: 73,
-    w: 226,
-    depth: 1,
-    lw: 400,
-    h: 471,
+    path: 'application/pipeline-flow',
+    x: 84.6,
+    y: 74,
+    w: 272,
+    depth: 0,
+    lw: 560,
+    h: 316,
     float: 7.8,
   },
-  { ios: 'thinking-orb', x: 73.6, y: 81, w: 116, depth: 1, float: 6.9 },
+  { ios: 'thinking-orb', x: 69.4, y: 82, w: 116, depth: 1, float: 6.9 },
 ]
 
 // Phones: one strip under the copy, drifting side to side.
 export const heroStrip = [
-  { path: 'application/usage-forecast', w: 236, lw: 520, h: 417, float: 7.2 },
+  { path: 'application/agent-swarm', w: 236, lw: 520, h: 417, float: 7.2 },
   { ios: 'parallax-carousel', w: 112, float: 8.2 },
-  { path: 'application/agent-run', w: 214, lw: 460, h: 512, float: 8.4 },
-  { ios: 'thinking-orb', w: 112, float: 6.9 },
-  { path: 'application/provider-status-board', w: 236, lw: 520, h: 418, float: 6.6 },
+  { path: 'application/usage-forecast', w: 236, lw: 520, h: 417, float: 8.4 },
+  { ios: 'koi', w: 112, float: 6.9 },
+  { path: 'application/pipeline-flow', w: 250, lw: 560, h: 316, float: 6.6 },
 ]
 
 // Tile height / width: content at 92% of the width plus a 4% inset.
@@ -138,6 +143,10 @@ export const previewWidths = {
   'application/agent-plan-editor': 740,
   'application/agent-run': 900,
   'application/usage-forecast': 800,
+  'application/agent-swarm': 680,
+  'application/agent-timeline': 560,
+  'application/pipeline-flow': 560,
+  'application/diff-morph': 460,
 }
 
 // Slugs kept out of the auto-filled collection tabs on the homepage.
