@@ -10,7 +10,7 @@ How to use this file:
 4. Read Accessibility and apply it; the original demos do not handle Reduce Motion.
 
 Index: https://www.tessera-ui.com/registry/ios.json · Web components: https://www.tessera-ui.com/llms.txt
-Pieces: 53 (53 free)
+Pieces: 54 (54 free)
 
 ## Parallax carousel (`parallax-carousel`)
 
@@ -1327,6 +1327,39 @@ Install (paste):
 1. Copy CSSKeyboard.swift into your Xcode target.
 2. Show CSSKeyboard() full screen; it fills the screen and sets its own background.
 CLI (coming): `npx tessera-ui add --swift keycap-keyboard`
+
+## Koi follow (`koi`)
+
+Procedural koi: 14 spine points, each joint bends at most about 20 degrees, so the body stays one smooth curve as it swims after a moving target or your finger.
+
+- Type: Animation · Tier: free · Min iOS: 17.0 (project target 18.0) · Packages: none
+- Frameworks: SwiftUI · Key APIs: Canvas, TimelineView, GraphicsContext, DragGesture
+- Assets you must supply: none
+- Page: https://www.tessera-ui.com/ios/koi · Manifest: https://www.tessera-ui.com/registry/ios/koi.json
+
+Use when:
+- A playful empty state, splash or easter egg that reacts to touch.
+- Learning chain-follow motion: follow() in Fish.swift is about 20 lines and works for snakes, ropes and tails.
+
+Avoid when:
+- Productivity screens: it draws attention by design.
+- Battery-sensitive screens: a TimelineView(.animation) Canvas redraws the fish and the water caustics every frame.
+
+Accessibility:
+- The source has no accessibility labels and no Reduce Motion handling; add both before shipping.
+- Mark the stage as decorative (accessibilityHidden) if it carries no information.
+- Stop the wander loop when Reduce Motion is on.
+
+Files:
+- Fish.swift (component, 379 lines): https://www.tessera-ui.com/registry/ios/koi/Fish.swift
+- KoiScreen.swift (demo, 21 lines): https://www.tessera-ui.com/registry/ios/koi/KoiScreen.swift
+
+Integration: Fish.swift is self-contained and compiles on its own; the original app's Xcode-style editor (KoiApp.swift, XcodeLook.swift) is left out. KoiScreen.swift (added by Tessera) shows FishStage full screen with a target that loops a figure-eight every 9 s. FishStage draws a gray touch marker where the target is; the recording hides it. Keep: FishStage (everything in Fish.swift).
+
+Install (paste):
+1. Copy Fish.swift into your Xcode target.
+2. Show FishStage(finger: { _, _ in nil }) to let it wander and follow real touches; pass a closure (like koiTarget in KoiScreen.swift) to script it.
+CLI (coming): `npx tessera-ui add --swift koi`
 
 ## Magnetic bento (`magnetic-bento`)
 

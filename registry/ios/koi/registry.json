@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "platform": "ios",
+  "name": "ios-koi",
+  "slug": "koi",
+  "title": "Koi follow",
+  "description": "Procedural koi: 14 spine points, each joint bends at most about 20 degrees, so the body stays one smooth curve as it swims after a moving target or your finger.",
+  "type": "animation",
+  "category": "creative",
+  "tier": "free",
+  "tags": [
+    "procedural",
+    "canvas",
+    "drag",
+    "creative",
+    "fish",
+    "follow"
+  ],
+  "useWhen": [
+    "A playful empty state, splash or easter egg that reacts to touch.",
+    "Learning chain-follow motion: follow() in Fish.swift is about 20 lines and works for snakes, ropes and tails."
+  ],
+  "avoidWhen": [
+    "Productivity screens: it draws attention by design.",
+    "Battery-sensitive screens: a TimelineView(.animation) Canvas redraws the fish and the water caustics every frame."
+  ],
+  "accessibility": [
+    "The source has no accessibility labels and no Reduce Motion handling; add both before shipping.",
+    "Mark the stage as decorative (accessibilityHidden) if it carries no information.",
+    "Stop the wander loop when Reduce Motion is on."
+  ],
+  "related": [
+    "lizard-follow",
+    "sprite-sheet-octopus"
+  ],
+  "requirements": {
+    "minIOS": "17.0",
+    "minIOSSource": "compiled with xcodebuild at this deployment target (2026-12-24); not run on that OS",
+    "projectTarget": "18.0",
+    "xcode": "26",
+    "frameworks": [
+      "SwiftUI"
+    ],
+    "packages": [],
+    "assets": [],
+    "apis": [
+      "Canvas",
+      "TimelineView",
+      "GraphicsContext",
+      "DragGesture"
+    ]
+  },
+  "files": [
+    {
+      "path": "swift/Fish.swift",
+      "role": "component",
+      "language": "swift",
+      "lines": 379
+    },
+    {
+      "path": "swift/KoiScreen.swift",
+      "role": "demo",
+      "language": "swift",
+      "lines": 21
+    }
+  ],
+  "integration": {
+    "kind": "drop-in",
+    "extract": [
+      "FishStage (everything in Fish.swift)"
+    ],
+    "note": "Fish.swift is self-contained and compiles on its own; the original app's Xcode-style editor (KoiApp.swift, XcodeLook.swift) is left out. KoiScreen.swift (added by Tessera) shows FishStage full screen with a target that loops a figure-eight every 9 s. FishStage draws a gray touch marker where the target is; the recording hides it."
+  },
+  "preview": {
+    "video": "/ios/koi.mp4",
+    "poster": "/ios/koi.jpg",
+    "frame": "/ios/frame/iphone.png",
+    "width": 540,
+    "height": 1174,
+    "fps": 30,
+    "durationSeconds": 9.0,
+    "source": "Simulator recording (iPhone 17 Pro, iOS 26.5) of KoiScreen.swift (added for the library) with the touch marker hidden; the fish loops exactly every 9 s, and a 0.5 s crossfade hides the drifting water caustics"
+  },
+  "install": {
+    "paste": [
+      "Copy Fish.swift into your Xcode target.",
+      "Show FishStage(finger: { _, _ in nil }) to let it wander and follow real touches; pass a closure (like koiTarget in KoiScreen.swift) to script it."
+    ],
+    "cli": {
+      "command": "npx tessera-ui add --swift koi",
+      "status": "coming"
+    }
+  },
+  "source": {
+    "repo": "motion-lab",
+    "path": "SwiftUI/Koi",
+    "license": "MIT",
+    "post": "https://x.com/purcelldev/status/2121492929021915248"
+  }
+}
