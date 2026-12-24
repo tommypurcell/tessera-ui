@@ -12,7 +12,7 @@ export default function SwiftCard({ piece, quickLook = false }) {
       href={href}
       title={piece.title}
       tag="swift"
-      wellClassName="lib-card-well-phone aspect-[16/10]"
+      wellClassName="lib-card-well-phone aspect-[4/3]"
       cardProps={{ 'data-ios-hover': true }}
       quickLook={quickLook ? { kind: 'ios', slug: piece.slug, href } : undefined}
     >

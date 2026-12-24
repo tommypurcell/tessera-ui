@@ -59,7 +59,7 @@ export default function LibraryExplorer({ tabs, iosTypeLabels }) {
             active.components.map(({ slug }) => (
               <li key={`spacer-${slug}`} aria-hidden="true" className="invisible max-lg:hidden">
                 <div className="lib-card">
-                  <div className="lib-card-well aspect-[16/10]" />
+                  <div className="lib-card-well aspect-[4/3]" />
                   <div className="lib-card-footer" />
                 </div>
               </li>

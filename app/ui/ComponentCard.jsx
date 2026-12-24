@@ -1,4 +1,4 @@
-import { ArrowRight } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 
 import CardLink from './CardLink'
 import LivePreview from './LivePreview'
@@ -14,8 +14,8 @@ export function CardTag({ tag }) {
   return <span className={`lib-tag lib-tag-${tag}`}>{tagLabels[tag]}</span>
 }
 
-// The shared card: preview well on top, 56px footer with the title (its link
-// covers the whole card), one tag, and a category label with an arrow.
+// The shared card: preview well on top, a 52px footer strip with the title
+// (its link covers the whole card), one tag, and a category label with ↗.
 // `compact` (narrow two-up phone grids) hides the label on small screens.
 // `quickLook` (homepage only): the detail of the `tessera:quicklook` event a
 // plain click sends, so the card opens in the quick look (see CardLink).
@@ -25,7 +25,7 @@ export function LibraryCard({
   tag,
   label,
   compact = false,
-  wellClassName = 'aspect-[16/10]',
+  wellClassName = 'aspect-[4/3]',
   cardProps,
   quickLook,
   children,
@@ -45,7 +45,7 @@ export function LibraryCard({
           </div>
           <span className="lib-card-meta">
             {label && <span className={compact ? 'max-sm:hidden' : undefined}>{label}</span>}
-            <ArrowRight className="lib-card-arrow" strokeWidth={1.75} aria-hidden="true" />
+            <ArrowUpRight className="lib-card-arrow" strokeWidth={1.75} aria-hidden="true" />
           </span>
         </div>
       </article>
