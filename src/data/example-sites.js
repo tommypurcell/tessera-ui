@@ -14,6 +14,8 @@ export const exampleSites = [
       'rebuilt-sections-agent-workspace-closing-cta',
     ],
     route: '/example-sites/agent-workspace',
+    stack: 'Next.js + Tailwind · 5 Tessera marketing sections',
+    thumbnail: { light: '/example-sites/agent-workspace.jpg', dark: '/example-sites/agent-workspace-dark.jpg' },
   },
   {
     slug: 'ops-console',
@@ -26,6 +28,8 @@ export const exampleSites = [
       'rebuilt-dashboard-ops-dashboard-workspace',
     ],
     route: '/example-sites/ops-console',
+    stack: 'Next.js + Tailwind · Tessera dashboard workspace',
+    thumbnail: { light: '/example-sites/ops-console.jpg', dark: '/example-sites/ops-console-dark.jpg' },
   },
   {
     slug: 'docs-site',
@@ -38,6 +42,8 @@ export const exampleSites = [
       'rebuilt-sections-docs-site-workspace',
     ],
     route: '/example-sites/docs-site',
+    stack: 'Next.js + Tailwind · Tessera docs shell',
+    thumbnail: { light: '/example-sites/docs-site.jpg', dark: '/example-sites/docs-site-dark.jpg' },
   },
 ]
 
