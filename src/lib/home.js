@@ -32,7 +32,7 @@ export function getHomeData() {
     if (!item) {
       return null
     }
-    return path.startsWith('ios/') ? toIosCardData(item) : toCardData(item)
+    return path.startsWith('ios/') ? { ...toIosCardData(item), label: iosTypeLabels[item.type] } : toCardData(item)
   }
   const featured = featuredComponents.map(toCard).filter(Boolean)
   const tabs = [
@@ -51,8 +51,13 @@ export function getHomeData() {
       count: items.length,
       href: `/components/${category}`,
       linkLabel: `All ${title}`,
+      // Live like Featured, so every tab's cards fill the same way.
+      live: true,
+      // Pieces with a dark variant first: a light-only one shows as a white
+      // screenshot on a dark card.
       components: orderForBrowsing(items)
         .filter((item) => item.thumbnails && !hiddenFromHomepage.test(item.slug))
+        .sort((a, b) => Number(!a.components[0]?.dark) - Number(!b.components[0]?.dark))
         .slice(0, 9)
         .map(toCardData),
     })),

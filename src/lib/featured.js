@@ -174,8 +174,50 @@ export function orderForBrowsing(items) {
     .map(({ item }) => item)
 }
 
+// The newest showpieces: their cards carry a "New" tag instead of "Pro".
+export const newComponents = [
+  'application/agent-swarm',
+  'application/agent-timeline',
+  'application/pipeline-flow',
+  'application/diff-morph',
+]
+
+// Small category label on the right of a card's footer. First match wins,
+// tested against the slug and the search terms; otherwise the collection.
+const cardLabels = [
+  ['Agents', /\bagent/],
+  ['AI', /\b(ai|llm|assistant)\b/],
+  ['Billing', /billing|pricing|subscription|invoice|payment/],
+  ['Developer', /developer|\bapi\b|webhook|\bcode\b|\bdiff\b/],
+  ['Settings', /security|password|settings/],
+  ['Onboarding', /onboarding|\btour\b/],
+  ['Media', /image|video|media|before after/],
+  ['Data', /chart|\bdata\b|table|grid|metric|kpi|analytics|histogram|pipeline|usage/],
+  ['Inputs', /date|calendar|slider|toggle|input|select|form/],
+  ['Marketing', /event|launch|hero|landing/],
+]
+const collectionLabels = {
+  application: 'Product UI',
+  marketing: 'Marketing',
+  neobrutalism: 'Neobrutalism',
+  templates: 'Template',
+  'building-blocks': 'Block',
+}
+export function cardLabel({ category, slug, terms = [] }) {
+  if (category === 'application') {
+    const text = [slug.replaceAll('-', ' '), ...terms].join(' ').toLowerCase()
+    const match = cardLabels.find(([, pattern]) => pattern.test(text))
+    if (match) {
+      return match[0]
+    }
+  }
+  return collectionLabels[category] ?? category
+}
+
 // Only what a card needs, so client grids don't ship every page's MDX.
 // `pro` marks the Pro tier (frontmatter `pro: true`, registry `tier: "pro"`).
+// `tag` is the one tag the card shows ("new" wins over "pro"), `label` its
+// category label.
 // `example` is the first variant's live HTML, used by cards that render live.
 export function toCardData({
   slug,
@@ -197,6 +239,8 @@ export function toCardData({
     terms,
     thumbnails,
     pro: pro === true,
+    tag: newComponents.includes(`${category}/${slug}`) ? 'new' : pro === true ? 'pro' : null,
+    label: cardLabel({ category, slug, terms }),
     example: first
       ? {
           light: `${base}.html`,

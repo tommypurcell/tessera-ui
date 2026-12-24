@@ -168,7 +168,8 @@ export default function LivePreview({ example, thumbnails, title, bare = false, 
       }
       tallest = settled ? Math.max(tallest, content.height) : content.height
       const height = tallest
-      const widthScale = availableWidth / content.width
+      // Never enlarged: a small control stays at its own size, centred.
+      const widthScale = Math.min(1, availableWidth / content.width)
       if (!example.width && height * widthScale > cardHeight * 2.2) {
         // A whole page, not a component: show its top at desktop width.
         frame.style.width = `${PAGE_LAYOUT_WIDTH}px`
@@ -296,7 +297,9 @@ export default function LivePreview({ example, thumbnails, title, bare = false, 
       ref={boxReference}
       className={`absolute inset-0 overflow-hidden ${cropped ? '[mask-image:linear-gradient(to_bottom,#000_calc(100%-48px),transparent_calc(100%-8px))]' : ''}`}
     >
-      {thumbnail && (!ready || !src) && <img src={thumbnail} alt="" className="absolute inset-0 size-full object-contain" />}
+      {thumbnail && (!ready || !src) && (
+        <img src={thumbnail} alt="" className={`absolute inset-0 size-full ${bare ? 'object-contain' : 'object-cover'}`} />
+      )}
       {src && (
         <iframe
           ref={frameReference}

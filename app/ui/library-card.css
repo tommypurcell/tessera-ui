@@ -1,0 +1,152 @@
+/* Library cards (component grids, homepage "Browse the library"): a card one
+   step lighter than the page, a quiet preview well on top, a 56px footer.
+   Tokens live on the card so it looks the same on every page. */
+.lib-card {
+  --lc-card: #ffffff;
+  --lc-well: #f9fafb;
+  --lc-well-light: rgb(255 255 255 / 0.95);
+  --lc-line: rgb(14 14 16 / 0.09);
+  --lc-line-strong: rgb(14 14 16 / 0.18);
+  --lc-ink: #0e0e10;
+  --lc-ink-2: #4b4b51;
+  --lc-ink-3: #6e6e75;
+  --lc-accent: #2563eb;
+  --lc-new: #15803d;
+  --lc-shadow: 0 1px 2px rgb(14 14 16 / 0.04), 0 14px 32px -14px rgb(14 14 16 / 0.16);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--lc-line);
+  border-radius: 1rem;
+  background: var(--lc-card);
+  transition:
+    transform 220ms ease-out,
+    border-color 220ms ease-out,
+    box-shadow 220ms ease-out;
+}
+.dark .lib-card {
+  --lc-card: #151516;
+  --lc-well: #18181a;
+  --lc-well-light: rgb(255 255 255 / 0.045);
+  --lc-line: rgb(255 255 255 / 0.08);
+  --lc-line-strong: rgb(255 255 255 / 0.18);
+  --lc-ink: #ededee;
+  --lc-ink-2: #a8a8ae;
+  --lc-ink-3: #85858c;
+  --lc-accent: #6d9eff;
+  --lc-new: #4ade80;
+  --lc-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 18px 40px -18px rgb(0 0 0 / 0.75);
+}
+.lib-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--lc-line-strong);
+  box-shadow: var(--lc-shadow);
+}
+.lib-card:has(.lib-card-link:focus-visible) {
+  border-color: var(--lc-line-strong);
+  outline: 2px solid var(--lc-accent);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lib-card,
+  .lib-card-arrow {
+    transition: border-color 220ms ease-out;
+  }
+  .lib-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+  .lib-card:hover .lib-card-arrow {
+    transform: none;
+  }
+}
+
+/* Preview well: its own surface with a soft light at the top centre. */
+.lib-card-well {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--lc-line);
+  background:
+    radial-gradient(70% 60% at 50% 0%, var(--lc-well-light), transparent 75%),
+    var(--lc-well);
+}
+
+.lib-card-footer {
+  display: flex;
+  height: 56px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-inline: 18px 16px;
+}
+.lib-card-title {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: -0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--lc-ink);
+}
+/* The title link covers the whole card, so the card is one link. */
+.lib-card-link {
+  outline: none;
+}
+.lib-card-link::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  content: '';
+}
+.lib-card-meta {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 16px;
+  color: var(--lc-ink-3);
+  transition: color 220ms ease-out;
+}
+.lib-card:hover .lib-card-meta {
+  color: var(--lc-ink-2);
+}
+.lib-card-arrow {
+  width: 14px;
+  height: 14px;
+  transition: transform 220ms ease-out;
+}
+.lib-card:hover .lib-card-arrow {
+  transform: translateX(2px);
+}
+
+/* One tag per card: Pro (accent), New (green), SwiftUI (neutral). */
+.lib-tag {
+  flex-shrink: 0;
+  border: 1px solid;
+  border-radius: 999px;
+  padding: 0 7px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 0.02em;
+}
+.lib-tag-pro {
+  border-color: color-mix(in srgb, var(--lc-accent) 45%, transparent);
+  background: color-mix(in srgb, var(--lc-accent) 12%, transparent);
+  color: var(--lc-accent);
+}
+.lib-tag-new {
+  border-color: color-mix(in srgb, var(--lc-new) 45%, transparent);
+  background: color-mix(in srgb, var(--lc-new) 12%, transparent);
+  color: var(--lc-new);
+}
+.lib-tag-swift {
+  border-color: var(--lc-line-strong);
+  background: color-mix(in srgb, var(--lc-ink) 5%, transparent);
+  color: var(--lc-ink-2);
+}
