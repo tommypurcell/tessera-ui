@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "name": "application-agent-approval-card",
+  "title": "Agent Approval Card",
+  "description": "An agent permission request with a risk badge, a diff-like command detail block and Deny / Allow once / Always allow, compressing to a one-line receipt with a 5 second Undo.",
+  "category": "application/developer-tools",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "agent",
+    "approval",
+    "permission",
+    "ai",
+    "undo"
+  ],
+  "useWhen": [
+    "An AI agent needs explicit human permission before running a command, writing files or calling an external tool.",
+    "The reviewer needs the exact command, working directory and blast radius (files affected) before deciding.",
+    "Decisions should be reversible for a few seconds and leave a compact audit receipt in the conversation."
+  ],
+  "avoidWhen": [
+    "The request is a human-to-human approval such as an expense or access request; use `approval-request-card` instead.",
+    "You only need to confirm a single destructive action in a modal; a confirm dialog from `modals` is lighter.",
+    "The undo affordance is the whole story (no risk or details to review); use `toast-action-undo`."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "Single-column card that fits 390 px: the title wraps, the detail block truncates long paths, the waiting timer hides below sm, and the three actions stay on one row.",
+  "accessibility": [
+    "The scope choice is a role=\"radiogroup\" with aria-checked kept in sync, and Always allow carries aria-expanded while the scope line is open.",
+    "The decision is announced through a polite live region, and the Undo button label includes the seconds left.",
+    "Risk is spelled out in text (\"High risk\"), not conveyed by the badge color alone."
+  ],
+  "compatibleWith": [
+    "application-terminal-blocks",
+    "application-toast-action-undo",
+    "application-diff-stat-bar"
+  ],
+  "variants": [
+    {
+      "id": "agent-approval-card-1",
+      "title": "Agent Approval Card",
+      "description": "High-risk rm -rf dist/ request with command, cwd and 214 affected files, plus Deny, Allow once and Always allow with a session/project scope step.",
+      "source": {
+        "html": "../../../../public/examples/application/agent-approval-card/1.html",
+        "tsx": "tsx/AgentApprovalCardVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "pending",
+        "scope-open",
+        "decided",
+        "undo-countdown"
+      ],
+      "accessibility": [
+        "Every interaction in the preview updates real state, and ARIA attributes change together with the visible UI."
+      ]
+    },
+    {
+      "id": "agent-approval-card-1-dark",
+      "title": "Agent Approval Card (Dark)",
+      "description": "Agent Approval Card on a gray-950 page with gray-900 surfaces and a blue-500 accent.",
+      "source": {
+        "html": "../../../../public/examples/application/agent-approval-card/1-dark.html",
+        "tsx": "tsx/AgentApprovalCardVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "pending",
+        "scope-open",
+        "decided",
+        "undo-countdown"
+      ],
+      "accessibility": [
+        "Text, status and accent colors are retuned for the dark surface (gray-100 / gray-400 text, 400-level status hues) to keep WCAG AA contrast."
+      ]
+    }
+  ]
+}
