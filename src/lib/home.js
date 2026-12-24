@@ -30,7 +30,7 @@ function hasPlaceholderText(card) {
 }
 
 // Collection tabs show up to three full rows of three.
-const TAB_CARDS = 9
+const TAB_CARDS = 6
 const fullRows = (cards) => (cards.length > 3 ? cards.slice(0, Math.min(TAB_CARDS, cards.length - (cards.length % 3))) : cards)
 
 // Data for the homepage.
