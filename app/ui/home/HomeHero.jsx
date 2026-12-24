@@ -24,7 +24,7 @@ const NEAR_RADIUS = 56
 // Bounce speeds in px/s per depth (back layer slowest), plus the gap kept
 // from the stage edges. Tiles drift behind the headline; only the four
 // walls and the other tiles turn them.
-const SPEED = [22, 28, 34]
+const SPEED = [15, 19, 23]
 const EDGE_GAP = 12
 const TILE_GAP = 16
 const RESUME_MS = 2400
