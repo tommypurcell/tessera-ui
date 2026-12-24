@@ -96,15 +96,17 @@ export default function SiteHeader({ searchItems }) {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-gray-200 bg-white/90 backdrop-blur">
       <div className="relative mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:gap-6">
+        <div className="flex min-w-max flex-1 basis-0">
         <Link href="/" className="flex shrink-0 items-center gap-2 whitespace-nowrap text-lg font-semibold tracking-tight transition-opacity hover:opacity-80">
           <img src="/logo-mark.svg" alt="" width="28" height="28" className="size-7" />
           Tessera UI
         </Link>
-        <nav className="hidden items-center gap-0.5 rounded-xl border border-gray-200 bg-gray-100 p-1 lg:flex xl:absolute xl:left-1/2 xl:-translate-x-1/2" aria-label="Primary navigation">
+        </div>
+        <nav className="hidden items-center gap-0.5 rounded-xl border border-gray-200 bg-gray-100 p-1 shrink-0 lg:flex" aria-label="Primary navigation">
           <div className="group relative">
             <button
               type="button"
-              className="inline-flex items-center rounded-lg px-3 py-1.5 text-sm font-medium text-gray-600 transition-colors hover:bg-white hover:text-gray-950 dark:hover:bg-white/10"
+              className="inline-flex items-center whitespace-nowrap rounded-lg px-2.5 py-1.5 text-sm font-medium text-gray-600 transition-colors hover:bg-white hover:text-gray-950 dark:hover:bg-white/10"
               aria-haspopup="true"
             >
               Components
@@ -128,12 +130,12 @@ export default function SiteHeader({ searchItems }) {
             </div>
           </div>
           {resourceLinks.map(([label, href]) => (
-            <Link key={href} href={href} className="rounded-lg px-3 py-1.5 text-sm font-medium text-gray-600 transition-colors hover:bg-white hover:text-gray-950 dark:hover:bg-white/10">
+            <Link key={href} href={href} className="whitespace-nowrap rounded-lg px-2.5 py-1.5 text-sm font-medium text-gray-600 transition-colors hover:bg-white hover:text-gray-950 dark:hover:bg-white/10">
               {label}
             </Link>
           ))}
         </nav>
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex flex-1 basis-0 items-center justify-end gap-2">
           <div className="hidden h-10 items-center overflow-hidden rounded-full border border-gray-300 bg-white text-gray-700 shadow-sm transition hover:border-gray-400 hover:bg-gray-50 sm:flex">
             <button
               type="button"
@@ -170,7 +172,7 @@ export default function SiteHeader({ searchItems }) {
           </a>
           <ThemeToggle />
           <button type="button" onClick={() => setOpen(true)} className="inline-flex items-center gap-2 rounded-md border border-gray-200 bg-white px-3 py-2 text-sm text-gray-600 hover:bg-gray-50" aria-label="Open search">
-            <Search className="size-4" /> <span>Search</span><span className="hidden items-center gap-1 sm:inline-flex"><Keycap>⌘</Keycap><Keycap>K</Keycap></span>
+            <Search className="size-4" /> <span>Search</span><span className="hidden items-center gap-1 sm:inline-flex lg:hidden xl:inline-flex"><Keycap>⌘</Keycap><Keycap>K</Keycap></span>
           </button>
           <button type="button" onClick={() => setMenuOpen(!menuOpen)} className="rounded-md p-2 lg:hidden" aria-expanded={menuOpen} aria-label="Toggle navigation"><Menu className="size-5" /></button>
         </div>
