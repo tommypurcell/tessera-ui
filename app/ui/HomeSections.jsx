@@ -32,11 +32,14 @@ const questions = [
   },
 ]
 
-// Everything on the homepage below the hero and the agent demo.
-export default function HomeSections({ tabs, iosTypeLabels }) {
+// Everything on the homepage below the hero. `agentSection` (the coding-agent
+// cards, built in app/page.jsx) sits between the library and the FAQ.
+export default function HomeSections({ tabs, iosTypeLabels, agentSection = null }) {
   return (
     <>
       <LibraryExplorer tabs={tabs} iosTypeLabels={iosTypeLabels} />
+
+      {agentSection}
 
       <section className="mx-auto grid max-w-7xl grid-cols-1 gap-10 border-t border-gray-200 px-4 py-20 md:grid-cols-[1fr_1.4fr]">
         <div>
