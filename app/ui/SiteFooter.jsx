@@ -11,6 +11,7 @@ const columns = [
       ['SwiftUI', '/ios'],
       ['Example websites', '/example-sites'],
       ['Tools', '/tools'],
+      ['Pricing', '/pricing'],
       ['Blog', '/blog'],
       ['FAQ', '/blog/faqs'],
     ],

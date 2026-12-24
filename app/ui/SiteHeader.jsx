@@ -23,6 +23,7 @@ const resourceLinks = [
   ['SwiftUI', '/ios'],
   ['Example Websites', '/example-sites'],
   ['Tools', '/tools'],
+  ['Pricing', '/pricing'],
   ['Blog', '/blog'],
 ]
 

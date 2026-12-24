@@ -242,3 +242,19 @@ export function getSidebarGroups() {
     components: getCollection(category).map(({ slug, title }) => ({ slug, title })),
   }))
 }
+
+// Free and Pro counts for /pricing, read from registry tiers at build time.
+export function getTierCounts() {
+  const entries = collections.flatMap((category) => {
+    const directory = path.join(registryRoot, category)
+    if (!fs.existsSync(directory)) {
+      return []
+    }
+    return fs
+      .readdirSync(directory)
+      .map((slug) => getRegistryEntry(category, slug))
+      .filter(Boolean)
+  })
+  const pro = entries.filter((entry) => entry.tier === 'pro').length
+  return { total: entries.length, pro, free: entries.length - pro }
+}
