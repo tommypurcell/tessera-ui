@@ -91,7 +91,7 @@ export function PipelineFlowVariant1Dark({
     return () => window.removeEventListener('resize', layout)
   }, [sources, sinks, transform.id])
 
-  // Packet loop at ~30 fps while on screen; frozen under Reduce Motion.
+  // Packet loop at ~20 fps while on screen; frozen under Reduce Motion.
   useEffect(() => {
     if (!wires.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     let frame = 0
@@ -110,7 +110,7 @@ export function PipelineFlowVariant1Dark({
       frame = requestAnimationFrame(step)
       if (!visible || document.hidden) return void (last = 0)
       const dt = last ? Math.min(now - last, 100) / 1000 : 0
-      if (dt && dt < 0.033) return
+      if (dt && dt < 0.05) return
       last = now
       clock += dt
       sources.forEach((s) => {

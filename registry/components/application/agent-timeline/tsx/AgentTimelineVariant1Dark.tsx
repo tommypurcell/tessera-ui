@@ -104,7 +104,7 @@ export function AgentTimelineVariant1Dark({
     setPlaying(autoPlay && !reduced)
   }, [autoPlay, duration])
 
-  // Playback at ~30 fps while visible; holds a beat at the end, then loops.
+  // Playback at ~20 fps while visible; holds a beat at the end, then loops.
   useEffect(() => {
     if (!playing) return
     let frame = 0
@@ -112,7 +112,7 @@ export function AgentTimelineVariant1Dark({
     let hold = 0
     const step = (now: number) => {
       const dt = last ? Math.min(now - last, 100) / 1000 : 0
-      if (!dt || dt >= 0.033) {
+      if (!dt || dt >= 0.05) {
         last = now
         if (!document.hidden) {
           setT((current) => {
