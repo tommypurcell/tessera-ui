@@ -64,7 +64,8 @@ export const featuredComponents = [
 // Tiles must still read as components, not thumbnails: the smallest type in
 // these examples is 11px, so each tile's scale (0.92 * w / lw) stays at 0.86
 // or more, which puts that type at 9px or larger at 1440 even on the back
-// depth (scaled 0.97). That is why there are four components, not five.
+// depth (scaled 0.97). Tiles drift behind the headline, so the middle of the
+// stage holds one more component (Diff Morph).
 // Listed in reading order (top row, then bottom row): the quick look's
 // prev / next steps through them in this order.
 export const heroField = [
@@ -99,6 +100,16 @@ export const heroField = [
     lw: 440,
     h: 316,
     float: 7.8,
+  },
+  {
+    path: 'application/diff-morph',
+    x: 50,
+    y: 50,
+    w: 348,
+    depth: 1,
+    lw: 372,
+    h: 280,
+    float: 7.1,
   },
   { ios: 'thinking-orb', x: 50, y: 86, w: 100, depth: 1, float: 6.9 },
   {
