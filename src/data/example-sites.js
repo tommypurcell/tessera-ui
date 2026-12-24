@@ -1,21 +1,21 @@
 export const exampleSites = [
   {
-    slug: 'agent-workspace',
-    title: 'Agent Workspace',
-    summary: 'A SaaS marketing site composed strictly from Tessera UI registry sections and marketing components.',
+    slug: 'sheetwise',
+    title: 'Sheetwise',
+    summary: 'A landing page for a fictional spreadsheet product built for finance teams.',
     description:
-      'This example website is a portfolio-ready landing page composed strictly from Tessera UI registry sections and marketing components. It shows an agent using the open source library as the source of truth instead of creating bespoke interface sections.',
-    category: 'SaaS landing page',
+      'Sheetwise is a fictional spreadsheet SaaS for finance teams: live formulas, shared models, version history, and imports straight from the bank. The page keeps the five-section rhythm of the Tessera rebuilt marketing sections (hero with a spreadsheet mock, customer wordmarks, a three-step workflow, pricing, and a closing call to action).',
+    category: 'Spreadsheet SaaS landing page',
     componentsUsed: [
-      'rebuilt-sections-agent-workspace-hero',
-      'rebuilt-sections-agent-workspace-trust-strip',
-      'rebuilt-sections-agent-workspace-workflow',
-      'rebuilt-sections-agent-workspace-pricing',
-      'rebuilt-sections-agent-workspace-closing-cta',
+      'rebuilt-sections-sheetwise-hero',
+      'rebuilt-sections-sheetwise-trust-strip',
+      'rebuilt-sections-sheetwise-workflow',
+      'rebuilt-sections-sheetwise-pricing',
+      'rebuilt-sections-sheetwise-closing-cta',
     ],
-    route: '/example-sites/agent-workspace',
+    route: '/example-sites/sheetwise',
     stack: 'Next.js + Tailwind · 5 Tessera marketing sections',
-    thumbnail: { light: '/example-sites/agent-workspace.jpg', dark: '/example-sites/agent-workspace-dark.jpg' },
+    thumbnail: { light: '/example-sites/sheetwise.jpg', dark: '/example-sites/sheetwise-dark.jpg' },
   },
   {
     slug: 'ops-console',
@@ -32,19 +32,26 @@ export const exampleSites = [
     thumbnail: { light: '/example-sites/ops-console.jpg', dark: '/example-sites/ops-console-dark.jpg' },
   },
   {
-    slug: 'docs-site',
-    title: 'Docs Site',
-    summary: 'A documentation website composed strictly from Tessera UI application and marketing components.',
+    slug: 'ledgerline',
+    title: 'Ledgerline',
+    summary: 'A finance and treasury workspace composed from Tessera UI application components.',
     description:
-      'This example website is a documentation site shell composed strictly from Tessera UI components — a top bar, a grouped sidebar nav, prose content, a terminal-style code block, and a callout. It shows how an agent can assemble a content-first surface entirely from the component library.',
-    category: 'Documentation site',
+      'Ledgerline is a fictional financial SaaS app: an entity switcher, KPI sparkline cards for cash, burn, runway and MRR, a brushable cash-balance chart, a transactions grid, invoices with status pills, spending by category, and upcoming payments. Every panel is an existing Tessera application component or reuses one for its styling.',
+    category: 'Financial SaaS',
     componentsUsed: [
-      'rebuilt-sections-docs-site-workspace',
+      'rebuilt-dashboard-finance-workspace',
+      'dashboard-sidebar',
+      'application-environment-switcher',
+      'application-metric-sparkline-card',
+      'application-window-range-chart',
+      'application-spending-insights-bar',
+      'application-transaction-row',
     ],
-    route: '/example-sites/docs-site',
-    stack: 'Next.js + Tailwind · Tessera docs shell',
-    thumbnail: { light: '/example-sites/docs-site.jpg', dark: '/example-sites/docs-site-dark.jpg' },
+    route: '/example-sites/ledgerline',
+    stack: 'Next.js + Tailwind · 6 Tessera application components',
+    thumbnail: { light: '/example-sites/ledgerline.jpg', dark: '/example-sites/ledgerline-dark.jpg' },
   },
+
 ]
 
 export function getExampleSites() {
