@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "name": "application-undo-toast",
+  "title": "Undo Toast",
+  "description": "Delete-with-undo toast with a 6-second draining progress bar; Undo restores the row in place and flips the toast to Restored, and repeated deletes stack in order.",
+  "category": "application/feedback",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tier": "pro",
+  "tags": [
+    "toast",
+    "undo",
+    "delete",
+    "notification",
+    "snackbar",
+    "inbox"
+  ],
+  "useWhen": [
+    "A destructive action such as deleting a message should happen immediately but stay reversible for a few seconds.",
+    "People may fire the action several times in a row and each one needs its own Undo.",
+    "The restored item should return to its original position so people can see the undo worked."
+  ],
+  "avoidWhen": [
+    "You only need a standalone undo toast without the list it acts on; use `toast-action-undo` instead.",
+    "The action cannot be reversed; confirm first with `hold-to-confirm` or a modal.",
+    "The message is purely informational with no action; use `toasts`."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The list and toast stack share the container width, so at 390px rows truncate their preview text and toasts keep the Undo button pinned right without wrapping.",
+  "accessibility": [
+    "Toasts render inside a role=\"region\" with aria-live=\"polite\", so \"Message deleted\" and \"Restored\" are announced without stealing focus.",
+    "Undo is a real button with a visible text label, reachable by keyboard before the toast drains.",
+    "The Delete button is disabled once the list is empty, and the empty state is written as text."
+  ],
+  "compatibleWith": [
+    "application-toast-action-undo",
+    "application-toasts",
+    "application-email-reading-pane"
+  ],
+  "variants": [
+    {
+      "id": "undo-toast-1",
+      "title": "Undo Toast",
+      "description": "Three-message inbox with a Delete message button; each delete collapses the top row and stacks a toast with a 6 s progress bar and Undo.",
+      "source": {
+        "html": "../../../../public/examples/application/undo-toast/1.html",
+        "tsx": "tsx/UndoToastVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "idle",
+        "deleted",
+        "draining",
+        "restored",
+        "stacked",
+        "empty"
+      ],
+      "accessibility": [
+        "Undo stops the drain, brings the row back in place with a height transition, and changes the toast text to Restored before it fades."
+      ]
+    },
+    {
+      "id": "undo-toast-1-dark",
+      "title": "Undo Toast (Dark)",
+      "description": "Undo Toast adapted for dark surfaces, with status colors and the accent re-tuned for contrast on gray-900.",
+      "source": {
+        "html": "../../../../public/examples/application/undo-toast/1-dark.html",
+        "tsx": "tsx/UndoToastVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "idle",
+        "deleted",
+        "draining",
+        "restored",
+        "stacked",
+        "empty"
+      ],
+      "accessibility": [
+        "Text, status colors and focus rings are tuned to meet WCAG AA contrast against the gray-900 card and gray-950 page."
+      ]
+    }
+  ]
+}

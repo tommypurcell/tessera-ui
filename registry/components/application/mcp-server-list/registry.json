@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "name": "application-mcp-server-list",
+  "title": "MCP Server List",
+  "description": "Settings list of connected MCP servers with transport pills, status dots, per-server switches, expandable tool chips and a live total of tool-definition tokens.",
+  "category": "application/developer-tools",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tier": "pro",
+  "tags": [
+    "mcp",
+    "agent",
+    "tools",
+    "settings",
+    "switch",
+    "tokens"
+  ],
+  "useWhen": [
+    "An agent or AI app lets people connect Model Context Protocol servers and choose which ones are active.",
+    "People need to see how much context each server's tool definitions cost before turning it on.",
+    "Server health (connected, needs auth, error) has to be visible next to the toggle that controls it."
+  ],
+  "avoidWhen": [
+    "Each row is a single on/off preference with no tools or cost behind it; use `feature-flag-toggle-row` or `preference-toggle-row` instead.",
+    "You are managing credentials rather than servers; use `provider-keys` or `api-key-manager`.",
+    "The main question is request quota rather than context size; use `api-rate-limit-meter`."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "Each row stacks name and status over two lines so the switch and chevron stay pinned right at 390px; tool chips wrap, and the config path chip hides below the sm breakpoint.",
+  "accessibility": [
+    "Each server switch is a button with role=\"switch\" and aria-checked kept in sync with the row's enabled state.",
+    "Expand chevrons are labelled buttons with aria-expanded and aria-controls pointing at the tool panel.",
+    "Server status is written as text (Connected, Needs auth, Error) beside the colored dot, and the footer total is an aria-live region."
+  ],
+  "compatibleWith": [
+    "application-api-key-manager",
+    "application-api-rate-limit-meter",
+    "application-feature-flag-toggle-row"
+  ],
+  "variants": [
+    {
+      "id": "mcp-server-list-1",
+      "title": "MCP Server List",
+      "description": "Five servers (github, linear, postgres, sentry, playwright) with linear expanded, sentry needing auth, playwright erroring and disabled, and a footer at ~8.3k of 20k tokens.",
+      "source": {
+        "html": "../../../../public/examples/application/mcp-server-list/1.html",
+        "tsx": "tsx/McpServerListVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "enabled",
+        "disabled",
+        "expanded",
+        "needs-auth",
+        "error"
+      ],
+      "accessibility": [
+        "Toggling a switch dims the row, updates aria-checked and recomputes the footer server, tool and token totals."
+      ]
+    },
+    {
+      "id": "mcp-server-list-1-dark",
+      "title": "MCP Server List (Dark)",
+      "description": "MCP Server List adapted for dark surfaces, with status colors and the accent re-tuned for contrast on gray-900.",
+      "source": {
+        "html": "../../../../public/examples/application/mcp-server-list/1-dark.html",
+        "tsx": "tsx/McpServerListVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "enabled",
+        "disabled",
+        "expanded",
+        "needs-auth",
+        "error"
+      ],
+      "accessibility": [
+        "Text, status colors and focus rings are tuned to meet WCAG AA contrast against the gray-900 card and gray-950 page."
+      ]
+    }
+  ]
+}
