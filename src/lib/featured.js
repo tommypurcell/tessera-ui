@@ -88,7 +88,7 @@ export const heroField = [
     h: 418,
     float: 6.2,
   },
-  { ios: 'solar-system', x: 88, y: 28, w: 136, depth: 2, float: 7.6 },
+  { ios: 'koi', x: 88, y: 28, w: 136, depth: 2, float: 7.6 },
   {
     path: 'application/model-picker',
     x: 86.4,
