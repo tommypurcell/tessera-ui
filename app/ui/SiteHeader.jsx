@@ -8,13 +8,14 @@ import ThemeToggle from './ThemeToggle'
 import Keycap from './Keycap'
 
 const aliases = { pie: ['chart', 'donut'], graph: ['chart'], modal: ['dialog'] }
+// Dropdown entries: one-line descriptions, 48 characters at most.
 const componentCategories = [
-  ['Product UI', '/components/application', 'Dashboards, forms, tables, controls, and app patterns.'],
-  ['Marketing', '/components/marketing', 'Sections and conversion-oriented page components.'],
-  ['Building Blocks', '/components/building-blocks', 'Small composable primitives for consistent product UI.'],
-  ['Templates', '/components/templates', 'Full-page layouts for product and marketing surfaces.'],
+  ['Product UI', '/components/application', 'Dashboards, forms, tables and app controls.'],
+  ['Marketing', '/components/marketing', 'Heroes, pricing, CTAs and landing sections.'],
+  ['Building Blocks', '/components/building-blocks', 'Small primitives for consistent product UI.'],
+  ['Templates', '/components/templates', 'Full-page layouts for apps and marketing.'],
   ['Neobrutalism', '/components/neobrutalism', 'Bold, high-contrast style-pack components.'],
-  ['iOS', '/ios', 'SwiftUI animations and components, shown on an iPhone.'],
+  ['SwiftUI', '/ios', 'Animations and screens on an iPhone.'],
 ]
 
 const resourceLinks = [
@@ -113,7 +114,7 @@ export default function SiteHeader({ searchItems }) {
             </button>
             <div className="invisible absolute top-full left-0 z-50 pt-3 opacity-0 transition duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
               <div className="w-[min(92vw,20rem)] rounded-2xl border border-gray-200 bg-white p-2 shadow-2xl shadow-gray-950/10">
-                <ul className="space-y-1">
+                <ul className="space-y-0.5">
                   {componentCategories.map(([label, href, description]) => (
                     <li key={href}>
                       <Link
@@ -121,7 +122,7 @@ export default function SiteHeader({ searchItems }) {
                         className="block rounded-lg px-3 py-2 transition hover:bg-gray-50"
                       >
                         <span className="block text-sm font-medium text-gray-900">{label}</span>
-                        <span className="mt-1 block text-sm leading-5 text-gray-600">{description}</span>
+                        <span className="mt-0.5 block truncate text-[13px] leading-5 text-gray-500">{description}</span>
                       </Link>
                     </li>
                   ))}

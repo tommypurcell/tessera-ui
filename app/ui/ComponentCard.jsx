@@ -1,6 +1,6 @@
-import Link from 'next/link'
-import { ArrowRight } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 
+import CardLink from './CardLink'
 import LivePreview from './LivePreview'
 import './library-card.css'
 
@@ -14,10 +14,22 @@ export function CardTag({ tag }) {
   return <span className={`lib-tag lib-tag-${tag}`}>{tagLabels[tag]}</span>
 }
 
-// The shared card: preview well on top, 56px footer with the title (its link
-// covers the whole card), one tag, and a category label with an arrow.
+// The shared card: preview well on top, a 52px footer strip with the title
+// (its link covers the whole card), one tag, and a category label with ↗.
 // `compact` (narrow two-up phone grids) hides the label on small screens.
-export function LibraryCard({ href, title, tag, label, compact = false, wellClassName = 'aspect-[16/10]', cardProps, children }) {
+// `quickLook` (homepage only): the detail of the `tessera:quicklook` event a
+// plain click sends, so the card opens in the quick look (see CardLink).
+export function LibraryCard({
+  href,
+  title,
+  tag,
+  label,
+  compact = false,
+  wellClassName = 'aspect-[4/3]',
+  cardProps,
+  quickLook,
+  children,
+}) {
   return (
     <li>
       <article className="lib-card group" {...cardProps}>
@@ -25,15 +37,15 @@ export function LibraryCard({ href, title, tag, label, compact = false, wellClas
         <div className="lib-card-footer">
           <div className="flex min-w-0 items-center gap-2">
             <h3 className="lib-card-title">
-              <Link href={href} className="lib-card-link">
+              <CardLink href={href} quickLook={quickLook} className="lib-card-link">
                 {title}
-              </Link>
+              </CardLink>
             </h3>
             <CardTag tag={tag} />
           </div>
           <span className="lib-card-meta">
             {label && <span className={compact ? 'max-sm:hidden' : undefined}>{label}</span>}
-            <ArrowRight className="lib-card-arrow" strokeWidth={1.75} aria-hidden="true" />
+            <ArrowUpRight className="lib-card-arrow" strokeWidth={1.75} aria-hidden="true" />
           </span>
         </div>
       </article>
@@ -44,7 +56,7 @@ export function LibraryCard({ href, title, tag, label, compact = false, wellClas
 // A component in a grid. `live` renders its real example (playing its demo
 // loop while on screen); otherwise its screenshot. Either way the whole card
 // links to the component page.
-export default function ComponentCard({ component, live = false }) {
+export default function ComponentCard({ component, live = false, quickLook = false }) {
   const href = `/components/${component.category}/${component.slug}`
   const { light, dark } = component.thumbnails ?? {}
   const tag = component.tag ?? (component.pro ? 'pro' : null)
@@ -52,7 +64,13 @@ export default function ComponentCard({ component, live = false }) {
   const imageClass = 'absolute inset-0 size-full object-cover'
 
   return (
-    <LibraryCard href={href} title={component.title} tag={tag} label={component.label}>
+    <LibraryCard
+      href={href}
+      title={component.title}
+      tag={tag}
+      label={component.label}
+      quickLook={quickLook ? { kind: 'web', slug: component.slug, category: component.category, href } : undefined}
+    >
       {live && component.example ? (
         <LivePreview example={component.example} thumbnails={component.thumbnails} title={component.title} />
       ) : (

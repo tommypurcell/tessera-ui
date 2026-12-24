@@ -15,7 +15,7 @@ export default function IosPage() {
 
   return (
     <main id="main-content" className="mx-auto w-full max-w-7xl px-4 py-10 xl:px-8">
-      <h1 className="text-3xl font-medium tracking-tight text-gray-950 md:text-4xl">iOS</h1>
+      <h1 className="text-3xl font-medium tracking-tight text-gray-950 md:text-4xl">SwiftUI</h1>
       <p className="mt-3 max-w-2xl text-base leading-7 text-gray-600">
         SwiftUI you can paste into Xcode. Every recording is the real code running in the iOS Simulator, and every piece
         says when to use it, when not to, and which iOS it needs, so your coding agent can choose.
