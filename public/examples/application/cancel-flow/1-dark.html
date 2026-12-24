@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en" class="dark bg-gray-950 font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-md bg-gray-950 p-6">
+    <section id="cancel-flow" aria-labelledby="cancel-title" class="rounded-xl border border-gray-800 bg-gray-900 text-[13px] text-gray-100">
+      <div class="flex items-center justify-between border-b border-gray-800 px-5 py-3">
+        <ol class="flex items-center gap-1.5" aria-label="Cancellation progress" data-dots>
+          <li class="h-1.5 w-5 rounded-full bg-blue-500 transition-all" aria-current="step"><span class="sr-only">Reason</span></li>
+          <li class="size-1.5 rounded-full bg-gray-700 transition-all"><span class="sr-only">Offer</span></li>
+          <li class="size-1.5 rounded-full bg-gray-700 transition-all"><span class="sr-only">Confirm</span></li>
+        </ol>
+        <p class="text-xs text-gray-400 tabular-nums" data-step-label>Step 1 of 3</p>
+      </div>
+
+      <form data-panel="1" class="p-5">
+        <h2 id="cancel-title" class="text-sm font-medium focus:outline-none">Why are you cancelling?</h2>
+        <p class="mt-1 text-gray-400">Pick the closest reason. It goes straight to our product team.</p>
+        <fieldset class="mt-4 flex flex-col gap-2">
+          <legend class="sr-only">Reason for cancelling</legend>
+          <label class="flex cursor-pointer items-center gap-3 rounded-lg border border-gray-800 px-3 py-2.5 hover:bg-gray-800/60 has-checked:border-blue-500 has-checked:bg-blue-500/10"><input type="radio" name="reason" value="expensive" class="size-4 border-gray-700 bg-gray-900 text-blue-400 checked:bg-blue-500 focus:ring-blue-500" />Too expensive</label>
+          <label class="flex cursor-pointer items-center gap-3 rounded-lg border border-gray-800 px-3 py-2.5 hover:bg-gray-800/60 has-checked:border-blue-500 has-checked:bg-blue-500/10"><input type="radio" name="reason" value="features" class="size-4 border-gray-700 bg-gray-900 text-blue-400 checked:bg-blue-500 focus:ring-blue-500" />Missing features</label>
+          <label class="flex cursor-pointer items-center gap-3 rounded-lg border border-gray-800 px-3 py-2.5 hover:bg-gray-800/60 has-checked:border-blue-500 has-checked:bg-blue-500/10"><input type="radio" name="reason" value="switching" class="size-4 border-gray-700 bg-gray-900 text-blue-400 checked:bg-blue-500 focus:ring-blue-500" />Switching tools</label>
+          <label class="flex cursor-pointer items-center gap-3 rounded-lg border border-gray-800 px-3 py-2.5 hover:bg-gray-800/60 has-checked:border-blue-500 has-checked:bg-blue-500/10"><input type="radio" name="reason" value="unused" class="size-4 border-gray-700 bg-gray-900 text-blue-400 checked:bg-blue-500 focus:ring-blue-500" />Not using it</label>
+          <label class="flex cursor-pointer items-center gap-3 rounded-lg border border-gray-800 px-3 py-2.5 hover:bg-gray-800/60 has-checked:border-blue-500 has-checked:bg-blue-500/10"><input type="radio" name="reason" value="other" class="size-4 border-gray-700 bg-gray-900 text-blue-400 checked:bg-blue-500 focus:ring-blue-500" />Other</label>
+          <textarea data-other hidden rows="2" aria-label="Tell us more" placeholder="What could we have done better?" class="rounded-lg border border-gray-800 bg-gray-900 px-3 py-2 text-[13px] text-gray-100 placeholder:text-gray-500 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 focus:outline-none"></textarea>
+        </fieldset>
+        <div class="mt-5 flex items-center justify-between gap-3">
+          <button type="button" data-keep class="rounded-md px-1 font-medium text-gray-400 hover:text-gray-100 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none">Keep my plan</button>
+          <button type="submit" data-next disabled class="h-8 rounded-md bg-blue-500 px-3 font-medium text-white hover:bg-blue-400 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-40">Continue</button>
+        </div>
+      </form>
+
+      <div data-panel="2" hidden class="p-5">
+        <h2 class="text-sm font-medium focus:outline-none">Before you go</h2>
+        <p class="mt-1 text-gray-400" data-offer-lead>Here's something that might help.</p>
+        <div class="mt-4 rounded-lg border border-gray-800 p-4">
+          <p class="text-xs font-medium text-blue-400">Offer for Northwind Labs</p>
+          <p class="mt-1 text-sm font-medium" data-offer-title>50% off for 3 months</p>
+          <p class="mt-1 text-gray-400" data-offer-body>Keep Team at $24/seat instead of $48 through June 2026.</p>
+        </div>
+        <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+          <button type="button" data-back class="inline-flex items-center gap-1 rounded-md px-1 font-medium text-gray-400 hover:text-gray-100 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none"><svg class="size-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5" stroke-linecap="round" stroke-linejoin="round" /></svg>Back</button>
+          <div class="flex items-center gap-2">
+            <button type="button" data-decline class="h-8 rounded-md border border-gray-800 px-3 font-medium text-gray-300 hover:bg-gray-800/60 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 focus-visible:outline-none">Continue cancelling</button>
+            <button type="button" data-accept class="h-8 rounded-md bg-blue-500 px-3 font-medium text-white hover:bg-blue-400 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 focus-visible:outline-none">Accept offer</button>
+          </div>
+        </div>
+      </div>
+
+      <div data-panel="3" hidden class="p-5">
+        <h2 class="text-sm font-medium focus:outline-none">Cancel your Team plan?</h2>
+        <p class="mt-1 text-gray-400">You keep full access until <span class="text-gray-100">Apr 14, 2026</span>, the end of this billing period. After that:</p>
+        <ul class="mt-3 flex flex-col gap-1.5 text-gray-300">
+          <li class="flex gap-2"><span class="mt-2 size-1 shrink-0 rounded-full bg-gray-400"></span>12 seats lose access to Northwind Labs</li>
+          <li class="flex gap-2"><span class="mt-2 size-1 shrink-0 rounded-full bg-gray-400"></span>Projects turn read-only; data is kept for 90 days</li>
+          <li class="flex gap-2"><span class="mt-2 size-1 shrink-0 rounded-full bg-gray-400"></span>No further charges to Visa ending 4242</li>
+        </ul>
+        <div class="mt-5 flex items-center justify-between gap-3">
+          <button type="button" data-back class="inline-flex items-center gap-1 rounded-md px-1 font-medium text-gray-400 hover:text-gray-100 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none"><svg class="size-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5" stroke-linecap="round" stroke-linejoin="round" /></svg>Back</button>
+          <button type="button" data-confirm-cancel class="h-8 rounded-md bg-red-600 px-3 font-medium text-white hover:bg-red-700 focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 focus-visible:outline-none">Cancel subscription</button>
+        </div>
+      </div>
+
+      <div data-panel="done" hidden class="flex items-start gap-3 p-5">
+        <span class="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-gray-800 text-gray-400"><svg class="size-3" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+        <div class="flex-1">
+          <p class="font-medium focus:outline-none" data-done-title>Cancelled · access until Apr 14</p>
+          <p class="mt-0.5 text-gray-400" data-done-body>Receipt sent to ap@northwind.dev. You can resubscribe anytime from Billing.</p>
+          <button type="button" data-restart class="mt-3 rounded-md font-medium text-blue-400 hover:underline focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none">Undo</button>
+        </div>
+      </div>
+      <p class="sr-only" role="status" aria-live="polite" data-live></p>
+    </section>
+
+    <script>
+      ;(function () {
+        var root = document.getElementById('cancel-flow')
+        function $(s) { return root.querySelector(s) }
+        var offers = {
+          expensive: ['Since price is the issue', '50% off for 3 months', 'Keep Team at $24/seat instead of $48 through June 2026. Your 12 seats stay as they are.', '50% off applied · $288/mo through Jun 30', 'Your next 3 invoices are discounted automatically.'],
+          features: ['Tell us what is missing', 'Talk to us, book 15 min', 'A call with Priya Shah from our product team. Most of last quarter’s releases started on calls like this.', 'Call requested · Priya will email you today', 'Your plan stays active. Pick any 15-minute slot from her email.'],
+          pause: ['Need a break instead?', 'Pause for 2 months', 'Keep your projects, seats and settings without being billed. Billing resumes on Jun 14, 2026.', 'Paused · billing resumes Jun 14', 'Your workspace stays read-only until then. Unpause anytime.'],
+        }
+        var step = 1, reason = null
+        var DOT = ['h-1.5 w-5 rounded-full bg-blue-500 transition-all', 'size-1.5 rounded-full bg-blue-500 transition-all', 'size-1.5 rounded-full bg-gray-700 transition-all']
+        function show(next) {
+          step = next
+          root.querySelectorAll('[data-panel]').forEach(function (p) { p.hidden = p.getAttribute('data-panel') !== String(next) })
+          var n = typeof next === 'number' ? next : 4
+          root.querySelectorAll('[data-dots] li').forEach(function (d, i) {
+            d.className = i + 1 === n ? DOT[0] : i + 1 < n ? DOT[1] : DOT[2]
+            if (i + 1 === n) d.setAttribute('aria-current', 'step'); else d.removeAttribute('aria-current')
+          })
+          $('[data-step-label]').textContent = n <= 3 ? 'Step ' + n + ' of 3' : 'Done'
+          var heading = root.querySelector('[data-panel="' + next + '"] h2, [data-panel="' + next + '"] p')
+          if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }) }
+        }
+        var other = $('[data-other]')
+        root.querySelectorAll('input[name="reason"]').forEach(function (r) {
+          r.addEventListener('change', function () {
+            reason = r.value
+            other.hidden = reason !== 'other'
+            if (!other.hidden) other.focus()
+            $('[data-next]').disabled = false
+          })
+        })
+        $('[data-panel="1"]').addEventListener('submit', function (e) {
+          e.preventDefault()
+          var o = offers[reason === 'expensive' || reason === 'features' ? reason : 'pause']
+          $('[data-offer-lead]').textContent = o[0]
+          $('[data-offer-title]').textContent = o[1]
+          $('[data-offer-body]').textContent = o[2]
+          show(2)
+        })
+        $('[data-decline]').addEventListener('click', function () { show(3) })
+        root.querySelectorAll('[data-back]').forEach(function (b) { b.addEventListener('click', function () { show(step - 1) }) })
+        function finish(title, body) {
+          $('[data-done-title]').textContent = title
+          $('[data-done-body]').textContent = body
+          $('[data-live]').textContent = title
+          show('done')
+        }
+        $('[data-accept]').addEventListener('click', function () {
+          var o = offers[reason === 'expensive' || reason === 'features' ? reason : 'pause']
+          finish(o[3], o[4])
+        })
+        $('[data-confirm-cancel]').addEventListener('click', function () {
+          finish('Cancelled · access until Apr 14', 'Receipt sent to ap@northwind.dev. You can resubscribe anytime from Billing.')
+        })
+        $('[data-keep]').addEventListener('click', function () { finish('Still on Team', 'Nothing changed. Your plan renews on Apr 14, 2026.') })
+        $('[data-restart]').addEventListener('click', function () {
+          $('[data-panel="1"]').reset(); other.hidden = true; reason = null
+          $('[data-next]').disabled = true
+          show(1)
+        })
+      })()
+    </script>
+  </body>
+</html>

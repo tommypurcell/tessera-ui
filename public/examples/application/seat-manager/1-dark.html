@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en" class="dark bg-gray-950 font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-lg bg-gray-950 p-6">
+    <section id="seat-manager" aria-labelledby="seats-title" class="rounded-xl border border-gray-800 bg-gray-900 text-[13px] text-gray-100">
+      <div class="p-5">
+        <div class="flex items-baseline justify-between gap-3">
+          <div>
+            <h2 id="seats-title" class="text-sm font-medium">Seats</h2>
+            <p class="mt-0.5 text-xs text-gray-400">Team plan · $48 per seat / mo</p>
+          </div>
+          <p class="text-gray-400 tabular-nums"><span class="text-gray-100" data-used>9</span> of <span data-total>12</span> used</p>
+        </div>
+        <div class="mt-4 flex flex-wrap gap-1" data-pips role="img" aria-label="9 of 12 seats used"></div>
+        <ul class="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-400 tabular-nums">
+          <li class="flex items-center gap-1.5"><span class="size-2 rounded-sm bg-blue-500"></span><span data-legend="members">6 members</span></li>
+          <li class="flex items-center gap-1.5"><span class="size-2 rounded-sm bg-blue-300/60"></span><span data-legend="pending">3 pending</span></li>
+          <li class="flex items-center gap-1.5"><span class="size-2 rounded-sm bg-gray-700"></span><span data-legend="open">3 open</span></li>
+        </ul>
+
+        <div class="mt-5 flex items-center justify-between gap-3 rounded-lg bg-gray-800/60 px-3 py-2.5">
+          <div class="min-w-0 flex-1">
+            <p class="font-medium">Total seats</p>
+            <p class="text-xs text-gray-400 tabular-nums" data-proration>$576/mo · renews Apr 1</p>
+          </div>
+          <div class="inline-flex h-8 shrink-0 items-center rounded-md border border-gray-800 bg-gray-900" role="group" aria-label="Seat count">
+            <button type="button" data-step="-1" aria-label="Remove a seat" class="inline-flex h-full w-8 items-center justify-center rounded-l-md text-gray-400 hover:bg-gray-800/60 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-30"><svg class="size-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M3.5 8h9" stroke-linecap="round" /></svg></button>
+            <span class="w-9 border-x border-gray-800 text-center font-medium tabular-nums" data-count aria-live="polite">12</span>
+            <button type="button" data-step="1" aria-label="Add a seat" class="inline-flex h-full w-8 items-center justify-center rounded-r-md text-gray-400 hover:bg-gray-800/60 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-30"><svg class="size-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9" stroke-linecap="round" /></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-gray-800 px-5 pt-4 pb-2">
+        <p class="text-xs text-gray-400">Pending invites</p>
+        <ul class="mt-1 divide-y divide-gray-800" data-invites>
+          <li class="flex items-center gap-3 py-2.5" data-invite>
+            <span class="flex size-7 shrink-0 items-center justify-center rounded-full bg-gray-800 text-xs font-medium text-gray-400">DW</span>
+            <div class="min-w-0 flex-1"><p class="truncate" data-email>dana.whitfield@northwind.dev</p><p class="truncate text-xs text-gray-400" data-meta>Member · invited 2 days ago</p></div>
+            <button type="button" data-resend class="rounded px-1.5 py-1 font-medium text-gray-400 hover:bg-gray-800/60 hover:text-gray-100 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none">Resend</button>
+            <button type="button" data-revoke class="rounded px-1.5 py-1 font-medium text-red-400 hover:bg-red-500/10 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none">Revoke</button>
+          </li>
+          <li class="flex items-center gap-3 py-2.5" data-invite>
+            <span class="flex size-7 shrink-0 items-center justify-center rounded-full bg-gray-800 text-xs font-medium text-gray-400">RO</span>
+            <div class="min-w-0 flex-1"><p class="truncate" data-email>r.okafor@northwind.dev</p><p class="truncate text-xs text-gray-400" data-meta>Admin · invited 5 days ago</p></div>
+            <button type="button" data-resend class="rounded px-1.5 py-1 font-medium text-gray-400 hover:bg-gray-800/60 hover:text-gray-100 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none">Resend</button>
+            <button type="button" data-revoke class="rounded px-1.5 py-1 font-medium text-red-400 hover:bg-red-500/10 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none">Revoke</button>
+          </li>
+          <li class="flex items-center gap-3 py-2.5" data-invite>
+            <span class="flex size-7 shrink-0 items-center justify-center rounded-full bg-gray-800 text-xs font-medium text-gray-400">LB</span>
+            <div class="min-w-0 flex-1"><p class="truncate" data-email>lena.brandt@fieldwork.studio</p><p class="truncate text-xs text-gray-400" data-meta>Guest · invited Mar 9</p></div>
+            <button type="button" data-resend class="rounded px-1.5 py-1 font-medium text-gray-400 hover:bg-gray-800/60 hover:text-gray-100 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none">Resend</button>
+            <button type="button" data-revoke class="rounded px-1.5 py-1 font-medium text-red-400 hover:bg-red-500/10 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none">Revoke</button>
+          </li>
+        </ul>
+      </div>
+
+      <footer class="flex items-center justify-between gap-3 border-t border-gray-800 px-5 py-3">
+        <p class="min-w-0 text-gray-400" data-status role="status" aria-live="polite">No unsaved changes</p>
+        <div class="flex shrink-0 items-center gap-2">
+          <button type="button" data-reset hidden class="h-8 rounded-md px-2.5 font-medium text-gray-400 hover:bg-gray-800/60 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none">Reset</button>
+          <button type="button" data-save disabled class="h-8 rounded-md bg-blue-500 px-3 font-medium text-white hover:bg-blue-400 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-40">Save</button>
+        </div>
+      </footer>
+    </section>
+
+    <script>
+      ;(function () {
+        var root = document.getElementById('seat-manager')
+        function $(s) { return root.querySelector(s) }
+        var PRICE = 48, DAYS_LEFT = 20, CYCLE = 30, MEMBERS = 6, MAX = 50
+        var base = 12, seats = 12
+        var rows = [].slice.call(root.querySelectorAll('[data-invite]'))
+        function money(n) { return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }
+        function revoked() { return rows.filter(function (r) { return r.hasAttribute('data-revoked') }).length }
+        function render(savedText) {
+          var pending = rows.length - revoked(), used = MEMBERS + pending, delta = seats - base
+          var pips = ''
+          for (var i = 0; i < seats; i++) {
+            var cls = i < MEMBERS ? 'bg-blue-500' : i < used ? 'bg-blue-300/60' : i >= base ? 'border border-dashed border-blue-500 bg-gray-900' : 'bg-gray-700'
+            pips += '<span class="size-3.5 rounded-[3px] ' + cls + '"></span>'
+          }
+          $('[data-pips]').innerHTML = pips
+          $('[data-pips]').setAttribute('aria-label', used + ' of ' + seats + ' seats used')
+          $('[data-used]').textContent = used
+          $('[data-total]').textContent = seats
+          $('[data-count]').textContent = seats
+          $('[data-legend="pending"]').textContent = pending + ' pending'
+          $('[data-legend="open"]').textContent = (seats - used) + ' open'
+          $('[data-step="-1"]').disabled = seats <= used
+          $('[data-step="1"]').disabled = seats >= MAX
+          var monthly = '$' + (seats * PRICE).toLocaleString('en-US') + '/mo'
+          var pro = Math.abs(delta) * PRICE * DAYS_LEFT / CYCLE
+          $('[data-proration]').textContent = delta > 0 ? '+' + money(pro) + ' prorated today, then ' + monthly : delta < 0 ? '−' + money(pro) + ' credit on next invoice, then ' + monthly : monthly + ' · renews Apr 1'
+          var changes = (delta ? 1 : 0) + revoked()
+          $('[data-save]').disabled = !changes
+          $('[data-reset]').hidden = !changes
+          var status = $('[data-status]')
+          if (savedText) { status.innerHTML = savedText; status.className = 'min-w-0 text-green-400' }
+          else { status.textContent = changes ? changes + (changes === 1 ? ' unsaved change' : ' unsaved changes') : 'No unsaved changes'; status.className = 'min-w-0 text-gray-400' }
+        }
+        root.querySelectorAll('[data-step]').forEach(function (b) {
+          b.addEventListener('click', function () { seats += Number(b.getAttribute('data-step')); render() })
+        })
+        rows.forEach(function (row) {
+          var resend = row.querySelector('[data-resend]'), revoke = row.querySelector('[data-revoke]'), meta = row.querySelector('[data-meta]'), metaText = meta.textContent
+          resend.addEventListener('click', function () {
+            resend.textContent = 'Sent'; resend.disabled = true
+            meta.textContent = metaText.split(' · ')[0] + ' · resent just now'
+            setTimeout(function () { resend.textContent = 'Resend'; resend.disabled = false }, 2000)
+          })
+          revoke.addEventListener('click', function () {
+            var on = !row.hasAttribute('data-revoked')
+            row.toggleAttribute('data-revoked', on)
+            row.classList.toggle('opacity-50', on)
+            row.querySelector('[data-email]').classList.toggle('line-through', on)
+            resend.hidden = on
+            revoke.textContent = on ? 'Undo' : 'Revoke'
+            revoke.setAttribute('aria-label', on ? 'Undo revoke for ' + row.querySelector('[data-email]').textContent : 'Revoke invite')
+            if (!on && seats < MEMBERS + rows.length - revoked()) seats = MEMBERS + rows.length - revoked()
+            render()
+          })
+        })
+        $('[data-reset]').addEventListener('click', function () {
+          rows.forEach(function (r) { if (r.hasAttribute('data-revoked')) r.querySelector('[data-revoke]').click() })
+          seats = base; render()
+        })
+        $('[data-save]').addEventListener('click', function () {
+          var delta = seats - base, n = revoked()
+          rows = rows.filter(function (r) { if (r.hasAttribute('data-revoked')) { r.remove(); return false } return true })
+          var parts = []
+          if (delta) parts.push(seats + ' seats' + (delta > 0 ? ', ' + money(delta * PRICE * DAYS_LEFT / CYCLE) + ' charged to Visa 4242' : ''))
+          if (n) parts.push(n + (n === 1 ? ' invite' : ' invites') + ' revoked')
+          base = seats
+          render('<span aria-hidden="true">✓</span> Saved · ' + parts.join(' · '))
+        })
+        render()
+      })()
+    </script>
+  </body>
+</html>

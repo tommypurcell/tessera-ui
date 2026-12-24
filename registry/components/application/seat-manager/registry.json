@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "name": "application-seat-manager",
+  "title": "Seat Manager",
+  "description": "Seat pips for members, pending invites and open seats, a stepper with a live proration line, a pending-invite list with Resend and Revoke, and a Save button that enables only on change.",
+  "category": "application/forms-and-layout",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "billing",
+    "seats",
+    "team",
+    "invites",
+    "proration"
+  ],
+  "useWhen": [
+    "Admins add or remove paid seats and need to see the prorated charge before confirming.",
+    "Pending invites hold seats and admins should be able to resend or revoke them in the same place.",
+    "Changes should be staged and applied together with one explicit Save."
+  ],
+  "avoidWhen": [
+    "You need to manage roles and permissions per member; use `application-team-members-list`.",
+    "Seats are not billed, only counted; a plain `application-usage-meter` is enough.",
+    "Buyers are choosing a seat count before purchase; use `application-pricing-calculator`."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "Pips wrap onto more rows as seats grow; on phones the proration line wraps beside a fixed-width stepper, and invite emails and meta truncate before the Resend and Revoke buttons shrink.",
+  "accessibility": [
+    "Stepper buttons have labels (\"Add a seat\", \"Remove a seat\") and disable at the limits; the count is a polite live region.",
+    "The pip row is role=\"img\" with an aria-label such as \"9 of 12 seats used\"; the legend repeats the counts as text.",
+    "Revoke toggles to Undo with an aria-label naming the email, and the footer status (unsaved changes or the saved confirmation) is a live region."
+  ],
+  "compatibleWith": [
+    "application-team-members-list",
+    "application-billing-overview",
+    "application-pricing-calculator"
+  ],
+  "variants": [
+    {
+      "id": "seat-manager-1",
+      "title": "Seat Manager",
+      "description": "Light seat manager: 9 of 12 seats used (6 members, 3 pending invites), $576/mo, and a disabled Save button.",
+      "source": {
+        "html": "../../../../public/examples/application/seat-manager/1.html",
+        "tsx": "tsx/SeatManagerVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "default",
+        "seats-added",
+        "invite-revoked",
+        "saved"
+      ],
+      "accessibility": [
+        "Adding a seat shows \"+$32.00 prorated today, then $624/mo\"; revoking an invite frees a pip; Save confirms and resets the baseline."
+      ]
+    },
+    {
+      "id": "seat-manager-1-dark",
+      "title": "Seat Manager (Dark)",
+      "description": "Seat Manager on a gray-950 page with gray-900 surfaces, gray-800 hairlines and a blue-500 accent.",
+      "source": {
+        "html": "../../../../public/examples/application/seat-manager/1-dark.html",
+        "tsx": "tsx/SeatManagerVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "default",
+        "seats-added",
+        "invite-revoked",
+        "saved"
+      ],
+      "accessibility": [
+        "Text, status colours and the accent are retuned for the dark surface (gray-100/gray-400 text, green-400/red-400 status) to keep WCAG AA contrast."
+      ]
+    }
+  ]
+}
