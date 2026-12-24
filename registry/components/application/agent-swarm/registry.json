@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "name": "application-agent-swarm",
+  "title": "Agent Swarm",
+  "description": "Four agents working in parallel lanes, each with a model chip, a live step line, ticking tokens and cost, a status pill and a progress bar, with hand-off connectors between lanes and a run summary when it settles.",
+  "category": "application/data-display",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "ai",
+    "agent",
+    "multi-agent",
+    "orchestration",
+    "swarm",
+    "live",
+    "animation"
+  ],
+  "useWhen": [
+    "Showing several agents (orchestrator, researcher, coder, reviewer) working one task at the same time, with who is doing what right now.",
+    "Users care about per-agent spend: tokens and cost should tick while each agent is busy and sum into a run total.",
+    "Work moves between agents and you want those hand-offs visible, not just a final result."
+  ],
+  "avoidWhen": [
+    "There is one agent working through ordered steps with an approval gate; use `application-agent-run`.",
+    "You need to inspect a finished run against a time axis with exact span durations; use `application-agent-timeline`.",
+    "The work is a queue of independent tasks to triage or drag between columns; use `application-agent-tasks-board`."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "Lanes stay a single column at every width. Below 640 px the word \"tokens\" and the Replay label hide, the run title wraps, and long step lines truncate to one line.",
+  "accessibility": [
+    "Each lane is a list item with its status as text in the pill (Queued, Thinking, Tool call, Waiting, Done), so status never relies on the dot color.",
+    "The run badge and the summary footer are polite live regions; the hand-off connectors are decorative and hidden from assistive tech.",
+    "Replay is a real button with a visible focus ring and an accessible name; the demo loop pauses off screen and is replaced by the finished run under Reduce Motion."
+  ],
+  "compatibleWith": [
+    "application-agent-run",
+    "application-agent-timeline",
+    "application-usage-forecast"
+  ],
+  "integration": {
+    "note": "The example page loops the run when opened with ?autoplay=1 (hero and grid previews do this) and otherwise shows the finished run with a Replay button. The TSX takes `autoplay` for the same choice. Feed `events` from your orchestrator: each status change becomes one event, and `from` marks a hand-off."
+  },
+  "variants": [
+    {
+      "id": "agent-swarm-1",
+      "title": "Four-agent swarm run",
+      "description": "Orchestrator, Researcher, Coder and Reviewer lanes play a 2 m 14 s run: briefs hand off down the lanes, tokens and cost tick, then a summary row reads 4 agents · 2m 14s · 18,420 tokens · $0.31.",
+      "source": {
+        "html": "../../../../public/examples/application/agent-swarm/1.html",
+        "tsx": "tsx/AgentSwarmVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "queued",
+        "thinking",
+        "tool-call",
+        "waiting",
+        "done",
+        "completed"
+      ],
+      "accessibility": [
+        "Without ?autoplay=1 the finished run is shown and Replay plays it once; with the flag it loops while on screen and stops on the first press."
+      ]
+    },
+    {
+      "id": "agent-swarm-1-dark",
+      "title": "Four-agent swarm run (Dark)",
+      "description": "Four-agent swarm run tuned for dark surfaces: gray-900 card on a gray-950 page, blue-500 accent and status tints re-balanced for contrast.",
+      "source": {
+        "html": "../../../../public/examples/application/agent-swarm/1-dark.html",
+        "tsx": "tsx/AgentSwarmVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "queued",
+        "thinking",
+        "tool-call",
+        "waiting",
+        "done",
+        "completed"
+      ],
+      "accessibility": [
+        "Text, hairlines, spans and status tints are re-tuned for WCAG AA contrast on the dark surface rather than inverted."
+      ]
+    }
+  ]
+}
