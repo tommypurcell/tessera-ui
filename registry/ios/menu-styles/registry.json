@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "platform": "ios",
+  "name": "ios-menu-styles",
+  "slug": "menu-styles",
+  "title": "Menu open styles",
+  "description": "Five ways to open a menu: a plus that morphs into a panel, a popover fan, stacked cards, a gooey Liquid Glass group and a command palette.",
+  "type": "component",
+  "category": "menus",
+  "tier": "free",
+  "tags": [
+    "menu",
+    "matchedGeometryEffect",
+    "liquid-glass",
+    "spring",
+    "floating-action"
+  ],
+  "useWhen": [
+    "Picking an open/close animation for a plus button, overflow menu or quick actions.",
+    "Each style is one small view taking an open Bool, so you can drive it from your own state."
+  ],
+  "avoidWhen": [
+    "Below iOS 26 if you want the gooey style: GlassEffectContainer and glassEffect are iOS 26 (the other four are not).",
+    "Long menus: every style is sized for 3 or 4 rows."
+  ],
+  "accessibility": [
+    "The menus are drawn views with no buttons; wrap rows in Buttons with labels and announce the open state.",
+    "Give the trigger (plus, ellipsis, ⌘K) an accessibilityLabel and the isExpanded state.",
+    "Swap the springs for a fade when accessibilityReduceMotion is on."
+  ],
+  "related": [
+    "share-fan",
+    "application-floating-action-menu",
+    "application-context-menu"
+  ],
+  "requirements": {
+    "minIOS": "26.0",
+    "minIOSSource": "compiled with xcodebuild at this deployment target (2026-12-24); 18.0 fails on GlassEffectContainer/glassEffect (Menu4 only), 17.0 also on MeshGradient in Kit.swift",
+    "projectTarget": "26.0",
+    "xcode": "26",
+    "frameworks": [
+      "SwiftUI"
+    ],
+    "packages": [],
+    "assets": [],
+    "apis": [
+      "matchedGeometryEffect",
+      "GlassEffectContainer",
+      "glassEffect",
+      "spring",
+      "snappy",
+      "MeshGradient"
+    ]
+  },
+  "files": [
+    {
+      "path": "swift/MenusApp.swift",
+      "role": "app",
+      "language": "swift",
+      "lines": 298
+    },
+    {
+      "path": "swift/Kit.swift",
+      "role": "app",
+      "language": "swift",
+      "lines": 144
+    },
+    {
+      "path": "swift/MenusScreen.swift",
+      "role": "demo",
+      "language": "swift",
+      "lines": 57
+    }
+  ],
+  "integration": {
+    "kind": "demo-app",
+    "extract": [
+      "Menu1 (morph)",
+      "Menu2 (fan)",
+      "Menu3 (stacked cards)",
+      "Menu4 (gooey glass)",
+      "Menu5 (command palette)"
+    ],
+    "note": "MenusApp.swift holds the five menus and the X-post layout; Kit.swift has hex(), Beat (the 0.3 s clock), Backdrop and the reel frame. MenusScreen.swift (added by Tessera) is the preview screen. Menus are drawn in reel points; scale them to your layout."
+  },
+  "preview": {
+    "video": "/ios/menu-styles.mp4",
+    "poster": "/ios/menu-styles.jpg",
+    "frame": "/ios/frame/iphone.png",
+    "width": 540,
+    "height": 1174,
+    "fps": 30,
+    "durationSeconds": 7.2,
+    "source": "Simulator recording (iPhone 17 Pro, iOS 26.5) of MenusScreen.swift (added for the library) built with the files above; trimmed to a seamless loop"
+  },
+  "install": {
+    "paste": [
+      "Copy MenusApp.swift, Kit.swift and MenusScreen.swift into your Xcode target.",
+      "Delete the @main App struct if your project already has one, and show MenusScreen().",
+      "Pick one MenuN view and drive its open flag from a Button instead of Beat."
+    ],
+    "cli": {
+      "command": "npx tessera-ui add --swift menu-styles",
+      "status": "coming"
+    }
+  },
+  "source": {
+    "repo": "motion-lab",
+    "path": "SwiftUI/Menus",
+    "license": "MIT",
+    "post": "https://x.com/purcelldev/status/2123043454720868562"
+  }
+}

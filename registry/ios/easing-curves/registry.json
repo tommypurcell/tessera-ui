@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "platform": "ios",
+  "name": "ios-easing-curves",
+  "slug": "easing-curves",
+  "title": "Easing curves",
+  "description": "Eight balls race the same distance in the same 1.4 s, one per curve: linear, easeIn, easeOut, easeInOut, spring, bouncy, snappy and smooth.",
+  "type": "animation",
+  "category": "motion",
+  "tier": "free",
+  "tags": [
+    "animation",
+    "easing",
+    "spring",
+    "explainer",
+    "motion-design"
+  ],
+  "useWhen": [
+    "Choosing a curve for a transition: the lanes show how each one starts, overshoots and settles side by side.",
+    "Teaching or documenting motion: Lane is one modifier (.animation(curve, value:)) on a Circle."
+  ],
+  "avoidWhen": [
+    "Shipping it as UI: it is an explainer screen, not a control.",
+    "Comparing curves with different durations: every lane is fixed at 1.4 s on purpose."
+  ],
+  "accessibility": [
+    "No Reduce Motion handling; the balls move constantly. Pause the loop when accessibilityReduceMotion is on.",
+    "Each lane label is the curve's code; give the track an accessibilityLabel like \"spring, bounce 0.5\"."
+  ],
+  "related": [
+    "symbol-effects",
+    "page-transitions",
+    "modifier-order"
+  ],
+  "requirements": {
+    "minIOS": "17.0",
+    "minIOSSource": "compiled with xcodebuild at this deployment target (2026-12-24); not run on that OS",
+    "projectTarget": "26.0",
+    "xcode": "26",
+    "frameworks": [
+      "SwiftUI"
+    ],
+    "packages": [],
+    "assets": [],
+    "apis": [
+      "Animation",
+      "animation(_:value:)",
+      "spring",
+      "bouncy",
+      "snappy",
+      "smooth"
+    ]
+  },
+  "files": [
+    {
+      "path": "swift/Reel.swift",
+      "role": "component",
+      "language": "swift",
+      "lines": 83
+    },
+    {
+      "path": "swift/ReelKit.swift",
+      "role": "app",
+      "language": "swift",
+      "lines": 111
+    },
+    {
+      "path": "swift/App.swift",
+      "role": "app",
+      "language": "swift",
+      "lines": 6
+    },
+    {
+      "path": "swift/EasingScreen.swift",
+      "role": "demo",
+      "language": "swift",
+      "lines": 52
+    }
+  ],
+  "integration": {
+    "kind": "demo-app",
+    "extract": [
+      "Lane (the one-modifier ball)",
+      "CURVES (label, Animation, color)",
+      "Track"
+    ],
+    "note": "Reel.swift holds Lane, CURVES and Track plus the X-post layout; ReelKit.swift has hex(), CodeText and the reel frame it needs. EasingScreen.swift (added by Tessera) is the preview screen: set App.swift to WindowGroup { EasingScreen() }."
+  },
+  "preview": {
+    "video": "/ios/easing-curves.mp4",
+    "poster": "/ios/easing-curves.jpg",
+    "frame": "/ios/frame/iphone.png",
+    "width": 540,
+    "height": 1174,
+    "fps": 30,
+    "durationSeconds": 4.8,
+    "source": "Simulator recording (iPhone 17 Pro, iOS 26.5) of EasingScreen.swift (added for the library) built with the files above; trimmed to a seamless loop"
+  },
+  "install": {
+    "paste": [
+      "Copy Reel.swift, ReelKit.swift and EasingScreen.swift into your Xcode target.",
+      "Show EasingScreen() from your App (App.swift opens the X-post layout instead).",
+      "To use one curve elsewhere, copy its Animation from CURVES."
+    ],
+    "cli": {
+      "command": "npx tessera-ui add --swift easing-curves",
+      "status": "coming"
+    }
+  },
+  "source": {
+    "repo": "motion-lab",
+    "path": "SwiftUI/AnimationCurves",
+    "license": "MIT",
+    "post": "https://x.com/purcelldev/status/2122262272345255989"
+  }
+}

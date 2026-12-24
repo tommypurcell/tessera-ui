@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "platform": "ios",
+  "name": "ios-glass-navbar",
+  "slug": "glass-navbar",
+  "title": "Glass navbar",
+  "description": "Frosted capsule navbar where a glowing cyan pill slides between tabs with matchedGeometryEffect and a bouncy spring.",
+  "type": "component",
+  "category": "navigation",
+  "tier": "free",
+  "tags": [
+    "navbar",
+    "tabs",
+    "matchedGeometryEffect",
+    "material",
+    "spring"
+  ],
+  "useWhen": [
+    "A compact top or floating tab switcher with 3 to 5 short labels on a dark screen.",
+    "Learning matchedGeometryEffect: one pill view, drawn behind whichever tab is selected, animates between them."
+  ],
+  "avoidWhen": [
+    "Light screens: the bar uses ultraThinMaterial, a gray stroke and a black shadow tuned for a dark page.",
+    "Long or localized labels: five caption-size labels already fill an iPhone width."
+  ],
+  "accessibility": [
+    "Tabs are Text with onTapGesture; make them Buttons with the isSelected trait so VoiceOver can find and activate them.",
+    "Caption size text is small; let it follow Dynamic Type or switch to a larger style.",
+    "Shorten or drop the bouncy spring when accessibilityReduceMotion is on."
+  ],
+  "related": [
+    "liquid-tab-bar",
+    "dock-magnify",
+    "application-tabs",
+    "application-segmented-control"
+  ],
+  "requirements": {
+    "minIOS": "17.0",
+    "minIOSSource": "compiled with xcodebuild at this deployment target (2026-12-24); not run on that OS",
+    "projectTarget": "18.0",
+    "xcode": "26",
+    "frameworks": [
+      "SwiftUI"
+    ],
+    "packages": [],
+    "assets": [],
+    "apis": [
+      "matchedGeometryEffect",
+      "Namespace",
+      "ultraThinMaterial",
+      "bouncy"
+    ]
+  },
+  "files": [
+    {
+      "path": "swift/Navbar.swift",
+      "role": "component",
+      "language": "swift",
+      "lines": 52
+    },
+    {
+      "path": "swift/GlassNavbarScreen.swift",
+      "role": "demo",
+      "language": "swift",
+      "lines": 60
+    }
+  ],
+  "integration": {
+    "kind": "drop-in",
+    "extract": [
+      "Navbar"
+    ],
+    "note": "Navbar.swift is the finished file the original app types out line by line in its Xcode-style editor (GlassNavbarApp.swift + XcodeLook.swift, left out here). GlassNavbarScreen.swift (added by Tessera) repeats the bar with a timer that taps through the tabs, only for the recording."
+  },
+  "preview": {
+    "video": "/ios/glass-navbar.mp4",
+    "poster": "/ios/glass-navbar.jpg",
+    "frame": "/ios/frame/iphone.png",
+    "width": 540,
+    "height": 1174,
+    "fps": 30,
+    "durationSeconds": 6.0,
+    "source": "Simulator recording (iPhone 17 Pro, iOS 26.5) of GlassNavbarScreen.swift (added for the library: Navbar's bar on a timer, zoomed 1.15× like the end of the X clip); trimmed to a seamless loop"
+  },
+  "install": {
+    "paste": [
+      "Copy Navbar.swift into your Xcode target.",
+      "Use Navbar() as a screen, or move its bar into your own view and keep selected + ns as state there."
+    ],
+    "cli": {
+      "command": "npx tessera-ui add --swift glass-navbar",
+      "status": "coming"
+    }
+  },
+  "source": {
+    "repo": "motion-lab",
+    "path": "SwiftUI/GlassNavbar",
+    "license": "MIT",
+    "post": "https://x.com/purcelldev/status/2121817792148332557"
+  }
+}

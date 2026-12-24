@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "platform": "ios",
+  "name": "ios-glass-weather-carousel",
+  "slug": "glass-weather-carousel",
+  "title": "Glass weather carousel",
+  "description": "Liquid Glass weather cards in a horizontal snap carousel over drifting color blobs; side cards shrink as they leave the center.",
+  "type": "component",
+  "category": "carousels",
+  "tier": "free",
+  "tags": [
+    "carousel",
+    "liquid-glass",
+    "glassEffect",
+    "scrollTransition",
+    "weather"
+  ],
+  "useWhen": [
+    "A small set of glass cards (cities, accounts, plans) that page horizontally on iOS 26.",
+    "You want snapping and the side-card scale with no gesture code: viewAligned + scrollTransition do it."
+  ],
+  "avoidWhen": [
+    "Apps that must run below iOS 26: glassEffect is iOS 26 only.",
+    "Flat or white backgrounds: the glass needs color behind it (here, the animated Blobs) to read."
+  ],
+  "accessibility": [
+    "No accessibility labels in the source; give each card one combined label (\"Kyoto, 24 degrees, high 27, low 18\").",
+    "Blobs animate forever; stop the TimelineView when accessibilityReduceMotion is on.",
+    "Check text contrast on the glass over your real background; white on light blobs can drop under 4.5:1."
+  ],
+  "related": [
+    "parallax-carousel",
+    "glass-card",
+    "application-weather-widget"
+  ],
+  "requirements": {
+    "minIOS": "26.0",
+    "minIOSSource": "compiled with xcodebuild at this deployment target (2026-12-24); 18.0 fails on glassEffect, 17.0 also on ScrollPosition",
+    "projectTarget": "26.0",
+    "xcode": "26",
+    "frameworks": [
+      "SwiftUI"
+    ],
+    "packages": [],
+    "assets": [],
+    "apis": [
+      "glassEffect",
+      "scrollTargetBehavior(.viewAligned)",
+      "scrollTransition",
+      "ScrollPosition",
+      "TimelineView"
+    ]
+  },
+  "files": [
+    {
+      "path": "swift/GlassCarouselApp.swift",
+      "role": "app",
+      "language": "swift",
+      "lines": 227
+    },
+    {
+      "path": "swift/ReelKit.swift",
+      "role": "app",
+      "language": "swift",
+      "lines": 101
+    },
+    {
+      "path": "swift/GlassCarouselScreen.swift",
+      "role": "demo",
+      "language": "swift",
+      "lines": 59
+    }
+  ],
+  "integration": {
+    "kind": "demo-app",
+    "extract": [
+      "Carousel",
+      "GlassCard (glassEffect + scrollTransition)",
+      "CityCard",
+      "Blobs (background)"
+    ],
+    "note": "GlassCarouselApp.swift holds the carousel, the cards, the blobs, the scripted swipes (Show) and the X-post layout; ReelKit.swift has hex() and the reel frame. GlassCarouselScreen.swift (added by Tessera) is the preview screen. Carousel centers cards using HERO.width; change it to your container width."
+  },
+  "preview": {
+    "video": "/ios/glass-weather-carousel.mp4",
+    "poster": "/ios/glass-weather-carousel.jpg",
+    "frame": "/ios/frame/iphone.png",
+    "width": 540,
+    "height": 1174,
+    "fps": 30,
+    "durationSeconds": 8.0,
+    "source": "Simulator recording (iPhone 17 Pro, iOS 26.5) of GlassCarouselScreen.swift (added for the library) built with the files above; trimmed to a seamless loop"
+  },
+  "install": {
+    "paste": [
+      "Copy GlassCarouselApp.swift, ReelKit.swift and GlassCarouselScreen.swift into your Xcode target.",
+      "Delete the @main App struct if your project already has one, and show GlassCarouselScreen().",
+      "For a real carousel, keep Carousel, GlassCard and CityCard and bind your own ScrollPosition instead of Show."
+    ],
+    "cli": {
+      "command": "npx tessera-ui add --swift glass-weather-carousel",
+      "status": "coming"
+    }
+  },
+  "source": {
+    "repo": "motion-lab",
+    "path": "SwiftUI/GlassCarousel",
+    "license": "MIT",
+    "post": "https://x.com/purcelldev/status/2123043331546685729"
+  }
+}

@@ -82,6 +82,22 @@ const order = [
   'liquid-tab-bar',
   'lock-screen',
   'dock-magnify',
+  'glass-weather-carousel',
+  'card-reveal',
+  'solar-system',
+  'menu-styles',
+  'theme-reveal',
+  'sprite-sheet-octopus',
+  'share-fan',
+  'upload-hoop',
+  'upload-pill',
+  'symbol-effects',
+  'page-transitions',
+  'easing-curves',
+  'animated-text',
+  'lizard-follow',
+  'glass-navbar',
+  'modifier-order',
 ]
 
 export const iosTypeLabels = {
