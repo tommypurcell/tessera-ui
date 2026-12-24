@@ -1158,3 +1158,407 @@ html:has(.home) body {
     transition: none;
   }
 }
+
+/* ===================== Built for your coding agent ===================== */
+/* Four library cards (.lib-card chrome) whose wells hold a live mock of the
+   agent surface: a terminal or file window that sits on the well and bleeds
+   off its bottom edge, Arc-style. Neutral grays, the brand violet for the
+   prompt and the active tab, green only for the success line. */
+.agent-section {
+  --ag-win: #ffffff;
+  --ag-win-bar: #fafafa;
+  --ag-win-line: rgb(14 14 16 / 0.09);
+  --ag-win-shadow: 0 1px 2px rgb(14 14 16 / 0.04), 0 12px 32px -12px rgb(14 14 16 / 0.16);
+  --ag-ink: #0e0e10;
+  --ag-ink-2: #4b4b51;
+  --ag-ink-3: #6e6e75;
+  --ag-dot: #dcdce0;
+  --ag-accent: #7c3aed;
+  --ag-ok: #15803d;
+  --ag-tab-on: #f1f1f3;
+}
+.dark .agent-section {
+  --ag-win: #121213;
+  --ag-win-bar: #161617;
+  --ag-win-line: rgb(255 255 255 / 0.08);
+  --ag-win-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 16px 40px -16px rgb(0 0 0 / 0.7);
+  --ag-ink: #ededee;
+  --ag-ink-2: #b4b4ba;
+  --ag-ink-3: #85858c;
+  --ag-dot: #2e2e31;
+  --ag-accent: #a78bfa;
+  --ag-ok: #4ade80;
+  --ag-tab-on: #222224;
+}
+
+.agent-card-well {
+  height: 320px;
+  padding: 28px 28px 0;
+}
+.agent-mock {
+  height: 100%;
+}
+.agent-window {
+  display: flex;
+  height: calc(100% + 1px);
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--ag-win-line);
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+  background: var(--ag-win);
+  box-shadow: var(--ag-win-shadow);
+  color: var(--ag-ink);
+  font-family: var(--font-mono-stack);
+  font-size: 12.5px;
+  line-height: 20px;
+}
+.agent-window-bar {
+  display: flex;
+  height: 34px;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--ag-win-line);
+  padding-inline: 12px;
+  background: var(--ag-win-bar);
+}
+.agent-window-dots {
+  display: inline-flex;
+  gap: 6px;
+}
+.agent-window-dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--ag-dot);
+}
+.agent-window-title {
+  font-size: 11.5px;
+  color: var(--ag-ink-3);
+}
+
+/* Terminal body */
+.agent-term {
+  min-height: 0;
+  flex: 1;
+  overflow: hidden;
+  padding: 14px 16px;
+}
+.agent-term-line {
+  display: flex;
+  gap: 0.7em;
+  overflow-wrap: anywhere;
+}
+.agent-term-prompt {
+  flex-shrink: 0;
+  color: var(--ag-accent);
+  user-select: none;
+}
+.agent-term-caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.1em;
+  margin-left: 1px;
+  vertical-align: -0.2em;
+  background: var(--ag-accent);
+  opacity: 0.7;
+}
+.agent-term-out {
+  overflow-wrap: anywhere;
+  color: var(--ag-ink-2);
+}
+.agent-term-dim {
+  color: var(--ag-ink-3);
+}
+.agent-term-ok {
+  color: var(--ag-ok);
+  font-weight: 500;
+}
+/* Output lines hold their space and fade in, so nothing jumps. */
+.agent-result,
+.agent-result-more,
+.agent-term-out,
+.agent-term-later {
+  transition:
+    opacity 240ms var(--ease-out),
+    transform 240ms var(--ease-out);
+}
+.agent-result:not([data-shown]),
+.agent-result-more:not([data-shown]),
+.agent-term-out:not([data-shown]),
+.agent-term-later:not([data-shown]) {
+  opacity: 0;
+  transform: translateY(3px);
+}
+
+.agent-results {
+  margin-top: 10px;
+}
+.agent-result {
+  display: grid;
+  grid-template-columns: 10.5em minmax(0, 1fr) auto;
+  gap: 12px;
+  border-top: 1px solid var(--ag-win-line);
+  padding-block: 5px;
+}
+.agent-result-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ag-ink);
+}
+.agent-result-id {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ag-ink-2);
+}
+.agent-result-kind {
+  color: var(--ag-ink-3);
+  white-space: nowrap;
+}
+.agent-result-more {
+  border-top: 1px solid var(--ag-win-line);
+  padding-top: 5px;
+}
+@media (max-width: 1180px) {
+  .agent-result {
+    grid-template-columns: 10.5em minmax(0, 1fr);
+  }
+  .agent-result-kind {
+    display: none;
+  }
+}
+/* Phones: the id is what the agent installs, so it stays; the title goes. */
+@media (max-width: 480px) {
+  .agent-result {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding-block: 4px;
+  }
+  .agent-result-title {
+    display: none;
+  }
+}
+
+.agent-add-lines {
+  display: grid;
+  gap: 4px;
+  margin-top: 12px;
+}
+
+/* File tabs (SKILL.md / llms.txt) */
+.agent-tabs {
+  display: flex;
+  height: 38px;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+  border-bottom: 1px solid var(--ag-win-line);
+  padding-inline: 8px;
+  background: var(--ag-win-bar);
+}
+.agent-tab {
+  height: 26px;
+  border-radius: 7px;
+  padding-inline: 10px;
+  font: inherit;
+  font-size: 12px;
+  color: var(--ag-ink-3);
+  cursor: pointer;
+  transition:
+    color 160ms ease-out,
+    background-color 160ms ease-out;
+}
+.agent-tab:hover {
+  color: var(--ag-ink);
+}
+.agent-tab[aria-selected='true'] {
+  background: var(--ag-tab-on);
+  color: var(--ag-ink);
+  box-shadow: inset 0 -2px 0 var(--ag-accent);
+}
+.agent-tab:focus-visible {
+  outline: 2px solid var(--ag-accent);
+  outline-offset: 1px;
+}
+.agent-tab-path {
+  margin-left: auto;
+  padding-right: 6px;
+  font-size: 11.5px;
+  color: var(--ag-ink-3);
+}
+.agent-file {
+  min-height: 0;
+  flex: 1;
+  margin: 0;
+  overflow: hidden;
+  padding: 10px 0;
+  font: inherit;
+  font-size: 12px;
+}
+.agent-file-line {
+  display: flex;
+  gap: 14px;
+  padding-inline: 12px 16px;
+}
+.agent-file-num {
+  width: 1.6em;
+  flex-shrink: 0;
+  text-align: right;
+  color: var(--ag-ink-3);
+  opacity: 0.7;
+  user-select: none;
+}
+.agent-file-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: pre;
+  color: var(--ag-ink-2);
+}
+
+/* Theme before / after */
+.agent-theme {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.agent-theme-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--ag-win-line);
+  border-radius: 10px;
+}
+.agent-theme-col {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px 14px;
+}
+.agent-theme-col + .agent-theme-col {
+  border-left: 1px solid var(--ag-win-line);
+}
+.agent-theme-label {
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: var(--ag-ink-3);
+}
+.agent-theme-class {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: 11.5px;
+  line-height: 16px;
+  color: var(--ag-ink-2);
+}
+.agent-theme-col[data-applied] .agent-theme-class {
+  color: var(--ag-ink);
+}
+/* The split button as the registry ships it, painted from --split. */
+.agent-split {
+  display: inline-flex;
+  overflow: hidden;
+  border-radius: 6px;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+  font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  color: #ffffff;
+}
+.agent-split > span {
+  display: inline-flex;
+  align-items: center;
+  background: var(--split);
+  padding: 7px 14px;
+  transition: background-color 500ms var(--ease-out);
+}
+.agent-split > span + span {
+  border-left: 1px solid rgb(255 255 255 / 0.22);
+  padding-inline: 8px;
+}
+.agent-split svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Card strip: title and one line, like the library card footer. */
+.agent-card-strip {
+  border-top: 1px solid var(--lc-line);
+  padding: 16px 18px 18px;
+  background: var(--lc-strip);
+}
+.agent-card-title {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: -0.005em;
+  color: var(--lc-ink);
+}
+.agent-card-body {
+  margin-top: 4px;
+  font-size: 13.5px;
+  line-height: 20px;
+  color: var(--lc-ink-3);
+}
+
+.agent-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 24px;
+}
+.agent-tools-label {
+  font-size: 13px;
+  color: var(--lc-ink-3, #6e6e75);
+}
+.agent-tools-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.agent-section .agent-tool {
+  --lc-ink: #0e0e10;
+  --lc-ink-2: #4b4b51;
+  padding: 2px 10px;
+  font-size: 12px;
+  line-height: 18px;
+}
+.dark .agent-section .agent-tool {
+  --lc-ink: #ededee;
+  --lc-ink-2: #a8a8ae;
+}
+
+@media (max-width: 640px) {
+  .agent-card-well {
+    height: 300px;
+    padding: 20px 16px 0;
+  }
+  .agent-term {
+    padding: 12px 12px;
+  }
+  .agent-window {
+    font-size: 12px;
+  }
+  .agent-tab-path {
+    display: none;
+  }
+  /* The scan/apply lines wrap on a phone; give the compare room to show
+     both class names. */
+  .agent-card-well:has(.agent-theme) {
+    height: 372px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .agent-result,
+  .agent-result-more,
+  .agent-term-out,
+  .agent-term-later,
+  .agent-split > span {
+    transition: none;
+  }
+}
