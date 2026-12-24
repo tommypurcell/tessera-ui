@@ -31,7 +31,7 @@ const RESUME_MS = 2400
 // How fast a tile's velocity turns toward its new heading after a bounce (1/s).
 const TURN_RATE = 6
 // Share of a tile-tile overlap removed per frame; the rest eases out.
-const SEPARATE = 0.45
+const SEPARATE = 0.35
 // After the copy block turns a tile around, it will not turn it again on the
 // same axis for this long, so a tile wedged between a wall and the copy slides
 // out instead of flipping every frame.
@@ -481,27 +481,29 @@ export default function HomeHero({ total, tiles, stripTiles, quickItems }) {
           const overlapX = Math.min(body.x + hw - block.left, block.right - (body.x - hw))
           const overlapY = Math.min(body.y + hh - block.top, block.bottom - (body.y - hh))
           if (overlapX > 0 && overlapY > 0) {
-            // Push along the shallower axis, unless a wall already pins the
-            // tile on that axis; then slide it out along the other one.
+            // Push along the shallower axis that actually has room between the
+            // copy and the wall on that side; otherwise slide out the other way.
+            const fromLeft = body.x < (block.left + block.right) / 2
+            const fromTop = body.y < (block.top + block.bottom) / 2
+            const xOk = fromLeft ? block.left - hw * 2 >= EDGE_GAP : W - EDGE_GAP - block.right >= hw * 2
+            const yOk = fromTop ? block.top - hh * 2 >= EDGE_GAP : H - EDGE_GAP - block.bottom >= hh * 2
             let axis = overlapX < overlapY ? 'x' : 'y'
-            if (axis === 'x' && body.wallX && !body.wallY) {
+            if (axis === 'x' && !xOk && yOk) {
               axis = 'y'
-            } else if (axis === 'y' && body.wallY && !body.wallX) {
+            } else if (axis === 'y' && !yOk && xOk) {
               axis = 'x'
             }
             body.flipAt = body.flipAt || { x: -1000, y: -1000 }
             const mayFlip = now - body.flipAt[axis] > FLIP_COOLDOWN
             if (axis === 'x') {
-              const fromLeft = body.x < (block.left + block.right) / 2
-              body.x += fromLeft ? -overlapX : overlapX
+              body.x = Math.min(Math.max(body.x + (fromLeft ? -overlapX : overlapX), EDGE_GAP + hw), W - EDGE_GAP - hw)
               if (mayFlip && (fromLeft ? body.tx > 0 : body.tx < 0)) {
                 bump(body, 'x', now)
                 body.tx = fromLeft ? -Math.abs(body.tx) : Math.abs(body.tx)
                 body.flipAt.x = now
               }
             } else {
-              const fromTop = body.y < (block.top + block.bottom) / 2
-              body.y += fromTop ? -overlapY : overlapY
+              body.y = Math.min(Math.max(body.y + (fromTop ? -overlapY : overlapY), EDGE_GAP + hh), H - EDGE_GAP - hh)
               if (mayFlip && (fromTop ? body.ty > 0 : body.ty < 0)) {
                 bump(body, 'y', now)
                 body.ty = fromTop ? -Math.abs(body.ty) : Math.abs(body.ty)
@@ -536,8 +538,8 @@ export default function HomeHero({ total, tiles, stripTiles, quickItems }) {
             const shareB = 1 - shareA
             if (overlapX < overlapY) {
               const sign = dx < 0 ? -1 : 1
-              a.x -= sign * overlapX * shareA * SEPARATE
-              b.x += sign * overlapX * shareB * SEPARATE
+              a.x = Math.min(Math.max(a.x - sign * overlapX * shareA * SEPARATE, EDGE_GAP + a.hw), W - EDGE_GAP - a.hw)
+              b.x = Math.min(Math.max(b.x + sign * overlapX * shareB * SEPARATE, EDGE_GAP + b.hw), W - EDGE_GAP - b.hw)
               if ((b.tx - a.tx) * sign >= 0) {
                 continue
               }
@@ -549,8 +551,8 @@ export default function HomeHero({ total, tiles, stripTiles, quickItems }) {
               if (!bHeld) {bump(b, 'x', now)}
             } else {
               const sign = dy < 0 ? -1 : 1
-              a.y -= sign * overlapY * shareA * SEPARATE
-              b.y += sign * overlapY * shareB * SEPARATE
+              a.y = Math.min(Math.max(a.y - sign * overlapY * shareA * SEPARATE, EDGE_GAP + a.hh), H - EDGE_GAP - a.hh)
+              b.y = Math.min(Math.max(b.y + sign * overlapY * shareB * SEPARATE, EDGE_GAP + b.hh), H - EDGE_GAP - b.hh)
               if ((b.ty - a.ty) * sign >= 0) {
                 continue
               }
