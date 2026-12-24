@@ -51,69 +51,67 @@ export const featuredComponents = [
 // which sets the tile's aspect ratio. `float` is the tile's own bob period in
 // seconds. Keep every tile fully inside the stage and clear of the copy in the
 // middle. Keep the phones to three or fewer: each one is a video.
+// Tiles must still read as components, not thumbnails: the smallest type in
+// these examples is 11px, so each tile's scale (0.92 * w / lw) stays at 0.86
+// or more, which puts that type at 9px or larger at 1440 even on the back
+// depth (scaled 0.97). That is why there are four components, not five.
+// Listed in reading order (top row, then bottom row): the quick look's
+// prev / next steps through them in this order.
 export const heroField = [
   {
-    path: 'application/agent-run',
-    x: 13.4,
-    y: 25,
-    w: 250,
+    path: 'application/agent-swarm',
+    x: 15.1,
+    y: 26.3,
+    w: 411,
     depth: 1,
-    lw: 460,
-    h: 512,
-    float: 7.2,
+    lw: 440,
+    h: 417,
+    float: 6.2,
   },
-  { ios: 'parallax-carousel', x: 9.6, y: 70, w: 136, depth: 2, float: 8.2 },
-  {
-    path: 'application/agent-timeline',
-    x: 26.4,
-    y: 83,
-    w: 296,
-    depth: 0,
-    lw: 560,
-    h: 297,
-    float: 6.6,
-  },
+  { ios: 'parallax-carousel', x: 38.9, y: 16.7, w: 112, depth: 2, float: 8.2 },
+  { ios: 'koi', x: 61.1, y: 16.7, w: 112, depth: 2, float: 7.6 },
   {
     path: 'application/usage-forecast',
-    x: 37.6,
-    y: 16,
-    w: 266,
+    x: 85.3,
+    y: 26.3,
+    w: 393,
     depth: 0,
-    lw: 520,
+    lw: 420,
     h: 417,
     float: 8.8,
   },
   {
-    path: 'application/agent-swarm',
-    x: 62.4,
-    y: 17,
-    w: 270,
-    depth: 1,
-    lw: 520,
-    h: 417,
-    float: 6.2,
-  },
-  { ios: 'koi', x: 88, y: 28, w: 136, depth: 2, float: 7.6 },
-  {
     path: 'application/pipeline-flow',
-    x: 84.6,
-    y: 74,
-    w: 272,
+    x: 15.1,
+    y: 79,
+    w: 411,
     depth: 0,
-    lw: 560,
+    lw: 440,
     h: 316,
     float: 7.8,
   },
-  { ios: 'thinking-orb', x: 69.4, y: 82, w: 116, depth: 1, float: 6.9 },
+  { ios: 'thinking-orb', x: 50, y: 86, w: 100, depth: 1, float: 6.9 },
+  {
+    path: 'application/agent-timeline',
+    x: 84.4,
+    y: 79,
+    w: 374,
+    depth: 1,
+    lw: 400,
+    h: 333,
+    float: 6.6,
+  },
 ]
 
-// Phones: one strip under the copy, drifting side to side.
+// Phones: one swipeable strip under the copy. At 390 the first two tiles
+// (218 + 112 with 12px gaps and 16px padding) leave the third peeking 20px.
 export const heroStrip = [
-  { path: 'application/agent-swarm', w: 236, lw: 520, h: 417, float: 7.2 },
+  { path: 'application/agent-swarm', w: 218, lw: 440, h: 417, float: 7.2 },
   { ios: 'parallax-carousel', w: 112, float: 8.2 },
-  { path: 'application/usage-forecast', w: 236, lw: 520, h: 417, float: 8.4 },
+  { path: 'application/usage-forecast', w: 218, lw: 420, h: 417, float: 8.4 },
   { ios: 'koi', w: 112, float: 6.9 },
-  { path: 'application/pipeline-flow', w: 250, lw: 560, h: 316, float: 6.6 },
+  { path: 'application/pipeline-flow', w: 218, lw: 440, h: 316, float: 6.6 },
+  { ios: 'thinking-orb', w: 112, float: 7.4 },
 ]
 
 // Tile height / width: content at 92% of the width plus a 4% inset.
