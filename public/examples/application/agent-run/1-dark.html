@@ -196,7 +196,7 @@
         function finish(i) {
           setStep(i, 'done', DONE[i][0], DONE[i][1])
         }
-        function start() {
+        function start(demo) {
           timers = []
           elapsed = 42
           waited = 0
@@ -211,6 +211,7 @@
             var run = root.querySelector('.js-step[data-status="running"] .js-duration')
             if (run) run.textContent = ((Date.now() - runStart) / 1000).toFixed(1) + ' s'
           }, 100)
+          if (demo) return
           FILES.forEach(function (f, n) {
             later(function () { $('.js-log').textContent = '› editing ' + f }, n * 600)
           })
@@ -242,6 +243,75 @@
           }
         })
         start()
+        // Demo mode for previews (?autoplay=1): plays `script` ([ms, fn] pairs) on a
+        // loop of `length` ms, calling `reset` at the start of each pass and `tick(t)`
+        // on every step. It pauses while the page is off screen or in a background
+        // tab, stops for good once someone presses on the component, and with
+        // Reduce Motion only shows `finish`. Without the flag nothing changes.
+        function autoplay(o) {
+          if (!/[?&]autoplay=1(&|$)/.test(location.search)) return false
+          if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { if (o.finish) o.finish(); return true }
+          var at = 0, next = 0, last = Date.now(), seen = !window.IntersectionObserver, timer
+          if (!seen) new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting }).observe(document.body)
+          function stop(e) {
+            if (!e.isTrusted) return
+            clearInterval(timer)
+            document.removeEventListener('pointerdown', stop, true)
+            if (o.stop) o.stop()
+          }
+          document.addEventListener('pointerdown', stop, true)
+          o.reset()
+          timer = setInterval(function () {
+            var now = Date.now(), dt = Math.min(now - last, 250)
+            last = now
+            if (!seen || document.hidden) return
+            at += dt
+            while (o.script && next < o.script.length && o.script[next][0] <= at) o.script[next++][1]()
+            if (o.tick) o.tick(at)
+            if (at >= o.length) { at = 0; next = 0; o.reset() }
+          }, o.every || 100)
+          return true
+        }
+
+        function demoReset() {
+          timers.forEach(clearTimeout)
+          clearInterval(tick)
+          clearInterval(clock)
+          root.innerHTML = TEMPLATE
+          OFFSET = [0, 0, 0, 0, 0, 0]
+          start(true)
+          elapsed = 0
+          for (var i = 0; i < 6; i++) setStep(i, 'pending', '')
+          $('.js-elapsed').textContent = '0:00'
+        }
+        function run(i) { setStep(i, 'running', '0.0 s') }
+        function log(n) { return function () { $('.js-log').textContent = '› editing ' + FILES[n] } }
+        function approved() { setStep(3, 'done', '2 s', 'Approved by you'); setState('running') }
+        autoplay({
+          length: 14000,
+          reset: demoReset,
+          script: [
+            [400, function () { run(0) }],
+            [2000, function () { setStep(0, 'done', '4.2 s'); run(1) }],
+            [3800, function () { setStep(1, 'done', '6.8 s'); run(2) }],
+            [4700, log(1)],
+            [5600, log(2)],
+            [6500, function () { finish(2); setStep(3, 'approval'); setState('approval') }],
+            [8000, function () { approved(); run(4) }],
+            [9400, function () { finish(4); run(5) }],
+            [10600, function () { finish(5); setState('done') }],
+          ],
+          finish: function () {
+            demoReset()
+            setStep(0, 'done', '4.2 s')
+            setStep(1, 'done', '6.8 s')
+            finish(2)
+            approved()
+            finish(4)
+            finish(5)
+            setState('done')
+          },
+        })
       })()
     </script>
   </body>

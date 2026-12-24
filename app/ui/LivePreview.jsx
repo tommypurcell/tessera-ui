@@ -30,20 +30,26 @@ function useIsDark() {
   return dark
 }
 
+// Example pages with a demo loop read `?autoplay=1` and play it while they are
+// on screen (each page watches its own visibility), so a preview moves without
+// anyone touching it. Pages without a loop ignore the flag.
+const withAutoplay = (url) => (url ? `${url}?autoplay=1` : url)
+
 // Renders a component's live, interactive example inside a card at natural
 // scale, centred on the card surface, and shrinks it only when it would not fit. Shows the
 // screenshot until the example has loaded and been measured. `bare` (opt-in,
 // homepage mosaic only) strips the example's page padding and, when the page
 // is a single card, that card's border, surface, shadow and padding, so the
 // preview card is the only frame. Library grid cards don't pass it.
-export default function LivePreview({ example, thumbnails, title, bare = false }) {
+export default function LivePreview({ example, thumbnails, title, bare = false, autoplay = true }) {
   const dark = useIsDark()
   const boxReference = useRef(null)
   const frameReference = useRef(null)
   const [ready, setReady] = useState(false)
   // A light-only example would be a white block on a dark card: keep the
   // screenshot for those in dark mode.
-  const src = dark === null ? null : dark ? example.dark : example.light
+  const page = dark === null ? null : dark ? example.dark : example.light
+  const src = autoplay ? withAutoplay(page) : page
   const thumbnail = dark ? (thumbnails?.dark ?? thumbnails?.light) : (thumbnails?.light ?? thumbnails?.dark)
 
   useEffect(() => {

@@ -151,6 +151,69 @@
         plot.addEventListener('pointerleave', function () { tip.hidden = true })
         window.addEventListener('resize', render)
         render()
+        // Demo mode for previews (?autoplay=1): plays `script` ([ms, fn] pairs) on a
+        // loop of `length` ms, calling `reset` at the start of each pass and `tick(t)`
+        // on every step. It pauses while the page is off screen or in a background
+        // tab, stops for good once someone presses on the component, and with
+        // Reduce Motion only shows `finish`. Without the flag nothing changes.
+        function autoplay(o) {
+          if (!/[?&]autoplay=1(&|$)/.test(location.search)) return false
+          if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { if (o.finish) o.finish(); return true }
+          var at = 0, next = 0, last = Date.now(), seen = !window.IntersectionObserver, timer
+          if (!seen) new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting }).observe(document.body)
+          function stop(e) {
+            if (!e.isTrusted) return
+            clearInterval(timer)
+            document.removeEventListener('pointerdown', stop, true)
+            if (o.stop) o.stop()
+          }
+          document.addEventListener('pointerdown', stop, true)
+          o.reset()
+          timer = setInterval(function () {
+            var now = Date.now(), dt = Math.min(now - last, 250)
+            last = now
+            if (!seen || document.hidden) return
+            at += dt
+            while (o.script && next < o.script.length && o.script[next][0] <= at) o.script[next++][1]()
+            if (o.tick) o.tick(at)
+            if (at >= o.length) { at = 0; next = 0; o.reset() }
+          }, o.every || 100)
+          return true
+        }
+
+        var rects = root.querySelectorAll('[data-day]'), proj = $('[data-projection]')
+        var marks = [$('[data-cross-dot]'), $('[data-cross-label]')], movers = [$('[data-budget-line]'), handle]
+        function grow(r, on, animate) {
+          r.style.transformBox = 'fill-box'
+          r.style.transformOrigin = 'bottom'
+          r.style.transition = animate ? 'transform 380ms cubic-bezier(.2,.7,.3,1)' : 'none'
+          r.style.transform = on ? '' : 'scaleY(0)'
+        }
+        function marksOn(on) {
+          marks.forEach(function (m) { m.style.transition = 'opacity 300ms'; m.style.opacity = on ? '' : '0' })
+        }
+        function slide(on) { movers.forEach(function (m) { m.style.transition = on ? 'top 1200ms cubic-bezier(.4,0,.2,1)' : '' }) }
+        function drawTo(k) { return function () { proj.setAttribute('points', pts.slice(0, k).join(' ')) } }
+        function demoReset() {
+          rects.forEach(function (r) { grow(r, false) })
+          proj.setAttribute('points', '')
+          marksOn(false)
+          slide(false)
+          budget = 6000
+          render()
+        }
+        var script = []
+        rects.forEach(function (r, i) { script.push([300 + i * 55, function () { grow(r, true, true) }]) })
+        for (var k = 2; k <= pts.length; k++) script.push([2100 + k * 90, drawTo(k)])
+        script.push([3700, function () { slide(true); budget = 5000; render() }])
+        script.push([5000, function () { marksOn(true) }])
+        autoplay({
+          length: 9000,
+          reset: demoReset,
+          script: script,
+          stop: function () { rects.forEach(function (r) { grow(r, true) }); drawTo(pts.length)(); slide(false); marksOn(true) },
+          finish: function () {},
+        })
       })()
     </script>
   </body>

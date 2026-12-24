@@ -153,7 +153,68 @@
             setTimeout(function () { status.textContent = '' }, 1500)
           })
         })
-        setTimeout(play, 500)
+        // Demo mode for previews (?autoplay=1): plays `script` ([ms, fn] pairs) on a
+        // loop of `length` ms, calling `reset` at the start of each pass and `tick(t)`
+        // on every step. It pauses while the page is off screen or in a background
+        // tab, stops for good once someone presses on the component, and with
+        // Reduce Motion only shows `finish`. Without the flag nothing changes.
+        function autoplay(o) {
+          if (!/[?&]autoplay=1(&|$)/.test(location.search)) return false
+          if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { if (o.finish) o.finish(); return true }
+          var at = 0, next = 0, last = Date.now(), seen = !window.IntersectionObserver, timer
+          if (!seen) new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting }).observe(document.body)
+          function stop(e) {
+            if (!e.isTrusted) return
+            clearInterval(timer)
+            document.removeEventListener('pointerdown', stop, true)
+            if (o.stop) o.stop()
+          }
+          document.addEventListener('pointerdown', stop, true)
+          o.reset()
+          timer = setInterval(function () {
+            var now = Date.now(), dt = Math.min(now - last, 250)
+            last = now
+            if (!seen || document.hidden) return
+            at += dt
+            while (o.script && next < o.script.length && o.script[next][0] <= at) o.script[next++][1]()
+            if (o.tick) o.tick(at)
+            if (at >= o.length) { at = 0; next = 0; o.reset() }
+          }, o.every || 100)
+          return true
+        }
+
+        var bar = stream.querySelector('.js-actions'), up = bar.querySelector('.js-thumb-up'), shown = 0
+        function demoReset() {
+          clearInterval(timer)
+          shown = 0
+          streamText.innerHTML = START
+          cursor.hidden = false
+          stream.setAttribute('aria-busy', 'true')
+          bar.hidden = true
+          up.setAttribute('aria-pressed', 'false')
+          bar.querySelector('.js-thumb-down').setAttribute('aria-pressed', 'false')
+          setActive(null)
+        }
+        function more() { if (shown < REST.length) streamText.innerHTML += REST[shown++] }
+        function done() {
+          while (shown < REST.length) more()
+          cursor.hidden = true
+          stream.setAttribute('aria-busy', 'false')
+          bar.hidden = false
+        }
+        var script = []
+        for (var c = 0; c < REST.length; c++) script.push([900 + c * 170, more])
+        script.push([900 + REST.length * 170 + 250, done])
+        script.push([5600, function () { up.setAttribute('aria-pressed', 'true') }])
+        script.push([6600, function () { setActive('2') }])
+        script.push([8800, function () { setActive(null) }])
+        var demo = autoplay({
+          length: 10000,
+          reset: demoReset,
+          script: script,
+          finish: function () { demoReset(); done(); up.setAttribute('aria-pressed', 'true') },
+        })
+        if (!demo) setTimeout(play, 500)
       })()
     </script>
   </body>

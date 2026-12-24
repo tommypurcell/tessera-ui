@@ -112,6 +112,53 @@
           render()
         })
         render()
+        // Demo mode for previews (?autoplay=1): plays `script` ([ms, fn] pairs) on a
+        // loop of `length` ms, calling `reset` at the start of each pass and `tick(t)`
+        // on every step. It pauses while the page is off screen or in a background
+        // tab, stops for good once someone presses on the component, and with
+        // Reduce Motion only shows `finish`. Without the flag nothing changes.
+        function autoplay(o) {
+          if (!/[?&]autoplay=1(&|$)/.test(location.search)) return false
+          if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { if (o.finish) o.finish(); return true }
+          var at = 0, next = 0, last = Date.now(), seen = !window.IntersectionObserver, timer
+          if (!seen) new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting }).observe(document.body)
+          function stop(e) {
+            if (!e.isTrusted) return
+            clearInterval(timer)
+            document.removeEventListener('pointerdown', stop, true)
+            if (o.stop) o.stop()
+          }
+          document.addEventListener('pointerdown', stop, true)
+          o.reset()
+          timer = setInterval(function () {
+            var now = Date.now(), dt = Math.min(now - last, 250)
+            last = now
+            if (!seen || document.hidden) return
+            at += dt
+            while (o.script && next < o.script.length && o.script[next][0] <= at) o.script[next++][1]()
+            if (o.tick) o.tick(at)
+            if (at >= o.length) { at = 0; next = 0; o.reset() }
+          }, o.every || 100)
+          return true
+        }
+
+        var STATUS = status.innerHTML, STATUS_CLASS = status.className, COMPACT = compact.textContent
+        function demoReset() {
+          t = { system: 0, tools: 0, files: 0, messages: 0 }
+          status.innerHTML = STATUS
+          status.className = STATUS_CLASS
+          compact.textContent = COMPACT
+          render()
+        }
+        function fill(k, v) { return function () { t[k] = v; render() } }
+        var script = [[700, fill('system', 8000)], [1400, fill('tools', 22000)], [2100, fill('files', 76000)], [2800, fill('messages', 54000)],
+          [4400, function () { attach.click() }], [6600, function () { compact.click() }]]
+        autoplay({
+          length: 10000,
+          reset: demoReset,
+          script: script,
+          finish: function () { script.forEach(function (s) { s[1]() }) },
+        })
       })()
     </script>
   </body>

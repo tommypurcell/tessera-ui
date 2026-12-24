@@ -98,7 +98,7 @@
           $('[data-total]').textContent = rows.length
           $('[data-foot]').textContent = rows.length + ' accounts · ' + money(rows.reduce(function (s, r) { return s + r.mrr }, 0)) + ' MRR'
           root.querySelectorAll('[data-density]').forEach(function (b) { b.setAttribute('aria-checked', String((b.dataset.density === 'compact') === S.compact)) })
-          var inp = $('[data-input]'); if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length) }
+          var inp = $('[data-input]'); if (inp && !demo) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length) }
         }
         function toast(t) { var el = $('[data-toast]'); el.textContent = t; el.classList.remove('opacity-0'); clearTimeout(toast.h); toast.h = setTimeout(function () { el.classList.add('opacity-0') }, 1800) }
         function commit() {
@@ -132,6 +132,58 @@
         })
         root.addEventListener('focusout', function (ev) { if (ev.target.matches('[data-input]') && S.edit && !S.edit.bad) setTimeout(function () { if (S.edit && document.activeElement !== $('[data-input]')) commit() }, 0) })
         render()
+        // Demo mode for previews (?autoplay=1): plays `script` ([ms, fn] pairs) on a
+        // loop of `length` ms, calling `reset` at the start of each pass and `tick(t)`
+        // on every step. It pauses while the page is off screen or in a background
+        // tab, stops for good once someone presses on the component, and with
+        // Reduce Motion only shows `finish`. Without the flag nothing changes.
+        function autoplay(o) {
+          if (!/[?&]autoplay=1(&|$)/.test(location.search)) return false
+          if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { if (o.finish) o.finish(); return true }
+          var at = 0, next = 0, last = Date.now(), seen = !window.IntersectionObserver, timer
+          if (!seen) new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting }).observe(document.body)
+          function stop(e) {
+            if (!e.isTrusted) return
+            clearInterval(timer)
+            document.removeEventListener('pointerdown', stop, true)
+            if (o.stop) o.stop()
+          }
+          document.addEventListener('pointerdown', stop, true)
+          o.reset()
+          timer = setInterval(function () {
+            var now = Date.now(), dt = Math.min(now - last, 250)
+            last = now
+            if (!seen || document.hidden) return
+            at += dt
+            while (o.script && next < o.script.length && o.script[next][0] <= at) o.script[next++][1]()
+            if (o.tick) o.tick(at)
+            if (at >= o.length) { at = 0; next = 0; o.reset() }
+          }, o.every || 100)
+          return true
+        }
+
+        var demo = false
+        var ORIGINAL = rows.map(function (r) { var c = {}; for (var k in r) c[k] = r[k]; return c })
+        function sortBy(k, dir) { return function () { S.sort = k; S.dir = dir; render() } }
+        function select(id) { return function () { S.sel[id] = 1; render() } }
+        function type(v) { return function () { S.edit = { id: 2, k: 'mrr', v: v }; render() } }
+        function demoReset() {
+          rows = ORIGINAL.map(function (r) { var c = {}; for (var k in r) c[k] = r[k]; return c })
+          S.sort = null; S.dir = 1; S.sel = {}; S.edit = null
+          render()
+        }
+        demo = autoplay({
+          length: 10000,
+          reset: demoReset,
+          stop: function () { demo = false },
+          script: [
+            [900, sortBy('mrr', 1)], [2000, sortBy('mrr', -1)], [3200, select(7)], [3800, select(1)],
+            [5400, function () { S.sel = {}; render() }],
+            [5900, type('2850')], [6500, type('3')], [6700, type('31')], [6900, type('310')], [7100, type('3100')],
+            [7800, function () { commit() }],
+          ],
+          finish: function () { sortBy('mrr', -1)(); select(7)(); select(1)() },
+        })
       })()
     </script>
   </body>

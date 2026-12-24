@@ -105,27 +105,27 @@
         var options = Array.prototype.slice.call(root.querySelectorAll('.js-option'))
         var active = 0
 
-        function setActive(i) {
+        function setActive(i, quiet) {
           active = (i + options.length) % options.length
           options.forEach(function (o, n) {
             o.setAttribute('data-active', String(n === active))
           })
           list.setAttribute('aria-activedescendant', options[active].id)
-          options[active].scrollIntoView({ block: 'nearest' })
+          if (!quiet) options[active].scrollIntoView({ block: 'nearest' })
         }
 
-        function setOpen(open, focusList) {
+        function setOpen(open, focusList, quiet) {
           panel.hidden = !open
           trigger.setAttribute('aria-expanded', String(open))
           if (open) {
             options.forEach(function (o, n) {
-              if (o.getAttribute('aria-selected') === 'true') setActive(n)
+              if (o.getAttribute('aria-selected') === 'true') setActive(n, quiet)
             })
             if (focusList) list.focus()
           }
         }
 
-        function choose(i) {
+        function choose(i, quiet) {
           var o = options[i]
           options.forEach(function (x) {
             x.setAttribute('aria-selected', String(x === o))
@@ -138,7 +138,7 @@
           var square = root.querySelector('.js-value-initial')
           square.className = 'js-value-initial ' + o.querySelector('span').className.replace('size-6', 'size-5').replace('rounded-md', 'rounded').replace('text-[11px]', 'text-[10px]')
           setOpen(false)
-          trigger.focus()
+          if (!quiet) trigger.focus()
         }
 
         trigger.addEventListener('click', function () {
@@ -172,6 +172,48 @@
         })
         document.addEventListener('click', function (e) {
           if (!root.contains(e.target)) setOpen(false)
+        })
+        // Demo mode for previews (?autoplay=1): plays `script` ([ms, fn] pairs) on a
+        // loop of `length` ms, calling `reset` at the start of each pass and `tick(t)`
+        // on every step. It pauses while the page is off screen or in a background
+        // tab, stops for good once someone presses on the component, and with
+        // Reduce Motion only shows `finish`. Without the flag nothing changes.
+        function autoplay(o) {
+          if (!/[?&]autoplay=1(&|$)/.test(location.search)) return false
+          if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { if (o.finish) o.finish(); return true }
+          var at = 0, next = 0, last = Date.now(), seen = !window.IntersectionObserver, timer
+          if (!seen) new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting }).observe(document.body)
+          function stop(e) {
+            if (!e.isTrusted) return
+            clearInterval(timer)
+            document.removeEventListener('pointerdown', stop, true)
+            if (o.stop) o.stop()
+          }
+          document.addEventListener('pointerdown', stop, true)
+          o.reset()
+          timer = setInterval(function () {
+            var now = Date.now(), dt = Math.min(now - last, 250)
+            last = now
+            if (!seen || document.hidden) return
+            at += dt
+            while (o.script && next < o.script.length && o.script[next][0] <= at) o.script[next++][1]()
+            if (o.tick) o.tick(at)
+            if (at >= o.length) { at = 0; next = 0; o.reset() }
+          }, o.every || 100)
+          return true
+        }
+
+        function down() { setActive(active + 1, true) }
+        autoplay({
+          length: 8000,
+          reset: function () { setOpen(false) },
+          script: [
+            [700, function () { setOpen(true, false, true) }],
+            [1500, down],
+            [2200, down],
+            [2900, down],
+            [3900, function () { choose(active, true) }],
+          ],
         })
       })()
     </script>
