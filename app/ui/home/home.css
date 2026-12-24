@@ -587,41 +587,50 @@ html:has(.home) body {
   .field-cta {
     margin-top: 32px;
   }
+  /* A swipeable row: the first two tiles fill a 390px screen and the next
+     one peeks 20px in under a 24px fade at the right edge, so it reads as
+     scrollable. Tapping a tile opens the quick look. */
   .field-strip {
     display: block;
     position: relative;
-    height: 300px;
     margin: 40px 0 32px;
-    overflow: hidden;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 24px), rgb(0 0 0 / 0.3));
+    mask-image: linear-gradient(90deg, #000 calc(100% - 24px), rgb(0 0 0 / 0.3));
   }
   .field-strip-track {
-    position: absolute;
-    top: 16px;
-    left: 0;
     display: flex;
     align-items: flex-start;
-    gap: 18px;
-    padding: 0 24px;
-    animation: field-strip 36s ease-in-out infinite alternate;
+    gap: 12px;
+    padding: 16px 16px 32px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 16px;
+    scrollbar-width: none;
+  }
+  .field-strip-track::-webkit-scrollbar {
+    display: none;
   }
   .field-strip .field-tile {
     position: relative;
     translate: none;
     flex: none;
     pointer-events: auto;
+    scroll-snap-align: start;
   }
-  .field-strip .field-tile:nth-child(2) {
-    margin-top: 24px;
+  .field-strip .field-tile:nth-child(2n) {
+    margin-top: 20px;
   }
-}
-@keyframes field-strip {
-  from {
-    transform: translateX(0);
+  .field-open {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: 16px;
+    cursor: pointer;
   }
-  to {
-    transform: translateX(calc(100vw - 100%));
+  .field-open:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
   }
 }
 
@@ -707,27 +716,36 @@ html:has(.home) body {
   height: 14px;
 }
 @media (max-width: 640px) {
-  /* Phone: bottom centre, command and close on one row, the link below. */
+  /* Phone: one 44px line, the command with its Copy pill and a close button.
+     The Browse button stays on desktop (the hero CTA is one scroll up). */
   .field-toast {
     left: 12px;
     right: 12px;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 8px 10px;
-    padding: 10px 8px 10px 14px;
+    height: 44px;
+    gap: 6px;
+    padding: 0 4px 0 14px;
+    border-radius: 12px;
   }
   .field-toast-copy {
+    min-width: 0;
+    flex: 1;
     font-size: 12.5px;
-    overflow: hidden;
   }
-  .field-toast-sep {
+  .field-toast-copy .copy-line-code {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .field-toast-copy .copy-line-button {
+    margin-left: auto;
+  }
+  .field-toast-sep,
+  .field-toast-link {
     display: none;
   }
-  .field-toast-link {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    justify-content: center;
-    height: 40px;
+  .field-toast-close {
+    width: 36px;
+    height: 36px;
   }
 }
 
@@ -738,7 +756,6 @@ html:has(.home) body {
   .field-word,
   .field-cta,
   .field-command,
-  .field-strip-track,
   .field-cta::before {
     animation: none !important;
   }
@@ -815,6 +832,8 @@ html:has(.home) body {
 }
 
 /* ---------- Quick look ---------- */
+/* A 56px header and footer around a stage that takes the component's own
+   height (QuickLook.jsx sizes it; the panel never outgrows the viewport). */
 .quick {
   position: fixed;
   inset: 0;
@@ -822,18 +841,18 @@ html:has(.home) body {
   display: grid;
   place-items: center;
   padding: 24px;
-  background: rgb(0 0 0 / 0.55);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: rgb(0 0 0 / 0.62);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   animation: home-fade 180ms var(--ease-out);
 }
 .quick-panel {
   display: flex;
-  width: min(1080px, 100%);
+  max-width: 100%;
   max-height: calc(100svh - 48px);
   flex-direction: column;
   overflow: hidden;
-  border-radius: 20px;
+  border-radius: 16px;
   border: 1px solid var(--line-strong);
   background: var(--panel);
   color: var(--ink);
@@ -841,9 +860,10 @@ html:has(.home) body {
     0 1px 0 rgb(255 255 255 / 0.04) inset,
     0 40px 120px -30px rgb(0 0 0 / 0.7);
   animation: quick-in 260ms var(--ease-expo);
+  transition: width 240ms var(--ease-out);
 }
-.quick-panel-phone {
-  width: min(560px, 100%);
+.quick-panel:focus {
+  outline: none;
 }
 @keyframes quick-in {
   from {
@@ -854,40 +874,43 @@ html:has(.home) body {
 .quick-head,
 .quick-foot {
   display: flex;
+  flex: none;
+  min-height: 56px;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 16px 20px;
 }
 .quick-head {
+  padding: 0 12px 0 20px;
   border-bottom: 1px solid var(--line);
 }
 .quick-foot {
-  flex-wrap: wrap;
+  padding: 8px 12px 8px 20px;
   border-top: 1px solid var(--line);
 }
 .quick-heading {
   display: flex;
   min-width: 0;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 .quick-title {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 17px;
+  font-size: 16px;
+  line-height: 24px;
   font-weight: 600;
   letter-spacing: -0.01em;
 }
 .quick-tag {
   flex: none;
-  padding: 2px 8px;
+  padding: 1px 7px;
   border-radius: 999px;
   border: 1px solid transparent;
   font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  line-height: 16px;
+  font-weight: 500;
 }
 .quick-tag-pro {
   color: var(--accent);
@@ -897,53 +920,115 @@ html:has(.home) body {
 .quick-tag-swift {
   color: var(--ink-2);
   border-color: var(--line-strong);
-  background: var(--paper-2);
 }
-.quick-close {
+.quick-tools {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+}
+.quick-tools-sep {
+  width: 1px;
+  height: 18px;
+  margin: 0 4px;
+  background: var(--line);
+}
+/* Same as the site header's icon buttons (GitHub, theme). */
+.quick-icon {
   display: inline-flex;
   width: 32px;
   height: 32px;
-  flex: none;
   align-items: center;
   justify-content: center;
-  border-radius: 8px;
+  border-radius: 6px;
+  border: 1px solid var(--line-strong);
+  background: var(--panel);
   color: var(--ink-2);
   transition:
     background 160ms,
     color 160ms;
 }
-.quick-close svg {
-  width: 16px;
-  height: 16px;
+.quick-icon svg {
+  width: 15px;
+  height: 15px;
 }
-.quick-close:hover {
+.quick-icon:hover {
   background: var(--paper-2);
   color: var(--ink);
 }
-.quick-close:focus-visible,
+.quick-icon:focus-visible,
 .quick-button:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
+/* The stage is a well: one step down from the panel, with a hairline inset
+   shadow so it reads as recessed in light mode. */
 .quick-stage {
   position: relative;
-  min-height: 0;
-  flex: 1;
+  flex: none;
   overflow: hidden;
   background: var(--paper-2);
+  box-shadow:
+    inset 0 1px 2px rgb(14 14 16 / 0.06),
+    inset 0 0 0 1px rgb(14 14 16 / 0.03);
+  transition: height 240ms var(--ease-out);
 }
-.quick-preview {
-  position: relative;
-  aspect-ratio: 16 / 10;
-  max-height: calc(100svh - 48px - 140px);
-  margin: 0 auto;
+.dark .quick-stage {
+  background: var(--paper);
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.4);
+}
+.quick-live {
+  position: absolute;
+  inset: 0;
   overflow: hidden;
+}
+.quick-live[data-scroll] {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.quick-frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 0;
+  transform-origin: 0 0;
+  opacity: 0;
+  transition: opacity 260ms var(--ease-out);
+}
+.quick-frame[data-ready] {
+  opacity: 1;
+}
+/* The stored screenshot stands in while the live example loads: at the live
+   scale and position, its page ground blended into the well. */
+.quick-poster {
+  position: absolute;
+  left: 50%;
+  max-width: none;
+  translate: -50% 0;
+  mix-blend-mode: multiply;
+  transition: opacity 260ms var(--ease-out);
+  pointer-events: none;
+}
+.dark .quick-poster {
+  mix-blend-mode: lighten;
+}
+.quick-poster[data-hidden] {
+  opacity: 0;
+}
+/* Phone: as tall as the stage allows, at most 70% of the viewport, centred. */
+.quick-panel-phone .quick-stage {
+  display: grid;
+  place-items: center;
+  padding: 24px 0;
 }
 .quick-phone {
   position: relative;
-  width: min(300px, 70vw);
+  height: min(70svh, calc(100svh - 48px - 114px - 48px));
   aspect-ratio: 667 / 1402;
-  margin: 24px auto;
+  filter: drop-shadow(0 18px 24px rgb(15 23 42 / 0.18));
+}
+.dark .quick-phone {
+  filter: drop-shadow(0 22px 30px rgb(0 0 0 / 0.6));
 }
 .quick-phone-screen {
   position: absolute;
@@ -951,7 +1036,10 @@ html:has(.home) body {
   overflow: hidden;
   background: #000;
 }
+.quick-phone-screen img,
 .quick-phone-screen video {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -964,12 +1052,22 @@ html:has(.home) body {
   pointer-events: none;
   user-select: none;
 }
-.quick-desc {
-  flex: 1 1 320px;
+.quick-about {
   min-width: 0;
+  flex: 1;
+}
+.quick-desc {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-size: 13.5px;
-  line-height: 1.5;
+  line-height: 20px;
   color: var(--ink-2);
+}
+.quick-meta {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--ink-3);
 }
 .quick-actions {
   display: flex;
@@ -980,6 +1078,7 @@ html:has(.home) body {
   display: inline-flex;
   height: 36px;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   padding: 0 14px;
   border-radius: 10px;
@@ -987,12 +1086,12 @@ html:has(.home) body {
   background: var(--panel);
   font-size: 13px;
   font-weight: 500;
+  white-space: nowrap;
   color: var(--ink);
   text-decoration: none;
   transition:
     background 160ms,
-    border-color 160ms,
-    transform 160ms;
+    border-color 160ms;
 }
 .quick-button svg {
   width: 15px;
@@ -1024,16 +1123,26 @@ html:has(.home) body {
   .quick-panel {
     max-height: calc(100svh - 24px);
   }
-  .quick-head,
+  .quick-head {
+    padding: 0 10px 0 16px;
+  }
   .quick-foot {
-    padding: 12px 14px;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px;
+  }
+  .quick-about {
+    flex-basis: 100%;
+    padding: 0 4px;
   }
   .quick-actions {
     width: 100%;
   }
   .quick-button {
     flex: 1;
-    justify-content: center;
+  }
+  .quick-phone {
+    height: min(70svh, calc(100svh - 24px - 56px - 124px - 48px));
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1041,5 +1150,11 @@ html:has(.home) body {
   .quick-panel,
   .field-stage .field-tile[data-bump] .field-float {
     animation: none !important;
+  }
+  .quick-panel,
+  .quick-stage,
+  .quick-frame,
+  .quick-poster {
+    transition: none;
   }
 }

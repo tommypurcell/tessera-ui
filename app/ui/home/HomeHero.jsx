@@ -1,12 +1,12 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import { screenBox, screenMask } from '../IosPhone'
 import LivePreview from '../LivePreview'
 import CopyLine from './CopyLine'
-import QuickLook from './QuickLook'
+import QuickLook, { QUICK_LOOK_EVENT } from './QuickLook'
 
 // Homepage hero, "component field": one headline, one button, the install line, and
 // live components and SwiftUI phones drifting around them on three depths. Each tile moves
@@ -32,6 +32,9 @@ const RESUME_MS = 2400
 const TURN_RATE = 6
 // Share of a tile-tile overlap removed per frame; the rest eases out.
 const SEPARATE = 0.45
+
+const quickKey = (tile) => ({ kind: tile.kind === 'ios' ? 'ios' : 'web', slug: tile.slug, category: tile.category })
+const openQuickLook = (tile) => window.dispatchEvent(new CustomEvent(QUICK_LOOK_EVENT, { detail: quickKey(tile) }))
 
 function Arrow() {
   return (
@@ -89,7 +92,7 @@ function HeroPhone({ tile }) {
   )
 }
 
-function Tile({ tile, index, style, grab = false }) {
+function Tile({ tile, index, style, grab = false, opener = false }) {
   const phone = tile.kind === 'ios'
   return (
     <div className="field-tile" data-depth={tile.depth} data-tile data-slug={tile.slug} style={style}>
@@ -113,6 +116,14 @@ function Tile({ tile, index, style, grab = false }) {
               />
             )}
             {grab && <div className="field-grab" aria-hidden="true" />}
+            {opener && (
+              <button
+                type="button"
+                className="field-open"
+                onClick={() => openQuickLook(tile)}
+                aria-label={`Quick look: ${tile.title}`}
+              />
+            )}
           </div>
           <p className="field-tile-label" aria-hidden="true">
             {phone ? `SwiftUI · ${tile.title}` : tile.title}
@@ -130,7 +141,7 @@ export function ScrollToast({ total, heroSelector = '#home-hero' }) {
   useEffect(() => {
     let stored = false
     try {
-      stored = sessionStorage.getItem('tessera-toast-dismissed') === '1'
+      stored = localStorage.getItem('tessera-toast-dismissed') === '1'
     } catch {
       // Storage blocked: show the toast; dismissal lasts for this page only.
     }
@@ -169,7 +180,7 @@ export function ScrollToast({ total, heroSelector = '#home-hero' }) {
   const dismiss = () => {
     setDismissed(true)
     try {
-      sessionStorage.setItem('tessera-toast-dismissed', '1')
+      localStorage.setItem('tessera-toast-dismissed', '1')
     } catch {
       // Storage blocked: the toast stays hidden until the page reloads.
     }
@@ -212,18 +223,26 @@ export function ScrollToast({ total, heroSelector = '#home-hero' }) {
   )
 }
 
-export default function HomeHero({ total, tiles, stripTiles }) {
+export default function HomeHero({ total, tiles, stripTiles, quickItems }) {
   const sectionReference = useRef(null)
   const layerReferences = useRef([])
   const [mode, setMode] = useState(null)
-  // Quick look: the tile open in the modal (null when closed). The bounce
-  // loop reads the ref so it can hold still while the modal is up.
-  const [quick, setQuick] = useState(null)
-  const quickReference = useRef(null)
-  quickReference.current = quick
-  const openQuick = (slug) => setQuick([...tiles, ...stripTiles].find((tile) => tile.slug === slug) ?? null)
+  // Quick look: the bounce loop reads this ref so it holds still while the
+  // modal is up. Tiles open it with the page-wide event (see QuickLook.jsx).
+  const quickReference = useRef(false)
+  const onQuickChange = useCallback((open) => {
+    quickReference.current = open
+  }, [])
+  const openQuick = (slug) => {
+    const tile = tiles.find((entry) => entry.slug === slug)
+    if (tile) {
+      openQuickLook(tile)
+    }
+  }
   const openQuickReference = useRef(openQuick)
   openQuickReference.current = openQuick
+  // Prev / next order: the tiles as shown (desktop field or phone strip).
+  const quickOrder = useMemo(() => (mode === 'strip' ? stripTiles : tiles).map(quickKey), [mode, tiles, stripTiles])
 
   useEffect(() => {
     const query = matchMedia('(min-width: 1024px)')
@@ -632,7 +651,10 @@ export default function HomeHero({ total, tiles, stripTiles }) {
                         style={{
                           left: `${tile.x}%`,
                           top: `${tile.y}%`,
-                          width: `clamp(${Math.round(tile.w * 0.74)}px, ${(tile.w / 14.4).toFixed(2)}vw, ${Math.round(tile.w * 1.14)}px)`,
+                          // Full size at 1440, shrinking faster than the
+                          // viewport below it (60% at 1024), so the larger
+                          // tiles still clear the copy on a small laptop.
+                          width: `clamp(${Math.round(tile.w * 0.6)}px, calc(${(tile.w / 1040).toFixed(4)} * (100vw - 400px)), ${Math.round(tile.w * 1.14)}px)`,
                         }}
                       />
                     ),
@@ -678,13 +700,14 @@ export default function HomeHero({ total, tiles, stripTiles }) {
                 key={tile.slug}
                 tile={{ ...tile, depth: 2 }}
                 index={index}
+                opener
                 style={{ width: `${tile.w}px` }}
               />
             ))}
           </div>
         )}
       </div>
-      <QuickLook tile={quick} onClose={() => setQuick(null)} />
+      <QuickLook items={quickItems} order={quickOrder} onOpenChange={onQuickChange} />
     </section>
   )
 }
