@@ -129,15 +129,18 @@ export const phoneRatio = 1402 / 667
 // area (measured at 380-1200 px). Components not listed are laid out at the
 // card's width (440 px minimum). Demo loops that add rows are measured at
 // their tallest. Taller ones (roles-permissions-matrix,
-// settings-command) crop as cards, so they are not featured.
+// settings-command) crop as cards, so they are not featured. Agent swarm, AI
+// chat thread and data grid are laid out at about a two-column card width
+// instead, so their text renders at half size or more; they run taller than
+// the card and crop with the bottom fade.
 export const previewWidths = {
   'application/date-range-picker': 600,
   'application/metric-trend-grid': 460,
   'application/event-countdown-hero': 560,
   'application/stacked-area-chart': 600,
   'application/candlestick-chart': 640,
-  'application/ai-chat-thread': 900,
-  'application/data-grid': 940,
+  'application/ai-chat-thread': 700,
+  'application/data-grid': 720,
   'application/pricing-calculator': 960,
   'application/api-keys-manager': 660,
   'application/webhook-deliveries': 940,
@@ -148,7 +151,7 @@ export const previewWidths = {
   'application/agent-plan-editor': 700,
   'application/agent-run': 960,
   'application/usage-forecast': 800,
-  'application/agent-swarm': 760,
+  'application/agent-swarm': 700,
   'application/agent-timeline': 540,
   'application/pipeline-flow': 580,
   'application/diff-morph': 660,
@@ -182,28 +185,59 @@ export const newComponents = [
   'application/diff-morph',
 ]
 
-// Small category label on the right of a card's footer. First match wins,
-// tested against the slug and the search terms; otherwise the collection.
+// Small category label on the right of a card's footer, from one scheme:
+// Agents, AI, Billing, Data, Team, Settings, Developer, Marketing, Templates,
+// Blocks, SwiftUI. Featured picks are mapped by hand; anything else is matched
+// on its slug and search terms, then falls back to its collection.
+const featuredLabels = {
+  'application/agent-swarm': 'Agents',
+  'application/agent-timeline': 'Agents',
+  'application/pipeline-flow': 'Data',
+  'application/diff-morph': 'Developer',
+  'application/ai-chat-thread': 'AI',
+  'application/data-grid': 'Data',
+  'application/pricing-calculator': 'Billing',
+  'application/api-keys-manager': 'Developer',
+  'application/webhook-deliveries': 'Developer',
+  'application/billing-overview': 'Billing',
+  'application/security-settings': 'Settings',
+  'application/agent-tasks-board': 'Agents',
+  'application/onboarding-tour': 'Settings',
+  'application/agent-plan-editor': 'Agents',
+  'application/agent-run': 'Agents',
+  'application/usage-forecast': 'Billing',
+  'application/stacked-area-chart': 'Data',
+  'application/comparison-slider': 'Marketing',
+  'application/date-range-picker': 'Data',
+  'application/event-countdown-hero': 'Marketing',
+  'application/plan-billing-card': 'Billing',
+  'application/metric-trend-grid': 'Data',
+  'application/slider-range-histogram': 'Data',
+  'application/billing-toggle': 'Billing',
+  'application/candlestick-chart': 'Data',
+}
 const cardLabels = [
   ['Agents', /\bagent/],
-  ['AI', /\b(ai|llm|assistant)\b/],
-  ['Billing', /billing|pricing|subscription|invoice|payment/],
-  ['Developer', /developer|\bapi\b|webhook|\bcode\b|\bdiff\b/],
-  ['Settings', /security|password|settings/],
-  ['Onboarding', /onboarding|\btour\b/],
-  ['Media', /image|video|media|before after/],
-  ['Data', /chart|\bdata\b|table|grid|metric|kpi|analytics|histogram|pipeline|usage/],
-  ['Inputs', /date|calendar|slider|toggle|input|select|form/],
-  ['Marketing', /event|launch|hero|landing/],
+  ['AI', /\b(ai|llm|assistant|chat|prompt)\b/],
+  ['Billing', /billing|pricing|subscription|invoice|payment|checkout|plan\b/],
+  ['Developer', /developer|\bapi\b|webhook|\bcode\b|\bdiff\b|terminal|log/],
+  ['Team', /\bteam|member|invite|role|permission|user|avatar|people/],
+  ['Settings', /security|password|setting|preference|notification|profile|account|onboarding/],
+  ['Data', /chart|\bdata\b|table|grid|metric|kpi|analytics|histogram|pipeline|usage|stat|list|timeline/],
+  ['Marketing', /event|launch|hero|landing|testimonial|newsletter|media|image|video/],
 ]
 const collectionLabels = {
-  application: 'Product UI',
+  application: 'Blocks',
   marketing: 'Marketing',
-  neobrutalism: 'Neobrutalism',
-  templates: 'Template',
-  'building-blocks': 'Block',
+  neobrutalism: 'Blocks',
+  templates: 'Templates',
+  'building-blocks': 'Blocks',
 }
 export function cardLabel({ category, slug, terms = [] }) {
+  const path = `${category}/${slug}`
+  if (featuredLabels[path]) {
+    return featuredLabels[path]
+  }
   if (category === 'application') {
     const text = [slug.replaceAll('-', ' '), ...terms].join(' ').toLowerCase()
     const match = cardLabels.find(([, pattern]) => pattern.test(text))
@@ -211,7 +245,13 @@ export function cardLabel({ category, slug, terms = [] }) {
       return match[0]
     }
   }
-  return collectionLabels[category] ?? category
+  return collectionLabels[category] ?? 'Blocks'
+}
+
+// Which example a card previews, when the first one is not the best
+// thumbnail (Blog Cards: the text-first gradient card, not a stock photo).
+export const previewVariants = {
+  'marketing/blog-cards': 4,
 }
 
 // Only what a card needs, so client grids don't ship every page's MDX.
@@ -229,8 +269,9 @@ export function toCardData({
   thumbnails,
   pro,
 }) {
-  const first = components[0]
-  const base = `/examples/${category}/${slug}/1`
+  const variant = previewVariants[`${category}/${slug}`] ?? 1
+  const first = components[variant - 1] ?? components[0]
+  const base = `/examples/${category}/${slug}/${components[variant - 1] ? variant : 1}`
   return {
     slug,
     category,
@@ -246,6 +287,8 @@ export function toCardData({
           light: `${base}.html`,
           dark: first.dark ? `${base}-dark.html` : null,
           width: previewWidths[`${category}/${slug}`] ?? null,
+          // Templates are whole pages: previewed at desktop width.
+          page: category === 'templates',
         }
       : null,
     components: components.map(({ title: variantTitle }) => ({ title: variantTitle })),
