@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "platform": "ios",
+  "name": "ios-now-playing-expand",
+  "slug": "now-playing-expand",
+  "title": "Now-playing expand",
+  "description": "A mini player that springs open into a full now-playing screen (artwork, scrubber, transport, volume) and back, with the artwork shrinking on pause. SwiftUI remake of a popular web/X animation post.",
+  "type": "screen",
+  "category": "media",
+  "tier": "free",
+  "tags": [
+    "music",
+    "player",
+    "matchedGeometryEffect",
+    "spring",
+    "media",
+    "remake"
+  ],
+  "useWhen": [
+    "A music or podcast app that needs the mini-player to full-player expansion with shared artwork.",
+    "Learning matchedGeometryEffect: artwork, title and controls fly between two layouts under one Namespace."
+  ],
+  "avoidWhen": [
+    "You need real playback: the times, track and controls are placeholders with no AVPlayer wiring.",
+    "The idle loop (Timer every 2 s: pause, play, collapse, expand) must be removed for real use."
+  ],
+  "accessibility": [
+    "The source has no accessibility labels and no Reduce Motion handling; add both before shipping.",
+    "Give play/pause, skip and the scrubber proper labels and an adjustable action for the scrubber.",
+    "With Reduce Motion on, cross-fade between mini and full player instead of the shared-geometry flight."
+  ],
+  "related": [
+    "liquid-tab-bar",
+    "glass-card"
+  ],
+  "requirements": {
+    "minIOS": "17.0",
+    "minIOSSource": "type-checked with swiftc at this deployment target and built with xcodebuild in the demo app (target 17.0) on 2026-12-24; run on the iOS 26.5 Simulator, not on iOS 17",
+    "projectTarget": "17.0",
+    "xcode": "26",
+    "frameworks": [
+      "SwiftUI"
+    ],
+    "packages": [],
+    "assets": [
+      "Image set \"dance\""
+    ],
+    "apis": [
+      "matchedGeometryEffect",
+      "contentTransition",
+      "symbolEffect",
+      "Timer.publish"
+    ]
+  },
+  "files": [
+    {
+      "path": "swift/AppleMusicPlayer.swift",
+      "role": "component",
+      "language": "swift",
+      "lines": 151
+    }
+  ],
+  "integration": {
+    "kind": "drop-in",
+    "extract": [
+      "AppleMusicPlayer (mini and full layouts)",
+      "the matchedGeometryEffect ids"
+    ],
+    "note": "One file. Needs an image set named \"dance\" (a transparent cut-out used as artwork); the image is not included, add your own with that name. Delete the two Timer publishers and the onReceive idle loop to drive it from real playback state; tap toggles expanded. Track title and artist are made up (\"Paper Lanterns\", \"Juniper & The Tides\") in this copy; the demo app source differs only in those strings."
+  },
+  "preview": {
+    "video": "/ios/now-playing-expand.mp4",
+    "poster": "/ios/now-playing-expand.jpg",
+    "frame": "/ios/frame/iphone.png",
+    "width": 540,
+    "height": 1174,
+    "fps": 30,
+    "durationSeconds": 8.03,
+    "source": "Simulator recording, with this registry copy of the file, (iPhone 17 Pro, iOS 26.5) of the SwiftAnimationsDemo app launched with -demo AppleMusicPlayer; cut to a seamless loop"
+  },
+  "install": {
+    "paste": [
+      "Copy AppleMusicPlayer.swift into your Xcode target.",
+      "Add image sets named dance to your asset catalog (not included; use your own images).",
+      "Show AppleMusicPlayer() full screen; it fills the screen and sets its own background."
+    ],
+    "cli": {
+      "command": "npx tessera-ui add --swift now-playing-expand",
+      "status": "coming"
+    }
+  },
+  "source": {
+    "repo": "SwiftAnimationsDemo",
+    "path": "App/Animations/AppleMusicPlayer.swift",
+    "license": "Owner's own code (license to confirm; recommended MIT like motion-lab)"
+  }
+}

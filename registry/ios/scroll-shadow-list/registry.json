@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "platform": "ios",
+  "name": "ios-scroll-shadow-list",
+  "slug": "scroll-shadow-list",
+  "title": "Scroll shadow list",
+  "description": "A monospace list whose soft top and bottom shadows appear only when there is more to scroll, hidden by covers that scroll with the content. SwiftUI remake of a popular web/X animation post.",
+  "type": "component",
+  "category": "scroll",
+  "tier": "free",
+  "tags": [
+    "scroll",
+    "shadow",
+    "list",
+    "affordance",
+    "remake"
+  ],
+  "useWhen": [
+    "Short scroll areas inside cards or sheets where people need a hint that more content exists.",
+    "Learning the cover-strip trick: shadows behind, covers that move with the content."
+  ],
+  "avoidWhen": [
+    "Full-screen lists: the system bars already signal scroll.",
+    "Busy backgrounds: the covers must match the list background."
+  ],
+  "accessibility": [
+    "The source has no accessibility labels and no Reduce Motion handling; add both before shipping.",
+    "The shadows are decorative; nothing extra is needed for VoiceOver.",
+    "No motion of its own, so Reduce Motion needs no change."
+  ],
+  "related": [
+    "morphing-navbar"
+  ],
+  "requirements": {
+    "minIOS": "17.0",
+    "minIOSSource": "type-checked with swiftc at this deployment target and built with xcodebuild in the demo app (target 17.0) on 2026-12-24; run on the iOS 26.5 Simulator, not on iOS 17",
+    "projectTarget": "17.0",
+    "xcode": "26",
+    "frameworks": [
+      "SwiftUI"
+    ],
+    "packages": [],
+    "assets": [],
+    "apis": [
+      "ScrollView",
+      "Canvas",
+      "blur"
+    ]
+  },
+  "files": [
+    {
+      "path": "swift/ScrollIndicators.swift",
+      "role": "component",
+      "language": "swift",
+      "lines": 55
+    }
+  ],
+  "integration": {
+    "kind": "drop-in",
+    "extract": [
+      "the scroller (list + shadows + covers)"
+    ],
+    "note": "One file, no helpers. Match the cover colour to your list background."
+  },
+  "preview": {
+    "video": "/ios/scroll-shadow-list.mp4",
+    "poster": "/ios/scroll-shadow-list.jpg",
+    "frame": "/ios/frame/iphone.png",
+    "width": 540,
+    "height": 1174,
+    "fps": 30,
+    "durationSeconds": 9.5,
+    "source": "Simulator recording (iPhone 17 Pro, iOS 26.5) of the SwiftAnimationsDemo app launched with -demo ScrollIndicators, scrolled down and back by a UI test (no touch indicator); cut to a seamless loop"
+  },
+  "install": {
+    "paste": [
+      "Copy ScrollIndicators.swift into your Xcode target.",
+      "Show ScrollIndicators() full screen; it fills the screen and sets its own background."
+    ],
+    "cli": {
+      "command": "npx tessera-ui add --swift scroll-shadow-list",
+      "status": "coming"
+    }
+  },
+  "source": {
+    "repo": "SwiftAnimationsDemo",
+    "path": "App/Animations/ScrollIndicators.swift",
+    "license": "Owner's own code (license to confirm; recommended MIT like motion-lab)"
+  }
+}

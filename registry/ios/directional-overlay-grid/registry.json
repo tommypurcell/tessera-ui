@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "platform": "ios",
+  "name": "ios-directional-overlay-grid",
+  "slug": "directional-overlay-grid",
+  "title": "Directional overlay grid",
+  "description": "A photo grid where a dark caption overlay slides in from the edge your finger enters and leaves through the edge it exits. SwiftUI remake of a popular web/X animation post.",
+  "type": "component",
+  "category": "galleries",
+  "tier": "free",
+  "tags": [
+    "grid",
+    "overlay",
+    "direction",
+    "drag",
+    "photos",
+    "remake"
+  ],
+  "useWhen": [
+    "A gallery where dragging across tiles should preview captions with a sense of direction.",
+    "Learning edge detection: the nearest edge of each tile decides where the overlay comes from."
+  ],
+  "avoidWhen": [
+    "Tap-only galleries: on a phone the effect needs a drag across tiles to read.",
+    "The autoplay pointer path (a Task) runs until you remove it."
+  ],
+  "accessibility": [
+    "The source has no accessibility labels and no Reduce Motion handling; add both before shipping.",
+    "Expose each tile's caption as its accessibility label so VoiceOver users get the text without dragging.",
+    "Fade the overlay instead of sliding it when Reduce Motion is on."
+  ],
+  "related": [
+    "magnetic-bento"
+  ],
+  "requirements": {
+    "minIOS": "17.0",
+    "minIOSSource": "type-checked with swiftc at this deployment target and built with xcodebuild in the demo app (target 17.0) on 2026-12-24; run on the iOS 26.5 Simulator, not on iOS 17",
+    "projectTarget": "17.0",
+    "xcode": "26",
+    "frameworks": [
+      "SwiftUI"
+    ],
+    "packages": [],
+    "assets": [
+      "Image set \"photo_autumn\"",
+      "Image set \"photo_bridge\"",
+      "Image set \"photo_city\"",
+      "Image set \"photo_desert\"",
+      "Image set \"photo_fog\"",
+      "Image set \"photo_forest\"",
+      "Image set \"photo_lighthouse\"",
+      "Image set \"photo_moss\"",
+      "Image set \"photo_mountain\"",
+      "Image set \"photo_ocean\"",
+      "Image set \"photo_strawberry\""
+    ],
+    "apis": [
+      "DragGesture",
+      "Task",
+      "GeometryReader"
+    ]
+  },
+  "files": [
+    {
+      "path": "swift/DirectionalHover.swift",
+      "role": "component",
+      "language": "swift",
+      "lines": 118
+    }
+  ],
+  "integration": {
+    "kind": "drop-in",
+    "extract": [
+      "DirectionalHover",
+      "the nearest-edge helper"
+    ],
+    "note": "One file. Needs 11 photo image sets (photo_autumn ... photo_strawberry) in your asset catalog; images are not included. The source draws a fake cursorarrow pointer for its autoplay; the recording hides it. Remove the pointer and the autoplay Task for real use."
+  },
+  "preview": {
+    "video": "/ios/directional-overlay-grid.mp4",
+    "poster": "/ios/directional-overlay-grid.jpg",
+    "frame": "/ios/frame/iphone.png",
+    "width": 540,
+    "height": 1174,
+    "fps": 30,
+    "durationSeconds": 13.0,
+    "source": "Simulator recording (iPhone 17 Pro, iOS 26.5) of the SwiftAnimationsDemo app launched with -demo DirectionalHover, its fake cursor arrow hidden; cut to a seamless loop"
+  },
+  "install": {
+    "paste": [
+      "Copy DirectionalHover.swift into your Xcode target.",
+      "Add image sets named photo_autumn, photo_bridge, photo_city, photo_desert, photo_fog, photo_forest, photo_lighthouse, photo_moss, photo_mountain, photo_ocean, photo_strawberry to your asset catalog (not included; use your own images).",
+      "Show DirectionalHover() full screen; it fills the screen and sets its own background."
+    ],
+    "cli": {
+      "command": "npx tessera-ui add --swift directional-overlay-grid",
+      "status": "coming"
+    }
+  },
+  "source": {
+    "repo": "SwiftAnimationsDemo",
+    "path": "App/Animations/DirectionalHover.swift",
+    "license": "Owner's own code (license to confirm; recommended MIT like motion-lab)"
+  }
+}

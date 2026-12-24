@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "platform": "ios",
+  "name": "ios-fading-side-panels",
+  "slug": "fading-side-panels",
+  "title": "Fading side panels",
+  "description": "A docs window whose side panels fade out instead of popping as it narrows, then return as it widens; drag its edge handle to resize. SwiftUI remake of a popular web/X animation post.",
+  "type": "component",
+  "category": "layout",
+  "tier": "free",
+  "tags": [
+    "layout",
+    "responsive",
+    "panels",
+    "transition",
+    "resize",
+    "remake"
+  ],
+  "useWhen": [
+    "Adaptive layouts (iPad split views, resizable windows) where columns should fade rather than jump.",
+    "Learning width thresholds per panel with opacity transitions."
+  ],
+  "avoidWhen": [
+    "Fixed-width iPhone screens: there is no window resizing there, so the effect only shows in a resizable container.",
+    "The autoplay width loop (a Task) must be removed for real use."
+  ],
+  "accessibility": [
+    "The source has no accessibility labels and no Reduce Motion handling; add both before shipping.",
+    "Hidden panels should also leave the accessibility tree, not just go transparent.",
+    "Switch panels instantly when Reduce Motion is on."
+  ],
+  "related": [
+    "morphing-navbar"
+  ],
+  "requirements": {
+    "minIOS": "17.0",
+    "minIOSSource": "type-checked with swiftc at this deployment target and built with xcodebuild in the demo app (target 17.0) on 2026-12-24; run on the iOS 26.5 Simulator, not on iOS 17",
+    "projectTarget": "17.0",
+    "xcode": "26",
+    "frameworks": [
+      "SwiftUI"
+    ],
+    "packages": [],
+    "assets": [
+      "Image set \"photo_desert\""
+    ],
+    "apis": [
+      "Task",
+      "DragGesture",
+      "opacity transitions"
+    ]
+  },
+  "files": [
+    {
+      "path": "swift/HiddenPanels.swift",
+      "role": "component",
+      "language": "swift",
+      "lines": 123
+    }
+  ],
+  "integration": {
+    "kind": "drop-in",
+    "extract": [
+      "DocsWindow"
+    ],
+    "note": "One file. Needs an image set named photo_desert for the backdrop (not included). DocsWindow(width:) is the reusable part. The docs window text is neutral placeholder copy (\"Northwind\") in this copy; the demo app source differs only in those strings."
+  },
+  "preview": {
+    "video": "/ios/fading-side-panels.mp4",
+    "poster": "/ios/fading-side-panels.jpg",
+    "frame": "/ios/frame/iphone.png",
+    "width": 540,
+    "height": 1174,
+    "fps": 30,
+    "durationSeconds": 9.47,
+    "source": "Simulator recording, with this registry copy of the file, (iPhone 17 Pro, iOS 26.5) of the SwiftAnimationsDemo app launched with -demo HiddenPanels; cut to a seamless loop"
+  },
+  "install": {
+    "paste": [
+      "Copy HiddenPanels.swift into your Xcode target.",
+      "Add image sets named photo_desert to your asset catalog (not included; use your own images).",
+      "Show HiddenPanels() full screen; it fills the screen and sets its own background."
+    ],
+    "cli": {
+      "command": "npx tessera-ui add --swift fading-side-panels",
+      "status": "coming"
+    }
+  },
+  "source": {
+    "repo": "SwiftAnimationsDemo",
+    "path": "App/Animations/HiddenPanels.swift",
+    "license": "Owner's own code (license to confirm; recommended MIT like motion-lab)"
+  }
+}
