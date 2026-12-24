@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "name": "application-response-feedback",
+  "title": "Response Feedback",
+  "description": "Compact feedback bar under an AI answer: thumbs up marks it helpful, thumbs down slides open reason chips and an optional note, and submitting collapses to a thank-you line with undo.",
+  "category": "application/feedback",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "ai",
+    "feedback",
+    "thumbs",
+    "rating",
+    "llm"
+  ],
+  "useWhen": [
+    "Collecting quick quality signals on AI answers without interrupting reading.",
+    "You want structured reasons for bad answers (inaccurate, too long, off topic, unsafe) plus optional free text.",
+    "Users should be able to take feedback back right after sending it."
+  ],
+  "avoidWhen": [
+    "You want a star rating or a score; use `application-rating` or `application-likert-scale`.",
+    "You are asking for an app store review; use `application-rate-us-prompt`.",
+    "Feedback belongs to every message in a thread; use the inline action row in `application-ai-chat-thread`."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "Reason chips wrap onto extra lines on narrow screens; the note field shrinks while the Submit button keeps its width.",
+  "accessibility": [
+    "Thumbs and reason chips are toggle buttons with aria-pressed; the reason group is labelled by \"What went wrong?\".",
+    "The collapsed reason panel is inert, so its chips and input cannot be tabbed to while hidden.",
+    "Marked helpful and Thanks for the feedback are announced in a polite live region, and focus moves to Undo after submitting."
+  ],
+  "compatibleWith": [
+    "application-ai-chat-thread",
+    "application-ai-composer",
+    "application-toast-action-undo"
+  ],
+  "variants": [
+    {
+      "id": "response-feedback-1",
+      "title": "Answer feedback",
+      "description": "Answer card with a feedback bar; thumbs down opens Inaccurate, Too long, Off topic and Unsafe chips with a note field and Submit.",
+      "source": {
+        "html": "../../../../public/examples/application/response-feedback/1.html",
+        "tsx": "tsx/ResponseFeedbackVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "idle",
+        "helpful",
+        "reasons-open",
+        "submitted"
+      ],
+      "accessibility": [
+        "Submitting collapses the bar to a thank-you line; Undo restores the reasons with the previous choices kept."
+      ]
+    },
+    {
+      "id": "response-feedback-1-dark",
+      "title": "Answer feedback (Dark)",
+      "description": "Answer feedback tuned for dark surfaces: gray-900 card on a gray-950 page, blue-500 accent and status tints re-balanced for contrast.",
+      "source": {
+        "html": "../../../../public/examples/application/response-feedback/1-dark.html",
+        "tsx": "tsx/ResponseFeedbackVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "idle",
+        "helpful",
+        "reasons-open",
+        "submitted"
+      ],
+      "accessibility": [
+        "Text, borders and status badges are re-tuned for WCAG AA contrast on the dark surface rather than inverted."
+      ]
+    }
+  ]
+}

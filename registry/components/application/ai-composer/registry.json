@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "name": "application-ai-composer",
+  "title": "AI Composer",
+  "description": "Prompt box for an AI app with an auto-growing textarea, a model picker, toggleable tool chips, a removable attachment, a live token estimate and Enter-to-send.",
+  "category": "application/forms",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "ai",
+    "prompt",
+    "composer",
+    "chat input",
+    "llm",
+    "agent"
+  ],
+  "useWhen": [
+    "Users write prompts to a model and need to pick the model and tools for each message.",
+    "Attached files and enabled tools change what gets sent, so the cost (token estimate) should update as they type.",
+    "Keyboard-first sending matters: Enter sends, Shift+Enter adds a line."
+  ],
+  "avoidWhen": [
+    "The input is a plain comment or reply with no model or tool choice; use `application-comment-composer` instead.",
+    "You need rich formatting (bold, lists, mentions) in the input; use `application-markdown-editor` or a rich text toolbar.",
+    "The user is running a one-shot search rather than a conversation; an `application-expanding-search` field is lighter."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The control row wraps on narrow screens: below 640 px the tool chips collapse to icons, the model chip drops the \"Claude\" prefix and the token count shows just the number, so everything fits one row at 390 px.",
+  "accessibility": [
+    "The model chip is a button with aria-haspopup=\"listbox\" and aria-expanded; the menu is a role=\"listbox\" with aria-selected options, arrow-key navigation and Escape to close.",
+    "Tool chips are toggle buttons whose aria-pressed state is kept in sync; when their text label is hidden on mobile they keep an aria-label.",
+    "The send button is a real disabled button until the textarea has text, and the remove-attachment button is labelled with the file name."
+  ],
+  "compatibleWith": [
+    "application-ai-chat-thread",
+    "application-tool-call-row",
+    "application-response-feedback"
+  ],
+  "variants": [
+    {
+      "id": "ai-composer-1",
+      "title": "Prompt composer",
+      "description": "Composer with a spec.pdf attachment, Claude Opus 5.5 selected, Web and Files tools on and a ~340 token estimate; typing enables send and Enter logs a Sent line.",
+      "source": {
+        "html": "../../../../public/examples/application/ai-composer/1.html",
+        "tsx": "tsx/AiComposerVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "empty",
+        "typing",
+        "model-menu-open",
+        "sent"
+      ],
+      "accessibility": [
+        "Typing, toggling tools, switching model and removing the attachment all update real state; Enter sends and announces a Sent line in a polite live region."
+      ]
+    },
+    {
+      "id": "ai-composer-1-dark",
+      "title": "Prompt composer (Dark)",
+      "description": "Prompt composer tuned for dark surfaces: gray-900 card on a gray-950 page, blue-500 accent and status tints re-balanced for contrast.",
+      "source": {
+        "html": "../../../../public/examples/application/ai-composer/1-dark.html",
+        "tsx": "tsx/AiComposerVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "empty",
+        "typing",
+        "model-menu-open",
+        "sent"
+      ],
+      "accessibility": [
+        "Text, borders and status badges are re-tuned for WCAG AA contrast on the dark surface rather than inverted."
+      ]
+    }
+  ]
+}

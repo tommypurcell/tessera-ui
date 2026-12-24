@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en" class="dark font-sans antialiased" style="background-color: #030712">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-2xl bg-gray-950 p-6">
+    <section id="ai-chat-thread-1" class="rounded-xl border border-gray-800 bg-gray-900 shadow-sm" aria-label="Conversation">
+      <header class="flex items-center justify-between gap-3 border-b border-gray-800 px-4 py-3">
+        <h2 class="truncate text-sm font-medium text-gray-100">Rotating production API keys</h2>
+        <span class="shrink-0 text-xs text-gray-400">Claude Opus 5.5</span>
+      </header>
+
+      <div class="flex flex-col gap-6 px-4 py-5">
+        <div class="flex justify-end">
+          <p class="max-w-[85%] rounded-2xl rounded-br-md bg-gray-800 px-3.5 py-2 text-sm leading-6 text-gray-100">How do I rotate our production API keys without dropping live traffic?</p>
+        </div>
+
+        <article class="flex gap-3" aria-label="Assistant">
+          <span class="flex size-6 shrink-0 items-center justify-center rounded-full border border-gray-800 bg-gray-900 text-gray-300" aria-hidden="true">
+            <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4" /></svg>
+          </span>
+          <div class="flex min-w-0 flex-1 flex-col gap-3">
+            <div>
+              <button type="button" class="js-tool-toggle group -ml-1.5 inline-flex items-center gap-1.5 rounded-md px-1.5 py-1 text-[13px] text-gray-400 hover:bg-gray-800/50 hover:text-gray-300 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none" aria-expanded="false" aria-controls="ai-chat-thread-1-results">
+                <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path stroke-linecap="round" d="m20 20-4.2-4.2" /></svg>
+                <span><span class="font-medium text-gray-300">Searched docs</span> · 3 results</span>
+                <svg class="size-3.5 transition-transform group-aria-expanded:rotate-90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6" /></svg>
+              </button>
+              <ol id="ai-chat-thread-1-results" class="mt-1.5 divide-y divide-gray-800 rounded-lg border border-gray-800 text-[13px]" hidden>
+                <li class="flex items-center justify-between gap-3 px-3 py-2"><span class="truncate text-gray-100">Rotating API keys</span><span class="hidden truncate font-mono text-xs text-gray-400 sm:block">docs/security/api-keys</span></li>
+                <li class="flex items-center justify-between gap-3 px-3 py-2"><span class="truncate text-gray-100">Key expiry and grace periods</span><span class="hidden truncate font-mono text-xs text-gray-400 sm:block">docs/security/key-lifecycle</span></li>
+                <li class="flex items-center justify-between gap-3 px-3 py-2"><span class="truncate text-gray-100">Zero-downtime deploys</span><span class="hidden truncate font-mono text-xs text-gray-400 sm:block">docs/deploy/rolling</span></li>
+              </ol>
+            </div>
+
+            <p class="text-sm leading-6 text-gray-100">
+              Issue a second key first and deploy it next to the old one, so both are valid while traffic moves over
+              <button type="button" class="js-cite ml-0.5 inline-flex size-4 -translate-y-px items-center justify-center rounded bg-gray-800 align-middle text-[10px] font-medium text-gray-400 tabular-nums hover:bg-blue-500/10 hover:text-blue-300 aria-pressed:bg-blue-500 aria-pressed:text-white focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none" data-source="1" aria-pressed="false" aria-label="Citation 1: Rotating API keys">1</button>.
+              Revoked keys keep working for a 24-hour grace period, so a slow deploy will not cause 401s
+              <button type="button" class="js-cite ml-0.5 inline-flex size-4 -translate-y-px items-center justify-center rounded bg-gray-800 align-middle text-[10px] font-medium text-gray-400 tabular-nums hover:bg-blue-500/10 hover:text-blue-300 aria-pressed:bg-blue-500 aria-pressed:text-white focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none" data-source="2" aria-pressed="false" aria-label="Citation 2: Key expiry and grace periods">2</button>.
+            </p>
+
+            <div class="flex flex-wrap gap-1.5">
+              <span class="js-source inline-flex h-6 items-center gap-1.5 rounded-md border border-gray-800 px-2 text-xs text-gray-400 data-[active=true]:border-blue-500/40 data-[active=true]:bg-blue-500/10 data-[active=true]:text-blue-300" data-source="1"><span class="font-medium tabular-nums">1</span>api-keys</span>
+              <span class="js-source inline-flex h-6 items-center gap-1.5 rounded-md border border-gray-800 px-2 text-xs text-gray-400 data-[active=true]:border-blue-500/40 data-[active=true]:bg-blue-500/10 data-[active=true]:text-blue-300" data-source="2"><span class="font-medium tabular-nums">2</span>key-lifecycle</span>
+            </div>
+
+            <div class="js-actions -ml-1.5 flex items-center gap-0.5 text-gray-500">
+              <button type="button" class="js-copy flex size-7 items-center justify-center rounded-md hover:bg-gray-800 hover:text-gray-300 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none" aria-label="Copy response"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /></svg></button>
+              <button type="button" class="js-thumb-up flex size-7 items-center justify-center rounded-md hover:bg-gray-800 hover:text-gray-300 aria-pressed:bg-blue-500/10 aria-pressed:text-blue-400 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none" aria-pressed="false" aria-label="Good response"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linejoin="round" d="M7 10v10H4V10h3Zm0 0 4-7a2 2 0 0 1 2 2v4h5.5a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.3 20H7" /></svg></button>
+              <button type="button" class="js-thumb-down flex size-7 items-center justify-center rounded-md hover:bg-gray-800 hover:text-gray-300 aria-pressed:bg-blue-500/10 aria-pressed:text-blue-400 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none" aria-pressed="false" aria-label="Bad response"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linejoin="round" d="M17 14V4h3v10h-3Zm0 0-4 7a2 2 0 0 1-2-2v-4H5.5a2 2 0 0 1-2-2.3l1.2-7A2 2 0 0 1 6.7 4H17" /></svg></button>
+              <button type="button" class="js-regen flex size-7 items-center justify-center rounded-md hover:bg-gray-800 hover:text-gray-300 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none" aria-label="Regenerate response"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20 12a8 8 0 1 1-2.3-5.7M20 4v4.5h-4.5" /></svg></button>
+              <span class="js-status ml-1.5 text-xs text-gray-400" aria-live="polite"></span>
+            </div>
+          </div>
+        </article>
+
+        <div class="flex justify-end">
+          <p class="max-w-[85%] rounded-2xl rounded-br-md bg-gray-800 px-3.5 py-2 text-sm leading-6 text-gray-100">Can we automate that in CI?</p>
+        </div>
+
+        <article class="js-stream-message flex gap-3" aria-label="Assistant" aria-busy="true">
+          <span class="flex size-6 shrink-0 items-center justify-center rounded-full border border-gray-800 bg-gray-900 text-gray-300" aria-hidden="true">
+            <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4" /></svg>
+          </span>
+          <div class="flex min-w-0 flex-1 flex-col gap-3">
+            <p class="text-sm leading-6 text-gray-100"><span class="js-stream-text">Yes. Add a scheduled workflow that creates the new key with</span><span class="js-cursor ml-0.5 inline-block h-4 w-0.5 translate-y-[3px] animate-pulse bg-gray-100" aria-hidden="true"></span></p>
+            <div class="js-actions -ml-1.5 flex items-center gap-0.5 text-gray-500" hidden>
+              <button type="button" class="js-copy flex size-7 items-center justify-center rounded-md hover:bg-gray-800 hover:text-gray-300 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none" aria-label="Copy response"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /></svg></button>
+              <button type="button" class="js-thumb-up flex size-7 items-center justify-center rounded-md hover:bg-gray-800 hover:text-gray-300 aria-pressed:bg-blue-500/10 aria-pressed:text-blue-400 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none" aria-pressed="false" aria-label="Good response"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linejoin="round" d="M7 10v10H4V10h3Zm0 0 4-7a2 2 0 0 1 2 2v4h5.5a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.3 20H7" /></svg></button>
+              <button type="button" class="js-thumb-down flex size-7 items-center justify-center rounded-md hover:bg-gray-800 hover:text-gray-300 aria-pressed:bg-blue-500/10 aria-pressed:text-blue-400 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none" aria-pressed="false" aria-label="Bad response"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linejoin="round" d="M17 14V4h3v10h-3Zm0 0-4 7a2 2 0 0 1-2-2v-4H5.5a2 2 0 0 1-2-2.3l1.2-7A2 2 0 0 1 6.7 4H17" /></svg></button>
+              <button type="button" class="js-regen flex size-7 items-center justify-center rounded-md hover:bg-gray-800 hover:text-gray-300 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none" aria-label="Regenerate response"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20 12a8 8 0 1 1-2.3-5.7M20 4v4.5h-4.5" /></svg></button>
+              <span class="js-status ml-1.5 text-xs text-gray-400" aria-live="polite"></span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <script>
+      ;(function () {
+        var root = document.getElementById('ai-chat-thread-1')
+        var toggle = root.querySelector('.js-tool-toggle')
+        var results = document.getElementById('ai-chat-thread-1-results')
+        var stream = root.querySelector('.js-stream-message')
+        var streamText = stream.querySelector('.js-stream-text')
+        var cursor = stream.querySelector('.js-cursor')
+        var START = streamText.innerHTML
+        var REST = [' <code class="whitespace-nowrap rounded bg-gray-800 px-1 py-0.5 font-mono text-[13px]">POST /v1/keys</code>,', ' writes', ' it', ' to', ' your', ' secret', ' store,', ' redeploys,', ' then', ' revokes', ' the', ' old', ' key', ' once', ' the', ' 24-hour', ' grace', ' period', ' ends.']
+        var timer
+
+        function setActive(id) {
+          root.querySelectorAll('.js-source').forEach(function (s) {
+            s.dataset.active = String(s.dataset.source === id)
+          })
+          root.querySelectorAll('.js-cite').forEach(function (c) {
+            c.setAttribute('aria-pressed', String(c.dataset.source === id))
+          })
+        }
+        function play() {
+          clearInterval(timer)
+          var i = 0
+          streamText.innerHTML = START
+          cursor.hidden = false
+          stream.setAttribute('aria-busy', 'true')
+          stream.querySelector('.js-actions').hidden = true
+          timer = setInterval(function () {
+            streamText.innerHTML += REST[i++]
+            if (i === REST.length) {
+              clearInterval(timer)
+              cursor.hidden = true
+              stream.setAttribute('aria-busy', 'false')
+              stream.querySelector('.js-actions').hidden = false
+            }
+          }, 2000 / REST.length)
+        }
+
+        toggle.addEventListener('click', function () {
+          var open = toggle.getAttribute('aria-expanded') !== 'true'
+          toggle.setAttribute('aria-expanded', String(open))
+          results.hidden = !open
+        })
+        root.querySelectorAll('.js-cite').forEach(function (c) {
+          c.addEventListener('click', function () {
+            setActive(c.getAttribute('aria-pressed') === 'true' ? null : c.dataset.source)
+          })
+        })
+        root.querySelectorAll('.js-actions').forEach(function (bar) {
+          var up = bar.querySelector('.js-thumb-up')
+          var down = bar.querySelector('.js-thumb-down')
+          var status = bar.querySelector('.js-status')
+          function vote(btn, other) {
+            var on = btn.getAttribute('aria-pressed') !== 'true'
+            btn.setAttribute('aria-pressed', String(on))
+            other.setAttribute('aria-pressed', 'false')
+          }
+          up.addEventListener('click', function () { vote(up, down) })
+          down.addEventListener('click', function () { vote(down, up) })
+          bar.querySelector('.js-copy').addEventListener('click', function () {
+            var text = bar.parentNode.querySelector('p').textContent.replace(/\s+/g, ' ').trim()
+            try { navigator.clipboard.writeText(text) } catch (e) {}
+            status.textContent = 'Copied'
+            setTimeout(function () { status.textContent = '' }, 1500)
+          })
+          bar.querySelector('.js-regen').addEventListener('click', function () {
+            up.setAttribute('aria-pressed', 'false')
+            down.setAttribute('aria-pressed', 'false')
+            if (stream.contains(bar)) return play()
+            status.textContent = 'Regenerated just now'
+            setTimeout(function () { status.textContent = '' }, 1500)
+          })
+        })
+        setTimeout(play, 500)
+      })()
+    </script>
+  </body>
+</html>
