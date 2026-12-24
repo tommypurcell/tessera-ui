@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "name": "application-diff-morph",
+  "title": "Diff Morph",
+  "description": "A code card that morphs a function through five steps: kept lines slide, removed lines turn red and collapse, added lines expand in green and type in, with a file header, a diff count and a dot pager that auto-advances.",
+  "category": "application/developer-tools",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "code",
+    "diff",
+    "animation",
+    "walkthrough",
+    "developer",
+    "changelog"
+  ],
+  "useWhen": [
+    "Teaching a change step by step in docs, a changelog or a landing page, where the order of edits matters.",
+    "Showing an AI agent's edit as a story rather than a static patch.",
+    "A small function (under ~20 lines) whose before and after both fit on screen."
+  ],
+  "avoidWhen": [
+    "Someone has to review or approve the change; use `application-diff` or `application-split-pane-diff`.",
+    "You just need to show finished code with copy and language tabs; use `application-code-editor-block`.",
+    "Only the size of the change matters; use `application-diff-stat-bar`."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The card fits 390 px: every line is under 40 monospace characters at 12 px, the code area scrolls sideways only if you add longer lines, and the prev/next arrows hide on phones (the dots stay).",
+  "accessibility": [
+    "Each step is announced through a polite live caption (\"3/5 Wrap onSave in useAction\"); the dot pager buttons carry the step name and aria-current=\"step\".",
+    "Added and removed lines are marked with + and − characters, not only green and red tints.",
+    "Auto-advance pauses on hover, on keyboard focus, off screen and in background tabs; under Reduce Motion it stops and opens on the last step as a still diff."
+  ],
+  "compatibleWith": [
+    "application-code-editor-block",
+    "application-diff",
+    "application-changelog-entry"
+  ],
+  "integration": {
+    "note": "Auto-advance is built in (it does not need ?autoplay=1). Pass your own `source` lines (mark #keywords#, $strings$ and @names@ by hand) and `steps` as lists of line keys; the component works out what was added and removed between steps."
+  },
+  "variants": [
+    {
+      "id": "diff-morph-1",
+      "title": "Save button refactor",
+      "description": "save-button.tsx grows from a plain button to one that wraps onSave in useAction and shows a pending label, five steps, +4 −2 overall.",
+      "source": {
+        "html": "../../../../public/examples/application/diff-morph/1.html",
+        "tsx": "tsx/DiffMorphVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "step-1",
+        "step-2",
+        "step-3",
+        "step-4",
+        "step-5"
+      ],
+      "accessibility": [
+        "Steps advance every 3 s; clicking a dot or arrow jumps there and restarts the timer."
+      ]
+    },
+    {
+      "id": "diff-morph-1-dark",
+      "title": "Save button refactor (Dark)",
+      "description": "Save button refactor tuned for dark surfaces: gray-900 card on a gray-950 page, blue-500 accent and status tints re-balanced for contrast.",
+      "source": {
+        "html": "../../../../public/examples/application/diff-morph/1-dark.html",
+        "tsx": "tsx/DiffMorphVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "step-1",
+        "step-2",
+        "step-3",
+        "step-4",
+        "step-5"
+      ],
+      "accessibility": [
+        "Text, hairlines, spans and status tints are re-tuned for WCAG AA contrast on the dark surface rather than inverted."
+      ]
+    }
+  ]
+}
