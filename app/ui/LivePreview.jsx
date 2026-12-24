@@ -96,9 +96,29 @@ export default function LivePreview({ example, thumbnails, title, bare = false, 
   const frameReference = useRef(null)
   const [ready, setReady] = useState(false)
   const [cropped, setCropped] = useState(false)
+  // Below-the-fold cards mount their example (and screenshot) only within
+  // 600 px of the viewport. Hero tiles (`bare`) mount at once.
+  const [near, setNear] = useState(bare)
+  useEffect(() => {
+    const box = boxReference.current
+    if (near || !box) {
+      return undefined
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setNear(true)
+          observer.disconnect()
+        }
+      },
+      { rootMargin: '600px 0px' },
+    )
+    observer.observe(box)
+    return () => observer.disconnect()
+  }, [near])
   // A light-only example shows its light page in dark mode too (the
   // screenshot would be the same white block, without the fit).
-  const page = dark === null ? null : dark ? (example.dark ?? example.light) : example.light
+  const page = dark === null || !near ? null : dark ? (example.dark ?? example.light) : example.light
   // The frame's root follows the site theme either way (a mismatched
   // color-scheme paints the frame white); a light page's body stays light.
   const darkPage = Boolean(dark && example.dark)
@@ -333,7 +353,7 @@ export default function LivePreview({ example, thumbnails, title, bare = false, 
       ref={boxReference}
       className={`absolute inset-0 overflow-hidden ${cropped ? '[mask-image:linear-gradient(to_bottom,#000_calc(100%-56px),transparent_calc(100%-4px))]' : ''}`}
     >
-      {thumbnail && (!ready || !src) && (
+      {near && thumbnail && (!ready || !src) && (
         <img
           src={thumbnail}
           alt=""
