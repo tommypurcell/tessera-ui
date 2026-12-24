@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react'
 import { screenBox, screenMask } from '../IosPhone'
 import LivePreview from '../LivePreview'
 import CopyLine from './CopyLine'
+import QuickLook from './QuickLook'
 
 // Homepage hero, "component field": one headline, one button, the install line, and
 // live components and SwiftUI phones drifting around them on three depths. Each tile moves
@@ -29,6 +30,8 @@ const TILE_GAP = 16
 const RESUME_MS = 2400
 // How fast a tile's velocity turns toward its new heading after a bounce (1/s).
 const TURN_RATE = 6
+// Share of a tile-tile overlap removed per frame; the rest eases out.
+const SEPARATE = 0.45
 
 function Arrow() {
   return (
@@ -89,7 +92,7 @@ function HeroPhone({ tile }) {
 function Tile({ tile, index, style, grab = false }) {
   const phone = tile.kind === 'ios'
   return (
-    <div className="field-tile" data-depth={tile.depth} data-tile style={style}>
+    <div className="field-tile" data-depth={tile.depth} data-tile data-slug={tile.slug} style={style}>
       <div className="field-enter" style={{ '--enter': index }}>
         <div
           className="field-float"
@@ -213,6 +216,14 @@ export default function HomeHero({ total, tiles, stripTiles }) {
   const sectionReference = useRef(null)
   const layerReferences = useRef([])
   const [mode, setMode] = useState(null)
+  // Quick look: the tile open in the modal (null when closed). The bounce
+  // loop reads the ref so it can hold still while the modal is up.
+  const [quick, setQuick] = useState(null)
+  const quickReference = useRef(null)
+  quickReference.current = quick
+  const openQuick = (slug) => setQuick([...tiles, ...stripTiles].find((tile) => tile.slug === slug) ?? null)
+  const openQuickReference = useRef(openQuick)
+  openQuickReference.current = openQuick
 
   useEffect(() => {
     const query = matchMedia('(min-width: 1024px)')
@@ -373,12 +384,30 @@ export default function HomeHero({ total, tiles, stripTiles }) {
       body.element.style.translate = `calc(-50% + ${(body.x - body.baseX).toFixed(2)}px) calc(-50% + ${(body.y - body.baseY).toFixed(2)}px)`
     }
 
+    // Impact: squash along the contact axis, at most once per 500 ms per tile.
+    const bumpedAt = new WeakMap()
+    const bump = (body, axis, now) => {
+      if (now - (bumpedAt.get(body) ?? -1000) < 500) {
+        return
+      }
+      bumpedAt.set(body, now)
+      body.element.removeAttribute('data-bump')
+      void body.element.offsetWidth
+      body.element.setAttribute('data-bump', axis)
+    }
+    const onBumpEnd = (event) => {
+      if (/field-bump/.test(event.animationName)) {
+        event.target.closest('[data-tile]')?.removeAttribute('data-bump')
+      }
+    }
+    section.addEventListener('animationend', onBumpEnd)
+
     let frame = 0
     let last = performance.now()
     const step = (now) => {
       const dt = Math.min((now - last) / 1000, 0.05)
       last = now
-      if (!section.hasAttribute('data-offscreen') && !document.hidden) {
+      if (!section.hasAttribute('data-offscreen') && !document.hidden && !quickReference.current) {
         const W = stage.clientWidth
         const H = stage.clientHeight
         if (now - measuredAt > 400) {
@@ -396,16 +425,20 @@ export default function HomeHero({ total, tiles, stripTiles }) {
           }
           if (body.x - hw < EDGE_GAP) {
             body.x = EDGE_GAP + hw
+            if (body.tx < 0) {bump(body, 'x', now)}
             body.tx = Math.abs(body.tx)
           } else if (body.x + hw > W - EDGE_GAP) {
             body.x = W - EDGE_GAP - hw
+            if (body.tx > 0) {bump(body, 'x', now)}
             body.tx = -Math.abs(body.tx)
           }
           if (body.y - hh < EDGE_GAP) {
             body.y = EDGE_GAP + hh
+            if (body.ty < 0) {bump(body, 'y', now)}
             body.ty = Math.abs(body.ty)
           } else if (body.y + hh > H - EDGE_GAP) {
             body.y = H - EDGE_GAP - hh
+            if (body.ty > 0) {bump(body, 'y', now)}
             body.ty = -Math.abs(body.ty)
           }
           if (body.dragging) {
@@ -418,10 +451,16 @@ export default function HomeHero({ total, tiles, stripTiles }) {
             if (overlapX < overlapY) {
               const fromLeft = body.x < (block.left + block.right) / 2
               body.x += fromLeft ? -overlapX : overlapX
+              if (fromLeft ? body.tx > 0 : body.tx < 0) {
+                bump(body, 'x', now)
+              }
               body.tx = fromLeft ? -Math.abs(body.tx) : Math.abs(body.tx)
             } else {
               const fromTop = body.y < (block.top + block.bottom) / 2
               body.y += fromTop ? -overlapY : overlapY
+              if (fromTop ? body.ty > 0 : body.ty < 0) {
+                bump(body, 'y', now)
+              }
               body.ty = fromTop ? -Math.abs(body.ty) : Math.abs(body.ty)
             }
           }
@@ -445,20 +484,37 @@ export default function HomeHero({ total, tiles, stripTiles }) {
             if (aHeld && bHeld) {
               continue
             }
+            // Equal masses: the two tiles swap speed along the contact axis
+            // (a real elastic bounce), and the overlap is taken out over a
+            // few frames instead of in one jump.
             const shareA = aHeld ? 0 : bHeld ? 1 : 0.5
             const shareB = 1 - shareA
             if (overlapX < overlapY) {
               const sign = dx < 0 ? -1 : 1
-              a.x -= sign * overlapX * shareA
-              b.x += sign * overlapX * shareB
-              a.tx = -sign * Math.abs(a.tx)
-              b.tx = sign * Math.abs(b.tx)
+              a.x -= sign * overlapX * shareA * SEPARATE
+              b.x += sign * overlapX * shareB * SEPARATE
+              if ((b.tx - a.tx) * sign >= 0) {
+                continue
+              }
+              const speedA = Math.abs(a.tx)
+              const speedB = Math.abs(b.tx)
+              a.tx = -sign * (aHeld ? speedA : bHeld ? speedA : speedB)
+              b.tx = sign * (bHeld ? speedB : aHeld ? speedB : speedA)
+              if (!aHeld) {bump(a, 'x', now)}
+              if (!bHeld) {bump(b, 'x', now)}
             } else {
               const sign = dy < 0 ? -1 : 1
-              a.y -= sign * overlapY * shareA
-              b.y += sign * overlapY * shareB
-              a.ty = -sign * Math.abs(a.ty)
-              b.ty = sign * Math.abs(b.ty)
+              a.y -= sign * overlapY * shareA * SEPARATE
+              b.y += sign * overlapY * shareB * SEPARATE
+              if ((b.ty - a.ty) * sign >= 0) {
+                continue
+              }
+              const speedA = Math.abs(a.ty)
+              const speedB = Math.abs(b.ty)
+              a.ty = -sign * (aHeld ? speedA : bHeld ? speedA : speedB)
+              b.ty = sign * (bHeld ? speedB : aHeld ? speedB : speedA)
+              if (!aHeld) {bump(a, 'y', now)}
+              if (!bHeld) {bump(b, 'y', now)}
             }
           }
         }
@@ -522,13 +578,12 @@ export default function HomeHero({ total, tiles, stripTiles }) {
         // Capture already gone.
       }
       if (!moved) {
-        body.element.setAttribute('data-interactive', '')
+        openQuickReference.current(body.element.dataset.slug)
       }
     }
     const onLeaveTile = (event) => {
       const body = bodyFor(event.target)
       if (body && event.target === body.element) {
-        body.element.removeAttribute('data-interactive')
         body.pauseUntil = performance.now() + RESUME_MS
       }
     }
@@ -544,6 +599,7 @@ export default function HomeHero({ total, tiles, stripTiles }) {
     window.addEventListener('resize', onResize)
     return () => {
       cancelAnimationFrame(frame)
+      section.removeEventListener('animationend', onBumpEnd)
       section.removeEventListener('pointerdown', onDown)
       section.removeEventListener('pointermove', onMove)
       section.removeEventListener('pointerup', onUp)
@@ -628,6 +684,7 @@ export default function HomeHero({ total, tiles, stripTiles }) {
           </div>
         )}
       </div>
+      <QuickLook tile={quick} onClose={() => setQuick(null)} />
     </section>
   )
 }

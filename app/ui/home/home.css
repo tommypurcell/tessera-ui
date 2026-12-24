@@ -772,3 +772,274 @@ html:has(.home) body {
     transition-duration: 1ms !important;
   }
 }
+
+/* ---------- Tile impact ---------- */
+/* A tile that hits a wall or another tile squashes along the contact axis
+   and settles, so the bounce reads as contact instead of a direction flip. */
+@keyframes field-bump-x {
+  0% {
+    transform: scale(1, 1);
+  }
+  35% {
+    transform: scale(0.965, 1.02);
+  }
+  70% {
+    transform: scale(1.012, 0.994);
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+@keyframes field-bump-y {
+  0% {
+    transform: scale(1, 1);
+  }
+  35% {
+    transform: scale(1.02, 0.965);
+  }
+  70% {
+    transform: scale(0.994, 1.012);
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+.field-stage .field-tile[data-bump='x'] .field-float {
+  animation: field-bump-x 360ms var(--ease-out);
+}
+.field-stage .field-tile[data-bump='y'] .field-float {
+  animation: field-bump-y 360ms var(--ease-out);
+}
+.field-stage .field-tile[data-bump] .field-card {
+  border-color: var(--line-strong);
+}
+
+/* ---------- Quick look ---------- */
+.quick {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgb(0 0 0 / 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  animation: home-fade 180ms var(--ease-out);
+}
+.quick-panel {
+  display: flex;
+  width: min(1080px, 100%);
+  max-height: calc(100svh - 48px);
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid var(--line-strong);
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.04) inset,
+    0 40px 120px -30px rgb(0 0 0 / 0.7);
+  animation: quick-in 260ms var(--ease-expo);
+}
+.quick-panel-phone {
+  width: min(560px, 100%);
+}
+@keyframes quick-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+}
+.quick-head,
+.quick-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+}
+.quick-head {
+  border-bottom: 1px solid var(--line);
+}
+.quick-foot {
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+}
+.quick-heading {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+}
+.quick-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.quick-tag {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.quick-tag-pro {
+  color: var(--accent);
+  border-color: color-mix(in oklab, var(--accent) 40%, transparent);
+  background: var(--accent-soft);
+}
+.quick-tag-swift {
+  color: var(--ink-2);
+  border-color: var(--line-strong);
+  background: var(--paper-2);
+}
+.quick-close {
+  display: inline-flex;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  color: var(--ink-2);
+  transition:
+    background 160ms,
+    color 160ms;
+}
+.quick-close svg {
+  width: 16px;
+  height: 16px;
+}
+.quick-close:hover {
+  background: var(--paper-2);
+  color: var(--ink);
+}
+.quick-close:focus-visible,
+.quick-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.quick-stage {
+  position: relative;
+  min-height: 0;
+  flex: 1;
+  overflow: hidden;
+  background: var(--paper-2);
+}
+.quick-preview {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  max-height: calc(100svh - 48px - 140px);
+  margin: 0 auto;
+  overflow: hidden;
+}
+.quick-phone {
+  position: relative;
+  width: min(300px, 70vw);
+  aspect-ratio: 667 / 1402;
+  margin: 24px auto;
+}
+.quick-phone-screen {
+  position: absolute;
+  display: block;
+  overflow: hidden;
+  background: #000;
+}
+.quick-phone-screen video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.quick-phone-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+.quick-desc {
+  flex: 1 1 320px;
+  min-width: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.quick-actions {
+  display: flex;
+  flex: none;
+  gap: 8px;
+}
+.quick-button {
+  display: inline-flex;
+  height: 36px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--panel);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+  transition:
+    background 160ms,
+    border-color 160ms,
+    transform 160ms;
+}
+.quick-button svg {
+  width: 15px;
+  height: 15px;
+}
+.quick-button:hover {
+  background: var(--paper-2);
+}
+.quick-button[data-copied] {
+  color: #16a34a;
+  border-color: color-mix(in oklab, #16a34a 45%, transparent);
+}
+.dark .quick-button[data-copied] {
+  color: #4ade80;
+}
+.quick-button-primary {
+  border-color: transparent;
+  background: var(--hero-cta-bg);
+  color: var(--hero-cta-fg);
+}
+.quick-button-primary:hover {
+  background: #6d28d9;
+}
+@media (max-width: 640px) {
+  .quick {
+    padding: 12px;
+    align-items: end;
+  }
+  .quick-panel {
+    max-height: calc(100svh - 24px);
+  }
+  .quick-head,
+  .quick-foot {
+    padding: 12px 14px;
+  }
+  .quick-actions {
+    width: 100%;
+  }
+  .quick-button {
+    flex: 1;
+    justify-content: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .quick,
+  .quick-panel,
+  .field-stage .field-tile[data-bump] .field-float {
+    animation: none !important;
+  }
+}
