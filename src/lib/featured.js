@@ -6,24 +6,30 @@
 // as a small preview and have a dark variant: the cards render the live
 // example, and a light-only page shows up as a white block in dark mode.
 export const featuredComponents = [
-  // Compact, legible pieces first, shown at real size; one phone per row.
+  // Lead with what pops: a colourful phone, live motion, a photo. One phone
+  // per row, the dense dashboards further down.
+  'ios/glass-card',
+  'application/pipeline-flow',
+  'application/comparison-slider',
   'application/agent-timeline',
+  'ios/jelly-button',
   'application/window-range-chart',
   'application/diff-morph',
   'ios/lock-screen',
-  'application/context-window-meter',
-  'application/pipeline-flow',
-  'application/model-picker',
-  'ios/jelly-button',
+  'application/candlestick-chart',
+  'application/agent-swarm',
+  'ios/parallax-carousel',
   'application/usage-forecast',
-  'application/agent-run',
-  'application/undo-toast',
+  'application/context-window-meter',
   'ios/koi',
+  'application/model-picker',
+  'application/agent-run',
+  'ios/thinking-orb',
+  'application/undo-toast',
   // Then the larger Pro pieces (cropped at the bottom of the well).
   'application/response-feedback',
   'application/tool-call-row',
   'application/provider-status-board',
-  'application/agent-swarm',
   'application/data-grid',
   'application/pricing-calculator',
   'application/ai-chat-thread',
@@ -34,21 +40,17 @@ export const featuredComponents = [
   'application/agent-tasks-board',
   'application/onboarding-tour',
   'application/agent-plan-editor',
-  'ios/parallax-carousel',
-  'ios/glass-card',
-  'ios/thinking-orb',
   'ios/dock-magnify',
   // Earlier picks.
   'application/stacked-area-chart',
-  'application/comparison-slider',
   'application/date-range-picker',
   'application/event-countdown-hero',
   'application/plan-billing-card',
   'application/metric-trend-grid',
   'application/slider-range-histogram',
   'application/billing-toggle',
-  'application/candlestick-chart',
 ]
+
 
 // Homepage hero field: live tiles floating around the headline on three
 // depths (0 back, 1 mid, 2 front). x/y are tile centres in % of a 1440 x 836
@@ -138,7 +140,7 @@ export const phoneRatio = 1402 / 667
 export const previewWidths = {
   'application/agent-timeline': 330,
   'application/window-range-chart': 330,
-  'application/diff-morph': 330,
+  'application/diff-morph': 372,
   'application/context-window-meter': 330,
   'application/pipeline-flow': 330,
   'application/model-picker': 330,
@@ -146,7 +148,7 @@ export const previewWidths = {
   'application/agent-run': 330,
   'application/undo-toast': 330,
   'application/response-feedback': 330,
-  'application/tool-call-row': 330,
+  'application/tool-call-row': 420,
   'application/provider-status-board': 388,
   'application/agent-swarm': 388,
   'application/data-grid': 388,
@@ -156,14 +158,14 @@ export const previewWidths = {
   'application/api-keys-manager': 388,
   'application/webhook-deliveries': 388,
   'application/security-settings': 388,
-  'application/agent-tasks-board': 388,
+  'application/agent-tasks-board': 760,
   'application/onboarding-tour': 388,
   'application/agent-plan-editor': 388,
   'application/stacked-area-chart': 388,
   'application/date-range-picker': 388,
   'application/event-countdown-hero': 388,
   'application/candlestick-chart': 388,
-  'application/metric-trend-grid': 330,
+  'application/metric-trend-grid': 480,
 }
 
 // Slugs kept out of the auto-filled collection tabs on the homepage.
