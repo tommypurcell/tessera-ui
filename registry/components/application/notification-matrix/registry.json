@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "name": "application-notification-matrix",
+  "title": "Notification Matrix",
+  "description": "Event by channel notification switches with a Mute all master switch, a digest frequency select, a live preview of the last-touched notification in its channel, and a save bar that tracks unsaved changes.",
+  "category": "application/forms-and-layout",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "application",
+    "notification-matrix",
+    "notifications",
+    "preferences",
+    "settings",
+    "switch",
+    "email",
+    "push"
+  ],
+  "useWhen": [
+    "A settings page lets people choose, per event type, which channels (in-app, email, push, Slack) can reach them.",
+    "People should see what a notification will actually look like in a channel before they commit to it.",
+    "Changes are batched and confirmed with an explicit Save rather than applied on every toggle."
+  ],
+  "avoidWhen": [
+    "There are only one or two global on/off preferences; a plain `toggles` list is lighter.",
+    "You only need a read-only overview of preferences without a preview; use `notification-preferences-grid`.",
+    "You are showing the notifications themselves, not the settings for them; use `notification-center`."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "Two columns (matrix + sticky preview) from lg; below that the preview stacks under the matrix. Channel columns shrink to 40px switch cells and event descriptions truncate, so the matrix fits 390px without horizontal scroll.",
+  "accessibility": [
+    "Every cell is a button with role=\"switch\", aria-checked kept in sync, and an aria-label naming the event and channel (\"Mentions by Push\").",
+    "Mute all is its own labelled switch; muted and locked cells are disabled, and the locked Security email cell is explained in visible text.",
+    "The preview is an aria-live=\"polite\" region and the save confirmation is announced through a role=\"status\" toast."
+  ],
+  "compatibleWith": [
+    "application-settings-nav-list",
+    "application-notification-center",
+    "application-toasts"
+  ],
+  "variants": [
+    {
+      "id": "notification-matrix-1",
+      "title": "Notification matrix with preview",
+      "description": "Six events by four channels, Mute all, a Daily/Weekly/Instant digest select, a channel-specific preview card and a Save bar that appears on change.",
+      "source": {
+        "html": "../../../../public/examples/application/notification-matrix/1.html",
+        "tsx": "tsx/NotificationMatrixVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "default",
+        "dirty",
+        "muted",
+        "saved"
+      ],
+      "accessibility": [
+        "Toggling any switch updates aria-checked, the preview region and the unsaved-change count together from one state object."
+      ]
+    },
+    {
+      "id": "notification-matrix-1-dark",
+      "title": "Notification matrix with preview (Dark)",
+      "description": "Notification Matrix tuned for dark surfaces: gray-950 page, gray-900 cards, blue-500 accent.",
+      "source": {
+        "html": "../../../../public/examples/application/notification-matrix/1-dark.html",
+        "tsx": "tsx/NotificationMatrixVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "default",
+        "dirty",
+        "muted",
+        "saved"
+      ],
+      "accessibility": [
+        "Text, borders and the blue-500 accent are re-tuned for WCAG AA contrast on gray-900 surfaces, not a color inversion."
+      ]
+    }
+  ]
+}

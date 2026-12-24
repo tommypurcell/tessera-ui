@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "name": "application-window-range-chart",
+  "title": "Window Range Chart",
+  "description": "Line and area chart with a brushable 90-day overview: drag the window to pan or its edges to resize (minimum 7 days), and the detail chart, crosshair tooltip and date-range header update live.",
+  "category": "application/charts",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "application",
+    "window-range-chart",
+    "chart",
+    "line chart",
+    "brush",
+    "time range",
+    "svg",
+    "analytics"
+  ],
+  "useWhen": [
+    "A metric has a long history and people need to zoom into an arbitrary window without losing the overall shape.",
+    "Precise values at a point in time matter, so a hover crosshair with a tooltip is needed.",
+    "The selected window should drive a summary (date range, length, average) shown in the header."
+  ],
+  "avoidWhen": [
+    "Preset ranges (7d, 30d, 90d) are enough; a `segmented-control` above a plain chart from `charts` is simpler.",
+    "You need several series compared over the same time; use `stacked-area-chart`.",
+    "The date range is picked from a calendar, not from the data shape; use `date-range-picker`."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "Both SVGs scale to the container width with a fixed height; tick density drops on narrow widths and brush handles keep a 24px touch target at 390px.",
+  "accessibility": [
+    "The brush is a role=\"slider\" group: the window and both handles are focusable, with arrow keys to pan or resize and aria-valuetext giving the date range.",
+    "The header summary (range, length, average) is a polite live region so the selected window is not conveyed by the chart alone.",
+    "The crosshair tooltip shows the exact date and value in text, and the line uses a 2px stroke with sufficient contrast."
+  ],
+  "compatibleWith": [
+    "application-stat-tile",
+    "application-date-range-picker",
+    "application-charts"
+  ],
+  "variants": [
+    {
+      "id": "window-range-chart-1",
+      "title": "Brushable range chart",
+      "description": "90 days of daily active users with a detail line/area chart, hover crosshair tooltip and a draggable, resizable brush over the overview.",
+      "source": {
+        "html": "../../../../public/examples/application/window-range-chart/1.html",
+        "tsx": "tsx/WindowRangeChartVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "default",
+        "panning",
+        "resizing",
+        "hover"
+      ],
+      "accessibility": [
+        "Pointer drags and arrow keys move the same window state, which redraws the detail chart and header together."
+      ]
+    },
+    {
+      "id": "window-range-chart-1-dark",
+      "title": "Brushable range chart (Dark)",
+      "description": "Window Range Chart tuned for dark surfaces: gray-950 page, gray-900 cards, blue-500 accent.",
+      "source": {
+        "html": "../../../../public/examples/application/window-range-chart/1-dark.html",
+        "tsx": "tsx/WindowRangeChartVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "default",
+        "panning",
+        "resizing",
+        "hover"
+      ],
+      "accessibility": [
+        "Text, borders and the blue-500 accent are re-tuned for WCAG AA contrast on gray-900 surfaces, not a color inversion."
+      ]
+    }
+  ]
+}

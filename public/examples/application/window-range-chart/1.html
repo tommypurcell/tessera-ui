@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en" class="font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-4xl bg-white p-6">
+    <div id="range-chart" class="rounded-xl border border-gray-200 bg-white p-4 sm:p-5">
+      <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-1">
+        <div>
+          <h2 class="text-sm font-medium text-gray-900">Daily active users</h2>
+          <p data-summary aria-live="polite" class="mt-0.5 text-[13px] text-gray-500 tabular-nums">Mar 2 – Mar 23 · 21 days · avg 1,263</p>
+        </div>
+        <p class="text-xs text-gray-500">Jan 1 – Mar 31, 2026 · drag the window below</p>
+      </div>
+
+      <div data-detail class="relative mt-4 h-56 touch-none">
+        <svg data-main class="block size-full overflow-visible" role="img" aria-label="Daily active users in the selected window"></svg>
+        <div data-tip hidden class="pointer-events-none absolute top-0 left-0 z-10 rounded-lg border border-gray-200 bg-white px-2 py-1.5 whitespace-nowrap shadow-sm">
+          <p data-tip-date class="text-xs text-gray-500"></p>
+          <p data-tip-val class="text-[13px] font-medium text-gray-900 tabular-nums"></p>
+        </div>
+      </div>
+
+      <div class="mt-3 border-t border-gray-100 pt-3">
+        <svg data-overview class="block h-16 w-full touch-none overflow-visible select-none" aria-label="90-day overview with selectable window"></svg>
+      </div>
+    </div>
+
+    <script>
+      ;(function () {
+        var root = document.getElementById('range-chart')
+        var N = 90, seed = 7, data = []
+        var rand = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647 }
+        for (var i = 0; i < N; i++) {
+          var dow = (4 + i) % 7, weekend = dow === 0 || dow === 6
+          data.push(Math.round(1020 + i * 3.2 + (weekend ? -150 : 40) + (rand() - 0.5) * 140 + (i > 44 ? 260 * Math.exp(-(i - 45) / 9) : 0)))
+        }
+        var day = function (i) { return new Date(2026, 0, 1 + i).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) }
+        var fmt = function (n) { return Math.round(n).toLocaleString('en-US') }
+        var win = { s: 60, e: 81 }, MIN = 7
+        var $ = function (s) { return root.querySelector(s) }, main = $('[data-main]'), ov = $('[data-overview]'), tip = $('[data-tip]')
+        function nice(x) { var p = Math.pow(10, Math.floor(Math.log10(x))), f = x / p; return (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * p }
+        function path(pts) { return pts.map(function (p, k) { return (k ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1) }).join('') }
+        var M = { l: 40, r: 8, t: 8, b: 24 }, geo = {}
+        function drawMain() {
+          var W = main.clientWidth, H = main.clientHeight, slice = data.slice(win.s, win.e + 1)
+          var lo = Math.min.apply(null, slice), hi = Math.max.apply(null, slice), step = nice((hi - lo) / 4 || 1)
+          var y0 = Math.floor((lo - step * 0.25) / step) * step, y1 = Math.ceil((hi + step * 0.25) / step) * step
+          var x = function (i) { return M.l + (i - win.s) / (win.e - win.s) * (W - M.l - M.r) }
+          var y = function (v) { return M.t + (1 - (v - y0) / (y1 - y0)) * (H - M.t - M.b) }
+          geo = { x: x, y: y, W: W }
+          var pts = slice.map(function (v, k) { return [x(win.s + k), y(v)] }), s = ''
+          for (var t = y0; t <= y1 + 1e-9; t += step) s += '<line x1="' + M.l + '" x2="' + (W - M.r) + '" y1="' + y(t) + '" y2="' + y(t) + '" class="stroke-gray-100" /><text x="' + (M.l - 8) + '" y="' + (y(t) + 4) + '" text-anchor="end" class="fill-gray-500 text-[11px] tabular-nums">' + fmt(t) + '</text>'
+          var every = Math.max(1, Math.ceil((win.e - win.s) / Math.max(2, Math.floor((W - M.l) / 72))))
+          for (var d = win.s; d <= win.e; d += every) s += '<text x="' + x(d) + '" y="' + (H - 6) + '" text-anchor="middle" class="fill-gray-500 text-[11px]">' + day(d) + '</text>'
+          s += '<path d="' + path(pts) + 'L' + x(win.e) + ' ' + y(y0) + 'L' + M.l + ' ' + y(y0) + 'Z" class="fill-blue-600/10" />'
+          s += '<path d="' + path(pts) + '" fill="none" class="stroke-blue-600" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />'
+          s += '<g data-cross hidden><line data-cl y1="' + M.t + '" y2="' + (H - M.b) + '" class="stroke-gray-300" stroke-dasharray="3 3" /><circle data-cd r="4" class="fill-blue-600 stroke-white" stroke-width="2" /></g>'
+          s += '<rect data-hit x="' + M.l + '" y="0" width="' + Math.max(0, W - M.l - M.r) + '" height="' + H + '" fill="transparent" class="cursor-crosshair" />'
+          main.innerHTML = s
+        }
+        function drawOverview() {
+          var W = ov.clientWidth, H = ov.clientHeight, lo = Math.min.apply(null, data), hi = Math.max.apply(null, data)
+          var x = function (i) { return i / (N - 1) * W }, y = function (v) { return 6 + (1 - (v - lo) / (hi - lo)) * (H - 12) }
+          var pts = data.map(function (v, i) { return [x(i), y(v)] }), a = x(win.s), b = x(win.e)
+          ov.innerHTML = '<path d="' + path(pts) + 'L' + W + ' ' + H + 'L0 ' + H + 'Z" class="fill-gray-100" /><path d="' + path(pts) + '" fill="none" class="stroke-gray-400" stroke-width="1.5" />' +
+            '<rect width="' + a + '" height="' + H + '" class="fill-white/70" /><rect x="' + b + '" width="' + Math.max(0, W - b) + '" height="' + H + '" class="fill-white/70" />' +
+            '<path d="' + path(pts.slice(win.s, win.e + 1)) + '" fill="none" class="stroke-blue-600" stroke-width="1.5" />' +
+            '<rect data-brush-body tabindex="0" role="slider" aria-label="Selected window" aria-valuemin="0" aria-valuemax="' + (N - 1) + '" aria-valuenow="' + win.s + '" aria-valuetext="' + day(win.s) + ' to ' + day(win.e) + '" x="' + a + '" width="' + (b - a) + '" height="' + H + '" rx="4" class="cursor-grab fill-blue-600/10 stroke-blue-600 outline-none focus-visible:stroke-[2.5] active:cursor-grabbing" stroke-width="1.25" />' +
+            ['l', 'r'].map(function (h) {
+              var cx = h === 'l' ? a : b
+              return '<g data-handle="' + h + '" tabindex="0" role="slider" aria-label="' + (h === 'l' ? 'Window start' : 'Window end') + '" aria-valuemin="0" aria-valuemax="' + (N - 1) + '" aria-valuenow="' + (h === 'l' ? win.s : win.e) + '" aria-valuetext="' + day(h === 'l' ? win.s : win.e) + '" class="cursor-ew-resize outline-none [&:focus-visible>rect:last-child]:stroke-blue-600"><rect x="' + (cx - 12) + '" width="24" height="' + H + '" fill="transparent" /><rect x="' + (cx - 3) + '" y="' + (H / 2 - 10) + '" width="6" height="20" rx="3" class="fill-white stroke-gray-400" stroke-width="1" /></g>'
+            }).join('')
+          geo.ox = W
+        }
+        function render() {
+          drawMain(); drawOverview()
+          var avg = data.slice(win.s, win.e + 1).reduce(function (s, v) { return s + v }, 0) / (win.e - win.s + 1)
+          $('[data-summary]').textContent = day(win.s) + ' – ' + day(win.e) + ' · ' + (win.e - win.s) + ' days · avg ' + fmt(avg)
+        }
+        function setWin(s, e) { win.s = Math.max(0, Math.min(s, N - 1 - MIN)); win.e = Math.min(N - 1, Math.max(e, win.s + MIN)); render() }
+        // Hover crosshair: line sits exactly under the pointer, dot rides the interpolated line.
+        $('[data-detail]').addEventListener('pointermove', function (e) {
+          var r = main.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top
+          var f = win.s + (px - M.l) / (geo.W - M.l - M.r) * (win.e - win.s)
+          if (f < win.s || f > win.e) { tip.hidden = true; main.querySelector('[data-cross]').setAttribute('hidden', ''); return }
+          var i0 = Math.floor(f), i1 = Math.min(i0 + 1, win.e), v = data[i0] + (data[i1] - data[i0]) * (f - i0), near = Math.round(f)
+          var cross = main.querySelector('[data-cross]'); cross.removeAttribute('hidden')
+          main.querySelector('[data-cl]').setAttribute('x1', px); main.querySelector('[data-cl]').setAttribute('x2', px)
+          main.querySelector('[data-cd]').setAttribute('cx', px); main.querySelector('[data-cd]').setAttribute('cy', geo.y(v))
+          $('[data-tip-date]').textContent = new Date(2026, 0, 1 + near).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })
+          $('[data-tip-val]').textContent = fmt(data[near]) + ' users'
+          tip.hidden = false
+          var tw = tip.offsetWidth, flip = px + 14 + tw > r.width
+          tip.style.transform = 'translate(' + (flip ? px - 14 - tw : px + 14) + 'px,' + Math.max(0, py - tip.offsetHeight - 10) + 'px)'
+        })
+        $('[data-detail]').addEventListener('pointerleave', function () { tip.hidden = true; var c = main.querySelector('[data-cross]'); if (c) c.setAttribute('hidden', '') })
+        // Brush: drag body to pan, drag a handle to resize, click outside to recentre.
+        var drag = null
+        ov.addEventListener('pointerdown', function (e) {
+          var h = e.target.closest('[data-handle]'), r = ov.getBoundingClientRect(), d = (e.clientX - r.left) / r.width * (N - 1)
+          if (h) drag = { mode: h.dataset.handle }
+          else if (e.target.matches('[data-brush-body]')) drag = { mode: 'pan' }
+          else { var span = win.e - win.s; setWin(Math.round(d - span / 2), Math.round(d - span / 2) + span); drag = { mode: 'pan' } }
+          drag.x = e.clientX; drag.s = win.s; drag.e = win.e; drag.w = r.width
+          ov.setPointerCapture(e.pointerId); e.preventDefault()
+        })
+        ov.addEventListener('pointermove', function (e) {
+          if (!drag) return
+          var dd = Math.round((e.clientX - drag.x) / drag.w * (N - 1)), span = drag.e - drag.s
+          if (drag.mode === 'pan') { var s = Math.max(0, Math.min(drag.s + dd, N - 1 - span)); win.s = s; win.e = s + span; render() }
+          else if (drag.mode === 'l') setWin(Math.min(drag.s + dd, drag.e - MIN), drag.e)
+          else { win.e = Math.min(N - 1, Math.max(drag.e + dd, drag.s + MIN)); render() }
+        })
+        ov.addEventListener('pointerup', function () { drag = null })
+        ov.addEventListener('keydown', function (e) {
+          var k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!k) return
+          e.preventDefault(); k *= e.shiftKey ? 7 : 1
+          var h = e.target.closest('[data-handle]'), span = win.e - win.s, which = h ? h.dataset.handle : 'pan'
+          if (which === 'pan') { var s = Math.max(0, Math.min(win.s + k, N - 1 - span)); win.s = s; win.e = s + span; render() }
+          else if (which === 'l') setWin(Math.min(win.s + k, win.e - MIN), win.e)
+          else { win.e = Math.min(N - 1, Math.max(win.e + k, win.s + MIN)); render() }
+          ov.querySelector(which === 'pan' ? '[data-brush-body]' : '[data-handle="' + which + '"]').focus()
+        })
+        window.addEventListener('resize', render)
+        render()
+      })()
+    </script>
+  </body>
+</html>
