@@ -50,6 +50,7 @@ export default function LibraryExplorer({ tabs, iosTypeLabels }) {
                 component={component}
                 live={active.live}
                 quickLook
+                tint="brand"
               />
             ),
           )}

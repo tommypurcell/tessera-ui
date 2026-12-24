@@ -56,7 +56,7 @@ export function LibraryCard({
 // A component in a grid. `live` renders its real example (playing its demo
 // loop while on screen); otherwise its screenshot. Either way the whole card
 // links to the component page.
-export default function ComponentCard({ component, live = false, quickLook = false }) {
+export default function ComponentCard({ component, live = false, quickLook = false, tint = null }) {
   const href = `/components/${component.category}/${component.slug}`
   const { light, dark } = component.thumbnails ?? {}
   const tag = component.tag ?? (component.pro ? 'pro' : null)
@@ -72,7 +72,7 @@ export default function ComponentCard({ component, live = false, quickLook = fal
       quickLook={quickLook ? { kind: 'web', slug: component.slug, category: component.category, href } : undefined}
     >
       {live && component.example ? (
-        <LivePreview example={component.example} thumbnails={component.thumbnails} title={component.title} />
+        <LivePreview example={component.example} thumbnails={component.thumbnails} title={component.title} tint={tint} />
       ) : (
         <>
           {light && <img src={light} alt="" loading="lazy" className={`${imageClass} ${dark ? 'dark:hidden' : ''}`} />}

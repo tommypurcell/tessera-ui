@@ -116,6 +116,7 @@ function Tile({ tile, index, style, grab = false, opener = false }) {
                 thumbnails={tile.thumbnails}
                 title={tile.title}
                 bare
+                tint="brand"
               />
             )}
             {grab && <div className="field-grab" aria-hidden="true" />}

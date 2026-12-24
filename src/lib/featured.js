@@ -6,13 +6,14 @@
 // as a small preview and have a dark variant: the cards render the live
 // example, and a light-only page shows up as a white block in dark mode.
 export const featuredComponents = [
-  // Lead with what pops: a colourful phone, live motion, a photo. One phone
-  // per row, the dense dashboards further down.
-  'ios/glass-card',
+  // Lead with what pops: a phone in the brand's violet, live motion, a photo.
+  // One phone per row, in the violet/indigo family so the grid reads as one
+  // palette; the dense dashboards further down.
+  'ios/now-playing-expand',
   'application/pipeline-flow',
   'application/comparison-slider',
   'application/agent-timeline',
-  'ios/jelly-button',
+  'ios/share-fan',
   'application/window-range-chart',
   'application/diff-morph',
   'ios/lock-screen',

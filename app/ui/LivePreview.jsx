@@ -90,7 +90,13 @@ const withAutoplay = (url) => (url ? `${url}?autoplay=1` : url)
 // homepage mosaic only) strips the example's page padding and, when the page
 // is a single card, that card's border, surface, shadow and padding, so the
 // preview card is the only frame. Library grid cards don't pass it.
-export default function LivePreview({ example, thumbnails, title, bare = false, autoplay = true }) {
+// `tint="brand"` (the homepage) remaps Tailwind's blue, sky and indigo scales
+// to violet inside the example, so every preview shares the site's accent.
+// Status colours (green, amber, red) stay as they are.
+const SHADES = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]
+const BRAND_TINT = `:root{${['blue', 'sky', 'indigo'].flatMap((hue) => SHADES.map((shade) => `--color-${hue}-${shade}:var(--color-violet-${shade})`)).join(';')}}`
+
+export default function LivePreview({ example, thumbnails, title, bare = false, autoplay = true, tint = null }) {
   const dark = useIsDark()
   const boxReference = useRef(null)
   const frameReference = useRef(null)
@@ -150,7 +156,7 @@ export default function LivePreview({ example, thumbnails, title, bare = false, 
       if (!doc.getElementById('card-preview-style')) {
         const style = doc.createElement('style')
         style.id = 'card-preview-style'
-        style.textContent = `:root{color-scheme:${dark ? 'dark' : 'normal'}!important}html,body{background:transparent!important;overflow:hidden!important;overscroll-behavior:none}body{min-height:0!important;height:auto!important}${dark && !darkPage ? 'body{color-scheme:light;color:CanvasText}:where(body>:not(script,style,template)){background-color:#fff}' : ''}${bare ? BARE_STYLE : CARD_STYLE}`
+        style.textContent = `${tint === 'brand' ? BRAND_TINT : ''}:root{color-scheme:${dark ? 'dark' : 'normal'}!important}html,body{background:transparent!important;overflow:hidden!important;overscroll-behavior:none}body{min-height:0!important;height:auto!important}${dark && !darkPage ? 'body{color-scheme:light;color:CanvasText}:where(body>:not(script,style,template)){background-color:#fff}' : ''}${bare ? BARE_STYLE : CARD_STYLE}`
         doc.head.append(style)
         if (!bare) {
           // A page whose content is one element with its own surface is a
