@@ -612,8 +612,7 @@ export default function HomeHero({ total, tiles, stripTiles, quickItems }) {
               <div className="field-drift" data-depth={depth}>
                 {tiles.map(
                   (tile, index) =>
-                    tile.depth === depth &&
-                    !(compact && depth === 0) && (
+                    tile.depth === depth && (
                       <Tile
                         key={tile.slug}
                         tile={tile}

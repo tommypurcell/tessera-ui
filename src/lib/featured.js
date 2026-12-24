@@ -60,8 +60,8 @@ export const featuredComponents = [
 // recording inside the iPhone frame. Each component example is laid out at
 // `lw` px; `h` is its content height at that width (card chrome removed),
 // which sets the tile's aspect ratio. `float` is the tile's own bob period in
-// seconds. Keep every tile fully inside the stage and clear of the copy in the
-// middle. Keep the phones to three or fewer: each one is a video.
+// seconds. Keep every tile fully inside the stage; tiles may start behind the
+// copy. Phones play the small card recordings, so five is fine.
 // Tiles must still read as components, not thumbnails: the smallest type in
 // these examples is 11px, so each tile's scale (0.92 * w / lw) stays at 0.86
 // or more, which puts that type at 9px or larger at 1440 even on the back
@@ -112,6 +112,8 @@ export const heroField = [
     h: 280,
     float: 7.1,
   },
+  { ios: 'share-fan', x: 33, y: 54, w: 96, depth: 2, float: 7.4 },
+  { ios: 'now-playing-expand', x: 67, y: 54, w: 96, depth: 2, float: 8.4 },
   { ios: 'thinking-orb', x: 50, y: 86, w: 100, depth: 1, float: 6.9 },
   {
     path: 'application/agent-timeline',
