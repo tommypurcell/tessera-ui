@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "name": "application-security-settings",
+  "title": "Security Settings",
+  "description": "Account security panel with an inline password change and live strength meter, a two-factor switch that opens a 3-step setup (QR, 6-digit code, recovery codes), and revocable active sessions.",
+  "category": "application/forms-and-layout",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tier": "pro",
+  "tags": [
+    "security",
+    "password",
+    "two-factor",
+    "2fa",
+    "sessions",
+    "account settings"
+  ],
+  "useWhen": [
+    "Building the security page of account settings where password, two-factor and sessions live together.",
+    "Two-factor setup should happen inline without sending the user to a separate wizard page.",
+    "Users need to see where they are signed in and sign out of other devices."
+  ],
+  "avoidWhen": [
+    "You only need the two-factor enrollment flow on its own — use `two-factor-setup` instead.",
+    "You only need a strength meter under a sign-up password field — `password-strength` is lighter.",
+    "You only need the device list — `session-devices-list` covers that alone."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "Rows keep their label on the left and action on the right at every width. The QR code and setup key stack vertically below 640 px, recovery codes go from four columns to two, the six code boxes shrink their gap, and session names truncate while the This device tag stays visible.",
+  "accessibility": [
+    "The two-factor control is a role=\"switch\" button with aria-checked kept in sync, and the Change button exposes aria-expanded for the password panel.",
+    "The password strength label is tied to the input with aria-describedby and updates through aria-live; rule checks change text color and are also listed as text.",
+    "Each code box is labelled \"Digit N of 6\", accepts paste of the whole code and moves focus forward on input and back on Backspace.",
+    "Revoke buttons name the device they sign out, and results are announced in a polite live region."
+  ],
+  "compatibleWith": [
+    "application-two-factor-setup",
+    "application-password-strength",
+    "application-session-devices-list",
+    "application-input-otp"
+  ],
+  "variants": [
+    {
+      "id": "security-settings-1",
+      "title": "Security Settings",
+      "description": "Security card with password last changed Sep 14, 2026, two-factor off, and four active sessions including This device.",
+      "source": {
+        "html": "../../../../public/examples/application/security-settings/1.html",
+        "tsx": "tsx/SecuritySettingsVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "default",
+        "password-open",
+        "password-strong",
+        "2fa-scan",
+        "2fa-verify",
+        "2fa-recovery",
+        "2fa-on",
+        "session-revoked"
+      ],
+      "accessibility": [
+        "Typing a new password updates the 4-segment meter and rules; turning on two-factor walks through scan, verify and recovery codes; Revoke removes a session row."
+      ]
+    },
+    {
+      "id": "security-settings-1-dark",
+      "title": "Security Settings (Dark)",
+      "description": "Security Settings on a gray-950 page with a gray-900 card, blue-500 accent and status colors tuned for dark surfaces.",
+      "source": {
+        "html": "../../../../public/examples/application/security-settings/1-dark.html",
+        "tsx": "tsx/SecuritySettingsVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "default",
+        "password-open",
+        "password-strong",
+        "2fa-scan",
+        "2fa-verify",
+        "2fa-recovery",
+        "2fa-on",
+        "session-revoked"
+      ],
+      "accessibility": [
+        "Text, chips and status pills use gray-100/gray-400 text and 10% tinted status fills on gray-900 to keep AA contrast in dark mode."
+      ]
+    }
+  ]
+}

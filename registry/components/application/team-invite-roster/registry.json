@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "name": "application-team-invite-roster",
+  "title": "Team Invite Roster",
+  "description": "Invite bar that turns comma or Enter separated emails into validated chips with a role picker, above a searchable member roster with inline role changes, status, last active and a remove menu.",
+  "category": "application/forms-and-layout",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tier": "pro",
+  "tags": [
+    "team",
+    "invite",
+    "members",
+    "roles",
+    "roster",
+    "settings"
+  ],
+  "useWhen": [
+    "An admin needs to invite several teammates at once and assign them a role in the same step.",
+    "The same screen should show who is already on the team, their status and when they were last active.",
+    "Role changes should save immediately per row instead of going through a separate edit form."
+  ],
+  "avoidWhen": [
+    "You only need to list members without inviting anyone — the simpler `team-members-list` fits better.",
+    "You need bulk selection, sorting and pagination across hundreds of members — use `data-table` instead.",
+    "Inviting is a single email with no role choice — a plain `input-group` with a button is lighter."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The invite input, role select and Send button sit on one row from sm up and stack below 640 px. Roster rows are a grid on desktop and collapse to two-line cards at 390 px (member on the first line, role, status and last active on the second) with no horizontal scroll.",
+  "accessibility": [
+    "Every role select has an aria-label naming the member it controls, and the overflow button exposes aria-haspopup, aria-expanded and a member-specific label.",
+    "Invalid email chips are shown in red and also explained in text below the input (\"1 address isn't valid\"), so color is never the only signal.",
+    "Invites sent, role changes, copies and removals are announced through a polite live region.",
+    "The overflow menu closes on Escape or an outside click, and focus moves into it when it opens."
+  ],
+  "compatibleWith": [
+    "application-team-members-list",
+    "application-roles-permissions-matrix",
+    "application-avatar",
+    "application-security-settings"
+  ],
+  "variants": [
+    {
+      "id": "team-invite-roster-1",
+      "title": "Team Invite Roster",
+      "description": "Team members card with two pending chips (one invalid), Editor as the invite role, six members with mixed Active, Invited and Deactivated status, and a live search field.",
+      "source": {
+        "html": "../../../../public/examples/application/team-invite-roster/1.html",
+        "tsx": "tsx/TeamInviteRosterVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "default",
+        "invalid-chip",
+        "invited",
+        "role-saved",
+        "menu-open",
+        "filtered",
+        "empty-search"
+      ],
+      "accessibility": [
+        "Typing an email and pressing Enter or comma adds a chip; Send adds Invited rows at the top; changing a role shows a Saved flash; Remove deletes the row."
+      ]
+    },
+    {
+      "id": "team-invite-roster-1-dark",
+      "title": "Team Invite Roster (Dark)",
+      "description": "Team Invite Roster on a gray-950 page with a gray-900 card, blue-500 accent and status colors tuned for dark surfaces.",
+      "source": {
+        "html": "../../../../public/examples/application/team-invite-roster/1-dark.html",
+        "tsx": "tsx/TeamInviteRosterVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "default",
+        "invalid-chip",
+        "invited",
+        "role-saved",
+        "menu-open",
+        "filtered",
+        "empty-search"
+      ],
+      "accessibility": [
+        "Text, chips and status pills use gray-100/gray-400 text and 10% tinted status fills on gray-900 to keep AA contrast in dark mode."
+      ]
+    }
+  ]
+}
