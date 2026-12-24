@@ -23,7 +23,7 @@ const PARALLAX = [10, 20, 34]
 const NEAR_RADIUS = 56
 // Bounce speeds in px/s per depth (back layer slowest), plus the gap kept
 // from the stage edges and around the copy block.
-const SPEED = [30, 38, 48]
+const SPEED = [56, 68, 82]
 const EDGE_GAP = 12
 const COPY_GAP = 28
 const TILE_GAP = 16
@@ -32,6 +32,10 @@ const RESUME_MS = 2400
 const TURN_RATE = 6
 // Share of a tile-tile overlap removed per frame; the rest eases out.
 const SEPARATE = 0.45
+// After the copy block turns a tile around, it will not turn it again on the
+// same axis for this long, so a tile wedged between a wall and the copy slides
+// out instead of flipping every frame.
+const FLIP_COOLDOWN = 280
 
 const quickKey = (tile) => ({ kind: tile.kind === 'ios' ? 'ios' : 'web', slug: tile.slug, category: tile.category })
 const openQuickLook = (tile) => window.dispatchEvent(new CustomEvent(QUICK_LOOK_EVENT, { detail: quickKey(tile) }))
@@ -400,7 +404,11 @@ export default function HomeHero({ total, tiles, stripTiles, quickItems }) {
     }
     const held = (body, now) => body.dragging || now < body.pauseUntil
     const apply = (body) => {
-      body.element.style.translate = `calc(-50% + ${(body.x - body.baseX).toFixed(2)}px) calc(-50% + ${(body.y - body.baseY).toFixed(2)}px)`
+      // Snap to half pixels (one device pixel at 2x) so a slow drift steps
+      // evenly instead of shimmering between sub-pixel positions.
+      const dx = Math.round((body.x - body.baseX) * 2) / 2
+      const dy = Math.round((body.y - body.baseY) * 2) / 2
+      body.element.style.translate = `calc(-50% + ${dx}px) calc(-50% + ${dy}px)`
     }
 
     // Impact: squash along the contact axis, at most once per 500 ms per tile.
@@ -442,21 +450,27 @@ export default function HomeHero({ total, tiles, stripTiles, quickItems }) {
             body.x += body.vx * dt
             body.y += body.vy * dt
           }
+          body.wallX = false
+          body.wallY = false
           if (body.x - hw < EDGE_GAP) {
             body.x = EDGE_GAP + hw
+            body.wallX = true
             if (body.tx < 0) {bump(body, 'x', now)}
             body.tx = Math.abs(body.tx)
           } else if (body.x + hw > W - EDGE_GAP) {
             body.x = W - EDGE_GAP - hw
+            body.wallX = true
             if (body.tx > 0) {bump(body, 'x', now)}
             body.tx = -Math.abs(body.tx)
           }
           if (body.y - hh < EDGE_GAP) {
             body.y = EDGE_GAP + hh
+            body.wallY = true
             if (body.ty < 0) {bump(body, 'y', now)}
             body.ty = Math.abs(body.ty)
           } else if (body.y + hh > H - EDGE_GAP) {
             body.y = H - EDGE_GAP - hh
+            body.wallY = true
             if (body.ty > 0) {bump(body, 'y', now)}
             body.ty = -Math.abs(body.ty)
           }
@@ -467,20 +481,32 @@ export default function HomeHero({ total, tiles, stripTiles, quickItems }) {
           const overlapX = Math.min(body.x + hw - block.left, block.right - (body.x - hw))
           const overlapY = Math.min(body.y + hh - block.top, block.bottom - (body.y - hh))
           if (overlapX > 0 && overlapY > 0) {
-            if (overlapX < overlapY) {
+            // Push along the shallower axis, unless a wall already pins the
+            // tile on that axis; then slide it out along the other one.
+            let axis = overlapX < overlapY ? 'x' : 'y'
+            if (axis === 'x' && body.wallX && !body.wallY) {
+              axis = 'y'
+            } else if (axis === 'y' && body.wallY && !body.wallX) {
+              axis = 'x'
+            }
+            body.flipAt = body.flipAt || { x: -1000, y: -1000 }
+            const mayFlip = now - body.flipAt[axis] > FLIP_COOLDOWN
+            if (axis === 'x') {
               const fromLeft = body.x < (block.left + block.right) / 2
               body.x += fromLeft ? -overlapX : overlapX
-              if (fromLeft ? body.tx > 0 : body.tx < 0) {
+              if (mayFlip && (fromLeft ? body.tx > 0 : body.tx < 0)) {
                 bump(body, 'x', now)
+                body.tx = fromLeft ? -Math.abs(body.tx) : Math.abs(body.tx)
+                body.flipAt.x = now
               }
-              body.tx = fromLeft ? -Math.abs(body.tx) : Math.abs(body.tx)
             } else {
               const fromTop = body.y < (block.top + block.bottom) / 2
               body.y += fromTop ? -overlapY : overlapY
-              if (fromTop ? body.ty > 0 : body.ty < 0) {
+              if (mayFlip && (fromTop ? body.ty > 0 : body.ty < 0)) {
                 bump(body, 'y', now)
+                body.ty = fromTop ? -Math.abs(body.ty) : Math.abs(body.ty)
+                body.flipAt.y = now
               }
-              body.ty = fromTop ? -Math.abs(body.ty) : Math.abs(body.ty)
             }
           }
         })
