@@ -7,17 +7,25 @@ import LivePreview from '../LivePreview'
 import CopyLine from './CopyLine'
 
 // Homepage hero, "component field": one headline, one button, the install line, and
-// seven live components floating around them on three depths. Each depth
-// drifts on a long loop and each tile bobs on its own period, so the field
-// reads as alive. The pointer moves the depths apart and the tile nearest
-// it comes forward and takes input. Phones: the copy, then a strip of 3.
+// six live components drifting around them on three depths. Each tile moves
+// in a straight line and reflects off the stage edges and the copy block,
+// screensaver style, so the field reads as alive without covering the words.
+// The pointer moves the depths apart and the tile nearest it comes forward
+// and takes input. Phones: the copy, then a strip of 3.
 const lines = [
-  ['Components', 'your'],
-  ['coding', 'agent', 'knows'],
-  ['when', 'to', 'use.'],
+  ['A', 'UI', 'library', 'made'],
+  ['FOR', 'your', 'agent.'],
 ]
+const HEADLINE = 'A UI library made for your agent.'
 const PARALLAX = [10, 20, 34]
 const NEAR_RADIUS = 56
+// Bounce speeds in px/s per depth (back layer slowest), plus the gap kept
+// from the stage edges and around the copy block.
+const SPEED = [30, 38, 48]
+const EDGE_GAP = 12
+const COPY_GAP = 28
+const TILE_GAP = 16
+const RESUME_MS = 2400
 
 function Arrow() {
   return (
@@ -27,7 +35,7 @@ function Arrow() {
   )
 }
 
-function Tile({ tile, index, style }) {
+function Tile({ tile, index, style, grab = false }) {
   return (
     <div className="field-tile" data-depth={tile.depth} data-tile style={style}>
       <div className="field-enter" style={{ '--enter': index }}>
@@ -42,6 +50,7 @@ function Tile({ tile, index, style }) {
               title={tile.title}
               bare
             />
+            {grab && <div className="field-grab" aria-hidden="true" />}
           </div>
           <p className="field-tile-label" aria-hidden="true">
             {tile.title}
@@ -242,6 +251,224 @@ export default function HomeHero({ total, tiles, stripTiles }) {
     }
   }, [mode])
 
+  // Screensaver bounce: every tile keeps a constant velocity and reflects off
+  // the stage edges, the copy block and the other tiles. Movement is applied
+  // with the CSS `translate` property (no layout per frame). Hovering a tile
+  // holds it; dragging moves it; it starts again RESUME_MS after the last
+  // interaction. A plain click hands the pointer to the live component.
+  useEffect(() => {
+    if (mode !== 'field' || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return undefined
+    }
+    const section = sectionReference.current
+    const stage = section.querySelector('.field-stage')
+    const copy = section.querySelector('.field-copy-box')
+    const elements = [...stage.querySelectorAll('[data-tile]')]
+    let bodies = []
+    const build = () => {
+      bodies = elements.map((element, index) => {
+        const angle = ((index * 137.5 + 20) * Math.PI) / 180
+        const speed = SPEED[Number(element.dataset.depth)] ?? 36
+        const baseX = (parseFloat(element.style.left) / 100) * stage.clientWidth
+        const baseY = (parseFloat(element.style.top) / 100) * stage.clientHeight
+        return {
+          element,
+          baseX,
+          baseY,
+          x: baseX,
+          y: baseY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          pauseUntil: 0,
+          dragging: false,
+        }
+      })
+    }
+    build()
+    const held = (body, now) => body.dragging || now < body.pauseUntil
+    const apply = (body) => {
+      body.element.style.translate = `calc(-50% + ${(body.x - body.baseX).toFixed(2)}px) calc(-50% + ${(body.y - body.baseY).toFixed(2)}px)`
+    }
+
+    let frame = 0
+    let last = performance.now()
+    const step = (now) => {
+      const dt = Math.min((now - last) / 1000, 0.05)
+      last = now
+      if (!section.hasAttribute('data-offscreen') && !document.hidden) {
+        const W = stage.clientWidth
+        const H = stage.clientHeight
+        const stageRect = stage.getBoundingClientRect()
+        const copyRect = copy.getBoundingClientRect()
+        const block = {
+          left: copyRect.left - stageRect.left - COPY_GAP,
+          right: copyRect.right - stageRect.left + COPY_GAP,
+          top: copyRect.top - stageRect.top - COPY_GAP,
+          bottom: copyRect.bottom - stageRect.top + COPY_GAP,
+        }
+        bodies.forEach((body) => {
+          const hw = body.element.offsetWidth / 2
+          const hh = body.element.offsetHeight / 2
+          if (!held(body, now)) {
+            body.x += body.vx * dt
+            body.y += body.vy * dt
+          }
+          if (body.x - hw < EDGE_GAP) {
+            body.x = EDGE_GAP + hw
+            body.vx = Math.abs(body.vx)
+          } else if (body.x + hw > W - EDGE_GAP) {
+            body.x = W - EDGE_GAP - hw
+            body.vx = -Math.abs(body.vx)
+          }
+          if (body.y - hh < EDGE_GAP) {
+            body.y = EDGE_GAP + hh
+            body.vy = Math.abs(body.vy)
+          } else if (body.y + hh > H - EDGE_GAP) {
+            body.y = H - EDGE_GAP - hh
+            body.vy = -Math.abs(body.vy)
+          }
+          if (body.dragging) {
+            return
+          }
+          // Keep clear of the copy: push out along the shallowest axis.
+          const overlapX = Math.min(body.x + hw - block.left, block.right - (body.x - hw))
+          const overlapY = Math.min(body.y + hh - block.top, block.bottom - (body.y - hh))
+          if (overlapX > 0 && overlapY > 0) {
+            if (overlapX < overlapY) {
+              const fromLeft = body.x < (block.left + block.right) / 2
+              body.x += fromLeft ? -overlapX : overlapX
+              body.vx = fromLeft ? -Math.abs(body.vx) : Math.abs(body.vx)
+            } else {
+              const fromTop = body.y < (block.top + block.bottom) / 2
+              body.y += fromTop ? -overlapY : overlapY
+              body.vy = fromTop ? -Math.abs(body.vy) : Math.abs(body.vy)
+            }
+          }
+        })
+        // Tiles bounce off each other; a held tile does not move.
+        for (let i = 0; i < bodies.length; i += 1) {
+          for (let j = i + 1; j < bodies.length; j += 1) {
+            const a = bodies[i]
+            const b = bodies[j]
+            const hw = (a.element.offsetWidth + b.element.offsetWidth) / 2 + TILE_GAP
+            const hh = (a.element.offsetHeight + b.element.offsetHeight) / 2 + TILE_GAP
+            const dx = b.x - a.x
+            const dy = b.y - a.y
+            const overlapX = hw - Math.abs(dx)
+            const overlapY = hh - Math.abs(dy)
+            if (overlapX <= 0 || overlapY <= 0) {
+              continue
+            }
+            const aHeld = held(a, now)
+            const bHeld = held(b, now)
+            if (aHeld && bHeld) {
+              continue
+            }
+            const shareA = aHeld ? 0 : bHeld ? 1 : 0.5
+            const shareB = 1 - shareA
+            if (overlapX < overlapY) {
+              const sign = dx < 0 ? -1 : 1
+              a.x -= sign * overlapX * shareA
+              b.x += sign * overlapX * shareB
+              a.vx = -sign * Math.abs(a.vx)
+              b.vx = sign * Math.abs(b.vx)
+            } else {
+              const sign = dy < 0 ? -1 : 1
+              a.y -= sign * overlapY * shareA
+              b.y += sign * overlapY * shareB
+              a.vy = -sign * Math.abs(a.vy)
+              b.vy = sign * Math.abs(b.vy)
+            }
+          }
+        }
+        bodies.forEach(apply)
+      }
+      frame = requestAnimationFrame(step)
+    }
+    frame = requestAnimationFrame(step)
+
+    // Pointer: hover holds, drag moves, click toggles the live component.
+    const bodyFor = (target) => {
+      const tile = target.closest?.('[data-tile]')
+      return bodies.find((body) => body.element === tile)
+    }
+    let drag = null
+    const onDown = (event) => {
+      const grab = event.target.closest?.('.field-grab')
+      const body = grab && bodyFor(grab)
+      if (!body || event.button !== 0) {
+        return
+      }
+      event.preventDefault()
+      try {
+        grab.setPointerCapture(event.pointerId)
+      } catch {
+        // Synthetic or already-released pointer: drag still works via bubbling.
+      }
+      body.dragging = true
+      body.element.setAttribute('data-dragging', '')
+      drag = { body, grab, id: event.pointerId, x0: event.clientX, y0: event.clientY, sx: body.x, sy: body.y, moved: false }
+    }
+    const onMove = (event) => {
+      const now = performance.now()
+      if (drag && event.pointerId === drag.id) {
+        const dx = event.clientX - drag.x0
+        const dy = event.clientY - drag.y0
+        if (Math.hypot(dx, dy) > 4) {
+          drag.moved = true
+        }
+        drag.body.x = drag.sx + dx
+        drag.body.y = drag.sy + dy
+        return
+      }
+      const body = bodyFor(event.target)
+      if (body) {
+        body.pauseUntil = now + RESUME_MS
+      }
+    }
+    const onUp = (event) => {
+      if (!drag || event.pointerId !== drag.id) {
+        return
+      }
+      const { body, grab, moved } = drag
+      drag = null
+      body.dragging = false
+      body.element.removeAttribute('data-dragging')
+      body.pauseUntil = performance.now() + RESUME_MS
+      try {
+        grab.releasePointerCapture(event.pointerId)
+      } catch {
+        // Capture already gone.
+      }
+      if (!moved) {
+        body.element.setAttribute('data-interactive', '')
+      }
+    }
+    const onLeaveTile = (event) => {
+      const body = bodyFor(event.target)
+      if (body && event.target === body.element) {
+        body.element.removeAttribute('data-interactive')
+        body.pauseUntil = performance.now() + RESUME_MS
+      }
+    }
+    const onResize = () => build()
+    section.addEventListener('pointerdown', onDown)
+    section.addEventListener('pointermove', onMove)
+    section.addEventListener('pointerup', onUp)
+    section.addEventListener('pointercancel', onUp)
+    elements.forEach((element) => element.addEventListener('pointerleave', onLeaveTile))
+    window.addEventListener('resize', onResize)
+    return () => {
+      cancelAnimationFrame(frame)
+      section.removeEventListener('pointerdown', onDown)
+      section.removeEventListener('pointermove', onMove)
+      section.removeEventListener('pointerup', onUp)
+      section.removeEventListener('pointercancel', onUp)
+      elements.forEach((element) => element.removeEventListener('pointerleave', onLeaveTile))
+      window.removeEventListener('resize', onResize)
+    }
+  }, [mode])
+
   let wordIndex = 0
   return (
     <section ref={sectionReference} id="home-hero" className="field" aria-labelledby="field-title">
@@ -261,6 +488,7 @@ export default function HomeHero({ total, tiles, stripTiles }) {
                         key={tile.slug}
                         tile={tile}
                         index={index}
+                        grab
                         style={{
                           left: `${tile.x}%`,
                           top: `${tile.y}%`,
@@ -276,32 +504,30 @@ export default function HomeHero({ total, tiles, stripTiles }) {
       <div className="field-light" aria-hidden="true" />
 
       <div className="field-copy">
-        <h1
-          id="field-title"
-          className="field-title"
-          aria-label="Components your coding agent knows when to use."
-        >
-          {lines.map((words, lineIndex) => (
-            <span key={lineIndex} className="field-line" aria-hidden="true">
-              {words.map((word, index) => (
-                <span key={word}>
-                  <span
-                    className={`field-word ${word === 'when' ? 'field-accent' : ''}`}
-                    style={{ '--word': wordIndex++ }}
-                  >
-                    {word}
+        <div className="field-copy-box">
+          <h1 id="field-title" className="field-title" aria-label={HEADLINE}>
+            {lines.map((words, lineIndex) => (
+              <span key={lineIndex} className="field-line" aria-hidden="true">
+                {words.map((word, index) => (
+                  <span key={word}>
+                    <span
+                      className={`field-word ${word === 'FOR' ? 'field-for' : ''}`}
+                      style={{ '--word': wordIndex++ }}
+                    >
+                      {word}
+                    </span>
+                    {index < words.length - 1 ? ' ' : ''}
                   </span>
-                  {index < words.length - 1 ? ' ' : ''}
-                </span>
-              ))}
-            </span>
-          ))}
-        </h1>
-        <Link href="/components" className="field-cta">
-          Browse {total} components
-          <Arrow />
-        </Link>
-        <CopyLine command="npx tessera-ui@latest init" className="field-command" />
+                ))}
+              </span>
+            ))}
+          </h1>
+          <Link href="/components" className="field-cta">
+            Browse {total} components
+            <Arrow />
+          </Link>
+          <CopyLine command="npx tessera-ui@latest init" className="field-command" />
+        </div>
       </div>
 
       <div className="field-strip" aria-label="Live component previews">

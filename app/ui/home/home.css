@@ -25,21 +25,44 @@
 }
 .copy-line-button {
   display: inline-flex;
-  gap: 0.2em;
-  padding: 6px 2px;
-  color: var(--ink-3);
+  align-items: center;
+  gap: 6px;
+  margin-left: 4px;
+  height: 26px;
+  padding: 0 10px 0 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--panel);
+  font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--ink-2);
   cursor: pointer;
-  transition: color 160ms;
+  transition:
+    color 160ms,
+    border-color 160ms,
+    background 160ms;
+}
+.copy-line-button svg {
+  width: 13px;
+  height: 13px;
 }
 .copy-line-button:hover {
   color: var(--ink);
+  border-color: var(--ink-3);
 }
 .copy-line-button:focus-visible {
-  outline: 2px solid currentColor;
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 .copy-line[data-copied] .copy-line-button {
-  color: var(--accent);
+  color: #16a34a;
+  border-color: color-mix(in oklab, #16a34a 45%, transparent);
+  background: color-mix(in oklab, #16a34a 10%, var(--panel));
+}
+.dark .copy-line[data-copied] .copy-line-button {
+  color: #4ade80;
 }
 
 @keyframes home-rise {
@@ -81,8 +104,10 @@
   --hero-tile-line: rgb(14 14 16 / 0.08);
   --hero-light: rgb(255 255 255 / 1);
   --hero-tint: rgb(37 99 235 / 0.07);
-  --hero-cta-bg: #0e0e10;
+  --hero-cta-bg: #7c3aed;
   --hero-cta-fg: #ffffff;
+  --hero-cta-glow: rgb(124 58 237 / 0.55);
+  --hero-for: #dc2626;
 }
 :root.dark:has(.home) {
   --ground: #0f0f10;
@@ -103,8 +128,10 @@
   --hero-tile-line: rgb(255 255 255 / 0.08);
   --hero-light: rgb(255 255 255 / 0.06);
   --hero-tint: rgb(109 158 255 / 0.09);
-  --hero-cta-bg: #f4f4f5;
-  --hero-cta-fg: #0e0e10;
+  --hero-cta-bg: #7c3aed;
+  --hero-cta-fg: #ffffff;
+  --hero-cta-glow: rgb(167 139 250 / 0.6);
+  --hero-for: #ef4444;
 }
 html:has(.home),
 html:has(.home) body {
@@ -171,14 +198,12 @@ html:has(.home) body {
     transform: translate3d(-20px, -12px, 0);
   }
 }
-.field-drift[data-depth='0'] {
-  animation: field-drift-0 58s ease-in-out infinite;
-}
-.field-drift[data-depth='1'] {
-  animation: field-drift-1 50s ease-in-out infinite;
-}
-.field-drift[data-depth='2'] {
-  animation: field-drift-2 44s ease-in-out infinite;
+/* Desktop tiles are moved by the bounce loop in HomeHero.jsx (screensaver
+   style: drift, hit an edge or the copy, reflect), so the CSS drift and bob
+   stay off there. The phone strip keeps its own motion. */
+.field-stage .field-drift,
+.field-stage .field-float {
+  animation: none;
 }
 
 .field-tile {
@@ -282,6 +307,29 @@ html:has(.home) body {
   transform: scale(1.05);
   pointer-events: auto;
 }
+/* Grab layer over each tile: drag moves the tile, a plain click hands the
+   pointer to the live component underneath until the pointer leaves. */
+.field-grab {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: 16px;
+  cursor: grab;
+  touch-action: none;
+  pointer-events: auto;
+}
+.field-tile {
+  will-change: translate;
+}
+.field-tile[data-dragging] {
+  z-index: 6;
+}
+.field-tile[data-dragging] .field-grab {
+  cursor: grabbing;
+}
+.field-tile[data-interactive] .field-grab {
+  pointer-events: none;
+}
 .field-tile[data-near] .field-card {
   border-color: color-mix(in oklab, var(--accent) 50%, transparent);
   box-shadow:
@@ -334,7 +382,13 @@ html:has(.home) body {
   padding: 56px 20px 0;
   text-align: center;
 }
-.field-copy > * {
+.field-copy-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+.field-copy-box > * {
   pointer-events: auto;
 }
 .field-title {
@@ -363,7 +417,39 @@ html:has(.home) body {
 .field-accent {
   color: var(--accent);
 }
+.field-for {
+  color: var(--hero-for);
+  font-weight: 600;
+}
+/* Purple shadow that breathes under the button: sits low, never over it. */
+@keyframes field-cta-glow {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: translate(-50%, 6%) scale(0.9, 0.7);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translate(-50%, 16%) scale(1.04, 0.85);
+  }
+}
+.field-cta::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: -1;
+  width: 86%;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--hero-cta-glow);
+  filter: blur(20px);
+  animation: field-cta-glow 3.4s ease-in-out infinite;
+  pointer-events: none;
+}
 .field-cta {
+  position: relative;
+  isolation: isolate;
   margin-top: 40px;
   display: inline-flex;
   height: 54px;
@@ -371,19 +457,25 @@ html:has(.home) body {
   gap: 10px;
   padding: 0 26px 0 28px;
   border-radius: 14px;
-  background: var(--hero-cta-bg);
+  background: linear-gradient(180deg, #8b5cf6 0%, var(--hero-cta-bg) 55%, #6d28d9 100%);
   color: var(--hero-cta-fg);
   font-size: 17px;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: -0.01em;
   text-decoration: none;
   box-shadow:
-    0 1px 2px rgb(0 0 0 / 0.12),
-    0 10px 24px -12px rgb(0 0 0 / 0.45);
+    inset 0 1px 0 rgb(255 255 255 / 0.28),
+    inset 0 -1px 0 rgb(0 0 0 / 0.25),
+    0 1px 2px rgb(0 0 0 / 0.3),
+    0 12px 28px -12px rgb(76 29 149 / 0.8);
   transition:
     transform 220ms var(--ease-out),
-    box-shadow 220ms var(--ease-out);
+    box-shadow 220ms var(--ease-out),
+    background 220ms var(--ease-out);
   animation: home-rise 700ms var(--ease-out) 300ms backwards;
+}
+.field-cta:hover {
+  background: linear-gradient(180deg, #a78bfa 0%, #7c3aed 50%, #6d28d9 100%);
 }
 .field-cta svg {
   width: 18px;
@@ -589,7 +681,8 @@ html:has(.home) body {
   .field-word,
   .field-cta,
   .field-command,
-  .field-strip-track {
+  .field-strip-track,
+  .field-cta::before {
     animation: none !important;
   }
   .field-tile,
