@@ -1,3 +1,6 @@
+import fs from 'node:fs'
+import nodePath from 'node:path'
+
 import { collectionTitles, getCollection, getCollectionNames } from './content'
 import {
   featuredComponents,
@@ -9,6 +12,26 @@ import {
   toIosCardData,
 } from './featured'
 import { getIosPieces, iosTypeLabels } from './ios-registry'
+
+// Placeholder copy reads as unfinished on the homepage: a piece whose
+// previewed example (the one its card shows) contains "Lorem" or "ipsum" is
+// left out of the auto-filled collection tabs. It stays in the library.
+const placeholderText = /lorem|ipsum/i
+function hasPlaceholderText(card) {
+  const file = card.example?.light
+  if (!file) {
+    return false
+  }
+  try {
+    return placeholderText.test(fs.readFileSync(nodePath.join(process.cwd(), 'public', file), 'utf8'))
+  } catch {
+    return false
+  }
+}
+
+// Collection tabs show up to three full rows of three.
+const TAB_CARDS = 9
+const fullRows = (cards) => (cards.length > 3 ? cards.slice(0, Math.min(TAB_CARDS, cards.length - (cards.length % 3))) : cards)
 
 // Data for the homepage.
 export function getHomeData() {
@@ -27,12 +50,13 @@ export function getHomeData() {
   for (const piece of iosPieces) {
     byPath.set(`ios/${piece.slug}`, piece)
   }
-  const toCard = (path) => {
-    const item = byPath.get(path)
+  const toCard = (key) => {
+    const item = byPath.get(key)
     if (!item) {
       return null
     }
-    return path.startsWith('ios/') ? { ...toIosCardData(item), label: iosTypeLabels[item.type] } : toCardData(item)
+    // A phone card's category is SwiftUI, which its tag already says.
+    return key.startsWith('ios/') ? toIosCardData(item) : toCardData(item)
   }
   const featured = featuredComponents.map(toCard).filter(Boolean)
   const tabs = [
@@ -55,11 +79,14 @@ export function getHomeData() {
       live: true,
       // Pieces with a dark variant first: a light-only one shows as a white
       // screenshot on a dark card.
-      components: orderForBrowsing(items)
-        .filter((item) => item.thumbnails && !hiddenFromHomepage.test(item.slug))
-        .sort((a, b) => Number(!a.components[0]?.dark) - Number(!b.components[0]?.dark))
-        .slice(0, 9)
-        .map(toCardData),
+      components: fullRows(
+        orderForBrowsing(items)
+          .filter((item) => item.thumbnails && !hiddenFromHomepage.test(item.slug))
+          .map(toCardData)
+          .filter((card) => !hasPlaceholderText(card))
+          .sort((a, b) => Number(!a.example?.dark) - Number(!b.example?.dark))
+          .slice(0, TAB_CARDS * 2),
+      ),
     })),
   ]
   if (iosPieces.length > 0) {
