@@ -122,31 +122,36 @@ export const tileRatio = (layoutWidth, contentHeight) => 0.92 * (contentHeight /
 // Height / width of the iPhone frame (public/ios/frame/iphone.png, 667 x 1402).
 export const phoneRatio = 1402 / 667
 
-// Layout width for components that need more room than a card to look right
-// (the card scales them down). Others are laid out at the card's width.
-// Pro components are app-sized: each width below is the one whose height
-// fills a 16/10 card best (measured at 440-1080 px). Taller ones
-// (roles-permissions-matrix, settings-command) crop as cards, so they are not
-// featured.
+// Layout width for grid card previews. The card drops the example page's own
+// padding and `max-w-*`, lays the component out at this width, and scales it
+// to 88% of the card's width, so each width below is the one where the
+// component's height / width is about 0.55, just under a 16/10 card's inner
+// area (measured at 380-1200 px). Components not listed are laid out at the
+// card's width (440 px minimum). Demo loops that add rows are measured at
+// their tallest. Taller ones (roles-permissions-matrix,
+// settings-command) crop as cards, so they are not featured.
 export const previewWidths = {
   'application/date-range-picker': 600,
-  'application/metric-trend-grid': 680,
-  'application/ai-chat-thread': 800,
-  'application/data-grid': 920,
-  'application/pricing-calculator': 920,
-  'application/api-keys-manager': 760,
-  'application/webhook-deliveries': 920,
-  'application/billing-overview': 740,
-  'application/security-settings': 920,
-  'application/agent-tasks-board': 680,
-  'application/onboarding-tour': 840,
-  'application/agent-plan-editor': 740,
-  'application/agent-run': 900,
+  'application/metric-trend-grid': 460,
+  'application/event-countdown-hero': 560,
+  'application/stacked-area-chart': 600,
+  'application/candlestick-chart': 640,
+  'application/ai-chat-thread': 900,
+  'application/data-grid': 940,
+  'application/pricing-calculator': 960,
+  'application/api-keys-manager': 660,
+  'application/webhook-deliveries': 940,
+  'application/billing-overview': 720,
+  'application/security-settings': 960,
+  'application/agent-tasks-board': 540,
+  'application/onboarding-tour': 860,
+  'application/agent-plan-editor': 700,
+  'application/agent-run': 960,
   'application/usage-forecast': 800,
-  'application/agent-swarm': 680,
-  'application/agent-timeline': 560,
-  'application/pipeline-flow': 560,
-  'application/diff-morph': 460,
+  'application/agent-swarm': 760,
+  'application/agent-timeline': 540,
+  'application/pipeline-flow': 580,
+  'application/diff-morph': 660,
 }
 
 // Slugs kept out of the auto-filled collection tabs on the homepage.
