@@ -27,7 +27,7 @@ const BARE_STYLE =
   'body{padding:0!important;margin:0!important;max-width:none!important}' +
   '[data-bare-root]{border-width:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;max-width:none!important}'
 // Full-page examples (templates, sections) are laid out at desktop width and
-// shown from the top, like a page thumbnail.
+// shown from the top, scaled like any other card preview.
 const PAGE_LAYOUT_WIDTH = 1280
 
 // Bounding box of the page's top-level elements, in frame pixels.
@@ -86,9 +86,12 @@ export default function LivePreview({ example, thumbnails, title, bare = false, 
   const frameReference = useRef(null)
   const [ready, setReady] = useState(false)
   const [cropped, setCropped] = useState(false)
-  // A light-only example would be a white block on a dark card: keep the
-  // screenshot for those in dark mode.
-  const page = dark === null ? null : dark ? example.dark : example.light
+  // A light-only example shows its light page in dark mode too (the
+  // screenshot would be the same white block, without the fit).
+  const page = dark === null ? null : dark ? (example.dark ?? example.light) : example.light
+  // The frame's root follows the site theme either way (a mismatched
+  // color-scheme paints the frame white); a light page's body stays light.
+  const darkPage = Boolean(dark && example.dark)
   const src = autoplay ? withAutoplay(page) : page
   const thumbnail = dark ? (thumbnails?.dark ?? thumbnails?.light) : (thumbnails?.light ?? thumbnails?.dark)
 
@@ -118,7 +121,7 @@ export default function LivePreview({ example, thumbnails, title, bare = false, 
       if (!doc.getElementById('card-preview-style')) {
         const style = doc.createElement('style')
         style.id = 'card-preview-style'
-        style.textContent = `:root{color-scheme:${dark ? 'dark' : 'normal'}!important}html,body{background:transparent!important;overflow:hidden!important;overscroll-behavior:none}body{min-height:0!important;height:auto!important}${bare ? BARE_STYLE : CARD_STYLE}`
+        style.textContent = `:root{color-scheme:${dark ? 'dark' : 'normal'}!important}html,body{background:transparent!important;overflow:hidden!important;overscroll-behavior:none}body{min-height:0!important;height:auto!important}${dark && !darkPage ? 'body{color-scheme:light;color:CanvasText}:where(body>:not(script,style,template)){background-color:#fff}' : ''}${bare ? BARE_STYLE : CARD_STYLE}`
         doc.head.append(style)
         if (bare) {
           // Only a page whose content is one element is treated as a card.
@@ -159,6 +162,27 @@ export default function LivePreview({ example, thumbnails, title, bare = false, 
       const inset = Math.max(MIN_CARD_INSET, cardWidth * CARD_INSET_RATIO)
       const availableWidth = cardWidth - inset * 2
       const availableHeight = cardHeight - inset * 2
+      const fitPage = () => {
+        // A whole page (templates, full sections): laid out at desktop width
+        // and given the same fit as a component: its content scaled to 88% of
+        // the card's width (never enlarged), centred, from its top, fading
+        // out at the bottom edge when it runs taller than the card.
+        frame.style.width = `${PAGE_LAYOUT_WIDTH}px`
+        frame.style.height = `${cardHeight}px`
+        const pageBox = contentBox(doc) ?? { left: 0, top: 0, width: PAGE_LAYOUT_WIDTH, height: cardHeight }
+        const scale = Math.min(1, availableWidth / pageBox.width)
+        const tall = pageBox.height * scale > availableHeight + 0.5
+        const x = (cardWidth - pageBox.width * scale) / 2 - pageBox.left * scale
+        const y = (tall ? inset : (cardHeight - pageBox.height * scale) / 2) - pageBox.top * scale
+        frame.style.height = `${Math.max(pageBox.top + pageBox.height, (cardHeight - y) / scale)}px`
+        frame.style.transitionProperty = 'opacity'
+        frame.style.transform = `translate(${x}px, ${y}px) scale(${scale})`
+        setCropped(tall)
+      }
+      if (example.page) {
+        fitPage()
+        return
+      }
       const layoutWidth = example.width ?? Math.max(MIN_LAYOUT_WIDTH, availableWidth)
       frame.style.width = `${layoutWidth}px`
       frame.style.height = `${cardHeight}px`
@@ -171,12 +195,7 @@ export default function LivePreview({ example, thumbnails, title, bare = false, 
       // Never enlarged: a small control stays at its own size, centred.
       const widthScale = Math.min(1, availableWidth / content.width)
       if (!example.width && height * widthScale > cardHeight * 2.2) {
-        // A whole page, not a component: show its top at desktop width.
-        frame.style.width = `${PAGE_LAYOUT_WIDTH}px`
-        const scale = cardWidth / PAGE_LAYOUT_WIDTH
-        frame.style.height = `${cardHeight / scale}px`
-        frame.style.transform = `scale(${scale})`
-        setCropped(false)
+        fitPage()
         return
       }
       let scale = lockedScale
@@ -290,7 +309,7 @@ export default function LivePreview({ example, thumbnails, title, bare = false, 
       cancelAnimationFrame(frameRequest)
       clearTimeout(settleTimer)
     }
-  }, [src, dark, example.width, bare])
+  }, [src, dark, darkPage, example.width, example.page, bare])
 
   return (
     <div
