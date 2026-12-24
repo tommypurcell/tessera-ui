@@ -22,7 +22,7 @@ export default function IosPage() {
         says when to use it, when not to, and which iOS it needs, so your coding agent can choose.
       </p>
       <p className="mt-3 text-sm text-gray-500">
-        {pieces.length} free · No Swift packages · Agents read{' '}
+        {pieces.filter((piece) => piece.tier !== 'pro').length} free · {pieces.filter((piece) => piece.tier === 'pro').length} Pro · No Swift packages · Agents read{' '}
         <Link href="/llms-ios.txt" className="font-medium text-gray-700 underline decoration-gray-300 underline-offset-4 hover:text-gray-950">
           llms-ios.txt
         </Link>
