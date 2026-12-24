@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "name": "application-agent-timeline",
+  "title": "Agent Timeline",
+  "description": "One agent run as an SVG swimlane chart: a lane per agent, spans for thinking, tool calls and waiting, hand-off connectors, a playhead that sweeps the run with play, pause and 1x/2x, and a tooltip on every span.",
+  "category": "application/charts",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "ai",
+    "agent",
+    "timeline",
+    "swimlane",
+    "trace",
+    "playback",
+    "svg"
+  ],
+  "useWhen": [
+    "Reviewing how a multi-agent run spent its time: who was thinking, calling tools or blocked waiting on someone else.",
+    "Debugging slow runs, where long waiting spans and late hand-offs are the story.",
+    "Replaying a finished trace with a scrub-free playhead so the order of events is easy to follow."
+  ],
+  "avoidWhen": [
+    "You are planning project work with dates and dependencies; use `application-gantt-bar-chart`.",
+    "You need nested request spans with exact millisecond offsets; use `application-waterfall-chart`.",
+    "The run is still live and you want each agent's current step and spend; use `application-agent-swarm`."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The lane label column shrinks to 92 px below 640 px and the plot takes the rest; the controls wrap under the title on narrow cards. The SVG redraws to its measured width, so spans stay crisp at every size.",
+  "accessibility": [
+    "Play/Pause is one button whose accessible name follows its state; speed is a radiogroup with aria-checked kept in sync.",
+    "The chart is an SVG with role=\"img\" and a summary label; the legend names every span kind in text, and waiting spans are dashed as well as muted.",
+    "Playback pauses when the chart is off screen or the tab is hidden, and under Reduce Motion it starts paused part-way through."
+  ],
+  "compatibleWith": [
+    "application-agent-swarm",
+    "application-agent-run",
+    "application-log-viewer"
+  ],
+  "integration": {
+    "note": "Playback runs on its own while the chart is visible (the example ignores ?autoplay=1; it always plays unless Reduce Motion is on). Map your trace spans to `spans` (lane, kind, start, end, detail) and agent-to-agent messages to `handoffs`."
+  },
+  "variants": [
+    {
+      "id": "agent-timeline-1",
+      "title": "Four-lane triage run",
+      "description": "A 40-second checkout-bug triage across Orchestrator, Researcher, Coder and Reviewer with four hand-offs, played back by a sweeping playhead that dims what has not happened yet.",
+      "source": {
+        "html": "../../../../public/examples/application/agent-timeline/1.html",
+        "tsx": "tsx/AgentTimelineVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "playing",
+        "paused",
+        "1x",
+        "2x",
+        "span-tooltip"
+      ],
+      "accessibility": [
+        "Hovering a span shows the agent, kind, duration and the exact tool call; the playhead holds briefly at the end and loops."
+      ]
+    },
+    {
+      "id": "agent-timeline-1-dark",
+      "title": "Four-lane triage run (Dark)",
+      "description": "Four-lane triage run tuned for dark surfaces: gray-900 card on a gray-950 page, blue-500 accent and status tints re-balanced for contrast.",
+      "source": {
+        "html": "../../../../public/examples/application/agent-timeline/1-dark.html",
+        "tsx": "tsx/AgentTimelineVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "playing",
+        "paused",
+        "1x",
+        "2x",
+        "span-tooltip"
+      ],
+      "accessibility": [
+        "Text, hairlines, spans and status tints are re-tuned for WCAG AA contrast on the dark surface rather than inverted."
+      ]
+    }
+  ]
+}
