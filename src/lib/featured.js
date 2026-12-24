@@ -6,13 +6,17 @@
 // as a small preview and have a dark variant: the cards render the live
 // example, and a light-only page shows up as a white block in dark mode.
 export const featuredComponents = [
-  // Lead with what pops: a phone in the brand's violet, live motion, a photo.
-  // One phone per row, in the violet/indigo family so the grid reads as one
-  // palette; the dense dashboards further down.
+  // The first six are the rated showpieces (ratings pass 2026-12-25): one
+  // violet phone, then the five web pieces that scored 5. The home tab shows
+  // exactly these two rows; the rest feed the quick look and other tabs.
   'ios/now-playing-expand',
   'application/pipeline-flow',
-  'application/comparison-slider',
   'application/agent-timeline',
+  'application/usage-forecast',
+  'application/onboarding-tour',
+  'application/team-invite-roster',
+  // Then the rest, strongest first.
+  'application/comparison-slider',
   'ios/share-fan',
   'application/window-range-chart',
   'application/diff-morph',
@@ -20,14 +24,12 @@ export const featuredComponents = [
   'application/candlestick-chart',
   'application/agent-swarm',
   'ios/parallax-carousel',
-  'application/usage-forecast',
   'application/context-window-meter',
   'ios/koi',
   'application/model-picker',
   'application/agent-run',
   'ios/thinking-orb',
   'application/undo-toast',
-  // Then the larger Pro pieces (cropped at the bottom of the well).
   'application/response-feedback',
   'application/tool-call-row',
   'application/provider-status-board',
@@ -39,10 +41,8 @@ export const featuredComponents = [
   'application/webhook-deliveries',
   'application/security-settings',
   'application/agent-tasks-board',
-  'application/onboarding-tour',
   'application/agent-plan-editor',
   'ios/dock-magnify',
-  // Earlier picks.
   'application/stacked-area-chart',
   'application/date-range-picker',
   'application/event-countdown-hero',
@@ -159,6 +159,7 @@ export const previewWidths = {
   'application/pipeline-flow': 330,
   'application/model-picker': 330,
   'application/usage-forecast': 330,
+  'application/team-invite-roster': 560,
   'application/agent-run': 330,
   'application/undo-toast': 330,
   'application/response-feedback': 330,

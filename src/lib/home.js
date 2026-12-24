@@ -67,7 +67,7 @@ export function getHomeData() {
       href: '/components',
       linkLabel: 'All components',
       live: true,
-      components: featured,
+      components: featured.slice(0, TAB_CARDS),
     },
     ...collections.map(({ category, title, items }) => ({
       id: category,
