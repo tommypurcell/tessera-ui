@@ -7,9 +7,10 @@ import { useState } from 'react'
 import ComponentCard from './ComponentCard'
 import CountTabs from './CountTabs'
 import IosCard from './IosCard'
+import SwiftCard from './SwiftCard'
 
-// Homepage "Explore the library": a curated Featured tab, then one tab per
-// collection, then iOS. Each web tab shows up to nine cards.
+// Homepage "Browse the library": a curated Featured tab (Pro components and
+// SwiftUI phones first), then one tab per collection, then SwiftUI.
 export default function LibraryExplorer({ tabs, iosTypeLabels }) {
   const [activeId, setActiveId] = useState(tabs[0].id)
   const active = tabs.find(({ id }) => id === activeId)
@@ -39,9 +40,13 @@ export default function LibraryExplorer({ tabs, iosTypeLabels }) {
         </ul>
       ) : (
         <ul className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {active.components.map((component) => (
-            <ComponentCard key={`${component.category}/${component.slug}`} component={component} live={active.live} />
-          ))}
+          {active.components.map((component) =>
+            component.kind === 'ios' ? (
+              <SwiftCard key={`ios/${component.slug}`} piece={component} />
+            ) : (
+              <ComponentCard key={`${component.category}/${component.slug}`} component={component} live={active.live} />
+            ),
+          )}
         </ul>
       )}
     </section>

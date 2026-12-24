@@ -5,14 +5,14 @@ import { useEffect, useRef } from 'react'
 // Our iPhone 17 Pro bezel (from the SwiftUI-Styles Figma mockup) over a real
 // Simulator recording. The frame PNG is 667x1402 with the screen at 20,21
 // 626x1360; the video is clipped to the exact screen shape with a mask.
-const screenBox = {
+export const screenBox = {
   left: `${(20 / 667) * 100}%`,
   top: `${(21 / 1402) * 100}%`,
   width: `${(626 / 667) * 100}%`,
   height: `${(1360 / 1402) * 100}%`,
 }
 
-const screenMask = {
+export const screenMask = {
   WebkitMaskImage: 'url(/ios/frame/screen-mask.png)',
   maskImage: 'url(/ios/frame/screen-mask.png)',
   WebkitMaskSize: '100% 100%',

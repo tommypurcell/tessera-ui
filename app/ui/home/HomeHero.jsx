@@ -3,15 +3,16 @@
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 
+import { screenBox, screenMask } from '../IosPhone'
 import LivePreview from '../LivePreview'
 import CopyLine from './CopyLine'
 
 // Homepage hero, "component field": one headline, one button, the install line, and
-// six live components drifting around them on three depths. Each tile moves
+// live components and SwiftUI phones drifting around them on three depths. Each tile moves
 // in a straight line and reflects off the stage edges and the copy block,
 // screensaver style, so the field reads as alive without covering the words.
 // The pointer moves the depths apart and the tile nearest it comes forward
-// and takes input. Phones: the copy, then a strip of 3.
+// and takes input. Phones: the copy, then a strip of tiles.
 const lines = [
   ['A', 'UI', 'library', 'made'],
   ['FOR', 'your', 'agent.'],
@@ -35,7 +36,56 @@ function Arrow() {
   )
 }
 
+// A SwiftUI piece in the iPhone frame: the poster first, then the muted
+// recording fades in once it can play. Plays only while on screen; with
+// Reduce Motion it stays on the poster.
+function HeroPhone({ tile }) {
+  const videoReference = useRef(null)
+  const [playing, setPlaying] = useState(false)
+
+  useEffect(() => {
+    const video = videoReference.current
+    if (!video || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return undefined
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        if (video.preload === 'none') {
+          video.preload = 'auto'
+        }
+        video.play().catch(() => {})
+      } else {
+        video.pause()
+      }
+    })
+    observer.observe(video)
+    return () => observer.disconnect()
+  }, [])
+
+  return (
+    <Link href={`/ios/${tile.slug}`} tabIndex={-1} className="field-phone">
+      <span className="field-phone-screen" style={{ ...screenBox, ...screenMask }}>
+        <img src={tile.preview.poster} alt="" draggable="false" />
+        <video
+          ref={videoReference}
+          src={tile.preview.video}
+          poster={tile.preview.poster}
+          muted
+          loop
+          playsInline
+          preload="none"
+          tabIndex={-1}
+          data-playing={playing || undefined}
+          onPlaying={() => setPlaying(true)}
+        />
+      </span>
+      <img className="field-phone-frame" src={tile.preview.frame} alt="" draggable="false" />
+    </Link>
+  )
+}
+
 function Tile({ tile, index, style, grab = false }) {
+  const phone = tile.kind === 'ios'
   return (
     <div className="field-tile" data-depth={tile.depth} data-tile style={style}>
       <div className="field-enter" style={{ '--enter': index }}>
@@ -43,17 +93,24 @@ function Tile({ tile, index, style, grab = false }) {
           className="field-float"
           style={{ '--float': `${tile.float}s`, '--float-delay': `${-index * 1.3}s` }}
         >
-          <div className="field-card" style={{ '--ratio': `1 / ${tile.ratio.toFixed(4)}` }}>
-            <LivePreview
-              example={tile.example}
-              thumbnails={tile.thumbnails}
-              title={tile.title}
-              bare
-            />
+          <div
+            className={phone ? 'field-card field-card-phone' : 'field-card'}
+            style={{ '--ratio': `1 / ${tile.ratio.toFixed(4)}` }}
+          >
+            {phone ? (
+              <HeroPhone tile={tile} />
+            ) : (
+              <LivePreview
+                example={tile.example}
+                thumbnails={tile.thumbnails}
+                title={tile.title}
+                bare
+              />
+            )}
             {grab && <div className="field-grab" aria-hidden="true" />}
           </div>
           <p className="field-tile-label" aria-hidden="true">
-            {tile.title}
+            {phone ? `SwiftUI · ${tile.title}` : tile.title}
           </p>
         </div>
       </div>

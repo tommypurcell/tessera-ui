@@ -1,10 +1,12 @@
 import { collectionTitles, getCollection, getCollectionNames } from './content'
 import {
   featuredComponents,
-  heroField,
   hiddenFromHomepage,
   orderForBrowsing,
+  phoneRatio,
+  tileRatio,
   toCardData,
+  toIosCardData,
 } from './featured'
 import { getIosPieces, iosTypeLabels } from './ios-registry'
 
@@ -15,18 +17,24 @@ export function getHomeData() {
     title: collectionTitles[category] ?? category,
     items: getCollection(category),
   }))
+  const iosPieces = getIosPieces()
   const total = collections.reduce((sum, { items }) => sum + items.length, 0)
   const byPath = new Map(
     collections.flatMap(({ items }) =>
       items.map((item) => [`${item.category}/${item.slug}`, item]),
     ),
   )
-  // The hero already shows its picks, so the Featured tab leads with the rest.
-  const inHero = new Set(heroField.map(({ path }) => path))
-  const featured = [...featuredComponents]
-    .sort((a, b) => Number(inHero.has(a)) - Number(inHero.has(b)))
-    .map((path) => byPath.get(path))
-    .filter(Boolean)
+  for (const piece of iosPieces) {
+    byPath.set(`ios/${piece.slug}`, piece)
+  }
+  const toCard = (path) => {
+    const item = byPath.get(path)
+    if (!item) {
+      return null
+    }
+    return path.startsWith('ios/') ? toIosCardData(item) : toCardData(item)
+  }
+  const featured = featuredComponents.map(toCard).filter(Boolean)
   const tabs = [
     {
       id: 'featured',
@@ -35,7 +43,7 @@ export function getHomeData() {
       href: '/components',
       linkLabel: 'All components',
       live: true,
-      components: featured.map(toCardData),
+      components: featured,
     },
     ...collections.map(({ category, title, items }) => ({
       id: category,
@@ -49,27 +57,34 @@ export function getHomeData() {
         .map(toCardData),
     })),
   ]
-  const iosPieces = getIosPieces()
   if (iosPieces.length > 0) {
     tabs.push({
       id: 'ios',
-      label: 'iOS',
+      label: 'SwiftUI',
       count: iosPieces.length,
       href: '/ios',
-      linkLabel: 'All iOS',
-      ios: iosPieces,
+      linkLabel: 'All SwiftUI',
+      ios: iosPieces.map(toIosCardData),
     })
   }
-  // Card data for any component path, or null when it doesn't exist.
-  const card = (path, width) => {
+  // Hero tile data for a heroField / heroStrip entry, or null when its
+  // component or SwiftUI piece doesn't exist.
+  const heroTile = ({ path, ios, lw, h, ...rest }) => {
+    if (ios) {
+      const piece = byPath.get(`ios/${ios}`)
+      return piece ? { ...toIosCardData(piece), ...rest, ratio: phoneRatio } : null
+    }
     const item = byPath.get(path)
-    if (!item) {
+    const data = item && toCardData(item)
+    if (!data?.example) {
       return null
     }
-    const data = toCardData(item)
-    return data.example
-      ? { ...data, example: { ...data.example, width: width ?? data.example.width } }
-      : null
+    return {
+      ...data,
+      ...rest,
+      example: { ...data.example, width: lw ?? data.example.width },
+      ratio: tileRatio(lw, h),
+    }
   }
-  return { total, byPath, tabs, card, iosTypeLabels }
+  return { total, byPath, tabs, heroTile, iosTypeLabels }
 }

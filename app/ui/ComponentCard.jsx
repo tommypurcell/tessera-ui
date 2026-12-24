@@ -6,13 +6,25 @@ import LivePreview from './LivePreview'
 export const cardSurface =
   'overflow-hidden rounded-[20px] border border-[#ebebed] bg-white transition-[border-color,transform] duration-150 dark:border-[#27272a] dark:bg-[#161618]'
 
+// Small tier tag after the title of Pro components.
+export function ProTag() {
+  return (
+    <span className="shrink-0 rounded-[5px] bg-[#2563eb]/[0.08] px-1.5 py-px text-[11px] leading-4 font-medium text-[#1d4ed8] dark:bg-[#6d9eff]/[0.14] dark:text-[#a3c2ff]">
+      Pro
+    </span>
+  )
+}
+
 function Footer({ component }) {
   const count = component.components.length
   return (
     <>
-      <h3 className="truncate font-sans text-sm font-medium tracking-[-0.005em] text-[#18181b] dark:text-[#ededed]">
-        {component.title}
-      </h3>
+      <div className="flex min-w-0 items-center gap-2">
+        <h3 className="truncate font-sans text-sm font-medium tracking-[-0.005em] text-[#18181b] dark:text-[#ededed]">
+          {component.title}
+        </h3>
+        {component.pro && <ProTag />}
+      </div>
       <span className="flex shrink-0 items-center gap-1.5 text-[13px] text-[#71717a] transition-colors group-hover:text-[#3f3f46] dark:text-[#a1a1aa] dark:group-hover:text-[#d4d4d8]">
         {count > 1 ? `${count} variants` : 'Component'}
         <ArrowUpRight className="size-3.5" strokeWidth={1.75} />

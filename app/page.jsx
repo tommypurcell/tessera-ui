@@ -1,6 +1,6 @@
 import { Geist_Mono } from 'next/font/google'
 
-import { heroField, heroStrip, tileRatio } from '../src/lib/featured'
+import { heroField, heroStrip } from '../src/lib/featured'
 import { getHomeData } from '../src/lib/home'
 import { SEO_DESCRIPTION_SITE, SEO_TITLE_SITE } from '../src/constants/seo'
 import HomeSections from './ui/HomeSections'
@@ -23,14 +23,8 @@ export const metadata = {
 }
 
 export default function HomePage() {
-  const { total, tabs, card, iosTypeLabels } = getHomeData()
-  const resolve = (list) =>
-    list
-      .map(({ path, lw, h, ...rest }) => {
-        const tile = card(path, lw)
-        return tile && { ...tile, ...rest, ratio: tileRatio(lw, h) }
-      })
-      .filter(Boolean)
+  const { total, tabs, heroTile, iosTypeLabels } = getHomeData()
+  const resolve = (list) => list.map(heroTile).filter(Boolean)
 
   return (
     <main id="main-content" className={`home ${mono.variable}`}>

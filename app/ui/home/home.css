@@ -300,6 +300,59 @@ html:has(.home) body {
     translate 260ms var(--ease-out);
 }
 
+/* SwiftUI tiles: the iPhone frame is the tile, so no card surface. */
+.field-card-phone,
+.dark .field-card-phone {
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  filter: drop-shadow(0 18px 24px rgb(15 23 42 / 0.18));
+}
+.dark .field-card-phone {
+  filter: drop-shadow(0 22px 30px rgb(0 0 0 / 0.6));
+}
+.field-phone {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.field-phone-screen {
+  position: absolute;
+  overflow: hidden;
+  background: #000;
+}
+.field-phone-screen img,
+.field-phone-screen video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.field-card .field-phone-screen img {
+  display: block;
+}
+.field-phone-screen video {
+  opacity: 0;
+  transition: opacity 400ms var(--ease-out);
+}
+.field-phone-screen video[data-playing] {
+  opacity: 1;
+}
+.field-phone-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  pointer-events: none;
+}
+.field-card .field-phone-frame {
+  display: block;
+}
+
 /* The tile nearest the pointer comes forward and takes input. */
 .field-tile[data-near] {
   z-index: 5;
@@ -335,6 +388,10 @@ html:has(.home) body {
   box-shadow:
     0 0 0 4px var(--accent-soft),
     0 32px 64px -28px rgb(0 0 0 / 0.45);
+}
+.field-tile[data-near] .field-card-phone {
+  border-color: transparent;
+  box-shadow: none;
 }
 .field-tile[data-near] .field-tile-label {
   opacity: 1;
@@ -533,7 +590,7 @@ html:has(.home) body {
   .field-strip {
     display: block;
     position: relative;
-    height: 290px;
+    height: 300px;
     margin: 40px 0 32px;
     overflow: hidden;
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
