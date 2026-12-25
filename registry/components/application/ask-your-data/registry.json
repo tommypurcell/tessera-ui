@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "name": "application-ask-your-data",
+  "title": "Ask Your Data",
+  "description": "A natural-language-to-chart card: type a question or pick a suggestion, the generated SQL streams into a collapsible highlighted panel, a running state counts scanned rows, then a bar or line chart renders with a table toggle and a Pin to dashboard action.",
+  "category": "application/charts",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "ai",
+    "sql",
+    "text-to-sql",
+    "analytics",
+    "chart",
+    "query"
+  ],
+  "useWhen": [
+    "Letting non-technical people ask questions of a warehouse and get a chart back.",
+    "Showing the generated SQL so analysts can check what the model actually ran.",
+    "Turning a one-off answer into a dashboard tile with a single pin action."
+  ],
+  "avoidWhen": [
+    "People should build the query themselves with fields and operators; use `application-query-builder`.",
+    "You already know the chart and only need to render it; use `application-charts`.",
+    "You need to show or edit a full code file rather than one generated query; use `application-code-editor-block`."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The card is one column at every width. Below 640 px the suggestion chips wrap, the status line wraps under the question, long SQL lines scroll inside the panel, and bar labels truncate at 6.5 rem.",
+  "accessibility": [
+    "The SQL panel toggle is a button with aria-expanded and aria-controls; the panel scrolls horizontally on its own instead of widening the page.",
+    "The status line and the pin message are live regions, so Generating SQL, Running and the row count are announced.",
+    "Chart and Table and Pin to dashboard use aria-pressed; the line chart has role=\"img\" with a text summary, and the table view gives every value as text."
+  ],
+  "compatibleWith": [
+    "application-query-builder",
+    "application-charts",
+    "application-code-editor-block",
+    "application-data-table"
+  ],
+  "integration": {
+    "note": "Open the example with ?autoplay=1 and it cycles the three suggestions every 7 s for previews. In your app, stream the SQL from your model, run it on a read-only role and pass the rows in."
+  },
+  "variants": [
+    {
+      "id": "ask-your-data-1",
+      "title": "Question to SQL to chart",
+      "description": "Starts on a finished answer (revenue by plan, bar chart). Weekly signups since September streams 6 lines of SQL, scans 128,904 rows and draws a line chart.",
+      "source": {
+        "html": "../../../../public/examples/application/ask-your-data/1.html",
+        "tsx": "tsx/AskYourDataVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "answered",
+        "writing-sql",
+        "running",
+        "chart",
+        "table",
+        "pinned"
+      ],
+      "accessibility": [
+        "Typed questions route to a line chart for time words (week, since, trend) and to a bar chart otherwise; Table shows the raw rows."
+      ]
+    },
+    {
+      "id": "ask-your-data-1-dark",
+      "title": "Question to SQL to chart (Dark)",
+      "description": "Question to SQL to chart tuned for dark surfaces: gray-900 card on a gray-950 page, violet-400 accent and status tints re-balanced for contrast.",
+      "source": {
+        "html": "../../../../public/examples/application/ask-your-data/1-dark.html",
+        "tsx": "tsx/AskYourDataVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "answered",
+        "writing-sql",
+        "running",
+        "chart",
+        "table",
+        "pinned"
+      ],
+      "accessibility": [
+        "Text, borders and status pills are re-tuned for WCAG AA contrast on the dark surface rather than inverted."
+      ]
+    }
+  ]
+}

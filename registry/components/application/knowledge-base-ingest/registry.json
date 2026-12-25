@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "name": "application-knowledge-base-ingest",
+  "title": "Knowledge Base Ingest",
+  "description": "A retrieval knowledge base in one card: add a URL, PDF or page and watch it move through Parse, Chunk, Embed and Index with per-stage progress and counts, a sources table with status pills and chunk counts, and a test box that returns the top chunks with similarity scores and the matched sentences highlighted.",
+  "category": "application/developer-tools",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "ai",
+    "rag",
+    "retrieval",
+    "embeddings",
+    "knowledge-base",
+    "ingest"
+  ],
+  "useWhen": [
+    "Letting people add documents to a retrieval index and see each pipeline stage finish.",
+    "Showing which sources are indexed, stale or still processing, with their chunk counts.",
+    "Checking retrieval quality by asking a question and reading which chunks come back and why."
+  ],
+  "avoidWhen": [
+    "You only need people to upload files with no processing pipeline; use `application-file-uploaders`.",
+    "You want to show the sources behind a finished AI answer in a chat; use `application-ai-answer-sources`.",
+    "You need a generic multi-stage workflow diagram rather than document ingestion; use `application-pipeline-flow`."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "At 640 px and up the add row sits on one line and the sources table shows status and updated columns. Below that the add row stacks, the four stages form a 2 by 2 grid, and each source shows its status pill under the name instead of in its own column.",
+  "accessibility": [
+    "Source type is a role=\"radiogroup\" with aria-checked kept in sync; Add source and Retrieve are real form submits.",
+    "The ingest panel, the knowledge base status and the retrieval summary are polite live regions, and every stage carries hidden text (done, active, wait).",
+    "Matched sentences use the mark element, so the highlight is announced as marked text, not only shown as a tint."
+  ],
+  "compatibleWith": [
+    "application-ai-answer-sources",
+    "application-file-uploaders",
+    "application-pipeline-flow",
+    "application-data-table"
+  ],
+  "integration": {
+    "note": "Open the example with ?autoplay=1 and it ingests a source and runs the test question once for previews. In your app, drive the stages from your ingestion job events and the results from your vector search."
+  },
+  "variants": [
+    {
+      "id": "knowledge-base-ingest-1",
+      "title": "Knowledge base with ingest and retrieval test",
+      "description": "Four indexed help-center sources. Add source ingests docs.lumen.app/billing/annual-plans in about 5 s, then Retrieve returns three chunks with the new page on top at 0.91.",
+      "source": {
+        "html": "../../../../public/examples/application/knowledge-base-ingest/1.html",
+        "tsx": "tsx/KnowledgeBaseIngestVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "ready",
+        "parsing",
+        "chunking",
+        "embedding",
+        "indexing",
+        "retrieving",
+        "results"
+      ],
+      "accessibility": [
+        "Switching URL, PDF or Page swaps the example source; the new row updates its status pill and chunk count live, and retrieval includes it once indexed."
+      ]
+    },
+    {
+      "id": "knowledge-base-ingest-1-dark",
+      "title": "Knowledge base with ingest and retrieval test (Dark)",
+      "description": "Knowledge base with ingest and retrieval test tuned for dark surfaces: gray-900 card on a gray-950 page, violet-400 accent and status tints re-balanced for contrast.",
+      "source": {
+        "html": "../../../../public/examples/application/knowledge-base-ingest/1-dark.html",
+        "tsx": "tsx/KnowledgeBaseIngestVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "ready",
+        "parsing",
+        "chunking",
+        "embedding",
+        "indexing",
+        "retrieving",
+        "results"
+      ],
+      "accessibility": [
+        "Text, borders and status pills are re-tuned for WCAG AA contrast on the dark surface rather than inverted."
+      ]
+    }
+  ]
+}

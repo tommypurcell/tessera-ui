@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "name": "application-agent-routines",
+  "title": "Agent Routines",
+  "description": "Scheduled agents in one card: each routine reads as a sentence with its schedule, task and destination, connector chips, the last run status, a live next-run countdown, a pause switch and an expandable run history, plus a New routine row that composes the sentence from three selects.",
+  "category": "application/developer-tools",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "ai",
+    "agent",
+    "schedule",
+    "cron",
+    "automation",
+    "routines"
+  ],
+  "useWhen": [
+    "Listing recurring agent jobs in plain language so anyone can tell what runs when.",
+    "People need to pause a routine, see when it runs next and check how recent runs went.",
+    "Letting people set up a new scheduled agent without writing a cron expression."
+  ],
+  "avoidWhen": [
+    "You are showing one background job run with logs; use `application-job-run-row` or `application-log-viewer`.",
+    "You need to manage which connectors or tool servers an agent can reach; use `application-mcp-server-list`.",
+    "You are following a single agent task step by step; use `application-agent-run`."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "Rows are one column at every width. Below 640 px sentences wrap, the status, countdown and History button wrap onto two lines, and the New routine selects flow onto separate lines with Create aligned right.",
+  "accessibility": [
+    "Each pause control is a role=\"switch\" with aria-checked and an aria-label that says Pause or Resume routine.",
+    "History buttons use aria-expanded; runs list the time, outcome in words (Succeeded, Failed) and duration, not only a colored dot.",
+    "The three New routine selects each have a label, and the confirmation is a role=\"status\" live region."
+  ],
+  "compatibleWith": [
+    "application-job-run-row",
+    "application-log-viewer",
+    "application-mcp-server-list",
+    "application-agent-run"
+  ],
+  "integration": {
+    "note": "The example runs on its own clock so countdowns move in previews. In your app, compute next runs from your scheduler and replace the history with real run records."
+  },
+  "variants": [
+    {
+      "id": "agent-routines-1",
+      "title": "Routines with countdowns and history",
+      "description": "Four routines (support digest, failed payments, weekly metrics, paused issue triage). The support digest counts down from 0:08, runs for 4 s and adds a run to its history.",
+      "source": {
+        "html": "../../../../public/examples/application/agent-routines/1.html",
+        "tsx": "tsx/AgentRoutinesVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "active",
+        "paused",
+        "running",
+        "history-open",
+        "created"
+      ],
+      "accessibility": [
+        "Countdowns tick every second; pausing stops a countdown and Resume picks it back up. Create adds the composed routine with its connectors."
+      ]
+    },
+    {
+      "id": "agent-routines-1-dark",
+      "title": "Routines with countdowns and history (Dark)",
+      "description": "Routines with countdowns and history tuned for dark surfaces: gray-900 card on a gray-950 page, violet-400 accent and status tints re-balanced for contrast.",
+      "source": {
+        "html": "../../../../public/examples/application/agent-routines/1-dark.html",
+        "tsx": "tsx/AgentRoutinesVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "active",
+        "paused",
+        "running",
+        "history-open",
+        "created"
+      ],
+      "accessibility": [
+        "Text, borders and status pills are re-tuned for WCAG AA contrast on the dark surface rather than inverted."
+      ]
+    }
+  ]
+}

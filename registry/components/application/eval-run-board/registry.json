@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "name": "application-eval-run-board",
+  "title": "Eval Run Board",
+  "description": "Runs an evaluation suite for a new prompt or model version against its baseline: cases stream in with pass or fail, score deltas, latency and cost, a live summary of passed, regressions, fixed and unchanged, a regressions filter, and rows that open to expected versus actual output.",
+  "category": "application/data-display",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "ai",
+    "eval",
+    "llm",
+    "regression",
+    "testing",
+    "prompt"
+  ],
+  "useWhen": [
+    "Comparing a new prompt or model version against the current baseline before shipping it.",
+    "Reviewers need to find regressions fast, then read the expected and actual output that explains each one.",
+    "Showing an eval run while it executes, so people see scores, latency and cost arrive case by case."
+  ],
+  "avoidWhen": [
+    "You only need a static table of results with sorting and paging; use `application-data-table`.",
+    "You are tracking one agent task step by step rather than many scored cases; use `application-agent-run`.",
+    "You want a thumbs up or down on a single answer in a chat; use `application-response-feedback`."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "At 640 px and up every column shows. Below that the baseline score, latency and cost columns hide, case names wrap instead of truncating, the summary strip becomes a 2 by 2 grid and the expanded expected and actual panels stack.",
+  "accessibility": [
+    "The summary strip and the run badge are polite live regions, and the progress bar is a role=\"progressbar\" with aria-valuenow tracking finished cases.",
+    "Each case row is a real button with aria-expanded; every status icon carries visually hidden text (Queued, Running, Passed, Failed) so status is not color alone.",
+    "Filter buttons use aria-pressed, and Regression and Fixed are written as words next to the case, not only as red and green numbers."
+  ],
+  "compatibleWith": [
+    "application-data-table",
+    "application-agent-run",
+    "application-response-feedback",
+    "application-model-picker"
+  ],
+  "integration": {
+    "note": "Open the example with ?autoplay=1 and it runs the suite on a 14 s loop for previews, stopping when someone presses on it and staying still under Reduce Motion. In your app, feed each case result from your eval runner as it lands."
+  },
+  "variants": [
+    {
+      "id": "eval-run-board-1",
+      "title": "Eval run against a baseline",
+      "description": "Twelve refund-policy cases for support-agent@v14 against v13: Run streams them three at a time, ending with 9 passed, 2 regressions, 2 fixed and 8 unchanged.",
+      "source": {
+        "html": "../../../../public/examples/application/eval-run-board/1.html",
+        "tsx": "tsx/EvalRunBoardVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "not-run",
+        "running",
+        "completed",
+        "filtered",
+        "expanded"
+      ],
+      "accessibility": [
+        "Run eval streams the cases with a concurrency of three; the Regressions and Fixed filters work during the run, and any row opens to expected versus actual output."
+      ]
+    },
+    {
+      "id": "eval-run-board-1-dark",
+      "title": "Eval run against a baseline (Dark)",
+      "description": "Eval run against a baseline tuned for dark surfaces: gray-900 card on a gray-950 page, violet-400 accent and status tints re-balanced for contrast.",
+      "source": {
+        "html": "../../../../public/examples/application/eval-run-board/1-dark.html",
+        "tsx": "tsx/EvalRunBoardVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "not-run",
+        "running",
+        "completed",
+        "filtered",
+        "expanded"
+      ],
+      "accessibility": [
+        "Text, borders and status pills are re-tuned for WCAG AA contrast on the dark surface rather than inverted."
+      ]
+    }
+  ]
+}
