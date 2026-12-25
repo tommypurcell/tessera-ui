@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "name": "marketing-liquid-distortion-card",
+  "tier": "pro",
+  "title": "Liquid Distortion Card",
+  "description": "Feature cards whose cover surface behaves like water: a WebGL layer refracts the card's artwork or photo under the pointer, leaves a trail of expanding rings with a slight color split, and settles when the pointer leaves, while the label, title and copy stay real DOM on top.",
+  "category": "marketing/content",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "marketing",
+    "card",
+    "webgl",
+    "shader",
+    "liquid",
+    "distortion",
+    "refraction",
+    "ripple",
+    "hover",
+    "feature-cards"
+  ],
+  "useWhen": [
+    "A feature, collection or case-study grid where the covers should reward hovering without hiding the title or the link.",
+    "You have brand gradients or photos and want a liquid hover effect on plain WebGL, with no 3D library and no video.",
+    "Three to six cards near the top of a page, where a little delight helps people explore each one."
+  ],
+  "avoidWhen": [
+    "A long list or grid of many cards; each surface owns a WebGL context, so use marketing-cards or marketing-blog-cards.",
+    "Product photos people need to inspect accurately; use marketing-product-cards or marketing-hover-galleries.",
+    "The whole section needs a moving background behind centered copy; use marketing-shader-hero."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "One column on phones, two from the sm breakpoint with the third card spanning both columns on a wider cover, and three equal columns from lg. Each canvas matches its cover's size at up to 2x device pixels and is resized with it.",
+  "accessibility": [
+    "Each canvas is aria-hidden and ignores pointer events; the label, heading, paragraph and link are ordinary HTML and stay selectable, focusable and readable by assistive tech.",
+    "A gradient scrim under the title keeps the white heading above 4.5:1 over the brightest part of the artwork, including while it ripples.",
+    "With prefers-reduced-motion, or when WebGL is missing, the canvas never starts and a static CSS gradient in the same colors stays in place.",
+    "Drawing happens only while the pointer is over a cover or rings are still fading; a resting grid uses no animation frames."
+  ],
+  "compatibleWith": [
+    "marketing-feature-grids",
+    "marketing-cards",
+    "marketing-shader-hero",
+    "marketing-ctas"
+  ],
+  "variants": [
+    {
+      "id": "liquid-distortion-card-1",
+      "title": "Three feature cards with liquid covers",
+      "description": "White cards with violet, indigo and deep violet covers patterned with lines, dots and rings that bend under the pointer, and violet-700 links.",
+      "source": {
+        "html": "../../../../public/examples/marketing/liquid-distortion-card/1.html",
+        "tsx": "tsx/LiquidDistortionCardVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "rest",
+        "pointer-lens",
+        "ripple-trail",
+        "click-ring",
+        "calming",
+        "reduced-motion",
+        "no-webgl"
+      ],
+      "accessibility": [
+        "Card copy is gray-600 on white and links are violet-700, both above 4.5:1."
+      ]
+    },
+    {
+      "id": "liquid-distortion-card-1-dark",
+      "title": "Three feature cards with liquid covers (Dark)",
+      "description": "The same covers on gray-900 cards with gray-300 copy and violet-300 links.",
+      "source": {
+        "html": "../../../../public/examples/marketing/liquid-distortion-card/1-dark.html",
+        "tsx": "tsx/LiquidDistortionCardVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "rest",
+        "pointer-lens",
+        "ripple-trail",
+        "click-ring",
+        "calming",
+        "reduced-motion",
+        "no-webgl"
+      ],
+      "accessibility": [
+        "Card copy is gray-300 on gray-900 and links are violet-300, both above 4.5:1."
+      ]
+    }
+  ]
+}
