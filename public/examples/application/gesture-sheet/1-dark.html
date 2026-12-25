@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en" class="dark bg-gray-950 font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-4xl bg-white p-6 dark:bg-gray-950">
+    <div data-gesture-sheet class="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_390px] lg:gap-14">
+      <!-- Demo controls: jump to a detent and watch the numbers the physics runs on -->
+      <div class="mx-auto w-full max-w-[390px] lg:mx-0 lg:max-w-sm">
+        <p class="text-[13px] font-medium text-violet-700 dark:text-violet-300">Gesture sheet</p>
+        <h2 class="mt-2 text-2xl font-semibold tracking-tight text-gray-950 dark:text-white">Drag it, flick it, let it snap.</h2>
+        <p class="mt-2 text-sm leading-6 text-gray-600 dark:text-gray-400">The sheet follows your finger, resists past the top, and uses your release speed to pick a stop. A fast flick down dismisses it.</p>
+        <div class="mt-5 flex flex-wrap gap-2">
+          <button type="button" data-sheet-go="peek" aria-pressed="false" class="h-9 rounded-full border border-gray-200 px-3.5 text-[13px] font-medium text-gray-800 hover:bg-gray-50 focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:outline-none aria-pressed:border-violet-600 aria-pressed:bg-violet-600 aria-pressed:text-white dark:border-gray-800 dark:text-gray-200 dark:hover:bg-gray-900 dark:focus-visible:ring-offset-gray-950 dark:aria-pressed:border-violet-400 dark:aria-pressed:bg-violet-400 dark:aria-pressed:text-gray-950">Peek</button>
+          <button type="button" data-sheet-go="half" aria-pressed="false" class="h-9 rounded-full border border-gray-200 px-3.5 text-[13px] font-medium text-gray-800 hover:bg-gray-50 focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:outline-none aria-pressed:border-violet-600 aria-pressed:bg-violet-600 aria-pressed:text-white dark:border-gray-800 dark:text-gray-200 dark:hover:bg-gray-900 dark:focus-visible:ring-offset-gray-950 dark:aria-pressed:border-violet-400 dark:aria-pressed:bg-violet-400 dark:aria-pressed:text-gray-950">Half</button>
+          <button type="button" data-sheet-go="full" aria-pressed="false" class="h-9 rounded-full border border-gray-200 px-3.5 text-[13px] font-medium text-gray-800 hover:bg-gray-50 focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:outline-none aria-pressed:border-violet-600 aria-pressed:bg-violet-600 aria-pressed:text-white dark:border-gray-800 dark:text-gray-200 dark:hover:bg-gray-900 dark:focus-visible:ring-offset-gray-950 dark:aria-pressed:border-violet-400 dark:aria-pressed:bg-violet-400 dark:aria-pressed:text-gray-950">Full</button>
+          <button type="button" data-sheet-go="closed" aria-pressed="false" class="h-9 rounded-full border border-gray-200 px-3.5 text-[13px] font-medium text-gray-800 hover:bg-gray-50 focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:outline-none aria-pressed:border-violet-600 aria-pressed:bg-violet-600 aria-pressed:text-white dark:border-gray-800 dark:text-gray-200 dark:hover:bg-gray-900 dark:focus-visible:ring-offset-gray-950 dark:aria-pressed:border-violet-400 dark:aria-pressed:bg-violet-400 dark:aria-pressed:text-gray-950">Closed</button>
+        </div>
+        <dl class="mt-5 grid grid-cols-3 divide-x divide-gray-200 rounded-xl border border-gray-200 text-center dark:divide-gray-800 dark:border-gray-800">
+          <div class="px-2 py-3"><dt class="text-xs text-gray-600 dark:text-gray-400">Stop</dt><dd data-sheet-readout="stop" class="mt-0.5 text-sm font-semibold text-gray-950 dark:text-white">Half</dd></div>
+          <div class="px-2 py-3"><dt class="text-xs text-gray-600 dark:text-gray-400">Visible</dt><dd data-sheet-readout="visible" class="mt-0.5 text-sm font-semibold text-gray-950 tabular-nums dark:text-white">58%</dd></div>
+          <div class="px-2 py-3"><dt class="text-xs text-gray-600 dark:text-gray-400">Speed</dt><dd data-sheet-readout="speed" class="mt-0.5 text-sm font-semibold text-gray-950 tabular-nums dark:text-white">0 px/s</dd></div>
+        </dl>
+      </div>
+
+      <!-- Phone-width frame: the app, a backdrop that dims with progress, and the sheet. It clips instead of hiding overflow so the browser can never scroll it -->
+      <div data-sheet-frame class="relative mx-auto h-[680px] w-full max-w-[390px] overflow-clip rounded-[2.5rem] border border-gray-200 bg-black shadow-xl shadow-gray-950/10 dark:border-gray-800 dark:shadow-black/40">
+        <div data-sheet-app class="flex h-full origin-top flex-col overflow-clip bg-gray-50 will-change-transform dark:bg-gray-950">
+          <div class="flex items-center justify-between px-5 pt-6 pb-3">
+            <div>
+              <p class="text-xs text-gray-600 dark:text-gray-400">Pickup in 12 min</p>
+              <p class="text-lg font-semibold tracking-tight text-gray-950 dark:text-white">Fennel &amp; Rye</p>
+            </div>
+            <span class="flex size-9 items-center justify-center rounded-full bg-violet-100 text-[13px] font-semibold text-violet-800 dark:bg-violet-400/15 dark:text-violet-200" aria-hidden="true">MO</span>
+          </div>
+          <div class="mx-5 flex h-32 items-end rounded-2xl bg-[radial-gradient(120%_120%_at_10%_0%,#c4b5fd_0%,#8b5cf6_45%,#4c1d95_100%)] p-4">
+            <p class="text-[15px] font-semibold text-white">Weekend bakes are back<span class="block text-xs font-normal text-violet-100">Cardamom knots until 2 PM</span></p>
+          </div>
+          <ul class="mt-4 flex-1 space-y-2.5 px-5">
+            <li class="flex items-center justify-between rounded-2xl border border-gray-200 bg-white px-4 py-3 dark:border-gray-800 dark:bg-gray-900"><div><p class="text-sm font-medium text-gray-950 dark:text-white">Oat flat white</p><p class="text-xs text-gray-600 dark:text-gray-400">Double shot, 8 oz</p></div><p class="text-sm font-medium text-gray-950 tabular-nums dark:text-white">$5.25</p></li>
+            <li class="flex items-center justify-between rounded-2xl border border-gray-200 bg-white px-4 py-3 dark:border-gray-800 dark:bg-gray-900"><div><p class="text-sm font-medium text-gray-950 dark:text-white">Cardamom knot</p><p class="text-xs text-gray-600 dark:text-gray-400">Warmed</p></div><p class="text-sm font-medium text-gray-950 tabular-nums dark:text-white">$4.75</p></li>
+            <li class="flex items-center justify-between rounded-2xl border border-gray-200 bg-white px-4 py-3 dark:border-gray-800 dark:bg-gray-900"><div><p class="text-sm font-medium text-gray-950 dark:text-white">Smoked trout rye</p><p class="text-xs text-gray-600 dark:text-gray-400">Dill, pickled shallot</p></div><p class="text-sm font-medium text-gray-950 tabular-nums dark:text-white">$14.50</p></li>
+          </ul>
+          <div class="px-5 pb-6">
+            <button type="button" data-sheet-open class="flex h-12 w-full items-center justify-between rounded-full bg-gray-950 px-5 text-[15px] font-semibold text-white focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:outline-none dark:bg-white dark:text-gray-950 dark:focus-visible:ring-offset-gray-950"><span>Open sheet</span><span class="tabular-nums">3 items · $24.50</span></button>
+          </div>
+        </div>
+
+        <div data-sheet-backdrop class="pointer-events-none absolute inset-0 bg-gray-950 opacity-0"></div>
+
+        <!-- The sheet runs 6rem past the frame so nothing shows under it when it is pulled above its top stop -->
+        <div data-sheet role="dialog" aria-modal="true" aria-labelledby="gesture-sheet-title" hidden class="absolute inset-x-0 -bottom-24 flex h-[calc(92%+6rem)] touch-none flex-col rounded-t-[1.75rem] bg-white shadow-[0_-12px_40px_-12px_rgb(0_0_0/0.25)] will-change-transform select-none dark:bg-gray-900 dark:shadow-[0_-12px_40px_-12px_rgb(0_0_0/0.7)]">
+          <button type="button" data-sheet-handle role="slider" aria-label="Sheet height" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="2" aria-valuenow="1" aria-valuetext="Half" class="group mx-auto mt-1.5 flex h-7 w-20 shrink-0 cursor-grab items-center justify-center rounded-full focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:outline-none active:cursor-grabbing">
+            <span class="h-1.5 w-10 rounded-full bg-gray-300 transition-[width,background-color] group-hover:w-12 group-hover:bg-gray-400 motion-reduce:transition-none dark:bg-gray-700 dark:group-hover:bg-gray-600"></span>
+          </button>
+          <div class="flex shrink-0 items-center justify-between px-5 pt-1 pb-3">
+            <div>
+              <h3 id="gesture-sheet-title" class="text-lg font-semibold tracking-tight text-gray-950 dark:text-white">Your order</h3>
+              <p class="text-[13px] text-gray-600 dark:text-gray-400">3 items · pickup at 10:42 AM</p>
+            </div>
+            <button type="button" data-sheet-close aria-label="Close sheet" class="flex size-9 items-center justify-center rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200 focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:outline-none dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700">
+              <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" /></svg>
+            </button>
+          </div>
+          <div data-sheet-body class="min-h-0 flex-1 overflow-hidden overscroll-contain px-5 pb-56">
+            <ul class="divide-y divide-gray-100 border-y border-gray-100 dark:divide-gray-800 dark:border-gray-800">
+              <li class="flex items-center gap-3 py-3"><span class="flex size-7 items-center justify-center rounded-lg bg-violet-50 text-xs font-semibold text-violet-800 tabular-nums dark:bg-violet-400/10 dark:text-violet-200">1</span><p class="flex-1 text-sm text-gray-950 dark:text-white">Oat flat white</p><p class="text-sm text-gray-950 tabular-nums dark:text-white">$5.25</p></li>
+              <li class="flex items-center gap-3 py-3"><span class="flex size-7 items-center justify-center rounded-lg bg-violet-50 text-xs font-semibold text-violet-800 tabular-nums dark:bg-violet-400/10 dark:text-violet-200">1</span><p class="flex-1 text-sm text-gray-950 dark:text-white">Cardamom knot</p><p class="text-sm text-gray-950 tabular-nums dark:text-white">$4.75</p></li>
+              <li class="flex items-center gap-3 py-3"><span class="flex size-7 items-center justify-center rounded-lg bg-violet-50 text-xs font-semibold text-violet-800 tabular-nums dark:bg-violet-400/10 dark:text-violet-200">1</span><p class="flex-1 text-sm text-gray-950 dark:text-white">Smoked trout rye</p><p class="text-sm text-gray-950 tabular-nums dark:text-white">$14.50</p></li>
+            </ul>
+
+            <p id="gesture-sheet-tip" class="mt-5 text-[13px] font-medium text-gray-950 dark:text-white">Tip the counter</p>
+            <div role="radiogroup" aria-labelledby="gesture-sheet-tip" class="mt-2 grid grid-cols-4 gap-2">
+              <button type="button" role="radio" aria-checked="false" data-sheet-tip="0" class="h-10 rounded-xl border border-gray-200 text-sm font-medium text-gray-800 tabular-nums focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:outline-none aria-checked:border-violet-600 aria-checked:bg-violet-50 aria-checked:text-violet-800 dark:border-gray-800 dark:text-gray-200 dark:aria-checked:border-violet-400 dark:aria-checked:bg-violet-400/10 dark:aria-checked:text-violet-200">None</button>
+              <button type="button" role="radio" aria-checked="false" data-sheet-tip="10" class="h-10 rounded-xl border border-gray-200 text-sm font-medium text-gray-800 tabular-nums focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:outline-none aria-checked:border-violet-600 aria-checked:bg-violet-50 aria-checked:text-violet-800 dark:border-gray-800 dark:text-gray-200 dark:aria-checked:border-violet-400 dark:aria-checked:bg-violet-400/10 dark:aria-checked:text-violet-200">10%</button>
+              <button type="button" role="radio" aria-checked="true" data-sheet-tip="15" class="h-10 rounded-xl border border-gray-200 text-sm font-medium text-gray-800 tabular-nums focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:outline-none aria-checked:border-violet-600 aria-checked:bg-violet-50 aria-checked:text-violet-800 dark:border-gray-800 dark:text-gray-200 dark:aria-checked:border-violet-400 dark:aria-checked:bg-violet-400/10 dark:aria-checked:text-violet-200">15%</button>
+              <button type="button" role="radio" aria-checked="false" data-sheet-tip="20" class="h-10 rounded-xl border border-gray-200 text-sm font-medium text-gray-800 tabular-nums focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:outline-none aria-checked:border-violet-600 aria-checked:bg-violet-50 aria-checked:text-violet-800 dark:border-gray-800 dark:text-gray-200 dark:aria-checked:border-violet-400 dark:aria-checked:bg-violet-400/10 dark:aria-checked:text-violet-200">20%</button>
+            </div>
+
+            <p class="mt-5 text-[13px] font-medium text-gray-950 dark:text-white">Pay with</p>
+            <div class="mt-2 flex items-center gap-3 rounded-xl border border-gray-200 px-3.5 py-3 dark:border-gray-800">
+              <span class="flex h-7 w-10 items-center justify-center rounded-md bg-gray-950 text-[10px] font-semibold tracking-wide text-white dark:bg-white dark:text-gray-950" aria-hidden="true">CARD</span>
+              <p class="flex-1 text-sm text-gray-950 dark:text-white">Card ending 4417</p>
+              <p class="text-[13px] text-gray-600 dark:text-gray-400">Exp 09/28</p>
+            </div>
+
+            <dl class="mt-5 space-y-2 text-sm">
+              <div class="flex justify-between"><dt class="text-gray-600 dark:text-gray-400">Subtotal</dt><dd class="text-gray-950 tabular-nums dark:text-white">$24.50</dd></div>
+              <div class="flex justify-between"><dt class="text-gray-600 dark:text-gray-400">Tax</dt><dd class="text-gray-950 tabular-nums dark:text-white">$2.02</dd></div>
+              <div class="flex justify-between"><dt class="text-gray-600 dark:text-gray-400">Tip</dt><dd data-sheet-tip-amount class="text-gray-950 tabular-nums dark:text-white">$3.68</dd></div>
+            </dl>
+            <p class="mt-5 text-xs leading-5 text-gray-600 dark:text-gray-400">Orders are made when you pay. If you are running late we hold hot drinks for ten minutes, then remake them on the house.</p>
+          </div>
+          <!-- The footer counter-moves so it stays on the frame's bottom edge at every stop -->
+          <div data-sheet-footer class="absolute inset-x-0 bottom-24 border-t border-gray-100 bg-white/90 px-5 pt-3 pb-5 backdrop-blur will-change-transform dark:border-gray-800 dark:bg-gray-900/90">
+            <button type="button" data-sheet-pay class="flex h-12 w-full items-center justify-between rounded-full bg-violet-600 px-5 text-[15px] font-semibold text-white shadow-lg shadow-violet-600/25 focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:outline-none dark:bg-violet-400 dark:text-gray-950 dark:shadow-violet-500/20 dark:focus-visible:ring-offset-gray-900"><span>Pay now</span><span data-sheet-total class="tabular-nums">$30.20</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      /* Gesture sheet: the sheet's position is one number (pixels below its top stop). Dragging writes it
+         directly, with rubber-band resistance past the top. On release the speed of the last 100 ms projects
+         where the sheet would coast to; it springs to the nearest stop from there, or closes on a fast flick. */
+      (function () {
+        var root = document.querySelector('[data-gesture-sheet]')
+        var frame = root.querySelector('[data-sheet-frame]')
+        var app = root.querySelector('[data-sheet-app]')
+        var backdrop = root.querySelector('[data-sheet-backdrop]')
+        var sheet = root.querySelector('[data-sheet]')
+        var handle = root.querySelector('[data-sheet-handle]')
+        var body = root.querySelector('[data-sheet-body]')
+        var footer = root.querySelector('[data-sheet-footer]')
+        var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+        var STOPS = [{ name: 'peek', label: 'Peek', visible: 0.27 }, { name: 'half', label: 'Half', visible: 0.58 }, { name: 'full', label: 'Full', visible: 0.92 }]
+        var FLICK_SPEED = 1300 // px/s downward that always dismisses
+        var STIFFNESS = 380
+        var DAMPING = 34
+
+        var offset = 0 // pixels below the top stop; negative while pulled above it
+        var velocity = 0
+        var target = null
+        var stop = 'closed'
+        var frameHeight = 0
+        var fullHeight = 0
+        var frameId = 0
+        var lastTick = 0
+        var opener = null
+
+        function offsetOf(name) {
+          if (name === 'closed') { return fullHeight + 12 }
+          for (var index = 0; index < STOPS.length; index++) {
+            if (STOPS[index].name === name) { return fullHeight - frameHeight * STOPS[index].visible }
+          }
+          return 0
+        }
+        // The further past the limit, the less the sheet moves
+        function rubberBand(distance) {
+          var room = frameHeight - fullHeight // the gap above the top stop; the sheet can never leave the frame
+          return (distance * 0.55 * room) / (room + 0.55 * distance)
+        }
+
+        function render() {
+          var peekOffset = offsetOf('peek')
+          var visible = Math.max(0, fullHeight - offset) / frameHeight
+          sheet.style.transform = 'translate3d(0,' + offset.toFixed(2) + 'px,0)'
+          footer.style.transform = 'translate3d(0,' + (-Math.min(offset, peekOffset)).toFixed(2) + 'px,0)'
+          backdrop.style.opacity = (Math.min(1, visible / 0.92) * 0.5).toFixed(3)
+          // Past the half stop the app behind sinks back a little
+          var depth = Math.max(0, Math.min(1, (visible - 0.58) / 0.34))
+          app.style.transform = 'scale(' + (1 - depth * 0.06).toFixed(4) + ')'
+          app.style.borderRadius = (depth * 28).toFixed(1) + 'px'
+          root.querySelector('[data-sheet-readout="visible"]').textContent = Math.round(Math.min(1, visible) * 100) + '%'
+          root.querySelector('[data-sheet-readout="speed"]').textContent = Math.round(Math.abs(velocity)) + ' px/s'
+        }
+
+        function setStop(name) {
+          stop = name
+          var index = -1
+          for (var item = 0; item < STOPS.length; item++) { if (STOPS[item].name === name) { index = item } }
+          var label = index < 0 ? 'Closed' : STOPS[index].label
+          root.querySelector('[data-sheet-readout="stop"]').textContent = label
+          if (index >= 0) {
+            handle.setAttribute('aria-valuenow', String(index))
+            handle.setAttribute('aria-valuetext', label)
+          }
+          root.querySelectorAll('[data-sheet-go]').forEach(function (button) {
+            button.setAttribute('aria-pressed', String(button.getAttribute('data-sheet-go') === name))
+          })
+          // The body only scrolls at the top stop; below it, drags on the body move the sheet
+          var scrolls = name === 'full'
+          body.style.overflowY = scrolls ? 'auto' : 'hidden'
+          body.style.touchAction = scrolls ? 'pan-y' : 'none'
+          if (!scrolls) { body.scrollTop = 0 }
+        }
+
+        function settle() {
+          cancelAnimationFrame(frameId)
+          frameId = 0
+          offset = target
+          velocity = 0
+          target = null
+          render()
+          if (stop === 'closed') {
+            sheet.hidden = true
+            app.inert = false
+            if (opener && document.contains(opener)) { opener.focus() }
+            opener = null
+          }
+        }
+        function tick(now) {
+          var delta = Math.min(0.032, (now - (lastTick || now)) / 1000)
+          lastTick = now
+          velocity += (-STIFFNESS * (offset - target) - DAMPING * velocity) * delta
+          offset += velocity * delta
+          if (Math.abs(offset - target) < 0.4 && Math.abs(velocity) < 8) {
+            settle()
+            return
+          }
+          render()
+          frameId = requestAnimationFrame(tick)
+        }
+        function springTo(name, startVelocity) {
+          setStop(name)
+          target = offsetOf(name)
+          velocity = startVelocity || 0
+          cancelAnimationFrame(frameId)
+          if (reducedMotion) {
+            settle()
+            return
+          }
+          lastTick = 0
+          frameId = requestAnimationFrame(tick)
+        }
+
+        function open(name, moveFocus) {
+          if (sheet.hidden) {
+            opener = moveFocus ? document.activeElement : null
+            sheet.hidden = false
+            app.inert = true
+            offset = offsetOf('closed')
+            render()
+          }
+          springTo(name, 0)
+          if (moveFocus) { handle.focus({ preventScroll: true }) }
+        }
+        function close(startVelocity) {
+          if (!sheet.hidden) { springTo('closed', startVelocity) }
+        }
+
+        /* ---- Drag ---- */
+        var drag = null
+        sheet.addEventListener('pointerdown', function (event) {
+          if (event.button !== 0 && event.pointerType === 'mouse') { return }
+          // At the top stop a scrolled body scrolls; it does not move the sheet
+          if (stop === 'full' && body.contains(event.target) && (body.scrollTop > 0 || event.pointerType !== 'mouse')) { return }
+          drag = { id: event.pointerId, startY: event.clientY, startOffset: offset, active: false, samples: [{ time: event.timeStamp, y: event.clientY }] }
+        })
+        sheet.addEventListener('pointermove', function (event) {
+          if (!drag || event.pointerId !== drag.id) { return }
+          var travel = event.clientY - drag.startY
+          if (!drag.active) {
+            if (Math.abs(travel) < 6) { return }
+            drag.active = true
+            drag.startY = event.clientY
+            drag.startOffset = offset
+            travel = 0
+            cancelAnimationFrame(frameId)
+            frameId = 0
+            target = null
+            sheet.setPointerCapture(event.pointerId)
+          }
+          var raw = drag.startOffset + travel
+          offset = raw < 0 ? -rubberBand(-raw) : raw
+          drag.samples.push({ time: event.timeStamp, y: event.clientY })
+          while (drag.samples.length > 2 && event.timeStamp - drag.samples[0].time > 100) { drag.samples.shift() }
+          var first = drag.samples[0]
+          velocity = event.timeStamp > first.time ? ((event.clientY - first.y) / (event.timeStamp - first.time)) * 1000 : 0
+          render()
+        })
+        function endDrag(event) {
+          if (!drag || event.pointerId !== drag.id) { return }
+          var wasActive = drag.active
+          var stale = event.timeStamp - drag.samples[drag.samples.length - 1].time > 80 // held still before letting go
+          drag = null
+          if (!wasActive) { return }
+          var speed = stale ? 0 : velocity
+          // Where the sheet would coast to at this speed decides the stop
+          var projected = offset + speed * 0.16
+          var peekOffset = offsetOf('peek')
+          if (speed > FLICK_SPEED || projected > peekOffset + (offsetOf('closed') - peekOffset) * 0.5) {
+            springTo('closed', speed)
+            return
+          }
+          var nearest = STOPS[0]
+          STOPS.forEach(function (item) {
+            if (Math.abs(offsetOf(item.name) - projected) < Math.abs(offsetOf(nearest.name) - projected)) { nearest = item }
+          })
+          springTo(nearest.name, speed)
+        }
+        sheet.addEventListener('pointerup', endDrag)
+        sheet.addEventListener('pointercancel', endDrag)
+        // A drag that started on a button must not also click it
+        sheet.addEventListener('click', function (event) {
+          if (sheet.hasAttribute('data-dragged')) { event.stopPropagation() }
+        }, true)
+        sheet.addEventListener('pointermove', function () {
+          if (drag && drag.active) { sheet.setAttribute('data-dragged', '') }
+        })
+        sheet.addEventListener('pointerdown', function () { sheet.removeAttribute('data-dragged') }, true)
+
+        /* ---- Keyboard: Escape closes, Tab stays inside, arrows on the handle move between stops ---- */
+        sheet.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape') {
+            event.preventDefault()
+            close(0)
+            return
+          }
+          if (event.key !== 'Tab') { return }
+          var focusable = Array.prototype.filter.call(sheet.querySelectorAll('button, [href], input, [tabindex]:not([tabindex="-1"])'), function (element) {
+            return !element.disabled && element.offsetParent !== null
+          })
+          var first = focusable[0]
+          var last = focusable[focusable.length - 1]
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault()
+            last.focus()
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault()
+            first.focus()
+          }
+        })
+        handle.addEventListener('keydown', function (event) {
+          var index = Number(handle.getAttribute('aria-valuenow'))
+          var next = index
+          if (event.key === 'ArrowUp' || event.key === 'ArrowRight') { next = Math.min(STOPS.length - 1, index + 1) }
+          else if (event.key === 'ArrowDown' || event.key === 'ArrowLeft') { next = Math.max(0, index - 1) }
+          else if (event.key === 'Home') { next = 0 }
+          else if (event.key === 'End') { next = STOPS.length - 1 }
+          else if (event.key === 'Enter' || event.key === ' ') { next = (index + 1) % STOPS.length }
+          else { return }
+          event.preventDefault()
+          springTo(STOPS[next].name, 0)
+        })
+
+        /* ---- Buttons ---- */
+        root.querySelector('[data-sheet-open]').addEventListener('click', function () { open('half', true) })
+        root.querySelector('[data-sheet-close]').addEventListener('click', function () { close(0) })
+        root.querySelector('[data-sheet-pay]').addEventListener('click', function () { close(0) })
+        root.querySelectorAll('[data-sheet-go]').forEach(function (button) {
+          button.addEventListener('click', function () {
+            var name = button.getAttribute('data-sheet-go')
+            if (name === 'closed') { close(0) } else { open(name, false) }
+          })
+        })
+        root.querySelectorAll('[data-sheet-tip]').forEach(function (button) {
+          button.addEventListener('click', function () {
+            root.querySelectorAll('[data-sheet-tip]').forEach(function (other) { other.setAttribute('aria-checked', String(other === button)) })
+            var tip = Math.round(24.5 * Number(button.getAttribute('data-sheet-tip'))) / 100
+            root.querySelector('[data-sheet-tip-amount]').textContent = '$' + tip.toFixed(2)
+            root.querySelector('[data-sheet-total]').textContent = '$' + (24.5 + 2.02 + tip).toFixed(2)
+          })
+        })
+
+        function measure() {
+          frameHeight = frame.clientHeight
+          fullHeight = Math.round(frameHeight * 0.92)
+          if (target !== null) { target = offsetOf(stop) } else { offset = offsetOf(stop) }
+          render()
+        }
+        new ResizeObserver(measure).observe(frame)
+
+        // The preview starts open at the half stop
+        frameHeight = frame.clientHeight
+        fullHeight = Math.round(frameHeight * 0.92)
+        sheet.hidden = false
+        app.inert = true
+        setStop('half')
+        offset = offsetOf('half')
+        render()
+      })()
+    </script>
+  </body>
+</html>
