@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en" class="font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-5xl bg-white p-6">
+    <section id="ai-side-panel-1" class="flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white lg:h-[640px] lg:flex-row" aria-label="Spec with assistant panel">
+      <div class="flex min-w-0 flex-1 flex-col">
+        <header class="flex items-center justify-between gap-3 border-b border-gray-100 px-4 py-2.5">
+          <div class="flex min-w-0 items-center gap-1.5 text-[13px]">
+            <span class="hidden text-gray-500 sm:inline">Specs</span>
+            <span class="hidden text-gray-300 sm:inline" aria-hidden="true">/</span>
+            <span class="truncate font-medium text-gray-900">Shared inbox auto-assignment</span>
+            <span class="ml-1 shrink-0 rounded-md bg-gray-100 px-1.5 py-0.5 text-[11px] font-medium text-gray-600">Draft</span>
+          </div>
+          <button type="button" class="js-toggle flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900 aria-expanded:text-violet-700 focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:outline-none" aria-expanded="true" aria-controls="ai-side-panel-1-aside">
+            <svg class="size-3.5" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.5l1.4 3.6 3.6 1.4-3.6 1.4L8 11.5 6.6 7.9 3 6.5l3.6-1.4zM12.5 10.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z" /></svg>
+            Assistant
+          </button>
+        </header>
+        <article class="js-page flex-1 overflow-y-auto px-5 py-7 text-[14px] leading-6 text-gray-700 sm:px-10">
+          <h1 class="text-xl font-medium tracking-tight text-gray-900">Shared inbox: auto-assignment</h1>
+          <p class="mt-1 text-[13px] text-gray-500">Priya Raman · Updated Dec 18, 2026</p>
+          <h2 class="mt-6 text-[13px] font-medium text-gray-900">Summary</h2>
+          <p class="js-sec -mx-2 mt-1.5 rounded-md px-2 transition-colors duration-1000" data-sec="summary">Auto-assignment routes each new conversation in a shared inbox to the teammate with the fewest open threads, so that nothing ends up waiting in an unowned queue.</p>
+          <h2 class="mt-5 text-[13px] font-medium text-gray-900">Problem</h2>
+          <p class="js-sec -mx-2 mt-1.5 rounded-md px-2 transition-colors duration-1000" data-sec="problem">Right now, conversations that come in to shared inboxes sit there unassigned until someone on the team notices them and decides to pick them up by hand, which in practice means the median first response is 3 h 40 min and around 18% of threads are not picked up by anyone on the same day.</p>
+          <h2 class="mt-5 text-[13px] font-medium text-gray-900">Goals</h2>
+          <p class="js-sec -mx-2 mt-1.5 rounded-md px-2 transition-colors duration-1000" data-sec="goals">Make response times better and make sure fewer conversations get missed.</p>
+          <h2 class="mt-5 text-[13px] font-medium text-gray-900">Rules</h2>
+          <table class="mt-2 w-full text-left text-[13px]">
+            <thead class="text-xs text-gray-500"><tr class="border-b border-gray-100"><th class="py-1.5 font-normal">Rule</th><th class="hidden py-1.5 font-normal sm:table-cell">Applies to</th><th class="py-1.5 text-right font-normal">Default</th></tr></thead>
+            <tbody class="divide-y divide-gray-100">
+              <tr><td class="py-2 text-gray-900">Round robin by open threads</td><td class="hidden py-2 sm:table-cell">All inboxes</td><td class="py-2 text-right">On</td></tr>
+              <tr><td class="py-2 text-gray-900">Skip teammates set to away</td><td class="hidden py-2 sm:table-cell">All inboxes</td><td class="py-2 text-right">On</td></tr>
+              <tr><td class="py-2 text-gray-900">Cap at 12 open threads</td><td class="hidden py-2 sm:table-cell">Support, Billing</td><td class="py-2 text-right">Off</td></tr>
+            </tbody>
+          </table>
+          <h2 class="mt-5 text-[13px] font-medium text-gray-900">Rollout</h2>
+          <p class="js-sec -mx-2 mt-1.5 rounded-md px-2 transition-colors duration-1000" data-sec="rollout">Beta for 40 workspaces on January 12, 2027. General availability on February 2, as long as the reassignment rate stays under 8% during the beta.</p>
+        </article>
+      </div>
+
+      <aside id="ai-side-panel-1-aside" class="js-aside shrink-0 overflow-hidden border-t border-gray-200 transition-[width] duration-300 ease-out motion-reduce:transition-none lg:w-[22rem] lg:border-t-0 lg:border-l" aria-label="Assistant">
+        <div class="flex h-full flex-col lg:w-[22rem]">
+          <div class="flex items-center justify-between gap-2 border-b border-gray-100 px-4 py-2.5">
+            <div class="flex items-center gap-2 text-[13px]">
+              <span class="flex size-5 items-center justify-center rounded-md bg-violet-50 text-violet-600"><svg class="size-3" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.5l1.4 3.6 3.6 1.4-3.6 1.4L8 11.5 6.6 7.9 3 6.5l3.6-1.4zM12.5 10.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z" /></svg></span>
+              <span class="font-medium text-gray-900">Assistant</span>
+              <span class="text-xs text-gray-500">Reads this page</span>
+            </div>
+            <button type="button" class="js-collapse flex size-7 items-center justify-center rounded-md text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-900 focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:outline-none" aria-label="Collapse assistant" aria-expanded="true" aria-controls="ai-side-panel-1-aside">
+              <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2.75" width="12" height="10.5" rx="2" /><path d="M10 2.75v10.5M6 6.5 7.5 8 6 9.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </button>
+          </div>
+          <div class="js-log flex min-h-[18rem] flex-1 flex-col gap-4 overflow-y-auto px-4 py-4 max-lg:max-h-[30rem]" aria-live="polite">
+            <div class="js-intro mt-auto">
+              <p class="text-[13px] font-medium text-gray-900">Ask about this spec</p>
+              <p class="mt-0.5 text-xs text-gray-500">Answers come from this page. Edits wait for your review.</p>
+            </div>
+          </div>
+          <div class="border-t border-gray-100 p-3">
+            <div class="js-chips mb-2.5 flex flex-wrap gap-1.5"></div>
+            <form class="js-form rounded-lg border border-gray-200 bg-white focus-within:border-violet-500 focus-within:ring-1 focus-within:ring-violet-500">
+              <div class="js-ctx mx-2 mt-2 flex items-center gap-1.5 rounded-md bg-gray-50 py-1 pr-1 pl-2 text-xs text-gray-600" hidden>
+                <svg class="size-3 shrink-0 text-gray-400" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 4h4v4H5c0 1.5.5 2.5 2 3l-.5 1.5C4 11.8 3 10 3 8zm6 0h4v4h-2c0 1.5.5 2.5 2 3l-.5 1.5C10 11.8 9 10 9 8z" /></svg>
+                <span class="js-ctx-text min-w-0 flex-1 truncate"></span>
+                <button type="button" class="js-ctx-clear flex size-5 items-center justify-center rounded text-gray-400 hover:bg-gray-200 hover:text-gray-700" aria-label="Remove selected passage"><svg class="size-3" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m4.5 4.5 7 7m0-7-7 7" stroke-linecap="round" /></svg></button>
+              </div>
+              <div class="flex items-center gap-2 py-1.5 pr-1.5 pl-3">
+                <input class="js-input min-w-0 flex-1 border-0 bg-transparent p-0 text-[13px] text-gray-900 placeholder:text-gray-400 focus:ring-0" placeholder="Ask about this page" aria-label="Ask the assistant" autocomplete="off" />
+                <button type="submit" class="flex size-7 shrink-0 items-center justify-center rounded-md bg-violet-600 text-white transition-colors hover:bg-violet-700 focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:outline-none" aria-label="Send">
+                  <svg class="size-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <script>
+      ;(function () {
+        var root = document.getElementById('ai-side-panel-1')
+        var page = root.querySelector('.js-page'), log = root.querySelector('.js-log'), aside = root.querySelector('.js-aside')
+        var input = root.querySelector('.js-input'), chipsEl = root.querySelector('.js-chips'), ctx = root.querySelector('.js-ctx')
+        var NAMES = { summary: 'Summary', problem: 'Problem', goals: 'Goals', rollout: 'Rollout' }
+        var EDITS = {
+          problem: 'Right now, conversations in shared inboxes sit unassigned until someone picks them up by hand, so the median first response is 3 h 40 min and 18% of threads are not picked up on the same day.',
+          goals: 'Cut the median first response from 3 h 40 min to under 1 h, and same-day unassigned threads from 18% to under 3%, by March 2027.',
+          summary: 'Auto-assignment routes each new shared inbox conversation to the teammate with the fewest open threads, so nothing waits in an unowned queue.',
+          rollout: 'Beta for 40 workspaces on January 12, 2027. General availability on February 2 if reassignment stays under 8%.',
+        }
+        var ANSWERS = {
+          summary: ['This spec adds auto-assignment to shared inboxes:', 'New conversations go to the teammate with the fewest open threads, skipping anyone set to away.', 'Today the median first response is 3 h 40 min and 18% of threads wait all day.', 'Beta opens to 40 workspaces on January 12, 2027; GA follows on February 2 if reassignment stays under 8%.'],
+          open: ['Two things the page leaves open:', 'Goals has no numbers yet, so the beta has nothing to be measured against.', 'The 12-thread cap is off by default, and the page does not say who can turn it on.'],
+          explain: ['That passage sets the baseline the feature has to beat.', 'It is the only place the page states today’s numbers, so the Goals section should reuse them.'],
+          none: ['This page does not cover that.', 'The closest section is Rules, which lists the three assignment defaults.'],
+        }
+        var IDLE = [['Summarize this page', 'summary'], ['Tighten the problem', 'edit:problem'], ['Make goals measurable', 'edit:goals'], ['What is still open?', 'open']]
+        var PICKED = [['Tighten this', 'edit:sel'], ['Explain this', 'explain']]
+        var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches
+        var picked = null, busy = false
+
+        function esc(s) { return s.replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c] }) }
+        function diff(a, b) {
+          var A = a.split(' '), B = b.split(' '), n = A.length, m = B.length, T = [], i, j, out = [], res = [], run = []
+          for (i = n; i >= 0; i--) { T[i] = []; for (j = m; j >= 0; j--) T[i][j] = i === n || j === m ? 0 : A[i] === B[j] ? T[i + 1][j + 1] + 1 : Math.max(T[i + 1][j], T[i][j + 1]) }
+          for (i = 0, j = 0; i < n || j < m;) {
+            if (i < n && j < m && A[i] === B[j]) { out.push(['=', A[i]]); i++; j++ }
+            else if (i < n && (j === m || T[i + 1][j] >= T[i][j + 1])) out.push(['-', A[i++]])
+            else out.push(['+', B[j++]])
+          }
+          for (i = 1; i < out.length - 1; i++) if (out[i][0] === '=' && out[i][1].length <= 3 && out[i - 1][0] !== '=' && out[i + 1][0] !== '=') out.splice(i, 1, ['-', out[i][1]], ['+', out[i][1]])
+          out.concat([['=']]).forEach(function (o) {
+            if (o[0] !== '=') return run.push(o)
+            res = res.concat(run.filter(function (q) { return q[0] === '-' }), run.filter(function (q) { return q[0] === '+' }))
+            run = []
+            if (o.length > 1) res.push(o)
+          })
+          return res
+        }
+        function chips(list) {
+          chipsEl.innerHTML = ''
+          list.forEach(function (c) {
+            var b = document.createElement('button')
+            b.type = 'button'
+            b.className = 'rounded-full border border-gray-200 px-2.5 py-1 text-xs text-gray-700 transition-colors hover:bg-gray-50 hover:text-gray-900 focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:outline-none disabled:opacity-50'
+            b.textContent = c[0]
+            b.addEventListener('click', function () { ask(c[0], c[1]) })
+            chipsEl.appendChild(b)
+          })
+        }
+        function add(html, cls) {
+          var intro = log.querySelector('.js-intro')
+          if (intro) intro.remove()
+          var el = document.createElement('div')
+          el.className = cls
+          el.innerHTML = html
+          log.appendChild(el)
+          log.scrollTop = log.scrollHeight
+          return el
+        }
+        function label() { return '<p class="mb-1 flex items-center gap-1.5 text-xs text-gray-500"><svg class="size-3 text-violet-600" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.5l1.4 3.6 3.6 1.4-3.6 1.4L8 11.5 6.6 7.9 3 6.5l3.6-1.4z" /></svg>Assistant</p>' }
+        // Stream words into an element, then call done.
+        function stream(el, text, done) {
+          var w = text.split(' '), k = 0
+          ;(function tick() {
+            if (k >= w.length || reduced) { el.textContent = text; log.scrollTop = log.scrollHeight; return done && done() }
+            el.textContent += (k ? ' ' : '') + w[k++]
+            log.scrollTop = log.scrollHeight
+            setTimeout(tick, 28 + Math.random() * 45)
+          })()
+        }
+        function answer(lines, done) {
+          var box = add(label() + '<p class="js-a text-[13px] leading-5 text-gray-900"></p><ul class="js-ul mt-1.5 space-y-1 text-[13px] leading-5 text-gray-700"></ul>', '')
+          stream(box.querySelector('.js-a'), lines[0], function next() {
+            var rest = lines.slice(1)
+            ;(function one(i) {
+              if (i >= rest.length) return done()
+              var li = document.createElement('li')
+              li.className = 'flex gap-2 before:mt-2 before:size-1 before:shrink-0 before:rounded-full before:bg-gray-400'
+              li.appendChild(document.createElement('span'))
+              box.querySelector('.js-ul').appendChild(li)
+              stream(li.firstChild, rest[i], function () { one(i + 1) })
+            })(0)
+          })
+        }
+        function proposal(sec, done) {
+          var p = page.querySelector('[data-sec="' + sec + '"]'), ops = diff(p.textContent.trim(), EDITS[sec])
+          var plus = 0, minus = 0, body = ops.map(function (o) {
+            if (o[0] === '-') { minus++; return '<del class="rounded-sm bg-red-50 text-red-700 line-through decoration-red-400">' + esc(o[1]) + '</del>' }
+            if (o[0] === '+') { plus++; return '<ins class="rounded-sm bg-green-50 text-green-800 no-underline">' + esc(o[1]) + '</ins>' }
+            return esc(o[1])
+          }).join(' ')
+          var card = add(label() + '<p class="js-a mb-2 text-[13px] leading-5 text-gray-900"></p>' +
+            '<div class="js-card overflow-hidden rounded-lg border border-gray-200 opacity-0 transition-opacity duration-300">' +
+            '<div class="flex items-center justify-between border-b border-gray-100 px-3 py-1.5 text-xs"><span class="font-medium text-gray-900">Edit · ' + NAMES[sec] + '</span><span class="font-mono tabular-nums"><span class="text-green-700">+' + plus + '</span> <span class="text-red-600">−' + minus + '</span></span></div>' +
+            '<p class="px-3 py-2.5 text-[13px] leading-6 text-gray-700">' + body + '</p>' +
+            '<div class="js-foot flex items-center justify-end gap-1.5 border-t border-gray-100 px-2 py-1.5">' +
+            '<button type="button" data-act="skip" class="rounded-md px-2 py-1 text-xs font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900 focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:outline-none">Skip</button>' +
+            '<button type="button" data-act="apply" class="rounded-md bg-violet-600 px-2.5 py-1 text-xs font-medium text-white transition-colors hover:bg-violet-700 focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:outline-none">Apply edit</button></div></div>', '')
+          card.setAttribute('data-sec', sec)
+          stream(card.querySelector('.js-a'), sec === 'goals' ? 'Goals has no numbers. This reuses the baseline from Problem:' : 'Here is a tighter version of ' + NAMES[sec] + ':', function () {
+            card.querySelector('.js-card').classList.remove('opacity-0')
+            log.scrollTop = log.scrollHeight
+            done()
+          })
+        }
+        function settle(card, applied) {
+          var sec = card.getAttribute('data-sec'), p = page.querySelector('[data-sec="' + sec + '"]'), foot = card.querySelector('.js-foot')
+          if (applied) {
+            card.setAttribute('data-old', p.textContent)
+            p.style.opacity = '0.3'
+            setTimeout(function () {
+              p.textContent = EDITS[sec]
+              p.style.transition = 'opacity 300ms, background-color 1000ms'
+              p.style.opacity = ''
+              p.classList.add('bg-violet-50')
+              p.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' })
+              setTimeout(function () { p.classList.remove('bg-violet-50') }, 1400)
+            }, reduced ? 0 : 180)
+          }
+          foot.innerHTML = '<span class="mr-auto flex items-center gap-1.5 pl-1 text-xs ' + (applied ? 'text-green-700' : 'text-gray-500') + '">' +
+            (applied ? '<svg class="size-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" stroke-linecap="round" stroke-linejoin="round"/></svg>Applied to ' + NAMES[sec] : 'Skipped') + '</span>' +
+            (applied ? '<button type="button" data-act="undo" class="rounded-md px-2 py-1 text-xs font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900 focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:outline-none">Undo</button>' : '')
+        }
+        function ask(text, intent) {
+          if (busy) return
+          busy = true
+          ;[].forEach.call(chipsEl.children, function (b) { b.disabled = true })
+          var q = picked
+          add((q ? '<p class="mb-1 truncate border-l-2 border-gray-200 pl-2 text-xs text-gray-500">' + esc(q.text) + '</p>' : '') + '<p class="text-[13px] leading-5 text-gray-900">' + esc(text) + '</p>', 'ml-8 self-end rounded-lg bg-gray-100 px-3 py-2')
+          clearPick()
+          var dots = add(label() + '<p class="flex items-center gap-1 text-xs text-gray-500"><span class="size-1 animate-pulse rounded-full bg-gray-400"></span>Reading the page…</p>', '')
+          function done() { busy = false; chips(IDLE) }
+          setTimeout(function () {
+            dots.remove()
+            if (intent === 'edit:sel') intent = 'edit:' + q.sec
+            if (intent.indexOf('edit:') === 0) proposal(intent.slice(5), done)
+            else answer(ANSWERS[intent] || ANSWERS.none, done)
+          }, reduced ? 0 : 650)
+        }
+        function clearPick() { picked = null; ctx.hidden = true; chips(IDLE); input.placeholder = 'Ask about this page' }
+
+        page.addEventListener('mouseup', function () {
+          var s = window.getSelection(), t = s.toString().trim(), n = s.anchorNode && s.anchorNode.parentNode
+          var p = n && n.closest ? n.closest('[data-sec]') : null
+          if (!t || !p) return
+          picked = { text: '“' + t + '”', sec: p.getAttribute('data-sec') }
+          root.querySelector('.js-ctx-text').textContent = picked.text
+          ctx.hidden = false
+          input.placeholder = 'Ask about the selection'
+          chips(PICKED)
+          if (aside.hidden) toggle(true)
+        })
+        root.querySelector('.js-ctx-clear').addEventListener('click', clearPick)
+        root.querySelector('.js-form').addEventListener('submit', function (e) {
+          e.preventDefault()
+          var v = input.value.trim(), l = v.toLowerCase()
+          if (!v) return
+          input.value = ''
+          ask(v, picked && /tight|short|rewrite|clear|edit/.test(l) ? 'edit:sel' : picked ? 'explain' : /summar|tl;?dr|overview/.test(l) ? 'summary' : /goal|measur|metric/.test(l) ? 'edit:goals' : /tight|problem/.test(l) ? 'edit:problem' : /open|risk|question|missing/.test(l) ? 'open' : 'none')
+        })
+        log.addEventListener('click', function (e) {
+          var b = e.target.closest('[data-act]')
+          if (!b) return
+          var card = b.closest('[data-sec]'), act = b.getAttribute('data-act')
+          if (act === 'undo') {
+            page.querySelector('[data-sec="' + card.getAttribute('data-sec') + '"]').textContent = card.getAttribute('data-old')
+            card.querySelector('.js-foot').innerHTML = '<span class="mr-auto pl-1 text-xs text-gray-500">Undone</span>'
+          } else settle(card, act === 'apply')
+        })
+        // Collapse slides the panel shut on wide screens; on phones it simply hides.
+        function toggle(open) {
+          var wide = window.matchMedia('(min-width: 1024px)').matches
+          root.querySelectorAll('[aria-controls]').forEach(function (b) { b.setAttribute('aria-expanded', String(open)) })
+          if (open) {
+            aside.hidden = false
+            if (wide && !reduced) { aside.style.width = '0px'; void aside.offsetWidth }
+            aside.style.width = ''
+          } else if (wide && !reduced) {
+            aside.style.width = '0px'
+            setTimeout(function () { if (aside.style.width === '0px') aside.hidden = true }, 300)
+          } else aside.hidden = true
+        }
+        root.querySelector('.js-toggle').addEventListener('click', function () { toggle(aside.hidden) })
+        root.querySelector('.js-collapse').addEventListener('click', function () { toggle(false); root.querySelector('.js-toggle').focus() })
+        chips(IDLE)
+      })()
+    </script>
+  </body>
+</html>
