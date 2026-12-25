@@ -15,15 +15,23 @@ const DRY_RUN = process.argv.includes('--dry-run')
 
 const plans = [
   { id: 'yearly', name: 'Tessera Pro (yearly)', amount: pricing.yearly.price, recurring: 'year' },
-  { id: 'lifetime', name: 'Tessera Pro (lifetime)', amount: pricing.lifetime.price, recurring: null },
+  {
+    id: 'lifetime',
+    name: 'Tessera Pro (lifetime)',
+    amount: pricing.lifetime.price,
+    recurring: null,
+  },
 ]
 
 // Stripe takes form-encoded bodies with bracket keys: { a: { b: 1 } } -> a[b]=1
 function encode(value, prefix, out = new URLSearchParams()) {
   for (const [key, item] of Object.entries(value)) {
     const name = prefix ? `${prefix}[${key}]` : key
-    if (item !== null && typeof item === 'object') encode(item, name, out)
-    else out.append(name, String(item))
+    if (item !== null && typeof item === 'object') {
+      encode(item, name, out)
+    } else {
+      out.append(name, String(item))
+    }
   }
   return out
 }
@@ -36,15 +44,22 @@ async function stripe(method, path, body) {
     body: method === 'POST' ? encode(body) : undefined,
   })
   const json = await response.json()
-  if (!response.ok) throw new Error(`${method} ${path}: ${json.error?.message}`)
+  if (!response.ok) {
+    throw new Error(`${method} ${path}: ${json.error?.message}`)
+  }
   return json
 }
 
 async function ensurePrice(plan) {
   const lookupKey = `tessera_pro_${plan.id}_${plan.amount}`
   const found = await stripe('GET', 'prices', { lookup_keys: [lookupKey], active: true })
-  if (found.data.length) return found.data[0]
-  const product = await stripe('POST', 'products', { name: plan.name, metadata: { tessera_plan: plan.id } })
+  if (found.data.length) {
+    return found.data[0]
+  }
+  const product = await stripe('POST', 'products', {
+    name: plan.name,
+    metadata: { tessera_plan: plan.id },
+  })
   return stripe('POST', 'prices', {
     product: product.id,
     currency: pricing.currency.toLowerCase(),
@@ -57,22 +72,32 @@ async function ensurePrice(plan) {
 async function ensureLink(plan, price) {
   const links = await stripe('GET', 'payment_links', { active: true, limit: 100 })
   const found = links.data.find((link) => link.metadata?.tessera_price === price.id)
-  if (found) return found
+  if (found) {
+    return found
+  }
   return stripe('POST', 'payment_links', {
     line_items: [{ price: price.id, quantity: 1 }],
     metadata: { tessera_plan: plan.id, tessera_price: price.id },
     allow_promotion_codes: true,
     after_completion: { type: 'redirect', redirect: { url: `${SITE_URL}/pro/thanks/` } },
     // Pro access is tied to a GitHub account, so ask for it at checkout.
-    custom_fields: [{ key: 'github', type: 'text', label: { type: 'custom', custom: 'GitHub username' } }],
+    custom_fields: [
+      { key: 'github', type: 'text', label: { type: 'custom', custom: 'GitHub username' } },
+    ],
   })
 }
 
 if (DRY_RUN) {
-  for (const plan of plans) console.log(`${plan.name}: $${plan.amount} ${plan.recurring ? `per ${plan.recurring}` : 'once'}`)
+  for (const plan of plans) {
+    console.log(
+      `${plan.name}: $${plan.amount} ${plan.recurring ? `per ${plan.recurring}` : 'once'}`,
+    )
+  }
   console.log(`Buyers return to ${SITE_URL}/pro/thanks/`)
 } else {
-  if (!KEY) throw new Error('Set STRIPE_SECRET_KEY first.')
+  if (!KEY) {
+    throw new Error('Set STRIPE_SECRET_KEY first.')
+  }
   console.log(KEY.startsWith('sk_live') ? 'LIVE mode' : 'Test mode')
   for (const plan of plans) {
     const price = await ensurePrice(plan)
