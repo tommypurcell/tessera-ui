@@ -238,7 +238,7 @@ function startMosaic(hero: HTMLElement, stage: HTMLElement, canvas: HTMLCanvasEl
             scale: new THREE.Vector3(width, height, (width + height) / 2),
             isMetal,
             tint: random(),
-            scatter: home.clone().multiplyScalar(1.5 + random() * 0.9).add(new THREE.Vector3(random() - 0.5, random() - 0.5, random() - 0.5).multiplyScalar(1.2)),
+            scatter: home.clone().multiplyScalar(1.3 + random() * 0.7).add(new THREE.Vector3(random() - 0.5, random() - 0.5, random() - 0.5).multiplyScalar(0.9)),
             tumble: new THREE.Quaternion().setFromEuler(new THREE.Euler(random() * 6, random() * 6, random() * 6)),
             delay: (home.y + 1.5) * 0.3 + random() * 0.5,
             relief: 0.09 + random() * 0.07,
@@ -353,13 +353,15 @@ function startMosaic(hero: HTMLElement, stage: HTMLElement, canvas: HTMLCanvasEl
       position.copy(tile.home).addScaledVector(tile.outward, tile.relief + tile.lift + swell)
       position.lerpVectors(tile.scatter, position, eased)
       rotation.slerpQuaternions(tile.tumble, tile.quaternion, eased)
-      scale.copy(tile.scale).multiplyScalar(Math.min(1, progress * 5) * (0.45 + 0.55 * eased))
+      scale.copy(tile.scale).multiplyScalar(0.45 + 0.55 * eased)
       tile.mesh.setMatrixAt(tile.index, matrix.compose(position, rotation, scale))
     }
     meshes.forEach((mesh) => {
       mesh.instanceMatrix.needsUpdate = true
     })
-    core.scale.setScalar(1 - Math.pow(1 - Math.min(1, assembleClock / 2.4), 3))
+    // The core grows in with the tiles, so it is never seen alone
+    const grown = Math.min(1, Math.max(0, (assembleClock - 0.35) / 1.9))
+    core.scale.setScalar(grown * grown * (3 - 2 * grown))
   }
 
   const cleanups: (() => void)[] = []
