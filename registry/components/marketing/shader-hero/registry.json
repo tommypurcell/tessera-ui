@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "name": "marketing-shader-hero",
+  "tier": "pro",
+  "title": "Shader Hero",
+  "description": "Hero section with a full-bleed real-time fragment shader behind real HTML: flowing liquid noise in the violet range that bends toward the pointer, carries a soft light with it and ripples on click, under an eyebrow, headline, subheadline and two calls to action.",
+  "category": "marketing/hero",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "hero",
+    "shader",
+    "webgl",
+    "fragment-shader",
+    "animated-background",
+    "pointer",
+    "landing-page",
+    "motion"
+  ],
+  "useWhen": [
+    "The top of a launch or product landing page needs a moving background that still leaves the headline and buttons as real, selectable, indexable HTML.",
+    "You want a pointer-reactive backdrop without shipping a 3D library; the shader is about 40 lines of GLSL on plain WebGL.",
+    "A brand moment where one screen has to carry the page, such as a launch announcement or a waitlist."
+  ],
+  "avoidWhen": [
+    "The hero must show the product itself; use marketing-banners with a screenshot or marketing-mosaic-object-hero with an object beside the copy.",
+    "The page already has heavy motion below the fold, or the section is not the first screen; use a static marketing-banners hero instead.",
+    "You need motion in the type rather than behind it; use marketing-rotating-text."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The section is full-bleed with a 680px minimum height. Copy stays centered in a max-w-3xl column; at 390px the headline drops to 2.6rem, the primary nav hides, and the two buttons stack at full width. The canvas renders at up to 2x device pixels and never more than 1.8 million pixels, so large screens draw below native size.",
+  "accessibility": [
+    "The canvas, static gradient and scrim are aria-hidden and ignore pointer events; the eyebrow, h1, paragraph and links are ordinary HTML above them and stay selectable.",
+    "A radial scrim sits between the shader and the copy so the headline, body and footnote keep at least 4.5:1 contrast over the brightest part of the flow in both palettes.",
+    "With prefers-reduced-motion, or when WebGL or its derivatives extension is missing, the shader never starts and a static CSS gradient in the same colors stays in place.",
+    "Rendering pauses when the hero scrolls off screen or the tab is hidden, and every link has a visible focus ring."
+  ],
+  "compatibleWith": [
+    "marketing-headers",
+    "marketing-logo-clouds",
+    "marketing-feature-grids",
+    "marketing-ctas"
+  ],
+  "variants": [
+    {
+      "id": "shader-hero-1",
+      "title": "Liquid aurora hero",
+      "description": "Centered hero over a pale lavender and pink liquid flow, with dark type, a gray-950 primary button and a frosted secondary button.",
+      "source": {
+        "html": "../../../../public/examples/marketing/shader-hero/1.html",
+        "tsx": "tsx/ShaderHeroVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "idle-drift",
+        "pointer-follow",
+        "click-ripple",
+        "paused-offscreen",
+        "reduced-motion"
+      ],
+      "accessibility": [
+        "The white scrim keeps gray-950 and gray-800 text above 4.5:1 where the flow turns violet behind the copy."
+      ]
+    },
+    {
+      "id": "shader-hero-1-dark",
+      "title": "Liquid aurora hero (Dark)",
+      "description": "The same hero over a near-black indigo flow with violet and fuchsia light, white type, a white primary button and a frosted secondary button.",
+      "source": {
+        "html": "../../../../public/examples/marketing/shader-hero/1-dark.html",
+        "tsx": "tsx/ShaderHeroVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "idle-drift",
+        "pointer-follow",
+        "click-ripple",
+        "paused-offscreen",
+        "reduced-motion"
+      ],
+      "accessibility": [
+        "The dark scrim holds white and gray-200 text above 4.5:1 where the fuchsia glow passes behind the copy."
+      ]
+    }
+  ]
+}
