@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" class="dark bg-gray-950 font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-2xl bg-gray-950 p-6">
+    <section id="agent-routines-1-dark" class="rounded-xl border border-gray-800 bg-gray-900 shadow-sm" aria-label="Agent routines">
+      <header class="flex items-start justify-between gap-3 border-b border-gray-800 px-4 py-3.5">
+        <div>
+          <h2 class="text-sm font-medium text-gray-100">Routines</h2>
+          <p class="js-meta mt-0.5 text-xs text-gray-400">3 active · 1 paused · times in Asia/Bangkok</p>
+        </div>
+        <p class="shrink-0 text-right text-xs whitespace-nowrap text-gray-400">This week<span class="js-week block text-sm font-medium text-gray-100 tabular-nums">37 runs</span></p>
+      </header>
+      <ul class="js-list divide-y divide-gray-800"></ul>
+      <form class="js-new border-t border-gray-800 bg-gray-800/60 px-4 py-3.5">
+        <p class="text-xs font-medium text-gray-400">New routine</p>
+        <div class="mt-2 flex flex-wrap items-center gap-x-1.5 gap-y-2 text-[13px] text-gray-300">
+          <span>Every</span>
+          <label class="sr-only" for="ar-when">Schedule</label>
+          <select id="ar-when" class="js-when rounded-md border-gray-800 bg-gray-900 py-1 pr-7 pl-2 text-[13px] text-gray-100 focus:border-violet-500 focus:ring-violet-500/30">
+            <option value="weekday">weekday at 9:00</option><option value="hourly">hour</option><option value="monday">Monday at 8:00</option><option value="nightly">night at 2:00</option>
+          </select><span class="-ml-1">,</span>
+          <label class="sr-only" for="ar-what">Task</label>
+          <select id="ar-what" class="js-what rounded-md border-gray-800 bg-gray-900 py-1 pr-7 pl-2 text-[13px] text-gray-100 focus:border-violet-500 focus:ring-violet-500/30">
+            <option value="digest">send a digest of new signups</option><option value="tickets">summarise new support tickets</option><option value="issues">triage new GitHub issues</option><option value="churn">flag accounts at risk of churn</option>
+          </select>
+          <span>and</span>
+          <label class="sr-only" for="ar-where">Destination</label>
+          <select id="ar-where" class="js-where rounded-md border-gray-800 bg-gray-900 py-1 pr-7 pl-2 text-[13px] text-gray-100 focus:border-violet-500 focus:ring-violet-500/30">
+            <option value="growth">post to #growth</option><option value="email">email me</option><option value="linear">open Linear tickets</option>
+          </select>
+          <button type="submit" class="js-create ml-auto inline-flex h-8 items-center rounded-lg bg-violet-500 px-3 text-[13px] font-medium text-white hover:bg-violet-400 focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 focus-visible:outline-none">Create</button>
+        </div>
+        <p class="js-toast mt-2 text-xs text-gray-400" role="status">Routines run as you, with the connectors you have granted.</p>
+      </form>
+    </section>
+
+    <script>
+      ;(function () {
+        var root = document.getElementById('agent-routines-1-dark')
+        var R = [
+          { when: 'Every weekday at 9:00', what: 'summarise new support tickets and post to', to: '#support', tools: ['Zendesk', 'Slack'], next: 8, period: 86400, on: true,
+            runs: [['Yesterday 9:00', 'ok', 52, 'Posted a summary of 14 tickets'], ['Dec 23, 9:00', 'ok', 47, 'Posted a summary of 11 tickets'], ['Dec 22, 9:00', 'ok', 61, 'Posted a summary of 19 tickets'], ['Dec 19, 9:00', 'fail', 12, 'Slack rate limit, retried at 9:05']] },
+          { when: 'Every hour', what: 'check failed Stripe payments and email', to: 'the account owner', tools: ['Stripe', 'Gmail'], next: 2472, period: 3600, on: true,
+            runs: [['Today 13:00', 'ok', 64, '2 owners emailed · $318 at risk'], ['Today 12:00', 'ok', 38, 'No failed payments'], ['Today 11:00', 'ok', 71, '1 owner emailed · $49 at risk']] },
+          { when: 'Every Monday at 8:00', what: 'draft the weekly metrics report and post to', to: '#leadership', tools: ['Postgres', 'Notion', 'Slack'], next: 154800, period: 604800, on: true,
+            runs: [['Dec 21, 8:00', 'fail', 300, 'Postgres query timed out after 5 min'], ['Dec 14, 8:00', 'ok', 142, 'Report posted · 6 charts'], ['Dec 7, 8:00', 'ok', 156, 'Report posted · 6 charts']] },
+          { when: 'Every night at 2:00', what: 'triage new GitHub issues and label', to: 'tessera-ui', tools: ['GitHub'], next: 46800, period: 86400, on: false,
+            runs: [['Dec 18, 2:00', 'ok', 88, 'Labelled 7 issues, closed 2 duplicates']] },
+        ]
+        var WHEN = { weekday: ['Every weekday at 9:00', 86400], hourly: ['Every hour', 3600], monday: ['Every Monday at 8:00', 604800], nightly: ['Every night at 2:00', 86400] }
+        var WHAT = { digest: ['send a digest of new signups', 'Postgres'], tickets: ['summarise new support tickets', 'Zendesk'], issues: ['triage new GitHub issues', 'GitHub'], churn: ['flag accounts at risk of churn', 'Stripe'] }
+        var WHERE = { growth: ['and post to', '#growth', 'Slack'], email: ['and email', 'me', 'Gmail'], linear: ['and open tickets in', 'Linear', 'Linear'] }
+        var open = {}, week = 37
+        function $(s) { return root.querySelector(s) }
+        function dur(s) { return s >= 60 ? Math.floor(s / 60) + 'm ' + ('0' + (s % 60)).slice(-2) + 's' : s + ' s' }
+        function cd(s) {
+          if (s >= 86400) return Math.floor(s / 86400) + 'd ' + Math.floor((s % 86400) / 3600) + 'h'
+          if (s >= 3600) return Math.floor(s / 3600) + 'h ' + ('0' + Math.floor((s % 3600) / 60)).slice(-2) + 'm'
+          return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2)
+        }
+        function dot(st) { return '<span class="size-1.5 shrink-0 rounded-full ' + (st === 'ok' ? 'bg-green-500' : st === 'fail' ? 'bg-red-600' : 'animate-pulse bg-violet-500') + '"></span>' }
+        function last(r) {
+          if (r.running) return '<span class="flex items-center gap-1.5 text-violet-300">' + dot('run') + 'Running · ' + r.running + ' s</span>'
+          var l = r.runs[0]
+          if (!l) return '<span class="flex items-center gap-1.5"><span class="size-1.5 rounded-full bg-gray-600"></span>No runs yet</span>'
+          return '<span class="flex items-center gap-1.5">' + dot(l[1]) + (l[1] === 'ok' ? 'Succeeded' : 'Failed') + ' ' + l[0].replace(/^(Today|Yesterday|Just now)/, function (m) { return m.toLowerCase() }) + ' · ' + dur(l[2]) + '</span>'
+        }
+        function row(r, i) {
+          var h = '<li class="px-4 py-3.5"><div class="flex items-start gap-3">'
+          h += '<button type="button" role="switch" aria-checked="' + r.on + '" aria-label="' + (r.on ? 'Pause' : 'Resume') + ' routine" data-i="' + i + '" class="js-pause group mt-0.5 inline-flex h-5 w-9 shrink-0 items-center rounded-full p-0.5 transition-colors ' + (r.on ? 'bg-violet-500' : 'bg-gray-700') + ' focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 focus-visible:outline-none"><span class="size-4 rounded-full bg-white shadow-sm transition-transform ' + (r.on ? 'translate-x-4' : '') + '"></span></button>'
+          h += '<div class="min-w-0 flex-1"><p class="text-[13px] ' + (r.on ? 'text-gray-300' : 'text-gray-400') + '"><span class="font-medium ' + (r.on ? 'text-gray-100' : 'text-gray-400') + '">' + r.when + '</span>, ' + r.what + ' <span class="' + (/^#|-/.test(r.to) ? 'font-mono text-xs ' : '') + (r.on ? 'text-gray-100' : 'text-gray-400') + '">' + r.to + '</span></p>'
+          h += '<div class="mt-1.5 flex flex-wrap items-center gap-1.5">' + r.tools.map(function (t) { return '<span class="rounded border border-gray-800 px-1.5 text-[11px]/5 text-gray-400">' + t + '</span>' }).join('') + '</div>'
+          h += '<div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-gray-400 tabular-nums">' + last(r) + '<span class="js-next">' + (r.on ? (r.running ? 'Next run queued' : 'Next in <span class="text-gray-100">' + cd(r.next) + '</span>') : 'Paused') + '</span>'
+          h += '<button type="button" data-i="' + i + '" aria-expanded="' + !!open[i] + '" class="js-toggle-history ml-auto inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 font-medium text-gray-400 hover:bg-gray-800 hover:text-gray-100 focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:outline-none">History<svg class="size-3.5 transition-transform ' + (open[i] ? 'rotate-180' : '') + '" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.2 7.2a.75.75 0 0 1 1.06 0L10 10.94l3.74-3.74a.75.75 0 1 1 1.06 1.06l-4.27 4.27a.75.75 0 0 1-1.06 0L5.2 8.26a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd"/></svg></button></div>'
+          if (open[i]) {
+            if (!r.runs.length) h += '<p class="mt-3 rounded-lg border border-dashed border-gray-800 px-3 py-2 text-xs text-gray-400">History appears after the first run.</p>'
+            else h += '<ol class="mt-3 divide-y divide-gray-800 rounded-lg border border-gray-800 text-xs">' + r.runs.map(function (x) {
+              return '<li class="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-2.5 px-3 py-2">' + dot(x[1]) + '<span class="min-w-0"><span class="text-gray-100">' + x[0] + '</span><span class="block truncate text-gray-400">' + x[3] + '</span></span><span class="text-gray-400 tabular-nums">' + dur(x[2]) + '</span></li>'
+            }).join('') + '</ol>'
+          }
+          return h + '</div></div></li>'
+        }
+        function render() {
+          var a = R.filter(function (r) { return r.on }).length
+          $('.js-list').innerHTML = R.map(row).join('')
+          $('.js-meta').textContent = a + ' active · ' + (R.length - a) + ' paused · times in Asia/Bangkok'
+          $('.js-week').textContent = week + ' runs'
+        }
+        function fire(r) {
+          r.running = 1
+          var t = setInterval(function () {
+            r.running++
+            if (r.running > 4) {
+              clearInterval(t)
+              r.running = 0; r.next = r.period; week++
+              r.runs.unshift(['Just now', 'ok', 41, r.to === '#support' ? 'Posted a summary of 9 tickets' : 'Completed · output delivered'])
+            }
+            render()
+          }, 1000)
+        }
+        setInterval(function () {
+          R.forEach(function (r) { if (r.on && !r.running && --r.next <= 0) fire(r) })
+          render()
+        }, 1000)
+        root.addEventListener('click', function (e) {
+          var p = e.target.closest('.js-pause'), hb = e.target.closest('.js-toggle-history')
+          if (p) { var r = R[p.dataset.i]; r.on = !r.on; render(); root.querySelector('.js-pause[data-i="' + p.dataset.i + '"]').focus() }
+          if (hb) { open[hb.dataset.i] = !open[hb.dataset.i]; render(); root.querySelector('.js-toggle-history[data-i="' + hb.dataset.i + '"]').focus() }
+        })
+        $('.js-new').addEventListener('submit', function (e) {
+          e.preventDefault()
+          var w = WHEN[$('.js-when').value], t = WHAT[$('.js-what').value], d = WHERE[$('.js-where').value]
+          R.push({ when: w[0], what: t[0] + ' ' + d[0], to: d[1], tools: t[1] === d[2] ? [t[1]] : [t[1], d[2]], next: Math.min(w[1], 1800 + Math.round(Math.random() * 1200)), period: w[1], on: true, runs: [] })
+          render()
+          $('.js-toast').textContent = 'Routine created · ' + w[0].toLowerCase() + ', ' + t[0] + ' ' + d[0] + ' ' + d[1]
+        })
+        render()
+      })()
+    </script>
+  </body>
+</html>
