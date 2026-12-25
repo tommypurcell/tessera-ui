@@ -138,7 +138,7 @@ function Tile({ tile, index, style, grab = false, opener = false }) {
   )
 }
 
-export function ScrollToast({ total, heroSelector = '#home-hero' }) {
+export function ScrollToast({ heroSelector = '#home-hero' }) {
   const [visible, setVisible] = useState(false)
   const [dismissed, setDismissed] = useState(true)
 
@@ -202,8 +202,8 @@ export function ScrollToast({ total, heroSelector = '#home-hero' }) {
     >
       <CopyLine command="npx tessera-ui@latest init" className="field-toast-copy" />
       <span className="field-toast-sep" aria-hidden="true" />
-      <Link href="/components" className="field-toast-link" tabIndex={visible ? 0 : -1}>
-        Browse {total} components
+      <Link href="/pro" className="field-toast-link" tabIndex={visible ? 0 : -1}>
+        See the premium library
         <Arrow />
       </Link>
       <button
@@ -227,7 +227,7 @@ export function ScrollToast({ total, heroSelector = '#home-hero' }) {
   )
 }
 
-export default function HomeHero({ total, tiles, stripTiles, quickItems }) {
+export default function HomeHero({ tiles, stripTiles, quickItems }) {
   const sectionReference = useRef(null)
   const layerReferences = useRef([])
   const [mode, setMode] = useState(null)
@@ -654,8 +654,8 @@ export default function HomeHero({ total, tiles, stripTiles, quickItems }) {
               </span>
             ))}
           </h1>
-          <Link href="/components" className="field-cta">
-            Browse {total} components
+          <Link href="/pro" className="field-cta">
+            See the premium library
             <Arrow />
           </Link>
           <CopyLine command="npx tessera-ui@latest init" className="field-command" />

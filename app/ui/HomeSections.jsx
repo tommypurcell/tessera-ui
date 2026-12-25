@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { Plus } from 'lucide-react'
 
-import CopyCommand from './CopyCommand'
+import PremiumBand from './home/PremiumBand'
 import LibraryExplorer from './LibraryExplorer'
 
 const questions = [
@@ -34,10 +34,11 @@ const questions = [
 
 // Everything on the homepage below the hero. `agentSection` (the coding-agent
 // cards, built in app/page.jsx) sits between the library and the FAQ.
-export default function HomeSections({ tabs, iosTypeLabels, agentSection = null }) {
+export default function HomeSections({ tabs, iosTypeLabels, agentSection = null, counts = { pro: 0, iosPro: 0 } }) {
   return (
     <>
       <LibraryExplorer tabs={tabs} iosTypeLabels={iosTypeLabels} />
+      <PremiumBand pro={counts.pro} iosPro={counts.iosPro} />
 
       {agentSection}
 
@@ -71,19 +72,7 @@ export default function HomeSections({ tabs, iosTypeLabels, agentSection = null 
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 pb-20">
-        <div className="flex flex-col items-start justify-between gap-6 rounded-[20px] border border-gray-200 bg-gray-50 px-6 py-10 md:flex-row md:items-center md:px-10">
-          <div>
-            <h2 className="text-2xl font-medium tracking-tight text-gray-950 md:text-3xl">
-              Add your first component
-            </h2>
-            <p className="mt-2 max-w-md text-base leading-7 text-gray-600">
-              Try it on its page, then add it to your project with one command.
-            </p>
-          </div>
-          <CopyCommand command="npx tessera-ui@latest init" className="max-sm:w-full" />
-        </div>
-      </section>
+      <PremiumBand pro={counts.pro} iosPro={counts.iosPro} bottom />
     </>
   )
 }

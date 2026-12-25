@@ -91,6 +91,9 @@ export function getCollection(category) {
 
       return {
         ...data,
+        // Pro comes from the registry tier (source of truth), or the older
+        // frontmatter flag.
+        pro: data.pro === true || getRegistryEntry(category, slug)?.tier === 'pro',
         category,
         slug,
         thumbnails: getThumbnails(category, slug),

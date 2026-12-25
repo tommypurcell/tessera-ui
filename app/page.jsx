@@ -9,6 +9,8 @@ import { SEO_DESCRIPTION_SITE, SEO_TITLE_SITE } from '../src/constants/seo'
 import HomeSections from './ui/HomeSections'
 import AgentSection from './ui/home/AgentSection'
 import HomeHero, { ScrollToast } from './ui/home/HomeHero'
+import { getTierCounts } from '../src/lib/content'
+import { getIosPieces } from '../src/lib/ios-registry'
 import './ui/home/home.css'
 
 // Geist itself is loaded site-wide (app/layout.jsx); the homepage adds its
@@ -127,6 +129,7 @@ function agentDocs() {
 export default function HomePage() {
   const home = getHomeData()
   const { total, tabs, heroTile, iosTypeLabels } = home
+  const counts = { pro: getTierCounts().pro, iosPro: getIosPieces().filter((piece) => piece.tier === 'pro').length }
   const resolve = (list) => list.map(heroTile).filter(Boolean)
   const heroPaths = [...heroField, ...heroStrip].map(({ path, ios }) => (ios ? `ios/${ios}` : path))
 
@@ -142,6 +145,7 @@ export default function HomePage() {
         tabs={tabs}
         iosTypeLabels={iosTypeLabels}
         agentSection={<AgentSection files={agentDocs()} />}
+        counts={counts}
       />
       <ScrollToast total={total} />
     </main>
