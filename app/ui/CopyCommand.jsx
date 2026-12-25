@@ -3,12 +3,15 @@
 import { Check, Copy } from 'lucide-react'
 import { useState } from 'react'
 
+import { trackCopy } from '../../src/lib/track'
+
 export default function CopyCommand({ command, className = '' }) {
   const [hasCopied, setHasCopied] = useState(false)
 
   async function copyCommand() {
     try {
       await navigator.clipboard.writeText(command)
+      trackCopy('command')
       setHasCopied(true)
       window.setTimeout(() => setHasCopied(false), 1600)
     } catch {

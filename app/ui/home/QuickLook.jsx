@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 
+import { trackCopy } from '../../../src/lib/track'
 import { screenBox, screenMask } from '../IosPhone'
 
 // Quick look: a component (live) or a SwiftUI piece (its recording in the
@@ -546,6 +547,7 @@ export default function QuickLook({ items, order = [], onOpenChange }) {
   const stepper = index !== -1 && order.length > 1
 
   const copyAction = () => {
+    trackCopy(phone ? 'swift' : 'command', phone ? `ios/${item.slug}` : `${item.category}/${item.slug}`)
     if (phone) {
       const cached = swiftCache.current.get(item.slug)
       copy(cached ?? fetch(`/swift/${item.slug}.swift`).then((response) => response.text()))

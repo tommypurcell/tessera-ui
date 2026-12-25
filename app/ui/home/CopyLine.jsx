@@ -2,6 +2,8 @@
 
 import { useState } from 'react'
 
+import { trackCopy } from '../../../src/lib/track'
+
 // The install command as a line of type with a small pill to copy it:
 // "$ command  [ Copy ]". The pill reads "Copied" for a moment after a click.
 export default function CopyLine({ command, className = '' }) {
@@ -10,6 +12,7 @@ export default function CopyLine({ command, className = '' }) {
   async function copy() {
     try {
       await navigator.clipboard.writeText(command)
+      trackCopy('init')
       setCopied(true)
       window.setTimeout(() => setCopied(false), 1600)
     } catch {
