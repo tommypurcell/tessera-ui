@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en" class="bg-white font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tidewater: every event, the moment it happens</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="bg-white dark:bg-gray-950">
+    <section data-shader-hero class="relative isolate flex min-h-[680px] flex-col overflow-hidden bg-violet-50 text-gray-950 dark:bg-[#0a0618] dark:text-white">
+      <!-- Static gradient: shown until the first shader frame, and kept for reduced motion or when WebGL is missing -->
+      <div aria-hidden="true" class="absolute inset-0 -z-20 bg-[radial-gradient(70%_60%_at_18%_12%,#c4b5fd_0%,transparent_62%),radial-gradient(60%_70%_at_88%_30%,#f5d0fe_0%,transparent_60%),radial-gradient(80%_60%_at_60%_105%,#a5b4fc_0%,transparent_65%),linear-gradient(180deg,#faf8ff,#ede9fe)] dark:bg-[radial-gradient(70%_60%_at_18%_12%,#5b21b6_0%,transparent_62%),radial-gradient(55%_65%_at_90%_28%,#86198f_0%,transparent_60%),radial-gradient(80%_60%_at_60%_108%,#3730a3_0%,transparent_65%),linear-gradient(180deg,#0a0618,#120a2a)]"></div>
+      <canvas data-shader-canvas aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 size-full opacity-0 transition-opacity duration-700"></canvas>
+      <!-- Scrim behind the copy keeps text at AA contrast over the brightest part of the flow -->
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(58%_52%_at_50%_54%,rgb(255_255_255/0.62)_0%,rgb(255_255_255/0.3)_55%,transparent_100%)] dark:bg-[radial-gradient(78%_56%_at_50%_54%,rgb(10_6_24/0.78)_0%,rgb(10_6_24/0.56)_60%,transparent_100%),linear-gradient(180deg,rgb(10_6_24/0.6)_0%,transparent_20%)]"></div>
+
+      <header class="mx-auto flex w-full max-w-6xl items-center justify-between gap-6 px-5 pt-5 sm:px-8 sm:pt-6">
+        <a href="#" class="flex items-center gap-2 rounded-md text-[15px] font-semibold tracking-tight focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:outline-none dark:focus-visible:ring-offset-gray-950">
+          <svg class="size-5 text-violet-700 dark:text-violet-300" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 7c2.7 0 2.7 2 5.3 2s2.7-2 5.4-2 2.6 2 5.3 2M2 13c2.7 0 2.7 2 5.3 2s2.7-2 5.4-2 2.6 2 5.3 2" /></svg>
+          Tidewater
+        </a>
+        <nav aria-label="Primary" class="hidden items-center gap-7 text-sm font-medium text-gray-800 sm:flex dark:text-white">
+          <a href="#" class="rounded-sm hover:text-gray-950 focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:outline-none dark:hover:text-white">Product</a>
+          <a href="#" class="rounded-sm hover:text-gray-950 focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:outline-none dark:hover:text-white">Connectors</a>
+          <a href="#" class="rounded-sm hover:text-gray-950 focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:outline-none dark:hover:text-white">Pricing</a>
+          <a href="#" class="rounded-sm hover:text-gray-950 focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:outline-none dark:hover:text-white">Changelog</a>
+        </nav>
+        <a href="#" class="rounded-full border border-gray-950/15 bg-white/50 px-3.5 py-1.5 text-sm font-medium text-gray-950 backdrop-blur-md hover:bg-white/80 focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:outline-none dark:border-white/20 dark:bg-white/10 dark:text-white dark:hover:bg-white/20">Sign in</a>
+      </header>
+
+      <div class="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center px-5 pt-14 pb-24 text-center sm:px-8">
+        <p class="inline-flex items-center gap-2 rounded-full border border-gray-950/10 bg-white/60 py-1 pr-3.5 pl-2.5 text-[13px] font-medium text-gray-900 backdrop-blur-md dark:border-white/15 dark:bg-white/10 dark:text-gray-100">
+          <span class="relative flex size-2" aria-hidden="true"><span class="absolute inline-flex size-full rounded-full bg-violet-500 opacity-60 motion-safe:animate-ping dark:bg-violet-300"></span><span class="relative inline-flex size-2 rounded-full bg-violet-600 dark:bg-violet-300"></span></span>
+          Streams 2.0 · sub-second sync is live
+        </p>
+        <h1 class="mt-6 text-[2.6rem] leading-[1.04] font-semibold tracking-[-0.035em] text-balance sm:text-6xl lg:text-7xl">Every event, the moment it happens.</h1>
+        <p class="mt-6 max-w-xl text-base leading-7 text-pretty text-gray-800 sm:text-lg dark:text-gray-100">Tidewater streams product data into your warehouse in under a second, so dashboards, alerts and models all read from the same live picture.</p>
+        <div class="mt-9 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row">
+          <a href="#" class="inline-flex h-12 w-full items-center justify-center rounded-full bg-gray-950 px-6 text-[15px] font-semibold text-white shadow-lg shadow-violet-950/20 transition-transform hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:outline-none motion-reduce:transition-none sm:w-auto dark:bg-white dark:text-gray-950 dark:shadow-black/40 dark:focus-visible:ring-violet-300 dark:focus-visible:ring-offset-gray-950">Start streaming free</a>
+          <a href="#" class="group inline-flex h-12 w-full items-center justify-center gap-1.5 rounded-full border border-gray-950/15 bg-white/50 px-6 text-[15px] font-semibold text-gray-950 backdrop-blur-md hover:bg-white/80 focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:outline-none sm:w-auto dark:border-white/20 dark:bg-white/10 dark:text-white dark:hover:bg-white/20 dark:focus-visible:ring-violet-300 dark:focus-visible:ring-offset-gray-950">
+            Read the docs
+            <svg class="size-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8h9M8.5 4l4 4-4 4" /></svg>
+          </a>
+        </div>
+        <p class="mt-6 text-[13px] text-gray-700 dark:text-gray-100">Free up to 5 million events a month. No card needed.</p>
+      </div>
+    </section>
+
+    <script>
+      /* Shader hero: a fragment shader draws flowing liquid noise behind real HTML. The pointer bends the
+         flow and carries a soft light; a click or tap sends one ripple. Rendering stops while the hero is
+         off screen or the tab is hidden. */
+      (function () {
+        var hero = document.querySelector('[data-shader-hero]')
+        var canvas = hero && hero.querySelector('[data-shader-canvas]')
+        if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return }
+
+        var gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' })
+        if (!gl || !gl.getExtension('OES_standard_derivatives')) { return }
+
+        var MAX_DPR = 2
+        var MAX_PIXELS = 1800000 // the flow is soft, so very large heroes render below native size
+        // base, deep, mid, glow, sheen (sRGB 0..1), then grain strength
+        var PALETTES = {
+          light: [[0.985, 0.975, 1.0], [0.86, 0.85, 1.0], [0.77, 0.7, 0.99], [0.98, 0.78, 0.96], [1.0, 1.0, 1.0], 0.016],
+          dark: [[0.03, 0.018, 0.08], [0.11, 0.08, 0.4], [0.44, 0.2, 0.88], [0.93, 0.42, 0.86], [0.5, 0.45, 0.7], 0.03],
+        }
+
+        var VERTEX = 'attribute vec2 aPosition; void main() { gl_Position = vec4(aPosition, 0.0, 1.0); }'
+        var FRAGMENT = [
+          '#extension GL_OES_standard_derivatives : enable',
+          'precision highp float;',
+          'uniform vec2 uResolution; uniform float uTime; uniform vec3 uPointer; uniform vec3 uRipple;',
+          'uniform vec3 uBase; uniform vec3 uDeep; uniform vec3 uMid; uniform vec3 uGlow; uniform vec3 uSheen; uniform float uGrain;',
+          'float hash(vec2 p) { return fract(sin(dot(p, vec2(41.31, 289.17))) * 45758.5453); }',
+          // Gradient noise whose gradients turn slowly, so the field churns in place instead of sliding
+          'vec2 gradient(vec2 cell) { float angle = 6.2831853 * hash(cell) + uTime * 0.22; return vec2(cos(angle), sin(angle)); }',
+          'float noise(vec2 p) {',
+          '  vec2 i = floor(p); vec2 f = fract(p); vec2 u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);',
+          '  float a = dot(gradient(i), f); float b = dot(gradient(i + vec2(1.0, 0.0)), f - vec2(1.0, 0.0));',
+          '  float c = dot(gradient(i + vec2(0.0, 1.0)), f - vec2(0.0, 1.0)); float d = dot(gradient(i + vec2(1.0, 1.0)), f - vec2(1.0, 1.0));',
+          '  return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);',
+          '}',
+          'float fbm(vec2 p) {',
+          '  float sum = 0.0; float amplitude = 0.5;',
+          '  for (int octave = 0; octave < 4; octave++) { sum += amplitude * noise(p); p = mat2(1.6, 1.2, -1.2, 1.6) * p + 7.3; amplitude *= 0.42; }',
+          '  return sum;',
+          '}',
+          'void main() {',
+          '  vec2 uv = (gl_FragCoord.xy - 0.5 * uResolution) / uResolution.y;',
+          '  vec2 fromPointer = uv - uPointer.xy; float pointerDistance = length(fromPointer);',
+          // The pointer pulls the fluid toward itself like a shallow lens
+          '  vec2 p = uv - fromPointer * 0.22 * exp(-pointerDistance * pointerDistance * 7.0) * uPointer.z;',
+          // One expanding ring per click
+          '  if (uRipple.z >= 0.0) {',
+          '    vec2 fromRipple = uv - uRipple.xy; float ring = length(fromRipple) - uRipple.z * 0.75;',
+          '    p += normalize(fromRipple + 0.0001) * exp(-ring * ring * 90.0) * exp(-uRipple.z * 1.5) * 0.05;',
+          '  }',
+          '  float t = uTime * 0.045;',
+          '  vec2 q = vec2(fbm(p * 0.8 + vec2(0.0, t)), fbm(p * 0.8 + vec2(5.2, 1.7 - t * 0.8)));',
+          '  vec2 r = vec2(fbm(p * 0.9 + 1.5 * q + vec2(1.7, 9.2) + t * 0.6), fbm(p * 0.9 + 1.5 * q + vec2(8.3, 2.8) - t * 0.5));',
+          '  float field = fbm(p * 0.75 + 1.7 * r);',
+          '  float height = clamp(field * 1.5 + 0.5, 0.0, 1.0);',
+          '  vec3 color = mix(uBase, uDeep, smoothstep(0.18, 0.5, height + 0.35 * q.y));',
+          '  color = mix(color, uMid, smoothstep(0.42, 0.78, height + 0.3 * r.x));',
+          '  color = mix(color, uGlow, smoothstep(0.62, 1.0, height + 0.55 * r.y) * 0.85);',
+          // Screen-space slope of the field stands in for a surface normal, lit from the pointer
+          '  vec2 slope = vec2(dFdx(field), dFdy(field)) * uResolution.y * 0.16;',
+          '  vec3 normal = normalize(vec3(-slope, 1.0));',
+          '  vec3 light = normalize(vec3(uPointer.xy - uv, 0.42));',
+          '  float specular = pow(max(dot(normal, normalize(light + vec3(0.0, 0.0, 1.0))), 0.0), 18.0);',
+          '  color += uSheen * specular * (0.05 + 0.2 * uPointer.z);',
+          '  color = mix(color, uGlow, exp(-pointerDistance * pointerDistance * 5.5) * 0.16 * uPointer.z);',
+          '  color = mix(color, uBase, smoothstep(0.55, 1.25, length(uv * vec2(0.6, 1.0))) * 0.5);',
+          '  color += (hash(gl_FragCoord.xy + fract(uTime) * 61.0) - 0.5) * uGrain;',
+          '  gl_FragColor = vec4(color, 1.0);',
+          '}',
+        ].join('\n')
+
+        function compile(type, source) {
+          var shader = gl.createShader(type)
+          gl.shaderSource(shader, source)
+          gl.compileShader(shader)
+          return gl.getShaderParameter(shader, gl.COMPILE_STATUS) ? shader : null
+        }
+
+        var vertexShader = compile(gl.VERTEX_SHADER, VERTEX)
+        var fragmentShader = compile(gl.FRAGMENT_SHADER, FRAGMENT)
+        if (!vertexShader || !fragmentShader) { return }
+        var program = gl.createProgram()
+        gl.attachShader(program, vertexShader)
+        gl.attachShader(program, fragmentShader)
+        gl.linkProgram(program)
+        if (!gl.getProgramParameter(program, gl.LINK_STATUS)) { return }
+        gl.useProgram(program)
+
+        // One oversized triangle covers the viewport
+        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
+        var position = gl.getAttribLocation(program, 'aPosition')
+        gl.enableVertexAttribArray(position)
+        gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0)
+
+        var uniforms = {}
+        ;['uResolution', 'uTime', 'uPointer', 'uRipple', 'uBase', 'uDeep', 'uMid', 'uGlow', 'uSheen', 'uGrain'].forEach(function (name) {
+          uniforms[name] = gl.getUniformLocation(program, name)
+        })
+
+        function applyPalette() {
+          var palette = PALETTES[hero.closest('.dark') ? 'dark' : 'light']
+          ;['uBase', 'uDeep', 'uMid', 'uGlow', 'uSheen'].forEach(function (name, index) {
+            gl.uniform3fv(uniforms[name], palette[index])
+          })
+          gl.uniform1f(uniforms.uGrain, palette[5])
+        }
+
+        var width = 0
+        var height = 0
+        function resize() {
+          var box = hero.getBoundingClientRect()
+          var scale = Math.min(window.devicePixelRatio || 1, MAX_DPR)
+          scale = Math.min(scale, Math.sqrt(MAX_PIXELS / Math.max(1, box.width * box.height)))
+          width = Math.max(1, Math.round(box.width * scale))
+          height = Math.max(1, Math.round(box.height * scale))
+          canvas.width = width
+          canvas.height = height
+          gl.viewport(0, 0, width, height)
+          gl.uniform2f(uniforms.uResolution, width, height)
+        }
+
+        // Pointer in shader space: origin at the centre, y up, one unit = hero height
+        var pointer = { x: 0, y: 0, strength: 0 }
+        var target = { x: 0, y: 0, strength: 0 }
+        var ripple = { x: 0, y: 0, startedAt: -1 }
+        function toShaderSpace(event) {
+          var box = hero.getBoundingClientRect()
+          return {
+            x: (event.clientX - box.left - box.width / 2) / box.height,
+            y: (box.height / 2 - (event.clientY - box.top)) / box.height,
+          }
+        }
+        hero.addEventListener('pointermove', function (event) {
+          var point = toShaderSpace(event)
+          target.x = point.x
+          target.y = point.y
+          target.strength = 1
+        })
+        hero.addEventListener('pointerleave', function () { target.strength = 0 })
+        hero.addEventListener('pointerdown', function (event) {
+          var point = toShaderSpace(event)
+          ripple.x = point.x
+          ripple.y = point.y
+          ripple.startedAt = clock
+        })
+
+        var clock = 0
+        var lastFrame = 0
+        var frame = 0
+        var isOnScreen = true
+        function draw(now) {
+          frame = 0
+          var delta = Math.min(0.05, (now - (lastFrame || now)) / 1000)
+          lastFrame = now
+          clock += delta
+
+          // With no pointer over the hero, the light drifts on its own slow loop
+          var goalX = target.strength ? target.x : Math.sin(clock * 0.23) * 0.55
+          var goalY = target.strength ? target.y : Math.cos(clock * 0.31) * 0.22
+          var ease = 1 - Math.exp(-delta * 4.5)
+          pointer.x += (goalX - pointer.x) * ease
+          pointer.y += (goalY - pointer.y) * ease
+          pointer.strength += ((target.strength ? 1 : 0.45) - pointer.strength) * ease
+
+          var rippleAge = ripple.startedAt < 0 ? -1 : clock - ripple.startedAt
+          if (rippleAge > 4) { ripple.startedAt = -1 }
+
+          gl.uniform1f(uniforms.uTime, clock)
+          gl.uniform3f(uniforms.uPointer, pointer.x, pointer.y, pointer.strength)
+          gl.uniform3f(uniforms.uRipple, ripple.x, ripple.y, rippleAge)
+          gl.drawArrays(gl.TRIANGLES, 0, 3)
+          canvas.classList.remove('opacity-0')
+          schedule()
+        }
+        function schedule() {
+          if (!frame && isOnScreen && !document.hidden) { frame = requestAnimationFrame(draw) }
+        }
+        function pause() {
+          cancelAnimationFrame(frame)
+          frame = 0
+          lastFrame = 0
+        }
+
+        new IntersectionObserver(function (entries) {
+          isOnScreen = entries[0].isIntersecting
+          if (isOnScreen) { schedule() } else { pause() }
+        }).observe(hero)
+        document.addEventListener('visibilitychange', function () {
+          if (document.hidden) { pause() } else { schedule() }
+        })
+        new ResizeObserver(resize).observe(hero)
+        new MutationObserver(applyPalette).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
+        canvas.addEventListener('webglcontextlost', function (event) {
+          event.preventDefault()
+          pause()
+          canvas.classList.add('opacity-0')
+        })
+
+        applyPalette()
+        resize()
+        schedule()
+      })()
+    </script>
+  </body>
+</html>
