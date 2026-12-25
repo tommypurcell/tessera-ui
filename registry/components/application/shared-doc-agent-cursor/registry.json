@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "name": "application-shared-doc-agent-cursor",
+  "title": "Shared Doc Agent Cursor",
+  "description": "A collaborative document where an AI agent edits like a teammate: its labelled violet caret glides to a passage, selects it and types the replacement while a human caret reads along elsewhere. Presence avatars, a live activity line (\"Fixing a typo\"), Stop and Resume, and Keep or Undo for the finished edits.",
+  "category": "application/live-presence-avatars",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "ai",
+    "agent",
+    "collaboration",
+    "presence",
+    "cursor",
+    "multiplayer",
+    "document",
+    "realtime"
+  ],
+  "useWhen": [
+    "Showing that an AI agent works inside a shared document the way a person would, with a named cursor and visible edits.",
+    "The agent’s edits should stay tinted until a person keeps or undoes them.",
+    "People need a clear way to stop the agent mid-edit without losing the edits it already finished."
+  ],
+  "avoidWhen": [
+    "You only need human cursors over a canvas; use `application-presence-cursor-layer`.",
+    "You only need to show who is in the document; use `application-live-presence-avatars`.",
+    "The person asks for each rewrite and reviews it word by word; use `application-inline-ai-rewrite`."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "Carets are positioned from the live text layout, so they follow reflow at any width and on resize; at 390 px the document padding drops to 20 px, the activity line truncates and the review footer wraps.",
+  "accessibility": [
+    "The activity line is a polite live region that announces each task, Stop, and the final \"Done, 3 edits\"; the carets themselves are decorative and aria-hidden.",
+    "Presence avatars are a labelled list; the agent avatar has a screen-reader name and its working ring only pulses when motion is allowed.",
+    "Under Reduce Motion the document opens on the finished state with all three edits tinted, the agent caret parked, and Keep or Undo ready; the human caret does not move."
+  ],
+  "compatibleWith": [
+    "application-live-presence-avatars",
+    "application-presence-cursor-layer",
+    "application-inline-ai-rewrite"
+  ],
+  "integration": {
+    "note": "The three edits are scripted (`edits` prop): a one-word typo fix, a sentence rewrite and an appended clause. Typing runs at 28 to 83 ms per character with pauses at punctuation. Drive it from your agent’s real edit stream by setting the text and caret target instead of the timers."
+  },
+  "variants": [
+    {
+      "id": "shared-doc-agent-cursor-1",
+      "title": "Onboarding emails doc",
+      "description": "An onboarding email plan where Claude fixes \"recieve\", rewrites the third-email note and adds a measurement window, while Priya’s caret reads along.",
+      "source": {
+        "html": "../../../../public/examples/application/shared-doc-agent-cursor/1.html",
+        "tsx": "tsx/SharedDocAgentCursorVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "idle",
+        "selecting",
+        "typing",
+        "stopped",
+        "done",
+        "kept",
+        "undone"
+      ],
+      "accessibility": [
+        "Starts 1 s after the card is 40% visible and takes about 18 s; Stop discards the half-typed edit and Resume restarts that edit."
+      ]
+    },
+    {
+      "id": "shared-doc-agent-cursor-1-dark",
+      "title": "Onboarding emails doc (Dark)",
+      "description": "Onboarding emails doc tuned for dark surfaces: gray-900 card on a gray-950 page, violet-400 accent, and diff and status tints re-balanced for contrast.",
+      "source": {
+        "html": "../../../../public/examples/application/shared-doc-agent-cursor/1-dark.html",
+        "tsx": "tsx/SharedDocAgentCursorVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "idle",
+        "selecting",
+        "typing",
+        "stopped",
+        "done",
+        "kept",
+        "undone"
+      ],
+      "accessibility": [
+        "Text, hairlines, diff tints and the violet accent are re-tuned for WCAG AA contrast on the dark surface rather than inverted."
+      ]
+    }
+  ]
+}

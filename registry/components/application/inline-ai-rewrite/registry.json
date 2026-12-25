@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "name": "application-inline-ai-rewrite",
+  "title": "Inline AI Rewrite",
+  "description": "A document editor with AI editing in place: select a sentence and a floating ⌘K pill opens a prompt with Shorten, Expand and Fix tone; the rewrite streams in as an inline word diff with accept and reject per change, Accept all, and Tab to take ghost suggestions. A demo plays the flow once when it scrolls into view.",
+  "category": "application/markdown-editor",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "ai",
+    "editor",
+    "rewrite",
+    "diff",
+    "inline",
+    "command-k",
+    "autocomplete",
+    "writing"
+  ],
+  "useWhen": [
+    "A writing surface where people ask AI to rewrite a sentence or passage and must approve every change before it lands.",
+    "You want edits reviewed in context (strikethrough and insertions inline) instead of in a separate chat pane.",
+    "Ghost-text completion (Tab to accept) belongs in the same editor as on-demand rewrites."
+  ],
+  "avoidWhen": [
+    "The assistant answers questions about a whole page and edits several sections; use `application-ai-side-panel`.",
+    "People write markdown and need a toolbar and preview more than AI help; use `application-markdown-editor`.",
+    "You only need to show a finished before and after for code; use `application-diff`."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "At 390 px the document padding drops to 20 px, the floating prompt and review bar shrink to the card width minus 16 px and push the next paragraph down so nothing is covered, and the footer hint shortens to \"Tap a sentence to edit with AI\".",
+  "accessibility": [
+    "The document is a focusable read-only textbox: Arrow Up and Down pick a sentence, ⌘K or Ctrl+K opens the prompt, ⌘↵ accepts all, Escape rejects all, Tab accepts the ghost suggestion.",
+    "Every accept and reject control is a real button with an aria-label (\"Accept change\", \"Reject change\"); removals also carry a strikethrough, not only red.",
+    "A polite live region announces the selected sentence, the number of changes ready, and when all changes are resolved; the autoplay demo stops at the first real pointer or key press and never runs under Reduce Motion, which opens on the finished diff instead."
+  ],
+  "compatibleWith": [
+    "application-ai-side-panel",
+    "application-markdown-editor",
+    "application-diff"
+  ],
+  "integration": {
+    "note": "The rewrites are scripted (three per sentence) and stream word by word through a small LCS word diff, so no model is called. Replace `rewrites` (TSX prop) or the R table (HTML) with your model output; the diff, review and accept logic stay the same."
+  },
+  "variants": [
+    {
+      "id": "inline-ai-rewrite-1",
+      "title": "Returns pickup plan",
+      "description": "A Q1 operations plan with five editable sentences; the demo shortens the long second sentence into four reviewable changes, accepts them, then takes a Tab suggestion.",
+      "source": {
+        "html": "../../../../public/examples/application/inline-ai-rewrite/1.html",
+        "tsx": "tsx/InlineAiRewriteVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "idle",
+        "sentence-selected",
+        "prompt-open",
+        "streaming",
+        "reviewing",
+        "ghost-suggestion"
+      ],
+      "accessibility": [
+        "The demo waits 0.9 s after the card is half visible, then runs about 10 s; clicking or typing anywhere in the card cancels it."
+      ]
+    },
+    {
+      "id": "inline-ai-rewrite-1-dark",
+      "title": "Returns pickup plan (Dark)",
+      "description": "Returns pickup plan tuned for dark surfaces: gray-900 card on a gray-950 page, violet-400 accent, and diff and status tints re-balanced for contrast.",
+      "source": {
+        "html": "../../../../public/examples/application/inline-ai-rewrite/1-dark.html",
+        "tsx": "tsx/InlineAiRewriteVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "idle",
+        "sentence-selected",
+        "prompt-open",
+        "streaming",
+        "reviewing",
+        "ghost-suggestion"
+      ],
+      "accessibility": [
+        "Text, hairlines, diff tints and the violet accent are re-tuned for WCAG AA contrast on the dark surface rather than inverted."
+      ]
+    }
+  ]
+}
