@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en" class="dark bg-gray-950 font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ship Swift in 30 days: build and ship your first iPhone app</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+    <style>
+      html { scroll-behavior: smooth; }
+      @keyframes kt-in { from { opacity: 0; transform: translateY(0.45em); filter: blur(10px); } to { opacity: 1; transform: none; filter: blur(0); } }
+      .kt-word { display: inline-block; opacity: 0; animation: kt-in .7s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: calc(var(--i) * 110ms + 120ms); }
+      .kt-after { opacity: 0; animation: kt-in .7s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: calc(var(--i) * 110ms + 120ms); }
+      @keyframes mesh-a { 50% { transform: translate(8%, 6%) scale(1.1); } }
+      @keyframes mesh-b { 50% { transform: translate(-10%, 4%) scale(0.95); } }
+      @keyframes mesh-c { 50% { transform: translate(4%, -8%) scale(1.08); } }
+      .mesh-a { animation: mesh-a 18s ease-in-out infinite; }
+      .mesh-b { animation: mesh-b 22s ease-in-out infinite; }
+      .mesh-c { animation: mesh-c 26s ease-in-out infinite; }
+      .js [data-reveal] { opacity: 0; transform: translateY(12px); transition: opacity .6s ease, transform .6s ease; }
+      .js [data-reveal].is-in { opacity: 1; transform: none; }
+      @keyframes caret { 50% { opacity: 0; } }
+      .caret { animation: caret 1s steps(1) infinite; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .kt-word, .kt-after { opacity: 1; animation: none; }
+        .mesh-a, .mesh-b, .mesh-c, .caret { animation: none; }
+        .js [data-reveal] { opacity: 1; transform: none; transition: none; }
+      }
+    </style>
+  </head>
+  <body class="bg-gray-950 text-gray-100">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-gray-900 focus:px-3 focus:py-2 focus:text-sm">Skip to content</a>
+
+    <header class="sticky top-0 z-40 border-b border-gray-800/70 bg-gray-950/80 backdrop-blur">
+      <nav class="mx-auto flex h-16 max-w-6xl items-center gap-6 px-4 sm:px-6" aria-label="Main">
+        <a href="#" class="flex items-center gap-2 text-[15px] font-semibold text-gray-100">
+          <span class="grid size-8 place-items-center rounded-[10px] bg-violet-500 text-white" aria-hidden="true">
+            <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5.5 4.5-3.5 3.5 3.5 3.5M10.5 4.5l3.5 3.5-3.5 3.5" /></svg>
+          </span>
+          Ship Swift
+        </a>
+        <ul class="hidden flex-1 items-center gap-6 text-sm text-gray-400 md:flex">
+          <li><a href="#curriculum" class="hover:text-gray-100">Curriculum</a></li>
+          <li><a href="#instructor" class="hover:text-gray-100">Instructor</a></li>
+          <li><a href="#pricing" class="hover:text-gray-100">Pricing</a></li>
+          <li><a href="#faq" class="hover:text-gray-100">FAQ</a></li>
+        </ul>
+        <a href="#pricing" class="ml-auto rounded-full bg-violet-400 text-gray-950 hover:bg-violet-300 px-4 py-2 text-sm font-medium transition focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 focus-visible:outline-none md:ml-0">Enroll for $149</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- Hero: kinetic type over a soft mesh -->
+      <section class="relative isolate overflow-hidden">
+        <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+          <div class="mesh-a absolute -top-40 left-[8%] size-[560px] rounded-full bg-violet-600/30 blur-[110px]"></div>
+          <div class="mesh-b absolute -top-24 right-[4%] size-[480px] rounded-full bg-fuchsia-600/20 blur-[110px]"></div>
+          <div class="mesh-c absolute top-56 left-[38%] size-[420px] rounded-full bg-sky-600/20 blur-[110px]"></div>
+          <div class="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-b from-transparent to-gray-950"></div>
+        </div>
+        <div class="mx-auto max-w-6xl px-4 pt-14 text-center sm:px-6 lg:pt-20" data-kinetic>
+          <p class="kt-after inline-flex items-center gap-2 rounded-full border border-gray-800 bg-gray-900/70 px-3 py-1 text-sm text-gray-400" style="--i: 0">
+            <span class="size-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
+            <span>Next cohort starts <span data-cohort-short>Jan 12</span> &middot; <span class="tabular-nums">38</span> of 120 seats left</span>
+          </p>
+          <h1 class="mx-auto mt-6 max-w-4xl text-[40px] leading-[1.05] font-semibold tracking-tight text-balance text-gray-100 sm:text-6xl lg:text-7xl">
+            <span class="kt-word" style="--i: 1">Ship</span> <span class="kt-word" style="--i: 2">your</span> <span class="kt-word" style="--i: 3">first</span> <span class="kt-word" style="--i: 4">iPhone</span> <span class="kt-word" style="--i: 5">app</span> <span class="kt-word" style="--i: 6">in</span> <span class="kt-word text-violet-400" style="--i: 7">30</span> <span class="kt-word text-violet-400" style="--i: 8">days</span>
+          </h1>
+          <p class="kt-after mx-auto mt-6 max-w-2xl text-lg text-pretty text-gray-400 sm:text-xl" style="--i: 9">A Swift and SwiftUI course for complete beginners. One 20-minute lesson a day, and on day 30 your own app is on TestFlight, ready for friends to install.</p>
+          <div class="kt-after mt-8 flex flex-col items-center gap-3" style="--i: 10">
+            <a href="#pricing" data-primary-cta class="inline-flex items-center gap-2 rounded-full bg-violet-400 text-gray-950 hover:bg-violet-300 px-7 py-3.5 text-base font-medium transition focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 focus-visible:outline-none">
+              Start Day 1 today for $149
+              <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+            </a>
+            <p class="text-sm text-gray-400">30-day money-back guarantee &middot; lifetime access &middot; <a href="#curriculum" class="text-gray-300 underline decoration-gray-600 underline-offset-4 hover:text-gray-100">see all 30 lessons</a></p>
+          </div>
+          <div data-proof class="kt-after mt-8 flex flex-wrap items-center justify-center gap-3" style="--i: 11">
+            <div class="flex -space-x-1.5" aria-hidden="true">
+              <span class="grid size-8 place-items-center rounded-full bg-amber-400/25 text-[11px] font-semibold text-amber-200 ring-2 ring-gray-950">JL</span>
+              <span class="grid size-8 place-items-center rounded-full bg-sky-400/25 text-[11px] font-semibold text-sky-200 ring-2 ring-gray-950">AK</span>
+              <span class="grid size-8 place-items-center rounded-full bg-emerald-400/25 text-[11px] font-semibold text-emerald-200 ring-2 ring-gray-950">RD</span>
+              <span class="grid size-8 place-items-center rounded-full bg-rose-400/25 text-[11px] font-semibold text-rose-200 ring-2 ring-gray-950">SN</span>
+              <span class="grid size-8 place-items-center rounded-full bg-violet-400/25 text-[11px] font-semibold text-violet-200 ring-2 ring-gray-950">TM</span>
+            </div>
+            <p class="text-sm text-gray-400"><span class="font-semibold text-gray-100 tabular-nums">4.9</span> <span class="text-amber-500" aria-hidden="true">&#9733;</span> from <span class="tabular-nums">1,860</span> students, <span class="tabular-nums">412</span> apps shipped</p>
+          </div>
+        </div>
+
+        <!-- Product: the lesson player -->
+        <div class="mx-auto mt-14 max-w-5xl px-4 pb-20 sm:px-6 lg:pb-24" aria-label="Preview of the Day 12 lesson" role="img">
+          <div class="overflow-hidden rounded-2xl border border-gray-800 bg-gray-900 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.6)]" aria-hidden="true">
+            <div class="flex items-center gap-3 border-b border-gray-800 px-4 py-3">
+              <span class="flex gap-1.5"><span class="size-3 rounded-full bg-gray-700"></span><span class="size-3 rounded-full bg-gray-700"></span><span class="size-3 rounded-full bg-gray-700"></span></span>
+              <p class="min-w-0 flex-1 truncate text-sm text-gray-400"><span class="font-medium text-gray-100">Day 12</span> &middot; Lists that scroll and tap through</p>
+              <span class="hidden rounded-full bg-violet-500/10 px-2.5 py-1 text-xs font-medium text-violet-300 sm:inline">Week 2 &middot; SwiftUI</span>
+            </div>
+            <div class="grid md:grid-cols-[1fr_260px]">
+              <div class="min-w-0 bg-gray-950 p-5 font-mono text-[12.5px] leading-6 text-zinc-300 sm:text-[13px]">
+                <div class="overflow-x-auto whitespace-pre"><span class="text-zinc-500">1 </span> <span class="text-fuchsia-400">struct</span> <span class="text-sky-300">SessionList</span>: <span class="text-sky-300">View</span> {
+<span class="text-zinc-500">2 </span>   <span class="text-fuchsia-400">@State private var</span> sessions = <span class="text-sky-300">Session</span>.samples
+<span class="text-zinc-500">3 </span>
+<span class="text-zinc-500">4 </span>   <span class="text-fuchsia-400">var</span> body: <span class="text-fuchsia-400">some</span> <span class="text-sky-300">View</span> {
+<span class="text-zinc-500">5 </span>     <span class="text-sky-300">NavigationStack</span> {
+<span class="text-zinc-500">6 </span>       <span class="text-sky-300">List</span>(sessions) { session <span class="text-fuchsia-400">in</span>
+<span class="text-zinc-500">7 </span>         <span class="text-sky-300">NavigationLink</span>(value: session) {
+<span class="text-zinc-500">8 </span>           <span class="text-sky-300">SessionRow</span>(session: session)
+<span class="text-zinc-500">9 </span>         }
+<span class="text-zinc-500">10</span>       }
+<span class="text-zinc-500">11</span>       .navigationTitle(<span class="text-amber-300">"Sessions"</span>)<span class="caret ml-px inline-block h-4 w-[2px] translate-y-0.5 bg-violet-500/60"></span>
+<span class="text-zinc-500">12</span>     }
+<span class="text-zinc-500">13</span>   }
+<span class="text-zinc-500">14</span> }</div>
+              </div>
+              <div class="hidden items-center justify-center bg-gray-800/60 p-5 md:flex">
+                <div class="w-[200px] rounded-[34px] border-[6px] border-gray-700 bg-gray-900 p-3 pt-5">
+                  <span class="mx-auto block h-4 w-16 rounded-full bg-black"></span>
+                  <p class="mt-4 text-[20px] font-semibold text-gray-100">Sessions</p>
+                  <ul class="mt-2 divide-y divide-gray-800 text-[12px]">
+                    <li class="flex items-center justify-between py-2"><span><span class="block font-medium text-gray-100">Malibu Point</span><span class="text-gray-400">3&ndash;4 ft &middot; 1h 40m</span></span><span class="text-gray-600">&rsaquo;</span></li>
+                    <li class="flex items-center justify-between py-2"><span><span class="block font-medium text-gray-100">Rincon</span><span class="text-gray-400">4&ndash;5 ft &middot; 2h 05m</span></span><span class="text-gray-600">&rsaquo;</span></li>
+                    <li class="flex items-center justify-between py-2"><span><span class="block font-medium text-gray-100">Leo Carrillo</span><span class="text-gray-400">2&ndash;3 ft &middot; 55m</span></span><span class="text-gray-600">&rsaquo;</span></li>
+                    <li class="flex items-center justify-between py-2"><span><span class="block font-medium text-gray-100">County Line</span><span class="text-gray-400">3 ft &middot; 1h 10m</span></span><span class="text-gray-600">&rsaquo;</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center gap-4 border-t border-gray-800 px-4 py-3">
+              <span class="grid size-8 shrink-0 place-items-center rounded-full bg-violet-500 text-white"><svg class="size-3.5" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5-9-5.5Z" /></svg></span>
+              <div class="h-1.5 flex-1 rounded-full bg-gray-700"><div class="h-1.5 w-[42%] rounded-full bg-violet-500"></div></div>
+              <span class="text-xs text-gray-400 tabular-nums">7:52 / 18:42</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Proof: numbers -->
+      <section aria-label="Course results" class="border-y border-gray-800 bg-gray-900/40">
+        <dl class="mx-auto grid max-w-6xl grid-cols-2 gap-y-8 px-4 py-10 sm:px-6 md:grid-cols-4">
+          <div class="text-center"><dt class="text-sm text-gray-400">Students</dt><dd class="mt-1 text-3xl font-semibold tracking-tight text-gray-100 tabular-nums">1,860</dd></div>
+          <div class="text-center"><dt class="text-sm text-gray-400">Apps on the App Store</dt><dd class="mt-1 text-3xl font-semibold tracking-tight text-gray-100 tabular-nums">412</dd></div>
+          <div class="text-center"><dt class="text-sm text-gray-400">Finished all 30 days</dt><dd class="mt-1 text-3xl font-semibold tracking-tight text-gray-100 tabular-nums">86%</dd></div>
+          <div class="text-center"><dt class="text-sm text-gray-400">Average rating</dt><dd class="mt-1 text-3xl font-semibold tracking-tight text-gray-100 tabular-nums">4.9 / 5</dd></div>
+        </dl>
+      </section>
+
+      <!-- Outcomes bento -->
+      <section>
+        <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
+          <h2 class="max-w-2xl text-3xl font-semibold tracking-tight text-balance text-gray-100 sm:text-4xl">What you can build by the end of each week</h2>
+          <p class="mt-4 max-w-xl text-lg text-gray-400">You build one real app the whole month, a piece a day. No toy exercises you throw away.</p>
+          <div class="mt-12 grid gap-4 md:grid-cols-3">
+            <div data-reveal class="rounded-3xl border border-gray-800 bg-gray-900 p-6">
+              <p class="text-sm font-medium text-violet-400">Day 7</p>
+              <h3 class="mt-2 text-lg font-semibold text-gray-100">Read and write Swift on your own</h3>
+              <p class="mt-2 text-gray-400">Variables, functions, structs and optionals, written by you in a playground that runs as you type.</p>
+            </div>
+            <div data-reveal class="rounded-3xl border border-gray-800 bg-gray-900 p-6">
+              <p class="text-sm font-medium text-violet-400">Day 14</p>
+              <h3 class="mt-2 text-lg font-semibold text-gray-100">Lay out any screen in SwiftUI</h3>
+              <p class="mt-2 text-gray-400">Stacks, lists, navigation and forms. You rebuild three screens from apps you already use.</p>
+            </div>
+            <div data-reveal class="rounded-3xl border border-gray-800 bg-gray-900 p-6">
+              <p class="text-sm font-medium text-violet-400">Day 21</p>
+              <h3 class="mt-2 text-lg font-semibold text-gray-100">Save data and load it from the web</h3>
+              <p class="mt-2 text-gray-400">SwiftData for what the user saves, async/await for a real weather API. Your app now remembers.</p>
+            </div>
+            <div data-reveal class="rounded-3xl border border-violet-500/30 bg-violet-500/10 p-6 md:col-span-2">
+              <p class="text-sm font-medium text-violet-300">Day 30</p>
+              <h3 class="mt-2 text-2xl font-semibold tracking-tight text-gray-100">Your app is on TestFlight</h3>
+              <p class="mt-2 max-w-lg text-gray-300">Icon, screenshots, signing and upload, step by step. Send the link to five friends and watch them install something you made.</p>
+            </div>
+            <div data-reveal class="rounded-3xl border border-gray-800 bg-gray-900 p-6">
+              <p class="text-5xl font-semibold tracking-tight text-gray-100 tabular-nums">20 <span class="text-2xl text-gray-400">min</span></p>
+              <h3 class="mt-3 text-lg font-semibold text-gray-100">A day, before or after work</h3>
+              <p class="mt-2 text-gray-400">Every lesson is short on purpose. Most students study at lunch.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How it works -->
+      <section class="bg-gray-900/40">
+        <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
+          <h2 class="text-3xl font-semibold tracking-tight text-gray-100 sm:text-4xl">How each day works</h2>
+          <ol class="mt-12 grid gap-8 md:grid-cols-3">
+            <li data-reveal>
+              <span class="grid size-10 place-items-center rounded-full bg-violet-500 text-sm font-semibold text-white tabular-nums">1</span>
+              <h3 class="mt-5 text-lg font-semibold text-gray-100">Watch a 20-minute lesson</h3>
+              <p class="mt-2 text-gray-400">Screen and voice only, at 1x or 1.5x. Every line of code is on screen and in the notes.</p>
+            </li>
+            <li data-reveal>
+              <span class="grid size-10 place-items-center rounded-full bg-violet-500 text-sm font-semibold text-white tabular-nums">2</span>
+              <h3 class="mt-5 text-lg font-semibold text-gray-100">Build the day's piece</h3>
+              <p class="mt-2 text-gray-400">Add one feature to your app. Stuck for more than 15 minutes? The finished code for every day is one click away.</p>
+            </li>
+            <li data-reveal>
+              <span class="grid size-10 place-items-center rounded-full bg-violet-500 text-sm font-semibold text-white tabular-nums">3</span>
+              <h3 class="mt-5 text-lg font-semibold text-gray-100">Get feedback every Thursday</h3>
+              <p class="mt-2 text-gray-400">A live 60-minute call where Maya reviews student code. Recorded if you can't make it.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Curriculum -->
+      <section id="curriculum" class="scroll-mt-16">
+        <div class="mx-auto grid max-w-6xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-[1fr_1.6fr] lg:py-24">
+          <div>
+            <h2 class="text-3xl font-semibold tracking-tight text-gray-100 sm:text-4xl">The curriculum</h2>
+            <p class="mt-4 text-lg text-gray-400">4 weeks, 30 lessons, 9 hours 48 minutes of video. Every lesson ends with something that runs.</p>
+            <button type="button" data-expand-all class="mt-6 text-sm font-medium text-violet-300 underline decoration-violet-500/50 underline-offset-4 hover:text-violet-200 focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 focus-visible:outline-none">Expand all weeks</button>
+          </div>
+          <div class="divide-y divide-gray-800 rounded-2xl border border-gray-800" data-accordion>
+            <div>
+              <h3><button type="button" aria-expanded="true" aria-controls="wk1" id="wk1-btn" class="flex w-full items-center gap-4 px-5 py-4 text-left hover:bg-gray-800/60 focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:outline-none focus-visible:ring-inset">
+                <span class="w-14 shrink-0 text-sm font-medium text-violet-400">Week 1</span>
+                <span class="min-w-0 flex-1"><span class="block font-medium text-gray-100">Swift from zero</span><span class="block text-sm text-gray-400 tabular-nums">7 lessons &middot; 2h 12m</span></span>
+                <svg class="size-5 shrink-0 text-gray-500 transition" data-chev viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 5 5 5-5" /></svg>
+              </button></h3>
+              <ol id="wk1" role="region" aria-labelledby="wk1-btn" class="space-y-1 px-5 pb-5 text-sm">
+                <li class="flex justify-between gap-4 rounded-lg px-3 py-2 odd:bg-gray-800/60"><span class="text-gray-300"><span class="mr-2 text-gray-500 tabular-nums">1</span>Install Xcode and run your first line</span><span class="text-gray-400 tabular-nums">14:20</span></li>
+                <li class="flex justify-between gap-4 rounded-lg px-3 py-2 odd:bg-gray-800/60"><span class="text-gray-300"><span class="mr-2 text-gray-500 tabular-nums">2</span>Values, variables and types</span><span class="text-gray-400 tabular-nums">18:05</span></li>
+                <li class="flex justify-between gap-4 rounded-lg px-3 py-2 odd:bg-gray-800/60"><span class="text-gray-300"><span class="mr-2 text-gray-500 tabular-nums">3</span>If, switch and loops</span><span class="text-gray-400 tabular-nums">19:40</span></li>
+                <li class="flex justify-between gap-4 rounded-lg px-3 py-2 odd:bg-gray-800/60"><span class="text-gray-300"><span class="mr-2 text-gray-500 tabular-nums">4</span>Functions you can reuse</span><span class="text-gray-400 tabular-nums">17:55</span></li>
+                <li class="flex justify-between gap-4 rounded-lg px-3 py-2 odd:bg-gray-800/60"><span class="text-gray-300"><span class="mr-2 text-gray-500 tabular-nums">5</span>Structs: your own types</span><span class="text-gray-400 tabular-nums">21:10</span></li>
+                <li class="flex justify-between gap-4 rounded-lg px-3 py-2 odd:bg-gray-800/60"><span class="text-gray-300"><span class="mr-2 text-gray-500 tabular-nums">6</span>Optionals without the fear</span><span class="text-gray-400 tabular-nums">19:30</span></li>
+                <li class="flex justify-between gap-4 rounded-lg px-3 py-2 odd:bg-gray-800/60"><span class="text-gray-300"><span class="mr-2 text-gray-500 tabular-nums">7</span>Arrays, dictionaries and your first model</span><span class="text-gray-400 tabular-nums">21:20</span></li>
+              </ol>
+            </div>
+            <div>
+              <h3><button type="button" aria-expanded="false" aria-controls="wk2" id="wk2-btn" class="flex w-full items-center gap-4 px-5 py-4 text-left hover:bg-gray-800/60 focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:outline-none focus-visible:ring-inset">
+                <span class="w-14 shrink-0 text-sm font-medium text-violet-400">Week 2</span>
+                <span class="min-w-0 flex-1"><span class="block font-medium text-gray-100">SwiftUI screens</span><span class="block text-sm text-gray-400 tabular-nums">8 lessons &middot; 2h 36m</span></span>
+                <svg class="size-5 shrink-0 text-gray-500 transition" data-chev viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 5 5 5-5" /></svg>
+              </button></h3>
+              <ol id="wk2" role="region" aria-labelledby="wk2-btn" hidden class="space-y-1 px-5 pb-5 text-sm">
+                <li class="flex justify-between gap-4 rounded-lg px-3 py-2 odd:bg-gray-800/60"><span class="text-gray-300"><span class="mr-2 text-gray-500 tabular-nums">8</span>Views, modifiers and previews</span><span class="text-gray-400 tabular-nums">18:15</span></li>
+                <li class="flex justify-between gap-4 rounded-lg px-3 py-2 odd:bg-gray-800/60"><span class="text-gray-300"><span class="mr-2 text-gray-500 tabular-nums">9</span>Stacks, spacing and alignment</span><span class="text-gray-400 tabular-nums">19:50</span></li>
+                <li class="flex justify-between gap-4 rounded-lg px-3 py-2 odd:bg-gray-800/60"><span class="text-gray-300"><span class="mr-2 text-gray-500 tabular-nums">10</span>State and bindings</span><span class="text-gray-400 tabular-nums">21:05</span></li>
+                <li class="flex justify-between gap-4 rounded-lg px-3 py-2 odd:bg-gray-800/60"><span class="text-gray-300"><span class="mr-2 text-gray-500 tabular-nums">11</span>Buttons, toggles and text fields</span><span class="text-gray-400 tabular-nums">18:30</span></li>
+                <li class="flex justify-between gap-4 rounded-lg px-3 py-2 odd:bg-gray-800/60"><span class="text-gray-300"><span class="mr-2 text-gray-500 tabular-nums">12</span>Lists that scroll and tap through</span><span class="text-gray-400 tabular-nums">18:42</span></li>
+                <li class="flex justify-between gap-4 rounded-lg px-3 py-2 odd:bg-gray-800/60"><span class="text-gray-300"><span class="mr-2 text-gray-500 tabular-nums">13</span>Navigation and detail screens</span><span class="text-gray-400 tabular-nums">20:10</span></li>
+                <li class="flex justify-between gap-4 rounded-lg px-3 py-2 odd:bg-gray-800/60"><span class="text-gray-300"><span class="mr-2 text-gray-500 tabular-nums">14</span>Sheets and forms</span><span class="text-gray-400 tabular-nums">19:25</span></li>
+                <li class="flex justify-between gap-4 rounded-lg px-3 py-2 odd:bg-gray-800/60"><span class="text-gray-300"><span class="mr-2 text-gray-500 tabular-nums">15</span>Colors, fonts and dark mode</span><span class="text-gray-400 tabular-nums">20:03</span></li>
+              </ol>
+            </div>
+            <div>
+              <h3><button type="button" aria-expanded="false" aria-controls="wk3" id="wk3-btn" class="flex w-full items-center gap-4 px-5 py-4 text-left hover:bg-gray-800/60 focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:outline-none focus-visible:ring-inset">
+                <span class="w-14 shrink-0 text-sm font-medium text-violet-400">Week 3</span>
+                <span class="min-w-0 flex-1"><span class="block font-medium text-gray-100">Data that saves and syncs</span><span class="block text-sm text-gray-400 tabular-nums">8 lessons &middot; 2h 41m</span></span>
+                <svg class="size-5 shrink-0 text-gray-500 transition" data-chev viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 5 5 5-5" /></svg>
+              </button></h3>
+              <ol id="wk3" role="region" aria-labelledby="wk3-btn" hidden class="space-y-1 px-5 pb-5 text-sm">
+                <li class="flex justify-between gap-4 rounded-lg px-3 py-2 odd:bg-gray-800/60"><span class="text-gray-300"><span class="mr-2 text-gray-500 tabular-nums">16</span>Your app's data model</span><span class="text-gray-400 tabular-nums">19:40</span></li>
+                <li class="flex justify-between gap-4 rounded-lg px-3 py-2 odd:bg-gray-800/60"><span class="text-gray-300"><span class="mr-2 text-gray-500 tabular-nums">17</span>Saving with SwiftData</span><span class="text-gray-400 tabular-nums">21:30</span></li>
+                <li class="flex justify-between gap-4 rounded-lg px-3 py-2 odd:bg-gray-800/60"><span class="text-gray-300"><span class="mr-2 text-gray-500 tabular-nums">18</span>Editing and deleting</span><span class="text-gray-400 tabular-nums">18:55</span></li>
+                <li class="flex justify-between gap-4 rounded-lg px-3 py-2 odd:bg-gray-800/60"><span class="text-gray-300"><span class="mr-2 text-gray-500 tabular-nums">19</span>Search and sort</span><span class="text-gray-400 tabular-nums">19:10</span></li>
+                <li class="flex justify-between gap-4 rounded-lg px-3 py-2 odd:bg-gray-800/60"><span class="text-gray-300"><span class="mr-2 text-gray-500 tabular-nums">20</span>async/await in plain words</span><span class="text-gray-400 tabular-nums">20:45</span></li>
+                <li class="flex justify-between gap-4 rounded-lg px-3 py-2 odd:bg-gray-800/60"><span class="text-gray-300"><span class="mr-2 text-gray-500 tabular-nums">21</span>Loading JSON from a real API</span><span class="text-gray-400 tabular-nums">22:15</span></li>
+                <li class="flex justify-between gap-4 rounded-lg px-3 py-2 odd:bg-gray-800/60"><span class="text-gray-300"><span class="mr-2 text-gray-500 tabular-nums">22</span>Loading and error states</span><span class="text-gray-400 tabular-nums">18:20</span></li>
+                <li class="flex justify-between gap-4 rounded-lg px-3 py-2 odd:bg-gray-800/60"><span class="text-gray-300"><span class="mr-2 text-gray-500 tabular-nums">23</span>Photos and the camera</span><span class="text-gray-400 tabular-nums">20:25</span></li>
+              </ol>
+            </div>
+            <div>
+              <h3><button type="button" aria-expanded="false" aria-controls="wk4" id="wk4-btn" class="flex w-full items-center gap-4 px-5 py-4 text-left hover:bg-gray-800/60 focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:outline-none focus-visible:ring-inset">
+                <span class="w-14 shrink-0 text-sm font-medium text-violet-400">Week 4</span>
+                <span class="min-w-0 flex-1"><span class="block font-medium text-gray-100">Polish and ship</span><span class="block text-sm text-gray-400 tabular-nums">7 lessons &middot; 2h 19m</span></span>
+                <svg class="size-5 shrink-0 text-gray-500 transition" data-chev viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 5 5 5-5" /></svg>
+              </button></h3>
+              <ol id="wk4" role="region" aria-labelledby="wk4-btn" hidden class="space-y-1 px-5 pb-5 text-sm">
+                <li class="flex justify-between gap-4 rounded-lg px-3 py-2 odd:bg-gray-800/60"><span class="text-gray-300"><span class="mr-2 text-gray-500 tabular-nums">24</span>Animations that feel native</span><span class="text-gray-400 tabular-nums">19:35</span></li>
+                <li class="flex justify-between gap-4 rounded-lg px-3 py-2 odd:bg-gray-800/60"><span class="text-gray-300"><span class="mr-2 text-gray-500 tabular-nums">25</span>Accessibility in one afternoon</span><span class="text-gray-400 tabular-nums">18:50</span></li>
+                <li class="flex justify-between gap-4 rounded-lg px-3 py-2 odd:bg-gray-800/60"><span class="text-gray-300"><span class="mr-2 text-gray-500 tabular-nums">26</span>App icon and launch screen</span><span class="text-gray-400 tabular-nums">17:40</span></li>
+                <li class="flex justify-between gap-4 rounded-lg px-3 py-2 odd:bg-gray-800/60"><span class="text-gray-300"><span class="mr-2 text-gray-500 tabular-nums">27</span>Testing on your own iPhone</span><span class="text-gray-400 tabular-nums">20:05</span></li>
+                <li class="flex justify-between gap-4 rounded-lg px-3 py-2 odd:bg-gray-800/60"><span class="text-gray-300"><span class="mr-2 text-gray-500 tabular-nums">28</span>Signing, certificates and App Store Connect</span><span class="text-gray-400 tabular-nums">21:15</span></li>
+                <li class="flex justify-between gap-4 rounded-lg px-3 py-2 odd:bg-gray-800/60"><span class="text-gray-300"><span class="mr-2 text-gray-500 tabular-nums">29</span>Upload to TestFlight</span><span class="text-gray-400 tabular-nums">19:20</span></li>
+                <li class="flex justify-between gap-4 rounded-lg px-3 py-2 odd:bg-gray-800/60"><span class="text-gray-300"><span class="mr-2 text-gray-500 tabular-nums">30</span>Screenshots, listing and what to build next</span><span class="text-gray-400 tabular-nums">22:35</span></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Instructor -->
+      <section id="instructor" class="scroll-mt-16 bg-gray-900/40">
+        <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
+          <div data-reveal class="grid items-center gap-8 rounded-3xl border border-gray-800 bg-gray-900 p-6 sm:p-10 md:grid-cols-[auto_1fr]">
+            <div class="grid size-32 place-items-center rounded-full bg-[conic-gradient(from_200deg,#c4b5fd,#f0abfc,#bae6fd,#c4b5fd)] text-4xl font-semibold text-violet-950 sm:size-40" aria-hidden="true">MO</div>
+            <div>
+              <h2 class="text-sm font-medium text-violet-400">Your instructor</h2>
+              <p class="mt-2 text-3xl font-semibold tracking-tight text-gray-100">Maya Okafor</p>
+              <p class="mt-3 max-w-2xl text-gray-400">Maya has built iPhone apps for 9 years, most recently as a senior iOS engineer on a travel app with 2 million users. She started coding at 27 with no CS degree, so she remembers exactly which parts are confusing, and she teaches those slowly.</p>
+              <dl class="mt-6 grid max-w-lg grid-cols-3 gap-4">
+                <div><dt class="text-xs text-gray-400">Years in iOS</dt><dd class="text-2xl font-semibold text-gray-100 tabular-nums">9</dd></div>
+                <div><dt class="text-xs text-gray-400">Apps shipped</dt><dd class="text-2xl font-semibold text-gray-100 tabular-nums">14</dd></div>
+                <div><dt class="text-xs text-gray-400">Students taught</dt><dd class="text-2xl font-semibold text-gray-100 tabular-nums">1,860</dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pricing + countdown -->
+      <section id="pricing" class="scroll-mt-16">
+        <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
+          <div class="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-start">
+            <div>
+              <h2 class="text-3xl font-semibold tracking-tight text-gray-100 sm:text-4xl">One price. Everything included.</h2>
+              <p class="mt-4 text-lg text-gray-400">Pay once, keep the course forever, including every update for new Xcode versions.</p>
+              <div class="mt-8 rounded-2xl border border-gray-800 p-5" data-countdown>
+                <p class="text-sm text-gray-400">Next cohort starts <span class="font-medium text-gray-100" data-cohort-date>Tuesday, January 12</span></p>
+                <div class="mt-3 grid grid-cols-4 gap-2 text-center" role="timer" aria-live="off">
+                  <div class="rounded-xl bg-gray-800/60 py-3"><p class="text-2xl font-semibold text-gray-100 tabular-nums sm:text-3xl" data-cd="d">18</p><p class="text-xs text-gray-400">days</p></div>
+                  <div class="rounded-xl bg-gray-800/60 py-3"><p class="text-2xl font-semibold text-gray-100 tabular-nums sm:text-3xl" data-cd="h">00</p><p class="text-xs text-gray-400">hours</p></div>
+                  <div class="rounded-xl bg-gray-800/60 py-3"><p class="text-2xl font-semibold text-gray-100 tabular-nums sm:text-3xl" data-cd="m">00</p><p class="text-xs text-gray-400">min</p></div>
+                  <div class="rounded-xl bg-gray-800/60 py-3"><p class="text-2xl font-semibold text-gray-100 tabular-nums sm:text-3xl" data-cd="s">00</p><p class="text-xs text-gray-400">sec</p></div>
+                </div>
+                <p class="mt-3 text-sm text-gray-400">Live calls start with the cohort. Lessons unlock the day you enroll.</p>
+              </div>
+            </div>
+            <div class="rounded-3xl border-2 border-violet-400 bg-gray-900 p-8">
+              <div class="flex items-baseline justify-between gap-4">
+                <h3 class="text-lg font-semibold text-gray-100">Ship Swift in 30 days</h3>
+                <span class="text-sm text-gray-400">one-time</span>
+              </div>
+              <p class="mt-4 text-6xl font-semibold tracking-tight text-gray-100 tabular-nums">$149</p>
+              <ul class="mt-6 space-y-3 text-gray-300">
+                <li class="flex gap-3"><svg class="mt-0.5 size-5 shrink-0 text-violet-400" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 10.5 3 3 7-7" /></svg>30 video lessons, 9h 48m, with notes and code</li>
+                <li class="flex gap-3"><svg class="mt-0.5 size-5 shrink-0 text-violet-400" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 10.5 3 3 7-7" /></svg>4 weekly live code reviews with Maya</li>
+                <li class="flex gap-3"><svg class="mt-0.5 size-5 shrink-0 text-violet-400" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 10.5 3 3 7-7" /></svg>Private student community, 1,860 members</li>
+                <li class="flex gap-3"><svg class="mt-0.5 size-5 shrink-0 text-violet-400" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 10.5 3 3 7-7" /></svg>Finished project code for every single day</li>
+                <li class="flex gap-3"><svg class="mt-0.5 size-5 shrink-0 text-violet-400" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 10.5 3 3 7-7" /></svg>Lifetime access and free updates</li>
+              </ul>
+              <a href="#" class="mt-8 flex items-center justify-center gap-2 rounded-full bg-violet-400 text-gray-950 hover:bg-violet-300 px-6 py-4 text-base font-medium transition focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 focus-visible:outline-none">Start Day 1 today for $149</a>
+              <div class="mt-5 flex gap-3 rounded-2xl bg-gray-800/60 p-4">
+                <svg class="size-6 shrink-0 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.4 3.1 8.3 7.5 9.5 4.4-1.2 7.5-5.1 7.5-9.5V6L12 3Z" /><path d="m9 12 2 2 4-4" stroke-linecap="round" /></svg>
+                <p class="text-sm text-gray-400"><span class="font-medium text-gray-100">30-day money-back guarantee.</span> Do the first week. If it's not for you, email us within 30 days and you get all $149 back. No form, no questions.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonials next to pricing -->
+          <div class="mt-16">
+            <h2 class="text-xl font-semibold text-gray-100">Students who shipped</h2>
+            <ul class="mt-6 grid gap-4 md:grid-cols-3">
+              <li data-reveal class="flex flex-col rounded-3xl border border-gray-800 bg-gray-900 p-6">
+                <blockquote class="flex-1 text-gray-300">"I'm a nurse. I had never written code. On day 30 my shift-swap app was on TestFlight and 40 people on my floor use it now."</blockquote>
+                <div class="mt-6 flex items-center gap-3"><span class="grid size-10 place-items-center rounded-full bg-amber-400/25 text-sm font-semibold text-amber-200" aria-hidden="true">JL</span><p class="text-sm"><span class="block font-medium text-gray-100">Jenna Lowe</span><span class="text-gray-400">Shipped: Swapshift</span></p></div>
+              </li>
+              <li data-reveal class="flex flex-col rounded-3xl border border-gray-800 bg-gray-900 p-6">
+                <blockquote class="flex-1 text-gray-300">"I had started and quit three Swift courses. The 20-minute lessons are why I finished this one. I did them on the train."</blockquote>
+                <div class="mt-6 flex items-center gap-3"><span class="grid size-10 place-items-center rounded-full bg-sky-400/25 text-sm font-semibold text-sky-200" aria-hidden="true">AK</span><p class="text-sm"><span class="block font-medium text-gray-100">Arjun Kapoor</span><span class="text-gray-400">Shipped: Tide Log</span></p></div>
+              </li>
+              <li data-reveal class="flex flex-col rounded-3xl border border-gray-800 bg-gray-900 p-6">
+                <blockquote class="flex-1 text-gray-300">"The Thursday code reviews were worth the price alone. Maya caught a bug in my SwiftData model that would have cost me a week."</blockquote>
+                <div class="mt-6 flex items-center gap-3"><span class="grid size-10 place-items-center rounded-full bg-emerald-400/25 text-sm font-semibold text-emerald-200" aria-hidden="true">RD</span><p class="text-sm"><span class="block font-medium text-gray-100">Rosa D&iacute;az</span><span class="text-gray-400">Shipped: Pantry Pal, now on the App Store</span></p></div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="scroll-mt-16 bg-gray-900/40">
+        <div class="mx-auto grid max-w-6xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-[1fr_2fr] lg:py-24">
+          <h2 class="text-3xl font-semibold tracking-tight text-gray-100 sm:text-4xl">Questions</h2>
+          <div class="divide-y divide-gray-800 border-y border-gray-800">
+            <details class="group py-5" open>
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-gray-100 [&::-webkit-details-marker]:hidden">I have never written code. Is this for me?<svg class="size-5 shrink-0 text-gray-500 transition group-open:rotate-45" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12" /></svg></summary>
+              <p class="mt-3 text-gray-400">Yes, it was written for you. Day 1 starts with installing Xcode. About 70% of students had never coded before.</p>
+            </details>
+            <details class="group py-5">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-gray-100 [&::-webkit-details-marker]:hidden">Do I need a Mac?<svg class="size-5 shrink-0 text-gray-500 transition group-open:rotate-45" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12" /></svg></summary>
+              <p class="mt-3 text-gray-400">Yes, a Mac that runs the current version of Xcode. Any Apple silicon Mac works, including the base MacBook Air.</p>
+            </details>
+            <details class="group py-5">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-gray-100 [&::-webkit-details-marker]:hidden">Do I have to pay Apple to ship?<svg class="size-5 shrink-0 text-gray-500 transition group-open:rotate-45" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12" /></svg></summary>
+              <p class="mt-3 text-gray-400">To put your app on TestFlight or the App Store you need Apple's Developer Program, which Apple charges for yearly. You can do days 1 to 27 without it and only join when you're ready to upload.</p>
+            </details>
+            <details class="group py-5">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-gray-100 [&::-webkit-details-marker]:hidden">What if I fall behind?<svg class="size-5 shrink-0 text-gray-500 transition group-open:rotate-45" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12" /></svg></summary>
+              <p class="mt-3 text-gray-400">Everyone does at some point. Lessons never expire, and you can join the live calls of any later cohort for free.</p>
+            </details>
+            <details class="group py-5">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-gray-100 [&::-webkit-details-marker]:hidden">How does the refund work?<svg class="size-5 shrink-0 text-gray-500 transition group-open:rotate-45" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12" /></svg></summary>
+              <p class="mt-3 text-gray-400">Email hello@shipswift.dev within 30 days of buying. You get the full $149 back within 5 business days.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Final CTA -->
+      <section class="px-4 py-20 sm:px-6 lg:py-24">
+        <div class="relative isolate mx-auto max-w-6xl overflow-hidden rounded-[32px] border border-gray-800 bg-gray-900 px-6 py-16 text-center sm:px-12">
+          <div class="absolute -top-24 left-1/2 -z-10 size-[420px] -translate-x-1/2 rounded-full bg-violet-600/40 blur-[100px]" aria-hidden="true"></div>
+          <h2 class="mx-auto max-w-2xl text-3xl font-semibold tracking-tight text-balance text-white sm:text-5xl">Thirty days from now, your app could be on your phone</h2>
+          <p class="mx-auto mt-4 max-w-md text-white/60">$149 once. Full refund for 30 days if it isn't for you.</p>
+          <a href="#pricing" class="mt-8 inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-base font-medium text-gray-900 transition hover:bg-gray-200 focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 focus-visible:ring-offset-gray-900 focus-visible:outline-none">Start Day 1 today for $149</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-gray-800">
+      <div class="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 text-sm text-gray-400 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <p><span class="font-semibold text-gray-100">Ship Swift</span> &copy; 2026 Okafor Learning LLC</p>
+        <ul class="flex flex-wrap gap-x-6 gap-y-2">
+          <li><a href="#" class="hover:text-gray-100">Privacy</a></li>
+          <li><a href="#" class="hover:text-gray-100">Terms</a></li>
+          <li><a href="#" class="hover:text-gray-100">Refund policy</a></li>
+          <li><a href="#" class="hover:text-gray-100">hello@shipswift.dev</a></li>
+        </ul>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var doc = document.documentElement
+        if (!navigator.webdriver && 'IntersectionObserver' in window) {
+          doc.classList.add('js')
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+              if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target) }
+            })
+          }, { rootMargin: '0px 0px -8% 0px' })
+          document.querySelectorAll('[data-reveal]').forEach(function (el) { io.observe(el) })
+        }
+
+        // Kinetic hero: with ?autoplay=1 the words replay every 9 seconds.
+        if (/[?&]autoplay=1/.test(location.search)) {
+          var hero = document.querySelector('[data-kinetic]')
+          setInterval(function () {
+            hero.querySelectorAll('.kt-word, .kt-after').forEach(function (el) {
+              el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''
+            })
+          }, 9000)
+        }
+
+        // Curriculum accordion.
+        var acc = document.querySelector('[data-accordion]')
+        var buttons = Array.prototype.slice.call(acc.querySelectorAll('button[aria-controls]'))
+        var expandAll = document.querySelector('[data-expand-all]')
+        function set(btn, open) {
+          btn.setAttribute('aria-expanded', String(open))
+          document.getElementById(btn.getAttribute('aria-controls')).hidden = !open
+          btn.querySelector('[data-chev]').classList.toggle('rotate-180', open)
+        }
+        function syncAll() {
+          var all = buttons.every(function (b) { return b.getAttribute('aria-expanded') === 'true' })
+          expandAll.textContent = all ? 'Collapse all weeks' : 'Expand all weeks'
+        }
+        buttons.forEach(function (btn) {
+          set(btn, btn.getAttribute('aria-expanded') === 'true')
+          btn.addEventListener('click', function () { set(btn, btn.getAttribute('aria-expanded') !== 'true'); syncAll() })
+        })
+        expandAll.addEventListener('click', function () {
+          var all = buttons.every(function (b) { return b.getAttribute('aria-expanded') === 'true' })
+          buttons.forEach(function (b) { set(b, !all) })
+          syncAll()
+        })
+
+        // Cohort countdown. Cohorts start every 6 weeks; roll forward once a start date passes.
+        var start = new Date('2027-01-12T17:00:00Z').getTime()
+        var SIX_WEEKS = 42 * 864e5
+        while (start < Date.now()) start += SIX_WEEKS
+        var dateEl = document.querySelector('[data-cohort-date]')
+        dateEl.textContent = new Date(start).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'America/Los_Angeles' })
+        document.querySelector('[data-cohort-short]').textContent = new Date(start).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/Los_Angeles' })
+        var els = {}
+        ;['d', 'h', 'm', 's'].forEach(function (k) { els[k] = document.querySelector('[data-cd="' + k + '"]') })
+        function pad(n) { return (n < 10 ? '0' : '') + n }
+        function tick() {
+          var t = Math.max(0, Math.floor((start - Date.now()) / 1000))
+          els.d.textContent = Math.floor(t / 86400)
+          els.h.textContent = pad(Math.floor((t % 86400) / 3600))
+          els.m.textContent = pad(Math.floor((t % 3600) / 60))
+          els.s.textContent = pad(t % 60)
+        }
+        tick()
+        setInterval(tick, 1000)
+      })()
+    </script>
+  </body>
+</html>
