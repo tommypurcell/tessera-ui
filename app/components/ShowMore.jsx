@@ -21,7 +21,7 @@ export function writePage(page) {
 
 // "Showing 48 of 578" and a secondary "Show 48 more" button under a grid.
 export default function ShowMore({ shown, total, noun, onMore }) {
-  if (total <= PAGE_SIZE) {
+  if (total <= shown && total <= PAGE_SIZE) {
     return null
   }
   const next = Math.min(PAGE_SIZE, total - shown)

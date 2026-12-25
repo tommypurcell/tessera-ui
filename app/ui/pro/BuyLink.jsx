@@ -12,9 +12,10 @@ const Arrow = () => (
 // The buy button on /pro. With a lifetime checkout link set it goes straight
 // to checkout; until then it jumps to the plans further down the page. The
 // label always carries the price, so nobody has to click to learn it.
-export default function BuyLink({ className = 'premium-cta', from = 'hero' }) {
+// The buy bar's copy sits on the price already, so it passes `short`.
+export default function BuyLink({ className = 'premium-cta', from = 'hero', short = false }) {
   const url = pricing.checkoutUrl.lifetime
-  const label = `Get Pro · ${formatPrice(pricing.lifetime.price)} once`
+  const label = `Get Pro · ${formatPrice(pricing.lifetime.price)}${short ? '' : ' once'}`
   return url ? (
     <a href={url} className={className} onClick={() => trackCheckoutClick('lifetime')}>
       {label}

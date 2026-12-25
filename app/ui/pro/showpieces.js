@@ -3,6 +3,7 @@
 // size in a phone-width tile (a height shorter than the page crops it with a
 // fade); `narrowBelow` moves the tile width at which that switch happens.
 // `span` is the tile's width in the 12-column bento grid.
+// Order matters on /pro: strongest first.
 export const showpieces = [
   {
     id: 'marketing-mosaic-object-hero',
@@ -15,6 +16,8 @@ export const showpieces = [
     narrow: { width: 390, height: 1053 },
     span: 'lg:col-span-12',
     lead: true,
+    // The 3D object alone, in the wide layout: what the /pro hero shows.
+    crop: { x: 612, y: 84, width: 628, height: 600 },
   },
   {
     id: 'marketing-shader-hero',

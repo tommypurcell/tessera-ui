@@ -9,17 +9,9 @@ const Arrow = () => (
   </svg>
 )
 
-// `labelled` adds a strip above the example saying it is a live component:
-// the /pro hero uses it, where the example is itself a hero with a headline.
-export function Tile({ piece, span, labelled = false }) {
+export function Tile({ piece, span }) {
   return (
     <article className={`flex flex-col overflow-hidden rounded-[20px] border border-gray-200 bg-white ${span}`}>
-      {labelled && (
-        <p className="flex items-center gap-2 border-b border-gray-200 px-5 py-2.5 font-mono text-xs text-gray-600">
-          <span className="size-1.5 rounded-full bg-violet-500" aria-hidden="true" />
-          Running live: {piece.name}, one of the Pro pieces
-        </p>
-      )}
       <ShowpieceFrame piece={piece} />
       <div className="flex items-end justify-between gap-4 border-t border-gray-200 px-5 py-4">
         <div className="min-w-0">

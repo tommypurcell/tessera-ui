@@ -36,7 +36,7 @@ export default function ProBuyBar({ summary }) {
           <span className="pro-buybar-name">Tessera UI Pro</span>
           <span className="pro-buybar-summary">{summary}</span>
         </p>
-        <BuyLink from="bar" />
+        <BuyLink from="bar" short />
       </div>
     </div>
   )

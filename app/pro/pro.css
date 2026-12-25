@@ -20,15 +20,53 @@
   --pro-bar: rgb(18 18 19 / 0.86);
 }
 
-/* Hero: the offer in four lines, short enough that the live showpiece under
-   it starts on the first screen of a 14-inch laptop. */
+/* Hero: the offer beside one Pro piece running live. Two columns from 1024
+   up; below that the live piece sits on top so it is on the first screen of
+   a phone, with the offer under it. */
 .pro-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 48px;
+}
+.pro-hero-copy {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  max-width: 46rem;
+  align-items: flex-start;
+}
+.pro-hero-stage {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
   margin-inline: auto;
-  text-align: center;
+}
+/* The example's own backdrop fades out at the edges, so the object sits on
+   the page instead of in a box. */
+.pro-hero-stage .showpiece-well {
+  background: transparent;
+  mask-image: radial-gradient(ellipse 50% 50% at center, #000 72%, transparent 100%);
+}
+.pro-hero-stage figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--pro-faint);
+}
+.pro-hero-stage figcaption a {
+  color: var(--pro-muted);
+  text-decoration: underline;
+  text-decoration-color: var(--pro-line-strong);
+  text-underline-offset: 3px;
+}
+.pro-hero-live {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #8b5cf6;
 }
 .pro-hero-chip {
   display: inline-flex;
@@ -42,12 +80,9 @@
   font-size: 13px;
   font-weight: 500;
 }
-.pro-hero-chip s {
-  opacity: 0.6;
-}
 .pro-hero h1 {
   margin-top: 18px;
-  font-size: clamp(34px, 5.2vw, 60px);
+  font-size: clamp(34px, 4.6vw, 60px);
   line-height: 1.04;
   font-weight: 600;
   letter-spacing: -0.04em;
@@ -60,12 +95,11 @@
   font-size: 17px;
   line-height: 1.6;
   color: var(--pro-muted);
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 .pro-hero-actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 12px;
   margin-top: 24px;
 }
@@ -215,6 +249,23 @@
   flex: none;
 }
 
+@media (max-width: 1023px) {
+  .pro-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .pro-hero-copy {
+    align-items: center;
+    text-align: center;
+  }
+  .pro-hero-stage {
+    order: -1;
+    max-width: min(300px, 78vw);
+  }
+  .pro-hero-actions {
+    justify-content: center;
+  }
+}
 @media (max-width: 767px) {
   .pro-steps {
     grid-template-columns: minmax(0, 1fr);
@@ -222,10 +273,24 @@
   .pro-plans.pricing {
     margin-top: 64px;
   }
-  .pro-hero-actions .premium-cta,
-  .pro-hero-actions .premium-cta-secondary {
+  .pro-hero h1 {
+    margin-top: 12px;
+  }
+  .pro-hero-sub {
+    margin-top: 10px;
+    font-size: 16px;
+  }
+  .pro-hero-actions {
+    width: 100%;
+    margin-top: 18px;
+  }
+  .pro-hero-actions .premium-cta {
     flex: 1 1 100%;
     justify-content: center;
+  }
+  /* One button on the first screen of a phone; the pieces are a scroll away. */
+  .pro-hero-actions .premium-cta-secondary {
+    display: none;
   }
 }
 /* On phones the bar is just the button, full width. */
@@ -234,11 +299,13 @@
     display: none;
   }
   .pro-buybar-inner {
-    padding: 8px;
+    padding: 4px;
+    border-radius: 18px;
   }
   .pro-buybar .premium-cta {
     flex: 1;
     justify-content: center;
+    height: 40px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

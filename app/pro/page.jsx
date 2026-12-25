@@ -11,8 +11,9 @@ import IosCard from '../ui/IosCard'
 import IosGrid from '../ui/IosGrid'
 import BuyLink from '../ui/pro/BuyLink'
 import ProBuyBar from '../ui/pro/ProBuyBar'
-import ProShowpieces, { Tile } from '../ui/pro/ProShowpieces'
-import { showpieces } from '../ui/pro/showpieces'
+import ProShowpieces from '../ui/pro/ProShowpieces'
+import ShowpieceFrame from '../ui/pro/ShowpieceFrame'
+import { showpieceHref, showpieces } from '../ui/pro/showpieces'
 import { orderForBrowsing, toCardData } from '../../src/lib/featured'
 import { collectionTitles, getCollection, getCollectionNames, getTierCounts } from '../../src/lib/content'
 import { getIosPieces, iosTypeLabels } from '../../src/lib/ios-registry'
@@ -29,6 +30,21 @@ export const metadata = {
 const kitPicks = ['agent-timeline', 'pipeline-flow', 'usage-forecast', 'onboarding-tour', 'team-invite-roster', 'support-inbox']
 const iosPicks = ['now-playing-expand', 'share-fan', 'koi', 'parallax-carousel']
 
+// Pro pieces that rated 3 in the same pass: they go last in the catalog.
+const catalogLast = [
+  'ai-side-panel',
+  'auth-split-page',
+  'cancel-flow',
+  'eval-run-board',
+  'knowledge-base-ingest',
+  'prompt-studio',
+  'response-feedback',
+  'undo-toast',
+  'course-landing',
+  'studio-landing',
+  'waitlist-landing',
+]
+
 const pick = (items, slugs) => slugs.map((slug) => items.find((item) => item.slug === slug)).filter(Boolean)
 
 // The Pro sales page. Top to bottom: the offer with one showpiece running
@@ -44,6 +60,8 @@ export default function ProPage() {
   const components = orderForBrowsing(collections.flatMap(({ components: items }) => items))
     .map(toCardData)
     .filter((card) => card.pro)
+    // Stable sort: the weakest-rated pieces move to the end, the rest keep their order.
+    .sort((a, b) => catalogLast.includes(a.slug) - catalogLast.includes(b.slug))
   const tabs = collections
     .map(({ category, title }) => ({ id: category, label: title, count: components.filter((card) => card.category === category).length }))
     .filter((tab) => tab.count > 0)
@@ -65,29 +83,33 @@ export default function ProPage() {
   ]
 
   return (
-    <main id="main-content" className="pro-page mx-auto max-w-7xl px-4 pt-10 pb-24 md:pt-14">
+    <main id="main-content" className="pro-page mx-auto max-w-7xl px-4 pt-6 pb-24 lg:pt-10">
       <header className="pro-hero">
-        <p className="pro-hero-chip">
-          Launch price <s>{formatPrice(pricing.lifetime.compare)}</s> {lifetime}
-        </p>
-        <h1>The pieces people stop and play with.</h1>
-        <p className="pro-hero-sub">
-          {components.length} Pro components and {pieces.length} SwiftUI pieces. One command copies the source into your project, and it stays yours.
-        </p>
-        <div id="pro-hero-actions" className="pro-hero-actions">
-          <BuyLink />
-          <a href="#showpieces" className="premium-cta-secondary">
-            Try them live
-          </a>
+        <div className="pro-hero-copy">
+          <p className="pro-hero-chip">Tessera UI Pro · launch price</p>
+          <h1>The pieces people stop and play with.</h1>
+          <p className="pro-hero-sub">
+            {components.length} Pro components and {pieces.length} SwiftUI pieces. One command copies the source into your project, and it stays yours.
+          </p>
+          <div id="pro-hero-actions" className="pro-hero-actions">
+            <BuyLink />
+            <a href="#showpieces" className="premium-cta-secondary">
+              Try them live
+            </a>
+          </div>
+          <p className="pro-hero-terms">One payment. Every future Pro piece included.</p>
         </div>
-        <p className="pro-hero-terms">One payment. Every future Pro piece. 14-day refund.</p>
+        {lead && (
+          <figure className="pro-hero-stage">
+            <ShowpieceFrame piece={lead} crop />
+            <figcaption>
+              <span className="pro-hero-live" aria-hidden="true" />
+              Live, not a video. Drag it.{' '}
+              <Link href={showpieceHref(lead)}>{lead.name}</Link>
+            </figcaption>
+          </figure>
+        )}
       </header>
-
-      {lead && (
-        <div className="mt-10 md:mt-12">
-          <Tile piece={lead} span="" labelled />
-        </div>
-      )}
 
       <ProShowpieces />
 
@@ -105,7 +127,7 @@ export default function ProPage() {
             See all {components.length}
           </a>
         </div>
-        <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <ul className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
           {kit.map((component) => (
             <ComponentCard key={component.slug} component={component} live tint="brand" />
           ))}
@@ -159,8 +181,11 @@ export default function ProPage() {
             <p>Yes. The CLI copies the React and Tailwind source into your project. It is your code to edit and ship, and it stays yours if you cancel.</p>
           </details>
           <details>
-            <summary>Can I get a refund?</summary>
-            <p>Yes. If Pro is not right for you, ask within 14 days of paying for a full refund.</p>
+            <summary>Does the CLI work with Pro?</summary>
+            <p>
+              Yes. <code>npx tessera-ui@latest add &lt;id&gt;</code> installs Pro components the same way as free ones, and <code>tessera-ui theme</code> maps them
+              to your tokens.
+            </p>
           </details>
           <details>
             <summary>What do I get later?</summary>
@@ -178,7 +203,7 @@ export default function ProPage() {
         </h2>
         <p className="mt-2 text-base leading-7 text-gray-600">All {components.length} Pro components. Open any one to see it live.</p>
         <div className="mt-6">
-          <BrowseGrid components={components} tabs={tabs} tint="brand" />
+          <BrowseGrid components={components} tabs={tabs} tint="brand" initial={12} />
         </div>
       </section>
       <section className="mt-16" aria-labelledby="pro-swift">
@@ -186,7 +211,7 @@ export default function ProPage() {
           All {pieces.length} Pro SwiftUI pieces
         </h2>
         <div className="mt-4">
-          <IosGrid pieces={pieces} typeLabels={iosTypeLabels} />
+          <IosGrid pieces={pieces} typeLabels={iosTypeLabels} initial={8} />
         </div>
       </section>
 
