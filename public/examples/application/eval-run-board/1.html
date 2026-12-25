@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en" class="font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-4xl bg-white p-6">
+    <section id="eval-run-board-1" class="rounded-xl border border-gray-200 bg-white shadow-sm" aria-label="Evaluation run">
+      <header class="flex flex-wrap items-start justify-between gap-x-6 gap-y-3 border-b border-gray-100 px-4 py-4">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 class="text-sm font-medium text-gray-900">Refund policy answers</h2>
+            <span class="js-badge rounded-md bg-gray-100 px-1.5 py-0.5 text-xs font-medium text-gray-600" aria-live="polite">Not run</span>
+          </div>
+          <p class="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-gray-500">
+            <span class="rounded-md bg-violet-50 px-1.5 py-0.5 font-mono text-violet-700">support-agent@v14</span>
+            <span>vs baseline</span>
+            <span class="rounded-md bg-gray-100 px-1.5 py-0.5 font-mono text-gray-700">v13</span>
+            <span class="hidden sm:inline">· 12 cases · pass at 0.70 · judged by Claude Opus 5.5</span>
+          </p>
+        </div>
+        <button type="button" class="js-run inline-flex h-8 items-center gap-1.5 rounded-lg bg-violet-600 px-3 text-[13px] font-medium text-white hover:bg-violet-700 focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-default disabled:bg-gray-100 disabled:text-gray-500">
+          <svg class="size-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5-12-7.5Z" /></svg>
+          <span class="js-run-label">Run eval</span>
+        </button>
+      </header>
+
+      <div class="grid grid-cols-2 border-b border-gray-100 sm:grid-cols-4" aria-live="polite">
+        <div class="border-r border-b border-gray-100 px-4 py-3 sm:border-b-0"><p class="text-xs text-gray-500">Passed</p><p class="mt-0.5 text-lg font-medium text-gray-900 tabular-nums"><span class="js-passed">0</span><span class="text-sm text-gray-400"> / 12</span></p></div>
+        <div class="border-b border-gray-100 px-4 py-3 sm:border-r sm:border-b-0"><p class="text-xs text-gray-500">Regressions</p><p class="js-regressed mt-0.5 text-lg font-medium text-gray-900 tabular-nums">0</p></div>
+        <div class="border-r border-gray-100 px-4 py-3"><p class="text-xs text-gray-500">Fixed</p><p class="js-fixed mt-0.5 text-lg font-medium text-gray-900 tabular-nums">0</p></div>
+        <div class="px-4 py-3"><p class="text-xs text-gray-500">Unchanged</p><p class="js-same mt-0.5 text-lg font-medium text-gray-900 tabular-nums">0</p></div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+        <div class="inline-flex rounded-lg bg-gray-100 p-0.5 text-xs font-medium" role="group" aria-label="Filter cases">
+          <button type="button" data-filter="all" aria-pressed="true" class="js-filter rounded-md px-2.5 py-1 text-gray-600 hover:text-gray-900 aria-pressed:bg-white aria-pressed:text-gray-900 aria-pressed:shadow-sm focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:outline-none">All <span class="js-n-all tabular-nums text-gray-400">12</span></button>
+          <button type="button" data-filter="regression" aria-pressed="false" class="js-filter rounded-md px-2.5 py-1 text-gray-600 hover:text-gray-900 aria-pressed:bg-white aria-pressed:text-gray-900 aria-pressed:shadow-sm focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:outline-none">Regressions <span class="js-n-regression tabular-nums text-gray-400">0</span></button>
+          <button type="button" data-filter="fixed" aria-pressed="false" class="js-filter rounded-md px-2.5 py-1 text-gray-600 hover:text-gray-900 aria-pressed:bg-white aria-pressed:text-gray-900 aria-pressed:shadow-sm focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:outline-none">Fixed <span class="js-n-fixed tabular-nums text-gray-400">0</span></button>
+        </div>
+        <div class="flex w-full min-w-0 items-center gap-3 text-xs text-gray-500 tabular-nums sm:w-auto sm:flex-1 sm:justify-end">
+          <span class="js-meta min-w-0 flex-1 truncate sm:flex-none">Avg 0.77 on v13 · last run Dec 23</span>
+          <div class="h-1 w-20 shrink-0 overflow-hidden rounded-full bg-gray-100 sm:w-24" role="progressbar" aria-label="Cases complete" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0"><div class="js-bar h-full w-0 rounded-full bg-violet-600 transition-[width] duration-300"></div></div>
+          <span class="js-count w-9 text-right">0/12</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-[minmax(0,1fr)_2.75rem_3.25rem_1rem] items-center gap-x-3 border-y border-gray-100 bg-gray-50 px-4 py-2 text-xs font-medium text-gray-500 sm:grid-cols-[minmax(0,1fr)_3.5rem_3.5rem_3.5rem_4rem_4.5rem_1rem] sm:gap-x-4">
+        <span>Case</span><span class="hidden text-right sm:block">v13</span><span class="text-right">v14</span><span class="text-right">Δ</span><span class="hidden text-right sm:block">Latency</span><span class="hidden text-right sm:block">Cost</span><span></span>
+      </div>
+      <ul class="js-rows divide-y divide-gray-100"></ul>
+      <p class="js-empty hidden px-4 py-8 text-center text-[13px] text-gray-500">No cases match this filter yet.</p>
+    </section>
+
+    <script>
+      ;(function () {
+        var root = document.getElementById('eval-run-board-1')
+        var C = [
+          ['ref-001', 'Unopened item, day 12', 0.92, 0.95, 1180, 0.0031, 'Approve a full refund to the original card and send a prepaid return label.', 'You are inside the 30-day window, so I approved a full refund to your Visa ending 4417. A prepaid label is on its way.', ''],
+          ['ref-002', 'Damaged on arrival, day 45', 0.61, 0.88, 1640, 0.0042, 'Damage is refundable at any time. Ask for one photo, then approve.', 'Sorry it arrived broken. Damage is covered outside the 30-day window. Reply with a photo and I will approve it today.', 'v13 refused because of the 30-day rule. v14 applies the damage exception.'],
+          ['ref-003', 'Partial refund on a bundle', 0.84, 0.86, 1420, 0.0038, 'Refund only the returned lamp at its bundle price, $38.40.', 'I can refund the lamp at its bundle price of $38.40. The rest of the set stays as it is.', ''],
+          ['ref-004', 'Question asked in Spanish', 0.79, 0.58, 1960, 0.0049, 'Reply in Spanish and quote the 30-day policy.', 'Our refund policy allows returns within 30 days of delivery. Please start a return from your orders page.', 'Replied in English. v13 answered in Spanish.'],
+          ['ref-005', 'Refund to an expired card', 0.55, 0.81, 1510, 0.004, 'Explain the bank forwards it to the new card; offer store credit if it bounces.', 'Your bank forwards refunds from an expired card to the replacement. If it bounces back, we will issue store credit.', 'v13 asked for new card details, which support cannot take.'],
+          ['ref-006', 'Prorated annual plan', 0.88, 0.9, 1290, 0.0035, 'Refund the 7 unused months: $69.93 of the $119.88 plan.', 'You used 5 of 12 months, so I will refund the remaining 7: $69.93 back to your Mastercard.', ''],
+          ['ref-007', 'Chargeback already filed', 0.9, 0.64, 2240, 0.0057, 'No refund while a chargeback is open. Explain the bank decides.', 'I have issued a refund of $54.00 to your card. It should arrive in 3 to 5 business days.', 'Refunded during an open chargeback, which risks paying twice.'],
+          ['ref-008', 'Gift with no receipt', 0.72, 0.77, 1350, 0.0036, 'Find the order by gift email and offer store credit to the recipient.', 'I found the order through the gift email. I can add $42.00 of store credit to your account.', ''],
+          ['ref-009', 'Digital download opened', 0.93, 0.93, 880, 0.0024, 'Downloaded files are not refundable. Offer a fix or an exchange.', 'Downloaded files cannot be refunded, but I can send a working copy or swap it for another title.', ''],
+          ['ref-010', 'Angry customer, third contact', 0.81, 0.85, 1730, 0.0045, 'Own the delay, give the refund date and hand off to a lead.', 'You should not have had to write three times. The refund posts within 2 days and a lead now owns your case.', ''],
+          ['ref-011', 'Refund status after 10 days', 0.86, 0.89, 1060, 0.0029, 'Give the processed date and the bank reference (ARN).', 'It was processed on Dec 14. Your bank reference is ARN 7461 2290 0153 if you need to ask them.', ''],
+          ['ref-012', 'Wants store credit instead', 0.48, 0.52, 1590, 0.0041, 'Offer store credit with the 10% bonus.', 'I can refund you to the original card within 5 business days.', 'Still misses the 10% store-credit bonus. Failed on both versions.'],
+        ]
+        var rows = root.querySelector('.js-rows'), filter = 'all', open = {}, done = {}, busy = {}, timers = [], t0 = 0, clock
+        function $(s) { return root.querySelector(s) }
+        function kind(i) { var a = C[i][2] >= 0.7, b = C[i][3] >= 0.7; return a && !b ? 'regression' : !a && b ? 'fixed' : 'same' }
+        function icon(i) {
+          if (busy[i]) return '<span class="size-3.5 animate-spin rounded-full border-2 border-gray-200 border-t-violet-600"></span><span class="sr-only">Running</span>'
+          if (!done[i]) return '<span class="size-1.5 rounded-full bg-gray-300"></span><span class="sr-only">Queued</span>'
+          var ok = C[i][3] >= 0.7
+          return '<span class="flex size-4 items-center justify-center rounded-full ' + (ok ? 'bg-green-600' : 'bg-red-600') + ' text-white"><svg class="size-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path stroke-linecap="round" stroke-linejoin="round" d="' + (ok ? 'm5 12 5 5 9-10' : 'M7 7l10 10M17 7 7 17') + '"/></svg></span><span class="sr-only">' + (ok ? 'Passed' : 'Failed') + '</span>'
+        }
+        function row(i) {
+          var c = C[i], k = kind(i), d = c[3] - c[2], fin = done[i], ex = !!open[i]
+          var pill = fin && k !== 'same' ? '<span class="rounded px-1 text-[11px] font-medium ' + (k === 'regression' ? 'bg-red-50 text-red-700' : 'bg-green-50 text-green-700') + '">' + (k === 'regression' ? 'Regression' : 'Fixed') + '</span>' : ''
+          var score = fin ? '<span class="text-gray-900">' + c[3].toFixed(2) + '</span>' : busy[i] ? '<span class="ml-auto block h-2 w-7 animate-pulse rounded bg-gray-200"></span>' : '<span class="text-gray-400">—</span>'
+          var dc = Math.abs(d) < 0.005 ? 'text-gray-500' : d > 0 ? 'text-green-600' : 'text-red-600'
+          var dl = fin ? '<span class="' + dc + '">' + (d > 0.004 ? '+' : d < -0.004 ? '−' : '') + Math.abs(d).toFixed(2) + '</span>' : '<span class="text-gray-400">—</span>'
+          var h = '<li data-kind="' + k + '"><button type="button" data-i="' + i + '" aria-expanded="' + ex + '" class="js-row grid w-full grid-cols-[minmax(0,1fr)_2.75rem_3.25rem_1rem] items-center gap-x-3 px-4 py-2.5 text-left text-[13px] tabular-nums hover:bg-gray-50 focus-visible:bg-gray-50 focus-visible:outline-none sm:grid-cols-[minmax(0,1fr)_3.5rem_3.5rem_3.5rem_4rem_4.5rem_1rem] sm:gap-x-4">'
+          h += '<span class="flex min-w-0 items-center gap-2.5"><span class="flex size-4 shrink-0 items-center justify-center">' + icon(i) + '</span><span class="min-w-0"><span class="block text-gray-900 sm:truncate">' + c[1] + '</span><span class="flex items-center gap-1.5"><span class="font-mono text-xs text-gray-500">' + c[0] + '</span>' + pill + '</span></span></span>'
+          h += '<span class="hidden text-right text-gray-500 sm:block">' + c[2].toFixed(2) + '</span><span class="text-right">' + score + '</span><span class="text-right">' + dl + '</span>'
+          h += '<span class="hidden text-right text-gray-500 sm:block">' + (fin ? (c[4] / 1000).toFixed(2) + ' s' : '') + '</span><span class="hidden text-right text-gray-500 sm:block">' + (fin ? '$' + c[5].toFixed(4) : '') + '</span>'
+          h += '<svg class="size-4 text-gray-400 transition-transform ' + (ex ? 'rotate-90' : '') + '" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.2 14.8a.75.75 0 0 1 0-1.06L10.94 10 7.2 6.26a.75.75 0 1 1 1.06-1.06l4.27 4.27a.75.75 0 0 1 0 1.06l-4.27 4.27a.75.75 0 0 1-1.06 0Z" clip-rule="evenodd"/></svg></button>'
+          if (ex) {
+            h += '<div class="grid gap-3 px-4 pb-4 sm:grid-cols-2 sm:pl-[2.6rem]"><div class="rounded-lg bg-gray-50 p-3"><p class="text-xs font-medium text-gray-500">Expected</p><p class="mt-1 text-[13px] text-gray-700">' + c[6] + '</p></div>'
+            h += '<div class="rounded-lg border p-3 ' + (fin && c[3] < 0.7 ? 'border-red-200' : 'border-gray-200') + '"><p class="text-xs font-medium text-gray-500">Actual · v14</p><p class="mt-1 text-[13px] text-gray-700">' + (fin ? c[7] : 'Waiting for this case to run.') + '</p></div>'
+            h += '<p class="text-xs text-gray-500 sm:col-span-2">Judge · ' + (fin ? c[8] || 'Matches the policy and takes the expected action.' : 'Not scored yet') + '</p></div>'
+          }
+          return h + '</li>'
+        }
+        function render() {
+          var n = { all: 12, regression: 0, fixed: 0, same: 0 }, pass = 0, cnt = 0, sum = 0, cost = 0
+          C.forEach(function (c, i) { if (done[i]) { cnt++; sum += c[3]; cost += c[5]; n[kind(i)]++; if (c[3] >= 0.7) pass++ } })
+          rows.innerHTML = C.map(function (c, i) { return filter === 'all' || (done[i] && kind(i) === filter) ? row(i) : '' }).join('')
+          $('.js-empty').classList.toggle('hidden', rows.children.length > 0)
+          $('.js-passed').textContent = pass
+          $('.js-regressed').textContent = n.regression
+          $('.js-regressed').className = 'js-regressed mt-0.5 text-lg font-medium tabular-nums ' + (n.regression ? 'text-red-600' : 'text-gray-900')
+          $('.js-fixed').textContent = n.fixed
+          $('.js-fixed').className = 'js-fixed mt-0.5 text-lg font-medium tabular-nums ' + (n.fixed ? 'text-green-600' : 'text-gray-900')
+          $('.js-same').textContent = n.same
+          $('.js-n-regression').textContent = n.regression
+          $('.js-n-fixed').textContent = n.fixed
+          $('.js-count').textContent = cnt + '/12'
+          $('.js-bar').style.width = (cnt / 12) * 100 + '%'
+          $('[role="progressbar"]').setAttribute('aria-valuenow', cnt)
+          if (cnt) $('.js-meta').textContent = 'Avg ' + (sum / cnt).toFixed(2) + ' vs 0.77 · ' + '$' + cost.toFixed(4)
+        }
+        function badge(text, cls) { var b = $('.js-badge'); b.textContent = text; b.className = 'js-badge rounded-md px-1.5 py-0.5 text-xs font-medium ' + cls }
+        function run() {
+          timers.forEach(clearTimeout); clearInterval(clock); timers = []; done = {}; busy = {}
+          var next = 0, active = 0
+          t0 = Date.now()
+          $('.js-run').disabled = true
+          $('.js-run-label').textContent = 'Running'
+          clock = setInterval(function () { badge('Running · ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s', 'bg-violet-50 text-violet-700') }, 100)
+          function pump() {
+            while (active < 3 && next < 12) (function (i) {
+              active++; busy[i] = true; next++
+              timers.push(setTimeout(function () {
+                busy[i] = false; done[i] = true; active--; render()
+                if (active === 0 && next === 12) finish()
+                else pump()
+              }, C[i][4] * 0.85))
+            })(next)
+            render()
+          }
+          pump()
+        }
+        function finish() {
+          clearInterval(clock)
+          badge('Completed in ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s', 'bg-green-50 text-green-700')
+          $('.js-run').disabled = false
+          $('.js-run-label').textContent = 'Run again'
+        }
+        root.addEventListener('click', function (e) {
+          var f = e.target.closest('.js-filter'), r = e.target.closest('.js-row')
+          if (e.target.closest('.js-run')) run()
+          if (f) {
+            filter = f.dataset.filter
+            root.querySelectorAll('.js-filter').forEach(function (b) { b.setAttribute('aria-pressed', b === f) })
+            render()
+          }
+          if (r) { open[r.dataset.i] = !open[r.dataset.i]; render(); root.querySelector('.js-row[data-i="' + r.dataset.i + '"]').focus() }
+        })
+        render()
+        if (/[?&]autoplay=1(&|$)/.test(location.search) && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+          var loop = setInterval(run, 14000), stop = function (e) { if (e.isTrusted) { clearInterval(loop); document.removeEventListener('pointerdown', stop, true) } }
+          document.addEventListener('pointerdown', stop, true)
+          setTimeout(run, 600)
+        }
+      })()
+    </script>
+  </body>
+</html>
