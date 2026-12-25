@@ -101,6 +101,8 @@ export const showpieces = [
     hook: 'A bottom sheet that follows your finger, rubber-bands and snaps. Flick it away.',
     wide: { width: 1072, height: 728 },
     narrow: { width: 390, height: 1040 },
+    // Its desktop column is about 510px: keep the wide layout there.
+    narrowBelow: 480,
     span: 'lg:col-span-5',
   },
   {
