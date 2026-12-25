@@ -10,14 +10,14 @@ export const showpieces = [
     category: 'marketing',
     slug: 'mosaic-object-hero',
     name: 'Mosaic object hero',
-    hook: '150 glazed tiles fly in and lock into one object. Move over it, drag it, click it.',
+    hook: '150 glazed tiles fly in and lock into one object. Drag it, then double-click to blow it apart.',
     wide: { width: 1280, height: 727 },
     // Shown whole on phones: the 3D object sits below the copy there.
     narrow: { width: 390, height: 1053 },
     span: 'lg:col-span-12',
     lead: true,
     // The 3D object alone, in the wide layout: what the /pro hero shows.
-    crop: { x: 612, y: 84, width: 628, height: 600 },
+    crop: { x: 612, y: 66, width: 628, height: 560 },
   },
   {
     id: 'marketing-shader-hero',

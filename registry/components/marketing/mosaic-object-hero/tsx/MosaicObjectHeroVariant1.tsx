@@ -3,7 +3,8 @@
 /*
  * Mosaic object hero: a rounded cube tiled with glazed and polished tesserae that fly in and assemble, then
  * turn slowly beside the copy. The pointer tilts the object with eased inertia and lifts the tiles under it,
- * a drag spins it, and a click sends a pulse through the tiles. The studio environment map is built in code,
+ * a drag spins it, a click sends a pulse through the tiles, and a double-click (or the Explode button) blows
+ * the tiles apart and lets them fly back. The studio environment map is built in code,
  * so there is no HDRI to download. Needs `three`. Rendering stops while the hero is off screen or the tab is
  * hidden; reduced motion gets one still frame, and the CSS mosaic stays when WebGL is missing.
  */
@@ -46,6 +47,8 @@ export type MosaicObjectHeroVariant1Props = Omit<HTMLAttributes<HTMLElement>, 't
   stats?: MosaicHeroStat[]
   /** Caption under the object once WebGL is running. Pass null to hide it. */
   hint?: ReactNode
+  /** Label of the button that blows the tiles apart. Pass null to hide it; double-click still works. */
+  explodeLabel?: ReactNode
   /** Tiles per cube edge. 5 gives 150 tiles. */
   grid?: number
   /** Idle turn speed in radians per second. */
@@ -338,6 +341,7 @@ function startMosaic(hero: HTMLElement, stage: HTMLElement, canvas: HTMLCanvasEl
   const hover = new THREE.Vector3() // pointer hit, in the object's own space
   let hoverStrength = 0
   let assembleClock = reducedMotion ? 100 : 0
+  let blastClock = -1 // seconds since the explosion started, -1 when there is none
 
   const placeTiles = (clock: number, delta: number) => {
     for (const tile of tiles) {
@@ -354,6 +358,15 @@ function startMosaic(hero: HTMLElement, stage: HTMLElement, canvas: HTMLCanvasEl
       position.lerpVectors(tile.scatter, position, eased)
       rotation.slerpQuaternions(tile.tumble, tile.quaternion, eased)
       scale.copy(tile.scale).multiplyScalar(0.45 + 0.55 * eased)
+      if (blastClock >= 0) {
+        // Explosion: out fast along the tile's own direction, tumbling, then back from the bottom up
+        const since = blastClock - (tile.relief - 0.09) * 1.6
+        const out = 1 - Math.pow(1 - Math.min(1, Math.max(0, since / 0.55)), 3)
+        const back = Math.min(1, Math.max(0, (since - 1.25 - tile.delay * 0.3) / 1.05))
+        const amount = out * (1 - back * back * (3 - 2 * back))
+        position.addScaledVector(tile.direction, amount * (0.9 + tile.tint * 1.1))
+        rotation.slerp(tile.tumble, amount * 0.85)
+      }
       tile.mesh.setMatrixAt(tile.index, matrix.compose(position, rotation, scale))
     }
     meshes.forEach((mesh) => {
@@ -407,7 +420,7 @@ function startMosaic(hero: HTMLElement, stage: HTMLElement, canvas: HTMLCanvasEl
     return dispose
   }
 
-  /* ---- Pointer: parallax tilt, hover lift, drag to spin, click to pulse ---- */
+  /* ---- Pointer: parallax tilt, hover lift, drag to spin, click to pulse, double-click to explode ---- */
   const pointer = new THREE.Vector2() // -1..1 across the hero
   const tilt = new THREE.Vector2()
   const raycaster = new THREE.Raycaster()
@@ -419,7 +432,7 @@ function startMosaic(hero: HTMLElement, stage: HTMLElement, canvas: HTMLCanvasEl
   let pitchVelocity = 0
   let drag: { x: number; y: number; travel: number; delta: number } | null = null
 
-  const hitTest = (event: PointerEvent) => {
+  const hitTest = (event: MouseEvent) => {
     const box = canvas.getBoundingClientRect()
     raycaster.setFromCamera(new THREE.Vector2(((event.clientX - box.left) / box.width) * 2 - 1, 1 - ((event.clientY - box.top) / box.height) * 2), camera)
     if (!raycaster.ray.intersectSphere(bounds, hit)) {
@@ -470,6 +483,27 @@ function startMosaic(hero: HTMLElement, stage: HTMLElement, canvas: HTMLCanvasEl
     stage.style.cursor = ''
   }
 
+  const BLAST_SECONDS = 2.95
+  const explode = () => {
+    // Not while the tiles are still flying in, and not twice at once
+    if (blastClock >= 0 || assembleClock < 2.8) {
+      return
+    }
+    blastClock = 0
+    spinVelocity += 2.2
+  }
+  const onDoubleClick = (event: MouseEvent) => {
+    if (hitTest(event)) {
+      explode()
+    }
+  }
+  // The Explode button is rendered by React once the object is live, so its clicks are caught on the hero
+  const onHeroClick = (event: MouseEvent) => {
+    if (event.target instanceof Element && event.target.closest('[data-mosaic-explode]')) {
+      explode()
+    }
+  }
+
   let clock = 0
   let lastFrame = 0
   let frame = 0
@@ -480,6 +514,20 @@ function startMosaic(hero: HTMLElement, stage: HTMLElement, canvas: HTMLCanvasEl
     lastFrame = now
     clock += delta
     assembleClock += delta
+    if (blastClock >= 0) {
+      blastClock += delta
+      // The core flares while the tiles are away
+      const away = Math.min(1, blastClock / 0.4) * (1 - Math.min(1, Math.max(0, (blastClock - 1.3) / 1.4)))
+      coreMaterial.emissiveIntensity = 0.4 + away * 1.4
+      if (blastClock > BLAST_SECONDS) {
+        blastClock = -1
+        coreMaterial.emissiveIntensity = 0.4
+        // Landing: every tile rings once as it seats
+        for (const tile of tiles) {
+          tile.velocity += 0.9
+        }
+      }
+    }
 
     if (drag) {
       drag.delta = delta
@@ -551,6 +599,8 @@ function startMosaic(hero: HTMLElement, stage: HTMLElement, canvas: HTMLCanvasEl
   stage.addEventListener('pointerdown', onPointerDown)
   stage.addEventListener('pointerup', onRelease)
   stage.addEventListener('pointercancel', onRelease)
+  stage.addEventListener('dblclick', onDoubleClick)
+  hero.addEventListener('click', onHeroClick)
   document.addEventListener('visibilitychange', onVisibilityChange)
   cleanups.push(() => {
     pause()
@@ -560,6 +610,8 @@ function startMosaic(hero: HTMLElement, stage: HTMLElement, canvas: HTMLCanvasEl
     stage.removeEventListener('pointerdown', onPointerDown)
     stage.removeEventListener('pointerup', onRelease)
     stage.removeEventListener('pointercancel', onRelease)
+    stage.removeEventListener('dblclick', onDoubleClick)
+    hero.removeEventListener('click', onHeroClick)
     document.removeEventListener('visibilitychange', onVisibilityChange)
     stage.style.cursor = ''
   })
@@ -597,7 +649,8 @@ export function MosaicObjectHeroVariant1({
   primaryCta = { label: 'Start building free', href: '#' },
   secondaryCta = { label: 'See how it fits', href: '#' },
   stats = DEFAULT_STATS,
-  hint = 'Drag to spin, click to pulse',
+  hint = 'Drag to spin, double-click to explode',
+  explodeLabel = 'Explode',
   grid = 5,
   idleSpin = 0.16,
   lightTheme = LIGHT_THEME,
@@ -718,13 +771,26 @@ export function MosaicObjectHeroVariant1({
               className={`pointer-events-none absolute -inset-[18%] size-[136%] max-w-none transition-opacity duration-500 motion-reduce:transition-none ${isLive ? '' : 'opacity-0'}`}
             />
           </div>
-          {hint && isLive ? (
-            <p className="-mt-2 flex items-center justify-center gap-1.5 text-[13px] text-gray-600 dark:text-gray-400">
-              <svg className="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M2.5 8a5.5 2.5 0 1 0 11 0 5.5 2.5 0 0 0-11 0ZM11 4.5 13.5 8 11 11.5" />
-              </svg>
-              {hint}
-            </p>
+          {(hint || explodeLabel) && isLive ? (
+            <div className="-mt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[13px] text-gray-600 dark:text-gray-400">
+              {hint ? (
+                <span className="flex items-center gap-1.5">
+                  <svg className="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M2.5 8a5.5 2.5 0 1 0 11 0 5.5 2.5 0 0 0-11 0ZM11 4.5 13.5 8 11 11.5" />
+                  </svg>
+                  {hint}
+                </span>
+              ) : null}
+              {explodeLabel ? (
+                <button
+                  type="button"
+                  data-mosaic-explode
+                  className={`rounded-full border border-gray-300 px-3 py-1 font-medium text-gray-950 transition-colors hover:bg-gray-100 motion-reduce:hidden dark:border-white/15 dark:text-white dark:hover:bg-white/10 ${ring}`}
+                >
+                  {explodeLabel}
+                </button>
+              ) : null}
+            </div>
           ) : null}
         </div>
       </div>

@@ -10,6 +10,7 @@ import ComponentCard from '../ui/ComponentCard'
 import IosCard from '../ui/IosCard'
 import IosGrid from '../ui/IosGrid'
 import BuyLink from '../ui/pro/BuyLink'
+import ExplodeButton from '../ui/pro/ExplodeButton'
 import ProBuyBar from '../ui/pro/ProBuyBar'
 import ProShowpieces from '../ui/pro/ProShowpieces'
 import ShowpieceFrame from '../ui/pro/ShowpieceFrame'
@@ -104,7 +105,8 @@ export default function ProPage() {
             <ShowpieceFrame piece={lead} crop />
             <figcaption>
               <span className="pro-hero-live" aria-hidden="true" />
-              Live, not a video. Drag it.{' '}
+              Live, not a video.
+              <ExplodeButton stage=".pro-hero-stage">Explode it</ExplodeButton>
               <Link href={showpieceHref(lead)}>{lead.name}</Link>
             </figcaption>
           </figure>
