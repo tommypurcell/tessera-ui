@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "name": "application-scroll-mosaic-sequence",
+  "title": "Scroll Mosaic Sequence",
+  "description": "A sticky stage that scrubs a 60-frame 3D render on a canvas as you scroll: glass, chrome and violet tiles fly together into one cube while three short copy steps fade through and end on a headline with actions, with a small step and frame indicator.",
+  "category": "application/media",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "scroll",
+    "scrollytelling",
+    "image sequence",
+    "canvas",
+    "sticky",
+    "3d",
+    "animation",
+    "landing page"
+  ],
+  "useWhen": [
+    "One idea on a landing page deserves a slow reveal, and you have (or can render) a short image sequence for it.",
+    "A product story has three or four beats that should arrive in order as the visitor scrolls.",
+    "The section has to work inside a card, a modal or an iframe, where it cannot rely on the page scroll."
+  ],
+  "avoidWhen": [
+    "The page is already heavy or mostly read on slow connections; the 60 frames are about 4.5 MB, so use `marketing-sections` with a still image.",
+    "The headline should animate once on load rather than follow the scroll; use `marketing-rotating-text` or a plain `marketing-headers` hero.",
+    "You only need items to fade in as they enter the viewport; use `marketing-feature-grids` with a simple reveal."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "From 1024 px the copy sits left and the canvas right (up to 500 px square); below that the canvas (240 px) sits above the copy. The scroller is 640 px tall (600 px on phones) and never scrolls sideways; the frame counter hides on phones and the step indicator stays.",
+  "accessibility": [
+    "The scroller is a focusable region, so arrow keys, Page Up/Down and Space scrub the sequence; tabbing to the closing links jumps the sequence to its end so they are visible.",
+    "All four copy steps stay in the document and are read in order; only their opacity changes. The canvas, the progress bars and the frame counter are aria-hidden.",
+    "Under Reduce Motion, and without JavaScript, the section is a normal stacked block: every step visible, the finished cube drawn once, no inner scrolling and only one image request.",
+    "The canvas backing store follows devicePixelRatio (capped at 2x and at the 900 px source), and drawing is throttled to one requestAnimationFrame per scroll burst."
+  ],
+  "compatibleWith": [
+    "marketing-headers",
+    "marketing-sections"
+  ],
+  "integration": {
+    "note": "The frames ship as public/examples/application/scroll-mosaic-sequence/frames/0001.webp to 0060.webp (900 px square, transparent, about 4.5 MB in total). Copy that folder into your own public directory and point `frameSrc` at it; to use your own render, pass `frameCount` and a `frameSrc(index)` function (keep it a stable reference). `pageScroll` switches from the self-contained scroller to a four-viewport-tall section driven by the page scroll. Example pages also accept ?autoplay=1, which scrolls the sequence back and forth until someone touches it."
+  },
+  "variants": [
+    {
+      "id": "scroll-mosaic-sequence-1",
+      "title": "Tiles to cube",
+      "description": "Scattered glass, chrome and violet tiles assemble into a 3x3x3 cube across four steps on a gray-100 panel, ending on \"Many small pieces. One system.\"",
+      "source": {
+        "html": "../../../../public/examples/application/scroll-mosaic-sequence/1.html",
+        "tsx": "tsx/ScrollMosaicSequenceVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "scattered",
+        "gathering",
+        "assembled",
+        "closing",
+        "reduced-motion"
+      ],
+      "accessibility": [
+        "The panel is gray-100 rather than white so the white and clear glass tiles keep an edge."
+      ]
+    },
+    {
+      "id": "scroll-mosaic-sequence-1-dark",
+      "title": "Tiles to cube (Dark)",
+      "description": "The same sequence on a gray-900 panel with a faint violet bloom behind the canvas, white type and a white pill action.",
+      "source": {
+        "html": "../../../../public/examples/application/scroll-mosaic-sequence/1-dark.html",
+        "tsx": "tsx/ScrollMosaicSequenceVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "scattered",
+        "gathering",
+        "assembled",
+        "closing",
+        "reduced-motion"
+      ],
+      "accessibility": [
+        "The frames are transparent, so the same files serve both themes; text greys and the indicator are re-tuned for the dark panel."
+      ]
+    }
+  ]
+}
