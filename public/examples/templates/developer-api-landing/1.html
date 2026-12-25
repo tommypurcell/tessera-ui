@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth bg-white font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Relay: webhook delivery with retries, signing and replay</title>
+    <meta name="description" content="Send webhooks with one API call. Relay signs every event, retries failures for 72 hours and lets your customers replay anything they missed." />
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+    <style>
+      .rly-reveal { transition: opacity 0.6s ease, transform 0.6s ease; }
+      .rly-js .rly-reveal:not(.is-in) { opacity: 0; transform: translateY(16px); }
+      @keyframes rly-in { from { opacity: 0; transform: translateY(-8px); background-color: rgb(124 58 237 / 0.06); } to { opacity: 1; transform: none; background-color: transparent; } }
+      .rly-new { animation: rly-in 0.5s ease-out; }
+      @keyframes rly-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+      .rly-pulse { animation: rly-pulse 1.6s ease-in-out infinite; }
+      .rly-range { -webkit-appearance: none; appearance: none; height: 6px; border-radius: 9999px; background: linear-gradient(to right, #7c3aed var(--p, 45%), #e5e5e6 var(--p, 45%)); }
+      .rly-range::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 9999px; background: #fff; border: 2px solid #7c3aed; box-shadow: 0 1px 2px rgb(0 0 0 / 0.15); cursor: pointer; }
+      .rly-range::-moz-range-thumb { width: 16px; height: 16px; border-radius: 9999px; background: #fff; border: 2px solid #7c3aed; cursor: pointer; }
+      .rly-range:focus-visible { outline: 2px solid #7c3aed; outline-offset: 4px; }
+      @media (prefers-reduced-motion: reduce) {
+        .rly-reveal { transition: none; }
+        .rly-js .rly-reveal:not(.is-in) { opacity: 1; transform: none; }
+        .rly-new, .rly-pulse { animation: none; }
+      }
+    </style>
+  </head>
+  <body class="bg-white text-gray-900">
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-white focus:px-3 focus:py-2 focus:text-sm">Skip to content</a>
+
+    <header class="sticky top-0 z-40 border-b border-gray-100 bg-white/90 backdrop-blur">
+      <nav class="mx-auto flex h-16 max-w-6xl items-center gap-8 px-4 sm:px-6" aria-label="Main">
+        <a href="#" class="flex items-center gap-2 text-[15px] font-semibold text-gray-900">
+          <svg class="size-7" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" class="fill-violet-600" /><path d="M8 9.5h7.5a3.5 3.5 0 0 1 0 7H12m0 0 2.5-2.5M12 16.5l2.5 2.5M8 19h4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          Relay
+        </a>
+        <ul class="hidden items-center gap-6 text-sm text-gray-600 md:flex">
+          <li><a href="#" class="hover:text-gray-900">Docs</a></li>
+          <li><a href="#benchmarks" class="hover:text-gray-900">Benchmarks</a></li>
+          <li><a href="#pricing" class="hover:text-gray-900">Pricing</a></li>
+          <li><a href="#" class="flex items-center gap-1.5 hover:text-gray-900"><span class="size-1.5 rounded-full bg-emerald-500"></span>Status</a></li>
+        </ul>
+        <div class="ml-auto flex items-center gap-4">
+          <a href="#" class="hidden text-sm text-gray-600 hover:text-gray-900 sm:block">Sign in</a>
+          <a href="#start" class="rounded-lg bg-violet-600 px-3.5 py-2 text-sm font-medium text-white hover:bg-violet-700 focus-visible:ring-2 focus-visible:ring-violet-600 focus-visible:ring-offset-2 focus-visible:outline-none">Get an API key</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- Hero -->
+      <section class="mx-auto grid max-w-6xl grid-cols-1 gap-12 px-4 pt-12 pb-16 sm:px-6 lg:grid-cols-[1fr_32rem] lg:pt-14 lg:pb-20" aria-labelledby="hero-title">
+        <div class="lg:pt-6">
+          <h1 id="hero-title" class="text-4xl leading-[1.1] font-semibold tracking-tight text-balance text-gray-900 sm:text-5xl">Webhook delivery your customers can count on</h1>
+          <p class="mt-5 max-w-xl text-lg leading-relaxed text-pretty text-gray-600">Send an event with one API call. Relay signs it, delivers it, retries failures for 72 hours and lets your customers replay anything they missed. <span class="text-gray-900">99.995% of events arrived last quarter.</span></p>
+          <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <a href="#start" class="rounded-lg bg-violet-600 px-5 py-3 text-[15px] font-medium text-white shadow-sm hover:bg-violet-700 focus-visible:ring-2 focus-visible:ring-violet-600 focus-visible:ring-offset-2 focus-visible:outline-none">Get an API key, free</a>
+            <a href="#" class="text-[15px] font-medium text-gray-700 hover:text-gray-900">Read the docs <span aria-hidden="true">→</span></a>
+          </div>
+          <p class="mt-3 text-sm text-gray-500">50,000 events a month free. No card.</p>
+          <dl class="mt-8 flex flex-wrap gap-x-8 gap-y-3 border-t border-gray-100 pt-6" data-proof>
+            <div><dt class="text-xs text-gray-500">Delivered in November</dt><dd class="mt-0.5 text-lg font-semibold text-gray-900 tabular-nums">4.1 billion</dd></div>
+            <div><dt class="text-xs text-gray-500">Teams sending</dt><dd class="mt-0.5 text-lg font-semibold text-gray-900 tabular-nums">2,300</dd></div>
+            <div><dt class="text-xs text-gray-500">p99 delivery</dt><dd class="mt-0.5 text-lg font-semibold text-gray-900 tabular-nums">412 ms</dd></div>
+          </dl>
+        </div>
+
+        <div class="min-w-0 space-y-4">
+          <!-- Code tabs -->
+          <div id="rly-code" class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+            <div class="flex items-center justify-between gap-2 border-b border-gray-100 px-2 py-1.5">
+              <div role="tablist" aria-label="Language" class="flex gap-0.5">
+                <button type="button" role="tab" id="rt-curl" aria-controls="rp-curl" aria-selected="false" tabindex="-1" data-install="No SDK needed. Any HTTP client works." class="rounded-md px-2.5 py-1 text-[13px] font-medium text-gray-500 hover:text-gray-900 aria-selected:bg-gray-100 aria-selected:text-gray-900 focus-visible:ring-2 focus-visible:ring-violet-600 focus-visible:outline-none">curl</button>
+                <button type="button" role="tab" id="rt-ts" aria-controls="rp-ts" aria-selected="true" data-install="npm i @relaydev/node" class="rounded-md px-2.5 py-1 text-[13px] font-medium text-gray-500 hover:text-gray-900 aria-selected:bg-gray-100 aria-selected:text-gray-900 focus-visible:ring-2 focus-visible:ring-violet-600 focus-visible:outline-none">TypeScript</button>
+                <button type="button" role="tab" id="rt-py" aria-controls="rp-py" aria-selected="false" tabindex="-1" data-install="pip install relaydev" class="rounded-md px-2.5 py-1 text-[13px] font-medium text-gray-500 hover:text-gray-900 aria-selected:bg-gray-100 aria-selected:text-gray-900 focus-visible:ring-2 focus-visible:ring-violet-600 focus-visible:outline-none">Python</button>
+              </div>
+              <button type="button" class="js-copy-code flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-gray-500 hover:bg-gray-50 hover:text-gray-900 focus-visible:ring-2 focus-visible:ring-violet-600 focus-visible:outline-none" aria-label="Copy code">
+                <svg class="size-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="1.5" /><path d="M10.5 5V3.5A1.5 1.5 0 0 0 9 2H3.5A1.5 1.5 0 0 0 2 3.5V9a1.5 1.5 0 0 0 1.5 1.5H5" /></svg><span class="js-copy-label">Copy</span>
+              </button>
+            </div>
+            <div class="bg-gray-950 text-[12.5px] leading-6">
+              <pre id="rp-curl" role="tabpanel" aria-labelledby="rt-curl" class="overflow-x-auto px-4 py-3.5 font-mono text-gray-200" hidden><code><span class="text-violet-300">curl</span> https://api.relay.dev/v1/events \
+  -H <span class="text-emerald-300">"Authorization: Bearer $RELAY_KEY"</span> \
+  -d type=<span class="text-emerald-300">invoice.paid</span> \
+  -d endpoint=<span class="text-emerald-300">ep_8KqT2</span> \
+  -d <span class="text-emerald-300">'data[invoice]=in_4821'</span> \
+  -d <span class="text-emerald-300">'data[amount]=4900'</span></code></pre>
+              <pre id="rp-ts" role="tabpanel" aria-labelledby="rt-ts" class="overflow-x-auto px-4 py-3.5 font-mono text-gray-200"><code><span class="text-violet-300">import</span> { Relay } <span class="text-violet-300">from</span> <span class="text-emerald-300">'@relaydev/node'</span>
+
+<span class="text-violet-300">const</span> relay = <span class="text-violet-300">new</span> Relay(process.env.RELAY_KEY)
+
+<span class="text-violet-300">await</span> relay.events.send({
+  type: <span class="text-emerald-300">'invoice.paid'</span>,
+  endpoint: <span class="text-emerald-300">'ep_8KqT2'</span>,
+  data: { invoice: <span class="text-emerald-300">'in_4821'</span>, amount: <span class="text-amber-300">4900</span> },
+})</code></pre>
+              <pre id="rp-py" role="tabpanel" aria-labelledby="rt-py" class="overflow-x-auto px-4 py-3.5 font-mono text-gray-200" hidden><code><span class="text-violet-300">from</span> relay <span class="text-violet-300">import</span> Relay
+
+relay = Relay(os.environ[<span class="text-emerald-300">"RELAY_KEY"</span>])
+
+relay.events.send(
+    type=<span class="text-emerald-300">"invoice.paid"</span>,
+    endpoint=<span class="text-emerald-300">"ep_8KqT2"</span>,
+    data={<span class="text-emerald-300">"invoice"</span>: <span class="text-emerald-300">"in_4821"</span>, <span class="text-emerald-300">"amount"</span>: <span class="text-amber-300">4900</span>},
+)</code></pre>
+            </div>
+            <div class="flex items-center justify-between gap-3 border-t border-gray-100 px-4 py-2">
+              <p class="min-w-0 truncate font-mono text-[12.5px] text-gray-700"><span class="text-gray-400 select-none" aria-hidden="true">$ </span><span class="js-install">npm i @relaydev/node</span></p>
+              <button type="button" class="js-copy-install shrink-0 rounded-md px-2 py-1 text-xs font-medium text-gray-500 hover:bg-gray-50 hover:text-gray-900 focus-visible:ring-2 focus-visible:ring-violet-600 focus-visible:outline-none" aria-label="Copy install command">Copy</button>
+            </div>
+          </div>
+
+          <!-- Live deliveries ticker -->
+          <div id="rly-ticker" class="rounded-xl border border-gray-200 bg-white shadow-sm">
+            <div class="flex items-center justify-between gap-3 border-b border-gray-100 px-4 py-2.5">
+              <p class="flex items-center gap-2 text-[13px] font-medium text-gray-900"><span class="rly-pulse size-2 rounded-full bg-emerald-500" aria-hidden="true"></span>Deliveries</p>
+              <div class="flex items-center gap-3">
+                <p class="text-xs text-gray-500"><span class="js-count font-medium text-gray-900 tabular-nums">1,204,388</span> today</p>
+                <button type="button" class="js-pause rounded-md border border-gray-200 px-2 py-0.5 text-xs font-medium text-gray-600 hover:bg-gray-50 focus-visible:ring-2 focus-visible:ring-violet-600 focus-visible:outline-none" aria-pressed="false">Pause</button>
+              </div>
+            </div>
+            <ul class="js-rows divide-y divide-gray-100 overflow-hidden font-mono text-[12px]" aria-label="Recent deliveries" aria-live="off"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Proof -->
+      <section class="border-y border-gray-100 bg-gray-50" aria-label="Customers">
+        <div class="mx-auto flex max-w-6xl flex-col items-center gap-5 px-4 py-8 sm:px-6 md:flex-row md:justify-between">
+          <p class="text-sm text-gray-500">Sending webhooks for</p>
+          <ul class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-[15px] font-semibold tracking-tight text-gray-400">
+            <li>Ledgerly</li>
+            <li class="flex items-center gap-1.5"><span class="size-3 rounded-sm border-2 border-current"></span>Parcelport</li>
+            <li class="font-mono font-medium">shipwright</li>
+            <li class="italic">Tallyhoe</li>
+            <li class="flex items-center gap-1.5"><span class="size-3 rounded-full bg-current"></span>Ondeck</li>
+            <li>Brightloop</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Benefits -->
+      <section class="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24" aria-labelledby="benefits-title">
+        <div class="rly-reveal max-w-2xl">
+          <h2 id="benefits-title" class="text-3xl font-semibold tracking-tight text-gray-900">Stop building retry queues</h2>
+          <p class="mt-3 text-lg text-gray-600">Webhooks look like one POST request until a customer's server goes down for an afternoon. Relay handles the afternoon.</p>
+        </div>
+        <div class="rly-reveal mt-10 grid gap-4 md:grid-cols-6">
+          <article class="rounded-xl border border-gray-200 bg-white p-6 md:col-span-4">
+            <p class="text-4xl font-semibold tracking-tight text-gray-900 tabular-nums">72 hours</p>
+            <h3 class="mt-2 font-medium text-gray-900">of automatic retries</h3>
+            <p class="mt-1 max-w-md text-sm text-gray-600">Twelve attempts with exponential backoff. When the endpoint comes back, the queue drains in order.</p>
+            <ol class="mt-6 flex items-end gap-1.5" aria-label="Retry schedule">
+              <li class="flex flex-1 flex-col items-center gap-1.5"><span class="h-3 w-full rounded-sm bg-red-200"></span><span class="text-[11px] text-gray-500 tabular-nums">0s</span></li>
+              <li class="flex flex-1 flex-col items-center gap-1.5"><span class="h-3 w-full rounded-sm bg-red-200"></span><span class="text-[11px] text-gray-500 tabular-nums">30s</span></li>
+              <li class="flex flex-1 flex-col items-center gap-1.5"><span class="h-3 w-full rounded-sm bg-red-200"></span><span class="text-[11px] text-gray-500 tabular-nums">2m</span></li>
+              <li class="flex flex-1 flex-col items-center gap-1.5"><span class="h-3 w-full rounded-sm bg-red-200"></span><span class="text-[11px] text-gray-500 tabular-nums">10m</span></li>
+              <li class="flex flex-1 flex-col items-center gap-1.5"><span class="h-3 w-full rounded-sm bg-red-200"></span><span class="text-[11px] text-gray-500 tabular-nums">1h</span></li>
+              <li class="flex flex-1 flex-col items-center gap-1.5"><span class="h-3 w-full rounded-sm bg-violet-600"></span><span class="text-[11px] font-medium text-violet-700 tabular-nums">4h ✓</span></li>
+              <li class="hidden flex-1 flex-col items-center gap-1.5 sm:flex"><span class="h-3 w-full rounded-sm border border-dashed border-gray-300"></span><span class="text-[11px] text-gray-400 tabular-nums">12h</span></li>
+              <li class="hidden flex-1 flex-col items-center gap-1.5 sm:flex"><span class="h-3 w-full rounded-sm border border-dashed border-gray-300"></span><span class="text-[11px] text-gray-400 tabular-nums">72h</span></li>
+            </ol>
+          </article>
+          <article class="rounded-xl border border-gray-200 bg-white p-6 md:col-span-2">
+            <p class="text-4xl font-semibold tracking-tight text-gray-900">Signed</p>
+            <h3 class="mt-2 font-medium text-gray-900">with HMAC-SHA256</h3>
+            <p class="mt-1 text-sm text-gray-600">Every payload carries a signature and timestamp. Customers verify it in three lines with our SDKs.</p>
+          </article>
+          <article class="rounded-xl border border-gray-200 bg-white p-6 md:col-span-2">
+            <p class="text-4xl font-semibold tracking-tight text-gray-900 tabular-nums">1 click</p>
+            <h3 class="mt-2 font-medium text-gray-900">to replay</h3>
+            <p class="mt-1 text-sm text-gray-600">Resend one event or every event in a time range, from the dashboard or the API.</p>
+          </article>
+          <article class="rounded-xl border border-gray-200 bg-white p-6 md:col-span-2">
+            <p class="text-4xl font-semibold tracking-tight text-gray-900 tabular-nums">30 days</p>
+            <h3 class="mt-2 font-medium text-gray-900">of searchable logs</h3>
+            <p class="mt-1 text-sm text-gray-600">Request, response and timing for every attempt. Support answers “did you send it?” in seconds.</p>
+          </article>
+          <article class="rounded-xl border border-gray-200 bg-white p-6 md:col-span-2">
+            <p class="text-4xl font-semibold tracking-tight text-gray-900 tabular-nums">1 line</p>
+            <h3 class="mt-2 font-medium text-gray-900">to embed the customer portal</h3>
+            <p class="mt-1 text-sm text-gray-600">Your customers add endpoints, rotate secrets and read their own logs inside your app.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- How it works -->
+      <section class="border-t border-gray-100 bg-gray-50" aria-labelledby="how-title">
+        <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
+          <h2 id="how-title" class="rly-reveal text-3xl font-semibold tracking-tight text-gray-900">Live in an afternoon</h2>
+          <ol class="rly-reveal mt-10 grid gap-4 md:grid-cols-3">
+            <li class="rounded-xl border border-gray-200 bg-white p-6">
+              <svg class="size-6 text-violet-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+              <h3 class="mt-4 font-medium text-gray-900">Create an endpoint per customer</h3>
+              <p class="mt-1 text-sm text-gray-600">One API call, or let customers add their own in the embedded portal.</p>
+              <p class="mt-4 font-mono text-xs text-gray-500">POST /v1/endpoints</p>
+            </li>
+            <li class="rounded-xl border border-gray-200 bg-white p-6">
+              <svg class="size-6 text-violet-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h13M13 7l5 5-5 5" /></svg>
+              <h3 class="mt-4 font-medium text-gray-900">Send events when things happen</h3>
+              <p class="mt-1 text-sm text-gray-600">Relay accepts the event in under 20 ms and returns, so your request path stays fast.</p>
+              <p class="mt-4 font-mono text-xs text-gray-500">POST /v1/events</p>
+            </li>
+            <li class="rounded-xl border border-gray-200 bg-white p-6">
+              <svg class="size-6 text-violet-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9 17.5 20 6.5" /></svg>
+              <h3 class="mt-4 font-medium text-gray-900">Relay delivers, retries and logs</h3>
+              <p class="mt-1 text-sm text-gray-600">You get an alert only when an endpoint has failed for an hour, with the customer's name on it.</p>
+              <p class="mt-4 font-mono text-xs text-gray-500">event.delivered · event.failed</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Benchmarks -->
+      <section id="benchmarks" class="mx-auto max-w-6xl scroll-mt-16 px-4 py-20 sm:px-6 lg:py-24" aria-labelledby="bench-title">
+        <div class="rly-reveal max-w-2xl">
+          <h2 id="bench-title" class="text-3xl font-semibold tracking-tight text-gray-900">Measured on 4.1 billion events</h2>
+          <p class="mt-3 text-lg text-gray-600">Time from your API call to your customer's 2xx response, across every region, November 1–30, 2026.</p>
+        </div>
+        <div class="rly-reveal mt-10 grid gap-4 lg:grid-cols-5">
+          <div class="rounded-xl border border-gray-200 bg-white p-6 lg:col-span-3">
+            <h3 class="text-sm font-medium text-gray-900">Delivery latency by percentile</h3>
+            <dl class="mt-6 space-y-4 text-[13px]">
+              <div class="grid grid-cols-[3.5rem_1fr_4.5rem] items-center gap-3"><dt class="text-gray-500">p50</dt><dd class="h-2.5 rounded-full bg-gray-100"><div class="h-2.5 w-[8%] rounded-full bg-violet-600"></div></dd><dd class="text-right font-medium text-gray-900 tabular-nums">84 ms</dd></div>
+              <div class="grid grid-cols-[3.5rem_1fr_4.5rem] items-center gap-3"><dt class="text-gray-500">p90</dt><dd class="h-2.5 rounded-full bg-gray-100"><div class="h-2.5 w-[19%] rounded-full bg-violet-600"></div></dd><dd class="text-right font-medium text-gray-900 tabular-nums">196 ms</dd></div>
+              <div class="grid grid-cols-[3.5rem_1fr_4.5rem] items-center gap-3"><dt class="text-gray-500">p99</dt><dd class="h-2.5 rounded-full bg-gray-100"><div class="h-2.5 w-[40%] rounded-full bg-violet-600"></div></dd><dd class="text-right font-medium text-gray-900 tabular-nums">412 ms</dd></div>
+              <div class="grid grid-cols-[3.5rem_1fr_4.5rem] items-center gap-3"><dt class="text-gray-500">p99.9</dt><dd class="h-2.5 rounded-full bg-gray-100"><div class="h-2.5 w-[88%] rounded-full bg-violet-600"></div></dd><dd class="text-right font-medium text-gray-900 tabular-nums">905 ms</dd></div>
+            </dl>
+            <p class="mt-6 text-xs text-gray-500">Scale is linear to 1,000 ms. Excludes time your customer's server spends handling the request.</p>
+          </div>
+          <dl class="grid grid-cols-2 gap-4 lg:col-span-2">
+            <div class="rounded-xl border border-gray-200 bg-white p-5"><dt class="text-xs text-gray-500">First attempt succeeds</dt><dd class="mt-1 text-2xl font-semibold text-gray-900 tabular-nums">98.7%</dd></div>
+            <div class="rounded-xl border border-gray-200 bg-white p-5"><dt class="text-xs text-gray-500">Delivered within 72 h</dt><dd class="mt-1 text-2xl font-semibold text-gray-900 tabular-nums">99.995%</dd></div>
+            <div class="rounded-xl border border-gray-200 bg-white p-5"><dt class="text-xs text-gray-500">Peak throughput</dt><dd class="mt-1 text-2xl font-semibold text-gray-900 tabular-nums">52k/s</dd></div>
+            <div class="rounded-xl border border-gray-200 bg-white p-5"><dt class="text-xs text-gray-500">API uptime, 90 days</dt><dd class="mt-1 text-2xl font-semibold text-gray-900 tabular-nums">99.99%</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- Pricing -->
+      <section id="pricing" class="scroll-mt-16 border-t border-gray-100 bg-gray-50" aria-labelledby="pricing-title">
+        <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
+          <div class="rly-reveal max-w-2xl">
+            <h2 id="pricing-title" class="text-3xl font-semibold tracking-tight text-balance text-gray-900">Pay per event. The first 50,000 every month are free.</h2>
+            <p class="mt-3 text-lg text-gray-600">Retries are free. You pay once per event per endpoint, however many attempts it takes.</p>
+          </div>
+          <div class="rly-reveal mt-10 grid gap-4 lg:grid-cols-5">
+            <article id="rly-calc" class="rounded-xl border-2 border-violet-600 bg-white p-6 lg:col-span-3">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 class="font-medium text-gray-900">Usage</h3>
+                <p class="text-sm text-gray-500">Billed monthly in arrears</p>
+              </div>
+              <label for="rly-events" class="mt-6 flex items-baseline justify-between gap-3 text-sm text-gray-600">Events per month <output class="js-events text-base font-semibold text-gray-900 tabular-nums" for="rly-events">1,000,000</output></label>
+              <input id="rly-events" type="range" min="0" max="11" step="1" value="5" class="rly-range mt-4 w-full" aria-valuetext="1,000,000 events" />
+              <div class="relative mt-2 h-4 text-[11px] text-gray-400 tabular-nums" aria-hidden="true"><span class="absolute left-0">10k</span><span class="absolute left-[45.45%] -translate-x-1/2">1M</span><span class="absolute right-0">100M</span></div>
+              <div class="mt-6 flex flex-wrap items-end justify-between gap-4 rounded-lg bg-gray-50 p-4">
+                <div>
+                  <p class="text-xs text-gray-500">Estimated monthly cost</p>
+                  <p class="mt-0.5 text-4xl font-semibold tracking-tight text-gray-900 tabular-nums"><output class="js-cost" for="rly-events" aria-live="polite">$47.50</output></p>
+                </div>
+                <p class="text-right text-xs text-gray-500"><span class="js-per tabular-nums">$0.48</span> per 10,000 events overall</p>
+              </div>
+              <table class="mt-6 w-full text-left text-sm">
+                <caption class="sr-only">Price tiers</caption>
+                <thead class="text-xs text-gray-500"><tr><th scope="col" class="pb-2 font-normal">Events per month</th><th scope="col" class="pb-2 text-right font-normal">Price</th></tr></thead>
+                <tbody class="divide-y divide-gray-100 text-gray-700">
+                  <tr data-tier="0"><td class="py-2.5">First 50,000</td><td class="py-2.5 text-right font-medium text-gray-900">Free</td></tr>
+                  <tr data-tier="1"><td class="py-2.5">50,001 to 10 million</td><td class="py-2.5 text-right font-medium text-gray-900 tabular-nums">$0.50 per 10k</td></tr>
+                  <tr data-tier="2"><td class="py-2.5">Over 10 million</td><td class="py-2.5 text-right font-medium text-gray-900 tabular-nums">$0.30 per 10k</td></tr>
+                </tbody>
+              </table>
+              <a href="#start" class="mt-6 block rounded-lg bg-violet-600 px-4 py-2.5 text-center text-sm font-medium text-white hover:bg-violet-700 focus-visible:ring-2 focus-visible:ring-violet-600 focus-visible:ring-offset-2 focus-visible:outline-none">Get an API key, free</a>
+              <p class="mt-3 text-center text-xs text-gray-500">No card until you pass 50,000 events. Cancel any time.</p>
+            </article>
+            <article class="flex flex-col rounded-xl border border-gray-200 bg-white p-6 lg:col-span-2">
+              <h3 class="font-medium text-gray-900">Scale</h3>
+              <p class="mt-1 text-sm text-gray-600">For platforms where a missed webhook is a missed payment.</p>
+              <p class="mt-6 flex items-baseline gap-1"><span class="text-sm text-gray-500">from</span><span class="text-4xl font-semibold tracking-tight text-gray-900 tabular-nums">$1,500</span><span class="text-sm text-gray-500">/ month</span></p>
+              <ul class="mt-6 space-y-2.5 text-sm text-gray-600">
+                <li class="flex gap-2"><svg class="mt-0.5 size-4 shrink-0 text-violet-600" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg>99.99% delivery SLA with credits</li>
+                <li class="flex gap-2"><svg class="mt-0.5 size-4 shrink-0 text-violet-600" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg>Static IPs for customer allowlists</li>
+                <li class="flex gap-2"><svg class="mt-0.5 size-4 shrink-0 text-violet-600" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg>90-day log retention, SSO, audit log</li>
+                <li class="flex gap-2"><svg class="mt-0.5 size-4 shrink-0 text-violet-600" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg>EU-only data residency</li>
+                <li class="flex gap-2"><svg class="mt-0.5 size-4 shrink-0 text-violet-600" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg>Shared Slack channel, 1-hour response</li>
+              </ul>
+              <a href="#" class="mt-auto block rounded-lg border border-gray-200 px-4 py-2.5 text-center text-sm font-medium text-gray-900 hover:bg-gray-50 focus-visible:ring-2 focus-visible:ring-violet-600 focus-visible:outline-none">Talk to an engineer</a>
+            </article>
+          </div>
+
+          <!-- Testimonials next to pricing -->
+          <div class="rly-reveal mt-16 grid gap-4 md:grid-cols-3" aria-label="What customers say">
+            <figure class="rounded-xl border border-gray-200 bg-white p-6">
+              <blockquote class="text-[15px] leading-relaxed text-gray-700">“We deleted 3,000 lines of retry code and a Redis cluster. Webhook support tickets went from 40 a month to 2.”</blockquote>
+              <figcaption class="mt-5 flex items-center gap-3 text-sm"><span class="flex size-9 items-center justify-center rounded-full bg-sky-100 text-xs font-medium text-sky-800" aria-hidden="true">SP</span><span><span class="block font-medium text-gray-900">Sofia Petrova</span><span class="text-gray-500">Staff Engineer, Ledgerly</span></span></figcaption>
+            </figure>
+            <figure class="rounded-xl border border-gray-200 bg-white p-6">
+              <blockquote class="text-[15px] leading-relaxed text-gray-700">“A customer's server was down for six hours on Black Friday. Every order event arrived when it came back.”</blockquote>
+              <figcaption class="mt-5 flex items-center gap-3 text-sm"><span class="flex size-9 items-center justify-center rounded-full bg-amber-100 text-xs font-medium text-amber-800" aria-hidden="true">TN</span><span><span class="block font-medium text-gray-900">Tomás Navarro</span><span class="text-gray-500">CTO, Parcelport</span></span></figcaption>
+            </figure>
+            <figure class="rounded-xl border border-gray-200 bg-white p-6">
+              <blockquote class="text-[15px] leading-relaxed text-gray-700">“The embedded portal let us ship webhooks to 900 customers in one sprint instead of a quarter.”</blockquote>
+              <figcaption class="mt-5 flex items-center gap-3 text-sm"><span class="flex size-9 items-center justify-center rounded-full bg-emerald-100 text-xs font-medium text-emerald-800" aria-hidden="true">AH</span><span><span class="block font-medium text-gray-900">Aisha Haddad</span><span class="text-gray-500">Platform Lead, Ondeck</span></span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="mx-auto max-w-3xl px-4 py-20 sm:px-6 lg:py-24" aria-labelledby="faq-title">
+        <h2 id="faq-title" class="text-3xl font-semibold tracking-tight text-gray-900">Questions engineers ask first</h2>
+        <div class="mt-8 divide-y divide-gray-200 border-y border-gray-200">
+          <details class="group py-4" open>
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-gray-900 [&::-webkit-details-marker]:hidden">What counts as an event?<svg class="size-4 shrink-0 text-gray-400 transition group-open:rotate-45" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M8 3v10M3 8h10" /></svg></summary>
+            <p class="mt-2 text-sm leading-relaxed text-gray-600">One message to one endpoint. Sending invoice.paid to three endpoints is three events. Retries and replays you trigger within 30 days are free.</p>
+          </details>
+          <details class="group py-4">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-gray-900 [&::-webkit-details-marker]:hidden">What happens if Relay itself is down?<svg class="size-4 shrink-0 text-gray-400 transition group-open:rotate-45" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M8 3v10M3 8h10" /></svg></summary>
+            <p class="mt-2 text-sm leading-relaxed text-gray-600">The SDKs buffer events locally for up to 15 minutes and resend them. Our status page shows every incident and its write-up from 2024 on.</p>
+          </details>
+          <details class="group py-4">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-gray-900 [&::-webkit-details-marker]:hidden">Where is my data stored?<svg class="size-4 shrink-0 text-gray-400 transition group-open:rotate-45" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M8 3v10M3 8h10" /></svg></summary>
+            <p class="mt-2 text-sm leading-relaxed text-gray-600">In the US by default, or the EU on Scale. Payloads are encrypted at rest and deleted when the log retention period ends.</p>
+          </details>
+          <details class="group py-4">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-gray-900 [&::-webkit-details-marker]:hidden">Can we move over from our own queue gradually?<svg class="size-4 shrink-0 text-gray-400 transition group-open:rotate-45" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M8 3v10M3 8h10" /></svg></summary>
+            <p class="mt-2 text-sm leading-relaxed text-gray-600">Yes. Send one event type through Relay first, keep the rest on your system, and import existing endpoints with their signing secrets.</p>
+          </details>
+          <details class="group py-4">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-gray-900 [&::-webkit-details-marker]:hidden">Which languages have SDKs?<svg class="size-4 shrink-0 text-gray-400 transition group-open:rotate-45" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M8 3v10M3 8h10" /></svg></summary>
+            <p class="mt-2 text-sm leading-relaxed text-gray-600">TypeScript, Python, Go, Ruby, PHP, Java and .NET. Everything else uses the REST API and an OpenAPI spec.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- Final CTA -->
+      <section id="start" class="px-4 pb-20 sm:px-6" aria-labelledby="cta-title">
+        <div class="mx-auto max-w-6xl rounded-2xl bg-gray-900 px-6 py-14 text-center sm:px-12">
+          <h2 id="cta-title" class="text-3xl font-semibold tracking-tight text-balance text-white">Send your first webhook in five minutes</h2>
+          <p class="mx-auto mt-3 max-w-xl text-gray-400">Create a key, paste the snippet, watch the delivery show up in your log.</p>
+          <a href="#" class="mt-8 inline-block rounded-lg bg-violet-500 px-5 py-3 text-[15px] font-medium text-white hover:bg-violet-400 focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 focus-visible:outline-none">Get an API key, free</a>
+          <p class="mt-4 text-sm text-gray-500">50,000 events a month free. No card.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-gray-100">
+      <div class="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-10 text-sm sm:px-6 md:flex-row md:justify-between">
+        <div>
+          <p class="flex items-center gap-2 font-semibold text-gray-900"><svg class="size-6" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" class="fill-violet-600" /><path d="M8 9.5h7.5a3.5 3.5 0 0 1 0 7H12m0 0 2.5-2.5M12 16.5l2.5 2.5M8 19h4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>Relay</p>
+          <p class="mt-2 max-w-xs text-gray-500">Webhook delivery with retries, signing and replay.</p>
+        </div>
+        <nav class="grid grid-cols-2 gap-x-12 gap-y-2 sm:grid-cols-3" aria-label="Footer">
+          <a href="#" class="text-gray-600 hover:text-gray-900">Docs</a>
+          <a href="#" class="text-gray-600 hover:text-gray-900">API reference</a>
+          <a href="#" class="text-gray-600 hover:text-gray-900">Status</a>
+          <a href="#pricing" class="text-gray-600 hover:text-gray-900">Pricing</a>
+          <a href="#" class="text-gray-600 hover:text-gray-900">Changelog</a>
+          <a href="#" class="text-gray-600 hover:text-gray-900">Security</a>
+        </nav>
+      </div>
+      <p class="mx-auto max-w-6xl px-4 pb-10 text-xs text-gray-500 sm:px-6">© 2026 Relay Systems, Inc.</p>
+    </footer>
+
+    <script>
+      ;(function () {
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        var autoplay = /[?&]autoplay=1/.test(location.search)
+        if (!autoplay) document.documentElement.classList.add('rly-js')
+        function fmt(n) { return n.toLocaleString('en-US') }
+
+        // Scroll-in reveals
+        var reveals = document.querySelectorAll('.rly-reveal')
+        if (reduce || autoplay || !('IntersectionObserver' in window)) {
+          reveals.forEach(function (n) { n.classList.add('is-in') })
+        } else {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target) } })
+          }, { rootMargin: '0px 0px -10% 0px' })
+          reveals.forEach(function (n) { io.observe(n) })
+        }
+
+        // Code tabs + copy
+        var code = document.getElementById('rly-code')
+        var tabs = code.querySelectorAll('[role=tab]'), install = code.querySelector('.js-install')
+        var current = 1
+        function select(i) {
+          current = i
+          tabs.forEach(function (t, j) {
+            t.setAttribute('aria-selected', j === i ? 'true' : 'false')
+            t.tabIndex = j === i ? 0 : -1
+            document.getElementById(t.getAttribute('aria-controls')).hidden = j !== i
+          })
+          install.textContent = tabs[i].dataset.install
+          code.querySelector('.js-copy-install').hidden = i === 0
+        }
+        tabs.forEach(function (t, i) {
+          t.addEventListener('click', function () { select(i) })
+          t.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { var n = (i + (e.key === 'ArrowRight' ? 1 : 2)) % 3; select(n); tabs[n].focus() }
+          })
+        })
+        function copy(text, label, done) {
+          var finish = function () { var old = label.textContent; label.textContent = done; setTimeout(function () { label.textContent = old }, 1600) }
+          if (navigator.clipboard) navigator.clipboard.writeText(text).then(finish, finish)
+          else finish()
+        }
+        code.querySelector('.js-copy-code').addEventListener('click', function () {
+          copy(document.getElementById(tabs[current].getAttribute('aria-controls')).textContent, code.querySelector('.js-copy-label'), 'Copied')
+        })
+        code.querySelector('.js-copy-install').addEventListener('click', function () { copy(install.textContent, this, 'Copied') })
+
+        // Live deliveries ticker
+        var ticker = document.getElementById('rly-ticker'), rows = ticker.querySelector('.js-rows')
+        var countEl = ticker.querySelector('.js-count'), pauseBtn = ticker.querySelector('.js-pause')
+        var EVENTS = ['invoice.paid', 'order.created', 'charge.refunded', 'user.signed_up', 'shipment.delivered', 'subscription.renewed', 'payout.sent']
+        var HOSTS = ['api.ledgerly.io', 'hooks.parcelport.com', 'shipwright.dev', 'ondeck.app', 'brightloop.co', 'tallyhoe.com']
+        var count = 1204388, tick = 0, paused = false, retry = null
+        function pick(a) { return a[Math.floor(Math.random() * a.length)] }
+        function row(ev, host, state, ms, note) {
+          var li = document.createElement('li')
+          li.className = 'grid grid-cols-[4.5rem_1fr_3.5rem] items-center gap-3 px-4 py-2 sm:grid-cols-[4.5rem_10rem_1fr_3.5rem]'
+          var pill = state === 'ok' ? 'bg-emerald-50 text-emerald-700' : state === 'retried' ? 'bg-violet-50 text-violet-700' : 'bg-amber-50 text-amber-700'
+          var label = state === 'ok' ? '200' : state === 'retried' ? '200 retry' : '503'
+          li.innerHTML = '<span class="rounded px-1.5 py-0.5 text-center text-[11px] font-medium whitespace-nowrap ' + pill + '">' + label + '</span>' +
+            '<span class="truncate text-gray-900">' + ev + '</span>' +
+            '<span class="hidden truncate text-gray-500 sm:block">' + (note || host) + '</span>' +
+            '<span class="text-right text-gray-500 tabular-nums">' + (state === 'fail' ? 'retry' : ms + 'ms') + '</span>'
+          return li
+        }
+        function push(li, animate) {
+          if (animate) li.classList.add('rly-new')
+          rows.insertBefore(li, rows.firstChild)
+          while (rows.children.length > 5) rows.removeChild(rows.lastChild)
+        }
+        function step(animate) {
+          tick++
+          if (retry && tick - retry.at >= 4) { push(row(retry.ev, retry.host, 'retried', 140 + Math.floor(Math.random() * 90), retry.host), animate); retry = null }
+          else if (!retry && tick % 9 === 4) { var ev = pick(EVENTS), host = pick(HOSTS); retry = { ev: ev, host: host, at: tick }; push(row(ev, host, 'fail', 0, host), animate) }
+          else push(row(pick(EVENTS), pick(HOSTS), 'ok', 48 + Math.floor(Math.random() * 120)), animate)
+          count += 3 + Math.floor(Math.random() * 40)
+          countEl.textContent = fmt(count)
+        }
+        for (var i = 0; i < 6; i++) step(false)
+        if (!reduce) {
+          setInterval(function () { if (!paused && !document.hidden) step(true) }, 1100)
+        } else {
+          pauseBtn.hidden = true
+        }
+        pauseBtn.addEventListener('click', function () {
+          paused = !paused
+          pauseBtn.setAttribute('aria-pressed', String(paused))
+          pauseBtn.textContent = paused ? 'Resume' : 'Pause'
+        })
+
+        // Pricing calculator
+        var STOPS = [10000, 50000, 100000, 250000, 500000, 1000000, 2500000, 5000000, 10000000, 25000000, 50000000, 100000000]
+        var range = document.getElementById('rly-events'), calc = document.getElementById('rly-calc')
+        function price(e) { return (Math.max(0, Math.min(e, 1e7) - 5e4) / 1e4) * 0.5 + (Math.max(0, e - 1e7) / 1e4) * 0.3 }
+        function money(n) { return '$' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) }
+        function update() {
+          var e = STOPS[+range.value], c = price(e)
+          range.style.setProperty('--p', (range.value / 11) * 100 + '%')
+          range.setAttribute('aria-valuetext', fmt(e) + ' events, ' + (c ? money(c) : 'free') + ' a month')
+          calc.querySelector('.js-events').textContent = fmt(e)
+          calc.querySelector('.js-cost').textContent = c ? money(c) : '$0'
+          calc.querySelector('.js-per').textContent = c ? money(Math.round((c / e) * 1e6) / 100) : '$0.00'
+          var tier = e <= 5e4 ? 0 : e <= 1e7 ? 1 : 2
+          calc.querySelectorAll('[data-tier]').forEach(function (tr) { tr.classList.toggle('bg-violet-50', +tr.dataset.tier === tier) })
+        }
+        range.addEventListener('input', update)
+        update()
+      })()
+    </script>
+  </body>
+</html>
