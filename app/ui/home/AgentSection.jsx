@@ -82,6 +82,18 @@ function usePlayOnce(ref, duration) {
   return elapsed
 }
 
+// Terminal text wraps between words only: each word is its own box, so a
+// narrow window never splits `--yes` or a file path at a hyphen. A word
+// longer than the line still wraps inside its box.
+function Words({ text }) {
+  return text.split(' ').map((word, index) => (
+    <span key={index}>
+      {index > 0 && ' '}
+      <span className="agent-word">{word}</span>
+    </span>
+  ))
+}
+
 function Prompt({ command, typed }) {
   const shown = command.slice(0, typed)
   const typing = typed < command.length
@@ -91,7 +103,7 @@ function Prompt({ command, typed }) {
         $
       </span>
       <span>
-        {shown}
+        <Words text={shown} />
         {typing && <span className="agent-term-caret" aria-hidden="true" />}
       </span>
     </div>
@@ -153,7 +165,7 @@ function FlowMock() {
                   className={`agent-term-out ${tone ? `agent-term-${tone}` : ''}`}
                   data-shown={index < lines || undefined}
                 >
-                  {text}
+                  <Words text={text} />
                 </div>
               ))}
             </div>
@@ -174,7 +186,7 @@ const STEPS = [
 
 export default function AgentSection() {
   return (
-    <section className="agent-section mx-auto max-w-7xl px-4 py-20" aria-labelledby="agent-heading">
+    <section className="agent-section mx-auto max-w-7xl px-4 py-12 md:py-20" aria-labelledby="agent-heading">
       <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
         <div>
           <h2

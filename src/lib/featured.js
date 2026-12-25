@@ -127,15 +127,17 @@ export const heroField = [
   },
 ]
 
-// Phones: one swipeable strip under the copy. At 390 the first two tiles
-// (218 + 112 with 12px gaps and 16px padding) leave the third peeking 20px.
+// Phones: one swipeable strip under the copy. Each component tile is 300px
+// wide, laid out narrow (`lw`, with `h` its measured height at that width) so
+// its text stays readable at 0.7 to 0.8 scale. At 390 the first tile leaves
+// 62px of the next one showing, which reads as swipeable.
 export const heroStrip = [
-  { path: 'application/agent-swarm', w: 218, lw: 440, h: 417, float: 7.2 },
-  { ios: 'parallax-carousel', w: 112, float: 8.2 },
-  { path: 'application/usage-forecast', w: 218, lw: 420, h: 417, float: 8.4 },
-  { ios: 'koi', w: 112, float: 6.9 },
-  { path: 'application/pipeline-flow', w: 218, lw: 440, h: 316, float: 6.6 },
-  { ios: 'thinking-orb', w: 112, float: 7.4 },
+  { path: 'application/agent-swarm', w: 300, lw: 388, h: 437, float: 7.2 },
+  { ios: 'parallax-carousel', w: 150, float: 8.2 },
+  { path: 'application/usage-forecast', w: 300, lw: 360, h: 417, float: 8.4 },
+  { ios: 'koi', w: 150, float: 6.9 },
+  { path: 'application/pipeline-flow', w: 300, lw: 360, h: 364, float: 6.6 },
+  { ios: 'thinking-orb', w: 150, float: 7.4 },
 ]
 
 // Tile height / width: content at 92% of the width plus a 4% inset.

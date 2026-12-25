@@ -15,6 +15,11 @@ const MIN_CARD_SCALE = 0.85
 // sits at scale 1 on a 3-up 1440 card), less on narrow phone cards.
 const cardPadding = (cardWidth) =>
   cardWidth >= 400 ? Math.min(72, Math.max(44, (cardWidth - DEFAULT_CARD_LAYOUT) / 2)) : cardWidth >= 300 ? 32 : 24
+// Phones show one card per row, so a card there can be as tall as its
+// component: the well grows from 4:3 to fit the whole piece, up to this
+// height. Only something taller still is cropped with the fade.
+const PHONE_QUERY = '(max-width: 639px)'
+const MAX_PHONE_WELL = 520
 // Room inside the frame around the component, so its shadow isn't clipped.
 const FRAME_PAD = 40
 // The example page's own frame (body padding, `mx-auto max-w-*`, margins,
@@ -147,6 +152,10 @@ export default function LivePreview({ example, thumbnails, title, bare = false, 
     let settled = false
     let tallest = 0
     let lastCardSize = ''
+    // Phone wells grow to fit until the example has settled, then hold.
+    const well = bare ? null : box.closest('.lib-card-well')
+    let lastCardWidth = 0
+    let wellHeld = false
 
     const fit = () => {
       const doc = frame.contentDocument
@@ -203,6 +212,15 @@ export default function LivePreview({ example, thumbnails, title, bare = false, 
         lastCardSize = cardSize
         tallest = 0
       }
+      if (cardWidth !== lastCardWidth) {
+        // A new width (first fit, rotation): start again from the 4:3 well.
+        lastCardWidth = cardWidth
+        wellHeld = false
+        if (well?.style.height) {
+          well.style.height = ''
+          return
+        }
+      }
       const pad = cardPadding(cardWidth)
       const availableWidth = cardWidth - pad * 2
       const availableHeight = cardHeight - pad * 2
@@ -247,6 +265,14 @@ export default function LivePreview({ example, thumbnails, title, bare = false, 
       // Never enlarged; something wider than its layout (a table with a
       // min-width) still keeps 0.85 and crops on the right.
       const scale = Math.max(MIN_CARD_SCALE, Math.min(1, availableWidth / content.width))
+      if (well && !wellHeld && window.matchMedia(PHONE_QUERY).matches) {
+        const wanted = Math.min(MAX_PHONE_WELL, Math.ceil(tallest * scale + pad * 2))
+        if (wanted > cardHeight + 1) {
+          // The box observer refits at the new height.
+          well.style.height = `${wanted}px`
+          return
+        }
+      }
       place(content, tallest, scale, layoutWidth)
     }
     // Hero tile (`bare`): the earlier fit, unchanged.
@@ -311,6 +337,7 @@ export default function LivePreview({ example, thumbnails, title, bare = false, 
             contentObserver?.disconnect()
           } else {
             settled = true
+            wellHeld = true
             scheduleFit()
           }
         }, 1500)
@@ -351,6 +378,9 @@ export default function LivePreview({ example, thumbnails, title, bare = false, 
       contentObserver?.disconnect()
       cancelAnimationFrame(frameRequest)
       clearTimeout(settleTimer)
+      if (well) {
+        well.style.height = ''
+      }
     }
   }, [src, dark, darkPage, example.width, example.page, bare])
 

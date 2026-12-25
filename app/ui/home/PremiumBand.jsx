@@ -5,7 +5,7 @@ import Link from 'next/link'
 // and at the bottom), so copy and counts come in as props.
 export default function PremiumBand({ pro, iosPro, bottom = false }) {
   return (
-    <section className="mx-auto max-w-7xl px-4 pb-20" aria-label="Premium library">
+    <section className="mx-auto max-w-7xl px-4 pb-12 md:pb-20" aria-label="Premium library">
       <div className="flex flex-col items-start justify-between gap-6 rounded-[20px] border border-gray-200 bg-gray-50 px-6 py-10 md:flex-row md:items-center md:px-10">
         <div>
           <h2 className="text-2xl font-medium tracking-tight text-gray-950 md:text-3xl">
