@@ -9,6 +9,31 @@ const Arrow = () => (
   </svg>
 )
 
+// Jumps to the plans and stays on them: the live examples above mount as they
+// scroll past and can change the page's height, so for a moment after the
+// jump every height change puts the plans back at the top.
+function jumpToPlans(event) {
+  const plans = document.getElementById('plans')
+  if (!plans) {
+    return
+  }
+  event.preventDefault()
+  const jump = () => plans.scrollIntoView({ block: 'start' })
+  jump()
+  window.history.replaceState(window.history.state, '', '#plans')
+  const observer = new ResizeObserver(jump)
+  observer.observe(document.body)
+  const stop = () => {
+    observer.disconnect()
+    window.removeEventListener('wheel', stop)
+    window.removeEventListener('touchstart', stop)
+  }
+  // The visitor scrolling takes over at once.
+  window.addEventListener('wheel', stop, { passive: true })
+  window.addEventListener('touchstart', stop, { passive: true })
+  window.setTimeout(stop, 2000)
+}
+
 // The buy button on /pro. With a lifetime checkout link set it goes straight
 // to checkout; until then it jumps to the plans further down the page. The
 // label always carries the price, so nobody has to click to learn it.
@@ -22,7 +47,14 @@ export default function BuyLink({ className = 'premium-cta', from = 'hero', shor
       <Arrow />
     </a>
   ) : (
-    <a href="#plans" className={className} onClick={() => trackProClick(`/pro#plans (${from})`)}>
+    <a
+      href="#plans"
+      className={className}
+      onClick={(event) => {
+        trackProClick(`/pro#plans (${from})`)
+        jumpToPlans(event)
+      }}
+    >
       {label}
       <Arrow />
     </a>
