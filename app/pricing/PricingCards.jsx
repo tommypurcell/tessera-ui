@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useState } from 'react'
 
-import { formatPrice, pricing } from '../../src/lib/pricing'
+import { checkoutReady, formatPrice, pricing } from '../../src/lib/pricing'
 import { trackCheckoutClick } from '../../src/lib/track'
 
 // 20px icons on a 20 grid, 1.5 stroke, drawn in the brand violet.
@@ -103,7 +103,6 @@ export default function PricingCards({ counts }) {
   const [plan, setPlan] = useState('yearly')
   const yearly = formatPrice(pricing.yearly.price)
   const lifetime = formatPrice(pricing.lifetime.price)
-  const checkoutReady = Boolean(pricing.checkoutUrl.yearly || pricing.checkoutUrl.lifetime)
 
   const proFeatures = [
     ['grid', `${counts.pro} Pro components`],

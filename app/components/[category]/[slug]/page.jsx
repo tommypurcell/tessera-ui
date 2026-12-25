@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react'
 import { notFound } from 'next/navigation'
 
+import { checkoutReady } from '../../../../src/lib/pricing'
 import { absoluteUrl } from '../../../../src/lib/site'
 import {
   collectionTitles,
@@ -223,7 +224,7 @@ export default async function ComponentPage({ params }) {
             {isPro && (
               <p className="mt-3 inline-flex items-center gap-2 text-sm text-gray-500">
                 <span className="rounded-full border border-gray-300 px-2 py-0.5 text-xs font-medium text-gray-700">Pro</span>
-                Pro component · included free while Pro is in preview
+                {checkoutReady ? 'Pro component' : 'Pro component · included free while Pro is in preview'}
               </p>
             )}
             <p className="mt-4 max-w-2xl text-lg leading-8 text-gray-600">{component.description}</p>

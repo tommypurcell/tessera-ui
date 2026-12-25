@@ -11,7 +11,7 @@ export const metadata = {
 // Stripe sends buyers here after paying (see scripts/stripe-setup.mjs).
 export default function ThanksPage() {
   return (
-    <main id="main-content" className="pricing">
+    <main id="main-content" className="pricing pr-thanks">
       <header className="pr-hero">
         <h1>You have Pro.</h1>
         <p>
@@ -19,10 +19,17 @@ export default function ThanksPage() {
           gave at checkout, usually within a day.
         </p>
       </header>
+      <div className="pr-thanks-actions">
+        <Link href="/pro" className="pr-cta pr-cta--solid">
+          Browse Pro components
+        </Link>
+        <Link href="/components" className="pr-cta">
+          All components
+        </Link>
+      </div>
       <p className="pr-preview-note">
         Something wrong? Open an issue on{' '}
-        <a href="https://github.com/tommypurcell/tessera-ui">GitHub</a>.{' '}
-        <Link href="/components">Browse components</Link>.
+        <a href="https://github.com/tommypurcell/tessera-ui/issues">GitHub</a>.
       </p>
     </main>
   )

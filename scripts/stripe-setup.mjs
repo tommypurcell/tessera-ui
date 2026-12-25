@@ -6,7 +6,7 @@
 //   STRIPE_SECRET_KEY=sk_live_... node scripts/stripe-setup.mjs            # live
 //   node scripts/stripe-setup.mjs --dry-run                                # print the plan, call nothing
 //
-// It prints two payment link URLs. Paste them into `checkoutUrl` in src/lib/pricing.js.
+// It prints two payment link URLs. Set them as NEXT_PUBLIC_STRIPE_LINK_YEARLY / _LIFETIME at build time.
 import { pricing } from '../src/lib/pricing.js'
 
 const SITE_URL = process.env.SITE_URL || 'https://www.tessera-ui.com'
