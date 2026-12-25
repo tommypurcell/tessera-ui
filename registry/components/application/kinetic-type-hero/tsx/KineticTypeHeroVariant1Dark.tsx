@@ -22,7 +22,7 @@ export type KineticTypeHeroVariant1DarkProps = {
 
 const DEFAULT_HEADLINE = ['Every word', 'lands on its', 'own beat.']
 const DEFAULT_BEATS = [300, 430, 820, 930, 1040, 1480, 1860]
-const DEFAULT_COLORS: KineticTypeHeroVariant1DarkProps['colors'] = ['#ea580cb0', '#be123ca6', '#0e7490a6', '#3730a3b3', '#f59e0b47']
+const DEFAULT_COLORS: KineticTypeHeroVariant1DarkProps['colors'] = ['#7c3aedb8', '#9333ea80', '#4338caa6', '#312e81cc', '#a78bfa40']
 
 const BLOBS = [
   { place: 'top-[-30%] right-[-12%] size-[78%]', drift: 'kth-drift-a', time: '19s' },
@@ -162,7 +162,7 @@ export function KineticTypeHeroVariant1Dark({
 
       <div className="kth-rise flex items-center justify-between gap-4" style={delay(150)}>
         <p className="inline-flex items-center gap-2 rounded-full bg-white/10 py-1 pr-3 pl-2.5 text-xs font-medium text-white ring-1 ring-white/15 backdrop-blur-sm">
-          <span className="size-1.5 rounded-full bg-orange-400" aria-hidden="true" />
+          <span className="size-1.5 rounded-full bg-violet-400" aria-hidden="true" />
           {eyebrow}
         </p>
         <p className="font-mono text-xs text-gray-400" aria-hidden="true">
@@ -188,7 +188,7 @@ export function KineticTypeHeroVariant1Dark({
                     <span className="kth-word" style={delay(beatAt(i))}>
                       <span>
                         {stop ? text.slice(0, -1) : text}
-                        {stop ? <span className="text-orange-500">.</span> : null}
+                        {stop ? <span className="text-violet-400">.</span> : null}
                       </span>
                     </span>
                   </span>
@@ -203,13 +203,13 @@ export function KineticTypeHeroVariant1Dark({
         <div className="kth-rise mt-7 flex flex-wrap items-center gap-x-6 gap-y-3" style={delay(subAt + 180)}>
           <a
             href={primaryAction.href ?? '#'}
-            className="inline-flex h-11 items-center rounded-full bg-white px-5 text-sm font-medium text-gray-950 hover:bg-gray-200 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-950 focus-visible:outline-none"
+            className="inline-flex h-11 items-center rounded-full bg-white px-5 text-sm font-medium text-gray-950 hover:bg-gray-200 focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-950 focus-visible:outline-none"
           >
             {primaryAction.label}
           </a>
           <a
             href={secondaryAction.href ?? '#'}
-            className="group inline-flex h-11 items-center gap-2 rounded-full text-sm font-medium text-white focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-950 focus-visible:outline-none"
+            className="group inline-flex h-11 items-center gap-2 rounded-full text-sm font-medium text-white focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-950 focus-visible:outline-none"
           >
             <span className="flex size-7 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/20 transition group-hover:bg-white/20">
               <svg className="size-2.5" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
@@ -229,7 +229,7 @@ export function KineticTypeHeroVariant1Dark({
         <button
           type="button"
           onClick={play}
-          className="inline-flex h-8 items-center gap-1.5 rounded-full bg-white/10 px-3 text-xs font-medium text-white ring-1 ring-white/15 backdrop-blur-sm hover:bg-white/20 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none motion-reduce:hidden"
+          className="inline-flex h-8 items-center gap-1.5 rounded-full bg-white/10 px-3 text-xs font-medium text-white ring-1 ring-white/15 backdrop-blur-sm hover:bg-white/20 focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:outline-none motion-reduce:hidden"
         >
           <svg className="size-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M2.75 8a5.25 5.25 0 1 0 1.6-3.77" />

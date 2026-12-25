@@ -22,7 +22,7 @@ export type KineticTypeHeroVariant1Props = {
 
 const DEFAULT_HEADLINE = ['Every word', 'lands on its', 'own beat.']
 const DEFAULT_BEATS = [300, 430, 820, 930, 1040, 1480, 1860]
-const DEFAULT_COLORS: KineticTypeHeroVariant1Props['colors'] = ['#fdba74', '#fda4af', '#7dd3fc', '#fde68a', '#c4b5fdb3']
+const DEFAULT_COLORS: KineticTypeHeroVariant1Props['colors'] = ['#a78bfa', '#d8b4fe', '#a5b4fc', '#ddd6fe', '#818cf880']
 
 const BLOBS = [
   { place: 'top-[-30%] right-[-12%] size-[78%]', drift: 'kth-drift-a', time: '19s' },
@@ -145,7 +145,7 @@ export function KineticTypeHeroVariant1({
     <section
       ref={rootRef}
       data-play="pending"
-      className={`kth relative isolate mx-auto flex min-h-[600px] max-w-7xl flex-col overflow-hidden rounded-3xl bg-orange-50 p-6 sm:min-h-[660px] sm:p-10 lg:p-14 ${className ?? ''}`}
+      className={`kth relative isolate mx-auto flex min-h-[600px] max-w-7xl flex-col overflow-hidden rounded-3xl bg-gray-50 p-6 sm:min-h-[660px] sm:p-10 lg:p-14 ${className ?? ''}`}
       aria-labelledby={titleId}
     >
       <style>{CSS}</style>
@@ -162,7 +162,7 @@ export function KineticTypeHeroVariant1({
 
       <div className="kth-rise flex items-center justify-between gap-4" style={delay(150)}>
         <p className="inline-flex items-center gap-2 rounded-full bg-white/60 py-1 pr-3 pl-2.5 text-xs font-medium text-gray-900 ring-1 ring-gray-950/5 backdrop-blur-sm">
-          <span className="size-1.5 rounded-full bg-orange-500" aria-hidden="true" />
+          <span className="size-1.5 rounded-full bg-violet-600" aria-hidden="true" />
           {eyebrow}
         </p>
         <p className="font-mono text-xs text-gray-600" aria-hidden="true">
@@ -188,7 +188,7 @@ export function KineticTypeHeroVariant1({
                     <span className="kth-word" style={delay(beatAt(i))}>
                       <span>
                         {stop ? text.slice(0, -1) : text}
-                        {stop ? <span className="text-orange-600">.</span> : null}
+                        {stop ? <span className="text-violet-600">.</span> : null}
                       </span>
                     </span>
                   </span>
@@ -203,13 +203,13 @@ export function KineticTypeHeroVariant1({
         <div className="kth-rise mt-7 flex flex-wrap items-center gap-x-6 gap-y-3" style={delay(subAt + 180)}>
           <a
             href={primaryAction.href ?? '#'}
-            className="inline-flex h-11 items-center rounded-full bg-gray-950 px-5 text-sm font-medium text-white hover:bg-gray-800 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:outline-none"
+            className="inline-flex h-11 items-center rounded-full bg-gray-950 px-5 text-sm font-medium text-white hover:bg-gray-800 focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:outline-none"
           >
             {primaryAction.label}
           </a>
           <a
             href={secondaryAction.href ?? '#'}
-            className="group inline-flex h-11 items-center gap-2 rounded-full text-sm font-medium text-gray-900 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:outline-none"
+            className="group inline-flex h-11 items-center gap-2 rounded-full text-sm font-medium text-gray-900 focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:outline-none"
           >
             <span className="flex size-7 items-center justify-center rounded-full bg-white/70 ring-1 ring-gray-950/10 transition group-hover:bg-white">
               <svg className="size-2.5" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
@@ -229,7 +229,7 @@ export function KineticTypeHeroVariant1({
         <button
           type="button"
           onClick={play}
-          className="inline-flex h-8 items-center gap-1.5 rounded-full bg-white/60 px-3 text-xs font-medium text-gray-900 ring-1 ring-gray-950/5 backdrop-blur-sm hover:bg-white focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none motion-reduce:hidden"
+          className="inline-flex h-8 items-center gap-1.5 rounded-full bg-white/60 px-3 text-xs font-medium text-gray-900 ring-1 ring-gray-950/5 backdrop-blur-sm hover:bg-white focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:outline-none motion-reduce:hidden"
         >
           <svg className="size-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M2.75 8a5.25 5.25 0 1 0 1.6-3.77" />
