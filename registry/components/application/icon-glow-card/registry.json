@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "name": "application-icon-glow-card",
+  "title": "Icon Glow Card",
+  "description": "A grid of link cards that each pick up a soft glow made from their own icon: the icon is duplicated, enlarged and blurred with feGaussianBlur behind the card surface, and the glow trails the pointer with a little lag while the card edge lights up in the icon's colour.",
+  "category": "application/data-display",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "card",
+    "glow",
+    "spotlight",
+    "hover",
+    "pointer",
+    "feature grid",
+    "icon",
+    "animation"
+  ],
+  "useWhen": [
+    "A short grid of three to six features, integrations or services where each one already has its own coloured icon.",
+    "A landing page or dashboard home that needs one piece of pointer-reactive polish without a canvas or a library.",
+    "Cards that link somewhere, so hover and keyboard focus should both feel alive."
+  ],
+  "avoidWhen": [
+    "The cards hold dense data or forms that people read for a long time; use `application-card`.",
+    "You need a long list of more than about eight items, where many blurred layers get heavy; use `marketing-feature-grids`.",
+    "The icons are single-colour grey glyphs, so there is no colour to borrow; use `application-hover-card` or a plain card."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "Three columns from 1024 px, two from 640 px and one column on phones; every card stretches to the tallest in its row. On touch the glow follows the finger while it is down and fades when it lifts; the halo behind each icon is always visible.",
+  "accessibility": [
+    "Each card is one link with its title, description and meta read in order; the blurred icon copies, the edge highlight and the arrow are aria-hidden.",
+    "Keyboard focus shows the standard blue focus ring and the same glow as hover, parked just above the middle of the card.",
+    "Under Reduce Motion nothing follows the pointer: the glow stays behind the icon and only fades up on hover or focus.",
+    "Text sits on the card colour with the glow kept under 45% (light) and 55% (dark) opacity so body text stays at AA contrast."
+  ],
+  "compatibleWith": [
+    "application-card",
+    "marketing-feature-grids",
+    "application-kinetic-type-hero"
+  ],
+  "integration": {
+    "note": "The glow is built from whatever inline SVG you pass as `icon`, so give icons two or more colours for a richer glow. The component renders two shared SVG filters with the ids `igc-blur-sm` and `igc-blur-lg`; `reach` sets how far outside a card its glow starts to show and `lag` how far it trails the pointer."
+  },
+  "variants": [
+    {
+      "id": "icon-glow-card-1",
+      "title": "Platform services grid",
+      "description": "Six service cards (scheduled runs, live sync, branch previews, audit trail, usage alerts, edge cache), each with a two-colour icon and a glow in those colours.",
+      "source": {
+        "html": "../../../../public/examples/application/icon-glow-card/1.html",
+        "tsx": "tsx/IconGlowCardVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "idle",
+        "hover",
+        "nearby",
+        "focused"
+      ],
+      "accessibility": [
+        "On white the glow reads as a pastel wash, so gray-950 titles and gray-600 body text keep their contrast."
+      ]
+    },
+    {
+      "id": "icon-glow-card-1-dark",
+      "title": "Platform services grid (Dark)",
+      "description": "The same six cards on gray-900 surfaces with brighter 400-level icon colours and a stronger glow that reads as light, not tint.",
+      "source": {
+        "html": "../../../../public/examples/application/icon-glow-card/1-dark.html",
+        "tsx": "tsx/IconGlowCardVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "idle",
+        "hover",
+        "nearby",
+        "focused"
+      ],
+      "accessibility": [
+        "Icon colours, text greys and glow strength are re-tuned for the dark surface rather than inverted; meta text is gray-400 for AA contrast."
+      ]
+    }
+  ]
+}
