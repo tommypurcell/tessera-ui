@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en" class="dark bg-gray-950 font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-5xl bg-gray-950 p-6">
+    <div id="spotlight" data-autoplay class="relative mx-auto h-[600px] w-full max-w-5xl overflow-hidden rounded-2xl border border-gray-800 bg-gray-800">
+      <!-- Dimmed app behind the palette -->
+      <div aria-hidden="true" class="absolute inset-0 p-5 opacity-60">
+        <div class="flex h-full gap-4">
+          <div class="hidden w-44 shrink-0 space-y-2 rounded-xl border border-gray-800 bg-gray-900 p-3 sm:block"><div class="h-2.5 w-20 rounded bg-gray-700"></div><div class="mt-4 h-2 w-24 rounded bg-gray-800"></div><div class="h-2 w-20 rounded bg-gray-800"></div><div class="h-2 w-28 rounded bg-gray-800"></div><div class="h-2 w-16 rounded bg-gray-800"></div></div>
+          <div class="flex-1 space-y-4"><div class="h-9 rounded-xl border border-gray-800 bg-gray-900"></div><div class="grid grid-cols-4 gap-3"><div class="h-20 rounded-xl border border-gray-800 bg-gray-900"></div><div class="h-20 rounded-xl border border-gray-800 bg-gray-900"></div><div class="h-20 rounded-xl border border-gray-800 bg-gray-900"></div><div class="h-20 rounded-xl border border-gray-800 bg-gray-900"></div></div><div class="h-64 rounded-xl border border-gray-800 bg-gray-900"></div></div>
+        </div>
+      </div>
+      <div aria-hidden="true" class="absolute inset-0 bg-black/50 backdrop-blur-[2px]"></div>
+      <!-- Palette -->
+      <div role="dialog" aria-label="Command palette" class="absolute inset-x-3 top-8 mx-auto flex max-h-[calc(100%-4rem)] w-auto max-w-3xl flex-col overflow-hidden rounded-xl border border-gray-800 bg-gray-900 shadow-[0_30px_80px_-20px_rgb(0_0_0/0.35)] sm:inset-x-6 sm:top-12">
+        <div class="flex items-center gap-2.5 border-b border-gray-800 px-4">
+          <svg class="size-4 shrink-0 text-gray-500" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3" stroke-linecap="round"/></svg>
+          <input data-input type="text" role="combobox" aria-expanded="true" aria-controls="sp-list" aria-autocomplete="list" placeholder="Search pages, actions, people, docs…" autocomplete="off" spellcheck="false" class="h-12 min-w-0 flex-1 bg-transparent text-[15px] text-gray-50 placeholder:text-gray-500 outline-none focus:outline-none focus-visible:outline-none focus:ring-0" />
+          <kbd class="hidden rounded border border-gray-800 bg-gray-900 px-1.5 py-0.5 font-mono text-[11px] text-gray-500 sm:inline">esc</kbd>
+        </div>
+        <div class="flex items-center gap-1 border-b border-gray-800 px-3 py-2" role="group" aria-label="Filter results">
+          <button type="button" data-filter="all" aria-pressed="true" class="rounded-full px-2.5 py-1 text-xs font-medium">All</button>
+          <button type="button" data-filter="page" aria-pressed="false" class="rounded-full px-2.5 py-1 text-xs font-medium">Pages</button>
+          <button type="button" data-filter="action" aria-pressed="false" class="rounded-full px-2.5 py-1 text-xs font-medium">Actions</button>
+          <button type="button" data-filter="person" aria-pressed="false" class="rounded-full px-2.5 py-1 text-xs font-medium">People</button>
+          <button type="button" data-filter="doc" aria-pressed="false" class="rounded-full px-2.5 py-1 text-xs font-medium">Docs</button>
+          <span class="ml-auto hidden text-[11px] text-gray-500 sm:inline"><kbd class="rounded border border-gray-800 bg-gray-900 px-1 font-mono text-[10px]">tab</kbd> to cycle</span>
+        </div>
+        <div class="flex min-h-0 flex-1">
+          <ul id="sp-list" data-list role="listbox" aria-label="Results" class="min-h-0 w-full flex-1 overflow-y-auto py-1 sm:w-[55%] sm:flex-none"></ul>
+          <aside data-preview aria-live="polite" class="hidden min-h-0 flex-1 overflow-y-auto border-l border-gray-800 bg-gray-900 p-4 sm:block"></aside>
+        </div>
+        <div data-ask hidden class="flex items-center gap-2.5 border-t border-gray-800 bg-violet-500/10 px-4 py-2.5 text-[13px] text-violet-200">
+          <svg class="size-4 shrink-0" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.5 9.6 6.4 14.5 8 9.6 9.6 8 14.5 6.4 9.6 1.5 8l4.9-1.6z"/></svg>
+          <span class="min-w-0 truncate">Ask AI: “<span data-ask-q class="font-medium"></span>”</span>
+          <kbd class="ml-auto rounded border border-violet-500/40 bg-gray-900 px-1.5 py-0.5 font-mono text-[11px] text-violet-300">⌘↵</kbd>
+        </div>
+        <div class="flex items-center gap-3 border-t border-gray-800 px-4 py-2 text-[11px] text-gray-500">
+          <span class="flex items-center gap-1"><kbd class="rounded border border-gray-800 bg-gray-900 px-1 font-mono text-[10px]">↑↓</kbd> move</span>
+          <span class="flex items-center gap-1"><kbd class="rounded border border-gray-800 bg-gray-900 px-1 font-mono text-[10px]">↵</kbd> open</span>
+          <span data-count class="ml-auto tabular-nums"></span>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      ;(function () {
+        var root = document.getElementById('spotlight')
+        var ITEMS = [
+          ['page', 'Dashboard', 'Home · Overview', '', 'dash'],
+          ['page', 'Invoices', 'Billing · 214 this month', 'G then I', 'inv'],
+          ['page', 'Customers', 'CRM · 1,284 accounts', 'G then C', 'cust'],
+          ['page', 'Billing overview', 'Billing · Usage and invoices', '', 'bill'],
+          ['page', 'Integrations', 'Settings · 6 connected', '', 'integ'],
+          ['page', 'Audit log', 'Security · Last 90 days', '', 'audit'],
+          ['action', 'Create invoice', 'Opens a blank invoice for the selected customer', '⌘N', 'a1'],
+          ['action', 'Invite teammate', 'Send an invite by email with a role', '⌘I', 'a2'],
+          ['action', 'Toggle dark mode', 'Switch the workspace theme', '⌘⇧D', 'a3'],
+          ['action', 'Export invoices as CSV', 'Current filters, all pages', '', 'a4'],
+          ['action', 'Switch workspace', 'Jump to another workspace you belong to', '⌘O', 'a5'],
+          ['person', 'Priya Raman', 'Finance lead · Bangkok', '', 'p1'],
+          ['person', 'Jonah Lee', 'Engineer · Lisbon', '', 'p2'],
+          ['person', 'Maya Okafor', 'Operations · Austin', '', 'p3'],
+          ['doc', 'Q4 invoices', 'Doc · Edited 2h ago by Priya', '', 'd1'],
+          ['doc', 'Refund policy 2026', 'Doc · Edited Dec 19 by Legal', '', 'd2'],
+          ['doc', 'Onboarding emails, v2', 'Doc · Edited yesterday by Maya', '', 'd3'],
+        ].map(function (r, i) { return { type: r[0], title: r[1], sub: r[2], kbd: r[3], id: r[4], i: i } })
+        var RECENT = ['bill', 'p1', 'd1']
+        var FILTERS = ['all', 'page', 'action', 'person', 'doc']
+        var LABEL = { page: 'Pages', action: 'Actions', person: 'People', doc: 'Documents', recent: 'Recent' }
+        var $ = function (s) { return root.querySelector(s) }, $$ = function (s) { return Array.prototype.slice.call(root.querySelectorAll(s)) }
+        var input = $('[data-input]'), list = $('[data-list]'), preview = $('[data-preview]'), count = $('[data-count]'), ask = $('[data-ask]'), askQ = $('[data-ask-q]')
+        var q = '', filter = 'all', sel = 0, rows = []
+        var esc = function (t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;') }
+        function fuzzy(text, query) {
+          var t = text.toLowerCase(), s = query.toLowerCase()
+          if (!s) return { score: 1, idx: [] }
+          var at = t.indexOf(s)
+          if (at === 0) return { score: 100, idx: range(0, s.length) }
+          if (at > 0) return { score: 60, idx: range(at, s.length) }
+          var idx = [], j = 0
+          for (var k = 0; k < t.length && j < s.length; k++) if (t[k] === s[j]) { idx.push(k); j++ }
+          return j === s.length ? { score: 20 - idx[idx.length - 1] / 10, idx: idx } : null
+        }
+        function range(a, n) { var o = []; for (var k = 0; k < n; k++) o.push(a + k); return o }
+        function mark(text, idx) {
+          if (!idx.length) return esc(text)
+          var set = {}; idx.forEach(function (k) { set[k] = 1 })
+          return text.split('').map(function (ch, k) { return set[k] ? '<mark class="rounded-sm bg-violet-500/25 px-px text-violet-300">' + esc(ch) + '</mark>' : esc(ch) }).join('')
+        }
+        function icon(type) {
+          var p = { page: '<rect x="2.5" y="2.5" width="11" height="11" rx="2"/><path d="M2.5 6h11"/>', action: '<path d="M9 2 3.5 9h4L7 14l5.5-7h-4z"/>', person: '<circle cx="8" cy="5.5" r="2.5"/><path d="M3 13.5c.8-2.4 2.6-3.5 5-3.5s4.2 1.1 5 3.5"/>', doc: '<path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3M6 9h4M6 11h3"/>' }
+          return '<svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p[type] + '</svg>'
+        }
+        function compute() {
+          var out = []
+          if (!q && filter === 'all') RECENT.forEach(function (id) { var it = ITEMS.filter(function (x) { return x.id === id })[0]; out.push({ it: it, group: 'recent', idx: [], score: 0 }) })
+          ITEMS.forEach(function (it) {
+            if (filter !== 'all' && it.type !== filter) return
+            var m = fuzzy(it.title, q) || (q && fuzzy(it.sub, q) ? { score: 5, idx: [] } : null)
+            if (!m) return
+            if (!q && filter === 'all' && RECENT.indexOf(it.id) !== -1) return
+            out.push({ it: it, group: it.type, idx: m.idx, score: m.score })
+          })
+          if (q) out.sort(function (a, b) { return b.score - a.score || a.it.i - b.it.i })
+          return out
+        }
+        function render() {
+          rows = compute(); if (sel >= rows.length) sel = Math.max(0, rows.length - 1)
+          var html = '', lastGroup = null
+          rows.forEach(function (r, n) {
+            if (r.group !== lastGroup) { html += '<li role="presentation" class="px-3 pt-3 pb-1 text-[11px] font-medium tracking-wide text-gray-500 uppercase first:pt-1">' + LABEL[r.group] + '</li>'; lastGroup = r.group }
+            html += '<li role="option" id="sp-opt-' + n + '" aria-selected="' + (n === sel) + '" data-n="' + n + '" class="group mx-1.5 flex cursor-default items-center gap-3 rounded-lg px-2 py-2 ' + (n === sel ? 'bg-gray-800 text-gray-50' : 'text-gray-300 hover:bg-gray-800/60') + '">'
+            html += '<span class="flex size-7 shrink-0 items-center justify-center rounded-md border border-gray-800 bg-gray-900 text-gray-500 ' + (n === sel ? 'text-violet-300 border-violet-500/40' : '') + '">' + icon(r.it.type) + '</span>'
+            html += '<span class="min-w-0 flex-1"><span class="block truncate text-[13.5px] font-medium">' + mark(r.it.title, r.idx) + '</span><span class="block truncate text-xs text-gray-500">' + esc(r.it.sub) + '</span></span>'
+            if (r.it.kbd) html += '<kbd class="hidden rounded border border-gray-800 bg-gray-900 px-1.5 py-0.5 font-mono text-[11px] text-gray-500 sm:inline">' + esc(r.it.kbd) + '</kbd>'
+            html += (n === sel ? '<kbd class="rounded border border-gray-800 bg-gray-900 px-1.5 py-0.5 font-mono text-[11px] text-gray-500">↵</kbd>' : '') + '</li>'
+          })
+          if (!rows.length) html = '<li class="px-4 py-10 text-center text-sm text-gray-500">No matches for “' + esc(q) + '”. Try the AI row below.</li>'
+          list.innerHTML = html
+          input.setAttribute('aria-activedescendant', rows.length ? 'sp-opt-' + sel : '')
+          count.textContent = rows.length + (rows.length === 1 ? ' result' : ' results')
+          $$('[data-filter]').forEach(function (b) { var on = b.getAttribute('data-filter') === filter; b.setAttribute('aria-pressed', on); b.className = 'rounded-full px-2.5 py-1 text-xs font-medium transition-colors ' + (on ? 'bg-gray-950 text-white' : 'text-gray-500 hover:bg-gray-800') })
+          if (q) { ask.hidden = false; askQ.textContent = q } else ask.hidden = true
+          renderPreview()
+          var el = list.querySelector('[aria-selected="true"]'); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'nearest' })
+        }
+        function renderPreview() {
+          var r = rows[sel]; if (!r) { preview.innerHTML = '<div class="flex h-full items-center justify-center text-sm text-gray-500">Nothing selected</div>'; return }
+          var it = r.it, h = ''
+          var head = function (kind) { return '<p class="text-[11px] font-medium tracking-wide text-gray-500 uppercase">' + kind + '</p><h3 class="mt-1 text-base font-semibold text-gray-50">' + esc(it.title) + '</h3><p class="text-xs text-gray-500">' + esc(it.sub) + '</p>' }
+          if (it.type === 'page') h = head('Page') + '<div class="mt-4 overflow-hidden rounded-lg border border-gray-800 bg-gray-900"><div class="flex items-center gap-1.5 border-b border-gray-800 px-3 py-2"><span class="size-2 rounded-full bg-gray-700"></span><span class="size-2 rounded-full bg-gray-700"></span><span class="size-2 rounded-full bg-gray-700"></span><span class="ml-2 h-2 w-24 rounded bg-gray-700"></span></div><div class="space-y-2 p-3"><div class="h-2.5 w-1/2 rounded bg-gray-700"></div><div class="grid grid-cols-3 gap-2"><div class="h-10 rounded bg-violet-500/25"></div><div class="h-10 rounded bg-gray-800"></div><div class="h-10 rounded bg-gray-800"></div></div><div class="h-2 w-5/6 rounded bg-gray-800"></div><div class="h-2 w-2/3 rounded bg-gray-800"></div></div></div><p class="mt-3 text-xs text-gray-500">Press <kbd class="rounded border border-gray-800 bg-gray-900 px-1 font-mono text-[10px]">↵</kbd> to open, <kbd class="rounded border border-gray-800 bg-gray-900 px-1 font-mono text-[10px]">⌘↵</kbd> in a new tab.</p>'
+          else if (it.type === 'action') h = head('Action') + '<div class="mt-4 rounded-lg border border-gray-800 bg-gray-900 p-3 text-sm text-gray-300">' + esc(it.sub) + '.</div>' + (it.kbd ? '<p class="mt-3 text-xs text-gray-500">Shortcut <kbd class="rounded border border-gray-800 bg-gray-900 px-1.5 font-mono text-[10px]">' + esc(it.kbd) + '</kbd> works anywhere in the app.</p>' : '') + '<button type="button" class="mt-4 inline-flex h-8 items-center rounded-md bg-violet-600 px-3 text-xs font-medium text-white hover:bg-violet-700">Run action</button>'
+          else if (it.type === 'person') { var ini = it.title.split(' ').map(function (w) { return w[0] }).join(''); h = '<div class="flex items-center gap-3"><span class="flex size-10 items-center justify-center rounded-full bg-violet-600 text-sm font-semibold text-white">' + ini + '</span><div><h3 class="text-base font-semibold text-gray-50">' + esc(it.title) + '</h3><p class="text-xs text-gray-500">' + esc(it.sub) + '</p></div></div><dl class="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-xs"><dt class="text-gray-500">Email</dt><dd class="truncate text-gray-200">' + it.title.toLowerCase().replace(' ', '.') + '@northwind.dev</dd><dt class="text-gray-500">Local time</dt><dd class="text-gray-200">' + ({ p1: '14:20', p2: '08:20', p3: '01:20' })[it.id] + '</dd><dt class="text-gray-500">Open items</dt><dd class="text-gray-200">' + ({ p1: '6 invoices', p2: '3 pull requests', p3: '2 runbooks' })[it.id] + '</dd></dl><div class="mt-4 flex gap-2"><button type="button" class="inline-flex h-8 items-center rounded-md bg-violet-600 px-3 text-xs font-medium text-white hover:bg-violet-700">Message</button><button type="button" class="inline-flex h-8 items-center rounded-md border border-gray-800 bg-gray-900 px-3 text-xs font-medium text-gray-300 hover:bg-gray-900">Profile</button></div>' }
+          else h = head('Document') + '<div class="mt-4 space-y-1.5 rounded-lg border border-gray-800 bg-gray-900 p-3 text-[12.5px] leading-5 text-gray-300">' + ({ d1: '<p>Outstanding at Dec 24: <b>$68,600</b> across 6 invoices. Two overdue (Saltmarsh, Lumen Arc).</p><p>Next run of reminders Dec 27.</p>', d2: '<p>Monthly plans are not refundable once a period starts. Annual plans refund unused full months.</p>', d3: '<p>Four emails over 14 days. Each one points to a single next step.</p>' })[it.id] + '</div><p class="mt-3 text-xs text-gray-500">Open with <kbd class="rounded border border-gray-800 bg-gray-900 px-1 font-mono text-[10px]">↵</kbd></p>'
+          preview.innerHTML = h
+        }
+        function type(v) { q = v; input.value = v; sel = 0; render() }
+        input.addEventListener('input', function () { q = input.value; sel = 0; render(); stopDemo() })
+        input.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowDown') { e.preventDefault(); sel = Math.min(rows.length - 1, sel + 1); render() }
+          else if (e.key === 'ArrowUp') { e.preventDefault(); sel = Math.max(0, sel - 1); render() }
+          else if (e.key === 'Tab') { e.preventDefault(); filter = FILTERS[(FILTERS.indexOf(filter) + (e.shiftKey ? FILTERS.length - 1 : 1)) % FILTERS.length]; sel = 0; render() }
+          else if (e.key === 'Escape') { if (q) type(''); else if (filter !== 'all') { filter = 'all'; render() } }
+          else if (e.key === 'Enter' && rows[sel]) { flashRow() }
+          stopDemo()
+        })
+        list.addEventListener('mousemove', function (e) { var li = e.target.closest('[data-n]'); if (li && +li.getAttribute('data-n') !== sel) { sel = +li.getAttribute('data-n'); render() } })
+        list.addEventListener('click', function (e) { var li = e.target.closest('[data-n]'); if (li) { sel = +li.getAttribute('data-n'); render(); flashRow() } })
+        $$('[data-filter]').forEach(function (b) { b.addEventListener('click', function () { filter = b.getAttribute('data-filter'); sel = 0; render(); input.focus(); stopDemo() }) })
+        function flashRow() { var el = list.querySelector('[aria-selected="true"]'); if (!el) return; el.classList.add('ring-2', 'ring-violet-500'); setTimeout(function () { el.classList.remove('ring-2', 'ring-violet-500') }, 320) }
+        document.addEventListener('keydown', function (e) { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); input.focus(); input.select() } })
+        // Demo: types a query, walks the results, clears, repeats. Off under reduced motion.
+        var demoTimers = [], demoOn = false
+        function later(fn, ms) { demoTimers.push(setTimeout(fn, ms)) }
+        function stopDemo() { if (!demoOn) return; demoOn = false; demoTimers.forEach(clearTimeout); demoTimers = [] }
+        function demo() {
+          demoOn = true
+          var steps = [['inv', 0], ['inv', 1], ['inv', 2], ['', 0], ['pri', 0], ['pri', 1], ['', 0], ['refund', 0], ['', 0]], t = 0
+          steps.forEach(function (s) {
+            var word = s[0]
+            if (word) for (var k = 1; k <= word.length; k++) (function (kk) { t += 110; later(function () { type(word.slice(0, kk)) }, t) })(k)
+            else { t += 600; later(function () { type('') }, t) }
+            t += 700; later(function () { sel = s[1]; render() }, t)
+          })
+          later(function () { if (demoOn) { demoOn = false; demo() } }, t + 1800)
+        }
+        render()
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        var auto = /[?&]autoplay=1/.test(location.search) || root.hasAttribute('data-autoplay')
+        if (auto && !reduce) later(demo, 900)
+        else if (reduce) { type('inv'); sel = 1; render() }
+      })()
+    </script>
+  </body>
+</html>
