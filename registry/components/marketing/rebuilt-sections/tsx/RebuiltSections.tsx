@@ -4,7 +4,7 @@ const cx = (...classes: Array<string | false | undefined>) => classes.filter(Boo
 export const Navigation = ({ className, ...props }: Props) => (
   <header
     className={cx(
-      'flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-slate-950',
+      'flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3 dark:border-gray-800 dark:bg-gray-950',
       className,
     )}
     {...props}
@@ -23,7 +23,7 @@ export const Navigation = ({ className, ...props }: Props) => (
 export const AuthenticationLayout = ({ className, ...props }: Props) => (
   <main
     className={cx(
-      'mx-auto grid max-w-sm gap-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-950',
+      'mx-auto grid max-w-sm gap-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-gray-800 dark:bg-gray-950',
       className,
     )}
     {...props}

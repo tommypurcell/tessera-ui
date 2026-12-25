@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "name": "application-webhook-deliveries",
+  "title": "Webhook Deliveries",
+  "description": "Webhook endpoint card with URL, status, a maskable signing secret and event chips, above a deliveries table with retry for failed rows, test events and an expandable request/response inspector.",
+  "category": "application/developer-tools",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tier": "pro",
+  "tags": [
+    "webhooks",
+    "deliveries",
+    "developer",
+    "events",
+    "logs",
+    "debugging"
+  ],
+  "useWhen": [
+    "Developers need to see recent webhook deliveries for an endpoint and why some failed.",
+    "Failed deliveries should be retryable in place with visible progress.",
+    "Users need to inspect the exact headers and JSON body that were sent and received."
+  ],
+  "avoidWhen": [
+    "You only need to show one delivery event inline in a feed — use `webhook-event-row` instead.",
+    "You are building a request composer that sends arbitrary HTTP calls — `request-builder` fits better.",
+    "You are managing API keys rather than outgoing events — use `api-keys-manager`."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The endpoint header and fields stack below 640 px. In the deliveries table, Attempts, Duration and Time hide below 640 px and the time and duration move under the event name; Retry becomes an icon button, and the inspector panel stacks headers above the body and never widens the table.",
+  "accessibility": [
+    "Each delivery row has a real button with aria-expanded and aria-controls for its inspector, so keyboard users can open it without clicking the row.",
+    "The inspector uses role=\"tablist\", role=\"tab\" with aria-selected and role=\"tabpanel\", and arrow keys switch tabs.",
+    "Status is shown as text (200, 500, Pending), not color alone; the Reveal button exposes aria-pressed and Retry is labelled with the event name.",
+    "Retries and test events are announced in a polite live region when they start and when they resolve."
+  ],
+  "compatibleWith": [
+    "application-api-keys-manager",
+    "application-webhook-event-row",
+    "application-code-editor-block",
+    "application-request-builder"
+  ],
+  "variants": [
+    {
+      "id": "webhook-deliveries-1",
+      "title": "Webhook Deliveries",
+      "description": "Webhook endpoint card for api.northwind.dev with five subscribed events and six recent deliveries, two of them failed with 500.",
+      "source": {
+        "html": "../../../../public/examples/application/webhook-deliveries/1.html",
+        "tsx": "tsx/WebhookDeliveriesVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "default",
+        "secret-revealed",
+        "inspector-request",
+        "inspector-response",
+        "retrying",
+        "pending",
+        "delivered"
+      ],
+      "accessibility": [
+        "Retry flips a failed row to Retrying… then 200; Send test event inserts a pending row that resolves to 200 after about 1.2 s; clicking a row opens the Request/Response inspector."
+      ]
+    },
+    {
+      "id": "webhook-deliveries-1-dark",
+      "title": "Webhook Deliveries (Dark)",
+      "description": "Webhook Deliveries on a gray-950 page with a gray-900 card, blue-500 accent and status colors tuned for dark surfaces.",
+      "source": {
+        "html": "../../../../public/examples/application/webhook-deliveries/1-dark.html",
+        "tsx": "tsx/WebhookDeliveriesVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "default",
+        "secret-revealed",
+        "inspector-request",
+        "inspector-response",
+        "retrying",
+        "pending",
+        "delivered"
+      ],
+      "accessibility": [
+        "Text, chips and status pills use gray-100/gray-400 text and 10% tinted status fills on gray-900 to keep AA contrast in dark mode."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "platform": "ios",
+  "name": "ios-focus-snap-cards",
+  "slug": "focus-snap-cards",
+  "title": "Focus snap cards",
+  "description": "Dark snapping cards where the centred card grows, gains colour and shows its word while the others shrink, grey out and dim. SwiftUI remake of a popular web/X animation post.",
+  "type": "component",
+  "category": "carousels",
+  "tier": "pro",
+  "tags": [
+    "carousel",
+    "scrollTransition",
+    "snap",
+    "focus",
+    "photos",
+    "remake"
+  ],
+  "useWhen": [
+    "A horizontal picker or category strip where the focused item should stand out.",
+    "Learning scrollTransition and visualEffect for per-card progress."
+  ],
+  "avoidWhen": [
+    "Long text on cards: only the centred card shows its label.",
+    "Light themes: the colours are tuned for black."
+  ],
+  "accessibility": [
+    "The source has no accessibility labels and no Reduce Motion handling; add both before shipping.",
+    "Every card needs a label, not only the centred one.",
+    "Skip the scale and colour change when Reduce Motion is on."
+  ],
+  "related": [
+    "tilted-snap-carousel",
+    "parallax-photo-strip"
+  ],
+  "requirements": {
+    "minIOS": "17.0",
+    "minIOSSource": "type-checked with swiftc at this deployment target and built with xcodebuild in the demo app (target 17.0) on 2026-12-24; run on the iOS 26.5 Simulator, not on iOS 17",
+    "projectTarget": "17.0",
+    "xcode": "26",
+    "frameworks": [
+      "SwiftUI"
+    ],
+    "packages": [],
+    "assets": [
+      "Image set \"photo_bridge\"",
+      "Image set \"photo_city\"",
+      "Image set \"photo_fog\"",
+      "Image set \"photo_forest\"",
+      "Image set \"photo_lighthouse\"",
+      "Image set \"photo_mountain\"",
+      "Image set \"photo_ocean\"",
+      "Image set \"photo_strawberry\""
+    ],
+    "apis": [
+      "scrollTransition",
+      "visualEffect",
+      "scrollTargetBehavior",
+      "TimelineView"
+    ]
+  },
+  "files": [
+    {
+      "path": "swift/InlineScrollCards.swift",
+      "role": "component",
+      "language": "swift",
+      "lines": 91
+    },
+    {
+      "path": "swift/Reel.swift",
+      "role": "demo",
+      "language": "swift",
+      "lines": 107
+    }
+  ],
+  "integration": {
+    "kind": "drop-in",
+    "extract": [
+      "the card strip",
+      "card styling by phase"
+    ],
+    "note": "Needs Reel.swift (included) and 8 photo image sets (not included). Launch with -reel 1 to make it flick itself (that is how it was recorded, finger dot hidden); otherwise it is a normal scroll view."
+  },
+  "preview": {
+    "video": "/ios/focus-snap-cards.mp4",
+    "poster": "/ios/focus-snap-cards.jpg",
+    "frame": "/ios/frame/iphone.png",
+    "width": 540,
+    "height": 1174,
+    "fps": 30,
+    "durationSeconds": 9.6,
+    "source": "Simulator recording (iPhone 17 Pro, iOS 26.5) of the SwiftAnimationsDemo app launched with -demo InlineScrollCards -reel 1 (it scrolls itself), scripted finger dot hidden; cut to a seamless loop"
+  },
+  "install": {
+    "paste": [
+      "Copy InlineScrollCards.swift and Reel.swift into your Xcode target.",
+      "Add image sets named photo_bridge, photo_city, photo_fog, photo_forest, photo_lighthouse, photo_mountain, photo_ocean, photo_strawberry to your asset catalog (not included; use your own images).",
+      "Show InlineScrollCards() full screen; it fills the screen and sets its own background."
+    ],
+    "cli": {
+      "command": "npx tessera-ui add --swift focus-snap-cards",
+      "status": "coming"
+    }
+  },
+  "source": {
+    "repo": "SwiftAnimationsDemo",
+    "path": "App/Animations/InlineScrollCards.swift",
+    "license": "Owner's own code (license to confirm; recommended MIT like motion-lab)"
+  }
+}

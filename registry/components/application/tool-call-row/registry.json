@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "name": "application-tool-call-row",
+  "title": "Tool Call Row",
+  "description": "Collapsible row for one agent tool call: function name, mono args preview, ok/error/running badge and latency, expanding to the pretty-printed result JSON with a copy button.",
+  "category": "application/developer-tools",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "ai",
+    "agent",
+    "tool call",
+    "function calling",
+    "json",
+    "developer"
+  ],
+  "useWhen": [
+    "Showing the tool or function calls an agent made, with enough detail to debug them.",
+    "Users need to scan many calls quickly and open only the one that failed.",
+    "A running call should show live latency so slow upstreams are obvious."
+  ],
+  "avoidWhen": [
+    "You need to browse large or deeply nested payloads; use `application-json-tree-viewer`.",
+    "The calls are plain HTTP requests users build and send themselves; use `application-request-builder`.",
+    "You want the whole task timeline rather than individual calls; use `application-agent-run`."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "Below 640 px the args preview moves under the tool name and truncates, while the badge and latency stay on the right; the result JSON scrolls horizontally inside its panel.",
+  "accessibility": [
+    "Each row is a single button with aria-expanded and aria-controls pointing at its result panel.",
+    "Status is written as text inside the badge (ok, error, running), not shown by color alone.",
+    "Copy buttons are labelled \"Copy result JSON\" and confirm in a polite live region; the running call has a disabled copy button."
+  ],
+  "compatibleWith": [
+    "application-agent-run",
+    "application-ai-chat-thread",
+    "application-json-tree-viewer"
+  ],
+  "variants": [
+    {
+      "id": "tool-call-row-1",
+      "title": "Tool call rows",
+      "description": "Three fetch_url calls stacked in ok (312 ms), error (1,842 ms, HTTP 503) and running (live latency) states; the first row starts expanded and any row toggles its result.",
+      "source": {
+        "html": "../../../../public/examples/application/tool-call-row/1.html",
+        "tsx": "tsx/ToolCallRowVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "collapsed",
+        "expanded",
+        "ok",
+        "error",
+        "running"
+      ],
+      "accessibility": [
+        "Clicking a row toggles its result panel and aria-expanded; Copy writes the JSON to the clipboard and shows Copied."
+      ]
+    },
+    {
+      "id": "tool-call-row-1-dark",
+      "title": "Tool call rows (Dark)",
+      "description": "Tool call rows tuned for dark surfaces: gray-900 card on a gray-950 page, blue-500 accent and status tints re-balanced for contrast.",
+      "source": {
+        "html": "../../../../public/examples/application/tool-call-row/1-dark.html",
+        "tsx": "tsx/ToolCallRowVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "collapsed",
+        "expanded",
+        "ok",
+        "error",
+        "running"
+      ],
+      "accessibility": [
+        "Text, borders and status badges are re-tuned for WCAG AA contrast on the dark surface rather than inverted."
+      ]
+    }
+  ]
+}

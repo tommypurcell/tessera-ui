@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "name": "application-ai-chat-thread",
+  "title": "AI Chat Thread",
+  "description": "Assistant conversation thread with a collapsible tool call, numbered citations that highlight their sources, per-message feedback actions and a reply that streams in with a blinking cursor.",
+  "category": "application/chat-bubbles",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "ai",
+    "chat",
+    "assistant",
+    "streaming",
+    "citations",
+    "llm"
+  ],
+  "useWhen": [
+    "Showing a conversation with an AI assistant where answers cite sources and tools ran along the way.",
+    "Replies stream in, and actions (copy, rate, regenerate) should appear only once a message is complete.",
+    "Users need to check where a claim came from without leaving the thread."
+  ],
+  "avoidWhen": [
+    "The conversation is between people, not an assistant; use `application-chat-bubbles`.",
+    "You only need the prompt box; use `application-ai-composer` on its own.",
+    "You need the full log of every tool call with arguments and payloads; use `application-tool-call-row`."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "Single column at every width. User bubbles cap at 85% width; search result paths hide below 640 px so each result stays on one line.",
+  "accessibility": [
+    "The tool call disclosure is a button with aria-expanded and aria-controls pointing at the result list.",
+    "Citations are buttons with aria-pressed and an aria-label naming the source; pressing one highlights the matching source chip.",
+    "The streaming message sets aria-busy until it finishes; thumbs buttons use aria-pressed and are mutually exclusive, and Copy is confirmed in a live region."
+  ],
+  "compatibleWith": [
+    "application-ai-composer",
+    "application-tool-call-row",
+    "application-response-feedback"
+  ],
+  "integration": {
+    "note": "The example page has a demo loop for previews: with ?autoplay=1 the last reply streams in, the thumbs-up lights, a citation highlights, then it resets (about 10 s). It pauses off screen, stops on the first press and shows the finished reply under Reduce Motion. In your app stream tokens from your model instead."
+  },
+  "variants": [
+    {
+      "id": "ai-chat-thread-1",
+      "title": "Streaming thread",
+      "description": "Two-turn thread: a cited answer with a collapsed \"Searched docs · 3 results\" call, then a reply that streams in over ~2 s before its action row appears.",
+      "source": {
+        "html": "../../../../public/examples/application/ai-chat-thread/1.html",
+        "tsx": "tsx/AiChatThreadVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "streaming",
+        "complete",
+        "tool-call-expanded",
+        "citation-active"
+      ],
+      "accessibility": [
+        "Expanding the tool call, pressing a citation and voting all update aria-expanded or aria-pressed; regenerate replays the stream."
+      ]
+    },
+    {
+      "id": "ai-chat-thread-1-dark",
+      "title": "Streaming thread (Dark)",
+      "description": "Streaming thread tuned for dark surfaces: gray-900 card on a gray-950 page, blue-500 accent and status tints re-balanced for contrast.",
+      "source": {
+        "html": "../../../../public/examples/application/ai-chat-thread/1-dark.html",
+        "tsx": "tsx/AiChatThreadVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "streaming",
+        "complete",
+        "tool-call-expanded",
+        "citation-active"
+      ],
+      "accessibility": [
+        "Text, borders and status badges are re-tuned for WCAG AA contrast on the dark surface rather than inverted."
+      ]
+    }
+  ]
+}

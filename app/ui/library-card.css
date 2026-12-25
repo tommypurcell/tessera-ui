@@ -1,0 +1,156 @@
+/* Library cards (component grids, homepage "Browse the library"), after Arc
+   UI: a soft gray preview well with the component sitting on it at real size
+   as an object (its own shadow, set inside the frame by LivePreview), and a
+   thin footer strip one step lighter than the well. The card itself has a
+   hairline border and no shadow. Hover: the component lifts 2px and its
+   shadow deepens, the border brightens one step, nothing else. Tokens live
+   on the card so it looks the same on every page. */
+.lib-card {
+  --lc-well: #f5f5f7;
+  --lc-strip: #ffffff;
+  --lc-line: rgb(14 14 16 / 0.08);
+  --lc-line-hover: rgb(14 14 16 / 0.15);
+  --lc-ink: #0e0e10;
+  --lc-ink-2: #4b4b51;
+  --lc-ink-3: #6e6e75;
+  --lc-accent: #7c3aed;
+  --lc-new: #15803d;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--lc-line);
+  border-radius: 16px;
+  background: var(--lc-strip);
+  transition: border-color 220ms ease-out;
+}
+.dark .lib-card {
+  /* Arc-style: the well is a step lighter than the page so the component
+     sits on a visible slab; the footer strip drops back toward the page. */
+  --lc-well: #1e1e1f;
+  --lc-strip: #151516;
+  --lc-line: rgb(255 255 255 / 0.07);
+  --lc-line-hover: rgb(255 255 255 / 0.13);
+  --lc-ink: #ededee;
+  --lc-ink-2: #a8a8ae;
+  --lc-ink-3: #85858c;
+  --lc-accent: #a78bfa;
+  --lc-new: #4ade80;
+}
+.lib-card:hover {
+  border-color: var(--lc-line-hover);
+}
+.lib-card:has(.lib-card-link:focus-visible) {
+  border-color: var(--lc-line-hover);
+  outline: 2px solid var(--lc-accent);
+  outline-offset: 2px;
+}
+
+/* Preview well: the component (or iPhone) sits on it; never scrolls. It sits
+   above the title link's overlay so the live component takes the pointer:
+   drag the slider, flip the toggle, open the menu. The footer is the link. */
+.lib-card-well {
+  position: relative;
+  overflow: hidden;
+  background: var(--lc-well);
+}
+/* The title link's overlay covers the whole card, well included, so a click
+   anywhere opens the page and the pointer shows a hand. Previews still play
+   on hover; they are not interactive in the grid. */
+.lib-preview-lift,
+.lib-card-well-phone > * {
+  transition: transform 220ms ease-out;
+}
+.lib-card:hover .lib-preview-lift,
+.lib-card:hover .lib-card-well-phone > * {
+  transform: translateY(-2px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .lib-card:hover .lib-preview-lift,
+  .lib-card:hover .lib-card-well-phone > * {
+    transform: none;
+  }
+}
+
+/* Phone wells: the iPhone fills 78% of the height, centred. */
+.lib-card-well-phone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Footer strip: 52px, a hairline above, title at regular weight. */
+.lib-card-footer {
+  display: flex;
+  height: 52px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid var(--lc-line);
+  padding-inline: 16px;
+  background: var(--lc-strip);
+}
+.lib-card-title {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: -0.005em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--lc-ink);
+}
+/* The title link covers the whole card, so the card is one link. */
+.lib-card-link {
+  outline: none;
+}
+.lib-card-link::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  cursor: pointer;
+  content: '';
+}
+.lib-card-meta {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 16px;
+  color: var(--lc-ink-3);
+  transition: color 220ms ease-out;
+}
+.lib-card:hover .lib-card-meta {
+  color: var(--lc-ink-2);
+}
+.lib-card-arrow {
+  width: 14px;
+  height: 14px;
+}
+
+/* One tag per card, a tiny outline pill: Pro (accent), New (green),
+   SwiftUI (neutral). */
+.lib-tag {
+  flex-shrink: 0;
+  border: 1px solid;
+  border-radius: 999px;
+  padding: 0 6px;
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 16px;
+}
+.lib-tag-pro {
+  border-color: var(--lc-accent);
+  color: var(--lc-accent);
+}
+.lib-tag-new {
+  border-color: var(--lc-new);
+  color: var(--lc-new);
+}
+.lib-tag-swift {
+  border-color: color-mix(in srgb, var(--lc-ink) 28%, transparent);
+  color: var(--lc-ink-2);
+}

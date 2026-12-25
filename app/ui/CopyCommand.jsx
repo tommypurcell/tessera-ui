@@ -3,7 +3,7 @@
 import { Check, Copy } from 'lucide-react'
 import { useState } from 'react'
 
-export default function CopyCommand({ command }) {
+export default function CopyCommand({ command, className = '' }) {
   const [hasCopied, setHasCopied] = useState(false)
 
   async function copyCommand() {
@@ -17,16 +17,21 @@ export default function CopyCommand({ command }) {
   }
 
   return (
-    <div className="inline-flex max-w-full items-center gap-3 rounded-xl border border-gray-200 bg-gray-50 py-2.5 pr-2.5 pl-4 font-mono text-sm text-gray-950">
+    <div
+      className={`inline-flex min-h-11 max-w-full items-center gap-3 py-1.5 rounded-xl border border-gray-200 bg-gray-50 pr-1.5 pl-4 font-mono text-[13px] text-gray-950 ${className}`}
+    >
       <span className="text-gray-400 select-none">$</span>
-      <code className="truncate">{command}</code>
+      <code className="min-w-0 grow leading-5 [overflow-wrap:anywhere] sm:overflow-x-auto sm:whitespace-nowrap sm:[scrollbar-width:none]">{command}</code>
       <button
         type="button"
         onClick={copyCommand}
         aria-label="Copy install command"
-        className="rounded-md p-1.5 text-gray-500 transition-colors hover:bg-gray-200 hover:text-gray-950"
+        className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-2 font-sans text-xs font-medium text-gray-500 transition-colors hover:bg-gray-200/70 hover:text-gray-950 dark:hover:bg-white/10"
       >
-        {hasCopied ? <Check className="size-4 text-green-600" /> : <Copy className="size-4" />}
+        {hasCopied ? <Check className="size-4 text-[#2563eb] dark:text-[#60a5fa]" /> : <Copy className="size-4" />}
+        <span aria-live="polite" className={hasCopied ? '' : 'sr-only'}>
+          {hasCopied ? 'Copied' : 'Copy'}
+        </span>
       </button>
     </div>
   )

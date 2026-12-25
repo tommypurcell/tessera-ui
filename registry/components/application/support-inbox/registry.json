@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "name": "application-support-inbox",
+  "title": "Support Inbox",
+  "description": "A support inbox screen: views rail with live counts and channel/tag filters, SLA-sorted conversation list, a thread with customer, agent and internal-note bubbles, and a composer whose Assign, Snooze and Resolve change state.",
+  "category": "application/email-reading-pane",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tier": "pro",
+  "tags": [
+    "support",
+    "helpdesk",
+    "inbox",
+    "tickets",
+    "sla",
+    "conversation",
+    "app-screen"
+  ],
+  "useWhen": [
+    "You are building a helpdesk or shared inbox and need the full triage screen with views, list and thread together.",
+    "Agents work against response SLAs and the list should show time left or overdue at a glance.",
+    "Agents need private internal notes in the same thread as customer replies, visually distinct from what the customer sees."
+  ],
+  "avoidWhen": [
+    "You only need to show one email message; use `email-reading-pane`.",
+    "You only need message bubbles inside another layout; use `chat-bubbles`.",
+    "You only need a single list row for an inbox; use `email-list-row`."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "Rail from lg, customer panel from xl. Below lg the views become a horizontal chip row; below md the list and thread take turns at full width with a back button, and the toast moves to the top so it never covers the composer.",
+  "accessibility": [
+    "The list is a role=\"listbox\" with aria-selected options; j and k move the selection and e resolves, ignored while typing in the composer.",
+    "Assign and Snooze are menu buttons with aria-haspopup and aria-expanded that close on Escape or outside click; Reply and Internal note are role=\"tab\" with aria-selected.",
+    "State changes (resolved, snoozed, assigned) are announced in a role=\"status\" toast with a real Undo button."
+  ],
+  "compatibleWith": [
+    "application-email-reading-pane",
+    "application-chat-bubbles",
+    "application-assignee-picker"
+  ],
+  "variants": [
+    {
+      "id": "support-inbox-1",
+      "title": "Support Inbox",
+      "description": "Kestrel Support with nine conversations from Alder Health, Northgate Labs and others, SLA chips from Overdue 6m to Replied, an SSO-loop thread with an internal note, and a customer panel.",
+      "source": {
+        "html": "../../../../public/examples/application/support-inbox/1.html",
+        "tsx": "tsx/SupportInboxVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "all",
+        "mine",
+        "unassigned",
+        "snoozed",
+        "resolved",
+        "filtered",
+        "note-mode",
+        "assigned",
+        "empty-view"
+      ],
+      "accessibility": [
+        "Resolve and Snooze move the conversation out of the view, auto-select the next one, log a system line and offer Undo; Assign updates the button, list and counts."
+      ]
+    },
+    {
+      "id": "support-inbox-1-dark",
+      "title": "Support Inbox (Dark)",
+      "description": "Support Inbox on gray-900 with a gray-950 rail, amber-tinted internal notes and SLA chips re-tuned for dark contrast.",
+      "source": {
+        "html": "../../../../public/examples/application/support-inbox/1-dark.html",
+        "tsx": "tsx/SupportInboxVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "all",
+        "mine",
+        "unassigned",
+        "snoozed",
+        "resolved",
+        "filtered",
+        "note-mode",
+        "assigned",
+        "empty-view"
+      ],
+      "accessibility": [
+        "Text, accent and status colors are tuned to meet WCAG AA contrast against the gray-900 and gray-950 surfaces."
+      ]
+    }
+  ]
+}

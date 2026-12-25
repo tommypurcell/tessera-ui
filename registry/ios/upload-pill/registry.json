@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "platform": "ios",
+  "name": "ios-upload-pill",
+  "slug": "upload-pill",
+  "title": "Upload pill",
+  "description": "Drag a PDF onto a pill: it turns green, the file drops into a gooey bump, a percent counts up, then spinner, check and Uploaded.",
+  "type": "component",
+  "category": "uploads",
+  "tier": "free",
+  "tags": [
+    "upload",
+    "drag-and-drop",
+    "progress",
+    "gooey",
+    "files"
+  ],
+  "useWhen": [
+    "A compact upload target in a form or chat composer that shows drop, progress and success in one control.",
+    "Everything is a pure function of time t, so it is easy to scrub or drive from real progress."
+  ],
+  "avoidWhen": [
+    "Real drag and drop as-is: the drag is scripted by t; wire dropDestination and your progress value in.",
+    "Several files at once: one pill, one file."
+  ],
+  "accessibility": [
+    "Expose the pill as one element with a label and a value (\"Uploading Q3-report.pdf, 60 percent\").",
+    "The hover state is color only (gray to green); add the dashed outline or text change for color-blind users (the dashed line is there).",
+    "No Reduce Motion handling; skip the bump and spinner when it is on."
+  ],
+  "related": [
+    "upload-hoop",
+    "application-file-uploaders",
+    "application-progress-bars"
+  ],
+  "requirements": {
+    "minIOS": "17.0",
+    "minIOSSource": "compiled with xcodebuild at this deployment target (2026-12-24); not run on that OS",
+    "projectTarget": "17.0",
+    "xcode": "26",
+    "frameworks": [
+      "SwiftUI"
+    ],
+    "packages": [],
+    "assets": [],
+    "apis": [
+      "TimelineView",
+      "Path",
+      "Canvas",
+      "Shape"
+    ]
+  },
+  "files": [
+    {
+      "path": "swift/UploadPillApp.swift",
+      "role": "app",
+      "language": "swift",
+      "lines": 266
+    }
+  ],
+  "integration": {
+    "kind": "demo-app",
+    "extract": [
+      "UploadScene (the whole control at time t)",
+      "Gooey",
+      "ProgressSweep",
+      "FileCard"
+    ],
+    "note": "One file. UploadPillDemo plays the 8.4 s loop; UploadScene(t:) is the control at one moment. FingerDot is the scripted finger for the X clip; the recording swaps it for an empty view."
+  },
+  "preview": {
+    "video": "/ios/upload-pill.mp4",
+    "poster": "/ios/upload-pill.jpg",
+    "frame": "/ios/frame/iphone.png",
+    "width": 540,
+    "height": 1174,
+    "fps": 30,
+    "durationSeconds": 8.4,
+    "source": "Simulator recording (iPhone 17 Pro, iOS 26.5) of the same app with the scripted finger dot hidden; trimmed to a seamless loop"
+  },
+  "install": {
+    "paste": [
+      "Copy UploadPillApp.swift into your Xcode target.",
+      "Delete the @main App struct if your project already has one.",
+      "Drive UploadScene(t:) from your own progress, or show UploadPillDemo() as is."
+    ],
+    "cli": {
+      "command": "npx tessera-ui add --swift upload-pill",
+      "status": "coming"
+    }
+  },
+  "source": {
+    "repo": "motion-lab",
+    "path": "SwiftUI/UploadPill",
+    "license": "MIT"
+  }
+}

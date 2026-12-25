@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en" class="dark bg-gray-950 font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-2xl bg-gray-950 p-6">
+    <section id="agent-timeline-1" class="rounded-xl border border-gray-800 bg-gray-900" aria-labelledby="agent-timeline-1-title">
+      <header class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-gray-800 px-4 py-3">
+        <div class="min-w-0">
+          <h2 id="agent-timeline-1-title" class="text-sm font-medium text-gray-100">Checkout 402 errors · triage</h2>
+          <p class="mt-0.5 text-xs text-gray-400 tabular-nums"><span class="font-mono">run_4f2a9c</span> · 4 agents · 16,204 tokens · $0.27</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" class="js-toggle flex size-7 items-center justify-center rounded-md border border-gray-800 text-gray-300 hover:bg-gray-800/60 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 focus-visible:outline-none" aria-label="Pause">
+            <svg class="js-icon-pause size-3" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2.5" y="2" width="2.5" height="8" rx="0.6" /><rect x="7" y="2" width="2.5" height="8" rx="0.6" /></svg>
+            <svg class="js-icon-play hidden size-3" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M3 1.8v8.4a.6.6 0 0 0 .9.5l6.6-4.2a.6.6 0 0 0 0-1L3.9 1.3a.6.6 0 0 0-.9.5Z" /></svg>
+          </button>
+          <div role="radiogroup" aria-label="Playback speed" class="inline-flex rounded-lg bg-gray-800 p-0.5 text-xs font-medium">
+            <button type="button" role="radio" aria-checked="true" data-speed="1" class="rounded-md px-2 py-1 text-gray-400 tabular-nums hover:text-gray-100 aria-checked:bg-gray-900 aria-checked:text-gray-100 aria-checked:shadow-sm focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none">1x</button>
+            <button type="button" role="radio" aria-checked="false" data-speed="2" class="rounded-md px-2 py-1 text-gray-400 tabular-nums hover:text-gray-100 aria-checked:bg-gray-900 aria-checked:text-gray-100 aria-checked:shadow-sm focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none">2x</button>
+          </div>
+          <span class="js-time w-[4.75rem] text-right text-xs text-gray-400 tabular-nums" aria-label="Playback position">0:00 / 0:40</span>
+        </div>
+      </header>
+
+      <div class="flex px-4 pt-3">
+        <ul class="w-[5.75rem] shrink-0 sm:w-32" aria-hidden="true">
+          <li class="flex h-10 flex-col justify-center"><span class="truncate text-[13px] font-medium text-gray-100">Orchestrator</span><span class="truncate font-mono text-[11px] text-gray-400">opus-5.5</span></li>
+          <li class="flex h-10 flex-col justify-center"><span class="truncate text-[13px] font-medium text-gray-100">Researcher</span><span class="truncate font-mono text-[11px] text-gray-400">gemini-3-pro</span></li>
+          <li class="flex h-10 flex-col justify-center"><span class="truncate text-[13px] font-medium text-gray-100">Coder</span><span class="truncate font-mono text-[11px] text-gray-400">gpt-5.2</span></li>
+          <li class="flex h-10 flex-col justify-center"><span class="truncate text-[13px] font-medium text-gray-100">Reviewer</span><span class="truncate font-mono text-[11px] text-gray-400">haiku-5</span></li>
+        </ul>
+        <div class="js-plot relative min-w-0 flex-1">
+          <svg class="js-svg block h-[184px] w-full overflow-visible" role="img" aria-label="Swimlane timeline of the run: four agents over 40 seconds"></svg>
+          <div class="js-tip pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-full rounded-md bg-gray-100 px-2 py-1.5 text-[11px] whitespace-nowrap text-white shadow-sm" role="tooltip" hidden>
+            <p class="js-tip-title font-medium"></p>
+            <p class="js-tip-text font-mono text-gray-600"></p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-gray-800 px-4 py-2.5 text-[11px] text-gray-400">
+        <span class="flex items-center gap-1.5"><i class="h-2 w-3 rounded-[2px] bg-blue-500"></i>Thinking</span>
+        <span class="flex items-center gap-1.5"><i class="h-2 w-3 rounded-[2px] bg-gray-300"></i>Tool call</span>
+        <span class="flex items-center gap-1.5"><i class="h-2 w-3 rounded-[2px] border border-dashed border-gray-700 bg-gray-800/60"></i>Waiting</span>
+        <span class="flex items-center gap-1.5"><i class="relative h-2.5 w-px bg-gray-500"><b class="absolute -top-0.5 -left-[2px] size-[5px] rounded-full bg-gray-500"></b></i>Handoff</span>
+      </footer>
+    </section>
+
+    <script>
+      ;(function () {
+        var root = document.getElementById('agent-timeline-1')
+        var svg = root.querySelector('.js-svg'), plot = root.querySelector('.js-plot'), tip = root.querySelector('.js-tip')
+        var toggle = root.querySelector('.js-toggle'), time = root.querySelector('.js-time')
+        var NS = 'http://www.w3.org/2000/svg', DUR = 40, ROW = 40, BAR = 16, AXIS = 24
+        var NAMES = ['Orchestrator', 'Researcher', 'Coder', 'Reviewer']
+        var KIND = { think: ['Thinking', 'fill-blue-500'], tool: ['Tool call', 'fill-gray-300'], wait: ['Waiting', 'fill-gray-800 stroke-gray-600'] }
+        // [lane, kind, start s, end s, detail]
+        var SPANS = [
+          [0, 'think', 0, 3.5, 'Read the bug report'], [0, 'tool', 3.5, 5, 'create_tasks(3)'], [0, 'wait', 5, 33, 'Waiting on 3 agents'],
+          [0, 'think', 33, 36, 'Merge the findings'], [0, 'tool', 36, 39, 'open_pr(#518)'],
+          [1, 'think', 5, 8, 'Plan the repro'], [1, 'tool', 8, 14, 'browser.open("/checkout")'], [1, 'tool', 14, 17, 'logs.query("stripe 402")'],
+          [2, 'wait', 5, 17, 'Waiting for a repro'], [2, 'think', 17, 20, 'Find the retry path'], [2, 'tool', 20, 26, 'edit("checkout/submit.ts")'],
+          [2, 'tool', 26, 28.5, 'run("pnpm test checkout")'],
+          [3, 'wait', 5, 28.5, 'Waiting for a diff'], [3, 'think', 28.5, 31, 'Review the diff'], [3, 'tool', 31, 33, 'comment("PR #518")'],
+        ]
+        // [s, from lane, to lane]
+        var HANDOFFS = [[5, 0, 1], [17, 1, 2], [28.5, 2, 3], [33, 3, 0]]
+        var t = 0, speed = 1, playing = true, hold = 0, W = 0, clip, head, last = 0, frame = 0, seen = true
+
+        function el(name, attrs, parent) {
+          var node = document.createElementNS(NS, name)
+          for (var k in attrs) node.setAttribute(k, attrs[k])
+          if (parent) parent.appendChild(node)
+          return node
+        }
+        function x(s) { return (s / DUR) * W }
+        function clock(s) { s = Math.floor(s); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2) }
+        function spans(group) {
+          SPANS.forEach(function (s, i) {
+            var y = s[0] * ROW + (ROW - BAR) / 2, w = Math.max(x(s[3]) - x(s[2]) - 1.5, 2)
+            el('rect', { x: x(s[2]) + 0.75, y: y, width: w, height: BAR, rx: 3, 'data-i': i, class: KIND[s[1]][1], 'stroke-dasharray': s[1] === 'wait' ? '3 2' : 'none' }, group)
+          })
+          HANDOFFS.forEach(function (h) {
+            var y1 = h[1] * ROW + ROW / 2, y2 = h[2] * ROW + ROW / 2
+            el('line', { x1: x(h[0]), x2: x(h[0]), y1: y1, y2: y2, class: 'stroke-gray-500', 'stroke-width': 1 }, group)
+            el('circle', { cx: x(h[0]), cy: y2, r: 2.5, class: 'fill-gray-500' }, group)
+          })
+        }
+        function draw() {
+          W = plot.clientWidth
+          svg.innerHTML = ''
+          var grid = el('g', {}, svg)
+          for (var s = 0; s <= DUR; s += 10) {
+            el('line', { x1: x(s), x2: x(s), y1: 0, y2: ROW * 4, class: 'stroke-gray-800' }, grid)
+            var label = el('text', { x: x(s), y: ROW * 4 + 16, class: 'fill-gray-500 text-[11px] tabular-nums', 'text-anchor': s === 0 ? 'start' : s === DUR ? 'end' : 'middle' }, grid)
+            label.textContent = s + 's'
+          }
+          var defs = el('defs', {}, svg)
+          clip = el('rect', { x: -4, y: -4, width: 0, height: ROW * 4 + 8 }, el('clipPath', { id: 'agent-timeline-1-played' }, defs))
+          spans(el('g', { opacity: 0.3 }, svg))
+          spans(el('g', { 'clip-path': 'url(#agent-timeline-1-played)' }, svg))
+          head = el('g', {}, svg)
+          el('line', { x1: 0, x2: 0, y1: -4, y2: ROW * 4, class: 'stroke-blue-500', 'stroke-width': 1.5 }, head)
+          el('circle', { cx: 0, cy: -4, r: 3.5, class: 'fill-blue-500' }, head)
+          paint()
+        }
+        function paint() {
+          clip.setAttribute('width', x(t) + 4)
+          head.setAttribute('transform', 'translate(' + x(t) + ' 0)')
+          time.textContent = clock(t) + ' / ' + clock(DUR)
+        }
+        function setPlaying(on) {
+          playing = on
+          toggle.setAttribute('aria-label', on ? 'Pause' : 'Play')
+          root.querySelector('.js-icon-pause').classList.toggle('hidden', !on)
+          root.querySelector('.js-icon-play').classList.toggle('hidden', on)
+          last = 0
+          if (on) loop()
+        }
+        // One frame of playback, at most ~20 fps; holds a beat at the end, then loops.
+        function loop() {
+          cancelAnimationFrame(frame)
+          frame = requestAnimationFrame(function (now) {
+            if (!playing || !seen || document.hidden) { last = 0; return }
+            var dt = last ? Math.min(now - last, 100) / 1000 : 0
+            if (dt && dt < 0.05) return loop()
+            last = now
+            if (t >= DUR) { hold += dt; if (hold > 1.2) { hold = 0; t = 0 } }
+            else t = Math.min(DUR, t + dt * speed)
+            paint()
+            loop()
+          })
+        }
+
+        toggle.addEventListener('click', function () {
+          if (!playing && t >= DUR) t = 0
+          setPlaying(!playing)
+        })
+        root.querySelectorAll('[data-speed]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            speed = Number(b.dataset.speed)
+            root.querySelectorAll('[data-speed]').forEach(function (o) { o.setAttribute('aria-checked', String(o === b)) })
+          })
+        })
+        svg.addEventListener('mousemove', function (e) {
+          var i = e.target.getAttribute && e.target.getAttribute('data-i')
+          if (i == null) { tip.hidden = true; return }
+          var s = SPANS[i], r = e.target.getBoundingClientRect(), p = plot.getBoundingClientRect()
+          root.querySelector('.js-tip-title').textContent = NAMES[s[0]] + ' · ' + KIND[s[1]][0] + ' · ' + (s[3] - s[2]).toFixed(1) + ' s'
+          root.querySelector('.js-tip-text').textContent = s[4]
+          tip.hidden = false
+          var half = tip.offsetWidth / 2
+          tip.style.left = Math.max(half - 92, Math.min(p.width - half, r.left - p.left + r.width / 2)) + 'px'
+          tip.style.top = r.top - p.top - 6 + 'px'
+        })
+        svg.addEventListener('mouseleave', function () { tip.hidden = true })
+        window.addEventListener('resize', draw)
+        if (document.fonts) document.fonts.ready.then(draw)
+        // Plays while on screen and in a visible tab. With Reduce Motion it starts
+        // paused part-way through, so the chart reads as a finished snapshot.
+        if (window.IntersectionObserver) {
+          new IntersectionObserver(function (e) {
+            seen = e[e.length - 1].isIntersecting
+            if (seen && playing) loop()
+          }).observe(root)
+        }
+        document.addEventListener('visibilitychange', function () { if (!document.hidden && playing) loop() })
+        var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches
+        if (reduced) t = 24
+        draw()
+        setPlaying(!reduced)
+      })()
+    </script>
+  </body>
+</html>

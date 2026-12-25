@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "name": "application-data-grid",
+  "title": "Product Data Grid",
+  "description": "Dense product table with a sticky header, sortable columns, inline edit on Name and MRR with validation, row selection with a bulk bar, a column visibility menu and a Comfortable/Compact density toggle.",
+  "category": "application/data-display",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "application",
+    "data-grid",
+    "table",
+    "data grid",
+    "sort",
+    "inline edit",
+    "bulk actions",
+    "density"
+  ],
+  "useWhen": [
+    "An admin screen lists accounts or products that people sort, scan and occasionally edit in place.",
+    "People select several rows to export or delete in one action.",
+    "Different users want different columns and row density on the same table."
+  ],
+  "avoidWhen": [
+    "The table is read-only and short; use the plain `tables` component.",
+    "Every cell is editable spreadsheet-style with keyboard cell navigation; use `data-grid-cell-editor`.",
+    "You only need the column picker on an existing table; use `column-visibility-menu`."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The table scrolls inside its own container with a sticky header; Owner, Updated and Plan hide below 640px so Name, Status and MRR fit 390px, and the toolbar wraps onto two lines.",
+  "accessibility": [
+    "Sortable headers are buttons inside th elements with aria-sort set to ascending, descending or none.",
+    "Row checkboxes have aria-labels with the row name; the select-all checkbox shows the indeterminate state, and the bulk bar count is in a live region.",
+    "Inline edit inputs commit on Enter and cancel on Escape; an invalid MRR sets aria-invalid and a red border, not color alone."
+  ],
+  "compatibleWith": [
+    "application-bulk-action-bar",
+    "application-column-visibility-menu",
+    "application-pagination"
+  ],
+  "integration": {
+    "note": "The example page has a demo loop for previews: with ?autoplay=1 the MRR sort flips, two rows get selected and the bulk bar appears, an MRR cell is edited, then it resets (about 10 s). The loop never focuses the cell input, so it cannot scroll the parent page. It pauses off screen and stops on the first press."
+  },
+  "variants": [
+    {
+      "id": "data-grid-1",
+      "title": "Product grid",
+      "description": "Twelve-row product grid with sort, double-click edit, row selection and bulk bar, column visibility menu and density toggle.",
+      "source": {
+        "html": "../../../../public/examples/application/data-grid/1.html",
+        "tsx": "tsx/DataGridVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "default",
+        "sorted",
+        "editing",
+        "invalid",
+        "selected",
+        "compact"
+      ],
+      "accessibility": [
+        "Rows render from one data array, so sort, edit, select and density all re-render from the same state."
+      ]
+    },
+    {
+      "id": "data-grid-1-dark",
+      "title": "Product grid (Dark)",
+      "description": "Product Data Grid tuned for dark surfaces: gray-950 page, gray-900 cards, blue-500 accent.",
+      "source": {
+        "html": "../../../../public/examples/application/data-grid/1-dark.html",
+        "tsx": "tsx/DataGridVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "default",
+        "sorted",
+        "editing",
+        "invalid",
+        "selected",
+        "compact"
+      ],
+      "accessibility": [
+        "Text, borders and the blue-500 accent are re-tuned for WCAG AA contrast on gray-900 surfaces, not a color inversion."
+      ]
+    }
+  ]
+}

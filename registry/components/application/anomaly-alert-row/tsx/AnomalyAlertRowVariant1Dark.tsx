@@ -39,7 +39,7 @@ export function AnomalyAlertRow({ metrics, className }: AnomalyAlertRowVariant1D
               </div>
 
               <svg className="h-8 w-24 shrink-0" viewBox="0 0 96 32" fill="none" aria-hidden="true">
-                <rect x="0" y="14" width="96" height="8" fill="#374151" rx="2" />
+                <rect x="0" y="14" width="96" height="8" fill="#353536" rx="2" />
                 <path d={metric.sparklinePath} stroke={style.line} strokeWidth="2" fill="none" />
                 {metric.spikePoint ? <circle cx={metric.spikePoint.x} cy={metric.spikePoint.y} r="3" fill={style.dot} /> : null}
               </svg>

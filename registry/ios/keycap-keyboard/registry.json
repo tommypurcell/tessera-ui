@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "platform": "ios",
+  "name": "ios-keycap-keyboard",
+  "slug": "keycap-keyboard",
+  "title": "Keycap keyboard",
+  "description": "A soft pastel keyboard whose keys sink when pressed; an autoplay loop types words and any key can be tapped. SwiftUI remake of a popular web/X animation post.",
+  "type": "component",
+  "category": "inputs",
+  "tier": "pro",
+  "tags": [
+    "keyboard",
+    "keys",
+    "press",
+    "pastel",
+    "neumorphic",
+    "remake"
+  ],
+  "useWhen": [
+    "An onboarding or marketing screen that shows typing, or a playful custom key pad.",
+    "A reference for press-down key styling with stacked shadows."
+  ],
+  "avoidWhen": [
+    "Real text input: it is not a system keyboard and has no input handling beyond the press animation.",
+    "The autoplay typing loop (a Task) must be removed for real use."
+  ],
+  "accessibility": [
+    "The source has no accessibility labels and no Reduce Motion handling; add both before shipping.",
+    "Each key needs a label and the button trait.",
+    "Skip the sink animation when Reduce Motion is on."
+  ],
+  "related": [
+    "jelly-button"
+  ],
+  "requirements": {
+    "minIOS": "17.0",
+    "minIOSSource": "type-checked with swiftc at this deployment target and built with xcodebuild in the demo app (target 17.0) on 2026-12-24; run on the iOS 26.5 Simulator, not on iOS 17",
+    "projectTarget": "17.0",
+    "xcode": "26",
+    "frameworks": [
+      "SwiftUI"
+    ],
+    "packages": [],
+    "assets": [],
+    "apis": [
+      "Task",
+      "onTapGesture",
+      "GeometryReader"
+    ]
+  },
+  "files": [
+    {
+      "path": "swift/CSSKeyboard.swift",
+      "role": "component",
+      "language": "swift",
+      "lines": 90
+    }
+  ],
+  "integration": {
+    "kind": "drop-in",
+    "extract": [
+      "CSSKeyboard (key rows and the press state)"
+    ],
+    "note": "One file, no helpers. The .task loop types demo words; delete it and call press(_:) from your own input."
+  },
+  "preview": {
+    "video": "/ios/keycap-keyboard.mp4",
+    "poster": "/ios/keycap-keyboard.jpg",
+    "frame": "/ios/frame/iphone.png",
+    "width": 540,
+    "height": 1174,
+    "fps": 30,
+    "durationSeconds": 9.0,
+    "source": "Simulator recording (iPhone 17 Pro, iOS 26.5) of the SwiftAnimationsDemo app launched with -demo CSSKeyboard; cut to a seamless loop"
+  },
+  "install": {
+    "paste": [
+      "Copy CSSKeyboard.swift into your Xcode target.",
+      "Show CSSKeyboard() full screen; it fills the screen and sets its own background."
+    ],
+    "cli": {
+      "command": "npx tessera-ui add --swift keycap-keyboard",
+      "status": "coming"
+    }
+  },
+  "source": {
+    "repo": "SwiftAnimationsDemo",
+    "path": "App/Animations/CSSKeyboard.swift",
+    "license": "Owner's own code (license to confirm; recommended MIT like motion-lab)"
+  }
+}

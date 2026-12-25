@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en" class="dark bg-gray-950 font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-4xl bg-gray-950 p-6">
+    <section id="prompt-studio-1" class="grid overflow-hidden rounded-xl border border-gray-800 bg-gray-900 lg:grid-cols-[minmax(0,1fr)_15rem]" aria-label="Prompt studio: Refund triage">
+      <div class="min-w-0">
+        <header class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-800 px-4 py-2.5">
+          <div class="flex min-w-0 items-center gap-2">
+            <h2 class="truncate text-sm font-medium text-gray-100">Refund triage</h2>
+            <span class="js-badge rounded-md bg-gray-800 px-1.5 py-0.5 text-[11px] font-medium text-gray-400">v7 · Draft</span>
+          </div>
+          <div class="relative">
+            <button type="button" class="js-model flex items-center gap-1.5 rounded-md border border-gray-800 py-1 pr-1.5 pl-2 text-xs font-medium text-gray-300 transition-colors hover:bg-gray-800/60 focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:outline-none" aria-haspopup="listbox" aria-expanded="false">
+              <span class="size-1.5 rounded-full bg-violet-400"></span>
+              <span class="js-model-name">Claude Sonnet 4.5</span>
+              <svg class="size-3.5 text-gray-500" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </button>
+            <ul class="js-models absolute top-full left-0 z-20 sm:right-0 sm:left-auto mt-1 w-60 rounded-lg border border-gray-800 bg-gray-900 p-1 shadow-sm shadow-black/40" role="listbox" aria-label="Model" hidden></ul>
+          </div>
+        </header>
+
+        <div class="relative border-b border-gray-800 px-4 pt-3 pb-4">
+          <div class="flex items-center justify-between gap-3">
+            <p class="text-xs text-gray-400">System prompt · <span class="js-tokens tabular-nums">0</span> tokens</p>
+            <label class="flex cursor-pointer items-center gap-2 text-xs text-gray-400">
+              <span class="js-diff-label">Compare to live</span>
+              <button type="button" role="switch" aria-checked="false" class="js-diff group relative h-4 w-7 shrink-0 rounded-full bg-gray-700 transition-colors aria-checked:bg-violet-400 focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 focus-visible:outline-none">
+                <span class="absolute top-0.5 left-0.5 size-3 rounded-full bg-gray-900 transition-transform group-aria-checked:translate-x-3"></span>
+              </button>
+            </label>
+          </div>
+          <div class="js-tpl mt-2.5 text-[14px] leading-7 text-gray-200"></div>
+          <p class="js-nochange mt-1 text-xs text-gray-400" hidden>No changes from the live version.</p>
+          <div class="js-pop absolute z-20 w-60 rounded-lg border border-gray-800 bg-gray-900 p-2.5 shadow-sm shadow-black/40" hidden>
+            <label class="block font-mono text-[11px] text-gray-400" for="prompt-studio-1-var">customer</label>
+            <div class="mt-1.5 flex gap-1.5">
+              <input id="prompt-studio-1-var" class="js-pop-input min-w-0 flex-1 rounded-md border-gray-800 px-2 py-1 text-[13px] text-gray-100 focus:border-violet-400 focus:ring-violet-400" autocomplete="off" />
+              <button type="button" class="js-pop-done rounded-md bg-violet-400 px-2 text-xs font-medium text-white hover:bg-violet-300 focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 focus-visible:outline-none">Set</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="px-4 py-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <button type="button" class="js-run flex items-center gap-1.5 rounded-md bg-violet-400 px-2.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-violet-300 disabled:opacity-60 focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 focus-visible:outline-none">
+              <svg class="size-3" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.5 2.75v10.5L13 8z" /></svg>
+              <span class="js-run-label">Run test</span>
+              <span class="hidden font-mono text-[11px] opacity-70 sm:inline">⌘↵</span>
+            </button>
+            <p class="js-stats flex flex-wrap gap-x-3 gap-y-1 font-mono text-[11px] text-gray-400 tabular-nums" aria-live="polite">Sample: late delivery</p>
+          </div>
+          <div class="js-out mt-3 min-h-[7.5rem] rounded-lg border border-gray-800 bg-gray-800/60 px-3 py-2.5 text-[13px] leading-6 text-gray-300">
+            <p class="js-out-text text-gray-500">Run the template against the sample message to see a reply.</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="border-t border-gray-800 lg:border-t-0 lg:border-l" aria-label="Versions">
+        <p class="px-4 pt-3 pb-1 text-xs text-gray-400">Versions</p>
+        <ul class="js-versions divide-y divide-gray-800 pb-1"></ul>
+        <p class="js-live sr-only" aria-live="polite"></p>
+      </aside>
+    </section>
+
+    <script>
+      ;(function () {
+        var root = document.getElementById('prompt-studio-1')
+        var tpl = root.querySelector('.js-tpl'), pop = root.querySelector('.js-pop'), popInput = root.querySelector('.js-pop-input')
+        var diffBtn = root.querySelector('.js-diff'), runBtn = root.querySelector('.js-run'), modelBtn = root.querySelector('.js-model'), list = root.querySelector('.js-models')
+        var VARS = { store: 'Larkspur Outdoor', customer: 'Dana Whitfield', order_id: 'LK-20931', limit: '$400' }
+        var VERSIONS = [
+          { id: 'v7', who: 'You', when: 'Just now', note: 'Word limit, next step, hand-off', text: 'You triage refund requests for {{store}}. Read the message from {{customer}} about order {{order_id}}. Reply in under 90 words: confirm what happened, say whether the refund qualifies under the 30-day policy, and give one clear next step. If the order is over {{limit}}, hand off to a person instead of deciding.' },
+          { id: 'v6', who: 'Priya Raman', when: 'Dec 19', note: 'Policy check and escalation', text: 'You handle refund requests for {{store}}. Read the message from {{customer}} about order {{order_id}}. Reply in under 120 words, confirm what happened, and say whether the refund qualifies under the policy. If the order is over {{limit}}, escalate.' },
+          { id: 'v5', who: 'Jonah Lee', when: 'Dec 11', note: 'Name and order number', text: 'You handle refund requests for {{store}}. Reply politely to {{customer}} about order {{order_id}} and explain the refund policy.' },
+          { id: 'v4', who: 'Priya Raman', when: 'Nov 28', note: 'First draft', text: 'Answer refund questions for {{store}} customers. Be polite.' },
+        ]
+        var MODELS = [
+          { name: 'Claude Haiku 4.5', meta: 'Fastest · $1 / $5 per M', ttft: 190, rate: 12, price: [1, 5] },
+          { name: 'Claude Sonnet 4.5', meta: 'Balanced · $3 / $15 per M', ttft: 420, rate: 7, price: [3, 15] },
+          { name: 'Claude Opus 4.1', meta: 'Most capable · $15 / $75 per M', ttft: 880, rate: 4, price: [15, 75] },
+        ]
+        var model = MODELS[1], live = 'v6', diffOn = false, editing = null, running = false
+        var CHIP = 'js-chip mx-px inline-flex items-baseline gap-1 rounded-md bg-violet-500/10 px-1.5 leading-6 text-violet-200 ring-1 ring-violet-500/30 transition-colors ring-inset hover:bg-violet-500/20 focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:outline-none'
+
+        function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] }) }
+        function fill(text) { return text.replace(/\{\{(\w+)\}\}/g, function (m, k) { return VARS[k] }) }
+        function word(w) {
+          return esc(w).replace(/\{\{(\w+)\}\}/g, function (m, k) {
+            return '<button type="button" class="' + CHIP + '" data-var="' + k + '" aria-label="' + k + ': ' + esc(VARS[k]) + ', edit sample value"><span class="font-mono text-[11px] text-violet-400">' + k + '</span>' + esc(VARS[k]) + '</button>'
+          })
+        }
+        function diff(a, b) {
+          var A = a.split(' '), B = b.split(' '), n = A.length, m = B.length, T = [], i, j, out = []
+          for (i = n; i >= 0; i--) { T[i] = []; for (j = m; j >= 0; j--) T[i][j] = i === n || j === m ? 0 : A[i] === B[j] ? T[i + 1][j + 1] + 1 : Math.max(T[i + 1][j], T[i][j + 1]) }
+          for (i = 0, j = 0; i < n || j < m;) {
+            if (i < n && j < m && A[i] === B[j]) { out.push(['=', A[i]]); i++; j++ }
+            else if (i < n && (j === m || T[i + 1][j] >= T[i][j + 1])) out.push(['-', A[i++]])
+            else out.push(['+', B[j++]])
+          }
+          return out
+        }
+        function get(id) { return VERSIONS.filter(function (v) { return v.id === id })[0] }
+        function draw() {
+          var cur = VERSIONS[0].text, base = get(live).text, same = cur === base
+          tpl.innerHTML = (diffOn && !same ? diff(base, cur) : cur.split(' ').map(function (w) { return ['=', w] })).map(function (o) {
+            return o[0] === '-' ? '<del class="rounded-sm bg-red-500/10 text-red-400 line-through decoration-red-400/70">' + word(o[1]) + '</del>'
+              : o[0] === '+' ? '<ins class="rounded-sm bg-green-500/10 text-green-300 no-underline">' + word(o[1]) + '</ins>' : word(o[1])
+          }).join(' ')
+          root.querySelector('.js-nochange').hidden = !(diffOn && same)
+          root.querySelector('.js-diff-label').textContent = 'Compare to ' + live
+          root.querySelector('.js-tokens').textContent = Math.round(fill(cur).split(' ').length * 1.32)
+        }
+        function versions() {
+          var liveIdx = VERSIONS.indexOf(get(live))
+          root.querySelector('.js-versions').innerHTML = VERSIONS.map(function (v, i) {
+            var act = v.id === live
+              ? '<span class="flex items-center gap-1 rounded-md bg-green-500/10 px-1.5 py-0.5 text-[11px] font-medium text-green-400"><span class="size-1.5 rounded-full bg-green-400"></span>Live</span>'
+              : '<button type="button" data-ship="' + v.id + '" class="rounded-md border border-gray-800 px-2 py-0.5 text-[11px] font-medium text-gray-300 transition-colors hover:bg-gray-800/60 focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:outline-none">' + (i < liveIdx ? 'Ship' : 'Rollback') + '</button>'
+            return '<li class="flex items-start justify-between gap-2 px-4 py-2.5"><div class="min-w-0"><p class="flex items-center gap-1.5 text-[13px] text-gray-100"><span class="font-mono text-xs">' + v.id + '</span><span class="truncate">' + v.note + '</span></p>' +
+              '<p class="mt-0.5 text-xs text-gray-400">' + v.who + ' · ' + v.when + '</p></div>' + act + '</li>'
+          }).join('')
+          root.querySelector('.js-badge').textContent = 'v7 · ' + (live === 'v7' ? 'Live' : 'Draft')
+        }
+        function models() {
+          list.innerHTML = MODELS.map(function (m, i) {
+            return '<li role="option" tabindex="-1" data-i="' + i + '" aria-selected="' + (m === model) + '" class="flex cursor-pointer items-center justify-between gap-2 rounded-md px-2 py-1.5 outline-none hover:bg-gray-800/60 focus:bg-gray-800/60">' +
+              '<span><span class="block text-[13px] text-gray-100">' + m.name + '</span><span class="block text-[11px] text-gray-400">' + m.meta + '</span></span>' +
+              (m === model ? '<svg class="size-3.5 shrink-0 text-violet-400" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '') + '</li>'
+          }).join('')
+        }
+        function openModels(on) {
+          list.hidden = !on; modelBtn.setAttribute('aria-expanded', String(on))
+          if (on) list.querySelector('[aria-selected="true"]').focus()
+        }
+        // Scripted reply: streamed in small chunks at the chosen model's pace.
+        function run() {
+          if (running) return
+          running = true; runBtn.disabled = true; root.querySelector('.js-run-label').textContent = 'Running…'
+          var first = VARS.customer.split(' ')[0]
+          var reply = 'Hi ' + first + ', thanks for flagging order ' + VARS.order_id + '. It arrived 9 days late, so it qualifies for a full refund under our 30-day policy. I have started a refund of $86.40 to your original card, and you should see it within 3 to 5 business days. If anything arrived damaged, reply with a photo and we will sort it the same day. — ' + VARS.store + ' Support'
+          var chunks = reply.match(/\S+\s*/g), out = root.querySelector('.js-out-text'), k = 0, t0 = Date.now(), inTok = Math.round(fill(VERSIONS[0].text).split(' ').length * 1.32) + 164
+          out.className = 'js-out-text text-gray-200'
+          out.innerHTML = '<span class="inline-block h-3.5 w-1.5 translate-y-0.5 animate-pulse bg-violet-400"></span>'
+          function stats(done) {
+            var outTok = Math.round(k * 1.3), ms = Date.now() - t0
+            var cost = (inTok * model.price[0] + outTok * model.price[1]) / 1e6
+            root.querySelector('.js-stats').innerHTML = '<span>' + model.ttft + ' ms first token</span><span>' + (ms / 1000).toFixed(1) + ' s</span><span>' + inTok + ' in · ' + outTok + ' out</span>' + (done ? '<span>$' + cost.toFixed(4) + '</span>' : '')
+          }
+          setTimeout(function tick() {
+            k += 1 + Math.floor(Math.random() * 2)
+            out.textContent = chunks.slice(0, k).join('')
+            stats(false)
+            if (k < chunks.length) return setTimeout(tick, 1000 / model.rate / 2 + Math.random() * 40)
+            stats(true)
+            running = false; runBtn.disabled = false; root.querySelector('.js-run-label').textContent = 'Run again'
+          }, model.ttft)
+        }
+
+        tpl.addEventListener('click', function (e) {
+          var chip = e.target.closest('[data-var]')
+          if (!chip) return
+          editing = chip.getAttribute('data-var')
+          var r = chip.getBoundingClientRect(), host = tpl.parentNode
+          pop.hidden = false
+          var h = host.getBoundingClientRect()
+          pop.style.left = Math.max(8, Math.min(r.left - h.left, h.width - pop.offsetWidth - 8)) + 'px'
+          pop.style.top = r.bottom - h.top + 6 + 'px'
+          pop.querySelector('label').textContent = editing
+          popInput.value = VARS[editing]
+          popInput.focus(); popInput.select()
+        })
+        function commit() {
+          if (!editing) return
+          VARS[editing] = popInput.value.trim() || VARS[editing]
+          var key = editing
+          editing = null; pop.hidden = true; draw()
+          var chip = tpl.querySelector('[data-var="' + key + '"]')
+          if (chip) chip.focus()
+        }
+        root.querySelector('.js-pop-done').addEventListener('click', commit)
+        popInput.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') { e.preventDefault(); commit() }
+          if (e.key === 'Escape') { editing = null; pop.hidden = true }
+        })
+        diffBtn.addEventListener('click', function () { diffOn = !diffOn; diffBtn.setAttribute('aria-checked', String(diffOn)); draw() })
+        runBtn.addEventListener('click', run)
+        modelBtn.addEventListener('click', function () { openModels(list.hidden) })
+        list.addEventListener('click', function (e) {
+          var o = e.target.closest('[data-i]')
+          if (!o) return
+          model = MODELS[+o.getAttribute('data-i')]
+          root.querySelector('.js-model-name').textContent = model.name
+          models(); openModels(false); modelBtn.focus()
+        })
+        list.addEventListener('keydown', function (e) {
+          var opts = [].slice.call(list.children), i = opts.indexOf(document.activeElement)
+          if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); opts[(i + (e.key === 'ArrowDown' ? 1 : opts.length - 1)) % opts.length].focus() }
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); document.activeElement.click() }
+          if (e.key === 'Escape') { openModels(false); modelBtn.focus() }
+        })
+        root.querySelector('.js-versions').addEventListener('click', function (e) {
+          var b = e.target.closest('[data-ship]')
+          if (!b) return
+          var verb = b.textContent === 'Ship' ? 'shipped to production' : 'is live again (rollback)'
+          live = b.getAttribute('data-ship')
+          versions(); draw()
+          root.querySelector('.js-live').textContent = live + ' ' + verb
+          root.querySelector('.js-versions li:nth-child(' + (VERSIONS.indexOf(get(live)) + 1) + ')').animate([{ backgroundColor: 'rgba(34,197,94,.12)' }, { backgroundColor: 'transparent' }], { duration: 1200 })
+        })
+        document.addEventListener('click', function (e) {
+          if (!list.hidden && !e.target.closest('.js-model, .js-models')) openModels(false)
+          if (!pop.hidden && !e.target.closest('.js-pop, [data-var]')) { editing = null; pop.hidden = true }
+        })
+        root.addEventListener('keydown', function (e) { if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') { e.preventDefault(); run() } })
+
+        models(); versions(); draw()
+      })()
+    </script>
+  </body>
+</html>

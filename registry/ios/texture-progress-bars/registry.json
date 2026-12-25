@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "platform": "ios",
+  "name": "ios-texture-progress-bars",
+  "slug": "texture-progress-bars",
+  "title": "Texture progress bars",
+  "description": "Six progress bars filling on a loop, each with its own material (ember, ocean, hex, grass, smoke) plus a black liquid-drop loader. SwiftUI remake of a popular web/X animation post.",
+  "type": "component",
+  "category": "progress",
+  "tier": "pro",
+  "tags": [
+    "progress",
+    "canvas",
+    "loader",
+    "texture",
+    "metaball",
+    "remake"
+  ],
+  "useWhen": [
+    "Themed progress for games, uploads or onboarding where a plain bar is too dull.",
+    "Learning Canvas fills and alphaThreshold metaballs."
+  ],
+  "avoidWhen": [
+    "Precise progress reporting next to text: the textures are busy.",
+    "Several bars at once in a real app: each animates every frame."
+  ],
+  "accessibility": [
+    "The source has no accessibility labels and no Reduce Motion handling; add both before shipping.",
+    "Expose each bar's value (accessibilityValue) as a percentage.",
+    "Drop the moving textures when Reduce Motion is on."
+  ],
+  "related": [
+    "thinking-orb"
+  ],
+  "requirements": {
+    "minIOS": "17.0",
+    "minIOSSource": "type-checked with swiftc at this deployment target and built with xcodebuild in the demo app (target 17.0) on 2026-12-24; run on the iOS 26.5 Simulator, not on iOS 17",
+    "projectTarget": "17.0",
+    "xcode": "26",
+    "frameworks": [
+      "SwiftUI"
+    ],
+    "packages": [],
+    "assets": [],
+    "apis": [
+      "Canvas",
+      "TimelineView",
+      "alphaThreshold",
+      "blur"
+    ]
+  },
+  "files": [
+    {
+      "path": "swift/ProgressBars.swift",
+      "role": "component",
+      "language": "swift",
+      "lines": 207
+    },
+    {
+      "path": "swift/Reel.swift",
+      "role": "demo",
+      "language": "swift",
+      "lines": 107
+    }
+  ],
+  "integration": {
+    "kind": "drop-in",
+    "extract": [
+      "BarCard(kind:t:p:fade:)",
+      "the Kind styles"
+    ],
+    "note": "Needs Reel.swift (included) for Reel.slow and Reel.smoothstep. Feed BarCard your own progress p in 0...1."
+  },
+  "preview": {
+    "video": "/ios/texture-progress-bars.mp4",
+    "poster": "/ios/texture-progress-bars.jpg",
+    "frame": "/ios/frame/iphone.png",
+    "width": 540,
+    "height": 1174,
+    "fps": 30,
+    "durationSeconds": 6.6,
+    "source": "Simulator recording (iPhone 17 Pro, iOS 26.5) of the SwiftAnimationsDemo app launched with -demo ProgressBars; cut to a loop that ends with a 0.4 s crossfade"
+  },
+  "install": {
+    "paste": [
+      "Copy ProgressBars.swift and Reel.swift into your Xcode target.",
+      "Show ProgressBars() full screen; it fills the screen and sets its own background."
+    ],
+    "cli": {
+      "command": "npx tessera-ui add --swift texture-progress-bars",
+      "status": "coming"
+    }
+  },
+  "source": {
+    "repo": "SwiftAnimationsDemo",
+    "path": "App/Animations/ProgressBars.swift",
+    "license": "Owner's own code (license to confirm; recommended MIT like motion-lab)"
+  }
+}

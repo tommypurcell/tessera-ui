@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en" class="dark bg-gray-950 font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-2xl bg-gray-950 p-6">
+    <section id="shared-doc-agent-cursor-1" class="overflow-hidden rounded-xl border border-gray-800 bg-gray-900" aria-label="Shared document with an AI collaborator">
+      <header class="flex items-center justify-between gap-3 border-b border-gray-800 py-2 pr-2 pl-4">
+        <div class="flex min-w-0 items-center gap-3">
+          <div class="flex shrink-0 -space-x-1" role="list" aria-label="People in this document">
+            <span role="listitem" class="relative flex size-6 items-center justify-center rounded-full bg-sky-500/20 text-[10px] font-medium text-sky-300 ring-2 ring-gray-900" title="Priya Raman">PR</span>
+            <span role="listitem" class="relative flex size-6 items-center justify-center rounded-full bg-emerald-500/20 text-[10px] font-medium text-emerald-300 ring-2 ring-gray-900" title="Jonah Lee">JL</span>
+            <span role="listitem" class="relative flex size-6 items-center justify-center rounded-full bg-violet-400 text-gray-950 ring-2 ring-gray-900" title="Claude (AI)">
+              <span class="js-pulse absolute -inset-[3px] rounded-full ring-1 ring-violet-600/50 motion-safe:animate-pulse" hidden></span>
+              <svg class="size-3" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.5l1.4 3.6 3.6 1.4-3.6 1.4L8 11.5 6.6 7.9 3 6.5l3.6-1.4zM12.5 10.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z" /></svg>
+              <span class="sr-only">Claude</span>
+            </span>
+          </div>
+          <p class="js-activity flex min-w-0 items-center gap-1.5 text-[13px] text-gray-400" aria-live="polite">
+            <span class="js-dot size-1.5 shrink-0 rounded-full bg-gray-600"></span>
+            <span class="js-act-text truncate">Claude is reading</span>
+          </p>
+        </div>
+        <button type="button" class="js-stop flex shrink-0 items-center gap-1.5 rounded-md border border-gray-800 px-2 py-1 text-xs font-medium text-gray-300 transition-colors hover:bg-gray-800/60 focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 focus-visible:outline-none">
+          <svg class="js-ic-stop size-3" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" hidden><rect x="3" y="3" width="10" height="10" rx="2" /></svg>
+          <svg class="js-ic-play size-3" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.5 2.75v10.5L13 8z" /></svg>
+          <span class="js-stop-label">Start</span>
+        </button>
+      </header>
+
+      <div class="js-doc relative px-5 pt-7 pb-8 text-[15px] leading-7 text-gray-300 sm:px-10">
+        <h1 class="text-xl font-medium tracking-tight text-gray-100">Onboarding emails, v2</h1>
+        <p class="mt-1 text-[13px] text-gray-400"><span class="js-h1">Priya Raman</span> · Target Feb 16, 2027</p>
+        <p class="mt-5">New workspaces get four emails over their first 14 days. Each one should point to <span class="js-h2">a single next step</span>, and every link should land people exactly where the email promised.</p>
+        <p class="mt-4">Admins who invite a teammate in the first week <span class="js-t rounded-sm transition-colors duration-300">recieve</span> a short guide to roles and permissions.</p>
+        <p class="mt-4"><span class="js-t rounded-sm transition-colors duration-300">The third email is kind of long and tries to do a lot of different things at once, which probably confuses people.</span></p>
+        <p class="mt-4">Goal: lift 14-day activation from 31% to 38%<span class="js-t rounded-sm transition-colors duration-300">&#8203;</span></p>
+
+        <div class="js-agent pointer-events-none absolute top-0 left-0 z-10" aria-hidden="true" hidden>
+          <span class="block h-6 w-0.5 rounded-full bg-violet-400"></span>
+          <span class="absolute bottom-full left-0 mb-0.5 flex items-center gap-1 rounded-md rounded-bl-none bg-violet-400 py-px pr-1.5 pl-1 text-[11px] font-medium whitespace-nowrap text-white">
+            <svg class="size-2.5" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.5l1.4 3.6 3.6 1.4-3.6 1.4L8 11.5 6.6 7.9 3 6.5l3.6-1.4z" /></svg>Claude
+          </span>
+        </div>
+        <div class="js-human pointer-events-none absolute top-0 left-0 z-10 transition-[left,top] duration-700 ease-out motion-reduce:transition-none" aria-hidden="true">
+          <span class="block h-6 w-0.5 rounded-full bg-sky-400"></span>
+          <span class="js-human-flag absolute bottom-full left-0 mb-0.5 rounded-md rounded-bl-none bg-sky-400 px-1.5 py-px text-[11px] font-medium whitespace-nowrap text-white transition-opacity duration-300">Priya</span>
+          <span class="absolute -top-1 -left-[3px] size-2 rounded-full bg-sky-400"></span>
+        </div>
+      </div>
+
+      <footer class="js-review flex flex-wrap items-center justify-between gap-2 border-t border-gray-800 py-2 pr-2 pl-4" hidden>
+        <p class="flex items-center gap-2 text-[13px] text-gray-300"><span class="size-2 rounded-sm bg-violet-400/30"></span><span class="js-count">Claude made 3 edits</span></p>
+        <div class="flex items-center gap-1">
+          <button type="button" class="js-undo rounded-md px-2 py-1 text-xs font-medium text-gray-400 transition-colors hover:bg-gray-800 hover:text-gray-100 focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:outline-none">Undo all</button>
+          <button type="button" class="js-keep rounded-md bg-violet-400 px-2.5 py-1 text-xs font-medium text-white transition-colors hover:bg-violet-300 focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 focus-visible:outline-none">Keep edits</button>
+        </div>
+      </footer>
+    </section>
+
+    <script>
+      ;(function () {
+        var root = document.getElementById('shared-doc-agent-cursor-1')
+        var doc = root.querySelector('.js-doc'), agent = root.querySelector('.js-agent'), human = root.querySelector('.js-human')
+        var targets = [].slice.call(root.querySelectorAll('.js-t')), stopBtn = root.querySelector('.js-stop')
+        var TASKS = [
+          { label: 'Fixing a typo', to: 'receive' },
+          { label: 'Rewriting the third email note', to: 'The third email covers billing, roles and integrations at once, so split it into two sends on day 5 and day 8.' },
+          { label: 'Adding a measurement window', to: ', measured on workspaces created after March 1, 2027.' },
+        ]
+        var ORIGINAL = targets.map(function (t) { return t.textContent })
+        var SELECTED = 'bg-violet-400/30', EDITED = 'bg-violet-500/10'
+        var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches
+        var timers = [], task = 0, state = 'idle', started = false
+
+        function later(fn, ms) { timers.push(setTimeout(fn, ms)) }
+        function halt() { timers.forEach(clearTimeout); timers = [] }
+        // Put a caret at the start or end of an element, relative to the document box.
+        function caretAt(cur, el, end) {
+          var d = doc.getBoundingClientRect(), r = el.getClientRects(), box = end ? r[r.length - 1] : r[0]
+          cur.style.left = (end ? box.right : box.left) - d.left + 'px'
+          cur.style.top = box.top - d.top + (box.height - 24) / 2 + 'px'
+        }
+        function glide(on) { agent.style.transition = on && !reduced ? 'left 700ms cubic-bezier(.2,.7,.2,1), top 700ms cubic-bezier(.2,.7,.2,1)' : 'none' }
+        function activity(text, live) {
+          root.querySelector('.js-act-text').textContent = text
+          root.querySelector('.js-dot').className = 'js-dot size-1.5 shrink-0 rounded-full ' + (live ? 'bg-violet-400 motion-safe:animate-pulse' : 'bg-gray-600')
+          root.querySelector('.js-pulse').hidden = !live
+        }
+        function button(label) {
+          root.querySelector('.js-stop-label').textContent = label
+          root.querySelector('.js-ic-stop').toggleAttribute('hidden', label !== 'Stop')
+          root.querySelector('.js-ic-play').toggleAttribute('hidden', label === 'Stop')
+        }
+        function type(el, text, done) {
+          var k = 0
+          glide(false)
+          ;(function tick() {
+            if (state !== 'running') return
+            el.textContent = text.slice(0, ++k)
+            caretAt(agent, el, true)
+            if (k >= text.length) return later(done, 500)
+            var c = text.charAt(k - 1)
+            later(tick, c === ',' || c === '.' ? 220 : 28 + Math.random() * 55)
+          })()
+        }
+        function run(i) {
+          if (i >= TASKS.length) return finish()
+          task = i
+          var el = targets[i], t = TASKS[i], append = ORIGINAL[i] === '​'
+          activity('Claude · ' + t.label, true)
+          glide(true); agent.hidden = false
+          caretAt(agent, el, append)
+          later(function () {
+            if (append) return type(el, t.to, next)
+            el.classList.add(SELECTED)
+            glide(true); caretAt(agent, el, true)
+            later(function () { el.classList.remove(SELECTED); el.classList.add(EDITED); type(el, t.to, next) }, 650)
+          }, 900)
+          function next() { el.classList.add(EDITED); later(function () { run(i + 1) }, 500) }
+        }
+        function finish() {
+          state = 'done'
+          activity('Claude · Done, 3 edits', false)
+          button('Replay')
+          root.querySelector('.js-review').hidden = false
+          root.querySelector('.js-count').textContent = 'Claude made 3 edits'
+        }
+        function reset() {
+          halt()
+          targets.forEach(function (t, i) { t.textContent = ORIGINAL[i]; t.classList.remove(SELECTED, EDITED) })
+          root.querySelector('.js-review').hidden = true
+        }
+        function start(from) {
+          if (from === 0) reset()
+          state = 'running'; button('Stop'); run(from)
+        }
+        stopBtn.addEventListener('click', function () {
+          if (state === 'running') {
+            // Stopping throws away the half-done edit and keeps the finished ones.
+            halt(); state = 'stopped'
+            var el = targets[task]
+            el.textContent = ORIGINAL[task]; el.classList.remove(SELECTED, EDITED)
+            activity('Stopped · ' + task + (task === 1 ? ' edit' : ' edits') + ' kept', false)
+            button('Resume')
+          } else if (state === 'stopped') start(task)
+          else start(0)
+        })
+        root.querySelector('.js-keep').addEventListener('click', function () {
+          targets.forEach(function (t) { t.classList.remove(EDITED) })
+          root.querySelector('.js-review').hidden = true
+          activity('Edits kept', false); agent.hidden = true
+        })
+        root.querySelector('.js-undo').addEventListener('click', function () {
+          reset(); agent.hidden = true
+          activity('Edits undone', false)
+        })
+
+        // Priya reads along: her caret hops between two spots every few seconds.
+        var spots = [root.querySelector('.js-h2'), root.querySelector('.js-h1')], hop = 0
+        var flag = root.querySelector('.js-human-flag'), fade
+        // Her name shows when she moves, then folds down to a dot so it never sits on the text.
+        function hopTo(i) { caretAt(human, spots[i % 2], true); flag.style.opacity = '1'; clearTimeout(fade); fade = setTimeout(function () { flag.style.opacity = '0' }, 1800) }
+        hopTo(0)
+        if (!reduced) setInterval(function () { if (!document.hidden) hopTo(++hop) }, 4200)
+        // Re-measure when the web font lands or the width changes, so carets stay on their words.
+        function reposition() { caretAt(human, spots[hop % 2], true); if (!agent.hidden) caretAt(agent, targets[task], true) }
+        window.addEventListener('resize', reposition)
+        if (document.fonts) document.fonts.ready.then(reposition)
+
+        if (reduced) {
+          targets.forEach(function (t, i) { t.textContent = TASKS[i].to; t.classList.add(EDITED) })
+          task = 2; glide(false); agent.hidden = false; caretAt(agent, targets[2], true); finish()
+        } else if (window.IntersectionObserver) {
+          new IntersectionObserver(function (e) { if (e[e.length - 1].isIntersecting && !started) { started = true; later(function () { start(0) }, 1000) } }, { threshold: 0.4 }).observe(root)
+        } else start(0)
+      })()
+    </script>
+  </body>
+</html>

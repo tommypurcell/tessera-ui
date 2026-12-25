@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "name": "application-pricing-calculator",
+  "title": "Pricing Calculator",
+  "description": "A seat-count slider and monthly/yearly toggle that recompute three plan totals live, with a volume tier table, a Recommended tag that moves with the seat count, and yearly savings.",
+  "category": "application/forms-and-layout",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "billing",
+    "pricing",
+    "calculator",
+    "seats",
+    "slider"
+  ],
+  "useWhen": [
+    "Pricing is per seat with volume breaks and buyers want to see their real total before talking to sales.",
+    "You want to show which plan fits the team size and how much yearly billing saves.",
+    "The pricing page needs one interactive block rather than a static three-column table."
+  ],
+  "avoidWhen": [
+    "Prices are flat and do not depend on quantity; use `application-subscription-tier-toggle`.",
+    "You only need a monthly/yearly switch; use `application-billing-toggle`.",
+    "You need a numeric stepper for a small count rather than a 1–200 range; use `application-quantity-inputs`."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "Slider and tier table sit beside the period toggle from the sm breakpoint; on phones they stack, plan cards become a single column, and feature lists hide to keep the totals in view.",
+  "accessibility": [
+    "The seat slider is a native range input with a visible label and aria-valuetext (\"31 seats\"); the value bubble is an output element tied to it.",
+    "The billing period is a role=\"radiogroup\" with aria-checked on each option.",
+    "The savings line is a polite live region, and the Recommended plan is marked with text as well as a coloured border."
+  ],
+  "compatibleWith": [
+    "application-subscription-tier-toggle",
+    "application-billing-toggle",
+    "application-seat-manager"
+  ],
+  "integration": {
+    "note": "The example page has a demo loop for previews: with ?autoplay=1 the seat slider sweeps 8 to 120 and back with totals counting and the Recommended tag moving between plans. It pauses off screen and stops on the first press. Not part of the component."
+  },
+  "variants": [
+    {
+      "id": "pricing-calculator-1",
+      "title": "Pricing Calculator",
+      "description": "Light calculator at 31 seats billed yearly: Team is recommended at $6,200/yr and the footer reads \"You save $1,240/yr\".",
+      "source": {
+        "html": "../../../../public/examples/application/pricing-calculator/1.html",
+        "tsx": "tsx/PricingCalculatorVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "yearly",
+        "monthly",
+        "tier-1-9",
+        "tier-10-49",
+        "tier-50-plus"
+      ],
+      "accessibility": [
+        "Moving the slider updates the active tier column, every plan total (with a short count-up), the Recommended tag and the savings line together."
+      ]
+    },
+    {
+      "id": "pricing-calculator-1-dark",
+      "title": "Pricing Calculator (Dark)",
+      "description": "Pricing Calculator on a gray-950 page with gray-900 surfaces, gray-800 hairlines and a blue-500 accent.",
+      "source": {
+        "html": "../../../../public/examples/application/pricing-calculator/1-dark.html",
+        "tsx": "tsx/PricingCalculatorVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "yearly",
+        "monthly",
+        "tier-1-9",
+        "tier-10-49",
+        "tier-50-plus"
+      ],
+      "accessibility": [
+        "Text, status colours and the accent are retuned for the dark surface (gray-100/gray-400 text, green-400/red-400 status) to keep WCAG AA contrast."
+      ]
+    }
+  ]
+}

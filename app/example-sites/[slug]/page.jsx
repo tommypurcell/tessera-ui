@@ -1,11 +1,11 @@
 import { notFound } from 'next/navigation'
 
-import { AgentWorkspaceClosingCta } from '../../../registry/components/marketing/rebuilt-sections/tsx/AgentWorkspaceClosingCta'
-import { AgentWorkspaceHero } from '../../../registry/components/marketing/rebuilt-sections/tsx/AgentWorkspaceHero'
-import { AgentWorkspacePricing } from '../../../registry/components/marketing/rebuilt-sections/tsx/AgentWorkspacePricing'
-import { AgentWorkspaceTrustStrip } from '../../../registry/components/marketing/rebuilt-sections/tsx/AgentWorkspaceTrustStrip'
-import { AgentWorkspaceWorkflow } from '../../../registry/components/marketing/rebuilt-sections/tsx/AgentWorkspaceWorkflow'
-import { DocsSiteWorkspace } from '../../../registry/components/marketing/rebuilt-sections/tsx/DocsSiteWorkspace'
+import { SheetwiseClosingCta } from '../../../registry/components/marketing/rebuilt-sections/tsx/SheetwiseClosingCta'
+import { SheetwiseHero } from '../../../registry/components/marketing/rebuilt-sections/tsx/SheetwiseHero'
+import { SheetwisePricing } from '../../../registry/components/marketing/rebuilt-sections/tsx/SheetwisePricing'
+import { SheetwiseTrustStrip } from '../../../registry/components/marketing/rebuilt-sections/tsx/SheetwiseTrustStrip'
+import { SheetwiseWorkflow } from '../../../registry/components/marketing/rebuilt-sections/tsx/SheetwiseWorkflow'
+import { FinanceWorkspace } from '../../../registry/components/application/rebuilt-dashboard/tsx/FinanceWorkspace'
 import { OpsDashboardWorkspace } from '../../../registry/components/application/rebuilt-dashboard/tsx/OpsDashboardWorkspace'
 import { getExampleSite, getExampleSites } from '../../../src/data/example-sites'
 
@@ -26,15 +26,15 @@ export async function generateMetadata({ params }) {
   }
 }
 
-function AgentWorkspaceSite() {
+function SheetwiseSite() {
   return (
     <div className="site-example bg-white dark:bg-slate-950">
       <main id="main-content">
-        <AgentWorkspaceHero />
-        <AgentWorkspaceTrustStrip />
-        <AgentWorkspaceWorkflow />
-        <AgentWorkspacePricing />
-        <AgentWorkspaceClosingCta />
+        <SheetwiseHero />
+        <SheetwiseTrustStrip />
+        <SheetwiseWorkflow />
+        <SheetwisePricing />
+        <SheetwiseClosingCta />
       </main>
     </div>
   )
@@ -50,11 +50,11 @@ function OpsConsoleSite() {
   )
 }
 
-function DocsSite() {
+function LedgerlineSite() {
   return (
     <div className="site-example bg-white dark:bg-slate-950">
       <main id="main-content">
-        <DocsSiteWorkspace />
+        <FinanceWorkspace />
       </main>
     </div>
   )
@@ -68,16 +68,16 @@ export default async function ExampleSitePage({ params }) {
     notFound()
   }
 
-  if (slug === 'agent-workspace') {
-    return <AgentWorkspaceSite />
+  if (slug === 'sheetwise') {
+    return <SheetwiseSite />
   }
 
   if (slug === 'ops-console') {
     return <OpsConsoleSite />
   }
 
-  if (slug === 'docs-site') {
-    return <DocsSite />
+  if (slug === 'ledgerline') {
+    return <LedgerlineSite />
   }
 
   notFound()

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en" class="font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-xl bg-white p-6">
+    <article id="response-feedback-1" class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+      <p class="text-sm leading-6 text-gray-900">
+        Limits apply per API key: 120 requests a minute, refilled continuously. A burst above that returns
+        <code class="rounded bg-gray-100 px-1 py-0.5 font-mono text-[13px]">429</code> with a
+        <code class="rounded bg-gray-100 px-1 py-0.5 font-mono text-[13px]">Retry-After</code> header, so clients should back off instead of retrying at once.
+      </p>
+
+      <div class="mt-3 border-t border-gray-100 pt-2.5">
+        <div class="js-ask flex min-h-7 items-center gap-2">
+          <span class="text-xs text-gray-500">Was this helpful?</span>
+          <div class="flex items-center gap-0.5">
+            <button type="button" class="js-up flex size-7 items-center justify-center rounded-md text-gray-400 hover:bg-gray-100 hover:text-gray-700 aria-pressed:bg-blue-50 aria-pressed:text-blue-600 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none" aria-pressed="false" aria-label="Helpful"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linejoin="round" d="M7 10v10H4V10h3Zm0 0 4-7a2 2 0 0 1 2 2v4h5.5a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.3 20H7" /></svg></button>
+            <button type="button" class="js-down flex size-7 items-center justify-center rounded-md text-gray-400 hover:bg-gray-100 hover:text-gray-700 aria-pressed:bg-blue-50 aria-pressed:text-blue-600 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none" aria-pressed="false" aria-label="Not helpful"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linejoin="round" d="M17 14V4h3v10h-3Zm0 0-4 7a2 2 0 0 1-2-2v-4H5.5a2 2 0 0 1-2-2.3l1.2-7A2 2 0 0 1 6.7 4H17" /></svg></button>
+          </div>
+          <span class="js-helpful inline-flex items-center gap-1 text-xs text-gray-500" hidden>
+            <svg class="size-3.5 text-green-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 5 5 9-10" /></svg>
+            Marked helpful
+          </span>
+        </div>
+
+        <div class="js-reasons grid grid-rows-[0fr] transition-[grid-template-rows] duration-200 ease-out data-[open=true]:grid-rows-[1fr]" data-open="false" inert>
+          <div class="overflow-hidden">
+            <div class="flex flex-col gap-2.5 pt-2.5">
+              <p id="response-feedback-1-label" class="text-xs font-medium text-gray-700">What went wrong?</p>
+              <div class="flex flex-wrap gap-1.5" role="group" aria-labelledby="response-feedback-1-label">
+                <button type="button" class="js-reason inline-flex h-7 items-center rounded-md border border-gray-200 px-2.5 text-[13px] text-gray-700 aria-pressed:border-blue-200 aria-pressed:bg-blue-50 aria-pressed:text-blue-700 aria-[pressed=false]:hover:bg-gray-50 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none" aria-pressed="false">Inaccurate</button>
+                <button type="button" class="js-reason inline-flex h-7 items-center rounded-md border border-gray-200 px-2.5 text-[13px] text-gray-700 aria-pressed:border-blue-200 aria-pressed:bg-blue-50 aria-pressed:text-blue-700 aria-[pressed=false]:hover:bg-gray-50 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none" aria-pressed="false">Too long</button>
+                <button type="button" class="js-reason inline-flex h-7 items-center rounded-md border border-gray-200 px-2.5 text-[13px] text-gray-700 aria-pressed:border-blue-200 aria-pressed:bg-blue-50 aria-pressed:text-blue-700 aria-[pressed=false]:hover:bg-gray-50 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none" aria-pressed="false">Off topic</button>
+                <button type="button" class="js-reason inline-flex h-7 items-center rounded-md border border-gray-200 px-2.5 text-[13px] text-gray-700 aria-pressed:border-blue-200 aria-pressed:bg-blue-50 aria-pressed:text-blue-700 aria-[pressed=false]:hover:bg-gray-50 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none" aria-pressed="false">Unsafe</button>
+              </div>
+              <div class="flex gap-2">
+                <label for="response-feedback-1-note" class="sr-only">Add a note (optional)</label>
+                <input id="response-feedback-1-note" type="text" maxlength="140" placeholder="Add a note (optional)" class="js-note block h-8 min-w-0 flex-1 rounded-md border-gray-200 bg-white px-2.5 text-[13px] text-gray-900 placeholder:text-gray-400 focus:border-blue-500 focus:ring-1 focus:ring-blue-500" />
+                <button type="button" class="js-submit h-8 shrink-0 rounded-md bg-blue-600 px-3 text-[13px] font-medium text-white hover:bg-blue-700 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white focus-visible:outline-none disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-400" disabled>Submit</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="js-thanks flex min-h-7 items-center gap-1.5 text-xs text-gray-500" hidden>
+          <svg class="size-3.5 text-green-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 5 5 9-10" /></svg>
+          Thanks for the feedback ·
+          <button type="button" class="js-undo rounded font-medium text-blue-600 hover:underline focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none">Undo</button>
+        </p>
+        <p class="js-live sr-only" aria-live="polite"></p>
+      </div>
+    </article>
+
+    <script>
+      ;(function () {
+        var root = document.getElementById('response-feedback-1')
+        var up = root.querySelector('.js-up')
+        var down = root.querySelector('.js-down')
+        var ask = root.querySelector('.js-ask')
+        var helpful = root.querySelector('.js-helpful')
+        var reasons = root.querySelector('.js-reasons')
+        var note = root.querySelector('.js-note')
+        var submit = root.querySelector('.js-submit')
+        var thanks = root.querySelector('.js-thanks')
+        var live = root.querySelector('.js-live')
+
+        function openReasons(open) {
+          reasons.dataset.open = String(open)
+          if (open) reasons.removeAttribute('inert')
+          else reasons.setAttribute('inert', '')
+        }
+        function refresh() {
+          var picked = root.querySelectorAll('.js-reason[aria-pressed="true"]').length
+          submit.disabled = picked === 0 && note.value.trim() === ''
+        }
+
+        up.addEventListener('click', function () {
+          var on = up.getAttribute('aria-pressed') !== 'true'
+          up.setAttribute('aria-pressed', String(on))
+          down.setAttribute('aria-pressed', 'false')
+          helpful.hidden = !on
+          openReasons(false)
+          live.textContent = on ? 'Marked helpful' : ''
+        })
+        down.addEventListener('click', function () {
+          var on = down.getAttribute('aria-pressed') !== 'true'
+          down.setAttribute('aria-pressed', String(on))
+          up.setAttribute('aria-pressed', 'false')
+          helpful.hidden = true
+          openReasons(on)
+          if (on) setTimeout(function () { root.querySelector('.js-reason').focus() }, 200)
+        })
+        root.querySelectorAll('.js-reason').forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            chip.setAttribute('aria-pressed', String(chip.getAttribute('aria-pressed') !== 'true'))
+            refresh()
+          })
+        })
+        note.addEventListener('input', refresh)
+        note.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' && !submit.disabled) submit.click()
+        })
+        submit.addEventListener('click', function () {
+          openReasons(false)
+          ask.hidden = true
+          thanks.hidden = false
+          live.textContent = 'Thanks for the feedback'
+          root.querySelector('.js-undo').focus()
+        })
+        root.querySelector('.js-undo').addEventListener('click', function () {
+          thanks.hidden = true
+          ask.hidden = false
+          openReasons(true)
+          live.textContent = 'Feedback withdrawn'
+          down.focus()
+        })
+      })()
+    </script>
+  </body>
+</html>

@@ -32,7 +32,7 @@ export function ProgressRingClusterDark({ metrics, size = 96 }: ProgressRingClus
           <div key={metric.label} className="flex flex-col items-center gap-2">
             <div className="relative" style={{ width: size, height: size }}>
               <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="-rotate-90">
-                <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="#374151" strokeWidth={stroke} />
+                <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="#353536" strokeWidth={stroke} />
                 <circle
                   cx={size / 2}
                   cy={size / 2}

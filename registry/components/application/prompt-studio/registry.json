@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "name": "application-prompt-studio",
+  "title": "Prompt Studio",
+  "description": "One card for a prompt template: variables render as inline chips holding sample values you click to edit, a model picker, Run test streams a sample reply with first-token latency, total time, tokens and cost, and a versions list ships or rolls back with a diff against the live version.",
+  "category": "application/developer-tools",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "ai",
+    "prompt",
+    "llm",
+    "template",
+    "versions",
+    "evaluation",
+    "developer",
+    "diff"
+  ],
+  "useWhen": [
+    "Editing a production prompt where people test against sample values before shipping a new version.",
+    "You need ship and rollback history with a quick diff between the draft and what is live.",
+    "Comparing latency, tokens and cost across models for the same template."
+  ],
+  "avoidWhen": [
+    "You only need to choose a model; use `application-model-picker`.",
+    "The page is a chat for end users, not a template editor; use `application-ai-composer`.",
+    "You need to review a long code or config change line by line; use `application-split-pane-diff`."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "From 1024 px the versions list sits in a 240 px right column; below it moves under the editor. The header wraps the model picker under the title at 390 px, its menu opens left-aligned so it stays on screen, and the stats line wraps.",
+  "accessibility": [
+    "The diff toggle is a role=\"switch\" with aria-checked; the model menu is a listbox with aria-selected options, Arrow keys, Enter and Escape, and the trigger keeps aria-expanded in sync.",
+    "Each variable chip is a button labelled with its name and value; its editor is a labelled input that commits on Enter and cancels on Escape.",
+    "Run stats and Ship or Rollback results are announced through polite live regions; ⌘↵ or Ctrl+↵ runs the test from anywhere in the card."
+  ],
+  "compatibleWith": [
+    "application-model-picker",
+    "application-ai-composer",
+    "application-split-pane-diff"
+  ],
+  "integration": {
+    "note": "Runs are scripted: the reply is built from the sample values and streamed at each model’s pace (first-token delay and words per second); cost uses the listed per-million prices. Replace `reply` with your model call and feed the real usage numbers into the stats."
+  },
+  "variants": [
+    {
+      "id": "prompt-studio-1",
+      "title": "Refund triage prompt",
+      "description": "A refund triage system prompt at v7 (draft) against v6 live, with store, customer, order and limit variables, three Claude models, and four versions to ship or roll back.",
+      "source": {
+        "html": "../../../../public/examples/application/prompt-studio/1.html",
+        "tsx": "tsx/PromptStudioVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "draft",
+        "running",
+        "result",
+        "diff",
+        "variable-editing",
+        "model-menu",
+        "shipped",
+        "rolled-back"
+      ],
+      "accessibility": [
+        "Turn on Compare to v6 to see the draft as a word diff; after Ship it reads \"No changes from the live version\"."
+      ]
+    },
+    {
+      "id": "prompt-studio-1-dark",
+      "title": "Refund triage prompt (Dark)",
+      "description": "Refund triage prompt tuned for dark surfaces: gray-900 card on a gray-950 page, violet-400 accent, and diff and status tints re-balanced for contrast.",
+      "source": {
+        "html": "../../../../public/examples/application/prompt-studio/1-dark.html",
+        "tsx": "tsx/PromptStudioVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "draft",
+        "running",
+        "result",
+        "diff",
+        "variable-editing",
+        "model-menu",
+        "shipped",
+        "rolled-back"
+      ],
+      "accessibility": [
+        "Text, hairlines, diff tints and the violet accent are re-tuned for WCAG AA contrast on the dark surface rather than inverted."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "platform": "ios",
+  "name": "ios-tilted-snap-carousel",
+  "slug": "tilted-snap-carousel",
+  "title": "Tilted snap carousel",
+  "description": "A centre-snapping carousel on a light page where side cards tilt in 3D, shrink and dim, auto-advancing in a two-flick rhythm. SwiftUI remake of a popular web/X animation post.",
+  "type": "component",
+  "category": "carousels",
+  "tier": "pro",
+  "tags": [
+    "carousel",
+    "3d",
+    "snap",
+    "rotation3DEffect",
+    "photos",
+    "remake"
+  ],
+  "useWhen": [
+    "A featured-content carousel that should feel more dimensional than a plain pager.",
+    "Learning scrollPosition(id:) plus per-card rotation3DEffect from visualEffect."
+  ],
+  "avoidWhen": [
+    "Dense content on cards: side cards are tilted and dimmed.",
+    "The autoplay Task must be removed for real use."
+  ],
+  "accessibility": [
+    "The source has no accessibility labels and no Reduce Motion handling; add both before shipping.",
+    "Label each card and pause autoplay under VoiceOver.",
+    "Keep cards flat and stop autoplay when Reduce Motion is on."
+  ],
+  "related": [
+    "auto-snap-carousel",
+    "focus-snap-cards",
+    "parallax-carousel"
+  ],
+  "requirements": {
+    "minIOS": "17.0",
+    "minIOSSource": "type-checked with swiftc at this deployment target and built with xcodebuild in the demo app (target 17.0) on 2026-12-24; run on the iOS 26.5 Simulator, not on iOS 17",
+    "projectTarget": "17.0",
+    "xcode": "26",
+    "frameworks": [
+      "SwiftUI"
+    ],
+    "packages": [],
+    "assets": [
+      "Image set \"photo_autumn\"",
+      "Image set \"photo_bridge\"",
+      "Image set \"photo_city\"",
+      "Image set \"photo_fog\"",
+      "Image set \"photo_forest\"",
+      "Image set \"photo_lighthouse\"",
+      "Image set \"photo_moss\"",
+      "Image set \"photo_mountain\"",
+      "Image set \"photo_ocean\"",
+      "Image set \"photo_strawberry\""
+    ],
+    "apis": [
+      "scrollPosition(id:)",
+      "scrollTargetBehavior",
+      "visualEffect",
+      "rotation3DEffect"
+    ]
+  },
+  "files": [
+    {
+      "path": "swift/SnapCarousel.swift",
+      "role": "component",
+      "language": "swift",
+      "lines": 129
+    },
+    {
+      "path": "swift/Reel.swift",
+      "role": "demo",
+      "language": "swift",
+      "lines": 107
+    }
+  ],
+  "integration": {
+    "kind": "drop-in",
+    "extract": [
+      "the carousel ScrollView"
+    ],
+    "note": "Needs Reel.swift (included) for the flick rhythm and FingerDot (hidden in the recording), and 10 photo image sets (not included)."
+  },
+  "preview": {
+    "video": "/ios/tilted-snap-carousel.mp4",
+    "poster": "/ios/tilted-snap-carousel.jpg",
+    "frame": "/ios/frame/iphone.png",
+    "width": 540,
+    "height": 1174,
+    "fps": 30,
+    "durationSeconds": 9.47,
+    "source": "Simulator recording (iPhone 17 Pro, iOS 26.5) of the SwiftAnimationsDemo app launched with -demo SnapCarousel -reel 1 (it scrolls itself), scripted finger dot hidden; cut to a seamless loop"
+  },
+  "install": {
+    "paste": [
+      "Copy SnapCarousel.swift and Reel.swift into your Xcode target.",
+      "Add image sets named photo_autumn, photo_bridge, photo_city, photo_fog, photo_forest, photo_lighthouse, photo_moss, photo_mountain, photo_ocean, photo_strawberry to your asset catalog (not included; use your own images).",
+      "Show SnapCarousel() full screen; it fills the screen and sets its own background."
+    ],
+    "cli": {
+      "command": "npx tessera-ui add --swift tilted-snap-carousel",
+      "status": "coming"
+    }
+  },
+  "source": {
+    "repo": "SwiftAnimationsDemo",
+    "path": "App/Animations/SnapCarousel.swift",
+    "license": "Owner's own code (license to confirm; recommended MIT like motion-lab)"
+  }
+}

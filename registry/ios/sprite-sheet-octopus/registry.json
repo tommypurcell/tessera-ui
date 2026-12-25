@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "platform": "ios",
+  "name": "ios-sprite-sheet-octopus",
+  "slug": "sprite-sheet-octopus",
+  "title": "Sprite sheet octopus",
+  "description": "A mascot drawn as a 19 × 19 sprite sheet of head turns; it watches your finger and blends the four closest poses. A debug view shows the sheet sliding behind the frame.",
+  "type": "animation",
+  "category": "creative",
+  "tier": "pro",
+  "tags": [
+    "sprite-sheet",
+    "mascot",
+    "ImageRenderer",
+    "drag",
+    "creative-coding"
+  ],
+  "useWhen": [
+    "A mascot or avatar that looks at the user's finger or the focused field.",
+    "You have pre-rendered poses (or can draw them in SwiftUI) and want them blended smoothly, CSS sprite style."
+  ],
+  "avoidWhen": [
+    "Memory-tight screens: two 5700 × 5700 px sheets are rendered at launch.",
+    "Free 3D rotation: poses only cover a grid of left/right and up/down turns."
+  ],
+  "accessibility": [
+    "Decorative: hide the sprite from VoiceOver with accessibilityHidden(true).",
+    "Stop the blinking and the eye easing when accessibilityReduceMotion is on."
+  ],
+  "related": [
+    "lizard-follow",
+    "thinking-orb"
+  ],
+  "requirements": {
+    "minIOS": "17.0",
+    "minIOSSource": "compiled with xcodebuild at this deployment target (2026-12-24); not run on that OS",
+    "projectTarget": "26.0",
+    "xcode": "26",
+    "frameworks": [
+      "SwiftUI"
+    ],
+    "packages": [],
+    "assets": [],
+    "apis": [
+      "ImageRenderer",
+      "Image(uiImage:)",
+      "DragGesture",
+      "@Observable",
+      "ContinuousClock"
+    ]
+  },
+  "files": [
+    {
+      "path": "swift/SpriteSheetOctopusApp.swift",
+      "role": "app",
+      "language": "swift",
+      "lines": 366
+    },
+    {
+      "path": "swift/ReelKit.swift",
+      "role": "app",
+      "language": "swift",
+      "lines": 101
+    },
+    {
+      "path": "swift/OctopusScreen.swift",
+      "role": "demo",
+      "language": "swift",
+      "lines": 97
+    }
+  ],
+  "integration": {
+    "kind": "demo-app",
+    "extract": [
+      "makeSheet + SheetGrid + Octo (the sheet)",
+      "Sprite + BlendedSprite",
+      "Show.smooth (eye easing)",
+      "LiveView (-live: drag to look)"
+    ],
+    "note": "SpriteSheetOctopusApp.swift holds the mascot, the sheets, the blending, the reel script and the phone-frame X-post layout; launch with -live for the drag-to-look screen. ReelKit.swift has hex(). OctopusScreen.swift (added by Tessera) is the app screen edge to edge with its own 10 s scripted look-around."
+  },
+  "preview": {
+    "video": "/ios/sprite-sheet-octopus.mp4",
+    "poster": "/ios/sprite-sheet-octopus.jpg",
+    "frame": "/ios/frame/iphone.png",
+    "width": 540,
+    "height": 1174,
+    "fps": 30,
+    "durationSeconds": 10.0,
+    "source": "Simulator recording (iPhone 17 Pro, iOS 26.5) of OctopusScreen.swift (added for the library) built with the files above; trimmed to a seamless loop"
+  },
+  "install": {
+    "paste": [
+      "Copy SpriteSheetOctopusApp.swift, ReelKit.swift and OctopusScreen.swift into your Xcode target.",
+      "Delete the @main App struct if your project already has one, and show OctopusScreen() (or LiveView() for touch).",
+      "Swap Octo for your own pose view to make a sheet of your mascot."
+    ],
+    "cli": {
+      "command": "npx tessera-ui add --swift sprite-sheet-octopus",
+      "status": "coming"
+    }
+  },
+  "source": {
+    "repo": "motion-lab",
+    "path": "SwiftUI/SpriteSheetOctopus",
+    "license": "MIT",
+    "post": "https://x.com/purcelldev/status/2124055469513953761"
+  }
+}

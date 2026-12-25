@@ -4,6 +4,10 @@ import { Search } from 'lucide-react'
 import { useState } from 'react'
 
 import ComponentCard from './ComponentCard'
+import CountTabs from './CountTabs'
+
+// The first cards render the live example; the rest use screenshots.
+const LIVE_CARDS = 9
 
 // Card grid with a search box that filters by name, description and tags.
 export default function ComponentGrid({ components, tabs }) {
@@ -21,38 +25,32 @@ export default function ComponentGrid({ components, tabs }) {
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-3">
-      {tabs && (
-        <div role="tablist" aria-label="Collections" className="inline-flex flex-wrap gap-1 rounded-xl border border-gray-200 bg-gray-100 p-1">
-          {[{ id: 'all', label: 'All', count: components.length }, ...tabs].map(({ id, label, count }) => (
-            <button
-              key={id}
-              type="button"
-              role="tab"
-              aria-selected={activeTab === id}
-              onClick={() => setActiveTab(id)}
-              className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${activeTab === id ? 'bg-white text-gray-950 shadow-sm' : 'text-gray-500 hover:text-gray-950'}`}
-            >
-              {label} <span className="ml-1 text-gray-400">{count}</span>
-            </button>
-          ))}
-        </div>
-      )}
-      <label className="relative block w-full max-w-xs">
-        <span className="sr-only">Search components</span>
-        <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-gray-400" />
-        <input
-          type="search"
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder={`Search ${components.length} components`}
-          className="w-full rounded-xl border border-gray-200 bg-white py-2 pr-3 pl-9 text-sm placeholder:text-gray-400 focus:border-gray-400 focus:ring-0"
-        />
-      </label>
+        {tabs && (
+          <div className="max-w-full min-w-0">
+            <CountTabs
+              label="Collections"
+              tabs={[{ id: 'all', label: 'All', count: components.length }, ...tabs]}
+              active={activeTab}
+              onChange={setActiveTab}
+            />
+          </div>
+        )}
+        <label className="relative block w-full sm:max-w-xs">
+          <span className="sr-only">Search components</span>
+          <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-[#a1a1aa] dark:text-[#7a7a7f]" />
+          <input
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder={`Search ${components.length} components`}
+            className="h-[38px] w-full rounded-xl border border-[#e4e4e7] bg-white pr-3 pl-9 text-[13px] text-[#18181b] placeholder:text-[#a1a1aa] focus:border-[#a1a1aa] focus:ring-0 dark:!border-[#2a2a2d] dark:!bg-[#151516] dark:text-[#ededed] dark:placeholder:text-[#7a7a7f] dark:focus:!border-[#4a4a4e]"
+          />
+        </label>
       </div>
       {visible.length > 0 ? (
-        <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {visible.map((component) => (
-            <ComponentCard key={`${component.category}/${component.slug}`} component={component} />
+        <ul className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {visible.map((component, index) => (
+            <ComponentCard key={`${component.category}/${component.slug}`} component={component} live={index < LIVE_CARDS} />
           ))}
         </ul>
       ) : (

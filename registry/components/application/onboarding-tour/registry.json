@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "name": "application-onboarding-tour",
+  "title": "Onboarding Tour",
+  "description": "Product tour overlay with an SVG-mask spotlight that glides between targets in a mocked app frame, a step callout with Back, Next and Skip, a completion checklist, and a Finish setup launcher pill that reopens it.",
+  "category": "application/overlays",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "application",
+    "onboarding-tour",
+    "onboarding",
+    "tour",
+    "spotlight",
+    "coachmark",
+    "walkthrough",
+    "setup"
+  ],
+  "useWhen": [
+    "First-run users need a short guided walk through 3 to 6 specific areas of a real app screen.",
+    "Each step should point at an exact element while the rest of the UI stays visible but dimmed.",
+    "People may skip and come back later, so a persistent launcher shows how much setup is left."
+  ],
+  "avoidWhen": [
+    "Setup is a list of tasks people complete on their own; use `onboarding-checklist` without an overlay.",
+    "You need to explain one control in place; a `hover-card` or `tooltip` hint is less intrusive.",
+    "The flow collects input across steps; use `stepper-wizard` instead of a tour."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The mocked app frame keeps a fixed aspect and hides the sidebar labels on small widths; the callout re-anchors below or above its target and clamps inside the frame, so it never leaves a 390px viewport.",
+  "accessibility": [
+    "The callout is a role=\"dialog\" with aria-labelledby pointing at the step title and an aria-live step counter (\"Step 2 of 5\").",
+    "Back, Next and Skip are real buttons; Escape skips the tour and arrow keys move between steps.",
+    "The launcher pill is a button with aria-expanded reflecting whether the tour is open."
+  ],
+  "compatibleWith": [
+    "application-onboarding-checklist",
+    "application-sidebar-layout-shell",
+    "application-step-indicator-dots"
+  ],
+  "variants": [
+    {
+      "id": "onboarding-tour-1",
+      "title": "Spotlight tour in app frame",
+      "description": "Five-step tour over a neutral app mock with a moving spotlight cut-out, step callout, completion checklist and a Finish setup launcher.",
+      "source": {
+        "html": "../../../../public/examples/application/onboarding-tour/1.html",
+        "tsx": "tsx/OnboardingTourVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "step",
+        "complete",
+        "collapsed"
+      ],
+      "accessibility": [
+        "Next, Back, Skip and the launcher update the spotlight, callout text, step counter and aria-expanded from one step index."
+      ]
+    },
+    {
+      "id": "onboarding-tour-1-dark",
+      "title": "Spotlight tour in app frame (Dark)",
+      "description": "Onboarding Tour tuned for dark surfaces: gray-950 page, gray-900 cards, blue-500 accent.",
+      "source": {
+        "html": "../../../../public/examples/application/onboarding-tour/1-dark.html",
+        "tsx": "tsx/OnboardingTourVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "step",
+        "complete",
+        "collapsed"
+      ],
+      "accessibility": [
+        "Text, borders and the blue-500 accent are re-tuned for WCAG AA contrast on gray-900 surfaces, not a color inversion."
+      ]
+    }
+  ]
+}

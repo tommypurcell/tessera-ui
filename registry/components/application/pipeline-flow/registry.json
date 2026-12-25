@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "name": "application-pipeline-flow",
+  "title": "Pipeline Flow",
+  "description": "A live data pipeline: three sources feed a transform that fans out to a warehouse and alerts over curved SVG wires, packets travel the wires, node counters tick on arrival, and the warehouse wire can be switched to backpressure.",
+  "category": "application/data-display",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "data",
+    "pipeline",
+    "etl",
+    "flow",
+    "live",
+    "svg",
+    "animation"
+  ],
+  "useWhen": [
+    "Showing that a data or event pipeline is alive right now, with throughput visible at a glance.",
+    "Explaining where events come from and where they land in an onboarding or status page.",
+    "Surfacing a slow sink (backpressure, lag, buffering) in context instead of as a bare number."
+  ],
+  "avoidWhen": [
+    "You need one node's config and health, not the whole graph; use `application-pipeline-flow-node`.",
+    "Flow volumes between stages are the point; use `application-sankey-flow-diagram` so widths encode amounts.",
+    "You need the individual events that went through; use `application-event-log-table`."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "Three columns at every width. Below 640 px node icons and units hide, names drop to 12 px, the transform narrows to 76 px and the column gaps tighten, so the graph fits a 390 px phone without scrolling.",
+  "accessibility": [
+    "Stages are a list with their names and counts as text; the wires and packets are decorative and hidden from assistive tech.",
+    "Backpressure is a real switch (role=\"switch\", aria-checked) labelled by its visible text; the lag readout in the footer is a polite live region.",
+    "Packets only move while the pipeline is on screen and the tab is visible; under Reduce Motion they freeze part-way along each wire."
+  ],
+  "compatibleWith": [
+    "application-pipeline-flow-node",
+    "application-event-log-table",
+    "application-provider-status-board"
+  ],
+  "integration": {
+    "note": "Packets run continuously while visible; ?autoplay=1 additionally demos the backpressure switch on a loop. In your app drive the counters and the switch from real throughput and consumer lag; the packet animation is cosmetic."
+  },
+  "variants": [
+    {
+      "id": "pipeline-flow-1",
+      "title": "Billing events pipeline",
+      "description": "Stripe events, Postgres and App feed a dbt Transform that loads a Warehouse and posts Alerts to Slack; the Backpressure switch turns the Warehouse wire amber, slows its packets and starts buffering.",
+      "source": {
+        "html": "../../../../public/examples/application/pipeline-flow/1.html",
+        "tsx": "tsx/PipelineFlowVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "flowing",
+        "backpressure",
+        "buffering"
+      ],
+      "accessibility": [
+        "With ?autoplay=1 backpressure switches on and off on a 14 s loop until someone presses on the card."
+      ]
+    },
+    {
+      "id": "pipeline-flow-1-dark",
+      "title": "Billing events pipeline (Dark)",
+      "description": "Billing events pipeline tuned for dark surfaces: gray-900 card on a gray-950 page, blue-500 accent and status tints re-balanced for contrast.",
+      "source": {
+        "html": "../../../../public/examples/application/pipeline-flow/1-dark.html",
+        "tsx": "tsx/PipelineFlowVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "flowing",
+        "backpressure",
+        "buffering"
+      ],
+      "accessibility": [
+        "Text, hairlines, spans and status tints are re-tuned for WCAG AA contrast on the dark surface rather than inverted."
+      ]
+    }
+  ]
+}

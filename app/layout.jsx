@@ -2,7 +2,6 @@ import './globals.css'
 
 import { Analytics } from '@vercel/analytics/next'
 import { Geist, Inter } from 'next/font/google'
-import { getSearchItems } from '../src/lib/content'
 import { SITE_DESCRIPTION, SITE_TITLE } from '../src/constants/seo'
 import { siteUrl } from '../src/lib/site'
 import SiteFooter from './ui/SiteFooter'
@@ -31,8 +30,6 @@ export const metadata = {
 }
 
 export default function RootLayout({ children }) {
-  const searchItems = getSearchItems()
-
   return (
     <html lang="en" className={`scroll-smooth scroll-pt-16 ${inter.variable} ${geist.variable}`} suppressHydrationWarning>
       <head>
@@ -46,7 +43,7 @@ export default function RootLayout({ children }) {
         <a href="#main-content" className="sr-only fixed top-4 left-1/2 z-60 -translate-x-1/2 rounded-md bg-white px-4 py-2 text-sm font-medium text-gray-900 shadow-lg focus:not-sr-only">
           Skip to content
         </a>
-        <SiteHeader searchItems={searchItems} />
+        <SiteHeader />
         <div className="flex flex-1 flex-col [&>*]:w-full">{children}</div>
         <SiteFooter />
         <Analytics />

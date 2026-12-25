@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "platform": "ios",
+  "name": "ios-liquid-tab-bar",
+  "slug": "liquid-tab-bar",
+  "title": "Liquid tab bar",
+  "description": "Tab bar with a colored bead floating on its top edge; the edge dips under it like water, and the bead stretches as it travels.",
+  "type": "component",
+  "category": "navigation",
+  "tier": "pro",
+  "tags": [
+    "tab-bar",
+    "navigation",
+    "animatable",
+    "shape",
+    "spring"
+  ],
+  "useWhen": [
+    "A custom bottom tab bar with 3 to 5 tabs where the selection should feel playful.",
+    "You want one Animatable view: position and stretch animate together with a single spring, and the bar shape is a custom Shape."
+  ],
+  "avoidWhen": [
+    "Apps that should look native: on iOS 26 the system TabView already has Liquid Glass.",
+    "More than 5 tabs or tabs that change at runtime: slot math assumes a fixed count."
+  ],
+  "accessibility": [
+    "The source has no accessibility labels and no Reduce Motion handling; add both before shipping.",
+    "Make each tab a Button with a label and the selected trait; the bead drag needs an accessibility alternative (taps already work).",
+    "Shorten or skip the spring when Reduce Motion is on."
+  ],
+  "related": [
+    "application-tabs",
+    "application-navbars"
+  ],
+  "requirements": {
+    "minIOS": "17.0",
+    "minIOSSource": "compiled with xcodebuild at this deployment target (2026-12-24); not run on that OS",
+    "projectTarget": "17.0",
+    "xcode": "26",
+    "frameworks": [
+      "SwiftUI"
+    ],
+    "packages": [],
+    "assets": [],
+    "apis": [
+      "Animatable",
+      "Shape",
+      "DragGesture"
+    ]
+  },
+  "files": [
+    {
+      "path": "swift/LiquidTabBarApp.swift",
+      "role": "app",
+      "language": "swift",
+      "lines": 381
+    }
+  ],
+  "integration": {
+    "kind": "demo-app",
+    "extract": [
+      "LiquidTabBar",
+      "NotchedBar",
+      "Tab + color(at:)"
+    ],
+    "note": "One file. Launch with -demo to replay the recording; without it you drive it with taps and drags."
+  },
+  "preview": {
+    "video": "/ios/liquid-tab-bar.mp4",
+    "poster": "/ios/liquid-tab-bar.jpg",
+    "frame": "/ios/frame/iphone.png",
+    "width": 540,
+    "height": 1174,
+    "fps": 30,
+    "durationSeconds": 7.3,
+    "source": "Simulator recording (iPhone 17 Pro, iOS 26.5) of the same app with the scripted finger dot hidden; trimmed to a seamless loop"
+  },
+  "install": {
+    "paste": [
+      "Copy LiquidTabBarApp.swift into your Xcode target.",
+      "Delete the @main App struct from the pasted file if your project already has one.",
+      "Use LiquidTabBar in your view; delete the demo-only helpers named in the integration note."
+    ],
+    "cli": {
+      "command": "npx tessera-ui add --swift liquid-tab-bar",
+      "status": "coming"
+    }
+  },
+  "source": {
+    "repo": "motion-lab",
+    "path": "SwiftUI/LiquidTabBar",
+    "license": "MIT",
+    "post": "https://x.com/purcelldev/status/2121509813670777080"
+  }
+}

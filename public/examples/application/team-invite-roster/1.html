@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en" class="font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-4xl bg-white p-6 text-gray-900">
+    <section id="roster" class="rounded-xl border border-gray-200 bg-white">
+      <div class="p-4 sm:p-5">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h2 class="text-[15px] font-medium text-gray-900">Team members</h2>
+            <p class="mt-0.5 text-[13px] text-gray-500">Invite teammates to Northwind and manage what they can access.</p>
+          </div>
+          <div class="flex items-center gap-2 pt-1">
+            <div class="h-1 w-20 overflow-hidden rounded-full bg-gray-100">
+              <div class="js-seat-bar h-full rounded-full bg-blue-600 transition-all duration-300" style="width: 60%"></div>
+            </div>
+            <span class="js-seats text-xs text-gray-500 tabular-nums">6 of 10 seats</span>
+          </div>
+        </div>
+
+        <div class="mt-4 flex flex-col gap-2 sm:flex-row sm:items-start">
+          <div class="js-chipbox flex min-h-9 flex-1 cursor-text flex-wrap items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-2 py-1.5 focus-within:border-blue-500 focus-within:ring-1 focus-within:ring-blue-500">
+            <input type="text" aria-label="Email addresses to invite" aria-describedby="invite-hint" placeholder="Add emails, separated by commas" class="js-draft h-6 min-w-40 flex-1 border-0 bg-transparent p-0 px-1 text-[13px] text-gray-900 placeholder:text-gray-400 focus:ring-0" />
+          </div>
+          <div class="flex gap-2">
+            <select aria-label="Role for new invites" class="js-invite-role h-9 flex-1 rounded-lg border-gray-200 bg-white py-0 pr-8 pl-3 text-[13px] text-gray-700 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 sm:flex-none">
+              <option>Viewer</option>
+              <option selected>Editor</option>
+              <option>Admin</option>
+            </select>
+            <button type="button" class="js-send inline-flex h-9 shrink-0 items-center rounded-lg bg-blue-600 px-3.5 text-[13px] font-medium text-white hover:bg-blue-700 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50">Send invite</button>
+          </div>
+        </div>
+        <p id="invite-hint" class="js-hint mt-2 text-xs text-gray-500">Separate with commas or press Enter.</p>
+      </div>
+
+      <div class="flex items-center justify-between gap-3 border-t border-gray-100 px-4 py-3 sm:px-5">
+        <label class="relative block w-full max-w-64">
+          <span class="sr-only">Search members</span>
+          <svg class="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-gray-400" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="9" r="6" /><path d="m14 14 4 4" stroke-linecap="round" /></svg>
+          <input type="search" placeholder="Search by name or email" class="js-search h-8 w-full rounded-lg border-gray-200 bg-white py-0 pr-2 pl-8 text-[13px] text-gray-900 placeholder:text-gray-400 focus:border-blue-500 focus:ring-1 focus:ring-blue-500" />
+        </label>
+        <span class="js-count shrink-0 text-xs text-gray-500 tabular-nums">6 members</span>
+      </div>
+
+      <div aria-hidden="true" class="hidden grid-cols-[minmax(0,1fr)_9rem_6.5rem_6.5rem_2rem] gap-x-3 border-t border-gray-100 bg-gray-50 px-5 py-2 text-xs font-medium text-gray-500 sm:grid">
+        <span>Member</span><span>Role</span><span>Status</span><span>Last active</span><span></span>
+      </div>
+      <ul class="js-list divide-y divide-gray-100 border-t border-gray-100"></ul>
+      <p class="js-empty border-t border-gray-100 px-5 py-10 text-center text-[13px] text-gray-500" hidden>No members match your search.</p>
+      <p class="js-live sr-only" role="status" aria-live="polite"></p>
+
+      <template class="js-row-tpl">
+        <li class="js-row group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 transition-colors duration-700 data-[fresh]:bg-blue-50 sm:grid-cols-[minmax(0,1fr)_9rem_6.5rem_6.5rem_2rem] sm:gap-y-0 sm:px-5">
+          <div class="flex min-w-0 items-center gap-3">
+            <span class="js-avatar flex size-8 shrink-0 items-center justify-center rounded-full bg-gray-100 text-xs font-medium text-gray-600 group-data-[status=Invited]:border group-data-[status=Invited]:border-dashed group-data-[status=Invited]:border-gray-300 group-data-[status=Invited]:bg-transparent group-data-[status=Deactivated]:text-gray-400"></span>
+            <div class="min-w-0">
+              <p class="js-name truncate text-[13px] font-medium text-gray-900"></p>
+              <p class="js-email truncate text-xs text-gray-500"></p>
+            </div>
+          </div>
+          <div class="col-span-2 row-start-2 flex items-center gap-2.5 pl-11 sm:contents">
+            <div class="flex items-center gap-1.5">
+              <select class="js-role h-7 rounded-md border-0 bg-transparent py-0 pr-7 pl-2 text-[13px] text-gray-700 hover:bg-gray-100 focus:ring-2 focus:ring-blue-500 disabled:text-gray-400 disabled:hover:bg-transparent">
+                <option>Viewer</option><option>Editor</option><option>Admin</option>
+              </select>
+              <span class="js-saved flex items-center gap-1 text-xs text-green-600 opacity-0 transition-opacity duration-300" aria-hidden="true">
+                <svg class="size-3" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 8.5 3 3 7-7" stroke-linecap="round" stroke-linejoin="round" /></svg><span class="hidden sm:inline">Saved</span>
+              </span>
+            </div>
+            <span class="flex items-center gap-1.5 text-xs whitespace-nowrap text-gray-600"><span class="js-dot size-1.5 rounded-full"></span><span class="js-status"></span></span>
+            <span class="js-last ml-auto text-xs whitespace-nowrap text-gray-500 tabular-nums sm:ml-0"></span>
+          </div>
+          <div class="relative col-start-2 row-start-1 justify-self-end sm:col-start-auto sm:row-start-auto">
+            <button type="button" aria-haspopup="menu" aria-expanded="false" class="js-more flex size-8 items-center justify-center rounded-md text-gray-500 hover:bg-gray-100 hover:text-gray-900 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none">
+              <svg class="size-4" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3" cy="8" r="1.25" /><circle cx="8" cy="8" r="1.25" /><circle cx="13" cy="8" r="1.25" /></svg>
+            </button>
+            <div role="menu" class="js-menu absolute top-9 right-0 z-20 w-44 rounded-lg border border-gray-200 bg-white p-1 shadow-sm" hidden>
+              <button type="button" role="menuitem" class="js-copy w-full rounded-md px-2.5 py-1.5 text-left text-[13px] text-gray-700 hover:bg-gray-100">Copy email</button>
+              <button type="button" role="menuitem" class="js-remove w-full rounded-md px-2.5 py-1.5 text-left text-[13px] text-red-600 hover:bg-red-50">Remove from team</button>
+            </div>
+          </div>
+        </li>
+      </template>
+    </section>
+
+    <script>
+      ;(function () {
+        var root = document.getElementById('roster')
+        var $ = function (s, el) { return (el || root).querySelector(s) }
+        var members = [
+          { n: 'Priya Raman (you)', e: 'priya@northwind.dev', r: 'Admin', s: 'Active', l: 'Now' },
+          { n: 'Marcus Bell', e: 'marcus.bell@northwind.dev', r: 'Admin', s: 'Active', l: '12 min ago' },
+          { n: 'Elena Sokolova', e: 'elena@northwind.dev', r: 'Editor', s: 'Active', l: '1 hr ago' },
+          { n: 'Jonah Whitaker', e: 'jonah.w@northwind.dev', r: 'Editor', s: 'Active', l: 'Yesterday' },
+          { n: 'Aiko Tanaka', e: 'aiko@northwind.dev', r: 'Viewer', s: 'Invited', l: 'Sent Dec 21' },
+          { n: 'Daniel Ortiz', e: 'd.ortiz@northwind.dev', r: 'Viewer', s: 'Deactivated', l: 'Nov 30' }
+        ]
+        var DOT = { Active: 'bg-green-500', Invited: 'bg-amber-500', Deactivated: 'bg-gray-400' }
+        var CHIP_OK = 'js-chip inline-flex h-6 items-center gap-1 rounded-md bg-gray-100 pr-1 pl-2 text-xs text-gray-700'
+        var CHIP_BAD = 'js-chip inline-flex h-6 items-center gap-1 rounded-md bg-red-50 pr-1 pl-2 text-xs text-red-700 ring-1 ring-red-200 ring-inset'
+        var EMAIL = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i
+        var list = $('.js-list'), tpl = $('.js-row-tpl'), draft = $('.js-draft'), box = $('.js-chipbox')
+        var send = $('.js-send'), live = $('.js-live'), search = $('.js-search')
+
+        function initials(name) { return name.replace(/\(.*\)/, '').trim().split(/[\s.@]+/).slice(0, 2).map(function (p) { return p.charAt(0).toUpperCase() }).join('') }
+
+        function render() {
+          list.innerHTML = ''
+          var q = search.value.trim().toLowerCase(), shown = 0
+          members.forEach(function (m, i) {
+            var li = tpl.content.firstElementChild.cloneNode(true)
+            $('.js-avatar', li).textContent = initials(m.n)
+            li.dataset.status = m.s
+            $('.js-name', li).textContent = m.n
+            $('.js-email', li).textContent = m.e
+            $('.js-role', li).value = m.r
+            $('.js-role', li).disabled = m.s === 'Deactivated'
+            $('.js-role', li).setAttribute('aria-label', 'Role for ' + m.n)
+            $('.js-dot', li).className += ' ' + DOT[m.s]
+            $('.js-status', li).textContent = m.s
+            $('.js-last', li).textContent = m.l
+            $('.js-more', li).setAttribute('aria-label', 'More actions for ' + m.n)
+            if (m.fresh) { li.dataset.fresh = ''; m.fresh = false; setTimeout(function () { delete li.dataset.fresh }, 900) }
+            li.hidden = q && (m.n + ' ' + m.e).toLowerCase().indexOf(q) === -1
+            if (!li.hidden) shown++
+            li.dataset.index = i
+            list.appendChild(li)
+          })
+          $('.js-empty').hidden = shown > 0
+          $('.js-count').textContent = (q ? shown + ' of ' : '') + members.length + ' members'
+          var used = members.filter(function (m) { return m.s !== 'Deactivated' }).length
+          $('.js-seats').textContent = used + ' of 10 seats'
+          $('.js-seat-bar').style.width = Math.min(used * 10, 100) + '%'
+        }
+
+        function addChip(text) {
+          text = text.trim().replace(/,$/, '')
+          if (!text) return
+          var ok = EMAIL.test(text), chip = document.createElement('span')
+          chip.className = ok ? CHIP_OK : CHIP_BAD
+          chip.dataset.email = text
+          chip.dataset.valid = ok
+          chip.innerHTML = '<span></span><button type="button" class="flex size-4 items-center justify-center rounded opacity-60 hover:opacity-100" aria-label="Remove ' + text + '">&times;</button>'
+          chip.firstChild.textContent = text
+          if (!ok) chip.title = 'Not a valid email address'
+          box.insertBefore(chip, draft)
+          sync()
+        }
+
+        function sync() {
+          var chips = box.querySelectorAll('.js-chip'), valid = 0, bad = 0
+          chips.forEach(function (c) { c.dataset.valid === 'true' ? valid++ : bad++ })
+          send.disabled = valid === 0
+          send.textContent = valid > 1 ? 'Send ' + valid + ' invites' : 'Send invite'
+          var hint = $('.js-hint')
+          hint.textContent = bad ? bad + (bad > 1 ? ' addresses aren’t' : ' address isn’t') + ' valid. Fix or remove ' + (bad > 1 ? 'them' : 'it') + ' before sending.' : 'Separate with commas or press Enter.'
+          hint.className = 'js-hint mt-2 text-xs ' + (bad ? 'text-red-600' : 'text-gray-500')
+        }
+
+        draft.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ',') { e.preventDefault(); addChip(draft.value); draft.value = '' }
+          if (e.key === 'Backspace' && !draft.value) { var last = draft.previousElementSibling; if (last) { last.remove(); sync() } }
+        })
+        draft.addEventListener('paste', function (e) {
+          e.preventDefault()
+          ;(e.clipboardData.getData('text') || '').split(/[,;\s]+/).forEach(addChip)
+        })
+        draft.addEventListener('blur', function () { addChip(draft.value); draft.value = '' })
+        box.addEventListener('click', function (e) {
+          if (e.target.closest('button')) { e.target.closest('.js-chip').remove(); sync() }
+          draft.focus()
+        })
+
+        send.addEventListener('click', function () {
+          var role = $('.js-invite-role').value, sent = [], invited = []
+          box.querySelectorAll('.js-chip[data-valid="true"]').forEach(function (c) {
+            var email = c.dataset.email
+            sent.push(email)
+            invited.push({ n: email.split('@')[0].replace(/[._]/g, ' ').replace(/\b\w/g, function (ch) { return ch.toUpperCase() }), e: email, r: role, s: 'Invited', l: 'Just now', fresh: true })
+            c.remove()
+          })
+          members = invited.concat(members)
+          render(); sync()
+          live.textContent = sent.length + (sent.length > 1 ? ' invites' : ' invite') + ' sent as ' + role + '.'
+        })
+
+        search.addEventListener('input', render)
+
+        list.addEventListener('change', function (e) {
+          if (!e.target.matches('.js-role')) return
+          var li = e.target.closest('.js-row'), m = members[li.dataset.index], saved = $('.js-saved', li)
+          m.r = e.target.value
+          saved.classList.remove('opacity-0')
+          clearTimeout(saved._t)
+          saved._t = setTimeout(function () { saved.classList.add('opacity-0') }, 1400)
+          live.textContent = m.n + ' is now ' + m.r + '.'
+        })
+
+        function closeMenus() {
+          list.querySelectorAll('.js-menu').forEach(function (menu) { menu.hidden = true; menu.previousElementSibling.setAttribute('aria-expanded', 'false') })
+        }
+        list.addEventListener('click', function (e) {
+          var li = e.target.closest('.js-row'), btn = e.target.closest('button')
+          if (!li || !btn) return
+          var m = members[li.dataset.index], menu = $('.js-menu', li)
+          if (btn.matches('.js-more')) {
+            var open = menu.hidden
+            closeMenus()
+            menu.hidden = !open
+            btn.setAttribute('aria-expanded', String(open))
+            if (open) menu.querySelector('button').focus()
+          } else if (btn.matches('.js-remove')) {
+            members.splice(li.dataset.index, 1)
+            render()
+            live.textContent = m.n + ' was removed from the team.'
+          } else if (btn.matches('.js-copy')) {
+            if (navigator.clipboard) navigator.clipboard.writeText(m.e)
+            closeMenus()
+            live.textContent = 'Copied ' + m.e + '.'
+          }
+        })
+        document.addEventListener('click', function (e) { if (!e.target.closest('.js-more, .js-menu')) closeMenus() })
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenus() })
+
+        addChip('maya.okafor@northwind.dev')
+        addChip('lucas@northwind')
+        render()
+      })()
+    </script>
+  </body>
+</html>

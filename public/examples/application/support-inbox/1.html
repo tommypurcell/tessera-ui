@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en" class="font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="bg-white">
+    <div id="support-inbox" class="relative flex bg-white text-gray-900 md:h-[max(720px,100vh)]">
+      <!-- Rail -->
+      <nav class="hidden w-56 shrink-0 flex-col border-r border-gray-200 bg-gray-50 lg:flex" aria-label="Inbox views">
+        <div class="flex h-14 items-center gap-2 border-b border-gray-200 px-4">
+          <span class="flex size-7 items-center justify-center rounded-lg bg-violet-600 text-white"><svg class="size-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 17 12 5l9 12h-5.5L12 12l-3.5 5H3Z" /></svg></span>
+          <span class="text-sm font-medium text-gray-900">Kestrel Support</span>
+        </div>
+        <ul class="js-views flex flex-col gap-0.5 px-2 pt-3"></ul>
+        <p class="mt-6 px-4 text-xs font-medium text-gray-500">Channels</p>
+        <ul class="js-channels mt-1.5 flex flex-col gap-0.5 px-2"></ul>
+        <p class="mt-6 px-4 text-xs font-medium text-gray-500">Tags</p>
+        <ul class="js-tags mt-1.5 flex flex-col gap-0.5 px-2"></ul>
+        <div class="mt-auto flex items-center gap-2.5 border-t border-gray-200 px-4 py-3">
+          <span class="relative flex size-7 items-center justify-center rounded-full bg-violet-100 text-xs font-medium text-violet-700">JL<span class="js-presence absolute -right-0.5 -bottom-0.5 size-2.5 rounded-full bg-green-500 ring-2 ring-gray-50"></span></span>
+          <div class="min-w-0 flex-1"><p class="truncate text-sm font-medium text-gray-900">Jordan Lee</p><p class="js-avail-label text-xs text-gray-500">Available</p></div>
+          <button type="button" role="switch" aria-checked="true" aria-label="Available for new conversations" class="js-avail group relative h-5 w-9 shrink-0 rounded-full bg-violet-600 transition-colors aria-[checked=false]:bg-gray-300 focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:outline-none"><span class="absolute top-0.5 left-0.5 size-4 rounded-full bg-white shadow-sm transition-transform group-aria-checked:translate-x-4"></span></button>
+        </div>
+      </nav>
+
+      <!-- Conversation list -->
+      <section class="js-list-pane flex w-full min-w-0 flex-col border-gray-200 md:w-80 md:border-r md:shrink-0 xl:w-[22rem]" aria-label="Conversations">
+        <div class="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-gray-200 px-4">
+          <h1 class="text-sm font-medium text-gray-900"><span class="js-view-title">All open</span> <span class="js-view-count ml-1 text-xs text-gray-500 tabular-nums"></span></h1>
+          <span class="text-xs text-gray-500">Oldest SLA first</span>
+        </div>
+        <div class="js-view-chips flex shrink-0 gap-1.5 overflow-x-auto border-b border-gray-200 px-4 py-2 lg:hidden"></div>
+        <ul class="js-list min-h-0 flex-1 divide-y divide-gray-100 overflow-y-auto" role="listbox" aria-label="Conversations"></ul>
+        <p class="hidden shrink-0 items-center gap-1.5 border-t border-gray-200 px-4 py-2 text-xs text-gray-500 md:flex"><kbd class="rounded border border-gray-200 bg-gray-50 px-1 font-mono text-[11px] text-gray-700">j</kbd><kbd class="rounded border border-gray-200 bg-gray-50 px-1 font-mono text-[11px] text-gray-700">k</kbd> to move <span class="mx-1 text-gray-300">·</span> <kbd class="rounded border border-gray-200 bg-gray-50 px-1 font-mono text-[11px] text-gray-700">e</kbd> to resolve</p>
+      </section>
+
+      <!-- Thread -->
+      <section class="js-thread-pane hidden min-w-0 flex-1 flex-col md:flex" aria-label="Conversation">
+        <header class="flex shrink-0 items-start gap-3 border-b border-gray-200 px-4 py-3 sm:px-6 md:h-14 md:items-center md:py-0">
+          <button type="button" class="js-back -ml-1 rounded-md p-1 text-gray-500 hover:bg-gray-100 hover:text-gray-900 focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:outline-none md:hidden" aria-label="Back to conversations"><svg class="size-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M11.78 5.22a.75.75 0 0 1 0 1.06L8.06 10l3.72 3.72a.75.75 0 1 1-1.06 1.06l-4.25-4.25a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 0Z" clip-rule="evenodd" /></svg></button>
+          <div class="min-w-0 flex-1">
+            <p class="js-subject truncate text-sm font-medium text-gray-900"></p>
+            <p class="js-meta truncate text-xs text-gray-500"></p>
+          </div>
+          <span class="js-status-chip shrink-0"></span>
+        </header>
+        <div class="js-messages flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-4 py-6 sm:px-6"></div>
+        <div class="shrink-0 px-4 pb-4 sm:px-6">
+          <div class="js-composer rounded-xl border border-gray-200 bg-white shadow-sm transition-colors">
+            <div class="flex items-center gap-1 px-2 pt-2" role="tablist" aria-label="Message type">
+              <button type="button" role="tab" aria-selected="true" data-mode="reply" class="js-mode rounded-md px-2.5 py-1 text-xs font-medium text-gray-500 hover:text-gray-900 aria-selected:bg-gray-100 aria-selected:text-gray-900 focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:outline-none">Reply</button>
+              <button type="button" role="tab" aria-selected="false" data-mode="note" class="js-mode rounded-md px-2.5 py-1 text-xs font-medium text-gray-500 hover:text-gray-900 aria-selected:bg-amber-100 aria-selected:text-amber-800 focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:outline-none">Internal note</button>
+            </div>
+            <label for="si-reply" class="sr-only">Message</label>
+            <textarea id="si-reply" rows="2" class="js-text block w-full resize-none border-0 bg-transparent px-3.5 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none" placeholder="Reply to Elena…"></textarea>
+            <div class="flex flex-wrap items-center gap-1.5 px-2 pb-2">
+              <div class="relative">
+                <button type="button" data-menu="assign" aria-haspopup="menu" aria-expanded="false" class="js-menu-btn inline-flex h-8 items-center gap-1.5 rounded-lg px-2 text-xs font-medium text-gray-600 hover:bg-gray-100 hover:text-gray-900 focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:outline-none"><svg class="size-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM3.47 15.15a.83.83 0 0 1-.37-.94 7.02 7.02 0 0 1 13.8 0 .83.83 0 0 1-.37.94A13.43 13.43 0 0 1 10 17c-2.38 0-4.6-.66-6.53-1.85Z" /></svg><span class="js-assignee-label">Assign</span></button>
+                <div class="js-menu-assign absolute bottom-full left-0 z-30 mb-1 w-48 rounded-lg border border-gray-200 bg-white p-1 shadow-sm" role="menu" hidden>
+                  <button type="button" role="menuitem" data-assign="Jordan Lee" class="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-xs text-gray-700 hover:bg-gray-100 focus-visible:bg-gray-100 focus-visible:outline-none"><span class="flex size-5 items-center justify-center rounded-full bg-violet-100 text-[10px] font-medium text-violet-700">JL</span>Me (Jordan Lee)</button>
+                  <button type="button" role="menuitem" data-assign="Sam Ortiz" class="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-xs text-gray-700 hover:bg-gray-100 focus-visible:bg-gray-100 focus-visible:outline-none"><span class="flex size-5 items-center justify-center rounded-full bg-gray-100 text-[10px] font-medium text-gray-700">SO</span>Sam Ortiz</button>
+                  <button type="button" role="menuitem" data-assign="Priya Shah" class="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-xs text-gray-700 hover:bg-gray-100 focus-visible:bg-gray-100 focus-visible:outline-none"><span class="flex size-5 items-center justify-center rounded-full bg-gray-100 text-[10px] font-medium text-gray-700">PS</span>Priya Shah</button>
+                  <button type="button" role="menuitem" data-assign="" class="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-xs text-gray-500 hover:bg-gray-100 focus-visible:bg-gray-100 focus-visible:outline-none"><span class="flex size-5 items-center justify-center rounded-full border border-dashed border-gray-300"></span>Unassign</button>
+                </div>
+              </div>
+              <div class="relative">
+                <button type="button" data-menu="snooze" aria-haspopup="menu" aria-expanded="false" class="js-menu-btn inline-flex h-8 items-center gap-1.5 rounded-lg px-2 text-xs font-medium text-gray-600 hover:bg-gray-100 hover:text-gray-900 focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:outline-none"><svg class="size-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm.75-13a.75.75 0 0 0-1.5 0v5c0 .2.08.39.22.53l3 3a.75.75 0 1 0 1.06-1.06l-2.78-2.78V5Z" clip-rule="evenodd" /></svg>Snooze</button>
+                <div class="js-menu-snooze absolute bottom-full left-0 z-30 mb-1 w-52 rounded-lg border border-gray-200 bg-white p-1 shadow-sm" role="menu" hidden>
+                  <button type="button" role="menuitem" data-snooze="in 1 hour" class="flex w-full items-center justify-between rounded-md px-2 py-1.5 text-left text-xs text-gray-700 hover:bg-gray-100 focus-visible:bg-gray-100 focus-visible:outline-none">1 hour<span class="text-gray-500 tabular-nums">11:02 AM</span></button>
+                  <button type="button" role="menuitem" data-snooze="until tomorrow, 9:00 AM" class="flex w-full items-center justify-between rounded-md px-2 py-1.5 text-left text-xs text-gray-700 hover:bg-gray-100 focus-visible:bg-gray-100 focus-visible:outline-none">Tomorrow<span class="text-gray-500 tabular-nums">Fri 9:00 AM</span></button>
+                  <button type="button" role="menuitem" data-snooze="until Monday, 9:00 AM" class="flex w-full items-center justify-between rounded-md px-2 py-1.5 text-left text-xs text-gray-700 hover:bg-gray-100 focus-visible:bg-gray-100 focus-visible:outline-none">Next week<span class="text-gray-500 tabular-nums">Mon 9:00 AM</span></button>
+                </div>
+              </div>
+              <div class="ml-auto flex items-center gap-1.5">
+                <button type="button" class="js-resolve inline-flex h-8 items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-2.5 text-xs font-medium text-gray-700 hover:bg-gray-50 focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:outline-none"><svg class="size-4 text-green-600" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.86-9.86a.75.75 0 0 0-1.22-.88l-3.24 4.5-1.6-1.6a.75.75 0 1 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.09l3.73-5.24Z" clip-rule="evenodd" /></svg><span class="js-resolve-label">Resolve</span></button>
+                <button type="button" class="js-send inline-flex h-8 items-center gap-1.5 rounded-lg bg-violet-600 px-3 text-xs font-medium text-white shadow-sm hover:bg-violet-700 disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:outline-none" disabled><span class="js-send-label">Send</span><kbd class="hidden font-sans text-[10px] text-violet-200 sm:inline">⌘↵</kbd></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Customer -->
+      <aside class="js-customer hidden w-72 shrink-0 flex-col gap-5 overflow-y-auto border-l border-gray-200 px-5 py-5 xl:flex" aria-label="Customer details"></aside>
+
+      <div class="js-toast pointer-events-none absolute inset-x-4 top-4 z-40 flex justify-center md:top-auto md:bottom-40" role="status" aria-live="polite"></div>
+    </div>
+
+    <script>
+      ;(function () {
+        var root = document.getElementById('support-inbox')
+        var $ = function (s) { return root.querySelector(s) }
+        /*A*/var AV = ['bg-violet-100 text-violet-700', 'bg-sky-100 text-sky-700', 'bg-emerald-100 text-emerald-700', 'bg-amber-100 text-amber-700', 'bg-rose-100 text-rose-700']/*/A*/
+        var ME = 'Jordan Lee'
+        var CH = { email: ['Email', '<path d="M3 4a2 2 0 0 0-2 2v1.16l8.47 4.24a1.5 1.5 0 0 0 1.06 0L19 7.16V6a2 2 0 0 0-2-2H3Z"/><path d="m19 8.84-7.8 3.9a3 3 0 0 1-2.4 0L1 8.84V14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.84Z"/>'], chat: ['Chat', '<path fill-rule="evenodd" d="M10 2c-2.24 0-4.44.18-6.6.53C1.88 2.78 1 4.07 1 5.5v5c0 1.43.88 2.72 2.4 2.97.66.1 1.33.19 2 .26v3.52a.75.75 0 0 0 1.28.53l3.65-3.65A40.2 40.2 0 0 0 16.6 13.47c1.52-.25 2.4-1.54 2.4-2.97v-5c0-1.43-.88-2.72-2.4-2.97A41.2 41.2 0 0 0 10 2Z" clip-rule="evenodd"/>'], phone: ['Phone', '<path fill-rule="evenodd" d="M2 3.5A1.5 1.5 0 0 1 3.5 2h1.15c.86 0 1.6.58 1.82 1.41l.7 2.6a1.88 1.88 0 0 1-.68 1.98l-.88.66a.6.6 0 0 0-.2.7 9.53 9.53 0 0 0 5.24 5.24.6.6 0 0 0 .7-.2l.66-.88a1.88 1.88 0 0 1 1.98-.68l2.6.7c.83.22 1.41.96 1.41 1.82v1.15A1.5 1.5 0 0 1 16.5 18H15C7.82 18 2 12.18 2 5V3.5Z" clip-rule="evenodd"/>'] }
+        var TAGS = { bug: ['Bug', 'bg-red-500'], billing: ['Billing', 'bg-amber-500'], onboarding: ['Onboarding', 'bg-sky-500'], feature: ['Feature request', 'bg-violet-500'] }
+        var SLA = { danger: 'bg-red-50 text-red-700 ring-red-600/20', warn: 'bg-amber-50 text-amber-700 ring-amber-600/20', ok: 'bg-gray-50 text-gray-600 ring-gray-500/20', met: 'bg-green-50 text-green-700 ring-green-600/20' }
+        function M(k, who, time, text) { return { k: k, who: who, time: time, text: text } }
+        var convs = [
+          { name: 'Hannah Okafor', org: 'Northgate Labs', email: 'hannah@northgatelabs.io', ch: 'email', tag: 'bug', subject: 'CSV export stops at 10,000 rows', sla: ['danger', 'Overdue 6m'], who: ME, status: 'open', time: '8:57 AM', plan: 'Scale · 210 seats', since: 'Customer since Mar 2024', msgs: [M('c', 'Hannah Okafor', '8:12 AM', 'Exporting our roadmap items to CSV cuts off at exactly 10,000 rows. We have 14,212. Is there a limit we can raise?'), M('a', ME, '8:40 AM', 'Hi Hannah, there is a 10k cap on synchronous exports. I have asked engineering whether we can lift it for your workspace.'), M('n', 'Priya Shah', '8:57 AM', 'Async export is ready behind exports_v2. Safe to enable for Northgate, I checked their row count.')] },
+          { name: 'Elena Marquez', org: 'Alder Health', email: 'elena@alderhealth.com', ch: 'email', tag: 'bug', subject: 'SSO login loops back to the sign-in page', sla: ['warn', '18m left'], who: ME, status: 'open', unread: true, time: '9:42 AM', plan: 'Enterprise · 640 seats', since: 'Customer since Aug 2023', msgs: [M('c', 'Elena Marquez', '9:12 AM', 'Hi team, since this morning about a third of our clinicians land back on the Kestrel login page right after Okta sign-in. Clearing cookies does not help, and it is blocking our 10:00 standup.'), M('n', 'Sam Ortiz', '9:20 AM', 'Same pattern as KES-4182. Okta raised their default session lifetime last night and our SAML check rejects anything over 8h.'), M('a', ME, '9:31 AM', 'Thanks Elena, we can reproduce it. As a workaround, have affected people sign in from alderhealth.kestrel.app/sso directly while we ship the fix.'), M('c', 'Elena Marquez', '9:42 AM', 'That works for everyone I tried. Do you have an ETA on the real fix?')] },
+          { name: 'Aisha Rahman', org: 'Fieldwork', email: 'aisha@fieldwork.dev', ch: 'phone', tag: 'bug', subject: 'Webhook retries are hitting our rate limit', sla: ['warn', '42m left'], who: ME, status: 'open', unread: true, time: '8:15 AM', plan: 'Scale · 48 seats', since: 'Customer since Jan 2026', msgs: [M('c', 'Aisha Rahman', '8:15 AM', 'Call summary: Kestrel retries failed webhooks every 5 seconds, which trips our 60 per minute limit during deploys. Could you back off exponentially, or let us set the retry window?')] },
+          { name: 'Tomás Rivera', org: 'Brightline Freight', email: 'tomas@brightline.eu', ch: 'chat', tag: 'billing', subject: 'Can we switch to annual billing mid-cycle?', sla: ['ok', '1h 40m'], who: '', status: 'open', unread: true, time: '9:38 AM', plan: 'Scale · 36 seats', since: 'Customer since Jun 2025', msgs: [M('c', 'Tomás Rivera', '9:35 AM', 'Hey! We are on monthly Scale with 36 seats. If we switch to annual today, do we get credit for the 12 days left this month?'), M('c', 'Tomás Rivera', '9:38 AM', 'Also, the invoice needs to go to our Rotterdam entity, Brightline Freight B.V.')] },
+          { name: 'Wei Chen', org: 'Lumen Studio', email: 'wei@lumen.studio', ch: 'chat', tag: 'onboarding', subject: 'Invite link expired for our new designer', sla: ['ok', '3h 05m'], who: 'Sam Ortiz', status: 'open', time: '8:41 AM', plan: 'Team · 12 seats', since: 'Customer since Oct 2026', msgs: [M('c', 'Wei Chen', '8:30 AM', 'Our new designer says her invite link has expired. It was sent on Friday.'), M('a', 'Sam Ortiz', '8:41 AM', 'Invites expire after 72 hours. I have sent a fresh one to ana@lumen.studio and it is valid until Thursday.')] },
+          { name: 'Daniel Kim', org: 'Harbor & Co', email: 'daniel@harborco.com', ch: 'email', tag: 'billing', subject: 'Can guests comment without a paid seat?', sla: ['ok', '5h 10m'], who: '', status: 'open', time: '7:52 AM', plan: 'Trial · day 9 of 14', since: 'Trial started Nov 3', msgs: [M('c', 'Daniel Kim', '7:52 AM', 'Before we upgrade: can external guests comment on docs without taking a paid seat? We work with about 30 agency partners.')] },
+          { name: 'Marcus Bell', org: 'Copperleaf', email: 'marcus@copperleaf.co', ch: 'email', tag: 'feature', subject: 'Request: export the Gantt view to PDF', sla: ['met', 'Replied'], who: '', status: 'open', time: 'Yesterday', plan: 'Scale · 95 seats', since: 'Customer since Feb 2025', msgs: [M('c', 'Marcus Bell', 'Wed 4:10 PM', 'We present the roadmap to our board every month. A PDF export of the Gantt view with our logo would save us an hour of screenshots.'), M('a', ME, 'Wed 4:32 PM', 'Love this, Marcus. I have added your vote to the PDF export request and linked this conversation so you hear when it ships.')] },
+          { name: 'Lukas Weber', org: 'Orbit Bank', email: 'lukas.weber@orbitbank.de', ch: 'email', tag: 'billing', subject: 'Invoice shows our old VAT number', sla: ['ok', 'Snoozed'], who: ME, status: 'snoozed', snooze: 'until tomorrow, 9:00 AM', time: 'Mon', plan: 'Enterprise · 1,200 seats', since: 'Customer since May 2022', msgs: [M('c', 'Lukas Weber', 'Mon 10:02 AM', 'Invoice INV-20931 still shows DE811907980. Our new VAT ID is DE326115744.'), M('a', ME, 'Mon 10:20 AM', 'Updated, Lukas. Finance will reissue INV-20931 tomorrow morning.')] },
+          { name: 'Sofia Russo', org: 'Palette Co', email: 'sofia@palette.co', ch: 'chat', tag: 'onboarding', subject: 'Thanks, that fixed it!', sla: ['met', 'Resolved'], who: ME, status: 'resolved', time: 'Mon', plan: 'Team · 8 seats', since: 'Customer since Nov 2026', msgs: [M('c', 'Sofia Russo', 'Mon 2:14 PM', 'Our Notion import got stuck at 92%.'), M('a', ME, 'Mon 2:20 PM', 'I restarted the import job and it finished in 4 minutes. Everything should be there now.'), M('c', 'Sofia Russo', 'Mon 2:26 PM', 'Thanks, that fixed it!')] }
+        ]
+        convs.forEach(function (c, i) { c.id = i; c.av = AV[i % AV.length]; c.ini = c.name.split(' ').map(function (p) { return p[0] }).join('') })
+        var VIEWS = [['all', 'All open', '<path fill-rule="evenodd" d="M1 11.27c0-.25.03-.5.1-.74l1.84-6.43A2.75 2.75 0 0 1 5.59 2h8.82c1.23 0 2.3.81 2.65 2l1.84 6.43c.07.24.1.49.1.74V15a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3v-3.73Zm3.94-6.76a1.25 1.25 0 0 1 1.2-.91h8.82c.56 0 1.04.37 1.2.9l1.67 5.85h-3.43a1 1 0 0 0-.87.51l-.6 1.06a1 1 0 0 1-.87.5H8.94a1 1 0 0 1-.87-.5l-.6-1.06a1 1 0 0 0-.87-.51H3.27l1.67-5.84Z" clip-rule="evenodd"/>'], ['mine', 'Mine', '<path d="M10 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM3.47 15.15a.83.83 0 0 1-.37-.94 7.02 7.02 0 0 1 13.8 0 .83.83 0 0 1-.37.94A13.43 13.43 0 0 1 10 17c-2.38 0-4.6-.66-6.53-1.85Z"/>'], ['unassigned', 'Unassigned', '<path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm0-2.5a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11Z" clip-rule="evenodd"/>'], ['snoozed', 'Snoozed', '<path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm.75-13a.75.75 0 0 0-1.5 0v5c0 .2.08.39.22.53l3 3a.75.75 0 1 0 1.06-1.06l-2.78-2.78V5Z" clip-rule="evenodd"/>'], ['resolved', 'Resolved', '<path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.86-9.86a.75.75 0 0 0-1.22-.88l-3.24 4.5-1.6-1.6a.75.75 0 1 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.09l3.73-5.24Z" clip-rule="evenodd"/>']]
+        var view = 'all', chF = '', tagF = '', selId = 1, mode = 'reply', mobileThread = false, undo = null
+        function inView(c, v) { return v === 'snoozed' ? c.status === 'snoozed' : v === 'resolved' ? c.status === 'resolved' : c.status === 'open' && (v === 'all' || (v === 'mine' ? c.who === ME : !c.who)) }
+        function filtered() { return convs.filter(function (c) { return inView(c, view) && (!chF || c.ch === chF) && (!tagF || c.tag === tagF) }) }
+        function icon(p, cls) { return '<svg class="' + (cls || 'size-4') + '" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">' + p + '</svg>' }
+        function sel() { return convs[selId] }
+        function navItem(active, ic, label, count, data) { return '<li><button type="button" ' + data + ' aria-pressed="' + active + '" class="flex w-full items-center gap-2.5 rounded-md px-2 py-1.5 text-sm hover:bg-gray-200/60 focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:outline-none ' + (active ? 'bg-gray-200/70 font-medium text-gray-900' : 'text-gray-700') + '">' + ic + '<span class="flex-1 truncate text-left">' + label + '</span><span class="text-xs text-gray-500 tabular-nums">' + count + '</span></button></li>' }
+
+        function render() {
+          var list = filtered()
+          if (list.length && list.indexOf(sel()) < 0) selId = list[0].id
+          $('.js-views').innerHTML = VIEWS.map(function (v) { return navItem(view === v[0], icon(v[2], 'size-4 shrink-0 text-gray-500'), v[1], convs.filter(function (c) { return inView(c, v[0]) }).length, 'data-view="' + v[0] + '"') }).join('')
+          $('.js-view-chips').innerHTML = VIEWS.map(function (v) { return '<button type="button" data-view="' + v[0] + '" aria-pressed="' + (view === v[0]) + '" class="shrink-0 rounded-full border px-2.5 py-1 text-xs font-medium ' + (view === v[0] ? 'border-violet-600 bg-violet-50 text-violet-700' : 'border-gray-200 text-gray-600') + '">' + v[1] + ' <span class="tabular-nums opacity-70">' + convs.filter(function (c) { return inView(c, v[0]) }).length + '</span></button>' }).join('')
+          $('.js-channels').innerHTML = Object.keys(CH).map(function (k) { return navItem(chF === k, icon(CH[k][1], 'size-4 shrink-0 text-gray-500'), CH[k][0], convs.filter(function (c) { return c.ch === k && c.status === 'open' }).length, 'data-ch="' + k + '"') }).join('')
+          $('.js-tags').innerHTML = Object.keys(TAGS).map(function (k) { return navItem(tagF === k, '<span class="mx-1 size-2 shrink-0 rounded-full ' + TAGS[k][1] + '"></span>', TAGS[k][0], convs.filter(function (c) { return c.tag === k && c.status === 'open' }).length, 'data-tag="' + k + '"') }).join('')
+          $('.js-view-title').textContent = VIEWS.filter(function (v) { return v[0] === view })[0][1] + (chF ? ' · ' + CH[chF][0] : '') + (tagF ? ' · ' + TAGS[tagF][0] : '')
+          $('.js-view-count').textContent = list.length
+          $('.js-list').innerHTML = list.length ? list.map(function (c) {
+            var on = c.id === selId, last = c.msgs[c.msgs.length - 1]
+            return '<li role="option" aria-selected="' + on + '" data-id="' + c.id + '" class="js-conv relative flex cursor-pointer gap-3 px-4 py-3 ' + (on ? 'bg-violet-50/70' : 'hover:bg-gray-50') + '">' + (on ? '<span class="absolute inset-y-0 left-0 w-0.5 bg-violet-600"></span>' : '') +
+              '<span class="relative flex size-8 shrink-0 items-center justify-center rounded-full text-xs font-medium ' + c.av + '">' + c.ini + '<span class="absolute -right-1 -bottom-1 flex size-4 items-center justify-center rounded-full bg-white text-gray-500 ring-1 ring-gray-200">' + icon(CH[c.ch][1], 'size-2.5') + '</span></span>' +
+              '<div class="min-w-0 flex-1"><p class="flex items-baseline gap-2"><span class="truncate text-sm ' + (c.unread ? 'font-medium text-gray-900' : 'text-gray-700') + '">' + c.name + '</span>' + (c.unread ? '<span class="size-1.5 shrink-0 rounded-full bg-violet-600" aria-label="Unread"></span>' : '') + '<span class="ml-auto shrink-0 text-xs text-gray-500 tabular-nums">' + c.time + '</span></p>' +
+              '<p class="truncate text-xs ' + (c.unread ? 'text-gray-900' : 'text-gray-700') + '">' + c.subject + '</p><p class="mt-0.5 truncate text-xs text-gray-500">' + (last.k === 'a' ? 'You: ' : last.k === 'n' ? 'Note: ' : '') + last.text + '</p>' +
+              '<p class="mt-1.5 flex items-center gap-1.5"><span class="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] font-medium ring-1 ring-inset tabular-nums ' + SLA[c.status === 'snoozed' ? 'ok' : c.sla[0]] + '">' + (c.status === 'resolved' ? 'Resolved' : c.status === 'snoozed' ? 'Snoozed' : c.sla[1]) + '</span><span class="inline-flex items-center gap-1 text-[11px] text-gray-500"><span class="size-1.5 rounded-full ' + TAGS[c.tag][1] + '"></span>' + TAGS[c.tag][0] + '</span>' + (c.who && c.who !== ME ? '<span class="ml-auto text-[11px] text-gray-500">' + c.who.split(' ')[0] + '</span>' : '') + '</p></div></li>'
+          }).join('') : '<li class="px-4 py-16 text-center"><p class="text-sm font-medium text-gray-900">Nothing here</p><p class="mt-1 text-xs text-gray-500">Every conversation in this view is handled.</p></li>'
+          $('.js-list-pane').classList.toggle('hidden', mobileThread)
+          $('.js-list-pane').classList.toggle('md:flex', mobileThread)
+          $('.js-thread-pane').classList.toggle('hidden', !mobileThread)
+          $('.js-thread-pane').classList.toggle('flex', mobileThread)
+          renderThread()
+        }
+
+        function bubble(m, c) {
+          if (m.k === 's') return '<p class="flex items-center gap-3 text-xs text-gray-500"><span class="h-px flex-1 bg-gray-100"></span>' + m.text + ' · ' + m.time + '<span class="h-px flex-1 bg-gray-100"></span></p>'
+          var ini = m.who.split(' ').map(function (p) { return p[0] }).join('')
+          if (m.k === 'n') return '<div class="flex gap-3"><span class="flex size-7 shrink-0 items-center justify-center rounded-full bg-amber-100 text-[11px] font-medium text-amber-800">' + ini + '</span><div class="max-w-[85%] rounded-xl border border-dashed border-amber-300 bg-amber-50 px-3.5 py-2.5"><p class="flex items-center gap-1.5 text-xs font-medium text-amber-800">' + icon('<path fill-rule="evenodd" d="M10 1a4.5 4.5 0 0 0-4.5 4.5V9H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-.5V5.5A4.5 4.5 0 0 0 10 1Zm3 8V5.5a3 3 0 1 0-6 0V9h6Z" clip-rule="evenodd"/>', 'size-3') + 'Internal note · ' + m.who + '<span class="font-normal text-amber-700 tabular-nums">' + m.time + '</span></p><p class="mt-1 text-sm text-gray-800">' + m.text + '</p></div></div>'
+          var agent = m.k === 'a'
+          return '<div class="flex gap-3 ' + (agent ? 'flex-row-reverse' : '') + '"><span class="flex size-7 shrink-0 items-center justify-center rounded-full text-[11px] font-medium ' + (agent ? 'bg-violet-100 text-violet-700' : c.av) + '">' + ini + '</span><div class="flex max-w-[80%] flex-col ' + (agent ? 'items-end' : 'items-start') + '"><p class="text-xs text-gray-500"><span class="font-medium text-gray-900">' + (agent && m.who === ME ? 'You' : m.who) + '</span> · <span class="tabular-nums">' + m.time + '</span></p><div class="mt-1 rounded-2xl px-3.5 py-2.5 text-sm ' + (agent ? 'rounded-tr-md bg-violet-600 text-white' : 'rounded-tl-md bg-gray-100 text-gray-800') + '">' + m.text + '</div></div></div>'
+        }
+
+        function renderThread() {
+          var c = sel()
+          $('.js-subject').textContent = c.subject
+          $('.js-meta').textContent = c.name + ' · ' + c.org + ' · via ' + CH[c.ch][0]
+          $('.js-status-chip').innerHTML = '<span class="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-inset ' + (c.status === 'resolved' ? SLA.met : c.status === 'snoozed' ? SLA.ok : SLA[c.sla[0]]) + '">' + (c.status === 'resolved' ? 'Resolved' : c.status === 'snoozed' ? 'Snoozed ' + c.snooze : c.sla[1] === 'Replied' ? 'Open' : '<span class="hidden sm:inline">Reply due · </span>' + c.sla[1]) + '</span>'
+          $('.js-messages').innerHTML = c.msgs.map(function (m) { return bubble(m, c) }).join('')
+          $('.js-messages').scrollTop = 1e6
+          $('.js-assignee-label').textContent = c.who ? (c.who === ME ? 'Assigned to you' : c.who) : 'Assign'
+          $('.js-resolve-label').textContent = c.status === 'resolved' ? 'Reopen' : 'Resolve'
+          $('.js-text').placeholder = mode === 'note' ? 'Add an internal note. Only your team sees this.' : 'Reply to ' + c.name.split(' ')[0] + '…'
+          $('.js-customer').innerHTML = '<div class="flex items-center gap-3"><span class="flex size-10 items-center justify-center rounded-full text-sm font-medium ' + c.av + '">' + c.ini + '</span><div class="min-w-0"><p class="truncate text-sm font-medium text-gray-900">' + c.name + '</p><p class="truncate text-xs text-gray-500">' + c.email + '</p></div></div>' +
+            '<dl class="grid grid-cols-[5.5rem_1fr] gap-x-3 gap-y-2 text-xs"><dt class="text-gray-500">Company</dt><dd class="text-gray-900">' + c.org + '</dd><dt class="text-gray-500">Plan</dt><dd class="text-gray-900">' + c.plan + '</dd><dt class="text-gray-500">Assignee</dt><dd class="text-gray-900">' + (c.who || 'Unassigned') + '</dd><dt class="text-gray-500">Tag</dt><dd class="flex items-center gap-1.5 text-gray-900"><span class="size-1.5 rounded-full ' + TAGS[c.tag][1] + '"></span>' + TAGS[c.tag][0] + '</dd></dl>' +
+            '<p class="border-t border-gray-100 pt-4 text-xs text-gray-500">' + c.since + ' · ' + convs.filter(function (o) { return o.org === c.org }).length + ' open conversation</p>'
+          var on = function (b) { return b.dataset.mode === mode }
+          root.querySelectorAll('.js-mode').forEach(function (b) { b.setAttribute('aria-selected', String(on(b))) })
+          var comp = $('.js-composer')
+          ;['border-amber-300', 'bg-amber-50'].forEach(function (k) { comp.classList.toggle(k, mode === 'note') })
+          ;['border-gray-200', 'bg-white'].forEach(function (k) { comp.classList.toggle(k, mode !== 'note') })
+          $('.js-send-label').textContent = mode === 'note' ? 'Add note' : 'Send'
+        }
+
+        function log(c, text) { c.msgs.push(M('s', '', '10:02 AM', text)) }
+        function toast(text, undoFn) {
+          undo = undoFn
+          $('.js-toast').innerHTML = '<div class="pointer-events-auto flex items-center gap-3 rounded-lg bg-gray-900 py-2 pr-2 pl-3.5 text-xs text-white shadow-sm"><span>' + text + '</span>' + (undoFn ? '<button type="button" class="js-undo rounded-md px-2 py-1 font-medium text-violet-300 hover:bg-white/10">Undo</button>' : '') + '</div>'
+          clearTimeout(toast.t)
+          toast.t = setTimeout(function () { $('.js-toast').innerHTML = ''; undo = null }, 4000)
+        }
+        function setStatus(c, status, snooze) {
+          var prev = { status: c.status, snooze: c.snooze, n: c.msgs.length }, list = filtered(), i = list.indexOf(c)
+          c.status = status
+          c.snooze = snooze
+          c.unread = false
+          log(c, status === 'resolved' ? 'You resolved this conversation' : status === 'snoozed' ? 'You snoozed this ' + snooze : 'You reopened this conversation')
+          if (status !== 'open' && i > -1 && view !== status) selId = (list[i + 1] || list[i - 1] || c).id
+          render()
+          toast(status === 'resolved' ? 'Resolved · ' + c.name : status === 'snoozed' ? 'Snoozed ' + snooze : 'Reopened', function () { c.status = prev.status; c.snooze = prev.snooze; c.msgs.length = prev.n; selId = c.id; render() })
+        }
+        function closeMenus() { root.querySelectorAll('[role=menu]').forEach(function (m) { m.hidden = true }); root.querySelectorAll('.js-menu-btn').forEach(function (b) { b.setAttribute('aria-expanded', 'false') }) }
+
+        root.addEventListener('click', function (e) {
+          var t = e.target.closest('button, .js-conv')
+          if (!t || !t.closest('[data-menu], [role=menu]')) closeMenus()
+          if (!t) return
+          var c = sel()
+          if (t.matches('.js-conv')) { selId = +t.dataset.id; convs[selId].unread = false; mobileThread = true; render() }
+          else if (t.dataset.view) { view = t.dataset.view; render() }
+          else if (t.dataset.ch) { chF = chF === t.dataset.ch ? '' : t.dataset.ch; render() }
+          else if (t.dataset.tag) { tagF = tagF === t.dataset.tag ? '' : t.dataset.tag; render() }
+          else if (t.matches('.js-back')) { mobileThread = false; render() }
+          else if (t.dataset.menu) { var m = $('.js-menu-' + t.dataset.menu), open = m.hidden; closeMenus(); m.hidden = !open; t.setAttribute('aria-expanded', String(open)); if (open) m.querySelector('button').focus() }
+          else if (t.dataset.assign !== undefined) { var to = t.dataset.assign; c.who = to; log(c, to ? (to === ME ? 'You assigned this to yourself' : 'You assigned this to ' + to) : 'You unassigned this conversation'); closeMenus(); render(); toast(to ? 'Assigned to ' + (to === ME ? 'you' : to) : 'Unassigned') }
+          else if (t.dataset.snooze) { closeMenus(); setStatus(c, 'snoozed', t.dataset.snooze) }
+          else if (t.matches('.js-resolve')) setStatus(c, c.status === 'resolved' ? 'open' : 'resolved')
+          else if (t.matches('.js-undo') && undo) { undo(); undo = null; $('.js-toast').innerHTML = '' }
+          else if (t.dataset.mode) { mode = t.dataset.mode; renderThread(); $('.js-text').focus() }
+          else if (t.matches('.js-send')) send()
+          else if (t.matches('.js-avail')) {
+            var on = t.getAttribute('aria-checked') !== 'true'
+            t.setAttribute('aria-checked', String(on))
+            $('.js-avail-label').textContent = on ? 'Available' : 'Away'
+            $('.js-presence').classList.toggle('bg-green-500', on)
+            $('.js-presence').classList.toggle('bg-gray-400', !on)
+          }
+        })
+
+        function send() {
+          var text = $('.js-text').value.trim(), c = sel()
+          if (!text) return
+          c.msgs.push(M(mode === 'note' ? 'n' : 'a', ME, '10:02 AM', text.replace(/</g, '&lt;')))
+          if (mode === 'reply') c.sla = ['met', 'Replied']
+          $('.js-text').value = ''
+          $('.js-send').disabled = true
+          render()
+        }
+        $('.js-text').addEventListener('input', function () { $('.js-send').disabled = !this.value.trim() })
+        $('.js-text').addEventListener('keydown', function (e) { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); send() } })
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') return closeMenus()
+          if (e.target.closest('textarea, input') || e.metaKey || e.ctrlKey || e.altKey) return
+          var list = filtered(), i = list.indexOf(sel())
+          if ((e.key === 'j' || e.key === 'k') && list.length) {
+            var next = list[Math.min(list.length - 1, Math.max(0, i + (e.key === 'j' ? 1 : -1)))]
+            selId = next.id
+            next.unread = false
+            render()
+            var row = root.querySelector('.js-conv[aria-selected=true]')
+            if (row) row.scrollIntoView({ block: 'nearest' })
+          } else if (e.key === 'e' && list.length) setStatus(sel(), 'resolved')
+        })
+        render()
+      })()
+    </script>
+  </body>
+</html>

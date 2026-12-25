@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "name": "application-model-picker",
+  "title": "Model Picker",
+  "description": "Model dropdown grouped by provider with context window, per-million pricing, speed and quality dots, full keyboard support and a model card for the current pick.",
+  "category": "application/dropdown",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tier": "pro",
+  "tags": [
+    "model",
+    "llm",
+    "dropdown",
+    "listbox",
+    "ai",
+    "pricing"
+  ],
+  "useWhen": [
+    "An AI product lets people choose which language model runs a chat, agent or workspace.",
+    "The choice depends on trade-offs people need to compare in place, such as context size, price and speed.",
+    "Models come from several providers and should be grouped so the list scans quickly."
+  ],
+  "avoidWhen": [
+    "Options are plain labels with no metadata to compare; use `dropdown` or `selects` instead.",
+    "People need to type to filter a long list of models; use `combobox`.",
+    "You are switching deployment targets or workspaces rather than models; use `environment-switcher`."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The panel is 22rem wide and caps at the viewport width minus the page gutter, so at 390px it fills the screen without horizontal scroll; the three-column model card shrinks with it.",
+  "accessibility": [
+    "The trigger has aria-haspopup=\"listbox\" and aria-expanded; the panel is a role=\"listbox\" with role=\"group\" sections per provider and role=\"option\" rows with aria-selected.",
+    "Arrow keys move the active option via aria-activedescendant, Enter selects, Escape closes and returns focus to the trigger.",
+    "Speed and quality dots carry an aria-label such as \"Speed 2 of 3, quality 3 of 3\", and providers use text initials instead of logos."
+  ],
+  "compatibleWith": [
+    "application-combobox",
+    "application-api-rate-limit-meter",
+    "application-dropdown"
+  ],
+  "integration": {
+    "note": "The example page has a demo loop for previews: with ?autoplay=1 the menu opens, the highlight walks down three rows, selects, the spec card updates and the menu closes, then it reopens (about 8 s). The loop never moves focus or scrolls the parent page. It pauses off screen and stops on the first press."
+  },
+  "variants": [
+    {
+      "id": "model-picker-1",
+      "title": "Model Picker",
+      "description": "Open picker with Claude Opus 5.5 selected and tagged Recommended, Claude Haiku 5, GPT-5.2, GPT-5.2 mini and Gemini 3 Pro grouped under Anthropic, OpenAI and Google, and a context / price / knowledge card below the trigger.",
+      "source": {
+        "html": "../../../../public/examples/application/model-picker/1.html",
+        "tsx": "tsx/ModelPickerVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "closed",
+        "open",
+        "active",
+        "selected"
+      ],
+      "accessibility": [
+        "Choosing a model by click or keyboard updates the trigger label, its provider square and the model card together."
+      ]
+    },
+    {
+      "id": "model-picker-1-dark",
+      "title": "Model Picker (Dark)",
+      "description": "Model Picker adapted for dark surfaces, with status colors and the accent re-tuned for contrast on gray-900.",
+      "source": {
+        "html": "../../../../public/examples/application/model-picker/1-dark.html",
+        "tsx": "tsx/ModelPickerVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "closed",
+        "open",
+        "active",
+        "selected"
+      ],
+      "accessibility": [
+        "Text, status colors and focus rings are tuned to meet WCAG AA contrast against the gray-900 card and gray-950 page."
+      ]
+    }
+  ]
+}

@@ -1,7 +1,9 @@
 import Link from 'next/link'
 
-import ComponentGrid from '../ui/ComponentGrid'
+import BrowseGrid from './BrowseGrid'
 import ComponentsSidebar from '../ui/ComponentsSidebar'
+import { orderForBrowsing, toCardData } from '../../src/lib/featured'
+import { getIosPieces } from '../../src/lib/ios-registry'
 import { collectionTitles, getCollection, getCollectionNames, getSidebarGroups } from '../../src/lib/content'
 
 const commonNeeds = [
@@ -57,9 +59,6 @@ export const metadata = {
     'Browse every Tessera UI component by collection, or search by what you are building.',
 }
 
-function toCardData({ slug, category, title, description, terms, components, thumbnails, updated }) {
-  return { slug, category, title, description, terms, thumbnails, updated, components: components.map(({ title: variantTitle }) => ({ title: variantTitle })) }
-}
 
 export default function ComponentsPage() {
   const collections = getCollectionNames().map((category) => ({
@@ -67,8 +66,12 @@ export default function ComponentsPage() {
     title: collectionTitles[category] ?? category,
     components: getCollection(category),
   }))
-  const components = collections.flatMap(({ components: items }) => items.map(toCardData))
+  const components = orderForBrowsing(collections.flatMap(({ components: items }) => items)).map(toCardData)
   const tabs = collections.map(({ category, title, components: items }) => ({ id: category, label: title, count: items.length }))
+  const iosCount = getIosPieces().length
+  if (iosCount > 0) {
+    tabs.push({ id: 'ios', label: 'SwiftUI', count: iosCount, link: '/ios' })
+  }
 
   return (
     <div className="flex w-full items-start">
@@ -94,7 +97,7 @@ export default function ComponentsPage() {
             ))}
           </div>
           <div className="mt-10">
-            <ComponentGrid components={components} tabs={tabs} />
+            <BrowseGrid components={components} tabs={tabs} />
           </div>
         </div>
       </main>

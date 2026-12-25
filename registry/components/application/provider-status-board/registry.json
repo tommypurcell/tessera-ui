@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "name": "application-provider-status-board",
+  "title": "Provider Status Board",
+  "description": "Uptime board for model providers with a state pill, 30 daily uptime bars with hover tooltips, 30-day uptime, p50 latency, and an All / Incidents filter.",
+  "category": "application/data-display",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tier": "pro",
+  "tags": [
+    "status",
+    "uptime",
+    "llm",
+    "providers",
+    "incidents",
+    "latency"
+  ],
+  "useWhen": [
+    "An AI product routes requests across several model providers and people need to see which ones are healthy right now.",
+    "A month of daily history matters, so a single status dot is not enough.",
+    "People triage by filtering down to providers that had incidents."
+  ],
+  "avoidWhen": [
+    "You are publishing your own service's public status page with components and an incident log; use `status-page-board` instead.",
+    "You only need a live connected / disconnected indicator; use `connection-status-pill`.",
+    "The data is request volume or quota rather than availability; use `api-rate-limit-meter`."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "Uptime and latency wrap under the provider name at narrow widths while the 30 bars stay full width and flex to fit; the footer drops its date labels below the sm breakpoint and keeps the legend.",
+  "accessibility": [
+    "The All / Incidents control is a role=\"radiogroup\" of role=\"radio\" buttons with aria-checked kept in sync.",
+    "Each bar strip is role=\"img\" with a text summary such as \"OpenAI API: 26 of 30 days operational\", so the history is not conveyed by color alone.",
+    "Provider state is written as text in the pill, and the legend names every bar color."
+  ],
+  "compatibleWith": [
+    "application-status-page-board",
+    "application-connection-status-pill",
+    "application-model-picker"
+  ],
+  "integration": {
+    "note": "The example page has a demo loop for previews: with ?autoplay=1 a new day cell slides in on every row each 1.2 s, Google Gemini flashes Degraded for three days then recovers, and p50 latencies tick. It pauses off screen and stops on the first press. In your app append days from your health checks."
+  },
+  "variants": [
+    {
+      "id": "provider-status-board-1",
+      "title": "Provider Status Board",
+      "description": "Anthropic operational with one degraded day, OpenAI degraded, Google Gemini fully green, and Mistral in an outage today, over Nov 25 to Dec 24, 2026.",
+      "source": {
+        "html": "../../../../public/examples/application/provider-status-board/1.html",
+        "tsx": "tsx/ProviderStatusBoardVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "all",
+        "incidents",
+        "tooltip"
+      ],
+      "accessibility": [
+        "Choosing Incidents hides providers whose 30 bars are all green and updates aria-checked on the segmented control."
+      ]
+    },
+    {
+      "id": "provider-status-board-1-dark",
+      "title": "Provider Status Board (Dark)",
+      "description": "Provider Status Board adapted for dark surfaces, with status colors and the accent re-tuned for contrast on gray-900.",
+      "source": {
+        "html": "../../../../public/examples/application/provider-status-board/1-dark.html",
+        "tsx": "tsx/ProviderStatusBoardVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "all",
+        "incidents",
+        "tooltip"
+      ],
+      "accessibility": [
+        "Text, status colors and focus rings are tuned to meet WCAG AA contrast against the gray-900 card and gray-950 page."
+      ]
+    }
+  ]
+}

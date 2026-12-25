@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "platform": "ios",
+  "name": "ios-animated-text",
+  "slug": "animated-text",
+  "title": "Animated text",
+  "description": "Six text effects in one screen: fade up, typing, gradient hue, mask reveal, neon glow and a sine wave.",
+  "type": "animation",
+  "category": "text",
+  "tier": "pro",
+  "tags": [
+    "text",
+    "typography",
+    "phaseAnimator",
+    "timelineview",
+    "hero"
+  ],
+  "useWhen": [
+    "A headline, empty state or onboarding line that needs one small, looping text effect.",
+    "Learning phaseAnimator: four of the six effects are a single phaseAnimator with two phases."
+  ],
+  "avoidWhen": [
+    "Body text or anything users must read quickly: every effect loops forever.",
+    "Text that changes at runtime in the typing card: the prefix count is hard-coded to the 16-letter string."
+  ],
+  "accessibility": [
+    "No Reduce Motion handling: show the plain Text when accessibilityReduceMotion is on.",
+    "The typing and wave cards change their text every frame; give them a fixed accessibilityLabel so VoiceOver reads the whole word.",
+    "The neon and gradient cards rely on color only; keep the contrast of the text itself at 4.5:1."
+  ],
+  "related": [
+    "symbol-effects",
+    "marketing-rotating-text",
+    "application-text-shimmer"
+  ],
+  "requirements": {
+    "minIOS": "17.0",
+    "minIOSSource": "compiled with xcodebuild at this deployment target (2026-12-24); not run on that OS",
+    "projectTarget": "17.0",
+    "xcode": "26",
+    "frameworks": [
+      "SwiftUI"
+    ],
+    "packages": [],
+    "assets": [],
+    "apis": [
+      "phaseAnimator",
+      "TimelineView",
+      "hueRotation",
+      "mask",
+      "shadow"
+    ]
+  },
+  "files": [
+    {
+      "path": "swift/AnimatedTextApp.swift",
+      "role": "app",
+      "language": "swift",
+      "lines": 74
+    },
+    {
+      "path": "swift/Reel.swift",
+      "role": "app",
+      "language": "swift",
+      "lines": 216
+    }
+  ],
+  "integration": {
+    "kind": "demo-app",
+    "extract": [
+      "ContentView cards (each card is one effect)",
+      "card(_:) helper"
+    ],
+    "note": "AnimatedTextApp.swift holds the screen in the preview (ContentView). Reel.swift is the X-post layout behind the -reel launch argument; keep it, or delete that branch in the App and drop the file."
+  },
+  "preview": {
+    "video": "/ios/animated-text.mp4",
+    "poster": "/ios/animated-text.jpg",
+    "frame": "/ios/frame/iphone.png",
+    "width": 540,
+    "height": 1174,
+    "fps": 30,
+    "durationSeconds": 8.4,
+    "source": "Simulator recording (iPhone 17 Pro, iOS 26.5) of ContentView, the app's default screen; trimmed to a seamless loop"
+  },
+  "install": {
+    "paste": [
+      "Copy AnimatedTextApp.swift and Reel.swift into your Xcode target (or delete the -reel branch and skip Reel.swift).",
+      "Delete the @main App struct if your project already has one.",
+      "Take the effect you want out of ContentView; each card is self-contained."
+    ],
+    "cli": {
+      "command": "npx tessera-ui add --swift animated-text",
+      "status": "coming"
+    }
+  },
+  "source": {
+    "repo": "motion-lab",
+    "path": "SwiftUI/AnimatedText",
+    "license": "MIT",
+    "post": "https://x.com/purcelldev/status/2121248596200996962"
+  }
+}

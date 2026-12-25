@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "platform": "ios",
+  "name": "ios-card-reveal",
+  "slug": "card-reveal",
+  "title": "Card reveal",
+  "description": "Travel card that lifts on tap; the photo slides up and the title, chips and price fade in one by one.",
+  "type": "component",
+  "category": "cards",
+  "tier": "pro",
+  "tags": [
+    "card",
+    "phaseAnimator",
+    "reveal",
+    "travel",
+    "shadow"
+  ],
+  "useWhen": [
+    "A product, trip or listing card that expands into its details in place, without navigating.",
+    "You want a tap to feel physical: phaseAnimator runs lift, hold and settle on one trigger, and each detail row has its own delay."
+  ],
+  "avoidWhen": [
+    "Cards in a scrolling list: the card is a fixed 660 × 932 canvas drawn at reel scale, not a flexible layout.",
+    "Content that needs to be read before the tap: details are hidden until revealed."
+  ],
+  "accessibility": [
+    "No accessibility labels or Reduce Motion handling in the source; add both.",
+    "Make the card a Button with a label and an accessibilityHint (\"shows trip details\"); the reveal is tap only.",
+    "With Reduce Motion, skip the lift and fade the details in together."
+  ],
+  "related": [
+    "glass-weather-carousel",
+    "tilt-parallax-card",
+    "application-property-listing-card"
+  ],
+  "requirements": {
+    "minIOS": "17.0",
+    "minIOSSource": "compiled with xcodebuild at this deployment target (2026-12-24); not run on that OS",
+    "projectTarget": "26.0",
+    "xcode": "26",
+    "frameworks": [
+      "SwiftUI"
+    ],
+    "packages": [],
+    "assets": [],
+    "apis": [
+      "phaseAnimator",
+      "@Entry environment value",
+      "ViewModifier",
+      "Shape",
+      "Canvas",
+      "@Observable"
+    ]
+  },
+  "files": [
+    {
+      "path": "swift/CardRevealApp.swift",
+      "role": "app",
+      "language": "swift",
+      "lines": 271
+    },
+    {
+      "path": "swift/ReelKit.swift",
+      "role": "app",
+      "language": "swift",
+      "lines": 101
+    },
+    {
+      "path": "swift/CardRevealScreen.swift",
+      "role": "demo",
+      "language": "swift",
+      "lines": 49
+    }
+  ],
+  "integration": {
+    "kind": "demo-app",
+    "extract": [
+      "LiftingCard (phaseAnimator lift)",
+      "Card + Photo + Reveal (the travel card)",
+      "EnvironmentValues.revealed"
+    ],
+    "note": "CardRevealApp.swift holds the card, its timing (Show) and the X-post layout; ReelKit.swift has hex() and the reel frame. CardRevealScreen.swift (added by Tessera) is the preview screen. The card is drawn in reel points (660 wide); scale it to your layout."
+  },
+  "preview": {
+    "video": "/ios/card-reveal.mp4",
+    "poster": "/ios/card-reveal.jpg",
+    "frame": "/ios/frame/iphone.png",
+    "width": 540,
+    "height": 1174,
+    "fps": 30,
+    "durationSeconds": 9.0,
+    "source": "Simulator recording (iPhone 17 Pro, iOS 26.5) of CardRevealScreen.swift (added for the library) built with the files above; trimmed to a seamless loop"
+  },
+  "install": {
+    "paste": [
+      "Copy CardRevealApp.swift, ReelKit.swift and CardRevealScreen.swift into your Xcode target.",
+      "Delete the @main App struct if your project already has one, and show CardRevealScreen().",
+      "For your own card, keep LiftingCard, Reveal and the revealed environment value; drive tap/open from your state instead of Show."
+    ],
+    "cli": {
+      "command": "npx tessera-ui add --swift card-reveal",
+      "status": "coming"
+    }
+  },
+  "source": {
+    "repo": "motion-lab",
+    "path": "SwiftUI/CardReveal",
+    "license": "MIT",
+    "post": "https://x.com/purcelldev/status/2123589752180056488"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "name": "application-ai-side-panel",
+  "title": "AI Side Panel",
+  "description": "A product spec with an assistant docked on the right: it summarises the page, answers about a passage you select, and proposes edits as word-diff cards with Apply and Skip; applied edits flash into the page and can be undone. Suggested questions sit as chips and the panel collapses.",
+  "category": "application/chat-bubbles",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "ai",
+    "assistant",
+    "side-panel",
+    "copilot",
+    "diff",
+    "document",
+    "spec",
+    "chat"
+  ],
+  "useWhen": [
+    "An assistant that reads the page beside it and proposes edits section by section, with each edit reviewed before it applies.",
+    "People should be able to select a passage and ask about it or ask for a rewrite of just that part.",
+    "The document stays the main surface and the assistant can be collapsed out of the way."
+  ],
+  "avoidWhen": [
+    "Edits happen at the cursor inside the text itself; use `application-inline-ai-rewrite`.",
+    "It is a standalone conversation with no document beside it; use `application-ai-chat-thread`.",
+    "You only need the message input with attachments and model choice; use `application-ai-composer`."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "From 1024 px the page and panel sit side by side in a 640 px tall card with independent scrolling and the panel slides shut to zero width. Below that the panel stacks under the page (its log capped at 30 rem) and collapse simply hides it; the Rules table drops its Applies to column under 640 px.",
+  "accessibility": [
+    "Both the header Assistant button and the panel collapse button carry aria-expanded and aria-controls, kept in sync by the script; collapsing returns focus to the header button.",
+    "The message log is a polite live region, so streamed answers and edit proposals are read out; diff removals use strikethrough as well as red.",
+    "Apply, Skip and Undo are buttons with text labels; the selected passage shows as a removable quote chip with an aria-labelled remove button."
+  ],
+  "compatibleWith": [
+    "application-inline-ai-rewrite",
+    "application-ai-chat-thread",
+    "application-ai-composer"
+  ],
+  "integration": {
+    "note": "Replies are scripted and stream word by word; edits are full-section replacements diffed against the current text. Wire `edits` and `answers` (TSX props) to your model; Apply calls `onApply(sectionId, text)`."
+  },
+  "variants": [
+    {
+      "id": "ai-side-panel-1",
+      "title": "Shared inbox spec",
+      "description": "A Draft spec for shared inbox auto-assignment with Summary, Problem, Goals, Rules and Rollout; chips summarise, tighten the problem, make the goals measurable or list what is still open.",
+      "source": {
+        "html": "../../../../public/examples/application/ai-side-panel/1.html",
+        "tsx": "tsx/AiSidePanelVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "empty",
+        "thinking",
+        "answer",
+        "edit-proposed",
+        "edit-applied",
+        "passage-selected",
+        "collapsed"
+      ],
+      "accessibility": [
+        "Select any text in Summary, Problem, Goals or Rollout to switch the chips to Tighten this and Explain this for that passage."
+      ]
+    },
+    {
+      "id": "ai-side-panel-1-dark",
+      "title": "Shared inbox spec (Dark)",
+      "description": "Shared inbox spec tuned for dark surfaces: gray-900 card on a gray-950 page, violet-400 accent, and diff and status tints re-balanced for contrast.",
+      "source": {
+        "html": "../../../../public/examples/application/ai-side-panel/1-dark.html",
+        "tsx": "tsx/AiSidePanelVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "empty",
+        "thinking",
+        "answer",
+        "edit-proposed",
+        "edit-applied",
+        "passage-selected",
+        "collapsed"
+      ],
+      "accessibility": [
+        "Text, hairlines, diff tints and the violet accent are re-tuned for WCAG AA contrast on the dark surface rather than inverted."
+      ]
+    }
+  ]
+}

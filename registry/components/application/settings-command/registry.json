@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "name": "application-settings-command",
+  "title": "Settings Command Search",
+  "description": "Settings page with a command-style search that filters setting rows across every section, highlights the match, shows each result's section as a breadcrumb, and jumps to the chosen setting with a ring flash.",
+  "category": "application/navigation",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "application",
+    "settings-command",
+    "settings",
+    "search",
+    "command",
+    "keyboard",
+    "filter",
+    "preferences"
+  ],
+  "useWhen": [
+    "A settings area has dozens of options spread over several sections and people search instead of browsing.",
+    "Keyboard users expect arrow keys and Enter to pick a result, and Escape to clear.",
+    "Results need context (which section a setting lives in) before people jump to it."
+  ],
+  "avoidWhen": [
+    "There are only a handful of settings on one page; a plain `settings-nav-list` is enough.",
+    "Search should run app-wide commands, not just settings; use the `command` palette.",
+    "You only need a search field over a single list; use `sidebar-search-filter`."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "Left nav becomes a horizontally scrolling chip row under 640px and the content list goes full width; results keep their breadcrumb on a second line so nothing overflows at 390px.",
+  "accessibility": [
+    "The search is a role=\"combobox\" with aria-expanded, aria-controls and aria-activedescendant tracking the highlighted result.",
+    "Results are a role=\"listbox\" of role=\"option\" rows with aria-selected; the match is wrapped in <mark> so it is not conveyed by color alone.",
+    "Jumping to a setting moves focus to its control, and the result count is announced in a polite live region."
+  ],
+  "compatibleWith": [
+    "application-settings-nav-list",
+    "application-kbd",
+    "application-command"
+  ],
+  "variants": [
+    {
+      "id": "settings-command-1",
+      "title": "Settings with command search",
+      "description": "Six-section settings page with a filter-as-you-type search, highlighted matches, section breadcrumbs, arrow-key selection and jump-with-flash.",
+      "source": {
+        "html": "../../../../public/examples/application/settings-command/1.html",
+        "tsx": "tsx/SettingsCommandVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "browsing",
+        "searching",
+        "no-results",
+        "jumped"
+      ],
+      "accessibility": [
+        "Typing, arrow keys, Enter and Escape update the listbox, aria-activedescendant and the live result count together."
+      ]
+    },
+    {
+      "id": "settings-command-1-dark",
+      "title": "Settings with command search (Dark)",
+      "description": "Settings Command Search tuned for dark surfaces: gray-950 page, gray-900 cards, blue-500 accent.",
+      "source": {
+        "html": "../../../../public/examples/application/settings-command/1-dark.html",
+        "tsx": "tsx/SettingsCommandVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "browsing",
+        "searching",
+        "no-results",
+        "jumped"
+      ],
+      "accessibility": [
+        "Text, borders and the blue-500 accent are re-tuned for WCAG AA contrast on gray-900 surfaces, not a color inversion."
+      ]
+    }
+  ]
+}

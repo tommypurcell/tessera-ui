@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "platform": "ios",
+  "name": "ios-gyro-photo-cards",
+  "slug": "gyro-photo-cards",
+  "title": "Gyro photo cards",
+  "description": "Photo cards whose layers (photo, title, sheen) shift at different depths as the phone tilts, read from CoreMotion, paging between three places. SwiftUI remake of a popular web/X animation post.",
+  "type": "animation",
+  "category": "cards",
+  "tier": "pro",
+  "tags": [
+    "coremotion",
+    "gyro",
+    "parallax",
+    "tilt",
+    "photos",
+    "remake"
+  ],
+  "useWhen": [
+    "A travel or collection screen where real device tilt should add depth to photo cards.",
+    "Learning CoreMotion with a fallback: real motion first, then drag, then a scripted idle tilt."
+  ],
+  "avoidWhen": [
+    "You want illustrated depth layers: see tilt-parallax-card for a layered-art version.",
+    "Motion-sensitive audiences unless Reduce Motion is honoured."
+  ],
+  "accessibility": [
+    "The source has no accessibility labels and no Reduce Motion handling; add both before shipping.",
+    "Label each card with its place name.",
+    "Stop reading device motion when Reduce Motion is on."
+  ],
+  "related": [
+    "tilt-parallax-card",
+    "parallax-carousel"
+  ],
+  "requirements": {
+    "minIOS": "17.0",
+    "minIOSSource": "type-checked with swiftc at this deployment target and built with xcodebuild in the demo app (target 17.0) on 2026-12-24; run on the iOS 26.5 Simulator, not on iOS 17",
+    "projectTarget": "17.0",
+    "xcode": "26",
+    "frameworks": [
+      "SwiftUI",
+      "CoreMotion"
+    ],
+    "packages": [],
+    "assets": [
+      "Image set \"photo_mountain\"",
+      "Image set \"photo_lighthouse\"",
+      "Image set \"photo_desert\""
+    ],
+    "apis": [
+      "CMMotionManager",
+      "TimelineView",
+      "DragGesture"
+    ]
+  },
+  "files": [
+    {
+      "path": "swift/TiltParallax.swift",
+      "role": "component",
+      "language": "swift",
+      "lines": 124
+    },
+    {
+      "path": "swift/Reel.swift",
+      "role": "demo",
+      "language": "swift",
+      "lines": 107
+    }
+  ],
+  "integration": {
+    "kind": "drop-in",
+    "extract": [
+      "the card view",
+      "TiltMotion (CoreMotion wrapper)"
+    ],
+    "note": "Needs Reel.swift (included) for the page stepping and 3 photo image sets (not included). On the Simulator there is no motion data, so the recording shows the scripted idle tilt; on a device it follows the gyro."
+  },
+  "preview": {
+    "video": "/ios/gyro-photo-cards.mp4",
+    "poster": "/ios/gyro-photo-cards.jpg",
+    "frame": "/ios/frame/iphone.png",
+    "width": 540,
+    "height": 1174,
+    "fps": 30,
+    "durationSeconds": 12.0,
+    "source": "Simulator recording (iPhone 17 Pro, iOS 26.5) of the SwiftAnimationsDemo app launched with -demo TiltParallax; cut to a seamless loop"
+  },
+  "install": {
+    "paste": [
+      "Copy TiltParallax.swift and Reel.swift into your Xcode target.",
+      "Add image sets named photo_mountain, photo_lighthouse, photo_desert to your asset catalog (not included; use your own images).",
+      "Show TiltParallax() full screen; it fills the screen and sets its own background."
+    ],
+    "cli": {
+      "command": "npx tessera-ui add --swift gyro-photo-cards",
+      "status": "coming"
+    }
+  },
+  "source": {
+    "repo": "SwiftAnimationsDemo",
+    "path": "App/Animations/TiltParallax.swift",
+    "license": "Owner's own code (license to confirm; recommended MIT like motion-lab)"
+  }
+}

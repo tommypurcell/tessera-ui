@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "name": "application-spotlight-palette",
+  "title": "Spotlight Command Palette",
+  "description": "Spotlight-style command palette over a dimmed app: fuzzy search with highlighted matches, grouped results with icons and shortcuts, a live preview pane for the highlighted page, action, person or document, Tab-cycled filters, and an Ask AI row for anything the index cannot answer.",
+  "category": "application/navigation",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "application",
+    "spotlight-palette",
+    "command",
+    "palette",
+    "search",
+    "spotlight",
+    "keyboard",
+    "fuzzy",
+    "preview",
+    "ai"
+  ],
+  "useWhen": [
+    "An app has more pages, actions, people and documents than a menu can hold and people navigate by typing.",
+    "Keyboard users expect ⌘K, arrows, Enter, Tab and Escape to do the whole job.",
+    "Seeing what a result is before opening it saves a wrong click: pages, people and docs each get a preview."
+  ],
+  "avoidWhen": [
+    "You only need grouped results without a preview; use `command`.",
+    "Search is scoped to one settings page; use `settings-command`.",
+    "The list is a plain filterable table; use `sidebar-search-filter`."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "Under 640px the preview pane is hidden and the result list takes the full palette width; shortcut hints collapse to the footer. Nothing scrolls sideways at 390px.",
+  "accessibility": [
+    "The input is a role=\"combobox\" with aria-activedescendant tracking the highlighted option in a role=\"listbox\".",
+    "Matched characters are wrapped in <mark>, so matches are not conveyed by color alone.",
+    "The preview pane is aria-live=\"polite\" and the result count is announced; filters are toggle buttons with aria-pressed."
+  ],
+  "compatibleWith": [
+    "application-command",
+    "application-kbd",
+    "application-settings-command"
+  ],
+  "variants": [
+    {
+      "id": "spotlight-palette-1",
+      "title": "Palette with live preview",
+      "description": "Fuzzy search with highlighted matches, Recent / Pages / Actions / People / Documents groups, Tab-cycled filters, a preview pane that follows the highlight, and an Ask AI row for unmatched queries.",
+      "source": {
+        "html": "../../../../public/examples/application/spotlight-palette/1.html",
+        "tsx": "tsx/SpotlightPaletteVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "idle-recent",
+        "searching",
+        "filtered",
+        "no-results",
+        "ask-ai"
+      ],
+      "accessibility": [
+        "Arrow keys, Enter, Tab and Escape update the listbox, the preview and the live count together."
+      ]
+    },
+    {
+      "id": "spotlight-palette-1-dark",
+      "title": "Palette with live preview (Dark)",
+      "description": "Spotlight Command Palette tuned for dark surfaces: gray-950 page, gray-900 palette, violet accent.",
+      "source": {
+        "html": "../../../../public/examples/application/spotlight-palette/1-dark.html",
+        "tsx": "tsx/SpotlightPaletteVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "idle-recent",
+        "searching",
+        "filtered",
+        "no-results",
+        "ask-ai"
+      ],
+      "accessibility": [
+        "Text, borders and the violet accent are re-tuned for WCAG AA contrast on gray-900 surfaces, not a color inversion."
+      ]
+    }
+  ]
+}

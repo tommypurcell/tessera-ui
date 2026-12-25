@@ -1,3 +1,6 @@
+'use client'
+
+import { useEffect, useRef } from 'react'
 import type { HTMLAttributes, ReactNode } from 'react'
 
 export type TesseraComponentState = 'default' | 'loading' | 'empty' | 'error'
@@ -18,9 +21,94 @@ export type ComparisonSliderVariant1DarkProps = Omit<HTMLAttributes<HTMLDivEleme
   errorContent?: ReactNode
 }
 
+// Before/after compare: one photo, the "before" layer is the same image with a flat filter.
+// Pointer down anywhere jumps the divider there; dragging tracks the pointer 1:1 (pointer capture,
+// one write per animation frame, no CSS transition while dragging). Arrow keys nudge it.
+function wireCompare(root: HTMLElement): () => void {
+  const before = root.querySelector<HTMLElement>('[data-compare-before]')
+  const handle = root.querySelector<HTMLElement>('[data-compare-handle]')
+  if (!before || !handle) return () => {}
+  const labels = Array.from(root.querySelectorAll<HTMLElement>('[data-compare-label]'))
+  let position = Number(handle.getAttribute('aria-valuenow') ?? 50)
+  let pending = position
+  let frame = 0
+  let left = 0
+  let width = 1
+
+  const paint = () => {
+    frame = 0
+    position = pending
+    const value = position.toFixed(2)
+    before.style.clipPath = `inset(0 ${(100 - position).toFixed(2)}% 0 0)`
+    handle.style.left = `${value}%`
+    handle.setAttribute('aria-valuenow', String(Math.round(position)))
+    handle.setAttribute('aria-valuetext', `${Math.round(position)}% before`)
+    // Fade a corner label out when the divider is about to cover it.
+    labels.forEach((label) => {
+      const hidden = label.dataset.compareLabel === 'before' ? position < 18 : position > 82
+      label.style.opacity = hidden ? '0' : '1'
+    })
+  }
+  const setPosition = (next: number) => {
+    pending = Math.min(100, Math.max(0, next))
+    if (!frame) frame = requestAnimationFrame(paint)
+  }
+  const fromPointer = (event: PointerEvent) => setPosition(((event.clientX - left) / width) * 100)
+
+  const onPointerDown = (event: PointerEvent) => {
+    if (event.button !== 0) return
+    // Measure once per drag (inside the border, where the percentages apply).
+    left = root.getBoundingClientRect().left + root.clientLeft
+    width = root.clientWidth || 1
+    root.setPointerCapture(event.pointerId)
+    root.dataset.dragging = ''
+    fromPointer(event)
+    event.preventDefault()
+  }
+  const onPointerMove = (event: PointerEvent) => {
+    if (root.hasPointerCapture(event.pointerId)) fromPointer(event)
+  }
+  const onPointerUp = (event: PointerEvent) => {
+    if (root.hasPointerCapture(event.pointerId)) root.releasePointerCapture(event.pointerId)
+    delete root.dataset.dragging
+  }
+  const onKeyDown = (event: KeyboardEvent) => {
+    const step = event.shiftKey ? 10 : 1
+    const moves: Record<string, number> = {
+      ArrowLeft: pending - step,
+      ArrowDown: pending - step,
+      ArrowRight: pending + step,
+      ArrowUp: pending + step,
+      PageDown: pending - 10,
+      PageUp: pending + 10,
+      Home: 0,
+      End: 100,
+    }
+    if (!(event.key in moves)) return
+    event.preventDefault()
+    setPosition(moves[event.key])
+  }
+
+  root.addEventListener('pointerdown', onPointerDown)
+  root.addEventListener('pointermove', onPointerMove)
+  root.addEventListener('pointerup', onPointerUp)
+  root.addEventListener('pointercancel', onPointerUp)
+  handle.addEventListener('keydown', onKeyDown)
+  setPosition(position)
+  return () => {
+    cancelAnimationFrame(frame)
+    root.removeEventListener('pointerdown', onPointerDown)
+    root.removeEventListener('pointermove', onPointerMove)
+    root.removeEventListener('pointerup', onPointerUp)
+    root.removeEventListener('pointercancel', onPointerUp)
+    handle.removeEventListener('keydown', onKeyDown)
+  }
+}
+
 /**
  * Copy-and-own Tailwind component with content slots and explicit application states.
  * Omitting the optional props preserves the original markup and visual design.
+ * Interaction is plain DOM code (wireCompare) so it behaves the same as the HTML version.
  */
 export function ComparisonSliderVariant1Dark({
   className,
@@ -34,45 +122,54 @@ export function ComparisonSliderVariant1Dark({
   errorContent,
   ...props
 }: ComparisonSliderVariant1DarkProps) {
+  const rootReference = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const roots = Array.from(rootReference.current?.querySelectorAll<HTMLElement>('[data-compare]') ?? [])
+    const cleanups = roots.map((root) => wireCompare(root))
+    return () => cleanups.forEach((cleanup) => cleanup())
+  }, [state, children, renderContent])
+
   const defaultContent = (
     <>
-      <div id="compare-1-dark" className="group relative aspect-video w-full overflow-hidden rounded-lg border border-gray-800 select-none">
+      <div data-compare className="group relative aspect-video w-full cursor-ew-resize touch-pan-y overflow-hidden rounded-lg border border-gray-800 select-none">
             <img
               src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=640&h=360&fit=crop"
-              alt="After: renovated living room with bright natural light"
+              alt="Living room photo, before and after colour grading"
+              draggable="false"
               className="absolute inset-0 size-full object-cover"
             />
       
-            <div className="js-reveal absolute inset-0 size-full overflow-hidden" style={{clipPath: 'inset(0 50% 0 0)'}}>
+            <div data-compare-before className="absolute inset-0 size-full overflow-hidden" style={{clipPath: 'inset(0 50% 0 0)'}}>
               <img
-                src="https://images.unsplash.com/photo-1484154218962-a197022b5858?w=640&h=360&fit=crop"
-                alt="Before: outdated living room with dim lighting"
+                src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=640&h=360&fit=crop"
+                alt=""
+                draggable="false"
                 className="absolute inset-0 size-full object-cover"
+                style={{filter: 'saturate(0.2) contrast(0.82) brightness(0.92) sepia(0.18)'}}
               />
             </div>
       
             <div
-              className="js-handle pointer-events-none absolute inset-y-0 w-0.5 bg-white shadow-[0_0_0_1px_rgba(0,0,0,0.4)]"
-              style={{left: '50%', transform: 'translateX(-50%)'}}
+              data-compare-handle
+              role="slider"
+              tabIndex={0}
+              aria-label="Before and after position"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={50}
+              aria-valuetext="50% before"
+              className="absolute inset-y-0 w-0.5 -translate-x-1/2 bg-white shadow-[0_0_0_1px_rgba(0,0,0,0.4)] outline-none"
+              style={{left: '50%'}}
             >
-              <span className="absolute top-1/2 left-1/2 flex size-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-gray-900 text-white shadow-md ring-1 ring-white/20">
+              <span className="absolute top-1/2 left-1/2 flex size-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-gray-900 text-white ring-1 ring-white/20 shadow-md transition-transform duration-150 group-hover:scale-110 group-data-dragging:scale-110 group-has-focus-visible:ring-2 group-has-focus-visible:ring-blue-500 motion-reduce:transition-none">
                 <svg className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M8 7l-5 5 5 5M16 7l5 5-5 5" />
                 </svg>
               </span>
             </div>
       
-            <input
-              type="range"
-              min="0"
-              max="100"
-              value="50"
-              aria-label="Comparison slider position"
-              className="js-slider absolute inset-0 size-full cursor-ew-resize appearance-none bg-transparent opacity-0"
-            />
-      
-            <span className="pointer-events-none absolute top-3 left-3 rounded bg-black/70 px-2 py-1 text-xs font-medium text-white">Before</span>
-            <span className="pointer-events-none absolute top-3 right-3 rounded bg-black/70 px-2 py-1 text-xs font-medium text-white">After</span>
+            <span data-compare-label="before" className="pointer-events-none absolute top-3 left-3 rounded bg-black/70 px-2 py-1 text-xs font-medium text-white transition-opacity duration-150">Before</span>
+            <span data-compare-label="after" className="pointer-events-none absolute top-3 right-3 rounded bg-black/70 px-2 py-1 text-xs font-medium text-white transition-opacity duration-150">After</span>
           </div>
     </>
   )
@@ -89,7 +186,7 @@ export function ComparisonSliderVariant1Dark({
             : defaultContent)
 
   return (
-    <div className={className} aria-busy={state === 'loading' || undefined} {...props}>
+    <div ref={rootReference} className={className} aria-busy={state === 'loading' || undefined} {...props}>
       {before}
       {content}
       {after}

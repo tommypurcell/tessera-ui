@@ -1,45 +1,84 @@
-import Link from 'next/link'
+import { ArrowUpRight } from 'lucide-react'
 
-export default function ComponentCard({ component }) {
-  const count = component.components.length
-  const { light, dark } = component.thumbnails ?? {}
+import CardLink from './CardLink'
+import LivePreview from './LivePreview'
+import './library-card.css'
+
+const tagLabels = { pro: 'Pro', new: 'New', swift: 'SwiftUI' }
+
+// The one tag a card shows after its title.
+export function CardTag({ tag }) {
+  if (!tagLabels[tag]) {
+    return null
+  }
+  return <span className={`lib-tag lib-tag-${tag}`}>{tagLabels[tag]}</span>
+}
+
+// The shared card: preview well on top, a 52px footer strip with the title
+// (its link covers the whole card), one tag, and a category label with ↗.
+// `compact` (narrow two-up phone grids) hides the label on small screens.
+// `quickLook` (homepage only): the detail of the `tessera:quicklook` event a
+// plain click sends, so the card opens in the quick look (see CardLink).
+export function LibraryCard({
+  href,
+  title,
+  tag,
+  label,
+  compact = false,
+  wellClassName = 'aspect-[4/3]',
+  cardProps,
+  quickLook,
+  children,
+}) {
   return (
     <li>
-      <Link
-        href={`/components/${component.category}/${component.slug}`}
-        className="group block overflow-hidden rounded-2xl border border-gray-200 bg-white transition hover:border-gray-300"
-      >
-        <div className="relative aspect-[16/9] overflow-hidden border-b border-gray-200 bg-gray-50">
-          {light && (
-            <img
-              src={light}
-              alt=""
-              loading="lazy"
-              className={`size-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02] ${dark ? 'dark:hidden' : ''}`}
-            />
-          )}
-          {dark && (
-            <img
-              src={dark}
-              alt=""
-              loading="lazy"
-              className={`size-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02] ${light ? 'hidden dark:block' : ''}`}
-            />
-          )}
-        </div>
-        <div className="p-4">
-          <div className="flex items-start justify-between gap-3">
-            <h3 className="font-medium text-gray-950">{component.title}</h3>
-            {component.updated && (
-              <span className="shrink-0 text-xs font-medium text-blue-600 dark:text-blue-400">Updated</span>
-            )}
+      <article className="lib-card group" {...cardProps}>
+        <div className={`lib-card-well ${wellClassName}`}>{children}</div>
+        <div className="lib-card-footer">
+          <div className="flex min-w-0 items-center gap-2">
+            <h3 className="lib-card-title">
+              <CardLink href={href} quickLook={quickLook} className="lib-card-link">
+                {title}
+              </CardLink>
+            </h3>
+            <CardTag tag={tag} />
           </div>
-          <p className="mt-1 line-clamp-1 text-sm text-gray-500">
-            {count} {count === 1 ? 'variant' : 'variants'}
-            {component.description ? ` · ${component.description}` : ''}
-          </p>
+          <span className="lib-card-meta">
+            {label && <span className={compact ? 'max-sm:hidden' : undefined}>{label}</span>}
+            <ArrowUpRight className="lib-card-arrow" strokeWidth={1.75} aria-hidden="true" />
+          </span>
         </div>
-      </Link>
+      </article>
     </li>
+  )
+}
+
+// A component in a grid. `live` renders its real example (playing its demo
+// loop while on screen); otherwise its screenshot. Either way the whole card
+// links to the component page.
+export default function ComponentCard({ component, live = false, quickLook = false, tint = null }) {
+  const href = `/components/${component.category}/${component.slug}`
+  const { light, dark } = component.thumbnails ?? {}
+  const tag = component.tag ?? (component.pro ? 'pro' : null)
+  // Screenshots carry their own page background, so they fill the well.
+  const imageClass = 'absolute inset-0 size-full object-cover'
+
+  return (
+    <LibraryCard
+      href={href}
+      title={component.title}
+      tag={tag}
+      label={component.label}
+      quickLook={quickLook ? { kind: 'web', slug: component.slug, category: component.category, href } : undefined}
+    >
+      {live && component.example ? (
+        <LivePreview example={component.example} thumbnails={component.thumbnails} title={component.title} tint={tint} />
+      ) : (
+        <>
+          {light && <img src={light} alt="" loading="lazy" className={`${imageClass} ${dark ? 'dark:hidden' : ''}`} />}
+          {dark && <img src={dark} alt="" loading="lazy" className={`${imageClass} ${light ? 'hidden dark:block' : ''}`} />}
+        </>
+      )}
+    </LibraryCard>
   )
 }

@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "name": "application-agent-plan-editor",
+  "title": "Agent Plan Editor",
+  "description": "An editable agent plan with drag handles, inline step editing and an add-step input that locks into a live checklist with a running indicator and progress bar when started.",
+  "category": "application/developer-tools",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "agent",
+    "plan",
+    "checklist",
+    "drag and drop",
+    "progress"
+  ],
+  "useWhen": [
+    "An agent proposes a multi-step plan and the user should be able to reorder, reword or extend it before execution.",
+    "Execution progress should be shown on the same list the user approved, step by step.",
+    "You want a clear lock point: editing stops once the agent starts."
+  ],
+  "avoidWhen": [
+    "The list is a static to-do the user checks off by hand; use `task-checklist` instead.",
+    "Steps are onboarding tasks for a person rather than agent work; use `onboarding-checklist`.",
+    "You only need reorderable rows without execution state; `drag-handle-row` is simpler."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "Full-width card; step text wraps instead of truncating, the status count stays pinned right of the title, and controls keep 32 px hit areas at 390 px.",
+  "accessibility": [
+    "Each drag handle is a labelled button that also reorders with ArrowUp / ArrowDown, so reordering never requires a pointer.",
+    "The header progress bar is a role=\"progressbar\" with aria-valuenow / aria-valuemax updated as steps finish, and the \"3 of 5 done\" count is a polite live region.",
+    "Each running checklist row carries screen-reader text (Done, Running, Pending) so state is not conveyed by icon alone."
+  ],
+  "compatibleWith": [
+    "application-task-checklist",
+    "application-drag-handle-row",
+    "application-build-status-row"
+  ],
+  "variants": [
+    {
+      "id": "agent-plan-editor-1",
+      "title": "Agent Plan Editor",
+      "description": "Five-step auth migration plan with drag handles, click-to-edit steps, an add-step input and a Start button that runs the checklist at 700 ms per step.",
+      "source": {
+        "html": "../../../../public/examples/application/agent-plan-editor/1.html",
+        "tsx": "tsx/AgentPlanEditorVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "draft",
+        "editing",
+        "running",
+        "done"
+      ],
+      "accessibility": [
+        "Every interaction in the preview updates real state, and ARIA attributes change together with the visible UI."
+      ]
+    },
+    {
+      "id": "agent-plan-editor-1-dark",
+      "title": "Agent Plan Editor (Dark)",
+      "description": "Agent Plan Editor on a gray-950 page with gray-900 surfaces and a blue-500 accent.",
+      "source": {
+        "html": "../../../../public/examples/application/agent-plan-editor/1-dark.html",
+        "tsx": "tsx/AgentPlanEditorVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "draft",
+        "editing",
+        "running",
+        "done"
+      ],
+      "accessibility": [
+        "Text, status and accent colors are retuned for the dark surface (gray-100 / gray-400 text, 400-level status hues) to keep WCAG AA contrast."
+      ]
+    }
+  ]
+}

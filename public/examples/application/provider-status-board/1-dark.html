@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en" class="dark bg-gray-950 font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="bg-gray-950 mx-auto max-w-2xl p-6">
+    <section id="status-1" class="relative rounded-xl border border-gray-800 bg-gray-900">
+      <header class="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+        <div>
+          <h2 class="text-sm font-medium text-gray-100">Model providers</h2>
+          <p class="mt-0.5 text-xs text-gray-400">Last 30 days · checked every 60 s</p>
+        </div>
+        <div role="radiogroup" aria-label="Filter providers" class="inline-flex rounded-lg bg-gray-800 p-0.5 text-xs font-medium">
+          <button type="button" role="radio" aria-checked="true" data-filter="all" class="rounded-md px-2.5 py-1 text-gray-400 hover:text-gray-100 aria-checked:bg-gray-700 aria-checked:text-gray-100 aria-checked:shadow-sm aria-checked:shadow-black/20 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none">All</button>
+          <button type="button" role="radio" aria-checked="false" data-filter="incidents" class="rounded-md px-2.5 py-1 text-gray-400 hover:text-gray-100 aria-checked:bg-gray-700 aria-checked:text-gray-100 aria-checked:shadow-sm aria-checked:shadow-black/20 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none">Incidents <span class="js-count tabular-nums text-gray-500">3</span></button>
+        </div>
+      </header>
+
+      <ul class="js-rows divide-y divide-gray-800 border-t border-gray-800">
+        <li class="js-row px-4 py-3" data-name="Anthropic API" data-days="ggggggggggggggggggggggaggggggg" data-notes="23:Elevated errors on Opus · 38 min">
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span class="text-sm font-medium whitespace-nowrap text-gray-100">Anthropic API</span>
+            <span class="js-state rounded-full bg-green-500/10 px-2 py-0.5 text-[11px] font-medium text-green-400 ring-1 ring-green-400/25 ring-inset">Operational</span>
+            <span class="ml-auto text-xs whitespace-nowrap text-gray-400 tabular-nums"><span class="font-medium text-gray-100">99.94%</span><span class="hidden sm:inline"> uptime</span> · p50 <span class="text-gray-100">412 ms</span></span>
+          </div>
+          <div class="js-bars mt-2.5 flex h-6 gap-[3px]" role="img"></div>
+        </li>
+        <li class="js-row px-4 py-3" data-name="OpenAI API" data-days="gggggggggggaggggggggrgggggggaa" data-notes="12:Slow responses on GPT-5.2 · 1 h 12 min|21:Chat completions outage · 2 h 4 min|29:Elevated latency · 3 h 40 min|30:Elevated latency · ongoing">
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span class="text-sm font-medium whitespace-nowrap text-gray-100">OpenAI API</span>
+            <span class="js-state rounded-full bg-amber-500/10 px-2 py-0.5 text-[11px] font-medium text-amber-300 ring-1 ring-amber-400/25 ring-inset">Degraded</span>
+            <span class="ml-auto text-xs whitespace-nowrap text-gray-400 tabular-nums"><span class="font-medium text-gray-100">99.61%</span><span class="hidden sm:inline"> uptime</span> · p50 <span class="text-gray-100">688 ms</span></span>
+          </div>
+          <div class="js-bars mt-2.5 flex h-6 gap-[3px]" role="img"></div>
+        </li>
+        <li class="js-row px-4 py-3" data-name="Google Gemini API" data-days="gggggggggggggggggggggggggggggg" data-notes="">
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span class="text-sm font-medium whitespace-nowrap text-gray-100">Google Gemini API</span>
+            <span class="js-state rounded-full bg-green-500/10 px-2 py-0.5 text-[11px] font-medium text-green-400 ring-1 ring-green-400/25 ring-inset">Operational</span>
+            <span class="ml-auto text-xs whitespace-nowrap text-gray-400 tabular-nums"><span class="font-medium text-gray-100">100%</span><span class="hidden sm:inline"> uptime</span> · p50 <span class="text-gray-100">534 ms</span></span>
+          </div>
+          <div class="js-bars mt-2.5 flex h-6 gap-[3px]" role="img"></div>
+        </li>
+        <li class="js-row px-4 py-3" data-name="Mistral API" data-days="ggggggggggggggaggggggggggggggr" data-notes="15:Rate limiting in eu-west · 26 min|30:API unavailable · ongoing">
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span class="text-sm font-medium whitespace-nowrap text-gray-100">Mistral API</span>
+            <span class="js-state rounded-full bg-red-500/10 px-2 py-0.5 text-[11px] font-medium text-red-400 ring-1 ring-red-400/25 ring-inset">Outage</span>
+            <span class="ml-auto text-xs whitespace-nowrap text-gray-400 tabular-nums"><span class="font-medium text-gray-100">99.12%</span><span class="hidden sm:inline"> uptime</span> · p50 <span class="text-gray-100">— </span></span>
+          </div>
+          <div class="js-bars mt-2.5 flex h-6 gap-[3px]" role="img"></div>
+        </li>
+      </ul>
+      <p class="js-empty px-4 py-8 text-center text-xs text-gray-400" hidden>No incidents in the last 30 days.</p>
+
+      <footer class="flex items-center justify-center gap-3 sm:justify-between border-t border-gray-800 px-4 py-2.5 text-[11px] text-gray-400">
+        <span class="hidden tabular-nums sm:inline">Nov 25</span>
+        <span class="flex items-center gap-3">
+          <span class="flex items-center gap-1"><i class="size-2 rounded-[2px] bg-green-500"></i>Operational</span>
+          <span class="flex items-center gap-1"><i class="size-2 rounded-[2px] bg-amber-400"></i>Degraded</span>
+          <span class="flex items-center gap-1"><i class="size-2 rounded-[2px] bg-red-500"></i>Outage</span>
+        </span>
+        <span class="hidden sm:inline">Today</span>
+      </footer>
+
+      <div class="js-tip pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-full rounded-md bg-gray-100 px-2 py-1.5 text-[11px] whitespace-nowrap text-gray-900 shadow-sm shadow-black/20" role="tooltip" hidden>
+        <p class="js-tip-date font-medium"></p>
+        <p class="js-tip-text text-gray-600"></p>
+      </div>
+    </section>
+
+    <script>
+      ;(function () {
+        var root = document.getElementById('status-1')
+        var tip = root.querySelector('.js-tip')
+        var rows = root.querySelectorAll('.js-row')
+        var color = { g: 'bg-green-500', a: 'bg-amber-400', r: 'bg-red-500' }
+        var label = { g: 'Operational', a: 'Degraded', r: 'Outage' }
+        var end = new Date(2026, 11, 24)
+
+        function dateFor(i) {
+          var d = new Date(end)
+          d.setDate(end.getDate() - (29 - i))
+          return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+        }
+
+        rows.forEach(function (row) {
+          var days = row.dataset.days.split('')
+          var notes = {}
+          row.dataset.notes.split('|').forEach(function (n) {
+            if (n) notes[Number(n.split(':')[0]) - 1] = n.split(':')[1]
+          })
+          row._notes = notes
+          var bars = row.querySelector('.js-bars')
+          var bad = days.filter(function (d) { return d !== 'g' }).length
+          row.dataset.incidents = String(bad)
+          bars.setAttribute('aria-label', row.dataset.name + ': ' + (30 - bad) + ' of 30 days operational')
+          days.forEach(function (d) {
+            bars.appendChild(makeBar(row, d))
+          })
+        })
+
+        function makeBar(row, d) {
+            var bar = document.createElement('span'), bars = row.querySelector('.js-bars')
+            bar.className = 'flex-1 rounded-[2px] transition-opacity hover:opacity-70 ' + color[d]
+            bar.addEventListener('mouseenter', function () {
+              var i = Array.prototype.indexOf.call(bars.children, bar), notes = row._notes
+              root.querySelector('.js-tip-date').textContent = dateFor(i) + ', 2026 · ' + label[d]
+              root.querySelector('.js-tip-text').textContent = notes[i] || (d === 'g' ? 'No incidents' : label[d])
+              var a = bar.getBoundingClientRect()
+              var b = root.getBoundingClientRect()
+              tip.hidden = false
+              var half = tip.offsetWidth / 2
+              var x = Math.max(half + 4, Math.min(b.width - half - 4, a.left - b.left + a.width / 2))
+              tip.style.left = x + 'px'
+              tip.style.top = a.top - b.top - 6 + 'px'
+            })
+            bar.addEventListener('mouseleave', function () {
+              tip.hidden = true
+            })
+            return bar
+        }
+
+        root.querySelectorAll('[role="radio"]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var only = btn.dataset.filter === 'incidents'
+            var shown = 0
+            root.querySelectorAll('[role="radio"]').forEach(function (b) {
+              b.setAttribute('aria-checked', String(b === btn))
+            })
+            rows.forEach(function (row) {
+              row.hidden = only && row.dataset.incidents === '0'
+              if (!row.hidden) shown++
+            })
+            root.querySelector('.js-empty').hidden = shown > 0
+          })
+        })
+        root.querySelector('.js-count').textContent = Array.prototype.filter.call(rows, function (r) { return r.dataset.incidents !== '0' }).length
+        // Demo mode for previews (?autoplay=1): plays `script` ([ms, fn] pairs) on a
+        // loop of `length` ms, calling `reset` at the start of each pass and `tick(t)`
+        // on every step. It pauses while the page is off screen or in a background
+        // tab, stops for good once someone presses on the component, and with
+        // Reduce Motion only shows `finish`. Without the flag nothing changes.
+        function autoplay(o) {
+          if (!/[?&]autoplay=1(&|$)/.test(location.search)) return false
+          if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { if (o.finish) o.finish(); return true }
+          var at = 0, next = 0, last = Date.now(), seen = !window.IntersectionObserver, timer
+          if (!seen) new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting }).observe(document.body)
+          function stop(e) {
+            if (!e.isTrusted) return
+            clearInterval(timer)
+            document.removeEventListener('pointerdown', stop, true)
+            if (o.stop) o.stop()
+          }
+          document.addEventListener('pointerdown', stop, true)
+          o.reset()
+          timer = setInterval(function () {
+            var now = Date.now(), dt = Math.min(now - last, 250)
+            last = now
+            if (!seen || document.hidden) return
+            at += dt
+            while (o.script && next < o.script.length && o.script[next][0] <= at) o.script[next++][1]()
+            if (o.tick) o.tick(at)
+            if (at >= o.length) { at = 0; next = 0; o.reset() }
+          }, o.every || 100)
+          return true
+        }
+
+        var OK = rows[0].querySelector('.js-state').className, WARN = rows[1].querySelector('.js-state').className
+        var NOW = ['g', 'a', 'g', 'r'], cycle = 0
+        rows.forEach(function (row) {
+          var p50 = row.querySelector('.ml-auto > span:last-child')
+          row._p50 = p50
+          row._base = parseInt(p50.textContent, 10)
+        })
+        function setPill(row, ok) {
+          var pill = row.querySelector('.js-state')
+          pill.className = ok ? OK : WARN
+          pill.textContent = ok ? 'Operational' : 'Degraded'
+        }
+        function append(row, d) {
+          var bars = row.querySelector('.js-bars'), first = bars.firstElementChild
+          var shift = first.offsetWidth + 3
+          row.style.overflow = 'hidden'
+          bars.removeChild(first)
+          var notes = {}
+          Object.keys(row._notes).forEach(function (k) { if (k > 0) notes[k - 1] = row._notes[k] })
+          if (d !== 'g') notes[29] = label[d] + ' · ongoing'
+          row._notes = notes
+          var bar = makeBar(row, d)
+          bar.style.opacity = '0'
+          bars.appendChild(bar)
+          bars.style.transition = 'none'
+          bars.style.transform = 'translateX(' + shift + 'px)'
+          void bars.offsetWidth
+          bars.style.transition = 'transform 600ms cubic-bezier(.4,0,.2,1)'
+          bars.style.transform = ''
+          bar.style.opacity = ''
+          row.dataset.days = row.dataset.days.slice(1) + d
+          var bad = row.dataset.days.replace(/g/g, '').length
+          row.dataset.incidents = String(bad)
+          bars.setAttribute('aria-label', row.dataset.name + ': ' + (30 - bad) + ' of 30 days operational')
+          if (!isNaN(row._base)) row._p50.textContent = row._base + (d === 'a' && row === rows[2] ? 310 : 0) + Math.round(Math.random() * 36 - 18) + ' ms'
+        }
+        function day() {
+          cycle++
+          end.setDate(end.getDate() + 1)
+          var phase = cycle % 10
+          if (phase === 3) setPill(rows[2], false)
+          if (phase === 6) setPill(rows[2], true)
+          rows.forEach(function (row, i) {
+            append(row, i === 2 ? (phase >= 3 && phase < 6 ? 'a' : 'g') : NOW[i])
+          })
+          root.querySelector('.js-count').textContent = Array.prototype.filter.call(rows, function (r) { return r.dataset.incidents !== '0' }).length
+        }
+        autoplay({ length: 1200, reset: function () {}, script: [[1200, day]] })
+      })()
+    </script>
+  </body>
+</html>

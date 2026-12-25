@@ -13,6 +13,7 @@ export default function sitemap() {
     '/tools/dark-mode-generator',
     '/tools/typography-mapper',
     '/example-sites',
+    '/pricing',
   ]
 
   const componentUrls = getCollectionNames().flatMap((category) => [

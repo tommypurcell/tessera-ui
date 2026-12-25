@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en" class="font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-2xl bg-white p-6 text-gray-900">
+    <section id="security" class="divide-y divide-gray-100 rounded-xl border border-gray-200 bg-white">
+      <div class="px-4 py-4 sm:px-5">
+        <h2 class="text-[15px] font-medium text-gray-900">Security</h2>
+        <p class="mt-0.5 text-[13px] text-gray-500">Manage how you sign in to Northwind and where you’re signed in.</p>
+      </div>
+
+      <!-- Password -->
+      <div class="px-4 py-4 sm:px-5">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <p class="text-[13px] font-medium text-gray-900">Password</p>
+            <p class="js-pw-meta mt-0.5 text-xs text-gray-500">Last changed Sep 14, 2026</p>
+          </div>
+          <button type="button" aria-expanded="false" aria-controls="pw-panel" class="js-pw-toggle h-8 shrink-0 rounded-lg border border-gray-200 bg-white px-3 text-[13px] font-medium text-gray-700 hover:bg-gray-50 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:outline-none">Change</button>
+        </div>
+        <div id="pw-panel" class="js-pw-panel mt-4 max-w-sm" hidden>
+          <label for="new-password" class="text-xs font-medium text-gray-700">New password</label>
+          <div class="relative mt-1.5">
+            <input id="new-password" type="password" autocomplete="new-password" aria-describedby="pw-strength" class="js-pw h-9 w-full rounded-lg border-gray-200 bg-white pr-16 text-[13px] text-gray-900 focus:border-blue-500 focus:ring-1 focus:ring-blue-500" />
+            <button type="button" aria-pressed="false" class="js-pw-show absolute inset-y-1 right-1 rounded-md px-2 text-xs font-medium text-gray-500 hover:bg-gray-100 hover:text-gray-900">Show</button>
+          </div>
+          <div class="mt-2.5 flex items-center gap-3">
+            <div class="js-meter flex flex-1 gap-1" aria-hidden="true">
+              <span class="h-1 flex-1 rounded-full bg-gray-200 transition-colors"></span><span class="h-1 flex-1 rounded-full bg-gray-200 transition-colors"></span><span class="h-1 flex-1 rounded-full bg-gray-200 transition-colors"></span><span class="h-1 flex-1 rounded-full bg-gray-200 transition-colors"></span>
+            </div>
+            <span id="pw-strength" class="js-pw-label w-20 text-right text-xs text-gray-500" aria-live="polite">Too short</span>
+          </div>
+          <ul class="js-rules mt-2.5 grid grid-cols-2 gap-x-3 gap-y-1 text-xs text-gray-500">
+            <li data-rule="len" class="flex items-center gap-1.5 data-[ok]:text-green-600">● 12+ characters</li>
+            <li data-rule="case" class="flex items-center gap-1.5 data-[ok]:text-green-600">● Upper and lower case</li>
+            <li data-rule="num" class="flex items-center gap-1.5 data-[ok]:text-green-600">● A number</li>
+            <li data-rule="sym" class="flex items-center gap-1.5 data-[ok]:text-green-600">● A symbol</li>
+          </ul>
+          <div class="mt-4 flex gap-2">
+            <button type="button" disabled class="js-pw-save h-8 rounded-lg bg-blue-600 px-3 text-[13px] font-medium text-white hover:bg-blue-700 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50">Update password</button>
+            <button type="button" class="js-pw-cancel h-8 rounded-lg px-3 text-[13px] font-medium text-gray-600 hover:bg-gray-100">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two-factor -->
+      <div class="px-4 py-4 sm:px-5">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <p class="flex items-center gap-2 text-[13px] font-medium text-gray-900">Two-factor authentication <span class="js-2fa-on rounded-full bg-green-50 px-1.5 py-0.5 text-[11px] font-medium text-green-700" hidden>On</span></p>
+            <p class="js-2fa-meta mt-0.5 text-xs text-gray-500">Require a code from an authenticator app when you sign in.</p>
+          </div>
+          <button type="button" role="switch" aria-checked="false" aria-label="Two-factor authentication" class="js-switch group relative mt-0.5 h-5 w-9 shrink-0 rounded-full bg-gray-200 transition-colors focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:outline-none aria-checked:bg-blue-600">
+            <span class="absolute top-0.5 left-0.5 size-4 rounded-full bg-white shadow-sm transition-transform group-aria-checked:translate-x-4"></span>
+          </button>
+        </div>
+
+        <div class="js-setup mt-4 rounded-lg border border-gray-200" hidden>
+          <ol class="flex gap-4 border-b border-gray-100 px-4 py-2.5 text-xs text-gray-500">
+            <li data-step-label="1" class="flex items-center gap-1.5 data-[current]:text-gray-900"><span class="js-num flex size-4 items-center justify-center rounded-full border border-current text-[10px] tabular-nums">1</span><span>Scan<span class="hidden sm:inline"> code</span></span></li>
+            <li data-step-label="2" class="flex items-center gap-1.5 data-[current]:text-gray-900"><span class="js-num flex size-4 items-center justify-center rounded-full border border-current text-[10px] tabular-nums">2</span>Verify</li>
+            <li data-step-label="3" class="flex items-center gap-1.5 data-[current]:text-gray-900"><span class="js-num flex size-4 items-center justify-center rounded-full border border-current text-[10px] tabular-nums">3</span><span>Recovery<span class="hidden sm:inline"> codes</span></span></li>
+          </ol>
+
+          <div data-step="1" class="flex flex-col gap-4 p-4 sm:flex-row sm:items-start">
+            <div class="w-fit shrink-0 rounded-lg border border-gray-200 bg-white p-2">
+              <svg class="js-qr size-28 text-gray-900" viewBox="0 0 25 25" shape-rendering="crispEdges" role="img" aria-label="QR code for your authenticator app"></svg>
+            </div>
+            <div class="min-w-0 flex-1">
+              <p class="text-[13px] text-gray-700">Scan this code with 1Password, Authy or Google Authenticator.</p>
+              <p class="mt-3 text-xs text-gray-500">Can’t scan it? Enter this setup key instead:</p>
+              <div class="mt-1.5 flex items-center gap-2">
+                <code class="rounded-md bg-gray-100 px-2 py-1 font-mono text-[13px] tracking-wide text-gray-900">JBSW Y3DP EHPK 3PXP</code>
+                <button type="button" data-copy="JBSWY3DPEHPK3PXP" class="h-7 rounded-md px-2 text-xs font-medium text-blue-600 hover:bg-blue-50">Copy</button>
+              </div>
+              <button type="button" data-go="2" class="mt-4 h-8 rounded-lg bg-blue-600 px-3 text-[13px] font-medium text-white hover:bg-blue-700 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:outline-none">Continue</button>
+            </div>
+          </div>
+
+          <div data-step="2" class="p-4" hidden>
+            <p class="text-[13px] text-gray-700">Enter the 6-digit code your app shows for Northwind.</p>
+            <div class="js-otp mt-3 flex gap-1.5 sm:gap-2"></div>
+            <div class="mt-4 flex gap-2">
+              <button type="button" disabled class="js-verify h-8 rounded-lg bg-blue-600 px-3 text-[13px] font-medium text-white hover:bg-blue-700 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50">Verify</button>
+              <button type="button" data-go="1" class="h-8 rounded-lg px-3 text-[13px] font-medium text-gray-600 hover:bg-gray-100">Back</button>
+            </div>
+          </div>
+
+          <div data-step="3" class="p-4" hidden>
+            <p class="text-[13px] text-gray-700">Save these recovery codes somewhere safe. Each one works once if you lose your phone.</p>
+            <ol class="js-codes mt-3 grid grid-cols-2 gap-x-6 gap-y-1.5 rounded-lg bg-gray-50 p-3 font-mono text-[13px] text-gray-900 tabular-nums sm:grid-cols-4"></ol>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <button type="button" class="js-download h-8 rounded-lg border border-gray-200 bg-white px-3 text-[13px] font-medium text-gray-700 hover:bg-gray-50">Download .txt</button>
+              <button type="button" class="js-copy-codes h-8 rounded-lg border border-gray-200 bg-white px-3 text-[13px] font-medium text-gray-700 hover:bg-gray-50">Copy all</button>
+              <button type="button" class="js-done h-8 rounded-lg bg-blue-600 px-3 text-[13px] font-medium text-white hover:bg-blue-700 sm:ml-auto">Done</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sessions -->
+      <div class="px-4 py-4 sm:px-5">
+        <div class="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
+          <div>
+            <p class="text-[13px] font-medium text-gray-900">Active sessions</p>
+            <p class="js-sess-meta mt-0.5 text-xs text-gray-500">4 devices are signed in to your account.</p>
+          </div>
+          <button type="button" class="js-signout-all text-[13px] font-medium text-blue-600 hover:text-blue-700 hover:underline">Sign out all other sessions</button>
+        </div>
+        <ul class="js-sessions mt-3 divide-y divide-gray-100 rounded-lg border border-gray-200">
+          <li class="flex items-center gap-3 px-3 py-2.5">
+            <span class="flex size-8 shrink-0 items-center justify-center rounded-md bg-gray-100 text-gray-500"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4" width="14" height="9" rx="1.5" /><path d="M1.5 16h17" stroke-linecap="round" /></svg></span>
+            <div class="min-w-0 flex-1">
+              <p class="flex items-center gap-2 text-[13px] text-gray-900"><span class="truncate">MacBook Pro · Chrome 131</span> <span class="shrink-0 rounded-full bg-blue-50 px-1.5 py-0.5 text-[11px] font-medium text-blue-700">This device</span></p>
+              <p class="truncate text-xs text-gray-500">Lisbon, Portugal · Active now</p>
+            </div>
+          </li>
+          <li class="flex items-center gap-3 px-3 py-2.5" data-other>
+            <span class="flex size-8 shrink-0 items-center justify-center rounded-md bg-gray-100 text-gray-500"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="6" y="2" width="8" height="16" rx="2" /><path d="M9 15h2" stroke-linecap="round" /></svg></span>
+            <div class="min-w-0 flex-1">
+              <p class="truncate text-[13px] text-gray-900">iPhone 16 · Safari</p>
+              <p class="truncate text-xs text-gray-500">Lisbon, Portugal · 2 hours ago</p>
+            </div>
+            <button type="button" aria-label="Revoke iPhone 16 session" class="js-revoke h-7 shrink-0 rounded-md border border-gray-200 px-2.5 text-xs font-medium text-gray-700 hover:border-red-200 hover:bg-red-50 hover:text-red-700">Revoke</button>
+          </li>
+          <li class="flex items-center gap-3 px-3 py-2.5" data-other>
+            <span class="flex size-8 shrink-0 items-center justify-center rounded-md bg-gray-100 text-gray-500"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" /><path d="M7 17h6M10 14v3" stroke-linecap="round" /></svg></span>
+            <div class="min-w-0 flex-1">
+              <p class="truncate text-[13px] text-gray-900">Windows PC · Edge 131</p>
+              <p class="truncate text-xs text-gray-500">Porto, Portugal · Dec 19, 2026</p>
+            </div>
+            <button type="button" aria-label="Revoke Windows PC session" class="js-revoke h-7 shrink-0 rounded-md border border-gray-200 px-2.5 text-xs font-medium text-gray-700 hover:border-red-200 hover:bg-red-50 hover:text-red-700">Revoke</button>
+          </li>
+          <li class="flex items-center gap-3 px-3 py-2.5" data-other>
+            <span class="flex size-8 shrink-0 items-center justify-center rounded-md bg-gray-100 text-gray-500"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="2" width="12" height="16" rx="2" /><path d="M9 15h2" stroke-linecap="round" /></svg></span>
+            <div class="min-w-0 flex-1">
+              <p class="truncate text-[13px] text-gray-900">iPad Air · Northwind for iPad</p>
+              <p class="truncate text-xs text-gray-500">Madrid, Spain · Dec 3, 2026</p>
+            </div>
+            <button type="button" aria-label="Revoke iPad Air session" class="js-revoke h-7 shrink-0 rounded-md border border-gray-200 px-2.5 text-xs font-medium text-gray-700 hover:border-red-200 hover:bg-red-50 hover:text-red-700">Revoke</button>
+          </li>
+        </ul>
+      </div>
+      <p class="js-live sr-only" role="status" aria-live="polite"></p>
+    </section>
+
+    <script>
+      ;(function () {
+        var root = document.getElementById('security')
+        var $ = function (s) { return root.querySelector(s) }
+        var live = $('.js-live')
+        var CODES = ['k7f3-q9mz', 'b2xw-81nd', 'r4tp-0vjc', 'm8ce-z5hs', 'w1gy-6kqa', 'p3nd-t7ru', 'h9vb-2lxe', 'c5sj-y4wo']
+        var FILL = ['bg-red-500', 'bg-amber-500', 'bg-green-500', 'bg-green-500']
+        var LABEL = ['Too short', 'Weak', 'Fair', 'Good', 'Strong']
+        var SEG = 'h-1 flex-1 rounded-full transition-colors ', EMPTY = 'bg-gray-200'
+
+        // Password
+        var pw = $('.js-pw'), panel = $('.js-pw-panel'), toggle = $('.js-pw-toggle')
+        function openPw(open) { panel.hidden = !open; toggle.setAttribute('aria-expanded', String(open)); toggle.hidden = open; if (open) pw.focus(); else { pw.value = ''; score() } }
+        function score() {
+          var v = pw.value, rules = { len: v.length >= 12, case: /[a-z]/.test(v) && /[A-Z]/.test(v), num: /\d/.test(v), sym: /[^A-Za-z0-9]/.test(v) }, s = 0
+          root.querySelectorAll('[data-rule]').forEach(function (li) { var ok = rules[li.dataset.rule]; if (ok) { s++; li.dataset.ok = '' } else delete li.dataset.ok })
+          if (v.length < 8) s = Math.min(s, v.length ? 1 : 0)
+          root.querySelectorAll('.js-meter span').forEach(function (seg, i) { seg.className = SEG + (i < s ? FILL[s - 1] : EMPTY) })
+          $('.js-pw-label').textContent = LABEL[s]
+          $('.js-pw-save').disabled = s < 3
+        }
+        toggle.addEventListener('click', function () { openPw(true) })
+        $('.js-pw-cancel').addEventListener('click', function () { openPw(false); toggle.focus() })
+        pw.addEventListener('input', score)
+        $('.js-pw-show').addEventListener('click', function () {
+          var show = pw.type === 'password'
+          pw.type = show ? 'text' : 'password'; this.textContent = show ? 'Hide' : 'Show'; this.setAttribute('aria-pressed', String(show))
+        })
+        $('.js-pw-save').addEventListener('click', function () { openPw(false); $('.js-pw-meta').textContent = 'Last changed just now'; live.textContent = 'Password updated.'; toggle.focus() })
+
+        // Two-factor
+        var sw = $('.js-switch'), setup = $('.js-setup')
+        function go(step) {
+          root.querySelectorAll('[data-step]').forEach(function (p) { p.hidden = p.dataset.step !== String(step) })
+          root.querySelectorAll('[data-step-label]').forEach(function (li) {
+            var n = +li.dataset.stepLabel
+            if (n === step) li.dataset.current = ''; else delete li.dataset.current
+            li.querySelector('.js-num').textContent = n < step ? '✓' : n
+          })
+          if (step === 2) otp[0].focus()
+        }
+        sw.addEventListener('click', function () {
+          var on = sw.getAttribute('aria-checked') !== 'true'
+          sw.setAttribute('aria-checked', String(on))
+          if (on) { setup.hidden = false; go(1); live.textContent = 'Two-factor setup started.' }
+          else { setup.hidden = true; $('.js-2fa-on').hidden = true; $('.js-2fa-meta').textContent = 'Require a code from an authenticator app when you sign in.'; live.textContent = 'Two-factor authentication turned off.' }
+        })
+        root.addEventListener('click', function (e) {
+          var t = e.target.closest('[data-go]'), c = e.target.closest('[data-copy]')
+          if (t) go(+t.dataset.go)
+          if (c) copy(c, c.dataset.copy)
+        })
+        function copy(btn, text) {
+          if (navigator.clipboard) navigator.clipboard.writeText(text)
+          var label = btn.textContent
+          btn.textContent = 'Copied'
+          setTimeout(function () { btn.textContent = label }, 1500)
+        }
+
+        // QR placeholder: three finder squares + seeded modules (not a scannable code)
+        var qr = '', seed = 7
+        for (var y = 0; y < 25; y++) for (var x = 0; x < 25; x++) {
+          var fx = x < 7 ? x : x > 17 ? x - 18 : -1, fy = y < 7 ? y : y > 17 ? y - 18 : -1, on
+          if (fx >= 0 && fy >= 0 && !(x > 17 && y > 17)) on = fx === 0 || fx === 6 || fy === 0 || fy === 6 || (fx > 1 && fx < 5 && fy > 1 && fy < 5)
+          else if ((x < 8 && (y < 8 || y > 16)) || (x > 16 && y < 8)) on = false
+          else { seed = (seed * 9301 + 49297) % 233280; on = seed / 233280 > 0.52 }
+          if (on) qr += '<rect x="' + x + '" y="' + y + '" width="1" height="1" fill="currentColor"/>'
+        }
+        $('.js-qr').innerHTML = qr
+
+        // OTP boxes
+        var box = $('.js-otp'), otp = []
+        for (var i = 0; i < 6; i++) {
+          var inp = document.createElement('input')
+          inp.type = 'text'; inp.inputMode = 'numeric'; inp.maxLength = 1; inp.autocomplete = i ? 'off' : 'one-time-code'
+          inp.setAttribute('aria-label', 'Digit ' + (i + 1) + ' of 6')
+          inp.className = 'h-11 w-10 rounded-lg border-gray-200 bg-white p-0 text-center font-mono text-lg text-gray-900 tabular-nums focus:border-blue-500 focus:ring-1 focus:ring-blue-500'
+          box.appendChild(inp); otp.push(inp)
+        }
+        function otpValue() { return otp.map(function (o) { return o.value }).join('') }
+        box.addEventListener('input', function (e) {
+          var idx = otp.indexOf(e.target)
+          e.target.value = e.target.value.replace(/\D/g, '').slice(-1)
+          if (e.target.value && otp[idx + 1]) otp[idx + 1].focus()
+          $('.js-verify').disabled = otpValue().length !== 6
+        })
+        box.addEventListener('keydown', function (e) {
+          var idx = otp.indexOf(e.target)
+          if (e.key === 'Backspace' && !e.target.value && otp[idx - 1]) otp[idx - 1].focus()
+        })
+        box.addEventListener('paste', function (e) {
+          var digits = (e.clipboardData.getData('text') || '').replace(/\D/g, '').slice(0, 6).split('')
+          if (!digits.length) return
+          e.preventDefault()
+          otp.forEach(function (o, k) { o.value = digits[k] || '' })
+          otp[Math.min(digits.length, 5)].focus()
+          $('.js-verify').disabled = otpValue().length !== 6
+        })
+        $('.js-verify').addEventListener('click', function () { go(3) })
+
+        // Recovery codes
+        $('.js-codes').innerHTML = CODES.map(function (c) { return '<li>' + c + '</li>' }).join('')
+        $('.js-copy-codes').addEventListener('click', function () { copy(this, CODES.join('\n')) })
+        $('.js-download').addEventListener('click', function () {
+          var a = document.createElement('a')
+          a.href = URL.createObjectURL(new Blob(['Northwind recovery codes\n\n' + CODES.join('\n') + '\n'], { type: 'text/plain' }))
+          a.download = 'northwind-recovery-codes.txt'
+          a.click()
+          live.textContent = 'Recovery codes downloaded.'
+        })
+        $('.js-done').addEventListener('click', function () {
+          setup.hidden = true
+          $('.js-2fa-on').hidden = false
+          $('.js-2fa-meta').textContent = 'Authenticator app · 8 recovery codes left'
+          live.textContent = 'Two-factor authentication is on.'
+          sw.focus()
+        })
+
+        // Sessions
+        var list = $('.js-sessions')
+        function count() {
+          var n = list.children.length
+          $('.js-sess-meta').textContent = n === 1 ? 'Only this device is signed in.' : n + ' devices are signed in to your account.'
+          $('.js-signout-all').hidden = n === 1
+        }
+        list.addEventListener('click', function (e) {
+          var b = e.target.closest('.js-revoke')
+          if (!b) return
+          var li = b.closest('li')
+          live.textContent = 'Signed out of ' + li.querySelector('p').textContent + '.'
+          li.remove(); count()
+        })
+        $('.js-signout-all').addEventListener('click', function () {
+          var others = list.querySelectorAll('[data-other]')
+          others.forEach(function (li) { li.remove() })
+          live.textContent = 'Signed out of ' + others.length + ' other sessions.'
+          count()
+        })
+      })()
+    </script>
+  </body>
+</html>

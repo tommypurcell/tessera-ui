@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "name": "application-agent-run",
+  "title": "Agent Run",
+  "description": "One agent task as a vertical step list with status icons, live durations, a running log line, an approval gate that pauses the run, elapsed time and a progress bar.",
+  "category": "application/multi-step-progress",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "ai",
+    "agent",
+    "run",
+    "steps",
+    "approval",
+    "progress"
+  ],
+  "useWhen": [
+    "Showing an autonomous agent working through a task step by step, with the step currently running visible.",
+    "Some steps need a human to approve before the agent continues (shell commands, deploys, emails).",
+    "Users want elapsed time and per-step durations to judge whether a run is stuck."
+  ],
+  "avoidWhen": [
+    "The steps are a form wizard the user drives; use `application-stepper-wizard` or `application-multi-step-progress`.",
+    "You only need a single approve/deny decision without the surrounding run; use `application-approval-request-card`.",
+    "You need the full raw output of each step; pair this with `application-log-viewer` instead of growing the log line."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "Steps are a single column at every width. Below 640 px the run title wraps instead of truncating and long step details truncate to one line.",
+  "accessibility": [
+    "Each step carries a visually hidden status prefix (Done, Running, Waiting for approval, Denied, Skipped) so status is not conveyed by icon color alone.",
+    "The run badge is a polite live region, and the progress bar is a role=\"progressbar\" with aria-valuenow tracking completed steps.",
+    "Approve and Deny are real buttons with visible focus rings; denying marks the remaining steps Skipped in text, not just with a muted color."
+  ],
+  "compatibleWith": [
+    "application-approval-request-card",
+    "application-tool-call-row",
+    "application-log-viewer"
+  ],
+  "integration": {
+    "note": "The example page has a demo loop for previews: open it with ?autoplay=1 and the steps run one by one, the approval gate holds for 1.5 s and auto-approves, the run finishes, holds and restarts (about 14 s). It pauses off screen, stops when someone presses on it and shows the finished run under Reduce Motion. This is a demo-page concern; in your app drive the steps from real run events."
+  },
+  "variants": [
+    {
+      "id": "agent-run-1",
+      "title": "Agent run with approval",
+      "description": "Six-step run: two steps done, \"Edit 3 files\" running with a live log line, then a \"Run shell command\" gate that waits for Approve or Deny.",
+      "source": {
+        "html": "../../../../public/examples/application/agent-run/1.html",
+        "tsx": "tsx/AgentRunVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "running",
+        "needs-approval",
+        "completed",
+        "stopped"
+      ],
+      "accessibility": [
+        "Approve animates the remaining steps to done about 600 ms apart; Deny marks them skipped and stops the clock. Run again resets the demo."
+      ]
+    },
+    {
+      "id": "agent-run-1-dark",
+      "title": "Agent run with approval (Dark)",
+      "description": "Agent run with approval tuned for dark surfaces: gray-900 card on a gray-950 page, blue-500 accent and status tints re-balanced for contrast.",
+      "source": {
+        "html": "../../../../public/examples/application/agent-run/1-dark.html",
+        "tsx": "tsx/AgentRunVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "running",
+        "needs-approval",
+        "completed",
+        "stopped"
+      ],
+      "accessibility": [
+        "Text, borders and status badges are re-tuned for WCAG AA contrast on the dark surface rather than inverted."
+      ]
+    }
+  ]
+}

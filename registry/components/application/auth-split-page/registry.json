@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "name": "application-auth-split-page",
+  "title": "Auth Split Page",
+  "description": "Full-width split sign-in page: an email-first form whose Continue morphs into a password step, neutral Google, Apple and GitHub buttons, and a CSS gradient-mesh image panel with a caption.",
+  "category": "application/forms-and-layout",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tier": "pro",
+  "tags": [
+    "auth",
+    "sign-in",
+    "login",
+    "split-screen",
+    "sso",
+    "oauth",
+    "password"
+  ],
+  "useWhen": [
+    "You need a complete, production-feeling sign-in page rather than a centered card, with brand imagery taking half the screen.",
+    "Your sign-in is email-first, so the password field only appears after the address is known (useful when some domains route to SSO).",
+    "You offer social sign-in alongside email and want the providers shown as quiet, equal-weight outlined buttons."
+  ],
+  "avoidWhen": [
+    "You only need the centered card shell to drop your own form into; use `auth-card-shell` instead.",
+    "You only need the provider buttons inside an existing form; use `social-login-buttons`.",
+    "The flow is account creation with password rules; use `signup-split-page`, which shares this shell."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "Two columns from lg up: form left, full-bleed image panel right. Below lg the image panel collapses to a 160px band above the form with a one-line caption, and the form stacks to full width with 24px gutters.",
+  "accessibility": [
+    "Each step is a real form: Enter submits, invalid email or empty password sets aria-invalid and reveals a linked error via aria-describedby, and focus moves into the new step after the morph.",
+    "The Show/Hide password control is a button with aria-pressed and an aria-label that flips with state.",
+    "Sign-in progress and provider redirects are announced through a visually hidden role=\"status\" live region."
+  ],
+  "compatibleWith": [
+    "application-auth-card-shell",
+    "application-social-login-buttons",
+    "application-signup-split-page"
+  ],
+  "variants": [
+    {
+      "id": "auth-split-page-1",
+      "title": "Auth Split Page",
+      "description": "Email-first sign-in for Kestrel: Continue morphs the card into a password step with a back link, three neutral provider buttons, Terms and Privacy footer, and a violet gradient-mesh panel captioned with a 4.3 release note.",
+      "source": {
+        "html": "../../../../public/examples/application/auth-split-page/1.html",
+        "tsx": "tsx/AuthSplitPageVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "email-step",
+        "invalid-email",
+        "password-step",
+        "signing-in",
+        "signed-in",
+        "provider-redirect"
+      ],
+      "accessibility": [
+        "Continue validates the email, then animates the step height and cross-fades to the password step; the back link reverses it."
+      ]
+    },
+    {
+      "id": "auth-split-page-1-dark",
+      "title": "Auth Split Page (Dark)",
+      "description": "Auth Split Page on a gray-950 page with a deep violet mesh panel, white caption text and the violet-400 accent for links.",
+      "source": {
+        "html": "../../../../public/examples/application/auth-split-page/1-dark.html",
+        "tsx": "tsx/AuthSplitPageVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "email-step",
+        "invalid-email",
+        "password-step",
+        "signing-in",
+        "signed-in",
+        "provider-redirect"
+      ],
+      "accessibility": [
+        "Text, accent and status colors are tuned to meet WCAG AA contrast against the gray-900 and gray-950 surfaces."
+      ]
+    }
+  ]
+}

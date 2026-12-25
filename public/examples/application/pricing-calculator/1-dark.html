@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en" class="dark bg-gray-950 font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-3xl bg-gray-950 p-6">
+    <section id="pricing-calculator" aria-labelledby="calc-title" class="rounded-xl border border-gray-800 bg-gray-900 text-[13px] text-gray-100">
+      <div class="flex flex-col gap-5 border-b border-gray-800 p-5 sm:flex-row sm:items-start sm:justify-between">
+        <div class="min-w-0 flex-1 sm:max-w-sm">
+          <div class="flex items-baseline justify-between">
+            <h2 id="calc-title" class="text-sm font-medium"><label for="seat-range">Seats</label></h2>
+            <span class="text-xs text-gray-400">1 – 200</span>
+          </div>
+          <div class="relative mt-9">
+            <output for="seat-range" data-bubble class="absolute -top-8 -translate-x-1/2 rounded-md bg-gray-100 px-1.5 py-0.5 text-xs font-medium text-gray-900 tabular-nums" style="left: 50%">31</output>
+            <input id="seat-range" data-seats type="range" min="1" max="200" value="31" aria-valuetext="31 seats" class="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-gray-700 focus-visible:outline-none [&::-moz-range-thumb]:size-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-gray-900 [&::-moz-range-thumb]:bg-blue-500 [&::-webkit-slider-thumb]:size-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-gray-900 [&::-webkit-slider-thumb]:bg-blue-500 [&::-webkit-slider-thumb]:shadow-sm focus-visible:[&::-webkit-slider-thumb]:ring-2 focus-visible:[&::-webkit-slider-thumb]:ring-blue-500" />
+          </div>
+          <table class="mt-4 w-full text-xs tabular-nums" aria-label="Per-seat price by volume, billed monthly">
+            <thead>
+              <tr class="text-gray-400">
+                <th class="py-1 text-left font-normal">Per seat / mo</th>
+                <th class="rounded-t-md px-2 py-1 text-right font-normal" data-tier="0">1–9</th>
+                <th class="rounded-t-md px-2 py-1 text-right font-normal" data-tier="1">10–49</th>
+                <th class="rounded-t-md px-2 py-1 text-right font-normal" data-tier="2">50+</th>
+              </tr>
+            </thead>
+            <tbody class="text-gray-400">
+              <tr><th class="py-1 text-left font-normal text-gray-300">Starter</th><td class="px-2 py-1 text-right" data-tier="0">$12</td><td class="px-2 py-1 text-right" data-tier="1">$10</td><td class="px-2 py-1 text-right" data-tier="2">$9</td></tr>
+              <tr><th class="py-1 text-left font-normal text-gray-300">Team</th><td class="px-2 py-1 text-right" data-tier="0">$24</td><td class="px-2 py-1 text-right" data-tier="1">$20</td><td class="px-2 py-1 text-right" data-tier="2">$17</td></tr>
+              <tr><th class="py-1 text-left font-normal text-gray-300">Business</th><td class="rounded-b-md px-2 py-1 text-right" data-tier="0">$40</td><td class="rounded-b-md px-2 py-1 text-right" data-tier="1">$34</td><td class="rounded-b-md px-2 py-1 text-right" data-tier="2">$29</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="flex flex-col items-start gap-1.5 sm:items-end">
+          <div role="radiogroup" aria-label="Billing period" class="inline-flex rounded-lg bg-gray-800 p-1">
+            <button type="button" role="radio" aria-checked="false" data-period="monthly" class="rounded-md px-3 py-1 font-medium text-gray-400 hover:text-gray-100 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none">Monthly</button>
+            <button type="button" role="radio" aria-checked="true" data-period="yearly" class="rounded-md bg-gray-700 px-3 py-1 font-medium text-gray-100 shadow-sm focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none">Yearly</button>
+          </div>
+          <p class="text-xs text-gray-400">Yearly: 2 months free</p>
+        </div>
+      </div>
+
+      <div class="grid gap-3 p-5 sm:grid-cols-3" data-plans>
+        <article data-plan="0" class="flex flex-col rounded-lg border border-gray-800 p-4">
+          <div class="flex h-5 items-center justify-between gap-2"><h3 class="font-medium">Starter</h3><span data-rec hidden class="rounded-full bg-blue-500/10 px-1.5 py-0.5 text-xs font-medium text-blue-300 ring-1 ring-blue-400/30 ring-inset">Recommended</span></div>
+          <p class="mt-0.5 text-xs text-gray-400">Core docs and tasks</p>
+          <p class="mt-4 text-xl font-medium tracking-tight tabular-nums"><span data-total>$0</span><span class="text-[13px] font-normal text-gray-400" data-unit>/yr</span></p>
+          <p class="mt-0.5 text-xs text-gray-400 tabular-nums" data-per>$0 per seat / mo</p>
+          <ul class="mt-4 hidden flex-col gap-1.5 text-gray-400 sm:flex"><li>5 GB storage per seat</li><li>Email support</li><li>30-day history</li></ul>
+        </article>
+        <article data-plan="1" class="flex flex-col rounded-lg border border-gray-800 p-4">
+          <div class="flex h-5 items-center justify-between gap-2"><h3 class="font-medium">Team</h3><span data-rec hidden class="rounded-full bg-blue-500/10 px-1.5 py-0.5 text-xs font-medium text-blue-300 ring-1 ring-blue-400/30 ring-inset">Recommended</span></div>
+          <p class="mt-0.5 text-xs text-gray-400">Shared workspaces and roles</p>
+          <p class="mt-4 text-xl font-medium tracking-tight tabular-nums"><span data-total>$0</span><span class="text-[13px] font-normal text-gray-400" data-unit>/yr</span></p>
+          <p class="mt-0.5 text-xs text-gray-400 tabular-nums" data-per>$0 per seat / mo</p>
+          <ul class="mt-4 hidden flex-col gap-1.5 text-gray-400 sm:flex"><li>50 GB storage per seat</li><li>Roles and guest access</li><li>1-year history</li></ul>
+        </article>
+        <article data-plan="2" class="flex flex-col rounded-lg border border-gray-800 p-4">
+          <div class="flex h-5 items-center justify-between gap-2"><h3 class="font-medium">Business</h3><span data-rec hidden class="rounded-full bg-blue-500/10 px-1.5 py-0.5 text-xs font-medium text-blue-300 ring-1 ring-blue-400/30 ring-inset">Recommended</span></div>
+          <p class="mt-0.5 text-xs text-gray-400">SSO, audit log, SLA</p>
+          <p class="mt-4 text-xl font-medium tracking-tight tabular-nums"><span data-total>$0</span><span class="text-[13px] font-normal text-gray-400" data-unit>/yr</span></p>
+          <p class="mt-0.5 text-xs text-gray-400 tabular-nums" data-per>$0 per seat / mo</p>
+          <ul class="mt-4 hidden flex-col gap-1.5 text-gray-400 sm:flex"><li>SAML SSO and SCIM</li><li>Audit log export</li><li>99.9% uptime SLA</li></ul>
+        </article>
+      </div>
+
+      <footer class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-gray-800 px-5 py-3">
+        <p class="text-gray-400 tabular-nums" data-summary>Team for 31 seats</p>
+        <p class="font-medium text-green-400 tabular-nums" data-save aria-live="polite">You save $1,240/yr</p>
+      </footer>
+    </section>
+
+    <script>
+      ;(function () {
+        var root = document.getElementById('pricing-calculator')
+        function $(s) { return root.querySelector(s) }
+        var prices = [[12, 10, 9], [24, 20, 17], [40, 34, 29]], names = ['Starter', 'Team', 'Business']
+        var seats = 31, period = 'yearly'
+        var range = $('[data-seats]'), bubble = $('[data-bubble]')
+        var CARD = 'flex flex-col rounded-lg border p-4 transition-colors '
+        var ON = 'rounded-md bg-gray-700 px-3 py-1 font-medium text-gray-100 shadow-sm focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none'
+        var OFF = 'rounded-md px-3 py-1 font-medium text-gray-400 hover:text-gray-100 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none'
+        function usd(n) { return '$' + Math.round(n).toLocaleString('en-US') }
+        function tier(s) { return s >= 50 ? 2 : s >= 10 ? 1 : 0 }
+        function countTo(el, to) {
+          var from = Number(el.getAttribute('data-value') || 0), start = performance.now()
+          el.setAttribute('data-value', to)
+          cancelAnimationFrame(el._raf)
+          ;(function step(now) {
+            var t = Math.min(1, (now - start) / 280), e = 1 - Math.pow(1 - t, 3)
+            el.textContent = usd(from + (to - from) * e)
+            if (t < 1) el._raf = requestAnimationFrame(step)
+          })(start)
+        }
+        function render() {
+          var t = tier(seats), rec = t, yearly = period === 'yearly'
+          var pct = (seats - 1) / 199
+          range.style.background = 'linear-gradient(to right, var(--color-blue-500) ' + pct * 100 + '%, var(--color-gray-700) ' + pct * 100 + '%)'
+          bubble.style.left = 'calc(' + pct * 100 + '% + ' + (8 - pct * 16) + 'px)'
+          bubble.textContent = seats
+          range.setAttribute('aria-valuetext', seats + (seats === 1 ? ' seat' : ' seats'))
+          root.querySelectorAll('[data-tier]').forEach(function (c) {
+            var on = Number(c.getAttribute('data-tier')) === t
+            c.classList.toggle('bg-gray-800', on)
+            c.classList.toggle('text-gray-100', on)
+          })
+          root.querySelectorAll('[data-plan]').forEach(function (card, i) {
+            var monthly = prices[i][t] * seats
+            countTo(card.querySelector('[data-total]'), yearly ? monthly * 10 : monthly)
+            card.querySelector('[data-unit]').textContent = yearly ? '/yr' : '/mo'
+            card.querySelector('[data-per]').textContent = '$' + (yearly ? (prices[i][t] * 10 / 12).toFixed(2) : prices[i][t]) + ' per seat / mo'
+            card.querySelector('[data-rec]').hidden = i !== rec
+            card.className = CARD + (i === rec ? 'border-blue-500' : 'border-gray-800')
+          })
+          var save = prices[rec][t] * seats * 2
+          $('[data-summary]').textContent = names[rec] + ' for ' + seats + (seats === 1 ? ' seat' : ' seats') + ' · ' + usd(yearly ? prices[rec][t] * seats * 10 : prices[rec][t] * seats) + (yearly ? '/yr' : '/mo')
+          $('[data-save]').textContent = yearly ? 'You save ' + usd(save) + '/yr' : 'Switch to yearly to save ' + usd(save) + '/yr'
+          $('[data-save]').className = 'font-medium tabular-nums ' + (yearly ? 'text-green-400' : 'text-gray-400')
+        }
+        range.addEventListener('input', function () { seats = Number(range.value); render() })
+        var radios = root.querySelectorAll('[data-period]')
+        radios.forEach(function (r) {
+          r.addEventListener('click', function () {
+            period = r.getAttribute('data-period')
+            radios.forEach(function (o) { var on = o === r; o.setAttribute('aria-checked', String(on)); o.className = on ? ON : OFF })
+            render()
+          })
+        })
+        render()
+        // Demo mode for previews (?autoplay=1): plays `script` ([ms, fn] pairs) on a
+        // loop of `length` ms, calling `reset` at the start of each pass and `tick(t)`
+        // on every step. It pauses while the page is off screen or in a background
+        // tab, stops for good once someone presses on the component, and with
+        // Reduce Motion only shows `finish`. Without the flag nothing changes.
+        function autoplay(o) {
+          if (!/[?&]autoplay=1(&|$)/.test(location.search)) return false
+          if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { if (o.finish) o.finish(); return true }
+          var at = 0, next = 0, last = Date.now(), seen = !window.IntersectionObserver, timer
+          if (!seen) new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting }).observe(document.body)
+          function stop(e) {
+            if (!e.isTrusted) return
+            clearInterval(timer)
+            document.removeEventListener('pointerdown', stop, true)
+            if (o.stop) o.stop()
+          }
+          document.addEventListener('pointerdown', stop, true)
+          o.reset()
+          timer = setInterval(function () {
+            var now = Date.now(), dt = Math.min(now - last, 250)
+            last = now
+            if (!seen || document.hidden) return
+            at += dt
+            while (o.script && next < o.script.length && o.script[next][0] <= at) o.script[next++][1]()
+            if (o.tick) o.tick(at)
+            if (at >= o.length) { at = 0; next = 0; o.reset() }
+          }, o.every || 100)
+          return true
+        }
+
+        autoplay({
+          every: 50,
+          length: 8000,
+          reset: function () {},
+          tick: function (at) {
+            var s = Math.round(8 + 112 * (0.5 - 0.5 * Math.cos((2 * Math.PI * at) / 8000)))
+            if (s !== seats) { seats = s; range.value = s; render() }
+          },
+        })
+      })()
+    </script>
+  </body>
+</html>

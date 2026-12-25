@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "platform": "ios",
+  "name": "ios-upload-hoop",
+  "slug": "upload-hoop",
+  "title": "Upload hoop",
+  "description": "Upload card where each file is flicked into a basketball hoop: it arcs in, the net wiggles and the Uploaded count ticks up.",
+  "type": "component",
+  "category": "uploads",
+  "tier": "pro",
+  "tags": [
+    "upload",
+    "files",
+    "playful",
+    "numericText",
+    "timelineview"
+  ],
+  "useWhen": [
+    "A playful upload or \"send\" moment in a consumer app, where each finished file deserves a beat.",
+    "Learning a hand-written arc: Toss is a parabola driven by one t from 0 to 1."
+  ],
+  "avoidWhen": [
+    "Work tools where uploads are frequent: the throw adds about a second per file.",
+    "Real progress reporting: the arc is a celebration after the upload, not a progress bar."
+  ],
+  "accessibility": [
+    "Announce each finished upload (\"photo.png uploaded\") with an accessibility notification; the throw is visual only.",
+    "The count uses numericText; give it a label like \"3 files uploaded\".",
+    "With Reduce Motion, skip the throw and just mark the chip done."
+  ],
+  "related": [
+    "upload-pill",
+    "application-file-uploaders",
+    "application-file-drop-preview-list"
+  ],
+  "requirements": {
+    "minIOS": "17.0",
+    "minIOSSource": "compiled with xcodebuild at this deployment target (2026-12-24); not run on that OS",
+    "projectTarget": "26.0",
+    "xcode": "26",
+    "frameworks": [
+      "SwiftUI"
+    ],
+    "packages": [],
+    "assets": [],
+    "apis": [
+      "TimelineView",
+      "contentTransition(.numericText())",
+      "Shape",
+      "symbolEffect replace",
+      "@Observable"
+    ]
+  },
+  "files": [
+    {
+      "path": "swift/UploadHoopApp.swift",
+      "role": "app",
+      "language": "swift",
+      "lines": 330
+    },
+    {
+      "path": "swift/ReelKit.swift",
+      "role": "app",
+      "language": "swift",
+      "lines": 101
+    },
+    {
+      "path": "swift/UploadHoopScreen.swift",
+      "role": "demo",
+      "language": "swift",
+      "lines": 36
+    }
+  ],
+  "integration": {
+    "kind": "demo-app",
+    "extract": [
+      "Toss (the arc)",
+      "UploadCount",
+      "Hoop + Net",
+      "UploadCard"
+    ],
+    "note": "UploadHoopApp.swift holds the card, hoop, net, throw, the script (Show) and the X-post layout; ReelKit.swift has hex(), FingerDot and the reel frame. UploadHoopScreen.swift (added by Tessera) centers the card on a phone screen; the recording swaps FingerDot for an empty view. Played back 1.07× so the 10.6 s loop fits 10 s."
+  },
+  "preview": {
+    "video": "/ios/upload-hoop.mp4",
+    "poster": "/ios/upload-hoop.jpg",
+    "frame": "/ios/frame/iphone.png",
+    "width": 540,
+    "height": 1174,
+    "fps": 30,
+    "durationSeconds": 9.9,
+    "source": "Simulator recording (iPhone 17 Pro, iOS 26.5) of UploadHoopScreen.swift (added for the library) with the scripted finger dot hidden, played back 1.07× faster; trimmed to a seamless loop"
+  },
+  "install": {
+    "paste": [
+      "Copy UploadHoopApp.swift, ReelKit.swift and UploadHoopScreen.swift into your Xcode target.",
+      "Delete the @main App struct if your project already has one, and show UploadHoopScreen().",
+      "For real uploads, call the toss from your upload completion instead of Show.run."
+    ],
+    "cli": {
+      "command": "npx tessera-ui add --swift upload-hoop",
+      "status": "coming"
+    }
+  },
+  "source": {
+    "repo": "motion-lab",
+    "path": "SwiftUI/UploadHoop",
+    "license": "MIT",
+    "post": "https://x.com/purcelldev/status/2122761304918429988"
+  }
+}

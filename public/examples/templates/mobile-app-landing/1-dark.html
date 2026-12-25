@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en" class="dark bg-gray-950 font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Loop: the habit tracker that takes one tap a day</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+    <style>
+      html { scroll-behavior: smooth; }
+      .phone-screen { position: absolute; left: 2.9985%; top: 1.4979%; width: 93.853%; height: 97.004%; overflow: hidden; -webkit-mask-image: url(/ios/frame/screen-mask.png); mask-image: url(/ios/frame/screen-mask.png); -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+      @keyframes loop-marquee { to { transform: translateX(-50%); } }
+      .loop-track { animation: loop-marquee 48s linear infinite; }
+      .loop-strip:hover .loop-track, .loop-strip:focus-within .loop-track { animation-play-state: paused; }
+      .js [data-reveal] { opacity: 0; transform: translateY(12px); transition: opacity .6s ease, transform .6s ease; }
+      .js [data-reveal].is-in { opacity: 1; transform: none; }
+      @keyframes loop-pop { 50% { transform: scale(1.18); } }
+      .loop-pop { animation: loop-pop .32s ease; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .loop-track { animation: none; }
+        .loop-strip { overflow-x: auto; }
+        .js [data-reveal] { opacity: 1; transform: none; transition: none; }
+        .loop-pop { animation: none; }
+      }
+    </style>
+  </head>
+  <body class="bg-gray-950 text-gray-100">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-gray-900 focus:px-3 focus:py-2 focus:text-sm">Skip to content</a>
+
+    <header class="sticky top-0 z-40 border-b border-gray-800/70 bg-gray-950/80 backdrop-blur">
+      <nav class="mx-auto flex h-16 max-w-6xl items-center gap-6 px-4 sm:px-6" aria-label="Main">
+        <a href="#" class="flex items-center gap-2 text-[15px] font-semibold text-gray-100">
+          <span class="grid size-8 place-items-center rounded-[10px] bg-violet-500 text-white" aria-hidden="true">
+            <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><path d="M12.5 8a4.5 4.5 0 1 1-1.32-3.18" /><path d="M12.8 2.6v2.6h-2.6" /></svg>
+          </span>
+          Loop
+        </a>
+        <ul class="hidden flex-1 items-center gap-6 text-sm text-gray-400 md:flex">
+          <li><a href="#benefits" class="hover:text-gray-100">Why Loop</a></li>
+          <li><a href="#how" class="hover:text-gray-100">How it works</a></li>
+          <li><a href="#pricing" class="hover:text-gray-100">Pricing</a></li>
+          <li><a href="#faq" class="hover:text-gray-100">FAQ</a></li>
+        </ul>
+        <a href="#download" class="ml-auto rounded-full bg-violet-400 text-gray-950 hover:bg-violet-300 px-4 py-2 text-sm font-medium transition focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 focus-visible:outline-none md:ml-0">Download free</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- Hero -->
+      <section class="relative overflow-hidden">
+        <div class="pointer-events-none absolute inset-x-0 top-0 h-[560px] bg-[radial-gradient(60%_60%_at_75%_30%,rgba(167,139,250,0.16),transparent_70%)]" aria-hidden="true"></div>
+        <div class="relative mx-auto grid max-w-6xl items-center gap-12 px-4 pt-12 pb-16 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:gap-8 lg:pt-16 lg:pb-20">
+          <div>
+            <h1 class="max-w-xl text-4xl font-semibold tracking-tight text-balance text-gray-100 sm:text-5xl lg:text-[56px] lg:leading-[1.05]">Build habits that stick with one tap a day</h1>
+            <p class="mt-5 max-w-lg text-lg text-pretty text-gray-400">Loop is a habit tracker for iPhone and Android. Check off a habit in under two seconds, watch your streak grow, and get one gentle reminder at the time you choose.</p>
+
+            <div id="download" class="mt-8 flex scroll-mt-24 flex-wrap items-center gap-3">
+              <a href="#" data-primary-cta class="inline-flex items-center gap-3 rounded-2xl bg-violet-400 text-gray-950 hover:bg-violet-300 py-3 pr-6 pl-4 transition focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 focus-visible:outline-none">
+                <svg class="size-7 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3" /><path d="M10.5 18.5h3" stroke-linecap="round" /></svg>
+                <span class="flex flex-col leading-tight"><span class="text-xs opacity-80">Download free on the</span><span class="text-lg font-semibold">App Store</span></span>
+              </a>
+              <a href="#" class="inline-flex items-center gap-3 rounded-2xl border border-gray-700 bg-gray-900 py-3 pr-6 pl-4 text-gray-100 transition hover:bg-gray-800/60 focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 focus-visible:outline-none">
+                <svg class="size-7 shrink-0 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M6 3.5v17l13-8.5L6 3.5Z" stroke-linejoin="round" /></svg>
+                <span class="flex flex-col leading-tight"><span class="text-xs text-gray-400">Get it on</span><span class="text-lg font-semibold">Google Play</span></span>
+              </a>
+            </div>
+            <p class="mt-3 text-sm text-gray-400">Free for 3 habits, no account needed. Plus is $4.99/mo, cancel any time.</p>
+
+            <div data-proof class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-gray-800 pt-6">
+              <div class="flex items-center gap-2">
+                <span class="flex text-amber-500" aria-hidden="true">
+                  <svg class="size-4" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.8l2.47 5.1 5.6.78-4.07 3.93.98 5.57L10 14.5l-4.98 2.68.98-5.57L1.93 7.68l5.6-.78L10 1.8z" /></svg>
+                  <svg class="size-4" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.8l2.47 5.1 5.6.78-4.07 3.93.98 5.57L10 14.5l-4.98 2.68.98-5.57L1.93 7.68l5.6-.78L10 1.8z" /></svg>
+                  <svg class="size-4" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.8l2.47 5.1 5.6.78-4.07 3.93.98 5.57L10 14.5l-4.98 2.68.98-5.57L1.93 7.68l5.6-.78L10 1.8z" /></svg>
+                  <svg class="size-4" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.8l2.47 5.1 5.6.78-4.07 3.93.98 5.57L10 14.5l-4.98 2.68.98-5.57L1.93 7.68l5.6-.78L10 1.8z" /></svg>
+                  <svg class="size-4" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1.8l2.47 5.1 5.6.78-4.07 3.93.98 5.57L10 14.5l-4.98 2.68.98-5.57L1.93 7.68l5.6-.78L10 1.8z" /></svg>
+                </span>
+                <p class="text-sm text-gray-400"><span class="font-semibold text-gray-100 tabular-nums">4.8</span> from <span class="tabular-nums">12,400</span> ratings</p>
+              </div>
+              <p class="text-sm text-gray-400"><span class="font-semibold text-gray-100 tabular-nums">1.2M</span> check-ins this week</p>
+            </div>
+          </div>
+
+          <!-- Two phones -->
+          <div class="relative mx-auto flex h-[470px] w-full max-w-[360px] justify-center sm:h-[620px] sm:max-w-[520px] lg:h-[600px] lg:mx-0 lg:ml-auto">
+            <div class="absolute top-6 left-0 w-[300px] origin-top-left -rotate-6 [zoom:0.7] sm:left-6 sm:[zoom:0.88]" aria-hidden="true">
+              <div class="relative aspect-[667/1402] w-[300px]">
+                <div class="phone-screen bg-gray-950">
+                  <div class="absolute top-[10px] left-1/2 h-[26px] w-[92px] -translate-x-1/2 rounded-full bg-black"></div>
+                  <div class="flex items-center justify-between px-7 pt-[14px] text-[12px] font-semibold text-gray-100 tabular-nums"><span>9:41</span><span class="flex items-center gap-1"><span class="h-2 w-3 rounded-[2px] bg-gray-100"></span><span class="h-2.5 w-5 rounded-[3px] border border-gray-700 p-px"><span class="block h-full w-3/4 rounded-[1px] bg-gray-100"></span></span></span></div>
+                  <div class="px-5 pt-7">
+                    <p class="text-[12px] text-gray-400">Read 10 pages</p>
+                    <p class="mt-1 text-[34px] leading-none font-semibold text-gray-100 tabular-nums">41 <span class="text-[15px] font-medium text-gray-400">day streak</span></p>
+                    <p class="mt-2 text-[12px] text-gray-400">Best: 58 days &middot; 92% this year</p>
+                    <div class="mt-5 rounded-2xl bg-gray-800/60 p-3">
+                      <p class="mb-2 text-[11px] font-medium text-gray-400">December</p>
+                      <div class="grid grid-cols-7 gap-[5px]">
+                        <span class="aspect-square rounded-[4px] bg-violet-500"></span><span class="aspect-square rounded-[4px] bg-violet-500"></span><span class="aspect-square rounded-[4px] bg-violet-500/60"></span><span class="aspect-square rounded-[4px] bg-violet-500"></span><span class="aspect-square rounded-[4px] bg-violet-500"></span><span class="aspect-square rounded-[4px] bg-violet-400/25"></span><span class="aspect-square rounded-[4px] bg-violet-500"></span>
+                        <span class="aspect-square rounded-[4px] bg-violet-500"></span><span class="aspect-square rounded-[4px] bg-violet-500"></span><span class="aspect-square rounded-[4px] bg-violet-500"></span><span class="aspect-square rounded-[4px] bg-violet-500/60"></span><span class="aspect-square rounded-[4px] bg-violet-500"></span><span class="aspect-square rounded-[4px] bg-violet-500"></span><span class="aspect-square rounded-[4px] bg-violet-500"></span>
+                        <span class="aspect-square rounded-[4px] bg-violet-500"></span><span class="aspect-square rounded-[4px] bg-gray-700"></span><span class="aspect-square rounded-[4px] bg-violet-500"></span><span class="aspect-square rounded-[4px] bg-violet-500"></span><span class="aspect-square rounded-[4px] bg-violet-500"></span><span class="aspect-square rounded-[4px] bg-violet-500/60"></span><span class="aspect-square rounded-[4px] bg-violet-500"></span>
+                        <span class="aspect-square rounded-[4px] bg-violet-500"></span><span class="aspect-square rounded-[4px] bg-violet-500"></span><span class="aspect-square rounded-[4px] bg-violet-500"></span><span class="aspect-square rounded-[4px] bg-gray-700"></span><span class="aspect-square rounded-[4px] bg-gray-700"></span><span class="aspect-square rounded-[4px] bg-gray-700"></span><span class="aspect-square rounded-[4px] bg-gray-700"></span>
+                      </div>
+                    </div>
+                    <p class="mt-5 text-[11px] font-medium text-gray-400">Last 7 days</p>
+                    <div class="mt-2 flex h-[88px] items-end gap-2">
+                      <span class="flex-1 rounded-t-md bg-violet-400/25" style="height: 60%"></span><span class="flex-1 rounded-t-md bg-violet-400/25" style="height: 80%"></span><span class="flex-1 rounded-t-md bg-violet-400/25" style="height: 100%"></span><span class="flex-1 rounded-t-md bg-violet-400/25" style="height: 70%"></span><span class="flex-1 rounded-t-md bg-violet-400/25" style="height: 90%"></span><span class="flex-1 rounded-t-md bg-violet-400/25" style="height: 100%"></span><span class="flex-1 rounded-t-md bg-violet-500" style="height: 80%"></span>
+                    </div>
+                    <div class="mt-1 flex justify-between text-[10px] text-gray-500"><span>F</span><span>S</span><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span></div>
+                  </div>
+                </div>
+                <img src="/ios/frame/iphone.png" alt="" class="pointer-events-none absolute inset-0 size-full select-none" />
+              </div>
+            </div>
+
+            <div class="absolute top-0 right-0 w-[300px] origin-top-right rotate-3 [zoom:0.7] sm:right-4 sm:[zoom:0.94]">
+              <div class="relative aspect-[667/1402] w-[300px] drop-shadow-[0_24px_40px_rgba(0,0,0,0.5)]">
+                <div class="phone-screen bg-black" id="loop-today">
+                  <div class="absolute top-[10px] left-1/2 h-[26px] w-[92px] -translate-x-1/2 rounded-full bg-black"></div>
+                  <div class="flex items-center justify-between px-7 pt-[14px] text-[12px] font-semibold text-gray-100 tabular-nums" aria-hidden="true"><span>9:41</span><span class="flex items-center gap-1"><span class="h-2 w-3 rounded-[2px] bg-gray-100"></span><span class="h-2.5 w-5 rounded-[3px] border border-gray-700 p-px"><span class="block h-full w-3/4 rounded-[1px] bg-gray-100"></span></span></span></div>
+                  <div class="flex items-end justify-between px-5 pt-7">
+                    <div>
+                      <p class="text-[12px] text-gray-400">Thursday, Dec 24</p>
+                      <p class="text-[28px] leading-tight font-semibold text-gray-100">Today</p>
+                    </div>
+                    <div class="relative size-12" role="img" aria-label="Habits done today" data-ring-label>
+                      <svg class="size-12 -rotate-90" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke-width="5" class="stroke-gray-700" /><circle data-ring cx="24" cy="24" r="20" fill="none" stroke-width="5" stroke-linecap="round" class="stroke-violet-400 transition-[stroke-dashoffset] duration-500" stroke-dasharray="125.66" stroke-dashoffset="75.4" /></svg>
+                      <span data-ring-text class="absolute inset-0 grid place-items-center text-[12px] font-semibold text-gray-100 tabular-nums">2/5</span>
+                    </div>
+                  </div>
+                  <ul class="mt-4 space-y-2 px-4" aria-label="Today's habits">
+                    <li><button type="button" data-habit aria-pressed="true" class="group flex w-full items-center gap-3 rounded-2xl bg-gray-900 p-3 text-left shadow-[0_1px_2px_rgba(0,0,0,0.04)]"><span class="grid size-9 place-items-center rounded-xl bg-sky-500/15 text-sky-400" aria-hidden="true"><svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M8 2s4.5 4.6 4.5 8a4.5 4.5 0 0 1-9 0C3.5 6.6 8 2 8 2Z" /></svg></span><span class="min-w-0 flex-1"><span class="block text-[14px] font-medium text-gray-100">Drink water</span><span class="block text-[11px] text-gray-400 tabular-nums"><span data-streak>23</span> day streak</span></span><span data-check class="grid size-7 place-items-center rounded-full border-2 border-violet-400 bg-violet-500 text-white"><svg class="size-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg></span></button></li>
+                    <li><button type="button" data-habit aria-pressed="true" class="group flex w-full items-center gap-3 rounded-2xl bg-gray-900 p-3 text-left shadow-[0_1px_2px_rgba(0,0,0,0.04)]"><span class="grid size-9 place-items-center rounded-xl bg-amber-500/15 text-amber-400" aria-hidden="true"><svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M2.5 3.5h4A1.5 1.5 0 0 1 8 5v8a1.5 1.5 0 0 0-1.5-1.5h-4v-8Zm11 0h-4A1.5 1.5 0 0 0 8 5v8a1.5 1.5 0 0 1 1.5-1.5h4v-8Z" stroke-linejoin="round" /></svg></span><span class="min-w-0 flex-1"><span class="block text-[14px] font-medium text-gray-100">Read 10 pages</span><span class="block text-[11px] text-gray-400 tabular-nums"><span data-streak>41</span> day streak</span></span><span data-check class="grid size-7 place-items-center rounded-full border-2 border-violet-400 bg-violet-500 text-white"><svg class="size-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg></span></button></li>
+                    <li><button type="button" data-habit aria-pressed="false" class="group flex w-full items-center gap-3 rounded-2xl bg-gray-900 p-3 text-left shadow-[0_1px_2px_rgba(0,0,0,0.04)]"><span class="grid size-9 place-items-center rounded-xl bg-emerald-500/15 text-emerald-400" aria-hidden="true"><svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="9" cy="3" r="1.25" /><path d="m6 14 2-4.5 2 1.5v3M5 8l2.5-2.5L10 7l2 1" /></svg></span><span class="min-w-0 flex-1"><span class="block text-[14px] font-medium text-gray-100">Walk 6,000 steps</span><span class="block text-[11px] text-gray-400 tabular-nums"><span data-streak>12</span> day streak</span></span><span data-check class="grid size-7 place-items-center rounded-full border-2 border-gray-700 text-transparent"><svg class="size-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg></span></button></li>
+                    <li><button type="button" data-habit aria-pressed="false" class="group flex w-full items-center gap-3 rounded-2xl bg-gray-900 p-3 text-left shadow-[0_1px_2px_rgba(0,0,0,0.04)]"><span class="grid size-9 place-items-center rounded-xl bg-violet-500/20 text-violet-400" aria-hidden="true"><svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="8" cy="8" r="5.5" /><path d="M8 5v3l2 1.5" /></svg></span><span class="min-w-0 flex-1"><span class="block text-[14px] font-medium text-gray-100">Meditate 5 min</span><span class="block text-[11px] text-gray-400 tabular-nums"><span data-streak>7</span> day streak</span></span><span data-check class="grid size-7 place-items-center rounded-full border-2 border-gray-700 text-transparent"><svg class="size-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg></span></button></li>
+                    <li><button type="button" data-habit aria-pressed="false" class="group flex w-full items-center gap-3 rounded-2xl bg-gray-900 p-3 text-left shadow-[0_1px_2px_rgba(0,0,0,0.04)]"><span class="grid size-9 place-items-center rounded-xl bg-rose-500/15 text-rose-400" aria-hidden="true"><svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M3 13c1.5-4 3.5-6 10-10M5 6.5c1.5.5 3 2 3.5 3.5" /></svg></span><span class="min-w-0 flex-1"><span class="block text-[14px] font-medium text-gray-100">Stretch</span><span class="block text-[11px] text-gray-400 tabular-nums"><span data-streak>3</span> day streak</span></span><span data-check class="grid size-7 place-items-center rounded-full border-2 border-gray-700 text-transparent"><svg class="size-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg></span></button></li>
+                  </ul>
+                  <p class="mt-3 px-5 text-[11px] text-gray-500">Tap a habit to check it off</p>
+                  <div class="absolute inset-x-0 bottom-0 flex justify-around border-t border-gray-800 bg-gray-900/90 pt-2 pb-6 text-[10px] text-gray-500" aria-hidden="true">
+                    <span class="flex flex-col items-center gap-1 text-violet-400"><svg class="size-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="10" cy="10" r="7" /><path d="m7 10 2 2 4-4" stroke-linecap="round" stroke-linejoin="round" /></svg>Today</span>
+                    <span class="flex flex-col items-center gap-1"><svg class="size-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 16V9m6 7V4m6 12v-5" /></svg>Stats</span>
+                    <span class="flex flex-col items-center gap-1"><svg class="size-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="10" cy="10" r="2.5" /><path d="M10 2.5v2m0 11v2m7.5-7.5h-2m-11 0h-2" stroke-linecap="round" /></svg>Settings</span>
+                  </div>
+                </div>
+                <img src="/ios/frame/iphone.png" alt="" class="pointer-events-none absolute inset-0 size-full select-none" />
+              </div>
+            </div>
+            <p class="sr-only" aria-live="polite" data-live></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Proof: press -->
+      <section aria-label="Press" class="border-y border-gray-800 bg-gray-900/40">
+        <div class="mx-auto flex max-w-6xl flex-col items-center gap-4 px-4 py-6 sm:flex-row sm:justify-between sm:px-6">
+          <p class="text-sm text-gray-400">Written up in</p>
+          <ul class="flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-gray-500">
+            <li class="text-[17px] font-semibold tracking-tight">The Daily Byte</li>
+            <li class="font-mono text-[15px] tracking-widest uppercase">Pocketwise</li>
+            <li class="text-[17px] font-medium italic">Appfolio Weekly</li>
+            <li class="text-[16px] font-semibold tracking-[0.2em] uppercase">Kinfolk Tech</li>
+            <li class="text-[17px] font-semibold">habit/lab</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Benefits bento -->
+      <section id="benefits" class="scroll-mt-16">
+        <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
+          <h2 class="max-w-2xl text-3xl font-semibold tracking-tight text-balance text-gray-100 sm:text-4xl">Stick with the habits you already said you wanted</h2>
+          <p class="mt-4 max-w-xl text-lg text-gray-400">Most habit apps ask for a lot every day. Loop asks for one tap, so you keep showing up after week two.</p>
+          <div class="mt-12 grid gap-4 md:grid-cols-3">
+            <div data-reveal class="rounded-3xl border border-gray-800 bg-gray-900 p-6 md:col-span-2">
+              <p class="text-5xl font-semibold tracking-tight text-violet-400 tabular-nums">2 sec</p>
+              <h3 class="mt-4 text-lg font-semibold text-gray-100">Check in from your lock screen</h3>
+              <p class="mt-2 max-w-md text-gray-400">Tap the widget and you are done. No opening the app, no forms, no rating your mood on a scale of one to ten.</p>
+              <div class="mt-6 flex flex-wrap gap-2" aria-hidden="true">
+                <span class="inline-flex items-center gap-2 rounded-full bg-gray-800 px-3 py-1.5 text-sm text-gray-300"><span class="size-2 rounded-full bg-violet-500"></span>Water 6/8</span>
+                <span class="inline-flex items-center gap-2 rounded-full bg-gray-800 px-3 py-1.5 text-sm text-gray-300"><span class="size-2 rounded-full bg-violet-500"></span>Read &check;</span>
+                <span class="inline-flex items-center gap-2 rounded-full bg-gray-800 px-3 py-1.5 text-sm text-gray-300"><span class="size-2 rounded-full bg-gray-600"></span>Walk 3,120</span>
+              </div>
+            </div>
+            <div data-reveal class="rounded-3xl border border-gray-800 bg-gray-900 p-6">
+              <p class="text-5xl font-semibold tracking-tight text-violet-400 tabular-nums">64%</p>
+              <h3 class="mt-4 text-lg font-semibold text-gray-100">Still going at day 30</h3>
+              <p class="mt-2 text-gray-400">Of people who set a reminder time in their first week, 64% still check in a month later.</p>
+            </div>
+            <div data-reveal class="rounded-3xl border border-gray-800 bg-gray-900 p-6">
+              <p class="text-5xl font-semibold tracking-tight text-violet-400 tabular-nums">1 / wk</p>
+              <h3 class="mt-4 text-lg font-semibold text-gray-100">A sick day won't reset 40 days</h3>
+              <p class="mt-2 text-gray-400">Every streak gets one freeze day a week. Miss a day and the streak waits for you.</p>
+            </div>
+            <div data-reveal class="rounded-3xl border border-gray-800 bg-gray-900 p-6 md:col-span-2">
+              <div class="flex flex-col gap-6 sm:flex-row sm:items-center">
+                <div class="flex-1">
+                  <p class="text-5xl font-semibold tracking-tight text-violet-400 tabular-nums">0</p>
+                  <h3 class="mt-4 text-lg font-semibold text-gray-100">Accounts, ads or trackers</h3>
+                  <p class="mt-2 max-w-md text-gray-400">Your habits live on your phone and in your own iCloud or Google Drive backup. We never see them.</p>
+                </div>
+                <div class="rounded-2xl bg-gray-800/60 p-4 text-sm sm:w-64" aria-hidden="true">
+                  <p class="font-medium text-gray-100">Backup</p>
+                  <p class="mt-1 text-gray-400">Last synced 2 min ago</p>
+                  <div class="mt-3 h-1.5 rounded-full bg-gray-700"><div class="h-1.5 w-full rounded-full bg-violet-500"></div></div>
+                  <p class="mt-2 text-xs text-gray-400 tabular-nums">214 check-ins &middot; 38 KB</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How it works -->
+      <section id="how" class="scroll-mt-16 bg-gray-900/40">
+        <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
+          <h2 class="text-3xl font-semibold tracking-tight text-gray-100 sm:text-4xl">Set up in under a minute</h2>
+          <ol class="mt-12 grid gap-8 md:grid-cols-3">
+            <li data-reveal>
+              <span class="grid size-10 place-items-center rounded-full bg-violet-500 text-sm font-semibold text-white tabular-nums">1</span>
+              <h3 class="mt-5 text-lg font-semibold text-gray-100">Pick a habit</h3>
+              <p class="mt-2 text-gray-400">Start from 40 common habits or type your own. Loop suggests a small first goal, like 2 pages instead of 20.</p>
+            </li>
+            <li data-reveal>
+              <span class="grid size-10 place-items-center rounded-full bg-violet-500 text-sm font-semibold text-white tabular-nums">2</span>
+              <h3 class="mt-5 text-lg font-semibold text-gray-100">Choose one reminder time</h3>
+              <p class="mt-2 text-gray-400">One nudge at the time you pick. If you already checked in, Loop stays quiet.</p>
+            </li>
+            <li data-reveal>
+              <span class="grid size-10 place-items-center rounded-full bg-violet-500 text-sm font-semibold text-white tabular-nums">3</span>
+              <h3 class="mt-5 text-lg font-semibold text-gray-100">Tap once a day</h3>
+              <p class="mt-2 text-gray-400">Check off from the app, a widget or your watch. Sunday night you get a one-screen weekly review.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Product deep-dive: screenshot strip -->
+      <section aria-labelledby="inside-title">
+        <div class="mx-auto max-w-6xl px-4 pt-20 sm:px-6 lg:pt-24">
+          <h2 id="inside-title" class="text-3xl font-semibold tracking-tight text-gray-100 sm:text-4xl">Everything you need, nothing you'll skip</h2>
+          <p class="mt-4 max-w-xl text-lg text-gray-400">Six screens. That is the whole app.</p>
+        </div>
+        <div class="loop-strip mt-12 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
+          <ul class="loop-track flex w-max gap-6 px-3 pb-4" data-track>
+            <li class="w-[200px] shrink-0">
+              <div class="relative aspect-[667/1402] w-[300px] [zoom:0.6667]"><div class="phone-screen bg-black"><div class="absolute top-[10px] left-1/2 h-[26px] w-[92px] -translate-x-1/2 rounded-full bg-black"></div><div class="px-5 pt-16"><p class="text-[28px] font-semibold text-gray-100">Today</p><div class="mt-4 space-y-2"><div class="flex items-center gap-3 rounded-2xl bg-gray-900 p-3"><span class="size-9 rounded-xl bg-sky-500/15"></span><span class="flex-1 text-[14px] font-medium text-gray-100">Drink water</span><span class="size-7 rounded-full bg-violet-500"></span></div><div class="flex items-center gap-3 rounded-2xl bg-gray-900 p-3"><span class="size-9 rounded-xl bg-amber-500/15"></span><span class="flex-1 text-[14px] font-medium text-gray-100">Read 10 pages</span><span class="size-7 rounded-full bg-violet-500"></span></div><div class="flex items-center gap-3 rounded-2xl bg-gray-900 p-3"><span class="size-9 rounded-xl bg-emerald-500/15"></span><span class="flex-1 text-[14px] font-medium text-gray-100">Walk</span><span class="size-7 rounded-full border-2 border-gray-700"></span></div></div></div></div><img src="/ios/frame/iphone.png" alt="" loading="lazy" class="pointer-events-none absolute inset-0 size-full" /></div>
+              <p class="mt-3 text-sm font-medium text-gray-100">Today</p><p class="text-sm text-gray-400">Every habit, one tap each</p>
+            </li>
+            <li class="w-[200px] shrink-0">
+              <div class="relative aspect-[667/1402] w-[300px] [zoom:0.6667]"><div class="phone-screen bg-gray-950"><div class="absolute top-[10px] left-1/2 h-[26px] w-[92px] -translate-x-1/2 rounded-full bg-black"></div><div class="px-5 pt-16"><p class="text-[13px] text-gray-400">Read 10 pages</p><p class="text-[40px] font-semibold text-gray-100 tabular-nums">41 days</p><div class="mt-4 grid grid-cols-7 gap-[5px]"><span class="aspect-square rounded bg-violet-500"></span><span class="aspect-square rounded bg-violet-500"></span><span class="aspect-square rounded bg-violet-500/60"></span><span class="aspect-square rounded bg-violet-500"></span><span class="aspect-square rounded bg-violet-500"></span><span class="aspect-square rounded bg-violet-400/25"></span><span class="aspect-square rounded bg-violet-500"></span><span class="aspect-square rounded bg-violet-500"></span><span class="aspect-square rounded bg-violet-500"></span><span class="aspect-square rounded bg-violet-500"></span><span class="aspect-square rounded bg-violet-500/60"></span><span class="aspect-square rounded bg-violet-500"></span><span class="aspect-square rounded bg-violet-500"></span><span class="aspect-square rounded bg-violet-500"></span><span class="aspect-square rounded bg-violet-500"></span><span class="aspect-square rounded bg-gray-700"></span><span class="aspect-square rounded bg-violet-500"></span><span class="aspect-square rounded bg-violet-500"></span><span class="aspect-square rounded bg-violet-500"></span><span class="aspect-square rounded bg-violet-500/60"></span><span class="aspect-square rounded bg-violet-500"></span></div></div></div><img src="/ios/frame/iphone.png" alt="" loading="lazy" class="pointer-events-none absolute inset-0 size-full" /></div>
+              <p class="mt-3 text-sm font-medium text-gray-100">Streaks</p><p class="text-sm text-gray-400">A calendar you'll want to fill</p>
+            </li>
+            <li class="w-[200px] shrink-0">
+              <div class="relative aspect-[667/1402] w-[300px] [zoom:0.6667]"><div class="phone-screen bg-[linear-gradient(160deg,#4c1d95,#1e1b4b)]"><div class="absolute top-[10px] left-1/2 h-[26px] w-[92px] -translate-x-1/2 rounded-full bg-black"></div><p class="pt-20 text-center text-[64px] leading-none font-semibold text-white tabular-nums">7:30</p><p class="mt-1 text-center text-[14px] text-white/70">Friday, December 25</p><div class="mx-4 mt-10 rounded-2xl bg-gray-950/80 p-3 backdrop-blur"><p class="text-[11px] font-medium text-gray-400">LOOP &middot; now</p><p class="mt-1 text-[14px] font-medium text-gray-100">Time to read 10 pages</p><p class="text-[13px] text-gray-400">Day 42 is one tap away.</p></div></div><img src="/ios/frame/iphone.png" alt="" loading="lazy" class="pointer-events-none absolute inset-0 size-full" /></div>
+              <p class="mt-3 text-sm font-medium text-gray-100">One reminder</p><p class="text-sm text-gray-400">At the time you pick</p>
+            </li>
+            <li class="w-[200px] shrink-0">
+              <div class="relative aspect-[667/1402] w-[300px] [zoom:0.6667]"><div class="phone-screen bg-[linear-gradient(160deg,#4c1d95,#2e1065)]"><div class="absolute top-[10px] left-1/2 h-[26px] w-[92px] -translate-x-1/2 rounded-full bg-black"></div><div class="mx-5 mt-20 grid grid-cols-2 gap-4"><div class="col-span-2 rounded-3xl bg-gray-900 p-4"><p class="text-[12px] text-gray-400">Loop</p><p class="text-[22px] font-semibold text-gray-100 tabular-nums">3 of 5 done</p><div class="mt-3 flex gap-2"><span class="size-8 rounded-full bg-violet-500"></span><span class="size-8 rounded-full bg-violet-500"></span><span class="size-8 rounded-full bg-violet-500"></span><span class="size-8 rounded-full border-2 border-gray-700"></span><span class="size-8 rounded-full border-2 border-gray-700"></span></div></div><span class="aspect-square rounded-[18px] bg-gray-900/70"></span><span class="aspect-square rounded-[18px] bg-gray-900/70"></span></div></div><img src="/ios/frame/iphone.png" alt="" loading="lazy" class="pointer-events-none absolute inset-0 size-full" /></div>
+              <p class="mt-3 text-sm font-medium text-gray-100">Widgets</p><p class="text-sm text-gray-400">Check in without opening Loop</p>
+            </li>
+            <li class="w-[200px] shrink-0">
+              <div class="relative aspect-[667/1402] w-[300px] [zoom:0.6667]"><div class="phone-screen bg-gray-950"><div class="absolute top-[10px] left-1/2 h-[26px] w-[92px] -translate-x-1/2 rounded-full bg-black"></div><div class="px-5 pt-16"><p class="text-[13px] text-gray-400">Week of Dec 14</p><p class="text-[26px] font-semibold text-gray-100">Your week</p><p class="mt-6 text-[56px] leading-none font-semibold text-violet-400 tabular-nums">86%</p><p class="mt-1 text-[13px] text-gray-400">of check-ins done, up 9%</p><div class="mt-6 space-y-3 text-[13px]"><div class="flex justify-between"><span class="text-gray-400">Best habit</span><span class="font-medium text-gray-100">Read</span></div><div class="flex justify-between"><span class="text-gray-400">Needs help</span><span class="font-medium text-gray-100">Stretch</span></div><div class="flex justify-between"><span class="text-gray-400">Longest streak</span><span class="font-medium text-gray-100 tabular-nums">41 days</span></div></div></div></div><img src="/ios/frame/iphone.png" alt="" loading="lazy" class="pointer-events-none absolute inset-0 size-full" /></div>
+              <p class="mt-3 text-sm font-medium text-gray-100">Weekly review</p><p class="text-sm text-gray-400">One screen, every Sunday</p>
+            </li>
+            <li class="w-[200px] shrink-0">
+              <div class="relative aspect-[667/1402] w-[300px] [zoom:0.6667]"><div class="phone-screen bg-gray-700"><div class="absolute top-[10px] left-1/2 h-[26px] w-[92px] -translate-x-1/2 rounded-full bg-black"></div><div class="absolute inset-x-0 bottom-0 h-[72%] rounded-t-[28px] bg-gray-900 px-5 pt-5"><span class="mx-auto block h-1 w-10 rounded-full bg-gray-600"></span><p class="mt-4 text-[22px] font-semibold text-gray-100">New habit</p><div class="mt-4 rounded-xl border border-gray-800 px-3 py-2.5 text-[14px] text-gray-100">Floss</div><p class="mt-4 text-[12px] font-medium text-gray-400">Remind me at</p><div class="mt-2 rounded-xl bg-gray-800 px-3 py-2.5 text-[14px] text-gray-100 tabular-nums">9:45 PM</div><div class="mt-6 rounded-xl bg-violet-500 py-3 text-center text-[14px] font-medium text-white">Add habit</div></div></div><img src="/ios/frame/iphone.png" alt="" loading="lazy" class="pointer-events-none absolute inset-0 size-full" /></div>
+              <p class="mt-3 text-sm font-medium text-gray-100">Add a habit</p><p class="text-sm text-gray-400">Two fields and you're done</p>
+            </li>
+          </ul>
+        </div>
+        <div class="mx-auto max-w-6xl px-4 pt-12 pb-20 sm:px-6 lg:pb-24">
+          <ul class="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+            <li class="flex gap-3"><svg class="mt-0.5 size-5 shrink-0 text-violet-400" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 10.5 3 3 7-7" /></svg><p class="text-gray-400"><span class="font-medium text-gray-100">Counts, not just checks.</span> 8 glasses, 6,000 steps, 20 minutes.</p></li>
+            <li class="flex gap-3"><svg class="mt-0.5 size-5 shrink-0 text-violet-400" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 10.5 3 3 7-7" /></svg><p class="text-gray-400"><span class="font-medium text-gray-100">Apple Health and Google Fit.</span> Steps and workouts check themselves off.</p></li>
+            <li class="flex gap-3"><svg class="mt-0.5 size-5 shrink-0 text-violet-400" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 10.5 3 3 7-7" /></svg><p class="text-gray-400"><span class="font-medium text-gray-100">Watch app.</span> Check in from your wrist in one tap.</p></li>
+            <li class="flex gap-3"><svg class="mt-0.5 size-5 shrink-0 text-violet-400" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 10.5 3 3 7-7" /></svg><p class="text-gray-400"><span class="font-medium text-gray-100">Weekdays only.</span> Or every other day, or 3 times a week.</p></li>
+            <li class="flex gap-3"><svg class="mt-0.5 size-5 shrink-0 text-violet-400" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 10.5 3 3 7-7" /></svg><p class="text-gray-400"><span class="font-medium text-gray-100">CSV export.</span> Your data, in a spreadsheet, any time.</p></li>
+            <li class="flex gap-3"><svg class="mt-0.5 size-5 shrink-0 text-violet-400" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 10.5 3 3 7-7" /></svg><p class="text-gray-400"><span class="font-medium text-gray-100">Dark mode and big text.</span> Follows your phone's settings.</p></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Pricing -->
+      <section id="pricing" class="scroll-mt-16 bg-gray-900/40">
+        <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
+          <div class="max-w-2xl">
+            <h2 class="text-3xl font-semibold tracking-tight text-gray-100 sm:text-4xl">Free for 3 habits. $4.99 a month for everything.</h2>
+            <p class="mt-4 text-lg text-gray-400">No account, no card to start. Upgrade inside the app when you want more.</p>
+          </div>
+          <div class="mt-12 grid gap-4 md:grid-cols-2 lg:max-w-4xl">
+            <div class="flex flex-col rounded-3xl border border-gray-800 bg-gray-900 p-8">
+              <h3 class="text-lg font-semibold text-gray-100">Free</h3>
+              <p class="mt-4 flex items-baseline gap-1"><span class="text-5xl font-semibold tracking-tight text-gray-100 tabular-nums">$0</span><span class="text-gray-400">forever</span></p>
+              <p class="mt-3 text-gray-400">For your first few habits.</p>
+              <ul class="mt-6 flex-1 space-y-3 text-sm text-gray-300">
+                <li class="flex gap-2"><svg class="size-5 shrink-0 text-gray-500" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 10.5 3 3 7-7" /></svg>Up to 3 habits</li>
+                <li class="flex gap-2"><svg class="size-5 shrink-0 text-gray-500" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 10.5 3 3 7-7" /></svg>Streaks and one daily reminder</li>
+                <li class="flex gap-2"><svg class="size-5 shrink-0 text-gray-500" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 10.5 3 3 7-7" /></svg>Lock screen widget</li>
+              </ul>
+              <a href="#download" class="mt-8 rounded-full border border-gray-700 px-5 py-3 text-center text-sm font-medium text-gray-100 transition hover:bg-gray-800/60 focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 focus-visible:outline-none">Download free</a>
+            </div>
+            <div class="flex flex-col rounded-3xl border-2 border-violet-400 bg-gray-900 p-8">
+              <div class="flex items-center justify-between">
+                <h3 class="text-lg font-semibold text-gray-100">Plus</h3>
+                <span class="rounded-full bg-violet-500/10 px-2.5 py-1 text-xs font-medium text-violet-300">Most picked</span>
+              </div>
+              <p class="mt-4 flex items-baseline gap-1"><span class="text-5xl font-semibold tracking-tight text-gray-100 tabular-nums">$4.99</span><span class="text-gray-400">/ month</span></p>
+              <p class="mt-3 text-gray-400">Or $39.99 a year if you switch later in Settings.</p>
+              <ul class="mt-6 flex-1 space-y-3 text-sm text-gray-300">
+                <li class="flex gap-2"><svg class="size-5 shrink-0 text-violet-400" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 10.5 3 3 7-7" /></svg>Unlimited habits and counts</li>
+                <li class="flex gap-2"><svg class="size-5 shrink-0 text-violet-400" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 10.5 3 3 7-7" /></svg>Streak freezes, weekly review</li>
+                <li class="flex gap-2"><svg class="size-5 shrink-0 text-violet-400" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 10.5 3 3 7-7" /></svg>Health sync, watch app, CSV export</li>
+              </ul>
+              <a href="#download" class="mt-8 rounded-full bg-violet-400 text-gray-950 hover:bg-violet-300 px-5 py-3 text-center text-sm font-medium transition focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 focus-visible:outline-none">Try Plus free for 7 days</a>
+              <p class="mt-3 text-center text-xs text-gray-400">Cancel any time in your App Store or Play settings.</p>
+            </div>
+          </div>
+
+          <!-- Testimonials next to pricing -->
+          <div class="mt-16">
+            <h2 class="text-xl font-semibold text-gray-100">What people say after a month</h2>
+            <ul class="mt-6 grid gap-4 md:grid-cols-3">
+              <li data-reveal class="rounded-3xl border border-gray-800 bg-gray-900 p-6">
+                <p class="flex text-amber-500" aria-label="5 out of 5 stars"><svg class="size-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.8l2.47 5.1 5.6.78-4.07 3.93.98 5.57L10 14.5l-4.98 2.68.98-5.57L1.93 7.68l5.6-.78L10 1.8z" /></svg><svg class="size-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.8l2.47 5.1 5.6.78-4.07 3.93.98 5.57L10 14.5l-4.98 2.68.98-5.57L1.93 7.68l5.6-.78L10 1.8z" /></svg><svg class="size-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.8l2.47 5.1 5.6.78-4.07 3.93.98 5.57L10 14.5l-4.98 2.68.98-5.57L1.93 7.68l5.6-.78L10 1.8z" /></svg><svg class="size-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.8l2.47 5.1 5.6.78-4.07 3.93.98 5.57L10 14.5l-4.98 2.68.98-5.57L1.93 7.68l5.6-.78L10 1.8z" /></svg><svg class="size-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.8l2.47 5.1 5.6.78-4.07 3.93.98 5.57L10 14.5l-4.98 2.68.98-5.57L1.93 7.68l5.6-.78L10 1.8z" /></svg></p>
+                <blockquote class="mt-4 text-gray-300">"I have tried six habit apps. Loop is the first one I still open in month three, because it takes no effort."</blockquote>
+                <p class="mt-5 text-sm"><span class="font-medium text-gray-100">Priya Raman</span> <span class="text-gray-400">&middot; 94-day reading streak</span></p>
+              </li>
+              <li data-reveal class="rounded-3xl border border-gray-800 bg-gray-900 p-6">
+                <p class="flex text-amber-500" aria-label="5 out of 5 stars"><svg class="size-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.8l2.47 5.1 5.6.78-4.07 3.93.98 5.57L10 14.5l-4.98 2.68.98-5.57L1.93 7.68l5.6-.78L10 1.8z" /></svg><svg class="size-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.8l2.47 5.1 5.6.78-4.07 3.93.98 5.57L10 14.5l-4.98 2.68.98-5.57L1.93 7.68l5.6-.78L10 1.8z" /></svg><svg class="size-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.8l2.47 5.1 5.6.78-4.07 3.93.98 5.57L10 14.5l-4.98 2.68.98-5.57L1.93 7.68l5.6-.78L10 1.8z" /></svg><svg class="size-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.8l2.47 5.1 5.6.78-4.07 3.93.98 5.57L10 14.5l-4.98 2.68.98-5.57L1.93 7.68l5.6-.78L10 1.8z" /></svg><svg class="size-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.8l2.47 5.1 5.6.78-4.07 3.93.98 5.57L10 14.5l-4.98 2.68.98-5.57L1.93 7.68l5.6-.78L10 1.8z" /></svg><svg class="size-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.8l2.47 5.1 5.6.78-4.07 3.93.98 5.57L10 14.5l-4.98 2.68.98-5.57L1.93 7.68l5.6-.78L10 1.8z" /></svg></p>
+                <blockquote class="mt-4 text-gray-300">"The streak freeze is the whole reason. I got the flu in week five and my 31 days were still there when I got back."</blockquote>
+                <p class="mt-5 text-sm"><span class="font-medium text-gray-100">Marcus Bell</span> <span class="text-gray-400">&middot; 6:00 AM runner</span></p>
+              </li>
+              <li data-reveal class="rounded-3xl border border-gray-800 bg-gray-900 p-6">
+                <p class="text-sm font-semibold tracking-tight text-gray-500">The Daily Byte</p>
+                <blockquote class="mt-4 text-gray-300">"Loop does less than every other habit tracker we tested, and that is exactly why it works."</blockquote>
+                <p class="mt-5 text-sm"><span class="font-medium text-gray-100">Best simple habit app</span> <span class="text-gray-400">&middot; Nov 2026</span></p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="scroll-mt-16">
+        <div class="mx-auto grid max-w-6xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-[1fr_2fr] lg:py-24">
+          <h2 class="text-3xl font-semibold tracking-tight text-gray-100 sm:text-4xl">Questions</h2>
+          <div class="divide-y divide-gray-800 border-y border-gray-800">
+            <details class="group py-5" open>
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-gray-100 [&::-webkit-details-marker]:hidden">Is Loop really free?<svg class="size-5 shrink-0 text-gray-500 transition group-open:rotate-45" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12" /></svg></summary>
+              <p class="mt-3 text-gray-400">Yes. Three habits, streaks, a reminder and the widget are free with no time limit. Plus unlocks unlimited habits and the extras for $4.99 a month.</p>
+            </details>
+            <details class="group py-5">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-gray-100 [&::-webkit-details-marker]:hidden">How do I cancel Plus?<svg class="size-5 shrink-0 text-gray-500 transition group-open:rotate-45" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12" /></svg></summary>
+              <p class="mt-3 text-gray-400">In your App Store or Google Play subscriptions, in two taps. You keep Plus until the end of the month you paid for, and your habits stay either way.</p>
+            </details>
+            <details class="group py-5">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-gray-100 [&::-webkit-details-marker]:hidden">Where is my data stored?<svg class="size-5 shrink-0 text-gray-500 transition group-open:rotate-45" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12" /></svg></summary>
+              <p class="mt-3 text-gray-400">On your phone, backed up to your own iCloud or Google Drive. Loop has no servers that hold your habits, so there is nothing for us to lose or sell.</p>
+            </details>
+            <details class="group py-5">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-gray-100 [&::-webkit-details-marker]:hidden">Can I move from another habit app?<svg class="size-5 shrink-0 text-gray-500 transition group-open:rotate-45" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12" /></svg></summary>
+              <p class="mt-3 text-gray-400">Yes. Import a CSV with a date and habit name per row, and Loop rebuilds your streaks from it.</p>
+            </details>
+            <details class="group py-5">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-gray-100 [&::-webkit-details-marker]:hidden">Which phones does it run on?<svg class="size-5 shrink-0 text-gray-500 transition group-open:rotate-45" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12" /></svg></summary>
+              <p class="mt-3 text-gray-400">iPhone with iOS 17 or later and Android 10 or later. The watch app needs an Apple Watch or a Wear OS watch.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Final CTA -->
+      <section class="px-4 pb-20 sm:px-6 lg:pb-24">
+        <div class="mx-auto max-w-6xl rounded-[32px] border border-gray-800 bg-gray-900 px-6 py-16 text-center sm:px-12">
+          <h2 class="mx-auto max-w-2xl text-3xl font-semibold tracking-tight text-balance text-white sm:text-4xl">Your first streak starts with one tap</h2>
+          <p class="mx-auto mt-4 max-w-md text-white/60">Free for 3 habits. Takes less than a minute to set up.</p>
+          <div class="mt-8 flex flex-wrap justify-center gap-3">
+            <a href="#" class="inline-flex items-center gap-3 rounded-2xl bg-violet-400 py-3 pr-6 pl-4 text-gray-950 transition hover:bg-violet-300 focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 focus-visible:ring-offset-gray-900 focus-visible:outline-none">
+              <svg class="size-7 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3" /><path d="M10.5 18.5h3" stroke-linecap="round" /></svg>
+              <span class="flex flex-col text-left leading-tight"><span class="text-xs opacity-80">Download free on the</span><span class="text-lg font-semibold">App Store</span></span>
+            </a>
+            <a href="#" class="inline-flex items-center gap-3 rounded-2xl border border-white/20 py-3 pr-6 pl-4 text-white transition hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:outline-none">
+              <svg class="size-7 shrink-0 text-white/60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M6 3.5v17l13-8.5L6 3.5Z" stroke-linejoin="round" /></svg>
+              <span class="flex flex-col text-left leading-tight"><span class="text-xs text-white/60">Get it on</span><span class="text-lg font-semibold">Google Play</span></span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-gray-800">
+      <div class="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 text-sm text-gray-400 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <div class="flex items-center gap-2 font-semibold text-gray-100">
+          <span class="grid size-6 place-items-center rounded-md bg-violet-500 text-white" aria-hidden="true"><svg class="size-3" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12.5 8a4.5 4.5 0 1 1-1.32-3.18" /><path d="M12.8 2.6v2.6h-2.6" /></svg></span>
+          Loop <span class="font-normal text-gray-400">&copy; 2026 Loop Labs</span>
+        </div>
+        <ul class="flex flex-wrap gap-x-6 gap-y-2">
+          <li><a href="#" class="hover:text-gray-100">Privacy</a></li>
+          <li><a href="#" class="hover:text-gray-100">Terms</a></li>
+          <li><a href="#" class="hover:text-gray-100">Press kit</a></li>
+          <li><a href="#" class="hover:text-gray-100">hello@loop.app</a></li>
+        </ul>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var doc = document.documentElement
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        if (!navigator.webdriver && 'IntersectionObserver' in window) {
+          doc.classList.add('js')
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+              if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target) }
+            })
+          }, { rootMargin: '0px 0px -8% 0px' })
+          document.querySelectorAll('[data-reveal]').forEach(function (el) { io.observe(el) })
+        }
+
+        // Duplicate the screenshot strip once so the marquee loops seamlessly.
+        var track = document.querySelector('[data-track]')
+        if (track && !reduce) {
+          Array.prototype.slice.call(track.children).forEach(function (li) {
+            var copy = li.cloneNode(true)
+            copy.setAttribute('aria-hidden', 'true')
+            track.appendChild(copy)
+          })
+        }
+
+        // Today screen: tapping a habit checks it off and updates the ring.
+        var screen = document.getElementById('loop-today')
+        var live = document.querySelector('[data-live]')
+        var ring = screen.querySelector('[data-ring]')
+        var ringText = screen.querySelector('[data-ring-text]')
+        var ringLabel = screen.querySelector('[data-ring-label]')
+        var habits = Array.prototype.slice.call(screen.querySelectorAll('[data-habit]'))
+        var ON = ['border-violet-400', 'bg-violet-500', 'text-white']
+        var OFF = ['border-gray-700', 'text-transparent']
+        function paint(btn) {
+          var on = btn.getAttribute('aria-pressed') === 'true'
+          var check = btn.querySelector('[data-check]')
+          ON.forEach(function (c) { check.classList.toggle(c, on) })
+          OFF.forEach(function (c) { check.classList.toggle(c, !on) })
+        }
+        function update() {
+          var done = habits.filter(function (b) { return b.getAttribute('aria-pressed') === 'true' }).length
+          ring.setAttribute('stroke-dashoffset', String(125.66 * (1 - done / habits.length)))
+          ringText.textContent = done + '/' + habits.length
+          ringLabel.setAttribute('aria-label', done + ' of ' + habits.length + ' habits done today')
+          return done
+        }
+        function toggle(btn, silent) {
+          var on = btn.getAttribute('aria-pressed') !== 'true'
+          var streak = btn.querySelector('[data-streak]')
+          btn.setAttribute('aria-pressed', String(on))
+          streak.textContent = Number(streak.textContent) + (on ? 1 : -1)
+          paint(btn)
+          var check = btn.querySelector('[data-check]')
+          check.classList.remove('loop-pop'); void check.offsetWidth; check.classList.add('loop-pop')
+          var done = update()
+          var name = btn.querySelector('.font-medium').textContent
+          if (!silent) live.textContent = name + (on ? ' checked off. ' : ' unchecked. ') + done + ' of ' + habits.length + ' done.'
+        }
+        habits.forEach(function (btn) { btn.addEventListener('click', function () { toggle(btn) }) })
+        update()
+
+        // Scripted demo: check off the remaining habits one by one, then reset. Runs once, or on loop with ?autoplay=1.
+        var autoplay = /[?&]autoplay=1/.test(location.search)
+        if (reduce && !autoplay) return
+        var touched = false
+        screen.addEventListener('pointerdown', function () { touched = true })
+        var start = [true, true, false, false, false]
+        function run() {
+          var steps = [2, 3, 4]
+          steps.forEach(function (i, n) {
+            setTimeout(function () { if (!touched && habits[i].getAttribute('aria-pressed') !== 'true') toggle(habits[i], true) }, 1400 + n * 1100)
+          })
+          if (autoplay) {
+            setTimeout(function () {
+              if (touched) return
+              habits.forEach(function (b, i) { if ((b.getAttribute('aria-pressed') === 'true') !== start[i]) toggle(b, true) })
+              setTimeout(run, 600)
+            }, 1400 + steps.length * 1100 + 2600)
+          }
+        }
+        run()
+      })()
+    </script>
+  </body>
+</html>

@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en" class="font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-3xl bg-white p-6">
+    <section id="usage-forecast" aria-labelledby="forecast-title" class="rounded-xl border border-gray-200 bg-white text-[13px] text-gray-900">
+      <header class="flex flex-wrap items-start justify-between gap-x-6 gap-y-2 px-5 pt-4">
+        <div>
+          <h2 id="forecast-title" class="text-sm font-medium">Usage forecast</h2>
+          <p class="mt-0.5 text-xs text-gray-500">API requests, month to date · Mar 1 – 30, 2026</p>
+        </div>
+        <ul class="flex items-center gap-4 text-xs text-gray-500" aria-label="Legend">
+          <li class="flex items-center gap-1.5"><span class="size-2 rounded-sm bg-blue-600"></span>Actual</li>
+          <li class="flex items-center gap-1.5"><span class="w-3 border-t-2 border-dashed border-blue-600"></span>Projected</li>
+          <li class="flex items-center gap-1.5"><span class="w-3 border-t border-gray-400"></span>Budget</li>
+        </ul>
+      </header>
+
+      <div class="flex gap-2 px-5 pt-10 pb-2">
+        <div class="relative h-44 w-8 shrink-0 self-start text-right sm:h-56 text-[11px] text-gray-400 tabular-nums" aria-hidden="true">
+          <span class="absolute right-0 -translate-y-1/2" style="top: 0%">6M</span>
+          <span class="absolute right-0 -translate-y-1/2" style="top: 33.33%">4M</span>
+          <span class="absolute right-0 -translate-y-1/2" style="top: 66.67%">2M</span>
+          <span class="absolute right-0 -translate-y-1/2" style="top: 100%">0</span>
+        </div>
+        <div class="min-w-0 flex-1">
+          <div data-plot class="relative h-44 touch-none select-none sm:h-56">
+            <svg class="absolute inset-0 size-full overflow-visible" viewBox="0 0 300 120" preserveAspectRatio="none" role="img" aria-label="Daily month-to-date usage with a projection to day 30">
+              <g class="stroke-gray-100" vector-effect="non-scaling-stroke"><line x1="0" x2="300" y1="0" y2="0" vector-effect="non-scaling-stroke" /><line x1="0" x2="300" y1="40" y2="40" vector-effect="non-scaling-stroke" /><line x1="0" x2="300" y1="80" y2="80" vector-effect="non-scaling-stroke" /></g>
+              <line x1="0" x2="300" y1="120" y2="120" class="stroke-gray-200" vector-effect="non-scaling-stroke" />
+              <g data-bars></g>
+              <polyline data-projection fill="none" class="stroke-blue-600" stroke-width="1.5" stroke-dasharray="4 3" vector-effect="non-scaling-stroke" />
+            </svg>
+            <div data-budget-line class="absolute inset-x-0 h-px bg-gray-400" style="top: 20%">
+              <span class="absolute top-1.5 left-1 text-[11px] text-gray-500 tabular-nums" data-budget-tag>Budget 5.00M</span>
+            </div>
+            <button type="button" data-budget-handle role="slider" aria-label="Monthly budget" aria-valuemin="2000" aria-valuemax="6000" aria-valuenow="5000" aria-valuetext="5.00 million requests" class="absolute -right-2 flex h-5 w-3.5 -translate-y-1/2 cursor-ns-resize items-center justify-center rounded border border-gray-300 bg-white shadow-sm hover:border-gray-400 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:outline-none" style="top: 20%">
+              <span class="h-2 w-px bg-gray-400"></span><span class="ml-0.5 h-2 w-px bg-gray-400"></span>
+            </button>
+            <span data-cross-dot class="pointer-events-none absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-red-500 bg-white"></span>
+            <span data-cross-label class="pointer-events-none absolute -translate-x-1/2 -translate-y-[calc(100%+10px)] rounded-md border border-gray-200 bg-white px-1.5 py-0.5 text-xs font-medium whitespace-nowrap text-red-600 shadow-sm">Reaches budget on Mar 27</span>
+            <div data-tip hidden class="pointer-events-none absolute top-0 -translate-x-1/2 rounded-md bg-gray-900 px-2 py-1 text-[11px] whitespace-nowrap text-white tabular-nums"></div>
+          </div>
+          <div class="relative mt-2 h-4 text-[11px] whitespace-nowrap text-gray-400" aria-hidden="true">
+            <span class="absolute -translate-x-1/2" style="left: 1.67%">Mar 1</span>
+            <span class="absolute -translate-x-1/2" style="left: 25%">Mar 8</span>
+            <span class="absolute hidden -translate-x-1/2 sm:inline" style="left: 48.33%">Mar 15</span>
+            <span class="absolute -translate-x-1/2 text-gray-700" style="left: 61.67%">Today</span>
+            <span class="absolute hidden -translate-x-1/2 sm:inline" style="left: 81.67%">Mar 25</span>
+            <span class="absolute -translate-x-full" style="left: 100%">Mar 30</span>
+          </div>
+        </div>
+      </div>
+
+      <dl class="mt-3 grid grid-cols-3 divide-x divide-gray-100 border-t border-gray-100">
+        <div class="px-4 py-3 sm:px-5"><dt class="text-xs text-gray-500">Used</dt><dd class="mt-0.5 text-sm font-medium tabular-nums" data-used>3.27M</dd><dd class="text-xs text-gray-500">19 of 30 days</dd></div>
+        <div class="px-4 py-3 sm:px-5"><dt class="text-xs text-gray-500">Projected</dt><dd class="mt-0.5 text-sm font-medium tabular-nums" data-projected>5.71M</dd><dd class="text-xs text-red-600 tabular-nums" data-delta>+14% over</dd></div>
+        <div class="px-4 py-3 sm:px-5"><dt class="text-xs text-gray-500">Budget</dt><dd class="mt-0.5 text-sm font-medium tabular-nums" data-budget>5.00M</dd><dd class="text-xs text-gray-500">Drag to adjust</dd></div>
+      </dl>
+      <p class="sr-only" role="status" aria-live="polite" data-live></p>
+    </section>
+
+    <script>
+      ;(function () {
+        var root = document.getElementById('usage-forecast')
+        function $(s) { return root.querySelector(s) }
+        var daily = [128, 154, 161, 158, 166, 170, 141, 138, 176, 183, 179, 188, 192, 160, 157, 199, 206, 203, 211]
+        var MAX = 6000, DAYS = 30, budget = 5000
+        // Linear trend over actual days, projected forward to day 30 (values in thousands).
+        var n = daily.length, mx = (n + 1) / 2, my = daily.reduce(function (a, b) { return a + b }, 0) / n, num = 0, den = 0
+        daily.forEach(function (v, i) { num += (i + 1 - mx) * (v - my); den += (i + 1 - mx) * (i + 1 - mx) })
+        var slope = num / den, icpt = my - slope * mx
+        var cum = [], total = 0
+        for (var d = 1; d <= DAYS; d++) { total += d <= n ? daily[d - 1] : icpt + slope * d; cum.push(total) }
+        function y(v) { return 120 - (v / MAX) * 120 }
+        function pct(v) { return (1 - v / MAX) * 100 }
+        function fmt(v) { return (v / 1000).toFixed(2) + 'M' }
+        var bars = ''
+        cum.forEach(function (v, i) {
+          bars += '<rect data-day="' + (i + 1) + '" x="' + (i * 10 + 2) + '" width="6" y="' + y(v) + '" height="' + (120 - y(v)) + '" rx="0.8" class="' + (i < n ? 'fill-blue-600' : 'fill-gray-100') + '" />'
+        })
+        $('[data-bars]').innerHTML = bars
+        var pts = []
+        for (var p = n; p <= DAYS; p++) pts.push(p * 10 - 5 + ',' + y(cum[p - 1]))
+        $('[data-projection]').setAttribute('points', pts.join(' '))
+        $('[data-used]').textContent = fmt(cum[n - 1])
+        $('[data-projected]').textContent = fmt(cum[DAYS - 1])
+
+        function render() {
+          var top = pct(budget) + '%'
+          $('[data-budget-line]').style.top = top
+          var handle = $('[data-budget-handle]')
+          handle.style.top = top
+          handle.setAttribute('aria-valuenow', budget)
+          handle.setAttribute('aria-valuetext', (budget / 1000).toFixed(2) + ' million requests')
+          $('[data-budget-tag]').textContent = 'Budget ' + fmt(budget)
+          $('[data-budget]').textContent = fmt(budget)
+          var day = 0
+          for (var i = 0; i < DAYS; i++) if (cum[i] >= budget) { day = i + 1; break }
+          var dot = $('[data-cross-dot]'), label = $('[data-cross-label]')
+          var prev = day > 1 ? cum[day - 2] : 0
+          var x = day ? ((day - 1) + (budget - prev) / (cum[day - 1] - prev)) / DAYS * 100 : 96
+          dot.hidden = !day
+          dot.style.left = x + '%'; dot.style.top = top
+          label.style.top = top
+          label.textContent = !day ? 'Stays under budget through Mar 30' : (day <= n ? 'Exceeded budget on Mar ' : 'Reaches budget on Mar ') + day
+          label.className = label.className.replace(/text-(red|green)-\d+/, day ? 'text-red-600' : 'text-green-600')
+          var w = plot.clientWidth, half = label.offsetWidth / 2
+          label.style.left = Math.min(Math.max((x / 100) * w, half), w - half) + 'px'
+          var delta = Math.round((cum[DAYS - 1] / budget - 1) * 100)
+          var dEl = $('[data-delta]')
+          dEl.textContent = (delta > 0 ? '+' + delta + '% over' : delta < 0 ? Math.abs(delta) + '% under' : 'On budget')
+          dEl.className = 'text-xs tabular-nums ' + (delta > 0 ? 'text-red-600' : 'text-green-600')
+          root.querySelectorAll('[data-day]').forEach(function (r, i) {
+            if (i < n) r.setAttribute('class', cum[i] > budget ? 'fill-red-500' : 'fill-blue-600')
+          })
+          $('[data-live]').textContent = label.textContent
+        }
+
+        var plot = $('[data-plot]'), handle = $('[data-budget-handle]'), dragging = false
+        function setFromY(clientY) {
+          var r = plot.getBoundingClientRect()
+          var v = (1 - (clientY - r.top) / r.height) * MAX
+          budget = Math.round(Math.min(6000, Math.max(2000, v)) / 50) * 50
+          render()
+        }
+        handle.addEventListener('pointerdown', function (e) { dragging = true; handle.setPointerCapture(e.pointerId); e.preventDefault() })
+        handle.addEventListener('pointermove', function (e) { if (dragging) setFromY(e.clientY) })
+        handle.addEventListener('pointerup', function () { dragging = false })
+        handle.addEventListener('keydown', function (e) {
+          var step = e.shiftKey ? 250 : 50
+          if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+            e.preventDefault()
+            budget = Math.min(6000, Math.max(2000, budget + (e.key === 'ArrowUp' ? step : -step)))
+            render()
+          }
+        })
+        var tip = $('[data-tip]')
+        plot.addEventListener('pointermove', function (e) {
+          if (dragging) return
+          var r = plot.getBoundingClientRect(), i = Math.floor((e.clientX - r.left) / r.width * DAYS)
+          if (i < 0 || i >= DAYS) return
+          tip.hidden = false
+          tip.style.left = Math.min(Math.max((i + 0.5) / DAYS * 100, 12), 88) + '%'
+          tip.textContent = 'Mar ' + (i + 1) + ' · ' + (i < n ? daily[i] + 'k that day · ' + fmt(cum[i]) + ' total' : 'projected ' + fmt(cum[i]))
+        })
+        plot.addEventListener('pointerleave', function () { tip.hidden = true })
+        window.addEventListener('resize', render)
+        render()
+        // Demo mode for previews (?autoplay=1): plays `script` ([ms, fn] pairs) on a
+        // loop of `length` ms, calling `reset` at the start of each pass and `tick(t)`
+        // on every step. It pauses while the page is off screen or in a background
+        // tab, stops for good once someone presses on the component, and with
+        // Reduce Motion only shows `finish`. Without the flag nothing changes.
+        function autoplay(o) {
+          if (!/[?&]autoplay=1(&|$)/.test(location.search)) return false
+          if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { if (o.finish) o.finish(); return true }
+          var at = 0, next = 0, last = Date.now(), seen = !window.IntersectionObserver, timer
+          if (!seen) new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting }).observe(document.body)
+          function stop(e) {
+            if (!e.isTrusted) return
+            clearInterval(timer)
+            document.removeEventListener('pointerdown', stop, true)
+            if (o.stop) o.stop()
+          }
+          document.addEventListener('pointerdown', stop, true)
+          o.reset()
+          timer = setInterval(function () {
+            var now = Date.now(), dt = Math.min(now - last, 250)
+            last = now
+            if (!seen || document.hidden) return
+            at += dt
+            while (o.script && next < o.script.length && o.script[next][0] <= at) o.script[next++][1]()
+            if (o.tick) o.tick(at)
+            if (at >= o.length) { at = 0; next = 0; o.reset() }
+          }, o.every || 100)
+          return true
+        }
+
+        var rects = root.querySelectorAll('[data-day]'), proj = $('[data-projection]')
+        var marks = [$('[data-cross-dot]'), $('[data-cross-label]')], movers = [$('[data-budget-line]'), handle]
+        function grow(r, on, animate) {
+          r.style.transformBox = 'fill-box'
+          r.style.transformOrigin = 'bottom'
+          r.style.transition = animate ? 'transform 380ms cubic-bezier(.2,.7,.3,1)' : 'none'
+          r.style.transform = on ? '' : 'scaleY(0)'
+        }
+        function marksOn(on) {
+          marks.forEach(function (m) { m.style.transition = 'opacity 300ms'; m.style.opacity = on ? '' : '0' })
+        }
+        function slide(on) { movers.forEach(function (m) { m.style.transition = on ? 'top 1200ms cubic-bezier(.4,0,.2,1)' : '' }) }
+        function drawTo(k) { return function () { proj.setAttribute('points', pts.slice(0, k).join(' ')) } }
+        function demoReset() {
+          rects.forEach(function (r) { grow(r, false) })
+          proj.setAttribute('points', '')
+          marksOn(false)
+          slide(false)
+          budget = 6000
+          render()
+        }
+        var script = []
+        rects.forEach(function (r, i) { script.push([300 + i * 55, function () { grow(r, true, true) }]) })
+        for (var k = 2; k <= pts.length; k++) script.push([2100 + k * 90, drawTo(k)])
+        script.push([3700, function () { slide(true); budget = 5000; render() }])
+        script.push([5000, function () { marksOn(true) }])
+        autoplay({
+          length: 9000,
+          reset: demoReset,
+          script: script,
+          stop: function () { rects.forEach(function (r) { grow(r, true) }); drawTo(pts.length)(); slide(false); marksOn(true) },
+          finish: function () {},
+        })
+      })()
+    </script>
+  </body>
+</html>

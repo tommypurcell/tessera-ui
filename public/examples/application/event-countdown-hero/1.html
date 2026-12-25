@@ -7,62 +7,93 @@
     <script src="/component.js" defer></script>
   </head>
   <body class="mx-auto flex max-w-md flex-col p-6">
-    <div class="overflow-hidden rounded-xl border border-gray-100 bg-gradient-to-br from-indigo-600 to-blue-600 p-8 text-center text-white">
-      <p class="text-xs font-semibold tracking-wide text-indigo-200 uppercase">Save the date</p>
-      <h1 class="mt-1 text-2xl font-bold">Tessera Conf 2026</h1>
-      <p class="mt-1 text-sm text-indigo-100">March 14 · San Francisco, CA</p>
+    <div data-countdown="2027-03-14T09:00:00-07:00" class="overflow-hidden rounded-xl border border-gray-100 bg-gradient-to-br from-blue-600 to-blue-600 p-8 text-center text-white">
+      <p class="text-xs font-semibold tracking-wide text-blue-200 uppercase">Save the date</p>
+      <h1 class="mt-1 text-2xl font-bold">Tessera Conf 2027</h1>
+      <p class="mt-1 text-sm text-blue-100">March 14, 2027 · San Francisco, CA</p>
 
-      <div id="event-hero-1" class="mt-6 grid grid-cols-4 gap-2">
-        <div class="flex flex-col items-center gap-1 rounded-lg bg-white/10 py-3">
-          <span class="js-days font-mono text-2xl font-bold tabular-nums">18</span>
-          <span class="text-[10px] font-medium tracking-wide text-indigo-100 uppercase">Days</span>
+      <div class="mt-6 grid grid-cols-4 gap-2">
+        <div class="flex flex-col items-center gap-1 rounded-lg bg-white/10 py-3 overflow-hidden">
+          <span data-unit="days" class="inline-block font-mono text-2xl font-bold tabular-nums">81</span>
+          <span class="text-[10px] font-medium tracking-wide text-blue-100 uppercase">Days</span>
         </div>
-        <div class="flex flex-col items-center gap-1 rounded-lg bg-white/10 py-3">
-          <span class="js-hours font-mono text-2xl font-bold tabular-nums">06</span>
-          <span class="text-[10px] font-medium tracking-wide text-indigo-100 uppercase">Hrs</span>
+        <div class="flex flex-col items-center gap-1 rounded-lg bg-white/10 py-3 overflow-hidden">
+          <span data-unit="hours" class="inline-block font-mono text-2xl font-bold tabular-nums">09</span>
+          <span class="text-[10px] font-medium tracking-wide text-blue-100 uppercase">Hrs</span>
         </div>
-        <div class="flex flex-col items-center gap-1 rounded-lg bg-white/10 py-3">
-          <span class="js-mins font-mono text-2xl font-bold tabular-nums">42</span>
-          <span class="text-[10px] font-medium tracking-wide text-indigo-100 uppercase">Min</span>
+        <div class="flex flex-col items-center gap-1 rounded-lg bg-white/10 py-3 overflow-hidden">
+          <span data-unit="mins" class="inline-block font-mono text-2xl font-bold tabular-nums">00</span>
+          <span class="text-[10px] font-medium tracking-wide text-blue-100 uppercase">Min</span>
         </div>
-        <div class="flex flex-col items-center gap-1 rounded-lg bg-white/10 py-3">
-          <span class="js-secs font-mono text-2xl font-bold tabular-nums">15</span>
-          <span class="text-[10px] font-medium tracking-wide text-indigo-100 uppercase">Sec</span>
+        <div class="flex flex-col items-center gap-1 rounded-lg bg-white/10 py-3 overflow-hidden">
+          <span data-unit="secs" class="inline-block font-mono text-2xl font-bold tabular-nums">00</span>
+          <span class="text-[10px] font-medium tracking-wide text-blue-100 uppercase">Sec</span>
         </div>
       </div>
 
       <button
         type="button"
-        class="mt-6 w-full rounded-md bg-white px-4 py-2.5 text-sm font-semibold text-indigo-700 transition hover:bg-indigo-50"
+        data-rsvp
+        aria-pressed="false"
+        class="mt-6 flex w-full items-center justify-center gap-1.5 rounded-md bg-white px-4 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-50 active:scale-[.98] aria-pressed:bg-white/15 aria-pressed:text-white aria-pressed:ring-1 aria-pressed:ring-white/40 aria-pressed:ring-inset aria-pressed:hover:bg-white/20 motion-reduce:transition-none"
       >
-        RSVP now
+        <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" class="hidden size-4 in-aria-pressed:block">
+          <path fill-rule="evenodd" d="M16.7 5.3a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L8 12.6l7.3-7.3a1 1 0 0 1 1.4 0Z" clip-rule="evenodd" />
+        </svg>
+        <span data-rsvp-label>RSVP now</span>
       </button>
     </div>
 
     <script>
-      ;(function () {
-        var root = document.getElementById('event-hero-1')
-        var daysEl = root.querySelector('.js-days')
-        var hoursEl = root.querySelector('.js-hours')
-        var minsEl = root.querySelector('.js-mins')
-        var secsEl = root.querySelector('.js-secs')
-        var totalSeconds = 18 * 86400 + 6 * 3600 + 42 * 60 + 15
-
-        function tick() {
-          if (totalSeconds <= 0) return
-          totalSeconds -= 1
-          var days = Math.floor(totalSeconds / 86400)
-          var hours = Math.floor((totalSeconds % 86400) / 3600)
-          var mins = Math.floor((totalSeconds % 3600) / 60)
-          var secs = totalSeconds % 60
-          daysEl.textContent = String(days).padStart(2, '0')
-          hoursEl.textContent = String(hours).padStart(2, '0')
-          minsEl.textContent = String(mins).padStart(2, '0')
-          secsEl.textContent = String(secs).padStart(2, '0')
+      // Event countdown: ticks live towards a fixed start time, on the second boundary; a changed digit
+      // slides in. RSVP toggles between "RSVP now" and "You're going" with a pressed state.
+      function wireCountdown(root) {
+        const target = new Date(root.dataset.countdown || '2027-03-14T09:00:00-07:00').getTime()
+        const units = Array.from(root.querySelectorAll('[data-unit]'))
+        const rsvp = root.querySelector('[data-rsvp]')
+        const rsvpLabel = root.querySelector('[data-rsvp-label]')
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+        let timer = 0
+        const tick = () => {
+          const remaining = Math.max(0, target - Date.now())
+          const seconds = Math.floor(remaining / 1000)
+          const parts = {
+            days: Math.floor(seconds / 86400),
+            hours: Math.floor((seconds % 86400) / 3600),
+            mins: Math.floor((seconds % 3600) / 60),
+            secs: seconds % 60,
+          }
+          units.forEach((unit) => {
+            const text = String(parts[unit.dataset.unit ?? ''] ?? 0).padStart(2, '0')
+            if (unit.textContent === text) return
+            unit.textContent = text
+            if (!reducedMotion.matches && timer) {
+              unit.animate(
+                [
+                  { opacity: 0, transform: 'translateY(-40%)' },
+                  { opacity: 1, transform: 'none' },
+                ],
+                { duration: 260, easing: 'cubic-bezier(.22,1,.36,1)' },
+              )
+            }
+          })
+          if (remaining > 0) timer = window.setTimeout(tick, 1000 - (Date.now() % 1000) + 5)
         }
+        const onRsvp = () => {
+          if (!rsvp) return
+          const going = rsvp.getAttribute('aria-pressed') !== 'true'
+          rsvp.setAttribute('aria-pressed', String(going))
+          if (rsvpLabel) rsvpLabel.textContent = going ? 'You’re going' : 'RSVP now'
+        }
+        tick()
+        rsvp?.addEventListener('click', onRsvp)
+        return () => {
+          clearTimeout(timer)
+          rsvp?.removeEventListener('click', onRsvp)
+        }
+      }
 
-        setInterval(tick, 1000)
-      })()
+      document.querySelectorAll('[data-countdown]').forEach((root) => wireCountdown(root))
     </script>
   </body>
 </html>

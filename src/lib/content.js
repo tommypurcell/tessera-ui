@@ -3,6 +3,9 @@ import path from 'node:path'
 
 import matter from 'gray-matter'
 
+import { getExampleSites } from '../data/example-sites.js'
+import { getIosPieces, iosTypeLabels } from './ios-registry.js'
+
 const contentRoot = path.join(process.cwd(), 'src', 'content')
 const metadataPath = path.join(process.cwd(), 'src', 'data', 'git-metadata.json')
 const registryRoot = path.join(process.cwd(), 'registry', 'components')
@@ -88,6 +91,9 @@ export function getCollection(category) {
 
       return {
         ...data,
+        // Pro comes from the registry tier (source of truth), or the older
+        // frontmatter flag.
+        pro: data.pro === true || getRegistryEntry(category, slug)?.tier === 'pro',
         category,
         slug,
         thumbnails: getThumbnails(category, slug),
@@ -131,25 +137,66 @@ export function getTools() {
   return JSON.parse(fs.readFileSync(toolsPath, 'utf8'))
 }
 
+// Site search (the header dialog). Every item carries its group (`kind`:
+// component, swiftui or page), a short type label shown on the right, and a
+// small thumbnail where one exists. Shipped with every page, so keep it lean.
 export function getSearchItems() {
   const componentItems = collections.flatMap((category) =>
     getCollection(category).map((component) => ({
+      kind: 'component',
       title: component.title,
       description: component.description,
       href: `/components/${category}/${component.slug}`,
-      type: 'Component',
+      type: collectionTitles[category] ?? 'Component',
       terms: component.terms,
+      thumb: component.thumbnails?.light ?? component.thumbnails?.dark ?? null,
+      thumbDark: component.thumbnails?.dark ?? null,
     })),
   )
+  const iosItems = getIosPieces().map((piece) => ({
+    kind: 'swiftui',
+    title: piece.title,
+    description: piece.description,
+    href: `/ios/${piece.slug}`,
+    type: iosTypeLabels[piece.type] ?? 'SwiftUI',
+    terms: ['swiftui', 'ios', ...piece.tags],
+    thumb: piece.preview.poster,
+    thumbDark: null,
+  }))
+  const siteItems = getExampleSites().map((site) => ({
+    kind: 'page',
+    title: site.title,
+    description: site.summary,
+    href: site.route,
+    type: 'Example website',
+    terms: ['example', 'website', 'site', site.category],
+    thumb: site.thumbnail?.light ?? null,
+    thumbDark: site.thumbnail?.dark ?? null,
+  }))
+  const toolItems = getTools()
+    .filter((tool) => tool.href)
+    .map((tool) => ({
+      kind: 'page',
+      title: tool.title,
+      description: tool.description,
+      href: tool.href,
+      type: 'Tool',
+      terms: ['tool'],
+      thumb: null,
+      thumbDark: null,
+    }))
   const blogItems = getBlogPosts().map((post) => ({
+    kind: 'page',
     title: post.title,
     description: post.description,
     href: `/blog/${post.slug}`,
     type: 'Article',
     terms: post.terms,
+    thumb: null,
+    thumbDark: null,
   }))
 
-  return [...componentItems, ...blogItems]
+  return [...componentItems, ...iosItems, ...siteItems, ...toolItems, ...blogItems]
 }
 
 export function getExampleMarkup(category, slug, index, dark) {
@@ -197,4 +244,20 @@ export function getSidebarGroups() {
     title: collectionTitles[category] ?? category,
     components: getCollection(category).map(({ slug, title }) => ({ slug, title })),
   }))
+}
+
+// Free and Pro counts for /pricing, read from registry tiers at build time.
+export function getTierCounts() {
+  const entries = collections.flatMap((category) => {
+    const directory = path.join(registryRoot, category)
+    if (!fs.existsSync(directory)) {
+      return []
+    }
+    return fs
+      .readdirSync(directory)
+      .map((slug) => getRegistryEntry(category, slug))
+      .filter(Boolean)
+  })
+  const pro = entries.filter((entry) => entry.tier === 'pro').length
+  return { total: entries.length, pro, free: entries.length - pro }
 }

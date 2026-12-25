@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "platform": "ios",
+  "name": "ios-symbol-effects",
+  "slug": "symbol-effects",
+  "title": "Symbol effects",
+  "description": "Eight SF Symbols, each running one effect: bounce, pulse, variableColor, scale, wiggle, rotate, breathe and replace.",
+  "type": "animation",
+  "category": "icons",
+  "tier": "pro",
+  "tags": [
+    "sf-symbols",
+    "symbolEffect",
+    "icons",
+    "explainer",
+    "micro-interaction"
+  ],
+  "useWhen": [
+    "Picking a symbol effect for a status icon, button feedback or notification badge.",
+    "Every tile is one modifier on an Image, so the code is the lesson."
+  ],
+  "avoidWhen": [
+    "iOS 17 targets for wiggle, rotate and breathe: those three are iOS 18.",
+    "Several effects on one screen in a real app: pick one; eight at once is only for comparing."
+  ],
+  "accessibility": [
+    "Symbol effects respect Reduce Motion for some effects only; check each with accessibilityReduceMotion on.",
+    "Give each symbol an accessibilityLabel for what it means (Notifications, Wi-Fi…), not the effect name."
+  ],
+  "related": [
+    "animated-text",
+    "easing-curves"
+  ],
+  "requirements": {
+    "minIOS": "18.0",
+    "minIOSSource": "compiled with xcodebuild at this deployment target (2026-12-24); 17.0 fails on .wiggle, .rotate and .breathe; not run on that OS",
+    "projectTarget": "26.0",
+    "xcode": "26",
+    "frameworks": [
+      "SwiftUI"
+    ],
+    "packages": [],
+    "assets": [],
+    "apis": [
+      "symbolEffect",
+      "contentTransition(.symbolEffect(.replace))"
+    ]
+  },
+  "files": [
+    {
+      "path": "swift/Reel.swift",
+      "role": "component",
+      "language": "swift",
+      "lines": 145
+    },
+    {
+      "path": "swift/ReelKit.swift",
+      "role": "app",
+      "language": "swift",
+      "lines": 111
+    },
+    {
+      "path": "swift/App.swift",
+      "role": "app",
+      "language": "swift",
+      "lines": 6
+    },
+    {
+      "path": "swift/SymbolEffectsScreen.swift",
+      "role": "demo",
+      "language": "swift",
+      "lines": 73
+    }
+  ],
+  "integration": {
+    "kind": "demo-app",
+    "extract": [
+      "FX1 … FX8 (one effect each)"
+    ],
+    "note": "Reel.swift holds the eight effects (FX1 to FX8) and the X-post layout; ReelKit.swift has hex(), CodeText and the reel frame. SymbolEffectsScreen.swift (added by Tessera) is the preview grid: set App.swift to WindowGroup { SymbolEffectsScreen() }."
+  },
+  "preview": {
+    "video": "/ios/symbol-effects.mp4",
+    "poster": "/ios/symbol-effects.jpg",
+    "frame": "/ios/frame/iphone.png",
+    "width": 540,
+    "height": 1174,
+    "fps": 30,
+    "durationSeconds": 8.0,
+    "source": "Simulator recording (iPhone 17 Pro, iOS 26.5) of SymbolEffectsScreen.swift (added for the library) built with the files above; trimmed to a seamless loop"
+  },
+  "install": {
+    "paste": [
+      "Copy Reel.swift, ReelKit.swift and SymbolEffectsScreen.swift into your Xcode target.",
+      "Show SymbolEffectsScreen() from your App (App.swift opens the X-post layout instead).",
+      "To use one effect, copy that FX view's Image line."
+    ],
+    "cli": {
+      "command": "npx tessera-ui add --swift symbol-effects",
+      "status": "coming"
+    }
+  },
+  "source": {
+    "repo": "motion-lab",
+    "path": "SwiftUI/SymbolEffects",
+    "license": "MIT",
+    "post": "https://x.com/purcelldev/status/2122561573042688118"
+  }
+}

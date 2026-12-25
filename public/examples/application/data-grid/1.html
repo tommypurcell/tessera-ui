@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en" class="font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-5xl bg-white p-6">
+    <div id="grid-1" class="overflow-hidden rounded-xl border border-gray-200 bg-white">
+      <div class="flex min-h-12 flex-wrap items-center justify-between gap-2 border-b border-gray-100 px-3 py-2">
+        <div data-title class="flex items-center gap-2 px-1">
+          <h2 class="text-sm font-medium text-gray-900">Accounts</h2>
+          <span data-total class="rounded-md bg-gray-100 px-1.5 text-xs text-gray-600 tabular-nums">12</span>
+        </div>
+        <div data-bulk hidden class="flex items-center gap-1 rounded-lg bg-gray-100 py-1 pr-1 pl-3 text-[13px] text-gray-900">
+          <span data-selcount aria-live="polite" class="mr-1 tabular-nums">0 selected</span>
+          <button type="button" data-export class="rounded-md px-2 py-0.5 font-medium hover:bg-gray-200 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none">Export</button>
+          <button type="button" data-delete class="rounded-md px-2 py-0.5 font-medium text-red-600 hover:bg-gray-200 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none">Delete</button>
+          <button type="button" data-clear aria-label="Clear selection" class="rounded-md p-1 text-gray-500 hover:bg-gray-200 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none"><svg class="size-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m4 4 8 8M12 4l-8 8" /></svg></button>
+        </div>
+        <div class="flex items-center gap-2">
+          <div role="radiogroup" aria-label="Row density" class="flex rounded-lg bg-gray-100 p-0.5">
+            <button type="button" role="radio" data-density="comfortable" aria-checked="true" class="rounded-md px-2 py-1 text-xs text-gray-600 aria-checked:bg-white aria-checked:text-gray-900 aria-checked:shadow-sm focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none">Comfortable</button>
+            <button type="button" role="radio" data-density="compact" aria-checked="false" class="rounded-md px-2 py-1 text-xs text-gray-600 aria-checked:bg-white aria-checked:text-gray-900 aria-checked:shadow-sm focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none">Compact</button>
+          </div>
+          <div class="relative">
+            <button type="button" data-colbtn aria-expanded="false" aria-haspopup="true" class="flex items-center gap-1.5 rounded-lg border border-gray-200 px-2 py-1 text-xs text-gray-700 hover:bg-gray-50 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:outline-none">
+              <svg class="size-3.5 text-gray-400" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="3" width="11" height="10" rx="1.5" /><path d="M6.5 3v10M10 3v10" /></svg>Columns
+            </button>
+            <div data-colmenu hidden role="menu" class="absolute right-0 z-30 mt-1 w-44 rounded-lg border border-gray-200 bg-white p-1 shadow-sm">
+              <p class="px-2 pt-1 pb-1.5 text-[11px] text-gray-500">Show columns</p>
+              <label class="flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-[13px] text-gray-700 hover:bg-gray-50"><input type="checkbox" data-col="owner" checked class="size-3.5 rounded border-gray-300 bg-white text-blue-600 checked:bg-blue-600 indeterminate:bg-blue-600 focus:ring-blue-500 focus:ring-offset-white" />Owner</label>
+              <label class="flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-[13px] text-gray-700 hover:bg-gray-50"><input type="checkbox" data-col="updated" checked class="size-3.5 rounded border-gray-300 bg-white text-blue-600 checked:bg-blue-600 indeterminate:bg-blue-600 focus:ring-blue-500 focus:ring-offset-white" />Updated</label>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="max-h-[440px] overflow-auto">
+        <table class="w-full border-separate border-spacing-0 text-[13px]">
+          <thead data-head class="sticky top-0 z-20"></thead>
+          <tbody data-body></tbody>
+        </table>
+      </div>
+      <div class="flex items-center justify-between border-t border-gray-100 px-4 py-2 text-xs text-gray-500">
+        <span data-foot class="tabular-nums"></span>
+        <span class="hidden sm:inline">Double-click a name or MRR to edit</span>
+      </div>
+      <div data-toast role="status" aria-live="polite" class="pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 rounded-lg bg-gray-900 px-3 py-2 text-[13px] text-gray-50 opacity-0 shadow-sm transition-opacity"></div>
+    </div>
+
+    <script>
+      ;(function () {
+        var root = document.getElementById('grid-1')
+        var rows = [
+          ['Acme Logistics', 'Active', 'Maya Chen', 4200, '2026-12-22', 'Enterprise'], ['Brightline Health', 'Active', 'Diego Alvarez', 2850, '2026-12-21', 'Pro'],
+          ['Cobalt Studio', 'Trial', 'Priya Nair', 0, '2026-12-23', 'Pro'], ['Driftwood Coffee', 'Past due', 'Sam Okafor', 340, '2026-12-18', 'Starter'],
+          ['Everfield Labs', 'Active', 'Maya Chen', 1920, '2026-12-20', 'Pro'], ['Foxglove Legal', 'Churned', 'Lena Fischer', 0, '2026-11-30', 'Starter'],
+          ['Granite Analytics', 'Active', 'Diego Alvarez', 6400, '2026-12-23', 'Enterprise'], ['Harbor & Pine', 'Active', 'Priya Nair', 780, '2026-12-15', 'Starter'],
+          ['Ionic Robotics', 'Trial', 'Sam Okafor', 0, '2026-12-24', 'Enterprise'], ['Juniper Schools', 'Active', 'Lena Fischer', 1150, '2026-12-19', 'Pro'],
+          ['Kestrel Freight', 'Past due', 'Maya Chen', 2300, '2026-12-10', 'Pro'], ['Lumen Dental', 'Active', 'Diego Alvarez', 560, '2026-12-17', 'Starter']
+        ].map(function (r, i) { return { id: i + 1, name: r[0], status: r[1], owner: r[2], mrr: r[3], updated: r[4], plan: r[5] } })
+        var COLS = [{ k: 'name', l: 'Name' }, { k: 'status', l: 'Status' }, { k: 'owner', l: 'Owner', sm: 1 }, { k: 'mrr', l: 'MRR', r: 1 }, { k: 'updated', l: 'Updated', sm: 1 }, { k: 'plan', l: 'Plan', sm: 1 }]
+        var S = { sort: null, dir: 1, sel: {}, hide: {}, compact: false, edit: null }
+        var $ = function (s) { return root.querySelector(s) }
+        var BADGE = { Active: 'bg-green-50 text-green-700', Trial: 'bg-blue-50 text-blue-700', 'Past due': 'bg-amber-50 text-amber-700', Churned: 'bg-gray-100 text-gray-600' }
+        var DOT = { Active: 'bg-green-500', Trial: 'bg-blue-600', 'Past due': 'bg-amber-500', Churned: 'bg-gray-400' }
+        var money = function (n) { return '$' + n.toLocaleString('en-US') }
+        var day = function (d) { return new Date(d + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) }
+        var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;') }
+        function cols() { return COLS.filter(function (c) { return !S.hide[c.k] }) }
+        function cell(r, c) {
+          var e = S.edit
+          if (e && e.id === r.id && e.k === c.k) return '<input data-input value="' + esc(e.v) + '" aria-label="Edit ' + c.l + '" aria-invalid="' + !!e.bad + '" class="' + (c.r ? 'w-20 sm:w-24' : 'w-full max-w-52') + ' min-w-0 rounded-md border border-blue-600 bg-white px-1.5 py-0.5 text-[13px] text-gray-900 focus:border-blue-600 focus:ring-1 focus:ring-blue-600 aria-invalid:border-red-500 aria-invalid:focus:border-red-500 aria-invalid:focus:ring-red-500 ' + (c.r ? 'text-right tabular-nums' : '') + '" />'
+          if (c.k === 'name') return '<span data-edit="name" class="block max-w-[7.5rem] truncate font-medium whitespace-nowrap text-gray-900 sm:max-w-none">' + esc(r.name) + '</span>'
+          if (c.k === 'status') return '<span class="inline-flex items-center gap-1.5 rounded-md px-1.5 py-0.5 text-xs whitespace-nowrap ' + BADGE[r.status] + '"><span class="size-1.5 rounded-full ' + DOT[r.status] + '"></span>' + r.status + '</span>'
+          if (c.k === 'owner') return '<span class="flex items-center gap-2 whitespace-nowrap text-gray-700"><span class="grid size-5 place-items-center rounded-full bg-gray-100 text-[10px] font-medium text-gray-600">' + r.owner.split(' ').map(function (w) { return w[0] }).join('') + '</span>' + r.owner + '</span>'
+          if (c.k === 'mrr') return '<span data-edit="mrr" class="text-gray-900 tabular-nums">' + money(r.mrr) + '</span>'
+          if (c.k === 'updated') return '<span class="whitespace-nowrap text-gray-500 tabular-nums">' + day(r.updated) + '</span>'
+          return '<span class="text-gray-700">' + r.plan + '</span>'
+        }
+        function render() {
+          var list = rows.slice(), cs = cols(), pad = S.compact ? 'py-1' : 'py-2.5', n = Object.keys(S.sel).length
+          if (S.sort) list.sort(function (a, b) { var x = a[S.sort], y = b[S.sort]; return (typeof x === 'number' ? x - y : String(x).localeCompare(y)) * S.dir })
+          var th = 'border-b border-gray-200 bg-gray-50 px-2 py-2 sm:px-3 text-xs font-medium text-gray-500 '
+          $('[data-head]').innerHTML = '<tr><th class="' + th + 'w-10"><input type="checkbox" data-all aria-label="Select all rows" class="size-3.5 rounded border-gray-300 bg-white text-blue-600 checked:bg-blue-600 indeterminate:bg-blue-600 focus:ring-blue-500 focus:ring-offset-white" /></th>' + cs.map(function (c) {
+            var on = S.sort === c.k, arrow = on ? (S.dir > 0 ? 'M6 9.5V2.5M3 5.5l3-3 3 3' : 'M6 2.5v7M3 6.5l3 3 3-3') : 'M3.5 4.5 6 2l2.5 2.5M3.5 7.5 6 10l2.5-2.5'
+            return '<th aria-sort="' + (on ? (S.dir > 0 ? 'ascending' : 'descending') : 'none') + '" class="' + th + (c.sm ? 'hidden sm:table-cell ' : '') + (c.r ? 'text-right' : 'text-left') + '"><button type="button" data-sort="' + c.k + '" class="inline-flex items-center gap-1 rounded hover:text-gray-900 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none ' + (on ? 'text-gray-900' : '') + '">' + c.l + '<svg class="size-3 ' + (on ? 'text-blue-600' : 'text-gray-300') + '" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="' + arrow + '"/></svg></button></th>'
+          }).join('') + '</tr>'
+          $('[data-body]').innerHTML = list.map(function (r) {
+            var sel = !!S.sel[r.id]
+            return '<tr data-id="' + r.id + '" class="' + (sel ? 'bg-blue-50/50' : 'hover:bg-gray-50') + '"><td class="border-b border-gray-100 px-2 sm:px-3 ' + pad + '"><input type="checkbox" data-row ' + (sel ? 'checked ' : '') + 'aria-label="Select ' + esc(r.name) + '" class="size-3.5 rounded border-gray-300 bg-white text-blue-600 checked:bg-blue-600 indeterminate:bg-blue-600 focus:ring-blue-500 focus:ring-offset-white" /></td>' +
+              cs.map(function (c) { return '<td class="border-b border-gray-100 px-2 sm:px-3 ' + pad + ' ' + (c.sm ? 'hidden sm:table-cell ' : '') + (c.r ? 'text-right ' : '') + (c.k === 'name' || c.k === 'mrr' ? 'cursor-text select-none' : '') + '">' + cell(r, c) + '</td>' }).join('') + '</tr>'
+          }).join('')
+          var all = $('[data-all]'); all.checked = n > 0 && n === rows.length; all.indeterminate = n > 0 && n < rows.length
+          $('[data-bulk]').hidden = !n; $('[data-title]').hidden = !!n
+          $('[data-selcount]').textContent = n + ' selected'
+          $('[data-total]').textContent = rows.length
+          $('[data-foot]').textContent = rows.length + ' accounts · ' + money(rows.reduce(function (s, r) { return s + r.mrr }, 0)) + ' MRR'
+          root.querySelectorAll('[data-density]').forEach(function (b) { b.setAttribute('aria-checked', String((b.dataset.density === 'compact') === S.compact)) })
+          var inp = $('[data-input]'); if (inp && !demo) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length) }
+        }
+        function toast(t) { var el = $('[data-toast]'); el.textContent = t; el.classList.remove('opacity-0'); clearTimeout(toast.h); toast.h = setTimeout(function () { el.classList.add('opacity-0') }, 1800) }
+        function commit() {
+          var e = S.edit, r = rows.filter(function (x) { return x.id === e.id })[0]
+          if (e.k === 'mrr') { var n = Number(String(e.v).replace(/[$,\s]/g, '')); if (!isFinite(n) || n < 0 || String(e.v).trim() === '') { e.bad = true; render(); return } r.mrr = Math.round(n) }
+          else if (String(e.v).trim()) r.name = String(e.v).trim()
+          S.edit = null; render()
+        }
+        root.addEventListener('click', function (ev) {
+          var t = ev.target, b
+          if ((b = t.closest('[data-sort]'))) { S.dir = S.sort === b.dataset.sort ? -S.dir : 1; S.sort = b.dataset.sort; render() }
+          else if (t.matches('[data-all]')) { var on = Object.keys(S.sel).length !== rows.length; S.sel = {}; if (on) rows.forEach(function (r) { S.sel[r.id] = 1 }); render() }
+          else if (t.matches('[data-row]')) { var id = +t.closest('tr').dataset.id; if (S.sel[id]) delete S.sel[id]; else S.sel[id] = 1; render() }
+          else if ((b = t.closest('[data-density]'))) { S.compact = b.dataset.density === 'compact'; render() }
+          else if (t.closest('[data-colbtn]')) { var m = $('[data-colmenu]'); m.hidden = !m.hidden; $('[data-colbtn]').setAttribute('aria-expanded', String(!m.hidden)) }
+          else if (t.closest('[data-clear]')) { S.sel = {}; render() }
+          else if (t.closest('[data-export]')) toast('Exported ' + Object.keys(S.sel).length + ' accounts to accounts-2026-12-24.csv')
+          else if (t.closest('[data-delete]')) { var k = Object.keys(S.sel).length; rows = rows.filter(function (r) { return !S.sel[r.id] }); S.sel = {}; render(); toast(k + (k === 1 ? ' account' : ' accounts') + ' deleted') }
+          if (!t.closest('[data-colmenu]') && !t.closest('[data-colbtn]')) { $('[data-colmenu]').hidden = true; $('[data-colbtn]').setAttribute('aria-expanded', 'false') }
+        })
+        root.addEventListener('change', function (ev) { if (ev.target.matches('[data-col]')) { S.hide[ev.target.dataset.col] = !ev.target.checked; render() } })
+        root.addEventListener('dblclick', function (ev) {
+          var td = ev.target.closest('td'), sp = td && td.querySelector('[data-edit]'); if (!sp) return
+          var r = rows.filter(function (x) { return x.id === +td.parentNode.dataset.id })[0], k = sp.dataset.edit
+          S.edit = { id: r.id, k: k, v: k === 'mrr' ? String(r.mrr) : r.name }; render()
+        })
+        root.addEventListener('input', function (ev) { if (ev.target.matches('[data-input]')) { S.edit.v = ev.target.value; var bad = S.edit.k === 'mrr' && !/^\$?\s*[\d,]+(\.\d+)?$/.test(ev.target.value.trim()); if (bad !== !!S.edit.bad) { S.edit.bad = bad; ev.target.setAttribute('aria-invalid', String(bad)) } } })
+        root.addEventListener('keydown', function (ev) {
+          if (!ev.target.matches('[data-input]')) return
+          if (ev.key === 'Enter') commit(); else if (ev.key === 'Escape') { S.edit = null; render() }
+        })
+        root.addEventListener('focusout', function (ev) { if (ev.target.matches('[data-input]') && S.edit && !S.edit.bad) setTimeout(function () { if (S.edit && document.activeElement !== $('[data-input]')) commit() }, 0) })
+        render()
+        // Demo mode for previews (?autoplay=1): plays `script` ([ms, fn] pairs) on a
+        // loop of `length` ms, calling `reset` at the start of each pass and `tick(t)`
+        // on every step. It pauses while the page is off screen or in a background
+        // tab, stops for good once someone presses on the component, and with
+        // Reduce Motion only shows `finish`. Without the flag nothing changes.
+        function autoplay(o) {
+          if (!/[?&]autoplay=1(&|$)/.test(location.search)) return false
+          if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { if (o.finish) o.finish(); return true }
+          var at = 0, next = 0, last = Date.now(), seen = !window.IntersectionObserver, timer
+          if (!seen) new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting }).observe(document.body)
+          function stop(e) {
+            if (!e.isTrusted) return
+            clearInterval(timer)
+            document.removeEventListener('pointerdown', stop, true)
+            if (o.stop) o.stop()
+          }
+          document.addEventListener('pointerdown', stop, true)
+          o.reset()
+          timer = setInterval(function () {
+            var now = Date.now(), dt = Math.min(now - last, 250)
+            last = now
+            if (!seen || document.hidden) return
+            at += dt
+            while (o.script && next < o.script.length && o.script[next][0] <= at) o.script[next++][1]()
+            if (o.tick) o.tick(at)
+            if (at >= o.length) { at = 0; next = 0; o.reset() }
+          }, o.every || 100)
+          return true
+        }
+
+        var demo = false
+        var ORIGINAL = rows.map(function (r) { var c = {}; for (var k in r) c[k] = r[k]; return c })
+        function sortBy(k, dir) { return function () { S.sort = k; S.dir = dir; render() } }
+        function select(id) { return function () { S.sel[id] = 1; render() } }
+        function type(v) { return function () { S.edit = { id: 2, k: 'mrr', v: v }; render() } }
+        function demoReset() {
+          rows = ORIGINAL.map(function (r) { var c = {}; for (var k in r) c[k] = r[k]; return c })
+          S.sort = null; S.dir = 1; S.sel = {}; S.edit = null
+          render()
+        }
+        demo = autoplay({
+          length: 10000,
+          reset: demoReset,
+          stop: function () { demo = false },
+          script: [
+            [900, sortBy('mrr', 1)], [2000, sortBy('mrr', -1)], [3200, select(7)], [3800, select(1)],
+            [5400, function () { S.sel = {}; render() }],
+            [5900, type('2850')], [6500, type('3')], [6700, type('31')], [6900, type('310')], [7100, type('3100')],
+            [7800, function () { commit() }],
+          ],
+          finish: function () { sortBy('mrr', -1)(); select(7)(); select(1)() },
+        })
+      })()
+    </script>
+  </body>
+</html>

@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "platform": "ios",
+  "name": "ios-magnetic-bento",
+  "slug": "magnetic-bento",
+  "title": "Magnetic bento",
+  "description": "A bento grid where a tinted highlight glides between cards and leans toward your finger as it moves across them. SwiftUI remake of a popular web/X animation post.",
+  "type": "component",
+  "category": "cards",
+  "tier": "pro",
+  "tags": [
+    "bento",
+    "highlight",
+    "magnetic",
+    "drag",
+    "grid",
+    "remake"
+  ],
+  "useWhen": [
+    "A feature grid or dashboard where the focused tile should be tracked by one shared highlight.",
+    "Learning a single animated highlight that follows hit-tested tiles."
+  ],
+  "avoidWhen": [
+    "Tap-only grids: the effect reads best while dragging.",
+    "Many small tiles: the gliding highlight gets busy."
+  ],
+  "accessibility": [
+    "The source has no accessibility labels and no Reduce Motion handling; add both before shipping.",
+    "Each tile needs a label; move the highlight on VoiceOver focus too.",
+    "Jump the highlight instead of gliding when Reduce Motion is on."
+  ],
+  "related": [
+    "directional-overlay-grid",
+    "glass-card"
+  ],
+  "requirements": {
+    "minIOS": "17.0",
+    "minIOSSource": "type-checked with swiftc at this deployment target and built with xcodebuild in the demo app (target 17.0) on 2026-12-24; run on the iOS 26.5 Simulator, not on iOS 17",
+    "projectTarget": "17.0",
+    "xcode": "26",
+    "frameworks": [
+      "SwiftUI"
+    ],
+    "packages": [],
+    "assets": [],
+    "apis": [
+      "Canvas",
+      "TimelineView",
+      "DragGesture"
+    ]
+  },
+  "files": [
+    {
+      "path": "swift/MagneticBento.swift",
+      "role": "component",
+      "language": "swift",
+      "lines": 167
+    },
+    {
+      "path": "swift/Reel.swift",
+      "role": "demo",
+      "language": "swift",
+      "lines": 107
+    }
+  ],
+  "integration": {
+    "kind": "drop-in",
+    "extract": [
+      "MagneticBento",
+      "the tile content view"
+    ],
+    "note": "Needs Reel.swift (included) for the autoplay tour and FingerDot; the recording hides the dot. Touch and drag takes over."
+  },
+  "preview": {
+    "video": "/ios/magnetic-bento.mp4",
+    "poster": "/ios/magnetic-bento.jpg",
+    "frame": "/ios/frame/iphone.png",
+    "width": 540,
+    "height": 1174,
+    "fps": 30,
+    "durationSeconds": 5.7,
+    "source": "Simulator recording (iPhone 17 Pro, iOS 26.5) of the SwiftAnimationsDemo app launched with -demo MagneticBento, scripted finger dot hidden; cut to a seamless loop"
+  },
+  "install": {
+    "paste": [
+      "Copy MagneticBento.swift and Reel.swift into your Xcode target.",
+      "Show MagneticBento() full screen; it fills the screen and sets its own background."
+    ],
+    "cli": {
+      "command": "npx tessera-ui add --swift magnetic-bento",
+      "status": "coming"
+    }
+  },
+  "source": {
+    "repo": "SwiftAnimationsDemo",
+    "path": "App/Animations/MagneticBento.swift",
+    "license": "Owner's own code (license to confirm; recommended MIT like motion-lab)"
+  }
+}

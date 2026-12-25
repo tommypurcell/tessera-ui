@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "name": "application-cancel-flow",
+  "title": "Cancel Flow",
+  "description": "A three-step cancellation inside one card: a reason picker, a retention offer chosen by that reason, and a destructive confirmation that ends in a quiet receipt.",
+  "category": "application/forms-and-layout",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "billing",
+    "subscription",
+    "cancellation",
+    "retention",
+    "wizard"
+  ],
+  "useWhen": [
+    "Letting customers cancel a subscription self-serve while still presenting one relevant save offer.",
+    "The offer should depend on why they are leaving (discount for price, a call for missing features, a pause otherwise).",
+    "You need an explicit final confirmation that states the access end date before the destructive action."
+  ],
+  "avoidWhen": [
+    "You need to delete an account or workspace permanently; use `application-danger-zone-panel` with typed confirmation.",
+    "The flow has many steps with form fields on each; use `application-stepper-wizard`.",
+    "A single irreversible action needs friction but no survey; use `application-hold-to-confirm`."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "Fixed narrow card that fills the width on phones; the offer step wraps its Back link above the two action buttons when space runs out.",
+  "accessibility": [
+    "Reasons are native radio inputs in a fieldset with a legend, so arrow keys and screen readers work without extra script.",
+    "The progress dots are an ordered list with aria-current=\"step\" on the active step and screen-reader names for each step.",
+    "Focus moves to the new step heading on every transition, and the final receipt is announced through a polite live region."
+  ],
+  "compatibleWith": [
+    "application-billing-overview",
+    "application-danger-zone-panel",
+    "application-step-indicator-dots"
+  ],
+  "variants": [
+    {
+      "id": "cancel-flow-1",
+      "title": "Cancel Flow",
+      "description": "Light cancel flow on the reason step, with five reasons and a disabled Continue button until one is picked.",
+      "source": {
+        "html": "../../../../public/examples/application/cancel-flow/1.html",
+        "tsx": "tsx/CancelFlowVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "reason",
+        "offer",
+        "confirm",
+        "cancelled",
+        "offer-accepted"
+      ],
+      "accessibility": [
+        "Picking a reason changes the offer on step 2; Cancel subscription on step 3 replaces the card with a \"Cancelled · access until Apr 14\" receipt."
+      ]
+    },
+    {
+      "id": "cancel-flow-1-dark",
+      "title": "Cancel Flow (Dark)",
+      "description": "Cancel Flow on a gray-950 page with gray-900 surfaces, gray-800 hairlines and a blue-500 accent.",
+      "source": {
+        "html": "../../../../public/examples/application/cancel-flow/1-dark.html",
+        "tsx": "tsx/CancelFlowVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "reason",
+        "offer",
+        "confirm",
+        "cancelled",
+        "offer-accepted"
+      ],
+      "accessibility": [
+        "Text, status colours and the accent are retuned for the dark surface (gray-100/gray-400 text, green-400/red-400 status) to keep WCAG AA contrast."
+      ]
+    }
+  ]
+}

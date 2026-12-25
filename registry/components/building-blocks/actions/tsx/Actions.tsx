@@ -12,7 +12,7 @@ type ActionProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 
 const cx = (...classes: Array<string | false | undefined>) => classes.filter(Boolean).join(' ')
 const base =
-  'relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg font-semibold outline-none transition-colors focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-55 dark:focus-visible:ring-offset-slate-950'
+  'relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg font-semibold outline-none transition-colors focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-55 dark:focus-visible:ring-offset-gray-950'
 const sizes = {
   sm: 'h-8 min-w-16 px-3 text-xs [&>svg]:size-4',
   md: 'h-10 min-w-16 px-4 text-sm [&>svg]:size-[18px]',
@@ -22,12 +22,12 @@ const variants = {
   primary:
     'bg-blue-600 text-white hover:bg-blue-700 active:bg-blue-800 dark:bg-blue-500 dark:hover:bg-blue-400',
   secondary:
-    'bg-slate-900 text-white hover:bg-slate-700 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200',
+    'bg-slate-900 text-white hover:bg-slate-700 dark:bg-white dark:text-gray-950 dark:hover:bg-gray-200',
   outline:
-    'border border-slate-300 bg-white text-slate-800 hover:bg-slate-50 active:bg-slate-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:hover:bg-slate-900',
+    'border border-slate-300 bg-white text-slate-800 hover:bg-slate-50 active:bg-slate-100 dark:border-gray-700 dark:bg-gray-950 dark:text-gray-100 dark:hover:bg-gray-900',
   soft: 'bg-blue-50 text-blue-700 hover:bg-blue-100 dark:bg-blue-950/60 dark:text-blue-300 dark:hover:bg-blue-950',
   ghost:
-    'text-slate-700 hover:bg-slate-100 active:bg-slate-200 dark:text-slate-200 dark:hover:bg-slate-800',
+    'text-slate-700 hover:bg-slate-100 active:bg-slate-200 dark:text-gray-200 dark:hover:bg-gray-800',
   destructive: 'bg-red-600 text-white hover:bg-red-700 dark:bg-red-500 dark:hover:bg-red-400',
   link: 'h-auto min-w-0 rounded-sm px-0 py-1 text-blue-700 underline-offset-4 hover:underline dark:text-blue-400',
 } satisfies Record<ActionVariant, string>
@@ -166,7 +166,7 @@ export function DragHandle({ className, disabled, ...props }: ActionProps) {
       aria-label="Drag to reorder"
       disabled={disabled}
       className={cx(
-        'inline-flex size-8 cursor-grab items-center justify-center rounded-md text-slate-400 transition-colors outline-none hover:bg-slate-100 hover:text-slate-700 focus-visible:ring-2 focus-visible:ring-blue-600 active:cursor-grabbing active:bg-slate-200 disabled:cursor-not-allowed disabled:opacity-50 dark:hover:bg-slate-800',
+        'inline-flex size-8 cursor-grab items-center justify-center rounded-md text-slate-400 transition-colors outline-none hover:bg-slate-100 hover:text-slate-700 focus-visible:ring-2 focus-visible:ring-blue-600 active:cursor-grabbing active:bg-slate-200 disabled:cursor-not-allowed disabled:opacity-50 dark:hover:bg-gray-800',
         className,
       )}
       {...props}

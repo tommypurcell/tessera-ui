@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "name": "application-usage-forecast",
+  "title": "Usage Forecast",
+  "description": "Month-to-date usage bars with a dashed linear projection to the end of the billing period, a draggable budget line, and the day the projection crosses the budget. Pure SVG.",
+  "category": "application/charts",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "billing",
+    "usage",
+    "forecast",
+    "chart",
+    "budget"
+  ],
+  "useWhen": [
+    "Showing metered usage (API requests, compute, seats) against a monthly budget partway through a billing period.",
+    "Users should be able to try a different budget and immediately see when they would hit it.",
+    "You need a dependency-free chart: plain SVG and a few lines of script, no chart library."
+  ],
+  "avoidWhen": [
+    "You only need a single used-of-limit bar; use `application-usage-meter`.",
+    "The data is a burn-down of remaining work rather than consumption; use `application-sprint-burndown-chart`.",
+    "You need stacked series or several metrics at once; use `application-stacked-area-chart`."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The SVG stretches to the container width with non-scaling strokes, while axis labels, the budget handle and the crossing label are HTML so text never scales; at phone width the intermediate date labels hide and the crossing label clamps inside the plot.",
+  "accessibility": [
+    "The budget handle is a role=\"slider\" with aria-valuenow, aria-valuemin, aria-valuemax and aria-valuetext, and moves with ArrowUp/ArrowDown (Shift for larger steps).",
+    "The crossing message (\"Reaches budget on Mar 27\") is mirrored into a polite live region whenever the budget changes.",
+    "Over and under budget are spelled out in words (\"+14% over\", \"5% under\"), not shown by colour alone."
+  ],
+  "compatibleWith": [
+    "application-billing-overview",
+    "application-usage-meter",
+    "application-api-rate-limit-meter"
+  ],
+  "integration": {
+    "note": "The example page has a demo loop for previews: with ?autoplay=1 the bars grow left to right, the projection draws, the budget handle slides down to the crossing and the \"Reaches budget\" label fades in, then it resets (about 9 s). It pauses off screen and stops on the first press. Not part of the component; feed it real daily usage."
+  },
+  "variants": [
+    {
+      "id": "usage-forecast-1",
+      "title": "Usage Forecast",
+      "description": "Light forecast for March: 19 days of actual usage (3.27M requests), a projection to 5.70M, and a 5.00M budget reached on Mar 27.",
+      "source": {
+        "html": "../../../../public/examples/application/usage-forecast/1.html",
+        "tsx": "tsx/UsageForecastVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "default",
+        "over-budget",
+        "under-budget",
+        "exceeded"
+      ],
+      "accessibility": [
+        "Dragging the handle or pressing the arrow keys recomputes the crossing day, the delta and the bar colours together."
+      ]
+    },
+    {
+      "id": "usage-forecast-1-dark",
+      "title": "Usage Forecast (Dark)",
+      "description": "Usage Forecast on a gray-950 page with gray-900 surfaces, gray-800 hairlines and a blue-500 accent.",
+      "source": {
+        "html": "../../../../public/examples/application/usage-forecast/1-dark.html",
+        "tsx": "tsx/UsageForecastVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "default",
+        "over-budget",
+        "under-budget",
+        "exceeded"
+      ],
+      "accessibility": [
+        "Text, status colours and the accent are retuned for the dark surface (gray-100/gray-400 text, green-400/red-400 status) to keep WCAG AA contrast."
+      ]
+    }
+  ]
+}

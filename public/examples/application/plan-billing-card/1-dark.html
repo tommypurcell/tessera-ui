@@ -7,38 +7,150 @@
     <script src="/component.js" defer></script>
   </head>
   <body class="mx-auto flex max-w-sm flex-col p-6">
-    <div class="rounded-xl border border-gray-800 bg-gray-900 p-5">
+    <div data-plan-card class="rounded-xl border border-gray-800 bg-gray-900 p-5">
       <div class="flex items-start justify-between">
         <div>
           <p class="text-xs font-medium tracking-wide text-gray-500 uppercase">Current plan</p>
           <div class="mt-1 flex items-baseline gap-1">
-            <h3 class="text-lg font-semibold text-gray-100">Pro</h3>
-            <span class="text-sm text-gray-400">&middot; $49/mo</span>
+            <h3 data-plan-name class="text-lg font-semibold text-gray-100">Pro</h3>
+            <span data-plan-price class="text-sm text-gray-400 tabular-nums">&middot; $49/mo</span>
           </div>
         </div>
-        <span class="rounded-full bg-indigo-500/10 px-2.5 py-1 text-xs font-medium text-indigo-300">Active</span>
+        <span data-plan-badge class="rounded-full bg-blue-500/10 px-2.5 py-1 text-xs font-medium text-blue-300 transition-colors duration-200 data-canceling:bg-amber-500/10 data-canceling:text-amber-300">Active</span>
       </div>
 
       <div class="mt-4">
         <div class="flex items-center justify-between text-xs">
           <span class="font-medium text-gray-300">API requests</span>
-          <span class="text-gray-400">8,200 / 10,000</span>
+          <span data-usage-label class="text-gray-400 tabular-nums">8,200 / 10,000</span>
         </div>
         <div class="mt-1.5 h-2 overflow-hidden rounded-full bg-gray-800">
-          <div class="h-full rounded-full bg-indigo-500" style="width: 82%"></div>
+          <div data-usage-bar class="h-full rounded-full bg-blue-500 transition-[width] duration-700 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none" style="width: 82%"></div>
         </div>
       </div>
 
-      <p class="mt-4 text-xs text-gray-400">Renews on <span class="font-medium text-gray-200">September 12, 2026</span></p>
+      <p class="mt-4 text-xs text-gray-400"><span data-renewal>Renews on</span> <span class="font-medium text-gray-200">September 12, 2026</span></p>
 
       <div class="mt-4 flex gap-2">
-        <button type="button" class="flex-1 rounded-md border border-gray-700 px-3 py-2 text-sm font-medium text-gray-200 shadow-sm hover:bg-gray-800">
-          Manage plan
-        </button>
-        <button type="button" class="flex-1 rounded-md bg-indigo-500 px-3 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-400">
-          Upgrade
+        <div class="relative flex-1">
+          <button type="button" data-manage aria-haspopup="menu" aria-expanded="false" class="w-full rounded-md border border-gray-700 px-3 py-2 text-sm font-medium text-gray-200 shadow-sm hover:bg-gray-800 transition active:scale-[.98] motion-reduce:transition-none">
+            Manage plan
+          </button>
+          <div data-manage-menu role="menu" aria-label="Manage plan" class="pointer-events-none absolute bottom-full left-0 z-10 mb-2 w-52 origin-bottom-left scale-95 rounded-lg border border-gray-700 bg-gray-800 shadow-black/40 p-1 opacity-0 shadow-lg transition duration-150 ease-out data-open:pointer-events-auto data-open:scale-100 data-open:opacity-100 motion-reduce:transition-none">
+            <button type="button" role="menuitem" data-action="billing" class="block w-full rounded-md px-2.5 py-1.5 text-left text-sm text-gray-200 hover:bg-gray-700">Switch to yearly billing</button>
+            <button type="button" role="menuitem" data-action="payment" class="block w-full rounded-md px-2.5 py-1.5 text-left text-sm text-gray-200 hover:bg-gray-700">Update payment method</button>
+            <button type="button" role="menuitem" data-action="cancel" class="block w-full rounded-md px-2.5 py-1.5 text-left text-sm text-red-400 hover:bg-red-500/10">Cancel plan</button>
+          </div>
+        </div>
+        <button type="button" data-upgrade class="group flex flex-1 items-center justify-center gap-2 rounded-md bg-blue-500 px-3 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-400 transition active:scale-[.98] data-busy:cursor-progress data-busy:opacity-80 motion-reduce:transition-none">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" class="hidden size-3.5 animate-spin group-data-busy:block">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-opacity="0.3" stroke-width="3" />
+            <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+          </svg>
+          <span data-upgrade-label>Upgrade</span>
         </button>
       </div>
     </div>
+
+    <script>
+      // Plan card: Upgrade moves to the Business plan (a short busy state, then the name, price and
+      // usage limit swap and the bar eases to the new share) and Downgrade moves back. Manage plan opens
+      // a small menu: switch billing period, update payment, or cancel/resume the plan.
+      function wirePlanCard(root) {
+        const name = root.querySelector('[data-plan-name]')
+        const price = root.querySelector('[data-plan-price]')
+        const badge = root.querySelector('[data-plan-badge]')
+        const usage = root.querySelector('[data-usage-label]')
+        const bar = root.querySelector('[data-usage-bar]')
+        const renewal = root.querySelector('[data-renewal]')
+        const upgrade = root.querySelector('[data-upgrade]')
+        const upgradeLabel = root.querySelector('[data-upgrade-label]')
+        const manage = root.querySelector('[data-manage]')
+        const menu = root.querySelector('[data-manage-menu]')
+        if (!name || !price || !usage || !bar || !upgrade || !upgradeLabel) return () => {}
+        const plans = [
+          { name: 'Pro', monthly: 49, limit: 10000 },
+          { name: 'Business', monthly: 99, limit: 50000 },
+        ]
+        const used = 8200
+        const state = { plan: 0, yearly: false, canceling: false }
+        let busyTimer = 0
+        const render = () => {
+          const plan = plans[state.plan]
+          name.textContent = plan.name
+          price.textContent = state.yearly ? `· $${plan.monthly * 10}/yr` : `· $${plan.monthly}/mo`
+          usage.textContent = `${used.toLocaleString('en-US')} / ${plan.limit.toLocaleString('en-US')}`
+          bar.style.width = `${Math.min(100, (used / plan.limit) * 100).toFixed(1)}%`
+          upgradeLabel.textContent = state.plan === 0 ? 'Upgrade' : 'Downgrade'
+          if (badge) {
+            badge.textContent = state.canceling ? 'Cancels Sep 12' : 'Active'
+            badge.toggleAttribute('data-canceling', state.canceling)
+          }
+          if (renewal) renewal.textContent = state.canceling ? 'Ends on' : 'Renews on'
+          menu?.querySelectorAll('[data-action]').forEach((item) => {
+            if (item.dataset.action === 'billing')
+              item.textContent = state.yearly ? 'Switch to monthly billing' : 'Switch to yearly billing'
+            if (item.dataset.action === 'cancel')
+              item.textContent = state.canceling ? 'Resume plan' : 'Cancel plan'
+          })
+        }
+        const setMenu = (open) => {
+          if (!menu || !manage) return
+          menu.toggleAttribute('data-open', open)
+          menu.inert = !open
+          manage.setAttribute('aria-expanded', String(open))
+        }
+        const onUpgrade = () => {
+          if (upgrade.hasAttribute('data-busy')) return
+          setMenu(false)
+          upgrade.setAttribute('data-busy', '')
+          upgrade.setAttribute('aria-busy', 'true')
+          upgradeLabel.textContent = state.plan === 0 ? 'Upgrading…' : 'Downgrading…'
+          busyTimer = window.setTimeout(() => {
+            upgrade.removeAttribute('data-busy')
+            upgrade.removeAttribute('aria-busy')
+            state.plan = state.plan === 0 ? 1 : 0
+            render()
+          }, 550)
+        }
+        const onManage = (event) => {
+          event.stopPropagation()
+          setMenu(!menu?.hasAttribute('data-open'))
+        }
+        const onMenuClick = (event) => {
+          const item = event.target.closest('[data-action]')
+          if (!item) return
+          if (item.dataset.action === 'billing') state.yearly = !state.yearly
+          if (item.dataset.action === 'cancel') state.canceling = !state.canceling
+          setMenu(false)
+          render()
+        }
+        const onOutside = (event) => {
+          if (menu?.hasAttribute('data-open') && !menu.contains(event.target)) setMenu(false)
+        }
+        const onKeyDown = (event) => {
+          if (event.key === 'Escape' && menu?.hasAttribute('data-open')) {
+            setMenu(false)
+            manage?.focus()
+          }
+        }
+        upgrade.addEventListener('click', onUpgrade)
+        manage?.addEventListener('click', onManage)
+        menu?.addEventListener('click', onMenuClick)
+        document.addEventListener('click', onOutside)
+        root.addEventListener('keydown', onKeyDown)
+        setMenu(false)
+        return () => {
+          clearTimeout(busyTimer)
+          upgrade.removeEventListener('click', onUpgrade)
+          manage?.removeEventListener('click', onManage)
+          menu?.removeEventListener('click', onMenuClick)
+          document.removeEventListener('click', onOutside)
+          root.removeEventListener('keydown', onKeyDown)
+        }
+      }
+
+      document.querySelectorAll('[data-plan-card]').forEach((root) => wirePlanCard(root))
+    </script>
   </body>
 </html>

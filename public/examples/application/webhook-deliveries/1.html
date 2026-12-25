@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en" class="font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-4xl bg-white p-6 text-gray-900">
+    <section id="webhook" class="rounded-xl border border-gray-200 bg-white">
+      <div class="flex flex-wrap items-start justify-between gap-3 p-4 sm:p-5">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h2 class="text-[15px] font-medium text-gray-900">Webhook endpoint</h2>
+            <span class="inline-flex items-center gap-1 rounded-full bg-green-50 px-2 py-0.5 text-[11px] font-medium text-green-700"><span class="size-1.5 rounded-full bg-green-500"></span>Enabled</span>
+          </div>
+          <p class="mt-1 font-mono text-xs break-all text-gray-600 sm:text-[13px]">https://api.northwind.dev/webhooks/tessera</p>
+        </div>
+        <button type="button" class="js-test inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 text-[13px] font-medium text-gray-700 hover:bg-gray-50 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:outline-none">
+          <svg class="size-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M14 2 7 9M14 2l-4.5 12L7 9 2 6.5 14 2Z" stroke-linejoin="round" /></svg>
+          Send test event
+        </button>
+      </div>
+
+      <dl class="divide-y divide-gray-100 border-t border-gray-100 text-[13px]">
+        <div class="flex flex-col gap-1.5 px-4 py-3 sm:flex-row sm:items-center sm:gap-4 sm:px-5">
+          <dt class="w-32 shrink-0 text-xs font-medium text-gray-500">Signing secret</dt>
+          <dd class="flex min-w-0 items-center gap-1">
+            <code class="js-secret min-w-0 truncate font-mono text-[13px] text-gray-900">whsec_••••••••••••••••••••••</code>
+            <button type="button" aria-pressed="false" class="js-reveal ml-2 h-7 shrink-0 rounded-md px-2 text-xs font-medium text-blue-600 hover:bg-blue-50">Reveal</button>
+            <button type="button" class="js-copy-secret h-7 shrink-0 rounded-md px-2 text-xs font-medium text-gray-600 hover:bg-gray-100">Copy</button>
+          </dd>
+        </div>
+        <div class="flex flex-col gap-1.5 px-4 py-3 sm:flex-row sm:items-center sm:gap-4 sm:px-5">
+          <dt class="w-32 shrink-0 text-xs font-medium text-gray-500">Events</dt>
+          <dd class="flex flex-wrap gap-1">
+            <span class="rounded bg-gray-100 px-1.5 py-0.5 font-mono text-[11px] text-gray-700">invoice.paid</span>
+            <span class="rounded bg-gray-100 px-1.5 py-0.5 font-mono text-[11px] text-gray-700">invoice.payment_failed</span>
+            <span class="rounded bg-gray-100 px-1.5 py-0.5 font-mono text-[11px] text-gray-700">member.invited</span>
+            <span class="rounded bg-gray-100 px-1.5 py-0.5 font-mono text-[11px] text-gray-700">project.deleted</span>
+            <span class="rounded bg-gray-100 px-1.5 py-0.5 font-mono text-[11px] text-gray-700">key.revoked</span>
+          </dd>
+        </div>
+      </dl>
+
+      <div class="flex items-baseline justify-between gap-3 border-t border-gray-100 px-4 pt-4 pb-2 sm:px-5">
+        <h3 class="text-[13px] font-medium whitespace-nowrap text-gray-900">Recent deliveries</h3>
+        <p class="text-xs text-gray-500 tabular-nums"><span class="hidden sm:inline">Last 24 hours · </span><span class="js-summary"></span></p>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-[13px]">
+          <thead class="border-y border-gray-100 bg-gray-50 text-xs text-gray-500">
+            <tr>
+              <th scope="col" class="py-2 pr-2 pl-4 font-medium sm:px-3 sm:pl-5">Event</th>
+              <th scope="col" class="px-1.5 py-2 font-medium sm:px-3">Status</th>
+              <th scope="col" class="hidden px-3 py-2 text-right font-medium sm:table-cell">Attempts</th>
+              <th scope="col" class="hidden px-3 py-2 text-right font-medium sm:table-cell">Duration</th>
+              <th scope="col" class="hidden px-3 py-2 font-medium sm:table-cell">Time</th>
+              <th scope="col" class="px-4 py-2 sm:pr-5"><span class="sr-only">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody class="js-rows divide-y divide-gray-100"></tbody>
+        </table>
+      </div>
+      <p class="js-live sr-only" role="status" aria-live="polite"></p>
+    </section>
+
+    <script>
+      ;(function () {
+        var root = document.getElementById('webhook')
+        var $ = function (s) { return root.querySelector(s) }
+        var SECRET = 'whsec_5Jd9Qk2LmX7vR3tB8nY1pZ4c'
+        var DATA = {
+          'invoice.paid': { invoice: 'in_1Qx7Lm', amount: 4900, currency: 'usd', customer: 'cus_northwind' },
+          'member.invited': { email: 'aiko@northwind.dev', role: 'viewer', invited_by: 'priya@northwind.dev' },
+          'invoice.payment_failed': { invoice: 'in_1Qw2Ka', amount: 12900, currency: 'usd', attempt: 3 },
+          'project.deleted': { project: 'prj_atlas', name: 'Atlas redesign', deleted_by: 'marcus.bell@northwind.dev' },
+          'key.revoked': { key: 'tsk_live_c41e', revoked_by: 'priya@northwind.dev' },
+          'test.ping': { message: 'Test event from Tessera' }
+        }
+        var rows = [
+          { id: 'dlv_8Kq2mZ', event: 'invoice.paid', status: 200, ms: 182, attempts: 1, time: '14:32:08' },
+          { id: 'dlv_7Hn4tW', event: 'member.invited', status: 200, ms: 96, attempts: 1, time: '14:05:51' },
+          { id: 'dlv_6Gm1sQ', event: 'invoice.payment_failed', status: 500, ms: 3004, attempts: 3, time: '13:48:17' },
+          { id: 'dlv_5Fk9rP', event: 'project.deleted', status: 200, ms: 211, attempts: 1, time: '12:20:44' },
+          { id: 'dlv_4Dj3qN', event: 'key.revoked', status: 500, ms: 1240, attempts: 2, time: '11:02:09' },
+          { id: 'dlv_3Ch8pM', event: 'invoice.paid', status: 200, ms: 158, attempts: 1, time: '09:41:33' }
+        ]
+        var open = null, tab = 'request', seq = 0
+        var PILL = { 200: 'bg-green-50 text-green-700', 500: 'bg-red-50 text-red-700', pending: 'bg-amber-50 text-amber-700' }
+        var ROW = 'cursor-pointer hover:bg-gray-50 data-[open=true]:bg-gray-50'
+        var TAB = 'h-7 rounded-md px-2.5 text-xs font-medium text-gray-500 hover:text-gray-900 aria-selected:bg-white aria-selected:text-gray-900 aria-selected:shadow-sm'
+        var BTN = 'inline-flex h-7 items-center gap-1.5 rounded-md border border-gray-200 bg-white px-2.5 text-xs font-medium text-gray-700 hover:bg-gray-50 disabled:cursor-wait disabled:opacity-60'
+        var RETRY = '<svg class="size-3 sm:hidden" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13.5 8A5.5 5.5 0 1 1 11.9 4M12 1.5V4.5H9" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+        var SPIN = '<svg class="size-3 animate-spin" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 2a6 6 0 1 1-6 6" stroke-linecap="round"/></svg>'
+
+        function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;') }
+        function body(r) { return JSON.stringify({ id: 'evt_' + r.id.slice(4), type: r.event, created: '2026-12-24T' + r.time + 'Z', data: DATA[r.event] }, null, 2) }
+        function response(r) { return r.status === 500 ? '{\n  "error": "upstream_timeout",\n  "message": "Billing service did not respond in 3000 ms"\n}' : '{\n  "received": true\n}' }
+        function headers(r) {
+          return tab === 'request'
+            ? [['POST', '/webhooks/tessera'], ['Content-Type', 'application/json'], ['User-Agent', 'Tessera-Webhooks/2.1'], ['Tessera-Event', r.event], ['Tessera-Delivery', r.id], ['Tessera-Signature', 't=1798122728,v1=5f1c09e4…a9e2']]
+            : [['Status', r.status === 500 ? '500 Internal Server Error' : '200 OK'], ['Content-Type', 'application/json'], ['X-Request-Id', 'req_' + r.id.slice(4).toLowerCase()], ['Server', 'nginx/1.27']]
+        }
+        function highlight(json) { return esc(json).replace(/"([^"]+)":/g, '<span class="text-gray-500">"$1"</span>:') }
+
+        function status(r) {
+          if (r.status === 'pending') return '<span class="inline-flex items-center gap-1.5 rounded px-1.5 py-0.5 text-xs font-medium whitespace-nowrap ' + PILL.pending + '"><span class="hidden size-1.5 animate-pulse rounded-full bg-amber-500 sm:block"></span>Pending</span>'
+          return '<span class="rounded px-1.5 py-0.5 font-mono text-xs font-medium ' + PILL[r.status] + '">' + r.status + '</span>'
+        }
+        function inspector(r) {
+          var code = tab === 'request' ? body(r) : response(r)
+          return '<tr><td colspan="6" class="bg-gray-50 px-4 pt-1 pb-4 sm:px-5"><div class="w-0 min-w-full rounded-lg border border-gray-200 bg-white">' +
+            '<div class="flex items-center justify-between gap-2 border-b border-gray-100 p-1.5"><div role="tablist" aria-label="Delivery details" class="flex gap-0.5 rounded-lg bg-gray-100 p-0.5">' +
+            ['request', 'response'].map(function (t) { return '<button type="button" role="tab" id="tab-' + t + '" data-tab="' + t + '" aria-selected="' + (tab === t) + '" aria-controls="panel-' + r.id + '" class="' + TAB + '">' + t.charAt(0).toUpperCase() + t.slice(1) + '</button>' }).join('') +
+            '</div><button type="button" data-copy class="h-7 rounded-md px-2 text-xs font-medium text-gray-600 hover:bg-gray-100">Copy body</button></div>' +
+            '<div role="tabpanel" id="panel-' + r.id + '" aria-labelledby="tab-' + tab + '" class="grid gap-4 p-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">' +
+            '<dl class="grid grid-cols-[auto_minmax(0,1fr)] content-start gap-x-3 gap-y-1 font-mono text-xs">' + headers(r).map(function (h) { return '<dt class="text-gray-500">' + h[0] + '</dt><dd class="break-all text-gray-900">' + esc(h[1]) + '</dd>' }).join('') + '</dl>' +
+            '<pre class="overflow-x-auto rounded-md bg-gray-50 p-3 font-mono text-xs leading-5 text-gray-900"><code>' + highlight(code) + '</code></pre></div></div></td></tr>'
+        }
+        function render(focusSel) {
+          var failed = rows.filter(function (r) { return r.status === 500 }).length
+          $('.js-summary').textContent = rows.length + ' deliveries' + (failed ? ' · ' + failed + ' failed' : '')
+          $('.js-rows').innerHTML = rows.map(function (r) {
+            var ms = r.ms == null ? '—' : r.ms.toLocaleString('en-US') + ' ms'
+            var action = r.status === 500 ? '<button type="button" data-retry="' + r.id + '" aria-label="Retry ' + r.event + '" class="' + BTN + '">' + RETRY + '<span class="hidden sm:inline">Retry</span></button>'
+              : r.retrying ? '<button type="button" disabled class="' + BTN + '">' + SPIN + '<span class="hidden sm:inline">Retrying…</span></button>' : ''
+            var tr = '<tr data-delivery="' + r.id + '" data-open="' + (open === r.id) + '" class="' + ROW + '">' +
+              '<td class="py-2.5 pr-2 pl-4 sm:px-3 sm:pl-5"><button type="button" aria-expanded="' + (open === r.id) + '" aria-controls="panel-' + r.id + '" class="flex items-center gap-2 rounded text-left focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none">' +
+              '<svg class="size-3 shrink-0 text-gray-400 transition-transform ' + (open === r.id ? 'rotate-90' : '') + '" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5z"/></svg>' +
+              '<span><span class="block font-mono text-xs text-gray-900 sm:text-[13px]">' + r.event + '</span><span class="block text-xs text-gray-500 tabular-nums sm:hidden">' + r.time + ' · ' + ms + '</span></span></button></td>' +
+              '<td class="px-1.5 py-2.5 sm:px-3">' + status(r) + '</td>' +
+              '<td class="hidden px-3 py-2.5 text-right text-gray-600 tabular-nums sm:table-cell">' + r.attempts + '</td>' +
+              '<td class="hidden px-3 py-2.5 text-right text-gray-600 tabular-nums sm:table-cell">' + ms + '</td>' +
+              '<td class="hidden px-3 py-2.5 whitespace-nowrap text-gray-500 tabular-nums sm:table-cell">Dec 24, ' + r.time + '</td>' +
+              '<td class="py-2.5 pr-4 pl-1.5 text-right whitespace-nowrap sm:pr-5 sm:pl-3">' + action + '</td></tr>'
+            return tr + (open === r.id ? inspector(r) : '')
+          }).join('')
+          if (focusSel) { var el = $(focusSel); if (el) el.focus() }
+        }
+        function find(id) { return rows.filter(function (r) { return r.id === id })[0] }
+        function resolve(r, ms, msg) {
+          r.status = 'pending'; render()
+          setTimeout(function () { r.status = 200; r.retrying = false; r.ms = ms; render(); $('.js-live').textContent = msg }, r.retrying ? 1000 : 1200)
+        }
+
+        $('.js-rows').addEventListener('click', function (e) {
+          var retry = e.target.closest('[data-retry]'), tabBtn = e.target.closest('[data-tab]'), copy = e.target.closest('[data-copy]')
+          if (retry) {
+            var r = find(retry.dataset.retry)
+            r.retrying = true; r.attempts++
+            $('.js-live').textContent = 'Retrying ' + r.event + '.'
+            return resolve(r, 164, r.event + ' delivered on retry.')
+          }
+          if (tabBtn) { tab = tabBtn.dataset.tab; return render('[data-tab="' + tab + '"]') }
+          if (copy) {
+            var d = find(open)
+            if (navigator.clipboard) navigator.clipboard.writeText(tab === 'request' ? body(d) : response(d))
+            copy.textContent = 'Copied'
+            return setTimeout(function () { copy.textContent = 'Copy body' }, 1500)
+          }
+          var tr = e.target.closest('[data-delivery]')
+          if (!tr) return
+          open = open === tr.dataset.delivery ? null : tr.dataset.delivery
+          tab = 'request'
+          render('[data-delivery="' + tr.dataset.delivery + '"] button[aria-expanded]')
+        })
+        root.addEventListener('keydown', function (e) {
+          var t = e.target.closest('[role=tab]')
+          if (t && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { tab = tab === 'request' ? 'response' : 'request'; render('[data-tab="' + tab + '"]') }
+        })
+        $('.js-test').addEventListener('click', function () {
+          var pad = function (n) { return (n < 10 ? '0' : '') + n }
+          var r = { id: 'dlv_9T' + (++seq) + 'xQe', event: 'test.ping', status: 'pending', ms: null, attempts: 1, time: '14:' + pad(35 + seq) + ':' + pad((seq * 17) % 60) }
+          rows.unshift(r)
+          $('.js-live').textContent = 'Test event sent.'
+          resolve(r, 142, 'Test event delivered with status 200.')
+        })
+        $('.js-reveal').addEventListener('click', function () {
+          var show = this.getAttribute('aria-pressed') !== 'true'
+          this.setAttribute('aria-pressed', String(show)); this.textContent = show ? 'Hide' : 'Reveal'
+          $('.js-secret').textContent = show ? SECRET : 'whsec_••••••••••••••••••••••'
+        })
+        $('.js-copy-secret').addEventListener('click', function () {
+          var btn = this
+          if (navigator.clipboard) navigator.clipboard.writeText(SECRET)
+          btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy' }, 1500)
+        })
+        render()
+      })()
+    </script>
+  </body>
+</html>

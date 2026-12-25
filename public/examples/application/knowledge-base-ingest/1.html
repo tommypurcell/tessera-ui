@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en" class="font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-3xl bg-white p-6">
+    <section id="knowledge-base-ingest-1" class="rounded-xl border border-gray-200 bg-white shadow-sm" aria-label="Knowledge base">
+      <header class="flex flex-wrap items-start justify-between gap-3 px-4 pt-4 pb-3">
+        <div class="min-w-0">
+          <h2 class="text-sm font-medium text-gray-900">Help center knowledge base</h2>
+          <p class="mt-0.5 text-xs text-gray-500 tabular-nums"><span class="js-stats">4 sources · 1,284 chunks</span> · <span class="font-mono">voyage-3-large</span> · 1024 dims</p>
+        </div>
+        <span class="js-status inline-flex items-center gap-1.5 rounded-md bg-green-50 px-1.5 py-0.5 text-xs font-medium text-green-700" aria-live="polite"><span class="size-1.5 rounded-full bg-green-600"></span>Ready</span>
+      </header>
+
+      <form class="js-add-form flex flex-col gap-2 px-4 pb-4 sm:flex-row">
+        <div class="inline-flex shrink-0 rounded-lg bg-gray-100 p-0.5 text-xs font-medium" role="radiogroup" aria-label="Source type">
+          <button type="button" role="radio" aria-checked="true" data-type="url" class="js-type flex-1 rounded-md px-2.5 py-1.5 text-gray-600 hover:text-gray-900 aria-checked:bg-white aria-checked:text-gray-900 aria-checked:shadow-sm focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:outline-none">URL</button>
+          <button type="button" role="radio" aria-checked="false" data-type="pdf" class="js-type flex-1 rounded-md px-2.5 py-1.5 text-gray-600 hover:text-gray-900 aria-checked:bg-white aria-checked:text-gray-900 aria-checked:shadow-sm focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:outline-none">PDF</button>
+          <button type="button" role="radio" aria-checked="false" data-type="page" class="js-type flex-1 rounded-md px-2.5 py-1.5 text-gray-600 hover:text-gray-900 aria-checked:bg-white aria-checked:text-gray-900 aria-checked:shadow-sm focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:outline-none">Page</button>
+        </div>
+        <label class="sr-only" for="kb-source">Source</label>
+        <input id="kb-source" class="js-source h-8 min-w-0 flex-1 rounded-lg border border-gray-200 bg-white px-3 font-mono text-[13px] text-gray-900 placeholder:text-gray-400 focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 focus:outline-none" value="https://docs.lumen.app/billing/annual-plans" />
+        <button type="submit" class="js-add inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-lg bg-violet-600 px-3 text-[13px] font-medium text-white hover:bg-violet-700 focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-default disabled:bg-gray-100 disabled:text-gray-500">
+          <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" d="M12 5v14M5 12h14" /></svg>Add source
+        </button>
+      </form>
+
+      <div class="js-ingest mx-4 mb-4 hidden rounded-lg border border-gray-200 p-3" aria-live="polite">
+        <div class="flex items-center justify-between gap-3">
+          <p class="flex min-w-0 items-center gap-2 text-[13px] text-gray-900"><span class="js-ingest-type shrink-0 rounded bg-gray-100 px-1 font-mono text-[11px] text-gray-600">URL</span><span class="js-ingest-name truncate font-mono"></span></p>
+          <span class="js-ingest-time shrink-0 text-xs text-gray-500 tabular-nums">0.0 s</span>
+        </div>
+        <ol class="js-stages mt-3 grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-4"></ol>
+      </div>
+
+      <div class="border-t border-gray-100">
+        <div class="grid grid-cols-[minmax(0,1fr)_3.5rem] items-center gap-x-4 bg-gray-50 px-4 py-2 text-xs font-medium text-gray-500 sm:grid-cols-[minmax(0,1fr)_6.5rem_4rem_4.5rem]">
+          <span>Source</span><span class="hidden sm:block">Status</span><span class="text-right">Chunks</span><span class="hidden text-right sm:block">Updated</span>
+        </div>
+        <ul class="js-sources divide-y divide-gray-100 border-t border-gray-100"></ul>
+      </div>
+
+      <form class="js-ask-form border-t border-gray-100 px-4 py-4">
+        <label for="kb-question" class="text-xs font-medium text-gray-500">Test a question</label>
+        <div class="mt-1.5 flex gap-2">
+          <input id="kb-question" class="js-question h-8 min-w-0 flex-1 rounded-lg border border-gray-200 bg-white px-3 text-[13px] text-gray-900 placeholder:text-gray-400 focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 focus:outline-none" value="Can I get a refund on an annual plan after 3 months?" />
+          <button type="submit" class="js-ask inline-flex h-8 shrink-0 items-center rounded-lg border border-gray-200 px-3 text-[13px] font-medium text-gray-700 hover:bg-gray-50 focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:outline-none">Retrieve</button>
+        </div>
+        <p class="js-ask-meta mt-3 hidden text-xs text-gray-500 tabular-nums" aria-live="polite"></p>
+        <ol class="js-results mt-2 space-y-2"></ol>
+      </form>
+    </section>
+
+    <script>
+      ;(function () {
+        var root = document.getElementById('knowledge-base-ingest-1')
+        var NEW = {
+          url: ['https://docs.lumen.app/billing/annual-plans', '9 pages', 86, 'Annual plans can be cancelled at any time. <mark>If you cancel within the first 6 months, we refund the unused months minus a 15% early-cancellation fee.</mark> Refunds go back to the original payment method.'],
+          pdf: ['Enterprise-SLA-v3.pdf', '22 pages', 140, 'Section 4.2, Refunds. <mark>Annual contracts are refundable pro rata for unused full months during the first 6 months of the term.</mark> Credits apply after that.'],
+          page: ['Workspace / Refund playbook', '31 blocks', 24, 'Annual refunds. <mark>Offer a prorated refund for unused months when the customer is within 6 months of purchase.</mark> Log the reason in the ticket.'],
+        }
+        var SOURCES = [
+          ['url', 'docs.lumen.app/billing', '38 pages', 'ok', 412, 'Dec 24'],
+          ['pdf', 'Refund-policy-2026.pdf', '14 pages', 'ok', 96, 'Dec 22'],
+          ['page', 'Workspace / Support macros', '52 blocks', 'ok', 188, 'Dec 20'],
+          ['url', 'status.lumen.app/history', '120 pages', 'stale', 588, 'Nov 30'],
+        ]
+        var HITS = [
+          [1, 'p. 3 · chunk 41', 0.84, 'Monthly plans are not refundable once a billing period starts. <mark>Annual plans are refunded pro rata, counted in unused full months.</mark>'],
+          [2, 'chunk 117', 0.78, 'Macro: annual refund request. <mark>Confirm the purchase date, then quote the prorated amount from the billing tool.</mark> Never promise more than 5 days.'],
+          [0, 'chunk 233', 0.71, '<mark>Switching from annual to monthly takes effect at your next renewal.</mark> You keep annual pricing until then.'],
+        ]
+        var STAGES = ['Parse', 'Chunk', 'Embed', 'Index'], TYPE = { url: 'URL', pdf: 'PDF', page: 'Page' }
+        var type = 'url', added = null, stage = -1, embedded = 0, t0, timers = [], clock
+        function $(s) { return root.querySelector(s) }
+        function later(fn, ms) { timers.push(setTimeout(fn, ms)) }
+        function pill(s) {
+          if (s === 'ok') return '<span class="inline-flex items-center gap-1.5 rounded-md bg-green-50 px-1.5 py-0.5 text-xs font-medium text-green-700"><span class="size-1.5 rounded-full bg-green-600"></span>Indexed</span>'
+          if (s === 'stale') return '<span class="inline-flex items-center gap-1.5 rounded-md bg-amber-50 px-1.5 py-0.5 text-xs font-medium text-amber-700"><span class="size-1.5 rounded-full bg-amber-500"></span>Stale</span>'
+          return '<span class="inline-flex items-center gap-1.5 rounded-md bg-violet-50 px-1.5 py-0.5 text-xs font-medium text-violet-700"><span class="size-1.5 animate-pulse rounded-full bg-violet-600"></span>' + s + '</span>'
+        }
+        function renderSources() {
+          var list = added ? [added].concat(SOURCES) : SOURCES, total = 0
+          $('.js-sources').innerHTML = list.map(function (s) {
+            total += s[3] === 'ok' || s[3] === 'stale' ? s[4] : 0
+            return '<li class="grid grid-cols-[minmax(0,1fr)_3.5rem] items-center gap-x-4 px-4 py-2.5 text-[13px] sm:grid-cols-[minmax(0,1fr)_6.5rem_4rem_4.5rem]"><span class="flex min-w-0 items-center gap-2.5"><span class="w-9 shrink-0 rounded bg-gray-100 py-0.5 text-center font-mono text-[11px] text-gray-600">' + TYPE[s[0]] + '</span><span class="min-w-0"><span class="block truncate text-gray-900">' + s[1] + '</span><span class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-gray-500"><span class="sm:hidden">' + pill(s[3]) + '</span>' + s[2] + '</span></span></span><span class="hidden sm:block">' + pill(s[3]) + '</span><span class="text-right text-gray-900 tabular-nums">' + (s[3] === 'ok' || s[3] === 'stale' ? s[4].toLocaleString() : '<span class="text-gray-400">' + (stage >= 2 ? embedded : '—') + '</span>') + '</span><span class="hidden text-right text-xs text-gray-500 sm:block">' + s[5] + '</span></li>'
+          }).join('')
+          $('.js-stats').textContent = list.length + ' sources · ' + total.toLocaleString() + ' chunks'
+        }
+        function renderStages() {
+          var d = NEW[type], counts = [d[1], d[2] + ' chunks', embedded + ' / ' + d[2] + ' vectors', stage > 3 ? 'HNSW · ready' : 'HNSW']
+          var pct = [100, 100, (embedded / d[2]) * 100, 100]
+          $('.js-stages').innerHTML = STAGES.map(function (name, i) {
+            var st = i < stage ? 'done' : i === stage ? 'active' : 'wait'
+            var ic = st === 'done' ? '<span class="flex size-3.5 items-center justify-center rounded-full bg-green-600 text-white"><svg class="size-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 5 5 9-10"/></svg></span>' : st === 'active' ? '<span class="size-3.5 animate-spin rounded-full border-2 border-gray-200 border-t-violet-600"></span>' : '<span class="size-3.5 rounded-full border-2 border-gray-200"></span>'
+            var w = st === 'done' ? 100 : st === 'active' ? (i === 2 ? pct[2] : 55) : 0
+            return '<li><p class="flex items-center gap-1.5 text-xs font-medium ' + (st === 'wait' ? 'text-gray-400' : 'text-gray-900') + '">' + ic + name + '<span class="sr-only">, ' + st + '</span></p><p class="mt-1 text-xs text-gray-500 tabular-nums">' + (st === 'wait' ? 'Waiting' : counts[i]) + '</p><div class="mt-1.5 h-1 overflow-hidden rounded-full bg-gray-100"><div class="h-full rounded-full ' + (st === 'done' ? 'bg-green-600' : 'bg-violet-600') + ' transition-[width] duration-300" style="width:' + w + '%"></div></div></li>'
+          }).join('')
+        }
+        function setStage(i) {
+          stage = i
+          added[3] = i > 3 ? 'ok' : ['Parsing', 'Chunking', 'Embedding', 'Indexing'][i]
+          renderStages(); renderSources()
+        }
+        function ingest() {
+          var d = NEW[type], name = $('.js-source').value.trim() || d[0]
+          timers.forEach(clearTimeout); clearInterval(clock); timers = []
+          if (added) SOURCES.unshift(added.slice(0, 3).concat(['ok', added[4], added[5]]))
+          added = [type, name.replace(/^https?:\/\//, ''), d[1], 'Parsing', d[2], 'Just now']
+          embedded = 0; t0 = Date.now()
+          $('.js-ingest').classList.remove('hidden')
+          $('.js-ingest-type').textContent = TYPE[type]
+          $('.js-ingest-name').textContent = name
+          $('.js-add').disabled = true
+          status('Ingesting', 'bg-violet-50 text-violet-700', 'animate-pulse bg-violet-600')
+          clock = setInterval(function () { $('.js-ingest-time').textContent = ((Date.now() - t0) / 1000).toFixed(1) + ' s' }, 100)
+          setStage(0)
+          later(function () { setStage(1) }, 1200)
+          later(function () {
+            setStage(2)
+            var step = Math.ceil(d[2] / 18)
+            for (var k = 1; k <= 18; k++) later(function () { embedded = Math.min(d[2], embedded + step); renderStages(); renderSources() }, k * 120)
+          }, 2200)
+          later(function () { embedded = d[2]; setStage(3) }, 4600)
+          later(function () {
+            clearInterval(clock); setStage(4)
+            $('.js-add').disabled = false
+            status('Ready', 'bg-green-50 text-green-700', 'bg-green-600')
+          }, 5400)
+        }
+        function status(text, cls, dot) {
+          $('.js-status').className = 'js-status inline-flex items-center gap-1.5 rounded-md px-1.5 py-0.5 text-xs font-medium ' + cls
+          $('.js-status').innerHTML = '<span class="size-1.5 rounded-full ' + dot + '"></span>' + text
+        }
+        function ask() {
+          var hits = HITS.slice()
+          if (added && added[3] === 'ok') hits = [[-1, 'chunk 12', 0.91, NEW[added[0]][3]]].concat(hits.slice(0, 2))
+          $('.js-ask-meta').classList.remove('hidden')
+          $('.js-ask-meta').textContent = 'Searching ' + $('.js-stats').textContent.split(' · ')[1] + '…'
+          $('.js-results').innerHTML = [0, 1, 2].map(function () { return '<li class="h-16 animate-pulse rounded-lg bg-gray-50"></li>' }).join('')
+          later(function () {
+            $('.js-ask-meta').textContent = 'Top 3 of ' + $('.js-stats').textContent.split(' · ')[1] + ' · cosine similarity · 38 ms'
+            $('.js-results').innerHTML = hits.map(function (h) {
+              var src = h[0] < 0 ? added[1] : SOURCES[SOURCES.length - 4 + h[0]][1]
+              return '<li class="rounded-lg border border-gray-200 p-3"><div class="flex items-center justify-between gap-3 text-xs text-gray-500"><span class="min-w-0 truncate"><span class="text-gray-900">' + src + '</span> · <span class="font-mono">' + h[1] + '</span></span><span class="flex shrink-0 items-center gap-2 tabular-nums"><span class="h-1 w-12 overflow-hidden rounded-full bg-gray-100"><span class="block h-full rounded-full bg-violet-600" style="width:' + h[2] * 100 + '%"></span></span><span class="text-gray-900">' + h[2].toFixed(2) + '</span></span></div><p class="mt-1.5 text-[13px] text-gray-600 [&_mark]:rounded-sm [&_mark]:bg-violet-100 [&_mark]:px-0.5 [&_mark]:text-gray-900">' + h[3] + '</p></li>'
+            }).join('')
+          }, 700)
+        }
+        root.addEventListener('click', function (e) {
+          var t = e.target.closest('.js-type')
+          if (!t || $('.js-add').disabled) return
+          type = t.dataset.type
+          root.querySelectorAll('.js-type').forEach(function (b) { b.setAttribute('aria-checked', b === t) })
+          $('.js-source').value = NEW[type][0]
+        })
+        $('.js-add-form').addEventListener('submit', function (e) { e.preventDefault(); if (!$('.js-add').disabled) ingest() })
+        $('.js-ask-form').addEventListener('submit', function (e) { e.preventDefault(); ask() })
+        renderSources()
+        if (/[?&]autoplay=1(&|$)/.test(location.search) && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+          var demo = setTimeout(function () { ingest(); demo = setTimeout(ask, 6200) }, 600)
+          document.addEventListener('pointerdown', function (e) { if (e.isTrusted) clearTimeout(demo) }, true)
+        }
+      })()
+    </script>
+  </body>
+</html>

@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "name": "application-calendar-app",
+  "title": "Calendar App",
+  "description": "A complete calendar app surface: sidebar mini-month and toggleable calendars with counts, a month grid with multi-day bars and time-prefixed events, and a working week view with hour rows, overlaps and a now line.",
+  "category": "application/event-calendar",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tier": "pro",
+  "tags": [
+    "calendar",
+    "month-view",
+    "week-view",
+    "schedule",
+    "events",
+    "app-screen",
+    "planner"
+  ],
+  "useWhen": [
+    "You are building a scheduling product and need the whole calendar screen, not a single widget.",
+    "Events span multiple days and must render as continuous bars that wrap across week rows.",
+    "People need to switch between a month overview and a week grid with hour-level positioning without leaving the page."
+  ],
+  "avoidWhen": [
+    "You only need a week time grid inside another layout; use `event-calendar`.",
+    "You only need a compact date picker or sidebar month; use `mini-calendar-widget` or `calendar`.",
+    "You need resource rows or a timeline across people; a Gantt or scheduler layout fits better."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "Sidebar from lg up. Below md the month grid shows dots and thin bars instead of text and adds an agenda list for the selected day; the week grid keeps a 720px minimum inside its own horizontal scroller with a sticky hour gutter and opens scrolled to today.",
+  "accessibility": [
+    "Week and Month are a role=\"radiogroup\" with aria-checked kept in sync, and every calendar toggle is a role=\"checkbox\" button with its count as text.",
+    "Today carries aria-current=\"date\"; each hover \"+\" is a focusable button labeled with the full date, and it shows on keyboard focus as well as hover.",
+    "Adding an event announces the new slot through a role=\"status\" toast."
+  ],
+  "compatibleWith": [
+    "application-event-calendar",
+    "application-mini-calendar-widget",
+    "application-sidebar-layout-shell"
+  ],
+  "variants": [
+    {
+      "id": "calendar-app-1",
+      "title": "Calendar App",
+      "description": "November 2026 for a product team: Lisbon offsite and code-freeze bars, 30+ timed events across five colored calendars, today on Thu Nov 12 with a red now line in week view.",
+      "source": {
+        "html": "../../../../public/examples/application/calendar-app/1.html",
+        "tsx": "tsx/CalendarAppVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "month",
+        "week",
+        "calendar-hidden",
+        "day-selected",
+        "event-added",
+        "more-overflow"
+      ],
+      "accessibility": [
+        "Week/Month swaps grids, prev/next and Today move the range, calendar checkboxes hide events and update counts, and the hover \"+\" adds an event in the first free hour."
+      ]
+    },
+    {
+      "id": "calendar-app-1-dark",
+      "title": "Calendar App (Dark)",
+      "description": "Calendar App on gray-900 with a gray-950 sidebar, translucent calendar tints and violet-400 accents tuned for dark.",
+      "source": {
+        "html": "../../../../public/examples/application/calendar-app/1-dark.html",
+        "tsx": "tsx/CalendarAppVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "month",
+        "week",
+        "calendar-hidden",
+        "day-selected",
+        "event-added",
+        "more-overflow"
+      ],
+      "accessibility": [
+        "Text, accent and status colors are tuned to meet WCAG AA contrast against the gray-900 and gray-950 surfaces."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "platform": "ios",
+  "name": "ios-morphing-navbar",
+  "slug": "morphing-navbar",
+  "title": "Morphing navbar",
+  "description": "A sticky top bar that morphs from a flat full-width bar into a floating frosted pill as soon as the page scrolls. SwiftUI remake of a popular web/X animation post.",
+  "type": "component",
+  "category": "navigation",
+  "tier": "pro",
+  "tags": [
+    "navbar",
+    "scroll",
+    "sticky",
+    "material",
+    "morph",
+    "remake"
+  ],
+  "useWhen": [
+    "A landing or content page whose header should shrink into a floating pill on scroll.",
+    "Learning onGeometryChange to read scroll offset and interpolate a bar's shape."
+  ],
+  "avoidWhen": [
+    "Screens that already use a NavigationStack bar: this replaces it with a custom one.",
+    "Very short pages that never scroll."
+  ],
+  "accessibility": [
+    "The source has no accessibility labels and no Reduce Motion handling; add both before shipping.",
+    "Mark the bar as a header and label its buttons.",
+    "Switch bar styles without the morph when Reduce Motion is on."
+  ],
+  "related": [
+    "liquid-tab-bar",
+    "fading-side-panels"
+  ],
+  "requirements": {
+    "minIOS": "17.0",
+    "minIOSSource": "type-checked with swiftc at this deployment target and built with xcodebuild in the demo app (target 17.0) on 2026-12-24; run on the iOS 26.5 Simulator, not on iOS 17",
+    "projectTarget": "17.0",
+    "xcode": "26",
+    "frameworks": [
+      "SwiftUI"
+    ],
+    "packages": [],
+    "assets": [
+      "Image set \"photo_forest\""
+    ],
+    "apis": [
+      "onGeometryChange",
+      "ScrollView",
+      "material"
+    ]
+  },
+  "files": [
+    {
+      "path": "swift/MorphingNavbar.swift",
+      "role": "component",
+      "language": "swift",
+      "lines": 117
+    }
+  ],
+  "integration": {
+    "kind": "drop-in",
+    "extract": [
+      "Bar(p:)",
+      "the scroll offset reading"
+    ],
+    "note": "One file. Needs an image set named photo_forest (backdrop; not included). Bar(p:) takes 0 (top) ... 1 (stuck)."
+  },
+  "preview": {
+    "video": "/ios/morphing-navbar.mp4",
+    "poster": "/ios/morphing-navbar.jpg",
+    "frame": "/ios/frame/iphone.png",
+    "width": 540,
+    "height": 1174,
+    "fps": 30,
+    "durationSeconds": 7.5,
+    "source": "Simulator recording (iPhone 17 Pro, iOS 26.5) of the SwiftAnimationsDemo app launched with -demo MorphingNavbar, scrolled down and back by a UI test (no touch indicator); cut to a seamless loop"
+  },
+  "install": {
+    "paste": [
+      "Copy MorphingNavbar.swift into your Xcode target.",
+      "Add image sets named photo_forest to your asset catalog (not included; use your own images).",
+      "Show MorphingNavbar() full screen; it fills the screen and sets its own background."
+    ],
+    "cli": {
+      "command": "npx tessera-ui add --swift morphing-navbar",
+      "status": "coming"
+    }
+  },
+  "source": {
+    "repo": "SwiftAnimationsDemo",
+    "path": "App/Animations/MorphingNavbar.swift",
+    "license": "Owner's own code (license to confirm; recommended MIT like motion-lab)"
+  }
+}

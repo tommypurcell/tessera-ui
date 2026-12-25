@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en" class="dark bg-gray-950 font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-2xl bg-gray-950 p-6">
+    <section id="pipeline-flow-1" class="rounded-xl border border-gray-800 bg-gray-900" aria-labelledby="pipeline-flow-1-title">
+      <header class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-gray-800 px-4 py-3">
+        <div class="min-w-0">
+          <h2 id="pipeline-flow-1-title" class="text-sm font-medium text-gray-100">Billing events pipeline</h2>
+          <p class="mt-0.5 flex items-center gap-1.5 text-xs text-gray-400"><span class="size-1.5 rounded-full bg-green-500" aria-hidden="true"></span>Live · <span class="js-rate tabular-nums">1,284</span> events/min</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="pipeline-flow-1-bp" class="text-xs text-gray-300">Backpressure on Warehouse</span>
+          <button type="button" role="switch" aria-checked="false" aria-labelledby="pipeline-flow-1-bp" class="js-switch group relative inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-gray-700 transition-colors aria-checked:bg-amber-400 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 focus-visible:outline-none">
+            <span class="ml-0.5 size-4 rounded-full bg-gray-900 shadow-sm transition-transform group-aria-checked:translate-x-4"></span>
+          </button>
+        </div>
+      </header>
+
+      <div class="js-stage relative px-3 py-5 sm:px-4">
+        <svg class="js-wires pointer-events-none absolute inset-0 size-full overflow-visible" aria-hidden="true"></svg>
+        <div class="relative grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-x-4 sm:gap-x-14" role="list" aria-label="Pipeline stages">
+          <div class="flex flex-col gap-2.5">
+            <div class="js-node rounded-lg border border-gray-800 bg-gray-900 px-2 py-2 sm:px-2.5" data-node="stripe" role="listitem">
+              <div class="flex items-center gap-1.5"><span class="hidden size-5 shrink-0 items-center justify-center rounded bg-gray-800 font-mono text-[10px] font-medium text-gray-400 sm:flex" aria-hidden="true">S</span><span class="truncate text-xs font-medium text-gray-100 sm:text-[13px]">Stripe events</span></div>
+              <p class="mt-0.5 truncate text-xs text-gray-400"><span class="js-count text-gray-100 tabular-nums">12,480</span><span class="hidden sm:inline"> webhooks</span></p>
+            </div>
+            <div class="js-node rounded-lg border border-gray-800 bg-gray-900 px-2 py-2 sm:px-2.5" data-node="postgres" role="listitem">
+              <div class="flex items-center gap-1.5"><span class="hidden size-5 shrink-0 items-center justify-center rounded bg-gray-800 font-mono text-[10px] font-medium text-gray-400 sm:flex" aria-hidden="true">P</span><span class="truncate text-xs font-medium text-gray-100 sm:text-[13px]">Postgres</span></div>
+              <p class="mt-0.5 truncate text-xs text-gray-400"><span class="js-count text-gray-100 tabular-nums">9,316</span><span class="hidden sm:inline"> row changes</span></p>
+            </div>
+            <div class="js-node rounded-lg border border-gray-800 bg-gray-900 px-2 py-2 sm:px-2.5" data-node="app" role="listitem">
+              <div class="flex items-center gap-1.5"><span class="hidden size-5 shrink-0 items-center justify-center rounded bg-gray-800 font-mono text-[10px] font-medium text-gray-400 sm:flex" aria-hidden="true">A</span><span class="truncate text-xs font-medium text-gray-100 sm:text-[13px]">App</span></div>
+              <p class="mt-0.5 truncate text-xs text-gray-400"><span class="js-count text-gray-100 tabular-nums">16,408</span><span class="hidden sm:inline"> track() calls</span></p>
+            </div>
+          </div>
+
+          <div class="js-node w-[4.75rem] rounded-lg border border-gray-800 bg-gray-900 px-1.5 py-2.5 text-center sm:w-32 sm:px-2.5" data-node="transform" role="listitem">
+            <span class="text-xs font-medium text-gray-100 sm:text-[13px]">Transform</span>
+            <p class="mt-0.5 truncate font-mono text-[11px] text-gray-400"><span class="hidden sm:inline">dbt · </span>3 models</p>
+            <p class="mt-1.5 text-sm font-medium text-gray-100 tabular-nums"><span class="js-count">38,204</span></p>
+            <p class="js-buffer truncate text-[11px] text-gray-400 tabular-nums">processed</p>
+          </div>
+
+          <div class="flex flex-col gap-2.5">
+            <div class="js-node rounded-lg border border-gray-800 bg-gray-900 px-2 py-2 transition-colors sm:px-2.5" data-node="warehouse" role="listitem">
+              <div class="flex items-center gap-1.5"><span class="hidden size-5 shrink-0 items-center justify-center rounded bg-gray-800 font-mono text-[10px] font-medium text-gray-400 sm:flex" aria-hidden="true">W</span><span class="truncate text-xs font-medium text-gray-100 sm:text-[13px]">Warehouse</span></div>
+              <p class="mt-0.5 truncate text-xs text-gray-400"><span class="js-count text-gray-100 tabular-nums">36,950</span><span class="js-sub hidden sm:inline"> rows loaded</span></p>
+            </div>
+            <div class="js-node rounded-lg border border-gray-800 bg-gray-900 px-2 py-2 sm:px-2.5" data-node="alerts" role="listitem">
+              <div class="flex items-center gap-1.5"><span class="hidden size-5 shrink-0 items-center justify-center rounded bg-gray-800 font-mono text-[10px] font-medium text-gray-400 sm:flex" aria-hidden="true">#</span><span class="truncate text-xs font-medium text-gray-100 sm:text-[13px]">Alerts</span></div>
+              <p class="mt-0.5 truncate text-xs text-gray-400"><span class="js-count text-gray-100 tabular-nums">214</span><span class="hidden sm:inline"> sent to Slack</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-gray-800 px-4 py-2.5 text-xs text-gray-400 tabular-nums" aria-live="polite">
+        <span>p95 end to end <span class="text-gray-100">1.8 s</span> · 0 dropped</span>
+        <span class="js-lag">Warehouse lag <span class="text-gray-100">0.4 s</span></span>
+      </footer>
+    </section>
+
+    <script>
+      ;(function () {
+        var root = document.getElementById('pipeline-flow-1')
+        var stage = root.querySelector('.js-stage'), wires = root.querySelector('.js-wires'), sw = root.querySelector('.js-switch')
+        var NS = 'http://www.w3.org/2000/svg', SOURCES = ['stripe', 'postgres', 'app']
+        var node = {}, count = {}, paths = {}, packets = [], backpressure = false, buffered = 0, sinceAlert = 0
+        root.querySelectorAll('.js-node').forEach(function (n) {
+          node[n.dataset.node] = n
+          count[n.dataset.node] = Number(n.querySelector('.js-count').textContent.replace(/,/g, ''))
+        })
+        function fmt(n) { return Math.round(n).toLocaleString('en-US') }
+        function bump(id, n) { count[id] += n; node[id].querySelector('.js-count').textContent = fmt(count[id]) }
+
+        // Curved wires from each source into Transform and from Transform out to each sink.
+        function layout() {
+          var s = stage.getBoundingClientRect()
+          function edge(id, side, dy) {
+            var r = node[id].getBoundingClientRect()
+            return [(side === 'right' ? r.right : r.left) - s.left, r.top - s.top + r.height / 2 + (dy || 0)]
+          }
+          wires.innerHTML = ''
+          var links = SOURCES.map(function (id, i) { return [id, edge(id, 'right'), edge('transform', 'left', (i - 1) * 8)] })
+          links.push(['warehouse', edge('transform', 'right', -6), edge('warehouse', 'left')])
+          links.push(['alerts', edge('transform', 'right', 6), edge('alerts', 'left')])
+          links.forEach(function (l) {
+            var a = l[1], b = l[2], dx = (b[0] - a[0]) / 2
+            var p = document.createElementNS(NS, 'path')
+            p.setAttribute('d', 'M' + a[0] + ' ' + a[1] + 'C' + (a[0] + dx) + ' ' + a[1] + ' ' + (b[0] - dx) + ' ' + b[1] + ' ' + b[0] + ' ' + b[1])
+            p.setAttribute('fill', 'none')
+            p.setAttribute('stroke-width', '1.5')
+            wires.appendChild(p)
+            paths[l[0]] = { el: p, len: p.getTotalLength() }
+          })
+          style()
+          packets.forEach(function (k) { wires.appendChild(k.el) })
+        }
+        function style() {
+          SOURCES.concat(['warehouse', 'alerts']).forEach(function (id) {
+            var hot = backpressure && id === 'warehouse'
+            paths[id].el.setAttribute('class', 'transition-colors ' + (hot ? 'stroke-amber-400' : 'stroke-gray-700'))
+            paths[id].el.setAttribute('stroke-dasharray', hot ? '4 3' : 'none')
+          })
+        }
+        function spawn(id, at) {
+          var c = document.createElementNS(NS, 'circle')
+          c.setAttribute('r', '2.5')
+          c.setAttribute('class', backpressure && id === 'warehouse' ? 'fill-amber-400' : 'fill-blue-500')
+          wires.appendChild(c)
+          var k = { id: id, d: (at || 0) * paths[id].len, n: 6 + Math.round(Math.random() * 18), el: c }
+          packets.push(k)
+          place(k)
+        }
+        function place(k) {
+          var pt = paths[k.id].el.getPointAtLength(Math.min(k.d, paths[k.id].len))
+          k.el.setAttribute('cx', pt.x)
+          k.el.setAttribute('cy', pt.y)
+        }
+        function arrive(k) {
+          if (SOURCES.indexOf(k.id) >= 0) {
+            bump('transform', k.n)
+            var queued = packets.filter(function (p) { return p.id === 'warehouse' }).length
+            if (backpressure && queued >= 7) buffered += k.n
+            else spawn('warehouse')
+            if (++sinceAlert >= 4) { sinceAlert = 0; spawn('alerts') }
+          } else bump(k.id, k.id === 'alerts' ? 1 : k.n)
+        }
+        function setBackpressure(on) {
+          backpressure = on
+          sw.setAttribute('aria-checked', String(on))
+          node.warehouse.className = node.warehouse.className.replace(/border-(gray|amber)-\d+/, on ? 'border-amber-500' : 'border-gray-800')
+          if (!on) buffered = 0
+          style()
+          packets.forEach(function (k) { if (k.id === 'warehouse') k.el.setAttribute('class', on ? 'fill-amber-400' : 'fill-blue-500') })
+          lag()
+        }
+        function lag() {
+          root.querySelector('.js-buffer').textContent = buffered ? fmt(buffered) + ' buffered' : 'processed'
+          root.querySelector('.js-lag').innerHTML = 'Warehouse lag <span class="' + (backpressure ? 'text-amber-400' : 'text-gray-100') + '">' + (backpressure ? (2.6 + buffered / 180).toFixed(1) : '0.4') + ' s</span>'
+        }
+
+        var last = 0, clock = 0, spawnAt = { stripe: 0.2, postgres: 0.6, app: 1 }, seen = true, frame = 0, rateAt = 0
+        // Moves every packet along its wire, at most ~20 fps, while the pipeline is on screen.
+        function tick(now) {
+          frame = 0
+          if (!seen || document.hidden) { last = 0; return }
+          var dt = last ? Math.min(now - last, 100) / 1000 : 0
+          if (dt && dt < 0.05) { frame = requestAnimationFrame(tick); return }
+          last = now
+          clock += dt
+          SOURCES.forEach(function (id) {
+            if (clock >= spawnAt[id]) { spawn(id); spawnAt[id] = clock + 0.35 + Math.random() * 0.5 }
+          })
+          packets = packets.filter(function (k) {
+            var slow = backpressure && k.id === 'warehouse'
+            k.d += dt * (slow ? 26 : 96)
+            if (k.d >= paths[k.id].len) { arrive(k); wires.removeChild(k.el); return false }
+            place(k)
+            return true
+          })
+          if (clock - rateAt > 1) {
+            rateAt = clock
+            root.querySelector('.js-rate').textContent = fmt(1284 + Math.random() * 60 - 30)
+            lag()
+          }
+          frame = requestAnimationFrame(tick)
+        }
+        function start() { if (!frame) { last = 0; frame = requestAnimationFrame(tick) } }
+
+        sw.addEventListener('click', function () { setBackpressure(!backpressure) })
+        window.addEventListener('resize', layout)
+        if (document.fonts) document.fonts.ready.then(layout)
+        layout()
+        // Reduce Motion: a still frame with packets part-way along each wire.
+        if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          SOURCES.concat(['warehouse', 'alerts']).forEach(function (id, i) { spawn(id, 0.28 + i * 0.05); spawn(id, 0.7 - i * 0.04) })
+          return
+        }
+        if (window.IntersectionObserver) {
+          new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; if (seen) start() }).observe(root)
+        }
+        document.addEventListener('visibilitychange', function () { if (!document.hidden) start() })
+        start()
+        // Demo mode for previews (?autoplay=1): backpressure switches on and off on a
+        // 14 s loop until someone presses on the pipeline.
+        if (/[?&]autoplay=1(&|$)/.test(location.search)) {
+          var demo = setInterval(function () {
+            if (!seen || document.hidden) return
+            var phase = Math.floor(clock) % 14
+            if (phase === 4 && !backpressure) setBackpressure(true)
+            if (phase === 10 && backpressure) setBackpressure(false)
+          }, 250)
+          document.addEventListener('pointerdown', function (e) { if (e.isTrusted) clearInterval(demo) }, true)
+        }
+      })()
+    </script>
+  </body>
+</html>
