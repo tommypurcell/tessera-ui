@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en" class="dark scroll-smooth bg-gray-950 font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kestrel: the roadmap that updates itself from your pull requests</title>
+    <meta name="description" content="Kestrel reads every merged pull request, moves the matching roadmap item and drafts the changelog entry for you to approve." />
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+    <style>
+      .kst-glow { position: relative; isolation: isolate; }
+      .kst-glow::before, .kst-glow::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.3s; }
+      .kst-glow::before { z-index: -1; background: radial-gradient(360px circle at var(--x, 50%) var(--y, -50%), rgb(167 139 250 / 0.08), transparent 65%); }
+      .kst-glow::after { padding: 1px; background: radial-gradient(240px circle at var(--x, 50%) var(--y, -50%), rgb(167 139 250 / 0.6), transparent 70%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+      .kst-bento:hover .kst-glow::after { opacity: 1; }
+      .kst-glow:hover::before { opacity: 1; }
+      .kst-reveal { transition: opacity 0.6s ease, transform 0.6s ease; }
+      .kst-js .kst-reveal:not(.is-in) { opacity: 0; transform: translateY(16px); }
+      .kst-step { transition: opacity 0.35s ease, transform 0.35s ease; }
+      .kst-step[data-state='pending'] { opacity: 0.45; }
+      .kst-caret::after { content: ''; display: inline-block; width: 1px; height: 1em; margin-left: 1px; vertical-align: -2px; background: currentColor; animation: kst-blink 1s steps(1) infinite; }
+      @keyframes kst-blink { 50% { opacity: 0; } }
+      @keyframes kst-spin { to { transform: rotate(360deg); } }
+      .kst-spin { animation: kst-spin 0.9s linear infinite; }
+      @media (prefers-reduced-motion: reduce) {
+        .kst-reveal, .kst-step, .kst-glow::before, .kst-glow::after { transition: none; }
+        .kst-js .kst-reveal:not(.is-in) { opacity: 1; transform: none; }
+        .kst-spin, .kst-caret::after { animation: none; }
+      }
+    </style>
+  </head>
+  <body class="bg-gray-950 text-gray-100">
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-gray-900 focus:px-3 focus:py-2 focus:text-sm">Skip to content</a>
+
+    <header class="sticky top-0 z-40 border-b border-gray-800 bg-gray-950/85 backdrop-blur">
+      <nav class="mx-auto flex h-16 max-w-6xl items-center gap-8 px-4 sm:px-6" aria-label="Main">
+        <a href="#" class="flex items-center gap-2 text-[15px] font-semibold text-gray-100">
+          <svg class="size-7" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" class="fill-violet-500" /><path d="M7 19.5 14 8l3.2 5.3L21 9.5l-4.4 10H13.8l1.6-3.6-1.4-2.3-3.3 5.9Z" fill="#fff" /></svg>
+          Kestrel
+        </a>
+        <ul class="hidden items-center gap-6 text-sm text-gray-400 md:flex">
+          <li><a href="#how" class="hover:text-gray-100">How it works</a></li>
+          <li><a href="#product" class="hover:text-gray-100">Product</a></li>
+          <li><a href="#pricing" class="hover:text-gray-100">Pricing</a></li>
+          <li><a href="#faq" class="hover:text-gray-100">FAQ</a></li>
+        </ul>
+        <div class="ml-auto flex items-center gap-4">
+          <a href="#" class="hidden text-sm text-gray-400 hover:text-gray-100 sm:block">Sign in</a>
+          <a href="#start" class="rounded-lg bg-violet-400 px-3.5 py-2 text-sm font-medium text-gray-950 hover:bg-violet-300 focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-950 focus-visible:outline-none">Start free</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- Hero -->
+      <section class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-4 pt-12 pb-16 sm:px-6 lg:grid-cols-[1fr_31rem] lg:pt-16 lg:pb-20" aria-labelledby="hero-title">
+        <div>
+          <h1 id="hero-title" class="text-4xl leading-[1.1] font-semibold tracking-tight text-balance text-gray-100 sm:text-5xl">The roadmap that updates itself from your pull requests</h1>
+          <p class="mt-5 max-w-xl text-lg leading-relaxed text-pretty text-gray-400">Kestrel reads every merged PR, moves the matching roadmap item and drafts the changelog entry. You approve it in one click and get back about 4 hours a week.</p>
+          <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <a href="#start" class="rounded-lg bg-violet-400 px-5 py-3 text-[15px] font-medium text-gray-950 shadow-sm hover:bg-violet-300 focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-950 focus-visible:outline-none">Start free, no card</a>
+            <a href="#how" class="text-[15px] font-medium text-gray-300 hover:text-gray-100">See how it works <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="mt-8 flex items-center gap-3" data-proof>
+            <div class="flex shrink-0 -space-x-1.5" aria-hidden="true">
+              <span class="flex size-8 items-center justify-center rounded-full bg-amber-500/15 text-[11px] font-medium text-amber-200 ring-2 ring-gray-950">DO</span>
+              <span class="flex size-8 items-center justify-center rounded-full bg-sky-500/15 text-[11px] font-medium text-sky-200 ring-2 ring-gray-950">MR</span>
+              <span class="flex size-8 items-center justify-center rounded-full bg-emerald-500/15 text-[11px] font-medium text-emerald-200 ring-2 ring-gray-950">JL</span>
+              <span class="flex size-8 items-center justify-center rounded-full bg-rose-500/15 text-[11px] font-medium text-rose-200 ring-2 ring-gray-950">AK</span>
+            </div>
+            <p class="text-sm text-gray-400"><span class="font-medium text-gray-100 tabular-nums">1,900 product teams</span> ship with Kestrel · <span class="tabular-nums">4.8/5</span> from <span class="tabular-nums">312</span> reviews</p>
+          </div>
+        </div>
+
+        <!-- Scripted agent run -->
+        <div id="kst-run" class="rounded-xl border border-gray-800 bg-gray-900 shadow-sm" role="region" aria-label="Example Kestrel run">
+          <div class="flex items-center justify-between gap-3 border-b border-gray-800 px-4 py-3">
+            <div class="min-w-0">
+              <p class="text-sm font-medium text-gray-100">Run on merge to <span class="font-mono text-[13px]">main</span></p>
+              <p class="mt-0.5 truncate text-xs text-gray-400"><span class="font-mono">run_1284</span> · northwind/web · triggered 2:14 PM</p>
+            </div>
+            <span class="js-status inline-flex shrink-0 items-center gap-1.5 rounded-full bg-violet-400/10 px-2 py-0.5 text-xs font-medium text-violet-300"><span class="size-1.5 rounded-full bg-violet-400"></span><span class="js-status-text">Running</span></span>
+          </div>
+          <ol class="space-y-4 px-4 py-4 text-[13px]">
+            <li class="kst-step flex gap-3" data-state="pending">
+              <span class="js-dot mt-0.5 flex size-5 shrink-0 items-center justify-center"></span>
+              <div class="min-w-0">
+                <p class="font-medium text-gray-100">Read merged PR <span class="font-mono">#2184</span></p>
+                <p class="mt-0.5 text-gray-400">“Add SAML sign-in for Team workspaces” · 14 files · Dana Okafor</p>
+              </div>
+            </li>
+            <li class="kst-step flex gap-3" data-state="pending">
+              <span class="js-dot mt-0.5 flex size-5 shrink-0 items-center justify-center"></span>
+              <div class="min-w-0">
+                <p class="font-medium text-gray-100">Matched roadmap item <span class="rounded bg-gray-800 px-1.5 py-0.5 text-xs font-medium text-gray-300">Enterprise SSO</span></p>
+                <p class="mt-0.5 text-gray-400">94% match on title, labels and linked issue <span class="font-mono">KST-412</span></p>
+              </div>
+            </li>
+            <li class="kst-step flex gap-3" data-state="pending">
+              <span class="js-dot mt-0.5 flex size-5 shrink-0 items-center justify-center"></span>
+              <div class="min-w-0">
+                <p class="font-medium text-gray-100">Moved it from Building to Shipped</p>
+                <p class="mt-0.5 text-gray-400">41 customers asked for this; they get the update when you publish</p>
+              </div>
+            </li>
+            <li class="kst-step flex gap-3" data-state="pending">
+              <span class="js-dot mt-0.5 flex size-5 shrink-0 items-center justify-center"></span>
+              <div class="min-w-0 flex-1">
+                <p class="font-medium text-gray-100">Drafted the changelog entry</p>
+                <div class="mt-2 rounded-lg border border-gray-800 bg-gray-800/40 p-3">
+                  <p class="text-[13px] font-medium text-gray-100">SAML single sign-on for Team workspaces</p>
+                  <p class="js-draft mt-1 min-h-[3.75rem] text-gray-400" aria-live="off">Team workspaces can now sign in with any SAML 2.0 identity provider. Turn it on in Settings → Security, and new members join with their work account.</p>
+                </div>
+              </div>
+            </li>
+          </ol>
+          <div class="js-approve flex flex-wrap items-center justify-between gap-3 border-t border-gray-800 px-4 py-3">
+            <p class="js-approve-text text-xs text-gray-400">Waiting for your approval. Nothing publishes without you.</p>
+            <div class="flex gap-2">
+              <button type="button" class="js-edit rounded-md border border-gray-800 px-3 py-1.5 text-[13px] font-medium text-gray-300 hover:bg-gray-900/50 focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:outline-none">Edit</button>
+              <button type="button" class="js-publish rounded-md bg-violet-400 px-3 py-1.5 text-[13px] font-medium text-gray-950 hover:bg-violet-300 focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-950 focus-visible:outline-none disabled:opacity-40">Approve and publish</button>
+            </div>
+          </div>
+          <p class="sr-only" aria-live="polite" id="kst-run-live"></p>
+        </div>
+      </section>
+
+      <!-- Proof -->
+      <section class="border-y border-gray-800 bg-gray-900/50" aria-label="Customers">
+        <div class="mx-auto flex max-w-6xl flex-col items-center gap-5 px-4 py-8 sm:px-6 md:flex-row md:justify-between">
+          <p class="text-sm text-gray-400">Roadmaps at these teams update themselves</p>
+          <ul class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-[15px] font-semibold tracking-tight text-gray-500">
+            <li>Northwind</li>
+            <li class="flex items-center gap-1.5"><span class="size-3 rounded-full border-2 border-current"></span>Lumen</li>
+            <li class="italic">Copperline</li>
+            <li class="flex items-center gap-1.5"><span class="size-3 rotate-45 rounded-sm bg-current"></span>Fieldnote</li>
+            <li>Harbor&amp;Co</li>
+            <li class="font-mono font-medium">basalt</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Benefits bento -->
+      <section class="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24" aria-labelledby="benefits-title">
+        <div class="kst-reveal max-w-2xl">
+          <h2 id="benefits-title" class="text-3xl font-semibold tracking-tight text-gray-100">Stop writing release notes by hand</h2>
+          <p class="mt-3 text-lg text-gray-400">Your team already describes every change in its pull requests. Kestrel turns that into a roadmap your customers can trust.</p>
+        </div>
+        <div class="kst-bento kst-reveal mt-10 grid gap-4 md:grid-cols-6">
+          <article class="kst-glow rounded-xl border border-gray-800 bg-gray-900 p-6 md:col-span-4">
+            <p class="text-4xl font-semibold tracking-tight text-gray-100 tabular-nums">4 hours</p>
+            <h3 class="mt-2 font-medium text-gray-100">back every week, per product manager</h3>
+            <p class="mt-1 max-w-md text-sm text-gray-400">You review a finished draft instead of a blank page and a list of 40 merged PRs.</p>
+            <dl class="mt-6 space-y-3 text-[13px]">
+              <div>
+                <div class="flex justify-between text-gray-400"><dt>Release notes by hand</dt><dd class="tabular-nums">4h 10m / week</dd></div>
+                <div class="mt-1.5 h-2 rounded-full bg-gray-800"><div class="h-2 w-full rounded-full bg-gray-600"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-gray-400"><dt>Reviewing Kestrel drafts</dt><dd class="font-medium text-violet-300 tabular-nums">12m / week</dd></div>
+                <div class="mt-1.5 h-2 rounded-full bg-gray-800"><div class="h-2 w-[5%] rounded-full bg-violet-400"></div></div>
+              </div>
+            </dl>
+          </article>
+          <article class="kst-glow rounded-xl border border-gray-800 bg-gray-900 p-6 md:col-span-2">
+            <p class="text-4xl font-semibold tracking-tight text-gray-100 tabular-nums">90 sec</p>
+            <h3 class="mt-2 font-medium text-gray-100">from merge to roadmap</h3>
+            <p class="mt-1 text-sm text-gray-400">The board moves when the code ships, so it is never a month out of date.</p>
+            <ol class="mt-6 space-y-2 border-l border-gray-800 pl-4 text-[13px]">
+              <li class="relative"><span class="absolute top-1.5 -left-[19px] size-1.5 rounded-full bg-gray-500"></span><span class="text-gray-400 tabular-nums">2:14:02 PM</span> <span class="text-gray-300">PR <span class="font-mono">#2184</span> merged</span></li>
+              <li class="relative"><span class="absolute top-1.5 -left-[19px] size-1.5 rounded-full bg-violet-400"></span><span class="text-gray-400 tabular-nums">2:15:31 PM</span> <span class="text-gray-300">Roadmap updated</span></li>
+            </ol>
+          </article>
+          <article class="kst-glow rounded-xl border border-gray-800 bg-gray-900 p-6 md:col-span-2">
+            <p class="text-4xl font-semibold tracking-tight text-gray-100 tabular-nums">1 click</p>
+            <h3 class="mt-2 font-medium text-gray-100">to approve, edit or skip</h3>
+            <p class="mt-1 text-sm text-gray-400">Kestrel drafts and a person publishes. Every entry has an owner.</p>
+          </article>
+          <article class="kst-glow rounded-xl border border-gray-800 bg-gray-900 p-6 md:col-span-2">
+            <p class="text-4xl font-semibold tracking-tight text-gray-100 tabular-nums">38%</p>
+            <h3 class="mt-2 font-medium text-gray-100">digest open rate</h3>
+            <p class="mt-1 text-sm text-gray-400">Customers get a monthly email of what shipped, with the things they asked for on top.</p>
+          </article>
+          <article class="kst-glow rounded-xl border border-gray-800 bg-gray-900 p-6 md:col-span-2">
+            <p class="text-4xl font-semibold tracking-tight text-gray-100 tabular-nums">2 min</p>
+            <h3 class="mt-2 font-medium text-gray-100">to connect</h3>
+            <p class="mt-1 text-sm text-gray-400">Link your Git host and issue tracker. Kestrel learns your roadmap from the items you already have.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- How it works -->
+      <section id="how" class="scroll-mt-16 border-t border-gray-800 bg-gray-900/50" aria-labelledby="how-title">
+        <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
+          <h2 id="how-title" class="kst-reveal text-3xl font-semibold tracking-tight text-gray-100">How a merge becomes a release note</h2>
+          <ol class="kst-reveal mt-10 grid gap-4 md:grid-cols-3">
+            <li class="rounded-xl border border-gray-800 bg-gray-900 p-6">
+              <svg class="size-6 text-violet-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5" /><circle cx="6" cy="18" r="2.5" /><circle cx="18" cy="12" r="2.5" /><path d="M6 8.5v7M8.5 6h3a4 4 0 0 1 4 4v-.5" /></svg>
+              <h3 class="mt-4 font-medium text-gray-100">Connect your repo and tracker</h3>
+              <p class="mt-1 text-sm text-gray-400">Kestrel reads PR titles, descriptions, labels and linked issues. It never stores your source code.</p>
+            </li>
+            <li class="rounded-xl border border-gray-800 bg-gray-900 p-6">
+              <svg class="size-6 text-violet-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="5" height="16" rx="1.5" /><rect x="10" y="4" width="5" height="10" rx="1.5" /><rect x="17" y="4" width="4" height="7" rx="1.5" /></svg>
+              <h3 class="mt-4 font-medium text-gray-100">It matches each merge to the roadmap</h3>
+              <p class="mt-1 text-sm text-gray-400">When a PR closes out an item, Kestrel moves the card and drafts a note in your team's voice.</p>
+            </li>
+            <li class="rounded-xl border border-gray-800 bg-gray-900 p-6">
+              <svg class="size-6 text-violet-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9 17.5 20 6.5" /></svg>
+              <h3 class="mt-4 font-medium text-gray-100">You approve, and it publishes</h3>
+              <p class="mt-1 text-sm text-gray-400">The entry goes to your changelog page, the customers who asked, and Slack.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Product deep-dive -->
+      <section id="product" class="mx-auto max-w-6xl scroll-mt-16 px-4 py-20 sm:px-6 lg:py-24" aria-labelledby="product-title">
+        <div class="kst-reveal max-w-2xl">
+          <h2 id="product-title" class="text-3xl font-semibold tracking-tight text-gray-100">One merge, three places updated</h2>
+          <p class="mt-3 text-lg text-gray-400">The same approved entry lands on your roadmap, your public changelog and your customers' inbox.</p>
+        </div>
+        <div id="kst-tabs" class="kst-reveal mt-10 rounded-xl border border-gray-800 bg-gray-900">
+          <div role="tablist" aria-label="Where the update lands" class="flex gap-1 overflow-x-auto border-b border-gray-800 p-2">
+            <button type="button" role="tab" id="kt-1" aria-controls="kp-1" aria-selected="true" class="rounded-md px-3 py-1.5 text-sm font-medium whitespace-nowrap text-gray-400 hover:text-gray-100 aria-selected:bg-gray-800 aria-selected:text-gray-100 focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:outline-none">Roadmap</button>
+            <button type="button" role="tab" id="kt-2" aria-controls="kp-2" aria-selected="false" tabindex="-1" class="rounded-md px-3 py-1.5 text-sm font-medium whitespace-nowrap text-gray-400 hover:text-gray-100 aria-selected:bg-gray-800 aria-selected:text-gray-100 focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:outline-none">Changelog</button>
+            <button type="button" role="tab" id="kt-3" aria-controls="kp-3" aria-selected="false" tabindex="-1" class="rounded-md px-3 py-1.5 text-sm font-medium whitespace-nowrap text-gray-400 hover:text-gray-100 aria-selected:bg-gray-800 aria-selected:text-gray-100 focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:outline-none">Customer digest</button>
+          </div>
+          <div id="kp-1" role="tabpanel" aria-labelledby="kt-1" class="grid gap-4 p-4 sm:grid-cols-3 sm:p-6">
+            <div>
+              <p class="flex items-center justify-between text-xs font-medium text-gray-400">Next <span class="tabular-nums">3</span></p>
+              <ul class="mt-2 space-y-2 text-[13px]">
+                <li class="rounded-lg border border-gray-800 p-3"><p class="font-medium text-gray-100">Usage-based billing</p><p class="mt-1 text-xs text-gray-400">28 requests</p></li>
+                <li class="rounded-lg border border-gray-800 p-3"><p class="font-medium text-gray-100">Audit log export</p><p class="mt-1 text-xs text-gray-400">17 requests</p></li>
+                <li class="rounded-lg border border-gray-800 p-3"><p class="font-medium text-gray-100">Mobile offline mode</p><p class="mt-1 text-xs text-gray-400">9 requests</p></li>
+              </ul>
+            </div>
+            <div>
+              <p class="flex items-center justify-between text-xs font-medium text-gray-400">Building <span class="tabular-nums">2</span></p>
+              <ul class="mt-2 space-y-2 text-[13px]">
+                <li class="rounded-lg border border-gray-800 p-3"><p class="font-medium text-gray-100">Custom domains</p><p class="mt-1 text-xs text-gray-400">2 of 3 PRs merged</p></li>
+                <li class="rounded-lg border border-gray-800 p-3"><p class="font-medium text-gray-100">Bulk invite by CSV</p><p class="mt-1 text-xs text-gray-400">1 of 4 PRs merged</p></li>
+              </ul>
+            </div>
+            <div>
+              <p class="flex items-center justify-between text-xs font-medium text-gray-400">Shipped <span class="tabular-nums">14</span></p>
+              <ul class="mt-2 space-y-2 text-[13px]">
+                <li class="rounded-lg border border-violet-400/40 bg-violet-400/10 p-3 ring-2 ring-violet-400/10"><p class="font-medium text-gray-100">Enterprise SSO</p><p class="mt-1 text-xs text-violet-300">Moved by Kestrel · PR <span class="font-mono">#2184</span> · 2 min ago</p></li>
+                <li class="rounded-lg border border-gray-800 p-3"><p class="font-medium text-gray-100">Dark mode</p><p class="mt-1 text-xs text-gray-400">Dec 9</p></li>
+                <li class="rounded-lg border border-gray-800 p-3"><p class="font-medium text-gray-100">Slack threads sync</p><p class="mt-1 text-xs text-gray-400">Nov 27</p></li>
+              </ul>
+            </div>
+          </div>
+          <div id="kp-2" role="tabpanel" aria-labelledby="kt-2" class="p-4 sm:p-6" hidden>
+            <div class="mx-auto max-w-2xl divide-y divide-gray-800">
+              <article class="pb-5">
+                <p class="text-xs text-gray-400"><time datetime="2026-12-22">Dec 22, 2026</time> · <span class="text-violet-300">New</span></p>
+                <h3 class="mt-1 font-medium text-gray-100">SAML single sign-on for Team workspaces</h3>
+                <p class="mt-1 text-sm text-gray-400">Team workspaces can now sign in with any SAML 2.0 identity provider. Turn it on in Settings → Security, and new members join with their work account.</p>
+              </article>
+              <article class="py-5">
+                <p class="text-xs text-gray-400"><time datetime="2026-12-09">Dec 9, 2026</time> · Improved</p>
+                <h3 class="mt-1 font-medium text-gray-100">Dark mode follows your system</h3>
+                <p class="mt-1 text-sm text-gray-400">Pick Light, Dark or System in Preferences. Charts and exports keep their print colors.</p>
+              </article>
+              <article class="pt-5">
+                <p class="text-xs text-gray-400"><time datetime="2026-11-27">Nov 27, 2026</time> · Improved</p>
+                <h3 class="mt-1 font-medium text-gray-100">Replies in Slack threads sync both ways</h3>
+                <p class="mt-1 text-sm text-gray-400">A reply in the thread shows up on the ticket within a few seconds, and the other way round.</p>
+              </article>
+            </div>
+          </div>
+          <div id="kp-3" role="tabpanel" aria-labelledby="kt-3" class="p-4 sm:p-6" hidden>
+            <div class="mx-auto max-w-lg rounded-lg border border-gray-800">
+              <div class="border-b border-gray-800 px-4 py-3 text-[13px]">
+                <p class="text-gray-400">From <span class="text-gray-100">Northwind updates</span></p>
+                <p class="mt-0.5 font-medium text-gray-100">3 things you asked for shipped in December</p>
+              </div>
+              <div class="space-y-3 px-4 py-4 text-sm text-gray-400">
+                <p>Hi Priya, here is what changed since your last digest.</p>
+                <p><span class="font-medium text-gray-100">SAML single sign-on.</span> You asked for this on Oct 3. It is live for Team workspaces.</p>
+                <p><span class="font-medium text-gray-100">Dark mode.</span> Follows your system setting.</p>
+                <p><span class="font-medium text-gray-100">Slack threads sync.</span> Replies show up on both sides.</p>
+                <p class="pt-1 text-xs text-gray-400">Sent by Kestrel on behalf of Northwind · Unsubscribe</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pricing -->
+      <section id="pricing" class="scroll-mt-16 border-t border-gray-800 bg-gray-900/50" aria-labelledby="pricing-title">
+        <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
+          <div class="kst-reveal flex flex-wrap items-end justify-between gap-6">
+            <div class="max-w-xl">
+              <h2 id="pricing-title" class="text-3xl font-semibold tracking-tight text-balance text-gray-100">Free for one roadmap. $29 when you need more.</h2>
+              <p class="mt-3 text-lg text-gray-400">Only people who edit or approve are seats. Viewers and customers are free.</p>
+            </div>
+            <div role="radiogroup" aria-label="Billing period" class="inline-flex rounded-lg bg-gray-800 p-1 text-sm font-medium">
+              <button type="button" role="radio" aria-checked="true" data-period="monthly" class="rounded-md px-3 py-1.5 text-gray-400 aria-checked:bg-gray-900 aria-checked:text-gray-100 aria-checked:shadow-sm focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:outline-none">Monthly</button>
+              <button type="button" role="radio" aria-checked="false" data-period="yearly" class="rounded-md px-3 py-1.5 text-gray-400 aria-checked:bg-gray-900 aria-checked:text-gray-100 aria-checked:shadow-sm focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:outline-none">Yearly <span class="text-violet-300">2 months free</span></button>
+            </div>
+          </div>
+          <div class="kst-reveal mt-10 grid gap-4 lg:grid-cols-3">
+            <article class="flex flex-col rounded-xl border border-gray-800 bg-gray-900 p-6">
+              <h3 class="font-medium text-gray-100">Free</h3>
+              <p class="mt-1 text-sm text-gray-400">For a side project or a first look.</p>
+              <p class="mt-6 flex items-baseline gap-1"><span class="text-4xl font-semibold tracking-tight text-gray-100 tabular-nums">$0</span><span class="text-sm text-gray-400">forever</span></p>
+              <p class="mt-1 h-4 text-xs text-gray-400"></p>
+              <ul class="mt-5 space-y-2.5 text-sm text-gray-400">
+                <li class="flex gap-2"><svg class="mt-0.5 size-4 shrink-0 text-violet-400" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg>1 roadmap, 1 repo</li>
+                <li class="flex gap-2"><svg class="mt-0.5 size-4 shrink-0 text-violet-400" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg>30 agent runs a month</li>
+                <li class="flex gap-2"><svg class="mt-0.5 size-4 shrink-0 text-violet-400" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg>Public changelog page</li>
+              </ul>
+              <a href="#start" class="mt-8 rounded-lg border border-gray-800 px-4 py-2.5 text-center text-sm font-medium text-gray-100 hover:bg-gray-900/50 focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:outline-none">Start free</a>
+            </article>
+            <article class="relative flex flex-col rounded-xl border-2 border-violet-400 bg-gray-900 p-6 shadow-sm">
+              <p class="absolute -top-3 left-6 rounded-full bg-violet-400 px-2.5 py-0.5 text-xs font-medium text-gray-950">Most teams pick this</p>
+              <h3 class="font-medium text-gray-100">Pro</h3>
+              <p class="mt-1 text-sm text-gray-400">For a product team shipping every week.</p>
+              <p class="mt-6 flex items-baseline gap-1"><span class="js-price text-4xl font-semibold tracking-tight text-gray-100 tabular-nums" data-monthly="29" data-yearly="24">$29</span><span class="text-sm text-gray-400">per seat / month</span></p>
+              <p class="js-billed mt-1 h-4 text-xs text-gray-400"></p>
+              <ul class="mt-5 space-y-2.5 text-sm text-gray-400">
+                <li class="flex gap-2"><svg class="mt-0.5 size-4 shrink-0 text-violet-400" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg>Unlimited roadmaps and repos</li>
+                <li class="flex gap-2"><svg class="mt-0.5 size-4 shrink-0 text-violet-400" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg>Unlimited agent runs</li>
+                <li class="flex gap-2"><svg class="mt-0.5 size-4 shrink-0 text-violet-400" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg>Customer digest emails</li>
+                <li class="flex gap-2"><svg class="mt-0.5 size-4 shrink-0 text-violet-400" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg>Custom domain for your changelog</li>
+              </ul>
+              <a href="#start" class="mt-8 rounded-lg bg-violet-400 px-4 py-2.5 text-center text-sm font-medium text-gray-950 hover:bg-violet-300 focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-950 focus-visible:outline-none">Start 14-day Pro trial</a>
+            </article>
+            <article class="flex flex-col rounded-xl border border-gray-800 bg-gray-900 p-6">
+              <h3 class="font-medium text-gray-100">Team</h3>
+              <p class="mt-1 text-sm text-gray-400">For companies with several products.</p>
+              <p class="mt-6 flex items-baseline gap-1"><span class="js-price text-4xl font-semibold tracking-tight text-gray-100 tabular-nums" data-monthly="99" data-yearly="82">$99</span><span class="text-sm text-gray-400">per seat / month</span></p>
+              <p class="js-billed mt-1 h-4 text-xs text-gray-400"></p>
+              <ul class="mt-5 space-y-2.5 text-sm text-gray-400">
+                <li class="flex gap-2"><svg class="mt-0.5 size-4 shrink-0 text-violet-400" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg>Everything in Pro</li>
+                <li class="flex gap-2"><svg class="mt-0.5 size-4 shrink-0 text-violet-400" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg>SAML SSO and audit log</li>
+                <li class="flex gap-2"><svg class="mt-0.5 size-4 shrink-0 text-violet-400" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg>Approval rules per product</li>
+                <li class="flex gap-2"><svg class="mt-0.5 size-4 shrink-0 text-violet-400" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg>Priority support, 4-hour reply</li>
+              </ul>
+              <a href="#start" class="mt-8 rounded-lg border border-gray-800 px-4 py-2.5 text-center text-sm font-medium text-gray-100 hover:bg-gray-900/50 focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:outline-none">Talk to us about Team</a>
+            </article>
+          </div>
+          <p class="mt-6 text-center text-sm text-gray-400">No card needed for Free or the trial. Cancel any time, keep your changelog.</p>
+
+          <!-- Testimonials next to pricing -->
+          <div class="kst-reveal mt-16 grid gap-4 md:grid-cols-3" aria-label="What customers say">
+            <figure class="rounded-xl border border-gray-800 bg-gray-900 p-6">
+              <blockquote class="text-[15px] leading-relaxed text-gray-300">“Our changelog went from once a quarter to every Friday. I approve the drafts on my phone between meetings.”</blockquote>
+              <figcaption class="mt-5 flex items-center gap-3 text-sm"><span class="flex size-9 items-center justify-center rounded-full bg-amber-500/15 text-xs font-medium text-amber-200" aria-hidden="true">DO</span><span><span class="block font-medium text-gray-100">Dana Okafor</span><span class="text-gray-400">Head of Product, Northwind</span></span></figcaption>
+            </figure>
+            <figure class="rounded-xl border border-gray-800 bg-gray-900 p-6">
+              <blockquote class="text-[15px] leading-relaxed text-gray-300">“Support stopped asking engineering whether a fix had shipped. The roadmap answers it, and it is always right.”</blockquote>
+              <figcaption class="mt-5 flex items-center gap-3 text-sm"><span class="flex size-9 items-center justify-center rounded-full bg-sky-500/15 text-xs font-medium text-sky-200" aria-hidden="true">MR</span><span><span class="block font-medium text-gray-100">Marco Ruiz</span><span class="text-gray-400">Support Lead, Copperline</span></span></figcaption>
+            </figure>
+            <figure class="rounded-xl border border-gray-800 bg-gray-900 p-6">
+              <blockquote class="text-[15px] leading-relaxed text-gray-300">“The digest email brought 212 churned accounts back to look at what changed. Eleven of them came back.”</blockquote>
+              <figcaption class="mt-5 flex items-center gap-3 text-sm"><span class="flex size-9 items-center justify-center rounded-full bg-emerald-500/15 text-xs font-medium text-emerald-200" aria-hidden="true">JL</span><span><span class="block font-medium text-gray-100">Jia Lin</span><span class="text-gray-400">Growth PM, Lumen</span></span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="mx-auto max-w-3xl scroll-mt-16 px-4 py-20 sm:px-6 lg:py-24" aria-labelledby="faq-title">
+        <h2 id="faq-title" class="text-3xl font-semibold tracking-tight text-gray-100">Questions teams ask first</h2>
+        <div class="mt-8 divide-y divide-gray-800 border-y border-gray-800">
+          <details class="group py-4" open>
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-gray-100 [&::-webkit-details-marker]:hidden">Can Kestrel publish something on its own?<svg class="size-4 shrink-0 text-gray-500 transition group-open:rotate-45" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M8 3v10M3 8h10" /></svg></summary>
+            <p class="mt-2 text-sm leading-relaxed text-gray-400">Only if you turn that on. By default every draft waits for a person with approve rights. You can let small fixes auto-publish per label on the Team plan.</p>
+          </details>
+          <details class="group py-4">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-gray-100 [&::-webkit-details-marker]:hidden">What does it read from my repository?<svg class="size-4 shrink-0 text-gray-500 transition group-open:rotate-45" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M8 3v10M3 8h10" /></svg></summary>
+            <p class="mt-2 text-sm leading-relaxed text-gray-400">Pull request titles, descriptions, labels, linked issues and the list of changed files. Kestrel does not clone or store your source code.</p>
+          </details>
+          <details class="group py-4">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-gray-100 [&::-webkit-details-marker]:hidden">How does it know which roadmap item a PR belongs to?<svg class="size-4 shrink-0 text-gray-500 transition group-open:rotate-45" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M8 3v10M3 8h10" /></svg></summary>
+            <p class="mt-2 text-sm leading-relaxed text-gray-400">It uses linked issues first, then labels and wording. Under 80% confidence it asks you instead of guessing, and it learns from each correction.</p>
+          </details>
+          <details class="group py-4">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-gray-100 [&::-webkit-details-marker]:hidden">Can I bring my existing changelog?<svg class="size-4 shrink-0 text-gray-500 transition group-open:rotate-45" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M8 3v10M3 8h10" /></svg></summary>
+            <p class="mt-2 text-sm leading-relaxed text-gray-400">Yes. Import from Markdown files or an RSS feed, and Kestrel keeps your old URLs working.</p>
+          </details>
+          <details class="group py-4">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-gray-100 [&::-webkit-details-marker]:hidden">What happens at the end of the Pro trial?<svg class="size-4 shrink-0 text-gray-500 transition group-open:rotate-45" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M8 3v10M3 8h10" /></svg></summary>
+            <p class="mt-2 text-sm leading-relaxed text-gray-400">You move to Free unless you add a card. Your roadmap, changelog and history stay exactly where they are.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- Final CTA -->
+      <section id="start" class="px-4 pb-20 sm:px-6" aria-labelledby="cta-title">
+        <div class="mx-auto max-w-6xl rounded-2xl border border-gray-800 bg-gray-900 px-6 py-14 text-center sm:px-12">
+          <h2 id="cta-title" class="text-3xl font-semibold tracking-tight text-balance text-white">Let your next merge update the roadmap</h2>
+          <p class="mx-auto mt-3 max-w-xl text-gray-500">Connect a repo in 2 minutes. Your first draft shows up after the next merged PR.</p>
+          <a href="#" class="mt-8 inline-block rounded-lg bg-violet-400 px-5 py-3 text-[15px] font-medium text-gray-950 hover:bg-violet-300 focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 focus-visible:outline-none">Start free, no card</a>
+          <p class="mt-4 text-sm text-gray-400">Free forever for one roadmap. Cancel Pro any time.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-gray-800">
+      <div class="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-10 text-sm sm:px-6 md:flex-row md:justify-between">
+        <div>
+          <p class="flex items-center gap-2 font-semibold text-gray-100"><svg class="size-6" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" class="fill-violet-500" /><path d="M7 19.5 14 8l3.2 5.3L21 9.5l-4.4 10H13.8l1.6-3.6-1.4-2.3-3.3 5.9Z" fill="#fff" /></svg>Kestrel</p>
+          <p class="mt-2 max-w-xs text-gray-400">Roadmaps that write their own changelog.</p>
+        </div>
+        <nav class="grid grid-cols-2 gap-x-12 gap-y-2 sm:grid-cols-3" aria-label="Footer">
+          <a href="#how" class="text-gray-400 hover:text-gray-100">How it works</a>
+          <a href="#pricing" class="text-gray-400 hover:text-gray-100">Pricing</a>
+          <a href="#" class="text-gray-400 hover:text-gray-100">Changelog</a>
+          <a href="#" class="text-gray-400 hover:text-gray-100">Docs</a>
+          <a href="#" class="text-gray-400 hover:text-gray-100">Security</a>
+          <a href="#" class="text-gray-400 hover:text-gray-100">Privacy</a>
+        </nav>
+      </div>
+      <p class="mx-auto max-w-6xl px-4 pb-10 text-xs text-gray-400 sm:px-6">© 2026 Kestrel Labs, Inc.</p>
+    </footer>
+
+    <script>
+      ;(function () {
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        // ?autoplay=1 (showcase and screenshot embeds): skip scroll reveals so every section is visible at once
+        var autoplay = /[?&]autoplay=1/.test(location.search)
+        if (!autoplay) document.documentElement.classList.add('kst-js')
+
+        // Scroll-in reveals
+        var reveals = document.querySelectorAll('.kst-reveal')
+        if (reduce || autoplay || !('IntersectionObserver' in window)) {
+          reveals.forEach(function (n) { n.classList.add('is-in') })
+        } else {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target) } })
+          }, { rootMargin: '0px 0px -10% 0px' })
+          reveals.forEach(function (n) { io.observe(n) })
+        }
+
+        // Cursor-following glow on the bento cards
+        var bento = document.querySelector('.kst-bento')
+        bento.addEventListener('pointermove', function (e) {
+          bento.querySelectorAll('.kst-glow').forEach(function (card) {
+            var r = card.getBoundingClientRect()
+            card.style.setProperty('--x', e.clientX - r.left + 'px')
+            card.style.setProperty('--y', e.clientY - r.top + 'px')
+          })
+        })
+
+        // Scripted agent run
+        var run = document.getElementById('kst-run')
+        var steps = run.querySelectorAll('.kst-step')
+        var draft = run.querySelector('.js-draft'), text = draft.textContent
+        var publish = run.querySelector('.js-publish'), edit = run.querySelector('.js-edit')
+        var approveText = run.querySelector('.js-approve-text'), live = document.getElementById('kst-run-live')
+        var status = run.querySelector('.js-status'), statusText = run.querySelector('.js-status-text')
+        var DOT = {
+          pending: '<span class="size-2 rounded-full bg-gray-600"></span>',
+          running: '<svg class="kst-spin size-4 text-violet-400" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-opacity=".2" stroke-width="2"/><path d="M14 8a6 6 0 0 0-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+          done: '<svg class="size-5 text-violet-400" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="m6.5 10.2 2.4 2.4 4.6-5" fill="none" stroke="#0e0e0f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        }
+        var timers = [], published = false
+        function later(fn, ms) { timers.push(setTimeout(fn, ms)) }
+        function set(i, state) { steps[i].dataset.state = state; steps[i].querySelector('.js-dot').innerHTML = DOT[state] }
+        function setStatus(label, tone) {
+          statusText.textContent = label
+          status.className = 'js-status inline-flex shrink-0 items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-medium ' + (tone === 'done' ? 'bg-emerald-500/10 text-emerald-300' : tone === 'wait' ? 'bg-amber-500/10 text-amber-300' : 'bg-violet-400/10 text-violet-300')
+          status.firstElementChild.className = 'size-1.5 rounded-full ' + (tone === 'done' ? 'bg-emerald-400' : tone === 'wait' ? 'bg-amber-400' : 'bg-violet-400')
+        }
+        function awaiting() {
+          setStatus('Needs approval', 'wait')
+          publish.disabled = false
+          approveText.textContent = 'Waiting for your approval. Nothing publishes without you.'
+          live.textContent = 'Draft ready for approval'
+        }
+        function finish() { for (var i = 0; i < steps.length; i++) set(i, 'done'); draft.textContent = text; draft.classList.remove('kst-caret'); awaiting() }
+        function start() {
+          timers.forEach(clearTimeout); timers = []; published = false
+          draft.contentEditable = 'false'
+          publish.textContent = 'Approve and publish'
+          if (reduce) return finish()
+          for (var i = 0; i < steps.length; i++) set(i, 'pending')
+          publish.disabled = true
+          setStatus('Running', 'run')
+          approveText.textContent = 'Kestrel is working. Nothing publishes without you.'
+          draft.textContent = ''
+          var t = 400
+          ;[0, 1, 2].forEach(function (i) {
+            later(function () { set(i, 'running') }, t)
+            later(function () { set(i, 'done') }, t + 1000)
+            t += 1200
+          })
+          later(function () { set(3, 'running'); draft.classList.add('kst-caret') }, t)
+          for (var c = 1; c <= text.length; c++) {
+            ;(function (c) { later(function () { draft.textContent = text.slice(0, c) }, t + 300 + c * 22) })(c)
+          }
+          t += 300 + text.length * 22 + 300
+          later(function () { set(3, 'done'); draft.classList.remove('kst-caret'); awaiting() }, t)
+          later(function () { if (!published) start() }, t + 7000)
+        }
+        publish.addEventListener('click', function () {
+          if (published) return start()
+          timers.forEach(clearTimeout); timers = []; published = true
+          draft.contentEditable = 'false'
+          setStatus('Published', 'done')
+          approveText.textContent = 'Published to northwind.app/changelog and sent to 41 customers.'
+          live.textContent = 'Published to the changelog'
+          publish.textContent = 'Run it again'
+        })
+        edit.addEventListener('click', function () {
+          timers.forEach(clearTimeout); timers = []
+          finish()
+          draft.contentEditable = 'true'
+          draft.focus()
+          approveText.textContent = 'Editing the draft. Approve when it reads right.'
+        })
+        var seen = false
+        new IntersectionObserver(function (entries) { if (entries[0].isIntersecting && !seen) { seen = true; start() } }).observe(run)
+
+        // Product tabs
+        var tabs = document.querySelectorAll('#kst-tabs [role=tab]')
+        tabs.forEach(function (tab, i) {
+          tab.addEventListener('click', function () { select(i) })
+          tab.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { var n = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length; select(n); tabs[n].focus() }
+          })
+        })
+        function select(i) {
+          tabs.forEach(function (t, j) {
+            t.setAttribute('aria-selected', j === i ? 'true' : 'false')
+            t.tabIndex = j === i ? 0 : -1
+            document.getElementById(t.getAttribute('aria-controls')).hidden = j !== i
+          })
+        }
+
+        // Billing period
+        var periods = document.querySelectorAll('[data-period]')
+        periods.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var yearly = btn.dataset.period === 'yearly'
+            periods.forEach(function (b) { b.setAttribute('aria-checked', b === btn ? 'true' : 'false') })
+            document.querySelectorAll('.js-price').forEach(function (p) {
+              p.textContent = '$' + (yearly ? p.dataset.yearly : p.dataset.monthly)
+              p.parentNode.nextElementSibling.textContent = yearly ? '$' + p.dataset.yearly * 12 + ' billed once a year' : ''
+            })
+          })
+        })
+      })()
+    </script>
+  </body>
+</html>
