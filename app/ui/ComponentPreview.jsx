@@ -3,6 +3,7 @@
 import { Check, Copy, Hash, Monitor, Pencil, RotateCcw, Smartphone, Tablet } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 
+import { trackCopy } from '../../src/lib/track'
 import CodeBlock from './CodeBlock'
 
 const previewWidths = [
@@ -148,6 +149,7 @@ export default function ComponentPreview({
   async function copyCode() {
     try {
       await navigator.clipboard.writeText(formattedCode)
+      trackCopy(selectedCodeFormat)
       setHasCopiedCode(true)
       window.setTimeout(() => setHasCopiedCode(false), 1600)
     } catch {

@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useState } from 'react'
 
 import { formatPrice, pricing } from '../../src/lib/pricing'
+import { trackCheckoutClick } from '../../src/lib/track'
 
 // 20px icons on a 20 grid, 1.5 stroke, drawn in the brand violet.
 const icons = {
@@ -70,10 +71,10 @@ function Features({ items }) {
 }
 
 // Links to checkout when a URL is set; until then, to the library (Pro is free in preview).
-function Cta({ url, children, solid }) {
+function Cta({ url, plan, children, solid }) {
   const className = `pr-cta ${solid ? 'pr-cta--solid' : ''}`
   return url ? (
-    <a href={url} className={className}>
+    <a href={url} className={className} onClick={() => trackCheckoutClick(plan)}>
       {children}
     </a>
   ) : (
@@ -137,7 +138,7 @@ export default function PricingCards({ counts }) {
               <p className="pr-note">Launch price, kept on every renewal. Cancel any time.</p>
               <hr className="pr-rule" />
               <Features items={[...proFeatures, ['calendarRefresh', 'New releases while subscribed']]} />
-              <Cta url={pricing.checkoutUrl.yearly}>Choose yearly for {yearly}</Cta>
+              <Cta url={pricing.checkoutUrl.yearly} plan="yearly">Choose yearly for {yearly}</Cta>
             </>
           ) : (
             <>
@@ -162,7 +163,7 @@ export default function PricingCards({ counts }) {
           <p className="pr-note">One payment. Every future Pro piece included.</p>
           <hr className="pr-rule" />
           <Features items={[...proFeatures, ['infinity', 'All future Pro releases']]} />
-          <Cta url={pricing.checkoutUrl.lifetime} solid>
+          <Cta url={pricing.checkoutUrl.lifetime} plan="lifetime" solid>
             Get lifetime · {lifetime} once
           </Cta>
         </article>

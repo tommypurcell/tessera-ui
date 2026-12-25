@@ -3,6 +3,8 @@
 import { Check, ChevronDown, Copy, FileCode2 } from 'lucide-react'
 import { useState } from 'react'
 
+import { trackCopy } from '../../src/lib/track'
+
 const collapsedLineCount = 18
 
 const keywords = new Set([
@@ -80,6 +82,7 @@ export default function CodeBlock({ code, language, filename, panelId, labelledB
   async function copyCode() {
     try {
       await navigator.clipboard.writeText(code)
+      trackCopy(language)
       setHasCopied(true)
       window.setTimeout(() => setHasCopied(false), 1600)
     } catch {

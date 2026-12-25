@@ -6,6 +6,7 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../src/constants/seo'
 import { siteUrl } from '../src/lib/site'
 import SiteFooter from './ui/SiteFooter'
 import SiteHeader from './ui/SiteHeader'
+import TrackClicks from './ui/TrackClicks'
 
 // Inter for text, Geist for headings (same pairing as Arc UI).
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' })
@@ -47,6 +48,7 @@ export default function RootLayout({ children }) {
         <div className="flex flex-1 flex-col [&>*]:w-full">{children}</div>
         <SiteFooter />
         <Analytics />
+        <TrackClicks />
       </body>
     </html>
   )

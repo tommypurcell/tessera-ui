@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { Check, Copy, FileText, Github, Menu, MoreVertical, Search, X } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
+import { trackCopy } from '../../src/lib/track'
 import ThemeToggle from './ThemeToggle'
 import Keycap from './Keycap'
 
@@ -132,6 +133,7 @@ export default function SiteHeader() {
         throw new Error('Could not load SKILL.md')
       }
       await navigator.clipboard.writeText(await response.text())
+      trackCopy('skill', 'none')
       setSkillCopied(true)
       window.setTimeout(() => setSkillCopied(false), 1600)
     } catch {

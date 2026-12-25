@@ -3,6 +3,8 @@
 import { Check, Copy } from 'lucide-react'
 import { useState } from 'react'
 
+import { trackCopy } from '../../src/lib/track'
+
 // Copies the page's Markdown version, ready to paste into a coding agent.
 export default function CopyPageButton({ markdownHref }) {
   const [hasCopied, setHasCopied] = useState(false)
@@ -11,6 +13,7 @@ export default function CopyPageButton({ markdownHref }) {
     try {
       const response = await fetch(markdownHref)
       await navigator.clipboard.writeText(await response.text())
+      trackCopy('markdown')
       setHasCopied(true)
       window.setTimeout(() => setHasCopied(false), 1600)
     } catch {
