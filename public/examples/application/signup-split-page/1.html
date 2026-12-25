@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en" class="font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+    <style>
+      @keyframes auth-drift { 0% { transform: translate3d(0, 0, 0) scale(1); } 100% { transform: translate3d(4%, -6%, 0) scale(1.08); } }
+      .auth-drift { animation: auth-drift 14s ease-in-out infinite alternate; }
+      .auth-drift-slow { animation: auth-drift 22s ease-in-out -6s infinite alternate-reverse; }
+      @media (prefers-reduced-motion: reduce) { .auth-drift, .auth-drift-slow { animation: none; } }
+    </style>
+  </head>
+  <body class="bg-white">
+    <div id="signup-split" class="grid min-h-[max(720px,100vh)] grid-rows-[auto_1fr] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:grid-rows-1">
+      <div class="flex flex-col px-6 py-6 sm:px-12 lg:py-8">
+        <header class="flex items-center justify-between gap-4">
+          <span class="flex items-center gap-2">
+            <span class="flex size-8 items-center justify-center rounded-lg bg-violet-600 text-white">
+              <svg class="size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 17 12 5l9 12h-5.5L12 12l-3.5 5H3Z" /></svg>
+            </span>
+            <span class="text-sm font-semibold text-gray-900">Kestrel</span>
+          </span>
+          <p class="text-sm text-gray-500">Have an account? <button type="button" class="rounded font-medium text-violet-600 hover:text-violet-700 focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:outline-none">Sign in</button></p>
+        </header>
+
+        <main class="mx-auto flex w-full max-w-sm flex-1 flex-col justify-start py-10 lg:justify-center">
+          <div class="flex items-center gap-3" aria-label="Progress">
+            <div class="flex gap-1" aria-hidden="true"><span class="h-1 w-8 rounded-full bg-violet-600"></span><span class="js-bar2 h-1 w-8 rounded-full bg-gray-200 transition-colors duration-300"></span></div>
+            <p class="js-stepno text-xs font-medium text-gray-500 tabular-nums">Step 1 of 2</p>
+          </div>
+          <h1 class="js-title mt-4 text-2xl font-semibold tracking-tight text-gray-900">Create your account</h1>
+          <p class="js-sub mt-1.5 text-sm text-gray-500">Free for 14 days. No credit card required.</p>
+
+          <div class="js-steps mt-7 overflow-hidden transition-[height] duration-300 ease-out">
+            <form class="js-step1 transition duration-200 ease-out" novalidate>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" data-provider="Google" class="js-social inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white text-sm font-medium text-gray-900 hover:bg-gray-50 focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:outline-none" aria-label="Sign up with Google">
+                  <svg class="size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.85 3.19-1.79 4.13-1.15 1.15-2.93 2.4-6.05 2.4-4.83 0-8.6-3.89-8.6-8.72s3.77-8.72 8.6-8.72c2.6 0 4.51 1.03 5.91 2.35l2.31-2.31C18.75 1.44 16.13 0 12.48 0 5.87 0 .31 5.39.31 12s5.56 12 12.17 12c3.57 0 6.27-1.17 8.37-3.36 2.16-2.16 2.84-5.21 2.84-7.67 0-.76-.05-1.47-.17-2.05H12.48Z" /></svg><span class="hidden sm:inline">Google</span>
+                </button>
+                <button type="button" data-provider="Apple" class="js-social inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white text-sm font-medium text-gray-900 hover:bg-gray-50 focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:outline-none" aria-label="Sign up with Apple">
+                  <svg class="size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.15 6.9c-.95 0-2.42-1.08-3.96-1.04-2.04.03-3.91 1.18-4.96 3.01-2.12 3.68-.55 9.1 1.52 12.09 1.01 1.45 2.2 3.09 3.79 3.04 1.52-.07 2.09-.99 3.93-.99 1.83 0 2.35.99 3.96.95 1.64-.03 2.68-1.48 3.68-2.95 1.16-1.69 1.64-3.33 1.66-3.42-.04-.01-3.18-1.22-3.22-4.86-.03-3.04 2.48-4.49 2.6-4.56-1.43-2.09-3.62-2.32-4.39-2.38-2-.16-3.68 1.09-4.61 1.09Zm3.38-3.07c.84-1.01 1.4-2.43 1.25-3.83-1.21.05-2.66.8-3.53 1.82-.78.9-1.46 2.34-1.27 3.71 1.34.1 2.71-.69 3.55-1.7Z" /></svg><span class="hidden sm:inline">Apple</span>
+                </button>
+                <button type="button" data-provider="GitHub" class="js-social inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white text-sm font-medium text-gray-900 hover:bg-gray-50 focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:outline-none" aria-label="Sign up with GitHub">
+                  <svg class="size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .3Z" /></svg><span class="hidden sm:inline">GitHub</span>
+                </button>
+              </div>
+              <div class="my-5 flex items-center gap-3 text-xs text-gray-500" role="separator"><span class="h-px flex-1 bg-gray-200"></span>or with email<span class="h-px flex-1 bg-gray-200"></span></div>
+
+              <label for="su-name" class="block text-sm font-medium text-gray-900">Full name</label>
+              <input id="su-name" type="text" autocomplete="name" value="Maya Lindqvist" class="js-name mt-1.5 block h-10 w-full rounded-lg border border-gray-300 bg-white px-3 text-sm text-gray-900 placeholder:text-gray-400 focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 focus:outline-none" />
+              <label for="su-email" class="mt-4 block text-sm font-medium text-gray-900">Work email</label>
+              <input id="su-email" type="email" autocomplete="email" value="maya@alderhealth.com" class="js-email mt-1.5 block h-10 w-full rounded-lg border border-gray-300 bg-white px-3 text-sm text-gray-900 placeholder:text-gray-400 focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 focus:outline-none" />
+              <label for="su-pw" class="mt-4 block text-sm font-medium text-gray-900">Password</label>
+              <div class="relative mt-1.5">
+                <input id="su-pw" type="password" autocomplete="new-password" placeholder="At least 12 characters" aria-describedby="su-pw-rules" class="js-pw block h-10 w-full rounded-lg border border-gray-300 bg-white pr-16 pl-3 text-sm text-gray-900 placeholder:text-gray-400 focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 focus:outline-none" />
+                <button type="button" class="js-reveal absolute inset-y-1 right-1 rounded-md px-2.5 text-xs font-medium text-gray-500 hover:bg-gray-100 hover:text-gray-900 focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:outline-none" aria-pressed="false" aria-label="Show password">Show</button>
+              </div>
+              <div class="mt-2.5 flex items-center gap-3">
+                <div class="grid flex-1 grid-cols-4 gap-1" aria-hidden="true">
+                  <span class="js-seg h-1 rounded-full bg-gray-200 transition-colors duration-300"></span><span class="js-seg h-1 rounded-full bg-gray-200 transition-colors duration-300"></span><span class="js-seg h-1 rounded-full bg-gray-200 transition-colors duration-300"></span><span class="js-seg h-1 rounded-full bg-gray-200 transition-colors duration-300"></span>
+                </div>
+                <p class="js-strength w-12 text-right text-xs font-medium text-gray-500" aria-live="polite">&nbsp;</p>
+              </div>
+              <ul id="su-pw-rules" class="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs text-gray-500">
+                <li class="js-rule flex items-center gap-1.5" data-rule="len"><span class="js-dot flex size-3.5 items-center justify-center rounded-full border border-gray-300 transition-colors"></span>12+ characters</li>
+                <li class="js-rule flex items-center gap-1.5" data-rule="upper"><span class="js-dot flex size-3.5 items-center justify-center rounded-full border border-gray-300 transition-colors"></span>One uppercase letter</li>
+                <li class="js-rule flex items-center gap-1.5" data-rule="num"><span class="js-dot flex size-3.5 items-center justify-center rounded-full border border-gray-300 transition-colors"></span>One number</li>
+                <li class="js-rule flex items-center gap-1.5" data-rule="sym"><span class="js-dot flex size-3.5 items-center justify-center rounded-full border border-gray-300 transition-colors"></span>One symbol</li>
+              </ul>
+              <button type="submit" class="js-create mt-6 inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-violet-600 text-sm font-medium text-white shadow-sm hover:bg-violet-700 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:outline-none" disabled>
+                <svg class="js-spin size-4 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true" hidden><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-opacity=".3" stroke-width="3" /><path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="3" stroke-linecap="round" /></svg>
+                <span class="js-create-label">Create account</span>
+              </button>
+            </form>
+
+            <form class="js-step2 transition duration-200 ease-out" novalidate hidden>
+              <label for="su-ws" class="block text-sm font-medium text-gray-900">Workspace name</label>
+              <input id="su-ws" type="text" placeholder="Acme Robotics" class="js-ws mt-1.5 block h-10 w-full rounded-lg border border-gray-300 bg-white px-3 text-sm text-gray-900 placeholder:text-gray-400 focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 focus:outline-none" />
+              <p class="mt-1.5 truncate text-xs text-gray-500">Your URL: <span class="font-mono text-gray-700">kestrel.app/<span class="js-slug">your-team</span></span></p>
+              <p class="mt-5 text-sm font-medium text-gray-900" id="su-size-label">Team size</p>
+              <div class="mt-1.5 grid grid-cols-4 gap-1 rounded-lg bg-gray-100 p-1" role="radiogroup" aria-labelledby="su-size-label">
+                <button type="button" role="radio" aria-checked="false" class="js-size h-8 rounded-md text-xs font-medium text-gray-600 tabular-nums aria-checked:bg-white aria-checked:text-gray-900 aria-checked:shadow-sm focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:outline-none">1–10</button>
+                <button type="button" role="radio" aria-checked="true" class="js-size h-8 rounded-md text-xs font-medium text-gray-600 tabular-nums aria-checked:bg-white aria-checked:text-gray-900 aria-checked:shadow-sm focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:outline-none">11–50</button>
+                <button type="button" role="radio" aria-checked="false" class="js-size h-8 rounded-md text-xs font-medium text-gray-600 tabular-nums aria-checked:bg-white aria-checked:text-gray-900 aria-checked:shadow-sm focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:outline-none">51–200</button>
+                <button type="button" role="radio" aria-checked="false" class="js-size h-8 rounded-md text-xs font-medium text-gray-600 tabular-nums aria-checked:bg-white aria-checked:text-gray-900 aria-checked:shadow-sm focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:outline-none">200+</button>
+              </div>
+              <button type="submit" class="js-finish mt-6 inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-violet-600 text-sm font-medium text-white shadow-sm hover:bg-violet-700 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:outline-none" disabled>Open my workspace</button>
+              <button type="button" class="js-back mt-3 w-full rounded-lg py-1.5 text-sm text-gray-500 hover:text-gray-900 focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:outline-none">Back to account details</button>
+            </form>
+          </div>
+          <p class="js-status sr-only" role="status" aria-live="polite"></p>
+        </main>
+
+        <footer class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs text-gray-500">
+          <p>By creating an account you agree to the <button type="button" class="underline decoration-gray-300 underline-offset-2 hover:text-gray-900">Terms</button> and <button type="button" class="underline decoration-gray-300 underline-offset-2 hover:text-gray-900">Privacy Policy</button>.</p>
+          <p class="tabular-nums">&copy; 2026 Kestrel Labs</p>
+        </footer>
+      </div>
+
+      <aside class="relative order-first h-40 overflow-hidden bg-violet-50 lg:order-last lg:h-auto" aria-label="What you get with Kestrel">
+        <div class="auth-drift absolute -top-24 -left-16 size-[28rem] rounded-full bg-violet-300 opacity-80 blur-3xl"></div>
+        <div class="auth-drift-slow absolute top-1/4 -right-24 size-[26rem] rounded-full bg-fuchsia-200 opacity-80 blur-3xl"></div>
+        <div class="auth-drift absolute -bottom-32 left-1/4 size-[30rem] rounded-full bg-indigo-300 opacity-70 blur-3xl"></div>
+        <div class="auth-drift-slow absolute top-1/2 left-0 size-64 rounded-full bg-amber-100 opacity-70 blur-3xl"></div>
+        <svg class="absolute inset-0 size-full text-white/70" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+          <circle cx="170" cy="200" r="140" stroke="currentColor" stroke-width="1" />
+          <circle cx="170" cy="200" r="210" stroke="currentColor" stroke-width="1" stroke-opacity=".55" />
+          <rect x="360" y="90" width="170" height="170" rx="36" transform="rotate(14 445 175)" stroke="currentColor" stroke-width="1" stroke-opacity=".8" />
+          <path d="M-20 520 C 160 430, 340 600, 620 470" stroke="currentColor" stroke-width="1" stroke-opacity=".7" />
+          <g fill="currentColor"><circle cx="170" cy="60" r="3" /><circle cx="380" cy="200" r="3" /><circle cx="520" cy="320" r="2.5" /></g>
+        </svg>
+        <div class="absolute inset-x-0 bottom-0 p-5 sm:p-8 lg:p-12">
+          <p class="text-lg leading-snug font-semibold tracking-tight text-gray-900 lg:hidden">Your team’s plans, docs and decisions, in one place.</p>
+          <div class="hidden max-w-md rounded-2xl border border-white/60 bg-white/85 p-6 shadow-sm lg:block">
+            <p class="text-xs font-medium text-violet-700">Included in your 14-day trial</p>
+            <p class="mt-1.5 text-xl leading-snug font-semibold tracking-tight text-gray-900">Everything your product team needs to ship on time.</p>
+            <ul class="mt-5 flex flex-col gap-3.5 text-sm text-gray-700">
+              <li class="flex gap-3"><span class="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-md bg-violet-100 text-violet-700"><svg class="size-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M3 4.5A1.5 1.5 0 0 1 4.5 3h11A1.5 1.5 0 0 1 17 4.5v2A1.5 1.5 0 0 1 15.5 8h-11A1.5 1.5 0 0 1 3 6.5v-2ZM3 12a1.5 1.5 0 0 1 1.5-1.5h6A1.5 1.5 0 0 1 12 12v3.5a1.5 1.5 0 0 1-1.5 1.5h-6A1.5 1.5 0 0 1 3 15.5V12Z" /></svg></span><span><span class="font-medium text-gray-900">Unlimited roadmaps and docs</span> for up to 10 editors, with guests free.</span></li>
+              <li class="flex gap-3"><span class="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-md bg-violet-100 text-violet-700"><svg class="size-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M15.3 5.3a.75.75 0 0 1 0 1.06L13.66 8H17a.75.75 0 0 1 0 1.5h-3.34l1.64 1.64a.75.75 0 1 1-1.06 1.06l-2.92-2.92a.75.75 0 0 1 0-1.06l2.92-2.92a.75.75 0 0 1 1.06 0ZM4.7 8.7a.75.75 0 0 1 1.06 0l2.92 2.92a.75.75 0 0 1 0 1.06L5.76 15.6a.75.75 0 1 1-1.06-1.06l1.64-1.64H3a.75.75 0 0 1 0-1.5h3.34L4.7 9.76a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" /></svg></span><span><span class="font-medium text-gray-900">Two-way sync</span> with GitHub, Linear and Slack from day one.</span></li>
+              <li class="flex gap-3"><span class="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-md bg-violet-100 text-violet-700"><svg class="size-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 1.94a.75.75 0 0 1 .5.19C12.1 3.56 14.1 4.4 16.25 4.5a.75.75 0 0 1 .72.66c.03.27.03.55.03.84 0 5.08-3.13 9.42-7.67 11.17a.75.75 0 0 1-.54 0C4.25 15.42 1 11.08 1 6c0-.29 0-.57.03-.84a.75.75 0 0 1 .72-.66C3.9 4.4 5.9 3.56 7.5 2.13a.75.75 0 0 1 .5-.19h2Z" clip-rule="evenodd" /></svg></span><span><span class="font-medium text-gray-900">SSO and SOC 2 Type II</span> on every plan, not just Enterprise.</span></li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <script>
+      ;(function () {
+        var root = document.getElementById('signup-split')
+        var $ = function (s) { return root.querySelector(s) }
+        var steps = $('.js-steps'), s1 = $('.js-step1'), s2 = $('.js-step2')
+        var name = $('.js-name'), email = $('.js-email'), pw = $('.js-pw'), create = $('.js-create')
+        var segs = root.querySelectorAll('.js-seg')
+        var LEVELS = [['', 'text-gray-500'], ['Weak', 'text-red-600'], ['Fair', 'text-amber-600'], ['Good', 'text-violet-600'], ['Strong', 'text-green-600']]
+        var BARS = ['bg-gray-200', 'bg-red-500', 'bg-amber-500', 'bg-violet-600', 'bg-green-600']
+        var CHECK = '<svg class="size-2.5" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+        var TESTS = { len: /.{12,}/, upper: /[A-Z]/, num: /\d/, sym: /[^A-Za-z0-9]/ }
+
+        function check() {
+          var v = pw.value, met = 0
+          root.querySelectorAll('.js-rule').forEach(function (li) {
+            var ok = TESTS[li.dataset.rule].test(v), dot = li.querySelector('.js-dot')
+            if (ok) met++
+            li.classList.toggle('text-gray-900', ok)
+            dot.classList.toggle('border-gray-300', !ok)
+            dot.classList.toggle('border-green-600', ok)
+            dot.classList.toggle('bg-green-600', ok)
+            dot.classList.toggle('text-white', ok)
+            dot.innerHTML = ok ? CHECK : ''
+          })
+          var level = v ? Math.max(1, met) : 0
+          segs.forEach(function (s, i) {
+            BARS.forEach(function (c) { s.classList.remove(c) })
+            s.classList.add(i < level ? BARS[level] : BARS[0])
+          })
+          var label = $('.js-strength')
+          LEVELS.forEach(function (l) { label.classList.remove(l[1]) })
+          label.classList.add(LEVELS[level][1])
+          label.innerHTML = LEVELS[level][0] || '&nbsp;'
+          create.disabled = !(met === 4 && name.value.trim() && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim()))
+        }
+        ;[name, email, pw].forEach(function (el) { el.addEventListener('input', check) })
+
+        function morph(from, to, dir) {
+          steps.style.height = steps.offsetHeight + 'px'
+          from.classList.add('opacity-0', dir > 0 ? '-translate-x-4' : 'translate-x-4')
+          setTimeout(function () {
+            from.hidden = true
+            from.classList.remove('opacity-0', '-translate-x-4', 'translate-x-4')
+            to.classList.add('opacity-0', dir > 0 ? 'translate-x-4' : '-translate-x-4')
+            to.hidden = false
+            steps.style.height = to.offsetHeight + 'px'
+            requestAnimationFrame(function () { requestAnimationFrame(function () { to.classList.remove('opacity-0', 'translate-x-4', '-translate-x-4') }) })
+            setTimeout(function () { steps.style.height = '' }, 320)
+          }, 160)
+        }
+
+        function setStep(n) {
+          $('.js-stepno').textContent = 'Step ' + n + ' of 2'
+          $('.js-bar2').classList.toggle('bg-violet-600', n === 2)
+          $('.js-bar2').classList.toggle('bg-gray-200', n !== 2)
+          $('.js-title').textContent = n === 2 ? 'Name your workspace' : 'Create your account'
+          $('.js-sub').textContent = n === 2 ? 'Account created for ' + email.value.trim() + '.' : 'Free for 14 days. No credit card required.'
+        }
+
+        s1.addEventListener('submit', function (e) {
+          e.preventDefault()
+          if (create.disabled) return
+          create.disabled = true
+          $('.js-spin').removeAttribute('hidden')
+          $('.js-create-label').textContent = 'Creating account…'
+          setTimeout(function () {
+            $('.js-spin').setAttribute('hidden', '')
+            $('.js-create-label').textContent = 'Create account'
+            create.disabled = false
+            setStep(2)
+            $('.js-status').textContent = 'Account created. Step 2 of 2.'
+            morph(s1, s2, 1)
+            setTimeout(function () { $('.js-ws').focus() }, 200)
+          }, 900)
+        })
+
+        $('.js-back').addEventListener('click', function () { setStep(1); morph(s2, s1, -1) })
+
+        $('.js-ws').addEventListener('input', function () {
+          var slug = this.value.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+          $('.js-slug').textContent = slug || 'your-team'
+          $('.js-finish').disabled = !slug
+        })
+
+        root.querySelectorAll('.js-size').forEach(function (b, i, all) {
+          b.addEventListener('click', function () { all.forEach(function (o) { o.setAttribute('aria-checked', String(o === b)) }) })
+        })
+
+        s2.addEventListener('submit', function (e) {
+          e.preventDefault()
+          $('.js-finish').textContent = 'Opening kestrel.app/' + $('.js-slug').textContent + '…'
+          $('.js-status').textContent = 'Workspace created'
+        })
+
+        $('.js-reveal').addEventListener('click', function () {
+          var show = pw.type === 'password'
+          pw.type = show ? 'text' : 'password'
+          this.textContent = show ? 'Hide' : 'Show'
+          this.setAttribute('aria-pressed', String(show))
+          this.setAttribute('aria-label', show ? 'Hide password' : 'Show password')
+        })
+
+        root.querySelectorAll('.js-social').forEach(function (btn) {
+          btn.addEventListener('click', function () { $('.js-status').textContent = 'Redirecting to ' + btn.dataset.provider })
+        })
+        check()
+      })()
+    </script>
+  </body>
+</html>

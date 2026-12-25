@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en" class="dark bg-gray-950 font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="bg-gray-950">
+    <div id="cal-app" class="relative flex bg-gray-900 text-gray-100 lg:h-[max(720px,100vh)]">
+      <aside class="hidden w-64 shrink-0 flex-col border-r border-gray-800 bg-gray-950 lg:flex">
+        <div class="flex h-14 items-center gap-2 border-b border-gray-800 px-4">
+          <span class="flex size-7 items-center justify-center rounded-lg bg-violet-600 text-white"><svg class="size-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 17 12 5l9 12h-5.5L12 12l-3.5 5H3Z" /></svg></span>
+          <span class="text-sm font-medium text-gray-100">Kestrel</span>
+          <span class="ml-auto rounded-md border border-gray-800 bg-gray-900 px-1.5 py-0.5 font-mono text-[11px] text-gray-400">⌘K</span>
+        </div>
+
+        <div class="px-4 pt-4">
+          <div class="flex items-center justify-between">
+            <p class="js-mini-title text-sm font-medium text-gray-100">November 2026</p>
+            <div class="flex">
+              <button type="button" class="js-prev rounded-md p-1 text-gray-400 hover:bg-gray-800 hover:text-gray-100 focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:outline-none" aria-label="Previous"><svg class="size-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M11.78 5.22a.75.75 0 0 1 0 1.06L8.06 10l3.72 3.72a.75.75 0 1 1-1.06 1.06l-4.25-4.25a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 0Z" clip-rule="evenodd" /></svg></button>
+              <button type="button" class="js-next rounded-md p-1 text-gray-400 hover:bg-gray-800 hover:text-gray-100 focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:outline-none" aria-label="Next"><svg class="size-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8.22 5.22a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06L11.94 10 8.22 6.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" /></svg></button>
+            </div>
+          </div>
+          <div class="mt-2 grid grid-cols-7 text-center text-[11px] text-gray-400"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+          <div class="js-mini mt-1 grid grid-cols-7 gap-y-0.5 text-center text-xs tabular-nums"></div>
+        </div>
+
+        <div class="mt-6 px-4">
+          <p class="text-xs font-medium text-gray-400">My calendars</p>
+          <ul class="js-cals mt-2 flex flex-col gap-0.5"></ul>
+        </div>
+
+        <div class="mt-auto flex items-center gap-2.5 border-t border-gray-800 px-4 py-3">
+          <span class="flex size-7 items-center justify-center rounded-full bg-violet-500/20 text-xs font-medium text-violet-300">ML</span>
+          <div class="min-w-0"><p class="truncate text-sm font-medium text-gray-100">Maya Lindqvist</p><p class="truncate text-xs text-gray-400">maya@alderhealth.com</p></div>
+        </div>
+      </aside>
+
+      <main class="flex min-w-0 flex-1 flex-col">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-gray-800 px-4 py-3 sm:px-5 lg:h-14 lg:py-0">
+          <div class="min-w-0 basis-full sm:flex-1 sm:basis-auto">
+            <h1 class="js-title truncate text-base font-medium text-gray-100 tabular-nums">November 2026</h1>
+          </div>
+          <button type="button" class="js-today h-8 rounded-lg border border-gray-800 bg-gray-900 px-3 text-xs font-medium text-gray-300 hover:bg-gray-800/60 focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:outline-none">Today</button>
+          <div class="flex rounded-lg border border-gray-800 bg-gray-900">
+            <button type="button" class="js-prev rounded-l-lg px-2 text-gray-400 hover:bg-gray-800/60 hover:text-gray-100 focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:outline-none" aria-label="Previous"><svg class="size-4 h-8" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M11.78 5.22a.75.75 0 0 1 0 1.06L8.06 10l3.72 3.72a.75.75 0 1 1-1.06 1.06l-4.25-4.25a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 0Z" clip-rule="evenodd" /></svg></button>
+            <button type="button" class="js-next rounded-r-lg border-l border-gray-800 px-2 text-gray-400 hover:bg-gray-800/60 hover:text-gray-100 focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:outline-none" aria-label="Next"><svg class="size-4 h-8" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8.22 5.22a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06L11.94 10 8.22 6.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" /></svg></button>
+          </div>
+          <div class="flex rounded-lg bg-gray-800 p-0.5" role="radiogroup" aria-label="Calendar view">
+            <button type="button" role="radio" aria-checked="false" data-view="week" class="h-7 rounded-md px-3 text-xs font-medium text-gray-400 aria-checked:bg-gray-900 aria-checked:text-gray-100 aria-checked:shadow-sm focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:outline-none">Week</button>
+            <button type="button" role="radio" aria-checked="true" data-view="month" class="h-7 rounded-md px-3 text-xs font-medium text-gray-400 aria-checked:bg-gray-900 aria-checked:text-gray-100 aria-checked:shadow-sm focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:outline-none">Month</button>
+          </div>
+          <button type="button" aria-label="New event" class="js-new ml-auto inline-flex h-8 items-center gap-1.5 rounded-lg bg-violet-600 px-3 text-xs font-medium text-white shadow-sm hover:bg-violet-500 focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 focus-visible:outline-none"><svg class="size-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10.75 4.75a.75.75 0 0 0-1.5 0v4.5h-4.5a.75.75 0 0 0 0 1.5h4.5v4.5a.75.75 0 0 0 1.5 0v-4.5h4.5a.75.75 0 0 0 0-1.5h-4.5v-4.5Z" /></svg><span class="hidden sm:inline">New event</span></button>
+        </div>
+
+        <section class="js-month flex min-h-0 flex-1 flex-col" aria-label="Month view">
+          <div class="grid grid-cols-7 border-b border-gray-800 text-[11px] font-medium text-gray-400"><span class="px-2 py-1.5">Sun</span><span class="px-2 py-1.5">Mon</span><span class="px-2 py-1.5">Tue</span><span class="px-2 py-1.5">Wed</span><span class="px-2 py-1.5">Thu</span><span class="px-2 py-1.5">Fri</span><span class="px-2 py-1.5">Sat</span></div>
+          <div class="js-grid flex min-h-0 flex-1 flex-col"></div>
+          <div class="js-agenda border-t border-gray-800 px-4 py-4 md:hidden"></div>
+        </section>
+
+        <section class="js-week flex min-h-0 flex-1 flex-col overflow-x-auto" aria-label="Week view" hidden>
+          <div class="flex min-h-0 min-w-[720px] flex-1 flex-col">
+            <div class="js-week-head grid grid-cols-[56px_repeat(7,minmax(0,1fr))] border-b border-gray-800"></div>
+            <div class="js-week-allday relative grid grid-cols-[56px_repeat(7,minmax(0,1fr))] border-b border-gray-800"></div>
+            <div class="js-week-body lg:min-h-0 lg:flex-1 lg:overflow-y-auto"></div>
+          </div>
+        </section>
+
+        <div class="js-toast pointer-events-none absolute right-4 bottom-4 left-4 flex justify-center sm:left-auto" role="status" aria-live="polite"></div>
+      </main>
+    </div>
+
+    <script>
+      ;(function () {
+        var root = document.getElementById('cal-app')
+        var $ = function (s) { return root.querySelector(s) }
+        /*C*/var C = {
+          product: ['Product', 'bg-violet-400', 'bg-violet-500/25 text-violet-100 hover:bg-violet-500/35', 'bg-violet-500/15 text-violet-100 border-violet-400 hover:bg-violet-500/25'],
+          design: ['Design', 'bg-sky-400', 'bg-sky-500/25 text-sky-100 hover:bg-sky-500/35', 'bg-sky-500/15 text-sky-100 border-sky-400 hover:bg-sky-500/25'],
+          eng: ['Engineering', 'bg-emerald-400', 'bg-emerald-500/25 text-emerald-100 hover:bg-emerald-500/35', 'bg-emerald-500/15 text-emerald-100 border-emerald-400 hover:bg-emerald-500/25'],
+          personal: ['Personal', 'bg-amber-400', 'bg-amber-500/25 text-amber-100 hover:bg-amber-500/35', 'bg-amber-500/15 text-amber-100 border-amber-400 hover:bg-amber-500/25'],
+          ooo: ['Time off', 'bg-rose-400', 'bg-rose-500/25 text-rose-100 hover:bg-rose-500/35', 'bg-rose-500/15 text-rose-100 border-rose-400 hover:bg-rose-500/25']
+        }/*/C*/
+        var E = [
+          ['product', 'Pricing experiment live', '2026-10-26', '2026-11-06'], ['product', 'Lisbon offsite', '2026-11-02', '2026-11-04'],
+          ['eng', 'Kestrel 4.3 code freeze', '2026-11-09', '2026-11-13'], ['design', 'Onboarding design sprint', '2026-11-16', '2026-11-18'],
+          ['ooo', 'Priya out of office', '2026-11-25', '2026-11-27'], ['personal', 'Thanksgiving', '2026-11-26', '2026-11-26'],
+          ['product', 'Q1 planning week', '2026-11-30', '2026-12-04'], ['eng', 'Kestrel 4.3 launch', '2026-12-08', '2026-12-08'],
+          ['product', 'Partner dinner', '2026-11-03', 19.5, 2], ['product', 'Roadmap review', '2026-11-05', 10, 1], ['personal', 'Dentist', '2026-11-06', 16.5, 1],
+          ['eng', 'Freeze kickoff', '2026-11-09', 9.5, 0.5], ['design', 'Design crit', '2026-11-09', 14, 1], ['product', 'Hiring sync', '2026-11-10', 11, 0.5],
+          ['design', 'Pricing page review', '2026-11-10', 15, 1], ['eng', 'Incident review: sync lag', '2026-11-11', 10, 1], ['design', 'Icon set handoff', '2026-11-11', 10.5, 1],
+          ['product', 'Lunch with Alder Health', '2026-11-11', 12.5, 1.5], ['eng', 'Standup', '2026-11-12', 9, 0.5], ['product', '1:1 with Daniel', '2026-11-12', 11.5, 0.5],
+          ['design', 'Mobile nav critique', '2026-11-12', 14, 1], ['product', 'Release notes draft', '2026-11-12', 16, 1.5], ['personal', 'Climbing', '2026-11-12', 18.5, 1.5],
+          ['eng', 'Sprint demo', '2026-11-13', 10, 1], ['eng', 'Release go/no-go', '2026-11-13', 15, 0.5], ['personal', 'Farmers market', '2026-11-14', 9, 1.5],
+          ['design', 'Sprint kickoff', '2026-11-16', 9.5, 1], ['product', 'Customer call: Northgate', '2026-11-18', 13, 1], ['product', 'Board prep', '2026-11-19', 15, 1.5],
+          ['personal', 'Climbing', '2026-11-19', 18.5, 1.5], ['eng', 'Sprint retro', '2026-11-23', 10, 1], ['product', 'Roadmap review', '2026-11-24', 10, 1],
+          ['product', 'OKR draft due', '2026-12-01', 17, 0.5], ['personal', 'Team holiday dinner', '2026-12-03', 19, 2]
+        ]
+        function D(s) { var p = s.split('-'); return new Date(+p[0], p[1] - 1, +p[2]) }
+        var events = E.map(function (e) { return { cal: e[0], title: e[1], s: D(e[2]), e: D(typeof e[3] === 'string' ? e[3] : e[2]), t: typeof e[3] === 'number' ? e[3] : null, d: e[4] || 0 } })
+        var TODAY = new Date(2026, 10, 12), NOW = 10.7, START = 7, HOUR = 48, MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+        var view = 'month', focus = new Date(TODAY), sel = new Date(TODAY), hidden = {}
+
+        function add(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n) }
+        function diff(a, b) { return Math.round((a - b) / 864e5) }
+        function same(a, b) { return diff(a, b) === 0 }
+        function iso(d) { return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate() }
+        function T(h, long) { var hh = Math.floor(h), mm = Math.round((h - hh) * 60), s = ((hh % 12) || 12) + (mm ? ':' + (mm < 10 ? '0' : '') + mm : ''); return s + (long ? (hh < 12 ? ' AM' : ' PM') : (hh < 12 ? 'a' : 'p')) }
+        function vis(ev) { return !hidden[ev.cal] }
+        function timedOn(d) { return events.filter(function (ev) { return vis(ev) && ev.t !== null && same(ev.s, d) }).sort(function (a, b) { return a.t - b.t }) }
+        function lanes(ws, n) {
+          var segs = [], ends = []
+          events.filter(function (ev) { return vis(ev) && ev.t === null && diff(ev.e, ws) >= 0 && diff(ev.s, add(ws, n - 1)) <= 0 })
+            .map(function (ev) { return { ev: ev, a: Math.max(0, diff(ev.s, ws)), b: Math.min(n - 1, diff(ev.e, ws)) } })
+            .sort(function (x, y) { return x.a - y.a || (y.b - y.a) - (x.b - x.a) })
+            .forEach(function (g) { var l = 0; while (ends[l] !== undefined && ends[l] >= g.a) l++; ends[l] = g.b; g.lane = l; g.cl = g.ev.s < ws; g.cr = g.ev.e > add(ws, n - 1); segs.push(g) })
+          return { segs: segs, n: ends.length }
+        }
+        function bar(g, left, unit, mobile) {
+          return '<button type="button" title="' + g.ev.title + '" class="absolute z-10 truncate px-1.5 text-left text-[11px] leading-5 font-medium ' + C[g.ev.cal][2] + (g.cl ? '' : ' rounded-l-md') + (g.cr ? '' : ' rounded-r-md') + (mobile ? ' top-[calc(30px+var(--lane)*6px)] h-1 text-transparent md:top-[calc(30px+var(--lane)*22px)] md:h-5 md:text-inherit' : ' top-[calc(4px+var(--lane)*22px)] h-5') + '" style="--lane:' + g.lane + ';left:calc(' + left + ' + ' + g.a + ' * ' + unit + ' + ' + (g.cl ? 0 : 3) + 'px);width:calc(' + (g.b - g.a + 1) + ' * ' + unit + ' - ' + ((g.cl ? 0 : 3) + (g.cr ? 0 : 3)) + 'px)">' + g.ev.title + '</button>'
+        }
+
+        function renderMonth() {
+          var y = focus.getFullYear(), m = focus.getMonth(), first = new Date(y, m, 1), start = add(first, -first.getDay())
+          var rows = Math.ceil((first.getDay() + new Date(y, m + 1, 0).getDate()) / 7), html = ''
+          for (var r = 0; r < rows; r++) {
+            var ws = add(start, r * 7), L = lanes(ws, 7)
+            html += '<div class="relative grid min-h-16 flex-1 grid-cols-7 border-b border-gray-800 last:border-b-0" style="--lanes:' + L.n + '">'
+            for (var c = 0; c < 7; c++) {
+              var d = add(ws, c), list = timedOn(d), out = d.getMonth() !== m, today = same(d, TODAY), picked = same(d, sel)
+              var num = today ? 'bg-violet-600 text-white' : picked ? 'text-violet-300 ring-1 ring-violet-400 ring-inset' : out ? 'text-gray-500' : 'text-gray-300'
+              html += '<div data-date="' + iso(d) + '" class="js-cell group min-w-0 border-r border-gray-800 px-1 pt-1 pb-1.5 last:border-r-0 ' + (out ? 'bg-gray-950/40' : '') + '">' +
+                '<div class="flex items-center justify-between"><span class="flex size-6 items-center justify-center rounded-full text-xs tabular-nums ' + num + '"' + (today ? ' aria-current="date"' : '') + '>' + d.getDate() + '</span>' +
+                '<button type="button" class="js-add hidden size-6 items-center justify-center rounded-md text-gray-400 opacity-0 group-hover:opacity-100 hover:bg-gray-800 hover:text-gray-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:outline-none md:flex" aria-label="Add event on ' + DOW[d.getDay()] + ', ' + MON[d.getMonth()] + ' ' + d.getDate() + '"><svg class="size-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10.75 4.75a.75.75 0 0 0-1.5 0v4.5h-4.5a.75.75 0 0 0 0 1.5h4.5v4.5a.75.75 0 0 0 1.5 0v-4.5h4.5a.75.75 0 0 0 0-1.5h-4.5v-4.5Z" /></svg></button></div>' +
+                '<div class="mt-[calc(var(--lanes)*22px+2px)] hidden flex-col gap-px md:flex">' + list.slice(0, 3).map(function (ev) {
+                  return '<button type="button" title="' + ev.title + '" class="flex min-w-0 items-center gap-1.5 rounded px-1 py-0.5 text-left text-[11px] hover:bg-gray-800' + (ev.fresh ? ' bg-violet-500/10 ring-1 ring-violet-500/40' : '') + '"><span class="size-1.5 shrink-0 rounded-full ' + C[ev.cal][1] + '"></span><span class="shrink-0 text-gray-400 tabular-nums">' + T(ev.t) + '</span><span class="truncate text-gray-200">' + ev.title + '</span></button>'
+                }).join('') + (list.length > 3 ? '<button type="button" class="js-more rounded px-1 py-0.5 text-left text-[11px] font-medium text-gray-400 hover:bg-gray-800 hover:text-gray-100">+' + (list.length - 3) + ' more</button>' : '') + '</div>' +
+                '<div class="mt-[calc(var(--lanes)*6px+4px)] flex flex-wrap justify-center gap-0.5 md:hidden">' + list.slice(0, 4).map(function (ev) { return '<span class="size-1.5 rounded-full ' + C[ev.cal][1] + '"></span>' }).join('') + '</div></div>'
+            }
+            html += L.segs.map(function (g) { return bar(g, '0px', '100% / 7', true) }).join('') + '</div>'
+          }
+          $('.js-grid').innerHTML = html
+          var day = events.filter(function (ev) { return vis(ev) && diff(sel, ev.s) >= 0 && diff(ev.e, sel) >= 0 }).sort(function (a, b) { return (a.t === null ? -1 : a.t) - (b.t === null ? -1 : b.t) })
+          $('.js-agenda').innerHTML = '<p class="text-xs font-medium text-gray-400">' + DOW[sel.getDay()] + ', ' + MON[sel.getMonth()].slice(0, 3) + ' ' + sel.getDate() + '</p><ul class="mt-2 flex flex-col gap-1.5">' + (day.length ? day.map(function (ev) {
+            return '<li class="flex items-center gap-2.5 text-sm"><span class="size-2 shrink-0 rounded-full ' + C[ev.cal][1] + '"></span><span class="w-20 shrink-0 text-xs text-gray-400 tabular-nums">' + (ev.t === null ? 'All day' : T(ev.t, true)) + '</span><span class="truncate text-gray-100">' + ev.title + '</span></li>'
+          }).join('') : '<li class="text-sm text-gray-400">Nothing scheduled.</li>') + '</ul>'
+        }
+
+        function renderWeek() {
+          var ws = add(focus, -focus.getDay()), L = lanes(ws, 7), unit = '(100% - 56px) / 7', head = '<div class="sticky left-0 z-20 bg-gray-900"></div>', cols = '', todayCol = -1
+          for (var c = 0; c < 7; c++) {
+            var d = add(ws, c), today = same(d, TODAY), list = timedOn(d), ends = []
+            if (today) todayCol = c
+            head += '<div class="flex items-baseline justify-center gap-1.5 border-l border-gray-800 py-2 text-xs"><span class="text-gray-400">' + DOW[c] + '</span><span class="flex size-6 items-center justify-center rounded-full font-medium tabular-nums ' + (today ? 'bg-violet-600 text-white' : 'text-gray-100') + '">' + d.getDate() + '</span></div>'
+            var group = [], gEnd = 0
+            function close() { group.forEach(function (g) { g.n = ends.length }); group = []; ends = [] }
+            list.forEach(function (ev) {
+              if (ev.t >= gEnd) close()
+              var i = 0; while (ends[i] !== undefined && ends[i] > ev.t) i++
+              ends[i] = ev.t + ev.d; ev.col = i; group.push(ev); gEnd = Math.max(gEnd, ev.t + ev.d)
+            })
+            close()
+            cols += '<div class="relative border-l border-gray-800' + (today ? ' bg-violet-500/5' : '') + '">' + list.map(function (ev) {
+              var w = 100 / ev.n, short = ev.d <= 0.5
+              return '<button type="button" title="' + ev.title + '" class="absolute flex overflow-hidden rounded-md border-l-2 px-2 text-left text-[11px] leading-4 ' + (short ? 'items-center gap-1.5 ' : 'flex-col py-1 ') + C[ev.cal][3] + (ev.fresh ? ' ring-2 ring-violet-500/40' : '') + '" style="top:' + ((ev.t - START) * HOUR + 1) + 'px;height:' + Math.max(22, ev.d * HOUR - 2) + 'px;left:calc(' + ev.col * w + '% + 2px);width:calc(' + w + '% - 4px)"><span class="truncate font-medium">' + ev.title + '</span><span class="truncate opacity-75 tabular-nums">' + (short ? T(ev.t, true) : T(ev.t, true) + ' – ' + T(ev.t + ev.d, true)) + '</span></button>'
+            }).join('') + (today ? '<div class="pointer-events-none absolute inset-x-0 z-10 h-px bg-red-500" style="top:' + (NOW - START) * HOUR + 'px"><span class="absolute -top-1 -left-1 size-2 rounded-full bg-red-500"></span></div>' : '') + '</div>'
+          }
+          $('.js-week-head').innerHTML = head
+          var allday = $('.js-week-allday')
+          allday.style.cssText = '--lanes:' + L.n + ';min-height:calc(var(--lanes) * 22px + 8px)'
+          allday.innerHTML = '<div class="sticky left-0 z-20 bg-gray-900 py-1.5 pr-2 text-right text-[11px] text-gray-400">All day</div>' + '<div class="border-l border-gray-800"></div>'.repeat(7) + L.segs.map(function (g) { return bar(g, '56px', unit, false) }).join('')
+          var hours = ''
+          for (var h = START; h < 22; h++) hours += '<div class="relative h-12 border-b border-gray-800"><span class="absolute -top-2 right-2 bg-gray-900 px-1 text-[11px] text-gray-400 tabular-nums">' + (h === START ? '' : T(h, true).replace(':00', '')) + '</span></div>'
+          var body = $('.js-week-body')
+          body.innerHTML = '<div class="relative grid grid-cols-[56px_repeat(7,minmax(0,1fr))]"><div class="sticky left-0 z-20 bg-gray-900">' + hours + '</div><div class="pointer-events-none absolute inset-0 left-14">' + hours.replace(/<span[^>]*>.*?<\/span>/g, '') + '</div>' + cols + '</div>'
+          body.scrollTop = HOUR * 1.5
+          var sec = $('.js-week'), colW = (sec.scrollWidth - 56) / 7
+          sec.scrollLeft = todayCol > 0 ? (todayCol - 1) * colW : 0
+        }
+
+        function render() {
+          var month = view === 'month', ws = add(focus, -focus.getDay()), we = add(ws, 6)
+          $('.js-month').hidden = !month
+          $('.js-week').hidden = month
+          root.querySelectorAll('[data-view]').forEach(function (b) { b.setAttribute('aria-checked', String(b.dataset.view === view)) })
+          $('.js-title').textContent = month ? MON[focus.getMonth()] + ' ' + focus.getFullYear() : MON[ws.getMonth()].slice(0, 3) + ' ' + ws.getDate() + ' – ' + (ws.getMonth() === we.getMonth() ? '' : MON[we.getMonth()].slice(0, 3) + ' ') + we.getDate() + ', ' + we.getFullYear()
+          month ? renderMonth() : renderWeek()
+          var y = focus.getFullYear(), m = focus.getMonth(), first = new Date(y, m, 1), mini = ''
+          $('.js-mini-title').textContent = MON[m] + ' ' + y
+          for (var i = 0; i < 42; i++) {
+            var d = add(first, i - first.getDay()), has = events.some(function (ev) { return vis(ev) && diff(d, ev.s) >= 0 && diff(ev.e, d) >= 0 })
+            mini += '<button type="button" data-date="' + iso(d) + '" class="js-mini-day relative mx-auto flex size-7 items-center justify-center rounded-full hover:bg-gray-800 focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:outline-none ' + (same(d, TODAY) ? 'bg-violet-600 font-medium text-white hover:bg-violet-500' : same(d, sel) ? 'bg-gray-700 text-gray-100' : d.getMonth() !== m ? 'text-gray-500' : 'text-gray-300') + '">' + d.getDate() + (has && !same(d, TODAY) ? '<span class="absolute bottom-0.5 size-0.5 rounded-full bg-current opacity-60"></span>' : '') + '</button>'
+          }
+          $('.js-mini').innerHTML = mini
+          var counts = {}
+          events.forEach(function (ev) { if (ev.s.getMonth() === m || ev.e.getMonth() === m) counts[ev.cal] = (counts[ev.cal] || 0) + 1 })
+          $('.js-cals').innerHTML = Object.keys(C).map(function (k) {
+            return '<li><button type="button" role="checkbox" aria-checked="' + !hidden[k] + '" data-cal="' + k + '" class="js-cal flex w-full items-center gap-2.5 rounded-md px-2 py-1.5 text-sm text-gray-300 hover:bg-gray-800 focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:outline-none"><span class="flex size-3.5 items-center justify-center rounded ' + (hidden[k] ? 'border border-gray-700' : C[k][1]) + '">' + (hidden[k] ? '' : '<svg class="size-2.5 text-white" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>') + '</span><span class="flex-1 text-left ' + (hidden[k] ? 'text-gray-500' : '') + '">' + C[k][0] + '</span><span class="text-xs text-gray-400 tabular-nums">' + (counts[k] || 0) + '</span></button></li>'
+          }).join('')
+        }
+
+        function addEvent(d) {
+          events.forEach(function (ev) { ev.fresh = false })
+          var hour = 10
+          while (timedOn(d).some(function (ev) { return ev.t < hour + 1 && ev.t + ev.d > hour })) hour++
+          events.push({ cal: 'product', title: 'Untitled event', s: d, e: d, t: hour, d: 1, fresh: true })
+          hidden.product = false
+          sel = d
+          render()
+          var t = $('.js-toast')
+          t.innerHTML = '<p class="pointer-events-auto rounded-lg bg-gray-100 px-3.5 py-2 text-xs text-gray-900 shadow-sm">Untitled event added to ' + DOW[d.getDay()] + ', ' + MON[d.getMonth()].slice(0, 3) + ' ' + d.getDate() + ' at ' + T(hour, true) + '</p>'
+          clearTimeout(addEvent.t)
+          addEvent.t = setTimeout(function () { t.innerHTML = '' }, 2600)
+        }
+
+        root.addEventListener('click', function (e) {
+          var el = e.target.closest('button, .js-cell')
+          if (!el) return
+          var cell = el.closest('[data-date]'), date = cell ? D(cell.dataset.date) : null
+          if (el.matches('.js-add')) addEvent(date)
+          else if (el.matches('.js-new')) addEvent(sel)
+          else if (el.matches('.js-more')) { sel = focus = date; view = 'week'; render() }
+          else if (el.matches('.js-mini-day, .js-cell')) { sel = date; focus = date; render() }
+          else if (el.matches('[data-view]')) { view = el.dataset.view; focus = new Date(sel); render() }
+          else if (el.matches('.js-today')) { sel = new Date(TODAY); focus = new Date(TODAY); render() }
+          else if (el.matches('.js-prev, .js-next')) {
+            var dir = el.matches('.js-next') ? 1 : -1
+            focus = view === 'month' || el.closest('aside') ? new Date(focus.getFullYear(), focus.getMonth() + dir, 1) : add(focus, dir * 7)
+            render()
+          } else if (el.matches('.js-cal')) { hidden[el.dataset.cal] = !hidden[el.dataset.cal]; render() }
+        })
+        render()
+      })()
+    </script>
+  </body>
+</html>

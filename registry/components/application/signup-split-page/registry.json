@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "name": "application-signup-split-page",
+  "title": "Signup Split Page",
+  "description": "Two-step split sign-up page: name, work email and password with a live strength meter and rule checklist, then a workspace step, beside a gradient-mesh panel listing what the trial includes.",
+  "category": "application/forms-and-layout",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tier": "pro",
+  "tags": [
+    "auth",
+    "sign-up",
+    "registration",
+    "split-screen",
+    "password-strength",
+    "onboarding",
+    "oauth"
+  ],
+  "useWhen": [
+    "You need a full sign-up page that sells the trial on one side while the form collects account details on the other.",
+    "Passwords must meet explicit rules and people should see each rule pass as they type, not after submit.",
+    "Account creation continues into a short second step (workspace name, team size) and the page should say where people are with \"Step 1 of 2\"."
+  ],
+  "avoidWhen": [
+    "You are signing existing users in; use `auth-split-page`.",
+    "You only need the strength meter in an existing form; use `password-strength`.",
+    "The flow has many steps with a sidebar of progress; use `form-field-wizard` or `mobile-form-stepper`."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "Two columns from lg up with the benefits card over the image. Below lg the image panel becomes a 160px band with a one-line pitch, the provider buttons show icons only under 640px, and the rule checklist stays in two columns.",
+  "accessibility": [
+    "Create account stays disabled until the name, a valid email and all four password rules pass, so the button state always matches the checklist.",
+    "Each rule carries a visually hidden met/not met suffix and the strength label sits in an aria-live region.",
+    "Team size is a role=\"radiogroup\" of role=\"radio\" buttons with aria-checked, and step changes are announced in a role=\"status\" region."
+  ],
+  "compatibleWith": [
+    "application-auth-split-page",
+    "application-password-strength",
+    "application-social-login-buttons"
+  ],
+  "variants": [
+    {
+      "id": "signup-split-page-1",
+      "title": "Signup Split Page",
+      "description": "Kestrel sign-up: provider row, name and email prefilled, password with a four-segment meter and checklist, then a workspace step with a live kestrel.app URL and team size radios.",
+      "source": {
+        "html": "../../../../public/examples/application/signup-split-page/1.html",
+        "tsx": "tsx/SignupSplitPageVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "empty",
+        "weak",
+        "fair",
+        "good",
+        "strong",
+        "creating",
+        "workspace-step",
+        "opening"
+      ],
+      "accessibility": [
+        "Typing in the password updates the meter, the Weak to Strong label and each rule tick live; Create account morphs into step 2."
+      ]
+    },
+    {
+      "id": "signup-split-page-1-dark",
+      "title": "Signup Split Page (Dark)",
+      "description": "Signup Split Page on gray-950 with a translucent dark benefits card over the violet mesh and status colors re-tuned for dark.",
+      "source": {
+        "html": "../../../../public/examples/application/signup-split-page/1-dark.html",
+        "tsx": "tsx/SignupSplitPageVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "empty",
+        "weak",
+        "fair",
+        "good",
+        "strong",
+        "creating",
+        "workspace-step",
+        "opening"
+      ],
+      "accessibility": [
+        "Text, accent and status colors are tuned to meet WCAG AA contrast against the gray-900 and gray-950 surfaces."
+      ]
+    }
+  ]
+}
