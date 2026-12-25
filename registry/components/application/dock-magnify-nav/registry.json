@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "name": "application-dock-magnify-nav",
+  "title": "Dock Magnify Nav",
+  "description": "A floating icon dock whose tiles swell under the pointer with a smooth cosine falloff to their neighbours, with tooltip labels, a brand-violet active tile and indicator dot, and arrow-key navigation that magnifies the focused item the same way.",
+  "category": "application/navigation",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "dock",
+    "navigation",
+    "magnify",
+    "toolbar",
+    "tooltip",
+    "hover",
+    "animation",
+    "icons"
+  ],
+  "useWhen": [
+    "An app has four to eight top-level sections that fit icon-only navigation, and a little play in the chrome suits the product.",
+    "A floating toolbar over a canvas, board or editor, where a sidebar would take too much room.",
+    "A landing page wants a recognisable desktop-style detail that visitors will move their pointer over."
+  ],
+  "avoidWhen": [
+    "Sections need visible text labels or nested items; use `application-side-menu`.",
+    "There are more than about eight destinations, where the dock outgrows a phone; use `application-tabs`.",
+    "The actions are commands rather than places; use `application-button-groups`."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The dock is centred at the bottom of its stage and grows outward from the middle as tiles swell. Six 44 px tiles plus the divider fit a 390 px screen. On touch nothing magnifies: tiles stay 44 px tap targets and a tap just selects.",
+  "accessibility": [
+    "The dock is a toolbar with one tab stop (roving tabindex); Left and Right arrows move between items and wrap, Home and End jump to the ends, Enter or Space selects.",
+    "Each button is named by aria-label; the visible tooltip is decorative. The selected item carries aria-current=\"page\" and the stage heading updates in a polite live region.",
+    "Keyboard focus shows a violet focus ring and the same magnification as the pointer, centred on the focused item.",
+    "Under Reduce Motion nothing swells; tooltips still appear on hover and focus."
+  ],
+  "compatibleWith": [
+    "application-side-menu",
+    "application-tabs",
+    "application-spotlight-palette"
+  ],
+  "integration": {
+    "note": "Pass `items` with any inline SVG icon that draws with currentColor; `separated: true` puts a hairline before an item. `baseSize`, `maxSize` and `range` tune the magnification (44, 76 and 140 px by default); the falloff is 0.5 - 0.5 * cos(pi * t). `onSelect(id)` fires on click or Enter."
+  },
+  "variants": [
+    {
+      "id": "dock-magnify-nav-1",
+      "title": "Workspace dock",
+      "description": "Six-item dock (home, search, inbox, calendar, files, settings) floating over a dotted gray-50 stage whose heading follows the selected section.",
+      "source": {
+        "html": "../../../../public/examples/application/dock-magnify-nav/1.html",
+        "tsx": "tsx/DockMagnifyNavVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "idle",
+        "hover",
+        "focused",
+        "selected"
+      ],
+      "accessibility": [
+        "Icons are gray-700 on white tiles; the selected tile is white on violet-600, both above 4.5:1."
+      ]
+    },
+    {
+      "id": "dock-magnify-nav-1-dark",
+      "title": "Workspace dock (Dark)",
+      "description": "The same dock on a gray-900 stage with gray-700 tiles, light tooltips and a violet-400 indicator dot.",
+      "source": {
+        "html": "../../../../public/examples/application/dock-magnify-nav/1-dark.html",
+        "tsx": "tsx/DockMagnifyNavVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "idle",
+        "hover",
+        "focused",
+        "selected"
+      ],
+      "accessibility": [
+        "Tile, icon and tooltip colours are re-tuned for the dark surface rather than inverted; the focus ring is violet-400 with a gray-800 offset."
+      ]
+    }
+  ]
+}
