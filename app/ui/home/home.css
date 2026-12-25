@@ -504,6 +504,19 @@ html:has(.home) body {
   animation: field-cta-glow 3.4s ease-in-out infinite;
   pointer-events: none;
 }
+/* The subheadline and the proof line show where the hero is a stacked
+   column (1023px and under). The wide hero keeps its tuned gap between the
+   drifting tiles: headline, button, command. */
+.field-sub {
+  display: none;
+  margin-top: 20px;
+  max-width: 31rem;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  text-wrap: balance;
+  animation: home-fade 700ms var(--ease-out) 220ms backwards;
+}
 .field-cta {
   position: relative;
   isolation: isolate;
@@ -561,6 +574,53 @@ html:has(.home) body {
   color: var(--ink-2);
   animation: home-fade 700ms var(--ease-out) 420ms backwards;
 }
+/* Phones only (see the 640px block): the link that stands in for the command. */
+.field-secondary {
+  display: none;
+  height: 44px;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding-inline: 12px;
+  border-radius: 10px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  animation: home-fade 700ms var(--ease-out) 420ms backwards;
+}
+.field-secondary svg {
+  width: 16px;
+  height: 16px;
+  color: var(--ink-3);
+}
+.field-secondary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.field-proof {
+  display: none;
+  margin-top: 14px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-3);
+  animation: home-fade 700ms var(--ease-out) 520ms backwards;
+}
+@media (max-width: 640px) {
+  .field-command {
+    display: none;
+  }
+  .field-secondary {
+    display: inline-flex;
+  }
+  .field-sub {
+    margin-top: 16px;
+    font-size: 16px;
+  }
+  .field-proof {
+    margin-top: 4px;
+  }
+}
 
 /* ---------- Phone strip ---------- */
 .field-strip {
@@ -584,16 +644,20 @@ html:has(.home) body {
   .field-line + .field-line::before {
     content: ' ';
   }
-  .field-cta {
-    margin-top: 32px;
+  .field-sub,
+  .field-proof {
+    display: block;
   }
-  /* A swipeable row: the first two tiles fill a 390px screen and the next
-     one peeks 20px in under a 24px fade at the right edge, so it reads as
-     scrollable. Tapping a tile opens the quick look. */
+  .field-cta {
+    margin-top: 24px;
+  }
+  /* A swipeable row: one component tile fills most of a 390px screen and
+     the next tile shows 62px in under a 24px fade at the right edge, so it
+     reads as scrollable. Tapping a tile opens the quick look. */
   .field-strip {
     display: block;
     position: relative;
-    margin: 40px 0 32px;
+    margin: 20px 0 0;
     -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 24px), rgb(0 0 0 / 0.3));
     mask-image: linear-gradient(90deg, #000 calc(100% - 24px), rgb(0 0 0 / 0.3));
   }
@@ -688,6 +752,10 @@ html:has(.home) body {
   white-space: nowrap;
   transition: transform 200ms var(--ease-out);
 }
+.field-toast-count,
+.field-toast-narrow {
+  display: none;
+}
 .field-toast-link svg {
   width: 15px;
   height: 15px;
@@ -716,36 +784,62 @@ html:has(.home) body {
   height: 14px;
 }
 @media (max-width: 640px) {
-  /* Phone: one 44px line, the command with its Copy pill and a close button.
-     The Browse button stays on desktop (the hero CTA is one scroll up). */
+  /* Phone: no command (nobody runs a CLI there). One centred pill in the
+     hero button's violet: the Pro count, "See Pro components" and a close
+     button, each a 40px target. */
   .field-toast {
-    left: 12px;
-    right: 12px;
-    height: 44px;
-    gap: 6px;
-    padding: 0 4px 0 14px;
-    border-radius: 12px;
+    left: 50%;
+    right: auto;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    max-width: calc(100vw - 24px);
+    gap: 2px;
+    padding: 4px;
+    border-radius: 999px;
+    border-color: color-mix(in oklab, var(--hero-cta-bg) 45%, var(--line-strong));
+    background: color-mix(in oklab, var(--panel) 94%, transparent);
+    box-shadow:
+      0 1px 2px rgb(0 0 0 / 0.08),
+      0 18px 40px -16px rgb(76 29 149 / 0.55),
+      0 24px 48px -20px rgb(0 0 0 / 0.45);
+    transform: translate(-50%, calc(100% + 32px));
   }
-  .field-toast-copy {
-    min-width: 0;
-    flex: 1;
-    font-size: 12.5px;
+  .field-toast[data-visible] {
+    transform: translate(-50%, 0);
   }
-  .field-toast-copy .copy-line-code {
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .field-toast-copy .copy-line-button {
-    margin-left: auto;
-  }
+  .field-toast-copy,
   .field-toast-sep,
-  .field-toast-link {
+  .field-toast-wide {
     display: none;
   }
+  .field-toast-link {
+    height: 40px;
+    gap: 8px;
+    padding: 0 14px 0 6px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #8b5cf6 0%, var(--hero-cta-bg) 55%, #6d28d9 100%);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .field-toast-count {
+    display: inline-grid;
+    place-items: center;
+    min-width: 28px;
+    height: 28px;
+    padding-inline: 8px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.2);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+  .field-toast-narrow {
+    display: inline;
+  }
   .field-toast-close {
-    width: 36px;
-    height: 36px;
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
   }
 }
 
@@ -768,6 +862,17 @@ html:has(.home) body {
   .field-toast {
     transform: none;
     transition: opacity 200ms linear;
+  }
+  .field-sub,
+  .field-secondary,
+  .field-proof {
+    animation: none !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 640px) {
+  .field-toast,
+  .field-toast[data-visible] {
+    transform: translateX(-50%);
   }
 }
 
@@ -1250,6 +1355,13 @@ html:has(.home) body {
   gap: 0.7em;
   overflow-wrap: anywhere;
 }
+.agent-word {
+  display: inline-block;
+  max-width: 100%;
+}
+.agent-term-line > span:last-child {
+  min-width: 0;
+}
 .agent-term-prompt {
   flex-shrink: 0;
   color: var(--ag-accent);
@@ -1615,6 +1727,16 @@ html:has(.home) body {
 }
 .agent-flow-add[data-shown] {
   opacity: 1;
+}
+@media (max-width: 640px) {
+  /* The flow terminal: tighter frame and type, so a full path fits a line. */
+  .agent-card--flow .agent-card-well {
+    padding: 10px;
+  }
+  .agent-card--flow .agent-window {
+    font-size: 11.5px;
+    line-height: 19px;
+  }
 }
 
 /* ---------- Premium call-to-action bands */

@@ -129,7 +129,8 @@ function agentDocs() {
 export default function HomePage() {
   const home = getHomeData()
   const { total, tabs, heroTile, iosTypeLabels } = home
-  const counts = { pro: getTierCounts().pro, iosPro: getIosPieces().filter((piece) => piece.tier === 'pro').length }
+  const tiers = getTierCounts()
+  const counts = { pro: tiers.pro, iosPro: getIosPieces().filter((piece) => piece.tier === 'pro').length }
   const resolve = (list) => list.map(heroTile).filter(Boolean)
   const heroPaths = [...heroField, ...heroStrip].map(({ path, ios }) => (ios ? `ios/${ios}` : path))
 
@@ -137,6 +138,7 @@ export default function HomePage() {
     <main id="main-content" className={`home ${mono.variable}`}>
       <HomeHero
         total={total}
+        free={tiers.free}
         tiles={resolve(heroField)}
         stripTiles={resolve(heroStrip)}
         quickItems={quickLookData(home, heroPaths)}
@@ -147,7 +149,7 @@ export default function HomePage() {
         agentSection={<AgentSection files={agentDocs()} />}
         counts={counts}
       />
-      <ScrollToast total={total} />
+      <ScrollToast pro={tiers.pro} />
     </main>
   )
 }

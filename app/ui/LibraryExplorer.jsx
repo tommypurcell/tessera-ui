@@ -17,7 +17,7 @@ export default function LibraryExplorer({ tabs, iosTypeLabels }) {
   const active = tabs.find(({ id }) => id === activeId)
 
   return (
-    <section className="mx-auto max-w-7xl px-4 py-20">
+    <section className="mx-auto max-w-7xl px-4 pt-8 pb-12 md:py-20">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h2 className="text-3xl font-normal tracking-[-0.045em] text-gray-950 md:text-[2.5rem] md:leading-[1.1]">
           Browse the library

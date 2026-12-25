@@ -42,7 +42,7 @@ export default function HomeSections({ tabs, iosTypeLabels, agentSection = null,
 
       {agentSection}
 
-      <section className="mx-auto grid max-w-7xl grid-cols-1 gap-10 border-t border-gray-200 px-4 py-20 md:grid-cols-[1fr_1.4fr]">
+      <section className="mx-auto grid max-w-7xl grid-cols-1 gap-10 border-t border-gray-200 px-4 py-12 md:py-20 md:grid-cols-[1fr_1.4fr]">
         <div>
           <h2 className="text-2xl font-medium tracking-tight text-gray-950">Common questions</h2>
           <p className="mt-2 text-sm text-gray-500">

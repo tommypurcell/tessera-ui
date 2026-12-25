@@ -138,14 +138,20 @@ function Tile({ tile, index, style, grab = false, opener = false }) {
   )
 }
 
-export function ScrollToast({ heroSelector = '#home-hero' }) {
+// The bar that follows the reader down the page. Desktop: the install command
+// and the Pro link, bottom right. Phones: one centred pill to the Pro
+// library (a command is no use there). It stays away while the hero, a
+// premium band or the footer is on screen, so only one Pro button shows.
+const TOAST_KEY = 'tessera-toast-dismissed-2'
+
+export function ScrollToast({ pro, heroSelector = '#home-hero' }) {
   const [visible, setVisible] = useState(false)
   const [dismissed, setDismissed] = useState(true)
 
   useEffect(() => {
     let stored = false
     try {
-      stored = localStorage.getItem('tessera-toast-dismissed') === '1'
+      stored = localStorage.getItem(TOAST_KEY) === '1'
     } catch {
       // Storage blocked: show the toast; dismissal lasts for this page only.
     }
@@ -154,10 +160,9 @@ export function ScrollToast({ heroSelector = '#home-hero' }) {
       return undefined
     }
     const hero = document.querySelector(heroSelector)
-    const footer = document.querySelector('footer')
     let pastHero = false
-    let footerInView = false
-    const update = () => setVisible(pastHero && !footerInView)
+    const inView = new Set()
+    const update = () => setVisible(pastHero && inView.size === 0)
     const onScroll = () => {
       const threshold = (hero?.offsetTop ?? 0) + (hero?.offsetHeight ?? 600) * 0.6
       const next = window.scrollY >= threshold
@@ -166,12 +171,18 @@ export function ScrollToast({ heroSelector = '#home-hero' }) {
         update()
       }
     }
-    const observer = new IntersectionObserver(([entry]) => {
-      footerInView = entry.isIntersecting
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          inView.add(entry.target)
+        } else {
+          inView.delete(entry.target)
+        }
+      }
       update()
     })
-    if (footer) {
-      observer.observe(footer)
+    for (const element of document.querySelectorAll('footer, .premium-cta')) {
+      observer.observe(element)
     }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
@@ -184,7 +195,7 @@ export function ScrollToast({ heroSelector = '#home-hero' }) {
   const dismiss = () => {
     setDismissed(true)
     try {
-      localStorage.setItem('tessera-toast-dismissed', '1')
+      localStorage.setItem(TOAST_KEY, '1')
     } catch {
       // Storage blocked: the toast stays hidden until the page reloads.
     }
@@ -197,13 +208,17 @@ export function ScrollToast({ heroSelector = '#home-hero' }) {
     <aside
       className="field-toast"
       data-visible={visible || undefined}
-      aria-label="Install Tessera UI"
+      aria-label="Install Tessera UI or see the Pro library"
       aria-hidden={!visible}
     >
       <CopyLine command="npx tessera-ui@latest init" className="field-toast-copy" />
       <span className="field-toast-sep" aria-hidden="true" />
       <Link href="/pro" className="field-toast-link" tabIndex={visible ? 0 : -1}>
-        See the premium library
+        <span className="field-toast-count" aria-hidden="true">
+          {pro}
+        </span>
+        <span className="field-toast-wide">See the premium library</span>
+        <span className="field-toast-narrow">See Pro components</span>
         <Arrow />
       </Link>
       <button
@@ -227,7 +242,7 @@ export function ScrollToast({ heroSelector = '#home-hero' }) {
   )
 }
 
-export default function HomeHero({ tiles, stripTiles, quickItems }) {
+export default function HomeHero({ total, free, tiles, stripTiles, quickItems }) {
   const sectionReference = useRef(null)
   const layerReferences = useRef([])
   const [mode, setMode] = useState(null)
@@ -654,11 +669,21 @@ export default function HomeHero({ tiles, stripTiles, quickItems }) {
               </span>
             ))}
           </h1>
+          <p className="field-sub">
+            {total} Tailwind components your coding agent can search, add and theme from one CLI.
+          </p>
           <Link href="/pro" className="field-cta">
             See the premium library
             <Arrow />
           </Link>
+          {/* Nobody runs a CLI on a phone: the command shows from 641px up,
+              and phones get a link to the free library in its place. */}
           <CopyLine command="npx tessera-ui@latest init" className="field-command" />
+          <Link href="/components" className="field-secondary">
+            Browse the free library
+            <Arrow />
+          </Link>
+          <p className="field-proof">{free} components free under MIT. No sign-up.</p>
         </div>
       </div>
 
