@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en" class="font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+    <style>
+      /* --rx / --ry: tilt in degrees. --mx / --my: where the light lands. --lift: 0 at rest, 1 while tilted. */
+      .tsc-scene { perspective: 1000px; }
+      .tsc-card { --rx: 0; --ry: 0; --mx: 28%; --my: 18%; --lift: 0; transform: rotateX(calc(var(--rx) * 1deg)) rotateY(calc(var(--ry) * 1deg)); transform-style: preserve-3d; box-shadow: 0 calc(1px + var(--lift) * 22px) calc(2px + var(--lift) * 44px) calc(var(--lift) * -12px) var(--shade); will-change: transform; }
+      /* Content sits on three planes that separate as the card lifts, which gives the parallax. */
+      .tsc-d1 { transform: translateZ(calc(var(--lift) * 16px)); }
+      .tsc-d2 { transform: translateZ(calc(var(--lift) * 34px)); }
+      .tsc-d3 { transform: translateZ(calc(var(--lift) * 56px)); }
+      .tsc-sheen { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: calc(0.55 + var(--lift) * 0.45); background: radial-gradient(20rem circle at var(--mx) var(--my), var(--sheen), transparent 55%), linear-gradient(115deg, transparent 38%, var(--glint) 50%, transparent 62%) var(--mx) 0 / 260% 100% no-repeat; }
+    </style>
+  </head>
+  <body class="mx-auto max-w-5xl bg-white p-6">
+    <section id="tilt-sheen-cards-1" aria-labelledby="tilt-sheen-cards-1-title">
+      <header class="max-w-xl">
+        <p class="font-mono text-xs text-violet-600">Pricing</p>
+        <h2 id="tilt-sheen-cards-1-title" class="mt-2 text-2xl font-medium tracking-tight text-gray-950 sm:text-3xl">Pick a plan, change it any time</h2>
+        <p class="mt-2 text-sm/6 text-gray-600">Every plan includes the full editor. You pay for seats and scale, never for features you already use.</p>
+      </header>
+
+      <ul class="mt-8 grid gap-5 md:grid-cols-3" role="list">
+        <li class="js-scene tsc-scene">
+          <article class="js-card tsc-card relative flex h-full flex-col rounded-3xl border border-gray-200 bg-white p-6" style="--sheen: rgb(139 92 246 / 0.13); --glint: rgb(139 92 246 / 0.07); --shade: rgb(76 29 149 / 0.28)">
+            <span class="tsc-sheen" aria-hidden="true"></span>
+            <div class="tsc-d3 flex items-start justify-between">
+              <span class="flex size-11 items-center justify-center rounded-xl bg-violet-50 text-violet-600 ring-1 ring-violet-100 ring-inset"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5" /></svg></span>
+              <span class="rounded-full bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-600">Free forever</span>
+            </div>
+            <h3 class="tsc-d2 mt-7 text-sm font-medium text-gray-600">Starter</h3>
+            <p class="tsc-d2 mt-1 flex items-baseline gap-1.5 text-gray-950"><span class="text-4xl font-medium tracking-tight tabular-nums">$0</span><span class="text-sm text-gray-500">/ month</span></p>
+            <p class="tsc-d1 mt-3 text-sm/6 text-gray-600">For side projects and trying things out.</p>
+            <ul class="tsc-d1 mt-5 grow space-y-2.5 text-sm text-gray-700" role="list">
+              <li class="flex gap-2.5"><svg class="mt-0.5 size-4 shrink-0 text-violet-600" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-6.5" /></svg>3 projects</li>
+              <li class="flex gap-2.5"><svg class="mt-0.5 size-4 shrink-0 text-violet-600" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-6.5" /></svg>1 seat</li>
+              <li class="flex gap-2.5"><svg class="mt-0.5 size-4 shrink-0 text-violet-600" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-6.5" /></svg>Community support</li>
+            </ul>
+            <a href="#" class="js-cta tsc-d2 mt-7 inline-flex h-10 items-center justify-center rounded-full bg-gray-950 px-5 text-sm font-medium text-white hover:bg-gray-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500">Start for free</a>
+          </article>
+        </li>
+        <li class="js-scene tsc-scene">
+          <article class="js-card tsc-card relative flex h-full flex-col rounded-3xl border border-violet-500 bg-linear-to-b from-violet-600 to-violet-700 p-6" style="--sheen: rgb(255 255 255 / 0.3); --glint: rgb(255 255 255 / 0.14); --shade: rgb(76 29 149 / 0.55)">
+            <span class="tsc-sheen" aria-hidden="true"></span>
+            <div class="tsc-d3 flex items-start justify-between">
+              <span class="flex size-11 items-center justify-center rounded-xl bg-white/15 text-white ring-1 ring-white/25 ring-inset"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="9.5" width="10" height="10" rx="2.5" /><path d="M9.5 6.5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2" stroke-linecap="round" /></svg></span>
+              <span class="rounded-full bg-white px-2.5 py-1 text-xs font-medium text-violet-700">Most popular</span>
+            </div>
+            <h3 class="tsc-d2 mt-7 text-sm font-medium text-violet-100">Studio</h3>
+            <p class="tsc-d2 mt-1 flex items-baseline gap-1.5 text-white"><span class="text-4xl font-medium tracking-tight tabular-nums">$24</span><span class="text-sm text-violet-200">/ month</span></p>
+            <p class="tsc-d1 mt-3 text-sm/6 text-violet-100">For small teams shipping real products.</p>
+            <ul class="tsc-d1 mt-5 grow space-y-2.5 text-sm text-white" role="list">
+              <li class="flex gap-2.5"><svg class="mt-0.5 size-4 shrink-0 text-violet-200" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-6.5" /></svg>Unlimited projects</li>
+              <li class="flex gap-2.5"><svg class="mt-0.5 size-4 shrink-0 text-violet-200" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-6.5" /></svg>5 seats and custom domains</li>
+              <li class="flex gap-2.5"><svg class="mt-0.5 size-4 shrink-0 text-violet-200" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-6.5" /></svg>Replies within one working day</li>
+            </ul>
+            <a href="#" class="js-cta tsc-d2 mt-7 inline-flex h-10 items-center justify-center rounded-full bg-white px-5 text-sm font-medium text-violet-700 hover:bg-violet-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Start a 14-day trial</a>
+          </article>
+        </li>
+        <li class="js-scene tsc-scene">
+          <article class="js-card tsc-card relative flex h-full flex-col rounded-3xl border border-gray-200 bg-white p-6" style="--sheen: rgb(139 92 246 / 0.13); --glint: rgb(139 92 246 / 0.07); --shade: rgb(76 29 149 / 0.28)">
+            <span class="tsc-sheen" aria-hidden="true"></span>
+            <div class="tsc-d3 flex items-start justify-between">
+              <span class="flex size-11 items-center justify-center rounded-xl bg-violet-50 text-violet-600 ring-1 ring-violet-100 ring-inset"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="4.5" width="6.5" height="6.5" rx="1.75" /><rect x="13" y="4.5" width="6.5" height="6.5" rx="1.75" /><rect x="4.5" y="13" width="6.5" height="6.5" rx="1.75" /><rect x="13" y="13" width="6.5" height="6.5" rx="1.75" /></svg></span>
+              <span class="rounded-full bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-600">For organisations</span>
+            </div>
+            <h3 class="tsc-d2 mt-7 text-sm font-medium text-gray-600">Scale</h3>
+            <p class="tsc-d2 mt-1 flex items-baseline gap-1.5 text-gray-950"><span class="text-4xl font-medium tracking-tight tabular-nums">$79</span><span class="text-sm text-gray-500">/ month</span></p>
+            <p class="tsc-d1 mt-3 text-sm/6 text-gray-600">For companies with audits to pass.</p>
+            <ul class="tsc-d1 mt-5 grow space-y-2.5 text-sm text-gray-700" role="list">
+              <li class="flex gap-2.5"><svg class="mt-0.5 size-4 shrink-0 text-violet-600" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-6.5" /></svg>Unlimited seats</li>
+              <li class="flex gap-2.5"><svg class="mt-0.5 size-4 shrink-0 text-violet-600" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-6.5" /></svg>Single sign-on and audit log</li>
+              <li class="flex gap-2.5"><svg class="mt-0.5 size-4 shrink-0 text-violet-600" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-6.5" /></svg>99.99% uptime commitment</li>
+            </ul>
+            <a href="#" class="js-cta tsc-d2 mt-7 inline-flex h-10 items-center justify-center rounded-full bg-gray-950 px-5 text-sm font-medium text-white hover:bg-gray-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500">Talk to us</a>
+          </article>
+        </li>
+      </ul>
+    </section>
+
+    <script>
+      ;(function () {
+        var root = document.getElementById('tilt-sheen-cards-1')
+        // Reduce Motion: the cards stay flat and keep the resting sheen.
+        if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return
+        var MAX = 9 // degrees of tilt at the card's edge
+        var LAG = 110 // ms of inertia: the card trails the pointer, then settles
+        var REST = { rx: 0, ry: 0, mx: 28, my: 18, lift: 0 }
+
+        ;[].forEach.call(root.querySelectorAll('.js-scene'), function (scene) {
+          var card = scene.querySelector('.js-card')
+          var cur = { rx: 0, ry: 0, mx: 28, my: 18, lift: 0 }, to = REST, raf = 0, last = 0, pointing = false
+
+          function frame(now) {
+            var k = 1 - Math.exp(-Math.min(now - last, 64) / LAG), moving = false
+            last = now
+            for (var key in cur) {
+              cur[key] += (to[key] - cur[key]) * k
+              if (Math.abs(to[key] - cur[key]) > 0.01) moving = true
+            }
+            card.style.setProperty('--rx', cur.rx.toFixed(2))
+            card.style.setProperty('--ry', cur.ry.toFixed(2))
+            card.style.setProperty('--mx', cur.mx.toFixed(1) + '%')
+            card.style.setProperty('--my', cur.my.toFixed(1) + '%')
+            card.style.setProperty('--lift', cur.lift.toFixed(3))
+            raf = moving ? requestAnimationFrame(frame) : 0
+          }
+          function aim(next) {
+            to = next
+            if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame) }
+          }
+          // The scene (not the tilting card) listens, so the hit area never moves under the pointer.
+          scene.addEventListener('pointermove', function (e) {
+            var r = scene.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height
+            pointing = true
+            aim({ rx: (0.5 - y) * 2 * MAX, ry: (x - 0.5) * 2 * MAX, mx: x * 100, my: y * 100, lift: 1 })
+          })
+          function leave() { pointing = false; aim(REST) }
+          scene.addEventListener('pointerleave', leave)
+          scene.addEventListener('pointercancel', leave)
+          // Keyboard focus on the card's action gives it a fixed three-quarter pose.
+          var cta = scene.querySelector('.js-cta')
+          cta.addEventListener('focus', function () { if (cta.matches(':focus-visible')) aim({ rx: 4, ry: -6, mx: 70, my: 22, lift: 1 }) })
+          cta.addEventListener('blur', function () { if (!pointing) aim(REST) })
+        })
+      })()
+    </script>
+  </body>
+</html>
