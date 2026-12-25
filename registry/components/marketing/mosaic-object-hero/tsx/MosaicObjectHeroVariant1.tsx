@@ -65,9 +65,9 @@ export const DEFAULT_NAV_LINKS: MosaicHeroLink[] = [
 ]
 
 export const DEFAULT_STATS: MosaicHeroStat[] = [
-  { label: 'Teams building', value: '4,200+' },
-  { label: 'Tokens synced daily', value: '1.8M' },
-  { label: 'Publish time', value: '38 ms' },
+  { label: 'Tiles on the cube', value: '150' },
+  { label: 'Tile finishes', value: '2' },
+  { label: 'Pixel ratio cap', value: '2x' },
 ]
 
 export const LIGHT_THEME: MosaicTheme = {
