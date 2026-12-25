@@ -1,0 +1,95 @@
+// The Pro showpieces shown live on /pro (and two of them on the homepage).
+// `wide` is the example's layout size in px on tablets and up; `narrow` is its
+// size in a phone-width tile (a height shorter than the page crops it with a
+// fade); `narrowBelow` moves the tile width at which that switch happens.
+// `span` is the tile's width in the 12-column bento grid.
+export const showpieces = [
+  {
+    id: 'marketing-mosaic-object-hero',
+    category: 'marketing',
+    slug: 'mosaic-object-hero',
+    name: 'Mosaic object hero',
+    hook: '150 glazed tiles fly in and lock into one object. Move over it, drag it, click it.',
+    wide: { width: 1280, height: 727 },
+    // Shown whole on phones: the 3D object sits below the copy there.
+    narrow: { width: 390, height: 1053 },
+    span: 'lg:col-span-12',
+    lead: true,
+  },
+  {
+    id: 'marketing-shader-hero',
+    category: 'marketing',
+    slug: 'shader-hero',
+    name: 'Shader hero',
+    hook: 'A real-time shader behind real HTML. It bends toward your pointer and ripples on click.',
+    wide: { width: 1200, height: 680 },
+    narrow: { width: 390, height: 600, cropped: true },
+    span: 'lg:col-span-6',
+  },
+  {
+    id: 'application-kinetic-type-hero',
+    category: 'application',
+    slug: 'kinetic-type-hero',
+    name: 'Kinetic type hero',
+    hook: 'A headline that lands word by word, like a title sequence. Press Replay.',
+    wide: { width: 1200, height: 808 },
+    narrow: { width: 390, height: 632 },
+    span: 'lg:col-span-6',
+  },
+  {
+    id: 'application-tilt-sheen-cards',
+    category: 'application',
+    slug: 'tilt-sheen-cards',
+    name: 'Tilt sheen cards',
+    hook: 'Plan cards that tilt toward your pointer, with a sheen and three layers of depth.',
+    wide: { width: 1072, height: 620 },
+    narrow: { width: 390, height: 600, cropped: true },
+    span: 'lg:col-span-7',
+  },
+  {
+    id: 'application-hold-to-confirm-button',
+    category: 'application',
+    slug: 'hold-to-confirm-button',
+    name: 'Hold to confirm',
+    hook: 'Press and hold to publish, pay or delete. Let go early and it springs back.',
+    wide: { width: 640, height: 409 },
+    narrow: { width: 390, height: 564 },
+    narrowBelow: 480,
+    span: 'lg:col-span-5',
+    teaser: true,
+  },
+  {
+    id: 'application-dock-magnify-nav',
+    category: 'application',
+    slug: 'dock-magnify-nav',
+    name: 'Dock magnify nav',
+    hook: 'An icon dock that swells under the pointer. Try the arrow keys too.',
+    wide: { width: 768, height: 428 },
+    narrow: { width: 390, height: 428 },
+    span: 'lg:col-span-5',
+    teaser: true,
+  },
+  {
+    id: 'application-scroll-mosaic-sequence',
+    category: 'application',
+    slug: 'scroll-mosaic-sequence',
+    name: 'Scroll mosaic sequence',
+    hook: 'Sixty rendered frames scrubbed by scroll. It plays by itself until you scroll it.',
+    wide: { width: 1100, height: 688 },
+    narrow: { width: 390, height: 648 },
+    span: 'lg:col-span-7',
+    autoplay: true,
+  },
+  {
+    id: 'application-icon-glow-card',
+    category: 'application',
+    slug: 'icon-glow-card',
+    name: 'Icon glow cards',
+    hook: 'Each card glows in the colours of its own icon, and the glow trails your pointer.',
+    wide: { width: 1072, height: 653, maxHeight: 520 },
+    narrow: { width: 390, height: 600, cropped: true },
+    span: 'lg:col-span-12',
+  },
+]
+
+export const showpieceHref = (piece) => `/components/${piece.category}/${piece.slug}`

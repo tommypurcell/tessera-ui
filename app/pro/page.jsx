@@ -4,6 +4,7 @@ import '../ui/home/home.css'
 
 import BrowseGrid from '../components/BrowseGrid'
 import IosGrid from '../ui/IosGrid'
+import ProShowpieces from '../ui/pro/ProShowpieces'
 import { orderForBrowsing, toCardData } from '../../src/lib/featured'
 import { collectionTitles, getCollection, getCollectionNames } from '../../src/lib/content'
 import { getIosPieces, iosTypeLabels } from '../../src/lib/ios-registry'
@@ -45,7 +46,8 @@ export default function ProPage() {
           </svg>
         </Link>
       </div>
-      <section className="mt-10" aria-labelledby="pro-web">
+      <ProShowpieces />
+      <section className="mt-16" aria-labelledby="pro-web">
         <h2 id="pro-web" className="text-xl font-medium tracking-tight text-gray-950">Pro components</h2>
         <div className="mt-4">
           <BrowseGrid components={components} tabs={tabs} tint="brand" />
