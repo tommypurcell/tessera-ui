@@ -82,7 +82,7 @@ export async function generateMetadata({ params }) {
     return {}
   }
   return {
-    title: `Free Tailwind CSS ${component.title}`,
+    title: `${component.pro ? 'Pro' : 'Free'} Tailwind CSS ${component.title}`,
     description: component.description,
     alternates: { canonical: `/components/${category}/${slug}` },
   }
@@ -128,7 +128,7 @@ export default async function ComponentPage({ params }) {
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: `Free Tailwind CSS ${component.title}`,
+    name: `${component.pro ? 'Pro' : 'Free'} Tailwind CSS ${component.title}`,
     description: component.description,
     url: absoluteUrl(`/components/${category}/${slug}`),
     mainEntity: {

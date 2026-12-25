@@ -48,7 +48,7 @@ export default function ProPage() {
       <section className="mt-10" aria-labelledby="pro-web">
         <h2 id="pro-web" className="text-xl font-medium tracking-tight text-gray-950">Pro components</h2>
         <div className="mt-4">
-          <BrowseGrid components={components} tabs={tabs} />
+          <BrowseGrid components={components} tabs={tabs} tint="brand" />
         </div>
       </section>
       <section className="mt-16" aria-labelledby="pro-swift">

@@ -14,7 +14,7 @@ const LIVE_CARDS = 9
 // that filter every component, then 48 cards at a time with "Show 48 more".
 // `?page=3` (the first 144 matches) keeps a longer list shareable. The site
 // is a static export, so the page number is read and written on the client.
-export default function BrowseGrid({ components, tabs }) {
+export default function BrowseGrid({ components, tabs, tint = null }) {
   const [query, setQuery] = useState('')
   const [activeTab, setActiveTab] = useState('all')
   const [page, setPage] = useState(1)
@@ -72,7 +72,7 @@ export default function BrowseGrid({ components, tabs }) {
         <>
           <ul className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {visible.map((component, index) => (
-              <ComponentCard key={`${component.category}/${component.slug}`} component={component} live={index < LIVE_CARDS} />
+              <ComponentCard key={`${component.category}/${component.slug}`} component={component} live={index < LIVE_CARDS} tint={tint} />
             ))}
           </ul>
           <ShowMore shown={visible.length} total={matches.length} noun="components" onMore={() => changePage(page + 1)} />
