@@ -1,0 +1,98 @@
+---
+title: Installation
+description: Set up a project, find a component, and add its source to your codebase.
+group: Get started
+order: 2
+---
+
+## Requirements
+
+- Node.js 18 or later.
+- A project that uses Tailwind CSS.
+- React is optional. Every component also ships as plain HTML.
+
+You don't need to add `tessera-ui` to your dependencies. Run it with `npx`.
+
+## Set up your project
+
+Run `init` from your project's root:
+
+```sh
+npx tessera-ui@latest init
+```
+
+This creates `tessera-ui.json`, which records where components go and whether you use TypeScript:
+
+```json
+{
+  "schemaVersion": 1,
+  "componentDirectory": "components/ui",
+  "typescript": true,
+  "tailwind": true,
+  "aliases": {
+    "components": "@/components"
+  }
+}
+```
+
+If your code lives in `src`, set the folder when you initialize:
+
+```sh
+npx tessera-ui@latest init --directory src/components/ui
+```
+
+## Find a component
+
+Search by what you need. Then inspect a result before you install it:
+
+```sh
+npx tessera-ui@latest search "pricing table"
+npx tessera-ui@latest info marketing-pricing
+npx tessera-ui@latest preview marketing-pricing --variant pricing-2
+```
+
+`info` lists the component's variants, props and dependencies. `preview` returns a screenshot of one variant.
+
+## Add a component
+
+```sh
+npx tessera-ui@latest add marketing-pricing
+```
+
+When a component has more than one variant, the CLI asks which one you want. You can also name it:
+
+```sh
+npx tessera-ui@latest add marketing-pricing --variant pricing-2
+```
+
+The CLI lists every file and dependency before it writes anything. The source lands in `components/ui` by default.
+
+If a file already exists and differs, the CLI shows the difference and asks what to do with each file. It never overwrites silently.
+
+## Useful options
+
+```sh
+npx tessera-ui@latest add application-buttons --dry-run
+npx tessera-ui@latest add application-buttons --format html
+npx tessera-ui@latest add application-buttons --directory src/components/ui
+npx tessera-ui@latest add application-buttons --skip-deps
+```
+
+- `--dry-run` prints the plan and writes nothing.
+- `--format html` installs the HTML version instead of TSX.
+- `--directory` overrides the folder for one install.
+- `--skip-deps` leaves npm dependencies for you to install.
+
+The CLI detects npm, pnpm, Yarn or Bun from your lockfile when a component needs a package.
+
+## Check the install
+
+```sh
+npx tessera-ui@latest validate marketing-pricing
+```
+
+`validate` confirms that the files are in place, the dependencies are installed, and the project configuration is complete.
+
+## Use a hosted registry
+
+By default the CLI uses the registry packaged with it, so installs work offline. To read from a deployed registry instead, set `registryUrl` in `tessera-ui.json`, pass `--registry-url`, or set the `TESSERA_UI_REGISTRY_URL` environment variable.

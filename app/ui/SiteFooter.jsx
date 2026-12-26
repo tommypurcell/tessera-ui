@@ -9,6 +9,7 @@ const columns = [
     links: [
       ['Components', '/components'],
       ['SwiftUI', '/ios'],
+      ['Docs', '/docs'],
       ['Example websites', '/example-sites'],
       ['Tools', '/tools'],
       ['Pricing', '/pricing'],

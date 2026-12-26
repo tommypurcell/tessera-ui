@@ -132,6 +132,51 @@ export function getBlogPost(slug) {
   return getBlogPosts().find((post) => post.slug === slug) ?? null
 }
 
+export function docHref(slug) {
+  return slug === 'introduction' ? '/docs' : `/docs/${slug}`
+}
+
+// Docs pages in reading order. The introduction is served at /docs.
+export function getDocs() {
+  const directory = path.join(contentRoot, 'docs')
+
+  return readDirectory(directory)
+    .map((filePath) => {
+      const { data, content } = matter(fs.readFileSync(filePath, 'utf8'))
+      const slug = path.basename(filePath, '.mdx')
+      return { ...data, slug, href: docHref(slug), content }
+    })
+    .sort((a, b) => a.order - b.order)
+}
+
+export function getDoc(slug) {
+  return getDocs().find((doc) => doc.slug === slug) ?? null
+}
+
+export function headingId(text) {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+}
+
+// The ## and ### headings of a Markdown body, skipping fenced code.
+export function getHeadings(content) {
+  const headings = []
+  let isInFence = false
+  for (const line of content.split('\n')) {
+    if (line.startsWith('```')) {
+      isInFence = !isInFence
+    }
+    const match = isInFence ? null : line.match(/^(##|###) (.+)$/)
+    if (match) {
+      const label = match[2].replace(/`/g, '')
+      headings.push({ id: headingId(label), label, depth: match[1].length })
+    }
+  }
+  return headings
+}
+
 export function getTools() {
   const toolsPath = path.join(process.cwd(), 'src', 'data', 'tools.json')
   return JSON.parse(fs.readFileSync(toolsPath, 'utf8'))
@@ -196,7 +241,15 @@ export function getSearchItems() {
     thumbDark: null,
   }))
 
-  return [...componentItems, ...iosItems, ...siteItems, ...toolItems, ...blogItems]
+  const docItems = getDocs().map((doc) => ({
+    title: doc.title,
+    description: doc.description,
+    href: doc.href,
+    type: 'Docs',
+    terms: ['docs', 'documentation'],
+  }))
+
+  return [...componentItems, ...iosItems, ...siteItems, ...toolItems, ...blogItems, ...docItems]
 }
 
 // The public URL of the file getExampleMarkup reads (same fallback to 1.html).

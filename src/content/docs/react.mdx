@@ -1,0 +1,54 @@
+---
+title: React and HTML
+description: Choose a source format, pass props, and handle loading, empty and error states.
+group: Guides
+order: 5
+---
+
+## Two formats
+
+Every component ships as plain HTML with Tailwind classes. Most also ship as React TSX.
+
+`add` installs TSX when your project uses TypeScript. Pass `--format` to choose:
+
+```sh
+npx tessera-ui@latest add application-buttons --format html
+npx tessera-ui@latest add application-buttons --format tsx
+```
+
+On the site, each component page has a Code tab with the HTML, JSX and TSX to copy.
+
+## Props
+
+A React variant renders its original design when you pass no props. To see the props a variant accepts, run:
+
+```sh
+npx tessera-ui@latest info application-buttons --json
+```
+
+Each prop lists its TypeScript type, whether it is required, its default, a description and an example.
+
+## Composition
+
+Generated React variants accept four props for adding your own content:
+
+- `children` replaces the component's main content.
+- `renderContent` renders the main content from a function.
+- `before` adds content ahead of the component's own.
+- `after` adds content following it.
+
+Components that model structured data, such as chat bubbles, navigation and marquees, keep their own specialized props.
+
+## States
+
+Variants that support application states take a `state` prop with three values beyond the default:
+
+- `loading` while data is on its way.
+- `empty` when there is nothing to show.
+- `error` when something failed.
+
+Each state has default content. Replace it with `loadingContent`, `emptyContent` or `errorContent`.
+
+## Dark mode
+
+Most components ship a matching dark variant. Component pages show the light or dark version to match the theme you're viewing the site in.
