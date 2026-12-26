@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 
 import { trackCopy } from '../../src/lib/track'
 import CodeBlock from './CodeBlock'
+import ProCodeLock from './ProCodeLock'
 
 const previewWidths = [
   { label: 'Mobile', width: '340px', icon: Smartphone },
@@ -66,12 +67,15 @@ ${indentMarkup(jsxMarkup)}
 }`
 }
 
+// `proLock` (a locked Pro piece, see ProCodeLock): no `markup` reaches the
+// page, so the preview loads the example file and the Code tab shows the lock.
 export default function ComponentPreview({
   component,
   markup,
   tsxMarkup,
   slug,
   themeVisibility,
+  proLock = null,
 }) {
   const [previewWidth, setPreviewWidth] = useState('100%')
   const [isPreviewVisible, setIsPreviewVisible] = useState(true)
@@ -195,7 +199,7 @@ export default function ComponentPreview({
                 <Icon className="size-4" />
               </button>
             ))}
-          {isPreviewVisible && (
+          {isPreviewVisible && !proLock && (
           <button
             type="button"
             onClick={copyCode}
@@ -213,7 +217,7 @@ export default function ComponentPreview({
       {isPreviewVisible ? (
         <iframe
           ref={iframeReference}
-          srcDoc={editableHtml}
+          {...(proLock ? { src: proLock.exampleSrc } : { srcDoc: editableHtml })}
           title={component.title}
           loading={component.index === 1 && !component.dark ? 'eager' : 'lazy'}
           onLoad={handlePreviewLoad}
@@ -222,6 +226,13 @@ export default function ComponentPreview({
             maxWidth: previewWidth,
             ...(component.wrapper ? {} : { height: `${previewHeight}px` }),
           }}
+        />
+      ) : proLock ? (
+        <ProCodeLock
+          component={proLock.component}
+          title={component.title}
+          repositoryPath={proLock.repositoryPath}
+          className="rounded-none border-0"
         />
       ) : (
         <div>

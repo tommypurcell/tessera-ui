@@ -433,6 +433,10 @@ async function buildInstallPlan(client, id, options) {
     throw new Error('provide a component id.')
   }
   const component = componentWithScreenshots(await client.component(id))
+  // Pro pieces on sale are published without source (scripts/build-agent-registry.mjs).
+  if (component.access?.tier === 'pro' && !component.files.length) {
+    throw new Error(component.access.note)
+  }
   const variant = await chooseVariant(component, options.variant)
   const { cwd, config } = projectContext(options)
   const format =

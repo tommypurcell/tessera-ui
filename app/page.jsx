@@ -82,6 +82,7 @@ function quickLookData({ byPath, tabs, iosTypeLabels }, heroPaths) {
       slug: piece.slug,
       title: piece.title,
       description: piece.description,
+      pro: piece.tier === 'pro',
       typeLabel: iosTypeLabels[piece.type],
       minIOS: piece.requirements.minIOS,
       preview: { video: piece.preview.video, poster: piece.preview.poster, frame: piece.preview.frame },

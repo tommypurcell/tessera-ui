@@ -558,6 +558,18 @@ html:has(.home) body {
 .field-strip-track::-webkit-scrollbar {
   display: none;
 }
+/* While drifting the row has no start or end: fade both edges, and drop
+   snapping, which would fight the drift. */
+.field-strip[data-drift] {
+  -webkit-mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.3), #000 24px, #000 calc(100% - 24px), rgb(0 0 0 / 0.3));
+  mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.3), #000 24px, #000 calc(100% - 24px), rgb(0 0 0 / 0.3));
+}
+.field-strip[data-drift] .field-strip-track {
+  scroll-snap-type: none;
+}
+.field-strip-clone {
+  display: contents;
+}
 .field-strip .field-tile {
   position: relative;
   translate: none;

@@ -16,6 +16,16 @@ export const pricing = {
 // True once either plan can be bought. Until then Pro is free in preview.
 export const checkoutReady = Boolean(pricing.checkoutUrl.yearly || pricing.checkoutUrl.lifetime)
 
+// Pro source leaves the public site once Pro can be bought: the component and
+// SwiftUI pages, markdown.md, /swift and the agent registry stop shipping it,
+// and buyers get it from the private tessera-ui-pro repo. While Pro is in
+// preview it stays free, as the site promises.
+export const proSourceLocked = checkoutReady
+
+// The private repo buyers are invited to (docs/stripe-go-live.md on feature/stripe-fulfillment:
+// the same value as the webhook's PRO_REPO). Pro files keep the same paths there.
+export const PRO_REPOSITORY_URL = `https://github.com/${process.env.NEXT_PUBLIC_PRO_REPO || 'tessera-ui/tessera-ui-pro'}`
+
 // "$59" style label. Whole dollars only, so no decimals.
 export function formatPrice(amount, currency = pricing.currency) {
   return new Intl.NumberFormat('en-US', { style: 'currency', currency, maximumFractionDigits: 0 }).format(amount)
