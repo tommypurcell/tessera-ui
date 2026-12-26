@@ -15,6 +15,11 @@ export default function sitemap() {
     '/example-sites',
     '/pricing',
     '/docs/agents',
+    '/terms',
+    '/privacy',
+    '/refunds',
+    '/license',
+    '/contact',
   ]
 
   const componentUrls = getCollectionNames().flatMap((category) => [
