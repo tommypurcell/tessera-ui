@@ -5,7 +5,9 @@ import { notFound } from 'next/navigation'
 import IosCard from '../../ui/IosCard'
 import IosCode from '../../ui/IosCode'
 import IosPhone from '../../ui/IosPhone'
-import { getIosPiece, getIosPieces, getIosSources, iosTypeLabels } from '../../../src/lib/ios-registry'
+import ProCodeLock from '../../ui/ProCodeLock'
+import { getIosPiece, getIosPieces, getIosSources, hasIosSource, iosTypeLabels } from '../../../src/lib/ios-registry'
+import { proSourceLocked } from '../../../src/lib/pricing'
 
 export const dynamicParams = false
 
@@ -58,10 +60,16 @@ export default async function IosPiecePage({ params }) {
   const position = pieces.findIndex((item) => item.slug === slug)
   const previous = pieces[position - 1]
   const next = pieces[position + 1]
-  const sources = getIosSources(piece)
+  // Once Pro is on sale a Pro piece's Swift stays off the page (see proSourceLocked).
+  // Also when this checkout has no copy of the Swift (it lives in the private repo).
+  const isProLocked = piece.tier === 'pro' && (proSourceLocked || !hasIosSource(piece))
+  const sources = isProLocked ? [] : getIosSources(piece)
   const related = piece.related.map((relatedSlug) => pieces.find((item) => item.slug === relatedSlug)).filter(Boolean)
   const req = piece.requirements
-  const pasteFiles = sources.filter(({ role }) => role !== 'demo')
+  // From the registry metadata, so the facts stay right when the code is withheld.
+  const pasteFiles = piece.files
+    .filter(({ role }) => role !== 'demo')
+    .map((file) => ({ ...file, filename: file.path.split('/').pop() }))
 
   const facts = [
     ['Type', iosTypeLabels[piece.type]],
@@ -194,7 +202,11 @@ export default async function IosPiecePage({ params }) {
         </div>
         <p className="mt-2 max-w-3xl text-[15px] leading-6 text-gray-600">{piece.integration.note}</p>
         <div className="mt-5">
-          <IosCode files={sources} />
+          {isProLocked ? (
+            <ProCodeLock component={`ios/${piece.slug}`} title={piece.title} repositoryPath={`registry/ios/${piece.slug}`} />
+          ) : (
+            <IosCode files={sources} />
+          )}
         </div>
         <p className="mt-3 text-xs text-gray-500">
           From {piece.source.repo}/{piece.source.path} · {piece.source.license} license

@@ -104,7 +104,9 @@ function describeProp({ name, type, required, default: defaultValue, description
 }
 
 function buildLayerTwo(manifest, section, sectionOfComponent, siteUrl) {
-  const { id, title, summary, tier, page, requirements, intent, variants, inputs, dependencies, behavior, accessibility } = manifest
+  const { id, title, summary, tier, page, requirements, intent, variants, inputs, dependencies, behavior, accessibility, access, files } = manifest
+  // A Pro manifest with its source withheld (Pro on sale): say how to get it instead.
+  const isSourceWithheld = tier === 'pro' && files.length === 0
   const firstVariantId = variants[0].id
   const variantFlag = variants.length > 1 ? ` --variant ${firstVariantId}` : ''
   const relatedLines = dependencies.components
@@ -120,9 +122,7 @@ function buildLayerTwo(manifest, section, sectionOfComponent, siteUrl) {
     '',
     '## Install',
     '',
-    '```sh',
-    `npx tessera-ui add ${id}${variantFlag} --yes`,
-    '```',
+    ...(isSourceWithheld ? [access.note] : ['```sh', `npx tessera-ui add ${id}${variantFlag} --yes`, '```']),
     '',
     '## Use when',
     '',

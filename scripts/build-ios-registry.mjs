@@ -6,7 +6,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-import { getIosPieces, iosTypeLabels } from '../src/lib/ios-registry.js'
+import { getIosPieces, hasIosSource, iosTypeLabels } from '../src/lib/ios-registry.js'
+import { proSourceLocked } from '../src/lib/pricing.js'
 
 const root = process.cwd()
 const iosRoot = path.join(root, 'registry', 'ios')
@@ -20,6 +21,10 @@ const problems = []
 for (const piece of pieces) {
   for (const file of piece.files) {
     const filePath = path.join(iosRoot, piece.slug, file.path)
+    // Pro Swift lives in the private repo; a checkout without it is fine.
+    if (!fs.existsSync(filePath) && piece.tier === 'pro') {
+      continue
+    }
     if (!fs.existsSync(filePath)) {
       problems.push(`${piece.slug}: missing ${file.path}`)
       continue
@@ -112,6 +117,10 @@ fs.mkdirSync(outRoot, { recursive: true })
 for (const piece of pieces) {
   fs.writeFileSync(path.join(outRoot, `${piece.slug}.json`), `${JSON.stringify(piece, null, 2)}\n`)
   fs.mkdirSync(path.join(outRoot, piece.slug), { recursive: true })
+  // Pro Swift stays in the private repo once Pro is on sale (proSourceLocked).
+  if ((proSourceLocked && piece.tier === 'pro') || !hasIosSource(piece)) {
+    continue
+  }
   for (const file of piece.files) {
     fs.copyFileSync(path.join(iosRoot, piece.slug, file.path), path.join(outRoot, piece.slug, path.basename(file.path)))
   }

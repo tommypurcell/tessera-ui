@@ -141,6 +141,17 @@ pnpm dev
 
 Use `pnpm release:check` before publishing. The site is statically exported to `out/`.
 
+## Pro checkout
+
+The /pricing buttons open Stripe payment links. They are read at build time, so set them in the deploy environment, not in code:
+
+| Variable | Plan |
+| --- | --- |
+| `NEXT_PUBLIC_STRIPE_LINK_YEARLY` | Pro yearly |
+| `NEXT_PUBLIC_STRIPE_LINK_LIFETIME` | Pro lifetime |
+
+Leave both unset and the site shows "Pro is free while in preview" and the buttons go to /components. `STRIPE_SECRET_KEY=... node scripts/stripe-setup.mjs` creates the links (add `SITE_URL` to change where buyers return; `--dry-run` calls nothing). Use test-mode links locally and live links only in production.
+
 ## Attribution
 
 Tessera UI started from HyperUI. Mark Mead holds the copyright to HyperUI's original component catalog and released it under the MIT License.

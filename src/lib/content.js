@@ -199,6 +199,13 @@ export function getSearchItems() {
   return [...componentItems, ...iosItems, ...siteItems, ...toolItems, ...blogItems]
 }
 
+// The public URL of the file getExampleMarkup reads (same fallback to 1.html).
+export function getExampleSrc(category, slug, index, dark) {
+  const filename = `${index}${dark ? '-dark' : ''}.html`
+  const hasFile = fs.existsSync(path.join(process.cwd(), 'public', 'examples', category, slug, filename))
+  return `/examples/${category}/${slug}/${hasFile ? filename : '1.html'}`
+}
+
 export function getExampleMarkup(category, slug, index, dark) {
   const filename = `${index}${dark ? '-dark' : ''}.html`
   const filePath = path.join(process.cwd(), 'public', 'examples', category, slug, filename)
@@ -229,7 +236,8 @@ export function getRegistryTsxSource(category, slug, index, dark) {
   }
 
   const tsxSourcePath = path.resolve(path.dirname(registryFilePath), registryVariant.source.tsx)
-  return fs.readFileSync(tsxSourcePath, 'utf8').trim()
+  // Pro TSX may not be in this checkout (it lives in the private repo).
+  return fs.existsSync(tsxSourcePath) ? fs.readFileSync(tsxSourcePath, 'utf8').trim() : null
 }
 
 export function getRegistryEntry(category, slug) {

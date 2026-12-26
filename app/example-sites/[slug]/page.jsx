@@ -5,8 +5,9 @@ import { SheetwiseHero } from '../../../registry/components/marketing/rebuilt-se
 import { SheetwisePricing } from '../../../registry/components/marketing/rebuilt-sections/tsx/SheetwisePricing'
 import { SheetwiseTrustStrip } from '../../../registry/components/marketing/rebuilt-sections/tsx/SheetwiseTrustStrip'
 import { SheetwiseWorkflow } from '../../../registry/components/marketing/rebuilt-sections/tsx/SheetwiseWorkflow'
-import { FinanceWorkspace } from '../../../registry/components/application/rebuilt-dashboard/tsx/FinanceWorkspace'
-import { OpsDashboardWorkspace } from '../../../registry/components/application/rebuilt-dashboard/tsx/OpsDashboardWorkspace'
+// Pro TSX: real files when this build has Pro source, a placeholder otherwise (next.config.mjs).
+import { FinanceWorkspace } from '@pro-workspaces/finance'
+import { OpsDashboardWorkspace } from '@pro-workspaces/ops'
 import { getExampleSite, getExampleSites } from '../../../src/data/example-sites'
 import TemplateSite from '../TemplateSite'
 

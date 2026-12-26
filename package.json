@@ -40,7 +40,7 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "pnpm registry:validate && pnpm props:verify && pnpm props:typecheck && pnpm registry:build && pnpm registry:ios && pnpm screenshots:verify && next build",
+    "build": "node scripts/fetch-pro-source.mjs && pnpm registry:validate && pnpm props:verify && pnpm props:typecheck && pnpm registry:build && pnpm registry:ios && pnpm screenshots:verify && next build",
     "start": "next start",
     "check": "eslint .",
     "test": "playwright test --project=chromium",
@@ -55,6 +55,8 @@
     "registry:validate": "node scripts/validate-registry.mjs",
     "registry:build": "node scripts/build-agent-registry.mjs",
     "registry:ios": "node scripts/build-ios-registry.mjs",
+    "pro:export": "node scripts/export-pro-source.mjs",
+    "pro:fetch": "node scripts/fetch-pro-source.mjs",
     "props:verify": "node scripts/verify-component-prop-contracts.mjs",
     "props:typecheck": "node scripts/typecheck-component-sources.mjs",
     "screenshots:generate": "node scripts/capture-component-screenshots.mjs",
