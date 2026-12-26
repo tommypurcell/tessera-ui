@@ -37,10 +37,10 @@ export function AnnouncementsVariant1Dark({
     <>
       <div className="border-b border-gray-200 bg-gray-100 px-4 py-2 text-gray-900 dark:border-gray-700 dark:bg-gray-800 dark:text-white">
         <p className="text-center font-medium">
-          Lorem, ipsum dolor
+          Version 2.0 is live with offline sync.
           <a href="#" className="inline-block underline">
             {' '}
-            sit amet consectetur{' '}
+            See what’s new{' '}
           </a>
         </p>
       </div>

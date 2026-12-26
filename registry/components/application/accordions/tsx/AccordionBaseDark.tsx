@@ -59,10 +59,9 @@ export function AccordionBaseDark({
 
           <div className="p-4">
             <p className="text-gray-700 dark:text-gray-200">
-              Lorem, ipsum dolor sit amet consectetur adipisicing elit. Deserunt similique, quae hic
-              dicta quo facere facilis praesentium a sunt, est quia pariatur nam, modi aut minus
-              iste odio consectetur molestias iusto cupiditate ullam laborum veniam quos officia.
-              Quos, temporibus perspiciatis!
+              Every workspace includes shared projects, a task board, file storage, and real-time
+              comments. Invite unlimited guests, set due dates, and track progress from a single
+              dashboard without installing anything.
             </p>
           </div>
         </details>
@@ -90,10 +89,9 @@ export function AccordionBaseDark({
 
           <div className="p-4">
             <p className="text-gray-700 dark:text-gray-200">
-              Lorem, ipsum dolor sit amet consectetur adipisicing elit. Deserunt similique, quae hic
-              dicta quo facere facilis praesentium a sunt, est quia pariatur nam, modi aut minus
-              iste odio consectetur molestias iusto cupiditate ullam laborum veniam quos officia.
-              Quos, temporibus perspiciatis!
+              Create a free account with your work email, then import tasks from a spreadsheet or
+              start from a template. Most teams finish setup in under ten minutes and invite their
+              colleagues on day one.
             </p>
           </div>
         </details>
@@ -121,10 +119,9 @@ export function AccordionBaseDark({
 
           <div className="p-4">
             <p className="text-gray-700 dark:text-gray-200">
-              Lorem, ipsum dolor sit amet consectetur adipisicing elit. Deserunt similique, quae hic
-              dicta quo facere facilis praesentium a sunt, est quia pariatur nam, modi aut minus
-              iste odio consectetur molestias iusto cupiditate ullam laborum veniam quos officia.
-              Quos, temporibus perspiciatis!
+              All plans include email support with a one-business-day response time and a searchable
+              help center. Pro and Business customers also get live chat, onboarding calls, and a
+              dedicated success manager.
             </p>
           </div>
         </details>

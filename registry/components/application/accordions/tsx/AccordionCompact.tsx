@@ -59,10 +59,9 @@ export function AccordionCompact({
 
           <div className="p-3">
             <p className="text-gray-700">
-              Lorem, ipsum dolor sit amet consectetur adipisicing elit. Deserunt similique, quae hic
-              dicta quo facere facilis praesentium a sunt, est quia pariatur nam, modi aut minus
-              iste odio consectetur molestias iusto cupiditate ullam laborum veniam quos officia.
-              Quos, temporibus perspiciatis!
+              Your plan includes 100 GB of storage shared across the workspace, and you are using 64
+              GB. Files in the trash still count toward the limit until they are permanently deleted
+              after 30 days.
             </p>
           </div>
         </details>
@@ -90,10 +89,9 @@ export function AccordionCompact({
 
           <div className="p-3">
             <p className="text-gray-700">
-              Lorem, ipsum dolor sit amet consectetur adipisicing elit. Deserunt similique, quae hic
-              dicta quo facere facilis praesentium a sunt, est quia pariatur nam, modi aut minus
-              iste odio consectetur molestias iusto cupiditate ullam laborum veniam quos officia.
-              Quos, temporibus perspiciatis!
+              You are signed in on three devices: this laptop in Lisbon, a phone, and a desktop
+              browser last active two days ago. Sign out of any session you do not recognize and
+              update your password.
             </p>
           </div>
         </details>
@@ -121,10 +119,9 @@ export function AccordionCompact({
 
           <div className="p-3">
             <p className="text-gray-700">
-              Lorem, ipsum dolor sit amet consectetur adipisicing elit. Deserunt similique, quae hic
-              dicta quo facere facilis praesentium a sunt, est quia pariatur nam, modi aut minus
-              iste odio consectetur molestias iusto cupiditate ullam laborum veniam quos officia.
-              Quos, temporibus perspiciatis!
+              Download invoices for every payment since you joined. Each invoice lists your plan,
+              seat count, tax, and billing address, and you can add a VAT number to have it printed
+              on future receipts.
             </p>
           </div>
         </details>

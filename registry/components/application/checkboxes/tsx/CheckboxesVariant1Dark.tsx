@@ -46,7 +46,7 @@ export function CheckboxesVariant1Dark({
                   id="Option1"
                 />
       
-                <span className="font-medium text-gray-700 dark:text-gray-200"> Option 1 </span>
+                <span className="font-medium text-gray-700 dark:text-gray-200"> Comments </span>
               </label>
       
               <label htmlFor="Option2" className="inline-flex items-center gap-3">
@@ -56,7 +56,7 @@ export function CheckboxesVariant1Dark({
                   id="Option2"
                 />
       
-                <span className="font-medium text-gray-700 dark:text-gray-200"> Option 2 </span>
+                <span className="font-medium text-gray-700 dark:text-gray-200"> Mentions </span>
               </label>
       
               <label htmlFor="Option3" className="inline-flex items-center gap-3">
@@ -66,7 +66,7 @@ export function CheckboxesVariant1Dark({
                   id="Option3"
                 />
       
-                <span className="font-medium text-gray-700 dark:text-gray-200"> Option 3 </span>
+                <span className="font-medium text-gray-700 dark:text-gray-200"> Weekly digest </span>
               </label>
             </div>
           </fieldset>

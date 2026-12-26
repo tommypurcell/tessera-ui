@@ -43,11 +43,10 @@ export function MediaVariant3({
             />
       
             <div>
-              <h3 className="font-medium text-gray-900 sm:text-lg">Title goes here</h3>
+              <h3 className="font-medium text-gray-900 sm:text-lg">Your order has shipped</h3>
       
               <p className="mt-0.5 text-gray-700">
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptates voluptas distinctio
-                nesciunt quas non animi.
+                The ceramic pour-over set is on its way and should arrive by Tuesday afternoon.
               </p>
             </div>
           </div>

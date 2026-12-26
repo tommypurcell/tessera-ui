@@ -40,9 +40,9 @@ export function LogoCloudsVariant3({
               <h2 className="text-2xl font-bold text-gray-900 sm:text-3xl">Trusted by many</h2>
       
               <p className="mt-4 text-pretty text-gray-700">
-                Lorem, ipsum dolor sit amet consectetur adipisicing elit. Sed voluptas delectus alias
-                magni velit! Dicta corrupti dignissimos dolor consequatur illum tempore consectetur hic a
-                cupiditate sunt quam, earum nisi aperiam.
+                More than 4,000 companies, from two-person startups to global retailers, rely on our
+                platform to run payments, manage subscriptions, and keep their customers coming back
+                every month.
               </p>
             </div>
       

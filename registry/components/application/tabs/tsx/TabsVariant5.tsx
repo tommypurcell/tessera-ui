@@ -63,10 +63,9 @@ export function TabsVariant5({
 
       <div role="tabpanel" className="mt-4">
         <p className="text-gray-700">
-          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Deserunt similique, quae hic
-          dicta quo facere facilis praesentium a sunt, est quia pariatur nam, modi aut minus iste
-          odio consectetur molestias iusto cupiditate ullam laborum veniam quos officia. Quos,
-          temporibus perspiciatis!
+          This week’s featured pick is a guide to slow travel in the Azores, with a three-day hiking
+          route, the best family-run guesthouses, and where to find the islands’ famous stew cooked
+          in volcanic soil.
         </p>
       </div>
     </>

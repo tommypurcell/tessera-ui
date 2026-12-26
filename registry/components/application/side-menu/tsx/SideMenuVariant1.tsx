@@ -178,9 +178,9 @@ export function SideMenuVariant1({
             />
 
             <p className="text-xs text-gray-900">
-              <strong className="block font-medium">Eric Frusciante</strong>
+              <strong className="block font-medium">Eric Halvorsen</strong>
 
-              <span> eric@frusciante.com </span>
+              <span> eric@example.com </span>
             </p>
           </a>
         </div>

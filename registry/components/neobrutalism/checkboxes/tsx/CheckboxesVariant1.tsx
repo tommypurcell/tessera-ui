@@ -46,7 +46,7 @@ export function CheckboxesVariant1({
               id="Option1"
             />
 
-            <span className="font-semibold"> Option 1 </span>
+            <span className="font-semibold"> Product updates </span>
           </label>
 
           <label htmlFor="Option2" className="inline-flex items-center gap-3 text-black">
@@ -56,7 +56,7 @@ export function CheckboxesVariant1({
               id="Option2"
             />
 
-            <span className="font-semibold"> Option 2 </span>
+            <span className="font-semibold"> Event invites </span>
           </label>
 
           <label htmlFor="Option3" className="inline-flex items-center gap-3 text-black">
@@ -66,7 +66,7 @@ export function CheckboxesVariant1({
               id="Option3"
             />
 
-            <span className="font-semibold"> Option 3 </span>
+            <span className="font-semibold"> Tips and tutorials </span>
           </label>
         </div>
       </fieldset>

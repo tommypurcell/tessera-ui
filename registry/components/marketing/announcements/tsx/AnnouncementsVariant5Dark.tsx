@@ -38,10 +38,10 @@ export function AnnouncementsVariant5Dark({
       <div className="fixed inset-x-0 bottom-0 z-auto p-4">
         <div className="rounded border border-gray-200 bg-gray-100 px-4 py-2 text-gray-900 dark:border-gray-700 dark:bg-gray-800 dark:text-white">
           <p className="text-center font-medium">
-            Lorem, ipsum dolor
+            New: export any dashboard to PDF.
             <a href="#" className="inline-block underline">
               {' '}
-              sit amet consectetur{' '}
+              Learn more{' '}
             </a>
           </p>
         </div>

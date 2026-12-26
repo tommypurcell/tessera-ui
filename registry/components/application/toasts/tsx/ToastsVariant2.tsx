@@ -57,7 +57,7 @@ export function ToastsVariant2({
             <strong className="block leading-tight font-medium text-red-800"> Error </strong>
 
             <p className="mt-0.5 text-sm text-red-700">
-              Lorem ipsum dolor sit amet consectetur, adipisicing elit. Ducimus, dignissimos.
+              We couldn’t upload report.pdf. Check your connection and try again.
             </p>
           </div>
         </div>

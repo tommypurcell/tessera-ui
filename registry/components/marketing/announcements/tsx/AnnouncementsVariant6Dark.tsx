@@ -40,10 +40,10 @@ export function AnnouncementsVariant6Dark({
           <span> </span>
 
           <p className="text-center font-medium">
-            Lorem, ipsum dolor
+            Our 2025 remote work report is out.
             <a href="#" className="inline-block underline">
               {' '}
-              sit amet consectetur{' '}
+              Read it free{' '}
             </a>
           </p>
 

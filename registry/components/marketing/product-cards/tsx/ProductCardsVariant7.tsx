@@ -50,8 +50,8 @@ export function ProductCardsVariant7({
           <strong className="text-xl font-medium text-gray-900"> Aloe Vera </strong>
 
           <p className="mt-2 text-pretty text-gray-700">
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Amet officia rem vel voluptatum
-            in eum vitae aliquid at sed dignissimos.
+            An easy-care succulent that thrives on a sunny windowsill. Arrives in a ceramic pot and
+            only needs water every two to three weeks.
           </p>
 
           <span className="mt-4 block rounded-md border border-indigo-900 bg-indigo-900 px-5 py-3 text-sm font-medium tracking-widest text-white uppercase transition-colors hover:bg-white hover:text-indigo-900">

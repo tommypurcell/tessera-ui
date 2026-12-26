@@ -43,11 +43,10 @@ export function MediaVariant4({
             />
       
             <div>
-              <h3 className="font-medium text-gray-900 sm:text-lg">Title goes here</h3>
+              <h3 className="font-medium text-gray-900 sm:text-lg">New reply from Marcus</h3>
       
               <p className="mt-0.5 text-gray-700">
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptates voluptas distinctio
-                nesciunt quas non animi.
+                Thanks for the quick fix! The export works again and the whole team is thrilled.
               </p>
             </div>
           </div>

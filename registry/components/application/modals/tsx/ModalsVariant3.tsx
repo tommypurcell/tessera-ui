@@ -49,11 +49,11 @@ export function ModalsVariant3({
             className="m-auto max-w-xl rounded-lg bg-white p-6 shadow-lg backdrop:bg-black/50"
           >
             <div className="flex flex-col gap-4">
-              <h2 id="modalTitle" className="text-xl font-bold text-gray-900 sm:text-2xl">Modal Title</h2>
+              <h2 id="modalTitle" className="text-xl font-bold text-gray-900 sm:text-2xl">Publish changes?</h2>
       
               <p id="modalDescription" className="text-pretty text-gray-700">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque euismod, nisi eu
-                consectetur. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                Your edits to the pricing page will go live for every visitor right away. You can
+                roll back to the previous version from page history at any time.
               </p>
       
               <div className="flex justify-end gap-2">

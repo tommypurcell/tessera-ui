@@ -41,9 +41,8 @@ export function ContactFormsVariant5({
             <h2 className="text-2xl font-bold text-gray-900 sm:text-3xl">Get in touch</h2>
 
             <p className="mt-4 text-pretty text-gray-700">
-              Lorem, ipsum dolor sit amet consectetur adipisicing elit. Sed voluptas delectus alias
-              magni velit! Dicta corrupti dignissimos dolor consequatur illum tempore consectetur
-              hic a cupiditate sunt quam, earum nisi aperiam.
+              Have a question about pricing, a partnership idea, or just want to say hello? Send us
+              a message and someone from our team will get back to you within one business day.
             </p>
 
             <dl className="mt-6 space-y-3">

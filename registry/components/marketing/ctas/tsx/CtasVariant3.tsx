@@ -39,13 +39,13 @@ export function CtasVariant3({
         <div className="p-8 md:p-12 lg:px-16 lg:py-24">
           <div className="mx-auto max-w-xl text-center ltr:sm:text-left rtl:sm:text-right">
             <h2 className="text-2xl font-bold text-gray-900 md:text-3xl">
-              Lorem, ipsum dolor sit amet consectetur adipisicing elit
+              Turn first-time visitors into loyal customers
             </h2>
 
             <p className="hidden text-gray-500 md:mt-4 md:block">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Et, egestas tempus tellus
-              etiam sed. Quam a scelerisque amet ullamcorper eu enim et fermentum, augue. Aliquet
-              amet volutpat quisque ut interdum tincidunt duis.
+              Personalized product recommendations, abandoned cart reminders, and loyalty rewards
+              that work out of the box. Set everything up in an afternoon and watch repeat orders
+              grow month over month.
             </p>
 
             <div className="mt-4 md:mt-8">

@@ -38,7 +38,7 @@ export function DividersVariant6Dark({
       <span className="flex items-center">
             <span className="h-px flex-1 bg-linear-to-r from-transparent to-gray-300 dark:to-gray-600"></span>
       
-            <span className="shrink-0 ps-4 text-gray-900 dark:text-white"> Title goes here </span>
+            <span className="shrink-0 ps-4 text-gray-900 dark:text-white"> Related articles </span>
           </span>
     </>
   )

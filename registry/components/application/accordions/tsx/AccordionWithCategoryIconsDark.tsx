@@ -76,10 +76,9 @@ export function AccordionWithCategoryIconsDark({
 
           <div className="p-4">
             <p className="text-gray-700 dark:text-gray-200">
-              Lorem, ipsum dolor sit amet consectetur adipisicing elit. Deserunt similique, quae hic
-              dicta quo facere facilis praesentium a sunt, est quia pariatur nam, modi aut minus
-              iste odio consectetur molestias iusto cupiditate ullam laborum veniam quos officia.
-              Quos, temporibus perspiciatis!
+              Install the CLI, run the init command in your project root, and follow the prompts.
+              The wizard creates a config file, connects your repository, and deploys your first
+              preview in about two minutes.
             </p>
           </div>
         </details>
@@ -129,10 +128,9 @@ export function AccordionWithCategoryIconsDark({
 
           <div className="p-4">
             <p className="text-gray-700 dark:text-gray-200">
-              Lorem, ipsum dolor sit amet consectetur adipisicing elit. Deserunt similique, quae hic
-              dicta quo facere facilis praesentium a sunt, est quia pariatur nam, modi aut minus
-              iste odio consectetur molestias iusto cupiditate ullam laborum veniam quos officia.
-              Quos, temporibus perspiciatis!
+              Settings live in a single config file at the root of your project. Override the build
+              command, output directory, and environment variables per branch, then commit the file
+              to share it with your team.
             </p>
           </div>
         </details>
@@ -177,10 +175,9 @@ export function AccordionWithCategoryIconsDark({
 
           <div className="p-4">
             <p className="text-gray-700 dark:text-gray-200">
-              Lorem, ipsum dolor sit amet consectetur adipisicing elit. Deserunt similique, quae hic
-              dicta quo facere facilis praesentium a sunt, est quia pariatur nam, modi aut minus
-              iste odio consectetur molestias iusto cupiditate ullam laborum veniam quos officia.
-              Quos, temporibus perspiciatis!
+              If a build fails, open the deploy log and look for the first red line. Most errors
+              come from a missing environment variable or a runtime version mismatch, and both can
+              be fixed in project settings.
             </p>
           </div>
         </details>

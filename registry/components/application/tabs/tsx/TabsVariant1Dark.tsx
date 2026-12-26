@@ -65,10 +65,9 @@ export function TabsVariant1Dark({
 
       <div role="tabpanel" className="mt-4">
         <p className="text-gray-700 dark:text-gray-200">
-          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Deserunt similique, quae hic
-          dicta quo facere facilis praesentium a sunt, est quia pariatur nam, modi aut minus iste
-          odio consectetur molestias iusto cupiditate ullam laborum veniam quos officia. Quos,
-          temporibus perspiciatis!
+          Your profile is what teammates see when you comment, share files, or join a project. Add a
+          photo, your role, and a short bio so people know who they are working with and the best
+          time to reach you.
         </p>
       </div>
     </>

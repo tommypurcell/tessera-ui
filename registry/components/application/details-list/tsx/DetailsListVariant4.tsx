@@ -42,34 +42,34 @@ export function DetailsListVariant4({
               <div className="grid grid-cols-1 gap-1 p-3 sm:grid-cols-3 sm:gap-4">
                 <dt className="font-medium text-gray-900">Title</dt>
       
-                <dd className="text-gray-700 sm:col-span-2">Mr</dd>
+                <dd className="text-gray-700 sm:col-span-2">Ms</dd>
               </div>
       
               <div className="grid grid-cols-1 gap-1 p-3 sm:grid-cols-3 sm:gap-4">
                 <dt className="font-medium text-gray-900">Name</dt>
       
-                <dd className="text-gray-700 sm:col-span-2">John Frusciante</dd>
+                <dd className="text-gray-700 sm:col-span-2">Priya Raman</dd>
               </div>
       
               <div className="grid grid-cols-1 gap-1 p-3 sm:grid-cols-3 sm:gap-4">
                 <dt className="font-medium text-gray-900">Occupation</dt>
       
-                <dd className="text-gray-700 sm:col-span-2">Guitarist</dd>
+                <dd className="text-gray-700 sm:col-span-2">Product Designer</dd>
               </div>
       
               <div className="grid grid-cols-1 gap-1 p-3 sm:grid-cols-3 sm:gap-4">
                 <dt className="font-medium text-gray-900">Salary</dt>
       
-                <dd className="text-gray-700 sm:col-span-2">$1,000,000+</dd>
+                <dd className="text-gray-700 sm:col-span-2">$148,000</dd>
               </div>
       
               <div className="grid grid-cols-1 gap-1 p-3 sm:grid-cols-3 sm:gap-4">
                 <dt className="font-medium text-gray-900">Bio</dt>
       
                 <dd className="text-gray-700 sm:col-span-2">
-                  Lorem ipsum dolor, sit amet consectetur adipisicing elit. Et facilis debitis explicabo
-                  doloremque impedit nesciunt dolorem facere, dolor quasi veritatis quia fugit aperiam
-                  aspernatur neque molestiae labore aliquam soluta architecto?
+                  Priya leads design for the payments team, turning complex checkout flows into
+                  simple, friendly screens. Before that she spent six years at a travel startup in
+                  Toronto, and she still mentors new designers every week.
                 </dd>
               </div>
             </dl>

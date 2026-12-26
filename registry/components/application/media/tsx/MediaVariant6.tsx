@@ -43,11 +43,10 @@ export function MediaVariant6({
             />
       
             <div>
-              <h3 className="font-medium text-gray-900 sm:text-lg">Title goes here</h3>
+              <h3 className="font-medium text-gray-900 sm:text-lg">Invoice #2041 is due soon</h3>
       
               <p className="mt-0.5 text-gray-700">
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptates voluptas distinctio
-                nesciunt quas non animi.
+                Your November payment of $480 is due in three days. Pay online in a single click.
               </p>
             </div>
           </div>

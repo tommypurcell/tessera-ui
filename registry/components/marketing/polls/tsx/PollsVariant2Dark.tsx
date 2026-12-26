@@ -42,9 +42,9 @@ export function PollsVariant2Dark({
           </h2>
 
           <p className="mt-4 text-pretty text-gray-700 dark:text-gray-200">
-            Lorem ipsum dolor sit, amet consectetur adipisicing elit. Saepe maiores exercitationem
-            id soluta eaque harum eligendi distinctio sapiente esse ad! Sit expedita eos quam
-            numquam ea, assumenda officiis minus ut!
+            We’re booking a table for the team lunch on Friday. Vote for your favorite before
+            Thursday at noon and we’ll reserve a spot at the winner. Any dietary needs? Add them in
+            the team chat.
           </p>
         </div>
 
@@ -69,7 +69,7 @@ export function PollsVariant2Dark({
                     className="size-5 rounded border-gray-300 shadow-sm dark:border-gray-600"
                   />
 
-                  <span className="font-medium text-gray-900 dark:text-white"> Option 1 </span>
+                  <span className="font-medium text-gray-900 dark:text-white"> Noodle bar </span>
                 </div>
               </label>
 
@@ -93,7 +93,7 @@ export function PollsVariant2Dark({
                     className="size-5 rounded border-gray-300 shadow-sm dark:border-gray-600"
                   />
 
-                  <span className="font-medium text-gray-900 dark:text-white"> Option 2 </span>
+                  <span className="font-medium text-gray-900 dark:text-white"> Taco truck </span>
                 </div>
               </label>
 
@@ -117,7 +117,7 @@ export function PollsVariant2Dark({
                     className="size-5 rounded border-gray-300 shadow-sm dark:border-gray-600"
                   />
 
-                  <span className="font-medium text-gray-900 dark:text-white"> Option 3 </span>
+                  <span className="font-medium text-gray-900 dark:text-white"> Salad place </span>
                 </div>
               </label>
 

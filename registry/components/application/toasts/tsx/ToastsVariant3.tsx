@@ -57,7 +57,7 @@ export function ToastsVariant3({
             <strong className="block leading-tight font-medium text-amber-800"> Warning </strong>
 
             <p className="mt-0.5 text-sm text-amber-700">
-              Lorem ipsum dolor sit amet consectetur, adipisicing elit. Ducimus, dignissimos.
+              Your storage is 90% full. Free up space to keep syncing.
             </p>
           </div>
         </div>

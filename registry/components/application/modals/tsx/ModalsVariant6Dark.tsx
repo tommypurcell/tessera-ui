@@ -51,7 +51,7 @@ export function ModalsVariant6Dark({
             <div className="flex flex-col gap-4">
               <div className="flex items-start justify-between">
                 <h2 id="modalTitle" className="text-xl font-bold text-gray-900 sm:text-2xl dark:text-white">
-                  Modal Title
+                  Delete workspace
                 </h2>
       
                 <button
@@ -79,8 +79,8 @@ export function ModalsVariant6Dark({
               </div>
       
               <p id="modalDescription" className="text-pretty text-gray-700 dark:text-gray-200">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque euismod, nisi eu
-                consectetur. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                This permanently deletes the Brightside workspace, including 42 projects, all files,
+                and member access. This cannot be undone, so export anything you want to keep first.
               </p>
       
               <label htmlFor="Confirm" className="block">
