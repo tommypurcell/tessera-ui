@@ -30,6 +30,16 @@ const columns = [
     links: [
       ['GitHub', 'https://github.com/tommypurcell/tessera-ui'],
       ['npm', 'https://www.npmjs.com/package/tessera-ui'],
+      ['Contact', '/contact'],
+    ],
+  },
+  {
+    title: 'Legal',
+    links: [
+      ['Terms', '/terms'],
+      ['Privacy', '/privacy'],
+      ['Refunds', '/refunds'],
+      ['License', '/license'],
     ],
   },
 ]
@@ -39,7 +49,7 @@ export default function SiteFooter() {
   const iosCount = getIosPieces().length
   return (
     <footer className="relative mt-16 overflow-hidden border-t border-gray-200">
-      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-10 px-4 pt-14 pb-10 md:grid-cols-[2fr_1fr_1fr_1fr]">
+      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-10 px-4 pt-14 pb-10 md:grid-cols-[2fr_1fr_1fr_1fr_1fr]">
         <div className="col-span-2 md:col-span-1">
           <Link href="/" className="inline-flex items-center gap-2 font-medium text-gray-950">
             <img src="/logo-mark.svg" alt="" width="24" height="24" className="size-6" />

@@ -167,6 +167,10 @@ export default function PricingCards({ counts }) {
           </Cta>
         </article>
       </div>
+      <p className="pr-preview-note">
+        By buying you agree to the <Link href="/terms">Terms</Link> and the <Link href="/license">Pro License</Link>. Refunds within 14
+        days, see <Link href="/refunds">Refund Policy</Link>.
+      </p>
       {!checkoutReady && (
         <p className="pr-preview-note">
           Pro is free while in preview. <Link href="/components">Add any Pro component today with the CLI.</Link>
