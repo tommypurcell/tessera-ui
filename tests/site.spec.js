@@ -22,7 +22,8 @@ test.describe('Next.js site', () => {
   test('renders catalog pages with component previews', async ({ page }) => {
     await page.goto('/components/application/accordions')
     await expect(page).toHaveTitle('Free Tailwind CSS Accordions | Tessera UI')
-    const previewFrame = page.locator('iframe[title="Base"]')
+    // Light and dark previews are both in the page; the light one shows in light mode.
+    const previewFrame = page.locator('#component-1 iframe[title="Base"]')
     await expect(previewFrame).toBeVisible()
     await expect(previewFrame.contentFrame().locator('body')).toContainText(
       'What are the basic features?',
@@ -50,7 +51,7 @@ test.describe('Next.js site', () => {
     page,
   }) => {
     await page.goto('/components/application/accordions')
-    await page.getByRole('button', { name: 'Toggle preview and code' }).first().click()
+    await page.locator('#component-1').getByRole('tab', { name: 'Code' }).click()
 
     const codeFormatTabs = page.getByRole('tablist', { name: 'Code format' }).first()
     await expect(codeFormatTabs.getByRole('tab', { name: 'HTML' })).toHaveAttribute(
@@ -68,7 +69,7 @@ test.describe('Next.js site', () => {
 
   test('uses a registry TSX source for components beyond accordions', async ({ page }) => {
     await page.goto('/components/application/modals')
-    await page.getByRole('button', { name: 'Toggle preview and code' }).first().click()
+    await page.locator('#component-1').getByRole('tab', { name: 'Code' }).click()
     await page.getByRole('tab', { name: 'TSX' }).first().click()
 
     await expect(page.getByRole('tabpanel').first()).toContainText(
@@ -87,12 +88,13 @@ test.describe('Next.js site', () => {
     expect(dialogBox).not.toBeNull()
     expect(viewport).not.toBeNull()
     expect(Math.abs(dialogBox.x + dialogBox.width / 2 - viewport.width / 2)).toBeLessThan(2)
-    const input = dialog.getByPlaceholder('Search components and articles')
+    const input = dialog.getByPlaceholder('Search components, SwiftUI and pages')
     await expect(input).toBeFocused()
     await input.fill('pie')
     await expect(dialog.getByText('Charts', { exact: true })).toBeVisible()
+    // Enter opens the top result, a component page (today Donut Chart for "pie").
     await input.press('Enter')
-    await expect(page).toHaveURL(/\/components\/application\/charts\/?$/)
+    await expect(page).toHaveURL(/\/components\/application\/[a-z-]+\/?$/)
   })
 
   test('generates a dark-mode result in the browser', async ({ page }) => {
@@ -117,14 +119,14 @@ test('switches the site to persistent dark mode', async ({ page }) => {
 
 test('uses authored dark component variants when dark mode is active', async ({ page }) => {
   await page.goto('/components/application/accordions')
-  await expect(page.getByRole('heading', { name: 'Base', exact: true }).first()).toBeVisible()
+  // Each variant has a light and a dark section; the theme shows one of them.
+  await expect(page.locator('#component-1')).toBeVisible()
+  await expect(page.locator('#component-1-dark')).toBeHidden()
 
   await page.getByRole('button', { name: 'Switch to dark mode' }).click()
 
-  await expect(
-    page.getByRole('heading', { name: 'Base (Dark)', exact: true }).first(),
-  ).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'Base', exact: true }).first()).toBeHidden()
+  await expect(page.locator('#component-1-dark')).toBeVisible()
+  await expect(page.locator('#component-1')).toBeHidden()
 })
 
 test('links to the marketing collection and renders the signal marquee', async ({ page }) => {
@@ -137,7 +139,8 @@ test('links to the marketing collection and renders the signal marquee', async (
   await page.goto('/components/marketing')
   await expect(page.getByRole('heading', { name: 'Marketing', exact: true }).first()).toBeVisible()
 
-  await expect(page.getByRole('link', { name: 'Signal Marquee', exact: true })).toHaveAttribute(
+  // The sidebar links it too; check the card in the page.
+  await expect(page.locator('#main-content').getByRole('link', { name: 'Signal Marquee', exact: true })).toHaveAttribute(
     'href',
     '/components/marketing/marquee/',
   )
@@ -188,7 +191,7 @@ test('links to Building Blocks and renders its Tailwind-first primitives', async
   await page.getByRole('link', { name: /^Building Blocks / }).click()
   await expect(page.getByRole('heading', { name: 'Building Blocks' }).first()).toBeVisible()
 
-  await page.getByRole('link', { name: 'Dots', exact: true }).click()
+  await page.locator('#main-content').getByRole('link', { name: 'Dots', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Color dot' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Status dot' })).toBeVisible()
   await expect(page.locator('iframe[title="Color dot"]')).toBeVisible()
@@ -211,10 +214,40 @@ test('renders the atom library building blocks', async ({ page }) => {
 test('renders neobrutalism select previews without a nested 404 page', async ({ page }) => {
   await page.goto('/components/neobrutalism/selects')
 
-  const previewFrame = page.locator('iframe[title="Base"]')
+  const previewFrame = page.locator('#component-1 iframe[title="Base"]')
   await expect(previewFrame).toBeVisible()
   await expect(previewFrame.contentFrame().getByLabel('Headliner')).toBeVisible()
   await expect(previewFrame.contentFrame().getByRole('heading', { name: 'Page not found' })).toHaveCount(
     0,
   )
+})
+
+test('sends Copy on a Pro piece in the quick look to pricing', async ({ page }) => {
+  await page.goto('/')
+  await page.evaluate(() =>
+    window.dispatchEvent(
+      new CustomEvent('tessera:quicklook', { detail: { kind: 'web', slug: 'agent-swarm', category: 'application', from: 'hero' } }),
+    ),
+  )
+  const panel = page.locator('.quick-panel')
+  await expect(panel.locator('.quick-tag')).toHaveText('Pro')
+  await panel.getByRole('button', { name: 'Copy install' }).click()
+  await expect(page).toHaveURL(/\/pricing\/?$/)
+})
+
+test('serves the agent map: llms.txt, a section, a contract and the docs page', async ({ page, request }) => {
+  const layerZero = await (await request.get('/llms.txt')).text()
+  expect(layerZero).toContain('/context/charts.md')
+  expect(layerZero).toContain('/context/form-inputs.md')
+
+  const sectionMap = await (await request.get('/context/ai-and-agents.md')).text()
+  expect(sectionMap).toContain('`application-agent-swarm`')
+
+  const contract = await request.get('/context/ai-and-agents/application-agent-swarm.md')
+  expect(contract.ok()).toBe(true)
+  expect(await contract.text()).toContain('## Use when')
+
+  await page.goto('/docs/agents')
+  await expect(page.getByRole('heading', { name: 'Agent map', exact: true })).toBeVisible()
+  await expect(page.getByRole('link', { name: /Charts and visualization/ })).toHaveAttribute('href', '/context/charts.md')
 })
