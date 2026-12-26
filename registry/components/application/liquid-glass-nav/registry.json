@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "name": "application-liquid-glass-nav",
+  "title": "Liquid Glass Nav",
+  "description": "Floating frosted-glass navigation: a heavily blurred, tinted pane with a sheen band, bright rim and soft shadow, whose rims bend the page behind it with an SVG displacement map. Chromium shows the rim refraction; Safari and Firefox get the same frosted pane without it. Ported from Redline's landing nav.",
+  "category": "application/liquid-glass-nav",
+  "section": "navigation",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "application",
+    "liquid-glass-nav",
+    "navigation",
+    "navbar",
+    "glass",
+    "glassmorphism",
+    "liquid-glass",
+    "refraction",
+    "backdrop-filter",
+    "tab-bar",
+    "floating"
+  ],
+  "useWhen": [
+    "A sticky or floating nav sits over scrolling text and photos and should stay readable while hinting at what passes beneath it.",
+    "A marketing page or mobile app shell wants an iOS 26-style glass surface without a WebGL or canvas dependency."
+  ],
+  "avoidWhen": [
+    "The nav sits over flat, single-colour backgrounds; the refraction and sheen have nothing to bend and read as a plain border.",
+    "Dense app navigation with many items or nested menus; use a sidebar or a regular navbar instead.",
+    "Low-end devices are a priority: the refraction layer re-filters the backdrop on every scroll frame in Chromium."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "Variant 1 is a full-width pill capped at max-w-4xl that hides its text links below the md breakpoint and keeps the brand and call to action. Variant 2 is a bottom tab bar sized for 390px screens with 44px touch targets; inactive tabs collapse to icons and the active tab shows its label. Both respect the bottom safe-area inset where relevant.",
+  "accessibility": [
+    "Links use aria-current=\"page\" for the active item, so the highlight, the screen-reader state and the click handling share one source of truth.",
+    "The SVG filter is aria-hidden and unfocusable; icon-only tabs keep their names as sr-only text, and every control has a visible focus outline.",
+    "prefers-reduced-motion removes the entrance scale and fade animations; the glass itself is static.",
+    "The pane is a 20px blur under a 55% white (light) or 50% near-black (dark) tint. Link text measured at least 4.5:1 against the pane at five scroll positions in both themes on the demo pages (worst 4.59:1); recheck over your own busiest content."
+  ],
+  "compatibleWith": [
+    "application-segmented-control",
+    "marketing-headers"
+  ],
+  "source": {
+    "repositories": [
+      {
+        "name": "Redline",
+        "url": "https://useredline.online",
+        "commit": "live-site-2026-12-24"
+      }
+    ],
+    "license": "MIT",
+    "notice": "Ported from the landing-page nav of Redline (useredline.online), written by Tommy Purcell, the author of Tessera UI. Redline has no public repository, so the source reference is the deployed site as of 2026-12-24 rather than a commit hash.",
+    "modifications": "Extracted the glass surface into a dependency-free CSS block and a LiquidGlassNav primitive with per-instance SVG filter ids, light and dark appearances, top and bottom placements, an auto/svg/blur refraction switch with a Chromium check, and an adjustable displacement scale. The refraction is limited to the rims and the tint sits on an undisplaced layer so the pane stays evenly frosted. Added Tessera's universal content-slot props, a controlled or uncontrolled active index, two calm demo pages and vanilla-JS HTML previews."
+  },
+  "variants": [
+    {
+      "id": "liquid-glass-nav-1",
+      "title": "Floating glass header",
+      "description": "Centered frosted pill with brand, four links and a call to action over a calm marketing page: a neutral and blue gradient mesh, a large headline, a paragraph and a photo card that blur beneath it as you scroll.",
+      "source": {
+        "html": "../../../../public/examples/application/liquid-glass-nav/1.html",
+        "tsx": "tsx/LiquidGlassNavVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "default",
+        "active-link",
+        "scrolled"
+      ],
+      "accessibility": [
+        "Text links are hidden below the md breakpoint; the brand link and call to action remain reachable by keyboard."
+      ]
+    },
+    {
+      "id": "liquid-glass-nav-1-dark",
+      "title": "Floating glass header (Dark)",
+      "description": "The floating header on a charcoal page with the same layout; the pane uses a 50% near-black tint, a dimmer rim and a deeper shadow.",
+      "source": {
+        "html": "../../../../public/examples/application/liquid-glass-nav/1-dark.html",
+        "tsx": "tsx/LiquidGlassNavVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "default",
+        "active-link",
+        "scrolled"
+      ],
+      "accessibility": [
+        "Link text is gray-200 with white for the active item, so the active state does not rely on the pill background alone."
+      ]
+    },
+    {
+      "id": "liquid-glass-nav-2",
+      "title": "Glass tab bar",
+      "description": "Mobile bottom tab bar in a phone frame over a long-read travel journal with a large headline, paragraphs and a photo card: four icon tabs where the active one shows its label, a divider and a round add button.",
+      "source": {
+        "html": "../../../../public/examples/application/liquid-glass-nav/2.html",
+        "tsx": "tsx/LiquidGlassNavVariant2.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "default",
+        "active-tab",
+        "scrolled"
+      ],
+      "accessibility": [
+        "The bar is a nav landmark labelled Primary; inactive tab labels stay in the accessibility tree as sr-only text."
+      ]
+    },
+    {
+      "id": "liquid-glass-nav-2-dark",
+      "title": "Glass tab bar (Dark)",
+      "description": "The tab bar on the charcoal journal page; the pane keeps a bright top rim so its edge reads against the photo.",
+      "source": {
+        "html": "../../../../public/examples/application/liquid-glass-nav/2-dark.html",
+        "tsx": "tsx/LiquidGlassNavVariant2Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "default",
+        "active-tab",
+        "scrolled"
+      ],
+      "accessibility": [
+        "Tab targets are at least 44 by 44 px and the add button has an accessible name."
+      ]
+    }
+  ]
+}
