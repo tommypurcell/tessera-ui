@@ -29,6 +29,36 @@ function bulletList(lines) {
   return lines.map((line) => `- ${line}`).join('\n')
 }
 
+// The docs pages (src/content/docs/*.mdx), in reading order, as Markdown links.
+function buildDocsLines(siteUrl) {
+  const docsDirectory = path.join(process.cwd(), 'src', 'content', 'docs')
+  if (!fs.existsSync(docsDirectory)) {
+    return []
+  }
+  const docs = fs
+    .readdirSync(docsDirectory)
+    .filter((filename) => filename.endsWith('.mdx'))
+    .map((filename) => {
+      const fileText = fs.readFileSync(path.join(docsDirectory, filename), 'utf8')
+      const frontmatterText = fileText.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? ''
+      const readField = (fieldName) => frontmatterText.match(new RegExp(`^${fieldName}:\\s*(.+)$`, 'm'))?.[1].trim()
+      return {
+        slug: filename.replace(/\.mdx$/, ''),
+        title: readField('title'),
+        description: readField('description'),
+        order: Number(readField('order') ?? 99),
+      }
+    })
+    .sort((first, second) => first.order - second.order)
+  return [
+    '## Docs',
+    '',
+    ...docs.map(({ slug, title, description }) => `- [${title}](${siteUrl}/docs/${slug}/markdown.md): ${description}`),
+    `- [Agent map](${siteUrl}/docs/agents): how these files are organised.`,
+    '',
+  ]
+}
+
 function buildLayerZero({ sections, manifestsBySection, componentCount, iosPieceCount, siteUrl }) {
   const sectionRows = sections.map(({ id, title, goHereWhen }) => {
     const sectionCount = manifestsBySection.get(id).length
@@ -61,6 +91,7 @@ function buildLayerZero({ sections, manifestsBySection, componentCount, iosPiece
     '',
     'Style sets: component ids starting `neobrutalism-` share a neobrutalist look; ids starting `building-blocks-` are small atoms to build with.',
     '',
+    ...buildDocsLines(siteUrl),
     '## Install',
     '',
     '- First time in a project: `npx tessera-ui@latest init`',

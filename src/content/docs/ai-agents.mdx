@@ -1,0 +1,74 @@
+---
+title: AI agents
+description: Give Claude Code, Cursor or Codex what they need to pick and install the right component.
+group: Guides
+order: 6
+---
+
+## What agents get
+
+- **A skill**, `SKILL.md`, with the safe workflow for finding and installing components.
+- **An agent map**: `llms.txt` and the section files under `/context`, so an agent reads only as deep as it needs.
+- **A Markdown version** of every component page and docs page.
+- **JSON output** from the CLI, and a registry of JSON manifests.
+
+## Add the skill
+
+The skill tells an agent to search by intent, read a component's rules, preview the install, and validate it afterwards. Copy it from [/SKILL.md](/SKILL.md), or use the SKILL.md button in the site header.
+
+For Claude Code, save it in your project as `.claude/skills/tessera-ui/SKILL.md`. It also ships inside the npm package at `skills/tessera-ui/SKILL.md`.
+
+## Point your agent at llms.txt
+
+The [agent map](/docs/agents) has three layers:
+
+1. [/llms.txt](/llms.txt): every section (forms, charts, AI and agents, navigation and so on), each with a "go here when" line, plus these docs pages and the install commands.
+2. `/context/<section>.md`: one line per component in that section, with when to use it and whether it is Free or Pro.
+3. `/context/<section>/<component-id>.md`: one component's full contract: install command, variants, use and avoid when, props and dependencies.
+
+The CLI filters by the same sections: `npx tessera-ui@latest search "date range" --section form-inputs`.
+
+## Read a page as Markdown
+
+Every component page has a Copy page button and a View as Markdown link. The Markdown holds the description, install command, usage notes and the HTML for each variant.
+
+Add `/markdown.md` to a component's URL to fetch it directly:
+
+```sh
+curl https://www.tessera-ui.com/components/marketing/pricing/markdown.md
+```
+
+## Use JSON output
+
+Pass `--json` so the agent parses results instead of reading terminal text:
+
+```sh
+npx tessera-ui@latest search "pricing table" --json
+npx tessera-ui@latest info marketing-pricing --json
+npx tessera-ui@latest plan marketing-pricing --variant pricing-2 --json
+```
+
+## Read the registry directly
+
+The registry is a set of static JSON files:
+
+- `/registry.json` is the index of every component.
+- `/registry/components/{component-id}.json` is one component's manifest.
+- `/registry/schema/component-v1.json` is the schema the manifests follow.
+
+A manifest holds the component's intent, requirements, props, states, accessibility requirements, dependencies, variants and source files.
+
+## A safe workflow
+
+This is the order the skill teaches:
+
+1. Search by the user's intent, the page type, and any responsive or accessibility need.
+2. Read the manifest before installing, especially `intent`, `dependencies`, `behavior` and `accessibility`.
+3. Choose a variant by name. Agents can't answer the interactive prompt.
+4. Run `plan` to see the files and dependencies before writing.
+5. Run `add`, then `validate`, and resolve everything it reports.
+
+```sh
+npx tessera-ui@latest add marketing-pricing --variant pricing-2 --yes
+npx tessera-ui@latest validate marketing-pricing
+```

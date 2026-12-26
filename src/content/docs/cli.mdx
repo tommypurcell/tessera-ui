@@ -1,0 +1,121 @@
+---
+title: CLI reference
+description: Every tessera-ui command and option.
+group: Reference
+order: 3
+---
+
+## Usage
+
+```sh
+npx tessera-ui@latest <command> [component-id] [options]
+```
+
+Component ids join the category and the name, such as `marketing-pricing` or `application-buttons`.
+
+## Commands
+
+### init
+
+Creates `tessera-ui.json` in the current folder. It never replaces an existing file.
+
+```sh
+npx tessera-ui@latest init --directory src/components/ui
+```
+
+### list
+
+Lists every component in the registry. Add `--section <id>` to list one section, such as `charts` or `form-inputs` (the sections are in [/llms.txt](/llms.txt)).
+
+### search
+
+Ranks components by how well they match what you describe.
+
+```sh
+npx tessera-ui@latest search "settings form with validation"
+npx tessera-ui@latest search "date range" --section form-inputs
+```
+
+Each result shows its section and whether it is Free or Pro.
+
+### info
+
+Shows one component: its variants, props, dependencies, and when to use it.
+
+```sh
+npx tessera-ui@latest info application-buttons --json
+```
+
+### preview
+
+Returns the screenshot for one variant.
+
+```sh
+npx tessera-ui@latest preview marketing-pricing --variant pricing-2
+```
+
+### plan
+
+Prints the files and dependencies an install would write, without writing them.
+
+```sh
+npx tessera-ui@latest plan marketing-pricing --variant pricing-2
+```
+
+### add
+
+Copies a component's source into your project and installs its dependencies.
+
+```sh
+npx tessera-ui@latest add marketing-pricing --variant pricing-2 --yes
+```
+
+### validate
+
+Checks that an installed component has its files, dependencies and configuration.
+
+```sh
+npx tessera-ui@latest validate marketing-pricing
+```
+
+### theme
+
+Learns your project's design tokens and applies them to installed components. It has six subcommands:
+
+- `theme scan` reads your project and writes `tessera-theme.proposed.json` for review.
+- `theme import <file>` reads tokens from a `design.md` or `design.json`.
+- `theme confirm` promotes the proposed theme into `tessera-ui.json`.
+- `theme show` prints the active or proposed theme.
+- `theme eject` writes `theme.css` and imports it into your global stylesheet.
+- `theme apply` rewrites installed components to read your theme's CSS variables.
+
+See [Theming](/docs/theming) for the full workflow.
+
+## Options
+
+### Install options
+
+- `--variant <id>` selects a component variant.
+- `--section <id>` limits `list` and `search` to one section.
+- `--format <tsx|html>` selects the source format.
+- `--directory <path>` overrides the configured component folder.
+- `--registry-url <url>` downloads from a hosted registry.
+- `--yes` skips the installation confirmation.
+- `--dry-run` prints the plan without writing files.
+- `--overwrite` replaces existing component files without asking.
+- `--skip-deps` does not install npm dependencies.
+- `--package-manager` selects npm, pnpm, yarn or bun.
+
+### Theme options
+
+- `--out <path>` sets the output path for `theme eject`. The default is `theme.css`.
+- `--no-link` stops `theme eject` from importing `theme.css` into your global stylesheet.
+- `--dry-run` makes `theme apply` show its changes without writing them.
+- `--colors <list>` names the palette colors `theme apply` should brand, such as `indigo,blue`.
+- `--all-colors` makes `theme apply` brand every palette color. Review the result.
+- `--force-scan` makes `theme scan` read the codebase even when a `design.md` exists.
+
+### Output options
+
+- `--json` prints machine-readable output where a command supports it.
+- `--version` prints the installed CLI version.
