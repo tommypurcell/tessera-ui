@@ -36,11 +36,11 @@ export function TabsVariant3Dark({
   const defaultContent = (
     <>
       <div>
-        <div role="tablist" className="-mb-0.5 flex gap-3">
+        <div role="tablist" className="-mb-0.5 flex gap-1 sm:gap-3">
           <button
             role="tab"
             aria-selected="true"
-            className="border-2 border-black bg-yellow-200 px-6 py-2 font-semibold text-black shadow-[4px_4px_0_0] shadow-black focus:ring-2 focus:ring-yellow-300 focus:outline-0 dark:border-white dark:bg-yellow-700 dark:text-white dark:shadow-white dark:focus:ring-yellow-600"
+            className="border-2 border-black bg-yellow-200 px-3 py-2 sm:px-6 font-semibold text-black shadow-[4px_4px_0_0] shadow-black focus:ring-2 focus:ring-yellow-300 focus:outline-0 dark:border-white dark:bg-yellow-700 dark:text-white dark:shadow-white dark:focus:ring-yellow-600"
           >
             Profile
           </button>
@@ -48,7 +48,7 @@ export function TabsVariant3Dark({
           <button
             role="tab"
             aria-selected="false"
-            className="border-2 border-black px-6 py-2 font-semibold text-black shadow-[4px_4px_0_0] shadow-black hover:translate-1 hover:shadow-none focus:ring-2 focus:ring-yellow-300 focus:outline-0 dark:border-white dark:text-white dark:shadow-white dark:focus:ring-yellow-600"
+            className="border-2 border-black px-3 py-2 sm:px-6 font-semibold text-black shadow-[4px_4px_0_0] shadow-black hover:translate-1 hover:shadow-none focus:ring-2 focus:ring-yellow-300 focus:outline-0 dark:border-white dark:text-white dark:shadow-white dark:focus:ring-yellow-600"
           >
             Account
           </button>
@@ -56,7 +56,7 @@ export function TabsVariant3Dark({
           <button
             role="tab"
             aria-selected="false"
-            className="border-2 border-black px-6 py-2 font-semibold text-black shadow-[4px_4px_0_0] shadow-black hover:translate-1 hover:shadow-none focus:ring-2 focus:ring-yellow-300 focus:outline-0 dark:border-white dark:text-white dark:shadow-white dark:focus:ring-yellow-600"
+            className="border-2 border-black px-3 py-2 sm:px-6 font-semibold text-black shadow-[4px_4px_0_0] shadow-black hover:translate-1 hover:shadow-none focus:ring-2 focus:ring-yellow-300 focus:outline-0 dark:border-white dark:text-white dark:shadow-white dark:focus:ring-yellow-600"
           >
             Notifications
           </button>

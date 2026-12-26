@@ -27,7 +27,7 @@ const statusLabels: Record<WebhookDeliveryStatus, string> = {
  */
 export function WebhookEventRow({ eventName, timestamp, status, responseCode, onRetry }: WebhookEventRowVariant1Props) {
   return (
-    <div className="flex items-center gap-3 rounded-md border border-gray-200 bg-white px-4 py-3 text-sm">
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-md border border-gray-200 bg-white px-4 py-3 text-sm">
       <code className="shrink-0 rounded bg-gray-100 px-1.5 py-0.5 font-mono text-xs text-gray-700">{eventName}</code>
 
       <span className="shrink-0 text-xs text-gray-500">{timestamp}</span>

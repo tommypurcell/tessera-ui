@@ -48,7 +48,7 @@ export function RequestBuilderVariant1Dark({
         <input
           type="text"
           defaultValue="https://api.tessera-ui.com/v1/components"
-          className="h-9 w-full rounded-md border border-gray-700 bg-gray-800 px-3 font-mono text-sm text-white shadow-sm focus:outline-none focus:ring-1 focus:ring-gray-100"
+          className="h-9 w-full min-w-0 rounded-md border border-gray-700 bg-gray-800 px-3 font-mono text-sm text-white shadow-sm focus:outline-none focus:ring-1 focus:ring-gray-100"
         />
         <button type="button" className="h-9 shrink-0 rounded-md bg-white px-4 text-sm font-medium text-gray-900 shadow-sm hover:bg-gray-200">Send</button>
       </div>
@@ -68,8 +68,8 @@ export function RequestBuilderVariant1Dark({
         </div>
         <div className="mt-1.5 space-y-1.5">
           <div className="grid grid-cols-[1fr_1fr_auto] items-center gap-2">
-            <input type="text" defaultValue="Content-Type" className="h-8 rounded-md border border-gray-700 bg-gray-800 px-2 font-mono text-xs text-gray-200" />
-            <input type="text" defaultValue="application/json" className="h-8 rounded-md border border-gray-700 bg-gray-800 px-2 font-mono text-xs text-gray-200" />
+            <input type="text" defaultValue="Content-Type" className="h-8 min-w-0 rounded-md border border-gray-700 bg-gray-800 px-2 font-mono text-xs text-gray-200" />
+            <input type="text" defaultValue="application/json" className="h-8 min-w-0 rounded-md border border-gray-700 bg-gray-800 px-2 font-mono text-xs text-gray-200" />
             <button type="button" aria-label="Remove header" className="rounded p-1 text-gray-500 hover:bg-white/10 hover:text-gray-300">
               <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" className="size-4">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
@@ -77,8 +77,8 @@ export function RequestBuilderVariant1Dark({
             </button>
           </div>
           <div className="grid grid-cols-[1fr_1fr_auto] items-center gap-2">
-            <input type="text" defaultValue="Authorization" className="h-8 rounded-md border border-gray-700 bg-gray-800 px-2 font-mono text-xs text-gray-200" />
-            <input type="text" defaultValue="Bearer &bull;&bull;&bull;&bull;&bull;&bull;" className="h-8 rounded-md border border-gray-700 bg-gray-800 px-2 font-mono text-xs text-gray-200" />
+            <input type="text" defaultValue="Authorization" className="h-8 min-w-0 rounded-md border border-gray-700 bg-gray-800 px-2 font-mono text-xs text-gray-200" />
+            <input type="text" defaultValue="Bearer &bull;&bull;&bull;&bull;&bull;&bull;" className="h-8 min-w-0 rounded-md border border-gray-700 bg-gray-800 px-2 font-mono text-xs text-gray-200" />
             <button type="button" aria-label="Remove header" className="rounded p-1 text-gray-500 hover:bg-white/10 hover:text-gray-300">
               <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" className="size-4">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />

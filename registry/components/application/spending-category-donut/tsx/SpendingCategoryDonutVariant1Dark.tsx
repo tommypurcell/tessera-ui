@@ -40,7 +40,7 @@ export function SpendingCategoryDonutVariant1Dark({
       <p className="text-sm font-semibold text-white">Spending by category</p>
       <p className="text-xs text-gray-400">This month</p>
 
-      <div className="mt-4 flex items-center gap-6">
+      <div className="mt-4 flex flex-col items-center gap-6 sm:flex-row">
         <div className="relative shrink-0" style={{width: '180px', height: '180px'}}>
           <svg viewBox="0 0 180 180" className="size-full">
             <circle cx="90.0" cy="90.0" r="70" fill="none" stroke="#353536" strokeWidth="22" />
@@ -56,7 +56,7 @@ export function SpendingCategoryDonutVariant1Dark({
           </div>
         </div>
 
-        <div className="min-w-0 flex-1 space-y-2">
+        <div className="w-full min-w-0 flex-1 space-y-2 sm:w-auto">
           <div className="flex items-center justify-between text-sm"><span className="flex items-center gap-2"><span className="size-2.5 rounded-full" style={{backgroundColor: '#60a5fa'}}></span><span className="text-white">Housing</span></span><span className="text-gray-400">$1,450 <span className="ml-1 text-xs">(52%)</span></span></div>
         <div className="flex items-center justify-between text-sm"><span className="flex items-center gap-2"><span className="size-2.5 rounded-full" style={{backgroundColor: '#a78bfa'}}></span><span className="text-white">Food</span></span><span className="text-gray-400">$620 <span className="ml-1 text-xs">(22%)</span></span></div>
         <div className="flex items-center justify-between text-sm"><span className="flex items-center gap-2"><span className="size-2.5 rounded-full" style={{backgroundColor: '#f472b6'}}></span><span className="text-white">Transport</span></span><span className="text-gray-400">$340 <span className="ml-1 text-xs">(12%)</span></span></div>

@@ -46,7 +46,8 @@ export function ChartsVariant6Dark({
               ></canvas>
             </div>
       
-            <table className="sr-only">
+            <div className="sr-only">
+      <table>
               <caption>
                 Monthly revenue against quarterly target
               </caption>
@@ -90,6 +91,7 @@ export function ChartsVariant6Dark({
                 </tr>
               </tbody>
             </table>
+      </div>
           </div>
     </>
   )

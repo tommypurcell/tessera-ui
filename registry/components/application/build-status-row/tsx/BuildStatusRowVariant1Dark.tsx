@@ -29,7 +29,7 @@ const stageStyles: Record<BuildStageStatus, { className: string; path: string; s
  */
 export function BuildStatusRowDark({ pipelineName, stages, duration }: BuildStatusRowVariant1DarkProps) {
   return (
-    <div className="flex items-center gap-3 rounded-md border border-gray-800 bg-gray-900 px-4 py-3 text-sm">
+    <div className="flex flex-wrap items-center gap-3 rounded-md border border-gray-800 bg-gray-900 px-4 py-3 text-sm">
       <span className="shrink-0 font-medium text-gray-100">{pipelineName}</span>
 
       <div className="flex flex-1 items-center gap-1.5">

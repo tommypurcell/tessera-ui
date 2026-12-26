@@ -36,7 +36,7 @@ export function InlineAddRow({
   ...props
 }: InlineAddRowVariant1Props) {
   return (
-    <div className={`overflow-hidden rounded-xl border border-gray-200 ${className ?? ''}`} {...props}>
+    <div className={`relative overflow-x-auto rounded-xl border border-gray-200 ${className ?? ''}`} {...props}>
       <table className="min-w-full divide-y divide-gray-200">
         <thead className="bg-gray-50">
           <tr>
@@ -74,7 +74,7 @@ export function InlineAddRow({
                   placeholder="Assignee"
                   value={draftAssignee}
                   onChange={(event) => onDraftAssigneeChange?.(event.target.value)}
-                  className="w-32 shrink-0 rounded-md border border-gray-300 bg-white px-2.5 py-1.5 text-sm text-gray-900 shadow-sm placeholder:text-gray-400 focus:border-gray-500 focus:outline-none"
+                  className="w-24 shrink-0 rounded-md sm:w-32 border border-gray-300 bg-white px-2.5 py-1.5 text-sm text-gray-900 shadow-sm placeholder:text-gray-400 focus:border-gray-500 focus:outline-none"
                 />
                 <button type="button" onClick={onAdd} className="shrink-0 rounded-md bg-gray-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-gray-700">
                   Add

@@ -37,17 +37,17 @@ export function PipelineFlowNodeVariant1({
   const defaultContent = (
     <>
 <div className="relative w-full max-w-lg" style={{backgroundImage: 'radial-gradient(#d1d5db 1px, transparent 1px)', backgroundSize: '18px 18px'}}>
-      <div className="flex items-center justify-center gap-16 py-10">
+      <div className="flex items-center justify-center gap-1.5 py-10 sm:gap-16">
         <div className="relative">
           <span className="absolute right-0 top-1/2 size-2.5 -translate-y-1/2 translate-x-1/2 rounded-full border-2 border-white bg-gray-400 shadow"></span>
-          <div className="w-40 cursor-grab rounded-lg border-2 border-gray-900 bg-white p-3 shadow-md">
+          <div className="w-[7.5rem] cursor-grab sm:w-40 rounded-lg border-2 border-gray-900 bg-white p-3 shadow-md">
             <div className="flex items-center gap-2">
               <span className="flex size-6 shrink-0 items-center justify-center rounded bg-blue-100 text-blue-700">
                 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="size-3.5">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 0v3.75m-16.5-3.75v3.75m16.5 0v3.75C20.25 16.153 16.556 18 12 18s-8.25-1.847-8.25-4.125v-3.75m16.5 0c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125" />
                 </svg>
               </span>
-              <p className="truncate text-xs font-semibold text-gray-900">Fetch Records</p>
+              <p className="truncate text-xs font-semibold text-gray-900" title="Fetch Records">Fetch Records</p>
             </div>
             <div className="mt-2 flex items-center gap-1.5 text-[11px] text-emerald-600">
               <span className="size-1.5 rounded-full bg-emerald-500"></span>
@@ -56,7 +56,7 @@ export function PipelineFlowNodeVariant1({
           </div>
         </div>
 
-        <svg viewBox="0 0 64 24" className="w-16 shrink-0 text-gray-300" aria-hidden="true">
+        <svg viewBox="0 0 64 24" className="w-8 shrink-0 sm:w-16 text-gray-300" aria-hidden="true">
           <path d="M2,12 H62" fill="none" stroke="currentColor" strokeWidth="2" />
           <path d="M56,6 L62,12 L56,18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
@@ -64,7 +64,7 @@ export function PipelineFlowNodeVariant1({
         <div className="relative">
           <span className="absolute left-0 top-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-gray-400 shadow"></span>
           <span className="absolute right-0 top-1/2 size-2.5 -translate-y-1/2 translate-x-1/2 rounded-full border-2 border-white bg-gray-400 shadow"></span>
-          <div className="w-40 cursor-grab rounded-lg border border-gray-200 bg-white p-3 shadow-md">
+          <div className="w-[7.5rem] cursor-grab sm:w-40 rounded-lg border border-gray-200 bg-white p-3 shadow-md">
             <div className="flex items-center gap-2">
               <span className="flex size-6 shrink-0 items-center justify-center rounded bg-violet-100 text-violet-700">
                 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="size-3.5">
@@ -72,7 +72,7 @@ export function PipelineFlowNodeVariant1({
                   <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
                 </svg>
               </span>
-              <p className="truncate text-xs font-semibold text-gray-900">Transform</p>
+              <p className="truncate text-xs font-semibold text-gray-900" title="Transform">Transform</p>
             </div>
             <div className="mt-2 flex items-center gap-1.5 text-[11px] text-blue-600">
               <span className="size-1.5 animate-pulse rounded-full bg-blue-500"></span>

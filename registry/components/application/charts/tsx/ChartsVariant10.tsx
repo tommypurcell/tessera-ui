@@ -46,7 +46,8 @@ export function ChartsVariant10({
               ></canvas>
             </div>
       
-            <table className="sr-only">
+            <div className="sr-only">
+      <table>
               <caption>
                 Ad spend and conversions per campaign
               </caption>
@@ -91,6 +92,7 @@ export function ChartsVariant10({
                 </tr>
               </tbody>
             </table>
+      </div>
           </div>
     </>
   )

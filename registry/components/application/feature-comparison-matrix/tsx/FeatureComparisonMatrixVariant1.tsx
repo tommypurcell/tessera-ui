@@ -48,7 +48,7 @@ function renderCell(value: FeatureCell) {
 export function FeatureComparisonMatrix({ className, plans, rows, ...props }: FeatureComparisonMatrixVariant1Props) {
   return (
     <div className={`overflow-hidden rounded-xl border border-gray-200 ${className ?? ''}`} {...props}>
-      <div className="overflow-x-auto">
+      <div className="relative overflow-x-auto">
         <table className="min-w-full divide-y divide-gray-200">
           <thead>
             <tr>

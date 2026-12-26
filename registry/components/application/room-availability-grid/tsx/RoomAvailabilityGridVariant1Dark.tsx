@@ -23,7 +23,7 @@ const statusStyles: Record<RoomAvailabilityStatus, { label: string; className: s
 export function RoomAvailabilityGridDark({ dates, rows }: RoomAvailabilityGridVariant1DarkProps) {
   return (
     <div className="w-full max-w-lg rounded-xl border border-gray-700 bg-gray-900 p-4">
-      <div className="grid gap-1" style={{ gridTemplateColumns: `3.5rem repeat(${dates.length}, 1fr)` }}>
+      <div className="grid gap-1 [--room-col:2.5rem] sm:[--room-col:3.5rem]" style={{ gridTemplateColumns: `var(--room-col) repeat(${dates.length}, 1fr)` }}>
         <span />
         {dates.map((date) => (
           <span key={date} className="text-center text-xs font-medium text-gray-400">

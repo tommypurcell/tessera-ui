@@ -42,7 +42,7 @@ export function LogoCloudsVariant1({
                   xmlns="http://www.w3.org/2000/svg"
                   fill="none"
                   viewBox="0 0 285 40"
-                  className="h-8"
+                  className="h-6 sm:h-8"
                   aria-hidden="true"
                 >
                   <path
@@ -65,7 +65,7 @@ export function LogoCloudsVariant1({
                   xmlns="http://www.w3.org/2000/svg"
                   fill="none"
                   viewBox="0 0 216 40"
-                  className="h-8"
+                  className="h-6 sm:h-8"
                   aria-hidden="true"
                 >
                   <path
@@ -84,7 +84,7 @@ export function LogoCloudsVariant1({
                   xmlns="http://www.w3.org/2000/svg"
                   fill="none"
                   viewBox="0 0 260 40"
-                  className="h-8"
+                  className="h-6 sm:h-8"
                   aria-hidden="true"
                 >
                   <path
@@ -107,7 +107,7 @@ export function LogoCloudsVariant1({
                   xmlns="http://www.w3.org/2000/svg"
                   fill="none"
                   viewBox="0 0 221 40"
-                  className="h-8"
+                  className="h-6 sm:h-8"
                   aria-hidden="true"
                 >
                   <path

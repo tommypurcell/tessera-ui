@@ -41,9 +41,9 @@ export function WaterfallChart({ title, steps }: WaterfallChartVariant1Props) {
     <div className="flex flex-col gap-4 rounded-lg border border-gray-200 bg-white p-6">
       {title ? <h2 className="text-sm font-medium text-gray-900">{title}</h2> : null}
 
-      <div className="flex gap-3">
+      <div className="flex gap-3 overflow-x-auto">
         {computed.map((step) => (
-          <div key={step.label} className="flex flex-1 flex-col items-center gap-1.5">
+          <div key={step.label} className="flex min-w-14 flex-1 flex-col items-center gap-1.5">
             <div className="flex w-full flex-col justify-end" style={{ height: 160 }}>
               <div
                 className={`w-full rounded-sm ${kindStyles[step.kind]}`}

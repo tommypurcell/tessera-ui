@@ -45,7 +45,7 @@ export function TrendSparkbarRowDark({
   ...props
 }: TrendSparkbarRowVariant1DarkProps) {
   return (
-    <div className={`overflow-hidden rounded-xl border border-gray-800 ${className ?? ''}`} {...props}>
+    <div className={`relative overflow-x-auto rounded-xl border border-gray-800 ${className ?? ''}`} {...props}>
       <table className="min-w-full divide-y divide-gray-800">
         <thead className="bg-gray-900">
           <tr>

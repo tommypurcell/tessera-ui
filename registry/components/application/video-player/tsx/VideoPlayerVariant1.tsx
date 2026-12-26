@@ -52,7 +52,7 @@ export function VideoPlayerVariant1({
           <div className="absolute left-1/4 top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-red-500 shadow"></div>
         </div>
 
-        <div className="flex items-center gap-3 text-white">
+        <div className="flex items-center gap-2 text-white sm:gap-3">
           <button type="button" aria-label="Play" className="shrink-0">
             <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="size-5">
               <path d="M8 5v14l11-7z" />
