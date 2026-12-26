@@ -65,12 +65,26 @@ for every Pro piece:
   `/registry/ios/<slug>/`.
 
 While no payment link is set, all of it stays free, as the site promises in preview.
-The private repo is `NEXT_PUBLIC_PRO_REPO` (default `tessera-ui/tessera-ui-pro`).
+
+## Where Pro source lives
+
+- Private repo `tommypurcell-mobile-apps/tessera-ui-pro` (`NEXT_PUBLIC_PRO_REPO`), same paths as here.
+  Buyers get read access from the webhook (`feature/stripe-fulfillment`).
+- Not in this repo: the 128 Pro `tsx/` and `swift/` folders are in `.gitignore`, and
+  `pnpm registry:validate` fails if one is committed. When a piece becomes Pro, or a branch adds
+  a Pro piece: `pnpm pro:export -- --to <checkout of tessera-ui-pro>`, push that repo, then
+  `git rm -r --cached` the files here.
+- To get it locally: `PRO_REPO_TOKEN=$(gh auth token) pnpm pro:fetch` (any GitHub login with
+  access), or with the deploy key: `PRO_REPO_DEPLOY_KEY=$(base64 < ~/Documents/_secrets/tessera-pro-deploy-key | tr -d '\n') pnpm pro:fetch`.
+- Vercel (project `tessera-ui`): `PRO_REPO_DEPLOY_KEY` (read-only deploy key) and
+  `NEXT_PUBLIC_PRO_REPO` on Production and Preview; the Stripe sandbox links on Preview only,
+  so PR previews show the locked site with test checkout. Production gets the live links at launch.
+- Webhook: Vercel project `tessera-ui-fulfillment` (https://tessera-ui-fulfillment.vercel.app),
+  registered in the Stripe sandbox. Dry-run (logs, no invites) until `GITHUB_TOKEN` is set.
 
 ## Still open
 
 - The example HTML in `public/examples/` is the live preview, so it stays public. Anyone can
   open it directly. Moving it means previews become screenshots or recordings.
-- The public GitHub repo still holds all Pro source (`registry/components/*/tsx`,
-  `public/examples`, `registry/ios/*/swift`), and so does git history.
+- Git history of the public repo still has every Pro file from before the move.
 - SwiftUI pages link each piece's original open-source repo.

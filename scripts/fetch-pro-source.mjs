@@ -2,11 +2,14 @@
 //
 // Pro TSX (registry/components/*/*/tsx/) and Pro Swift (registry/ios/*/swift/) live in the
 // private repo, at the same paths. The production build needs them for prop metadata and,
-// while Pro is in preview, for the pages. With PRO_REPO_TOKEN set (a read-only GitHub token
-// for the private repo) this clones it and copies in every file this checkout lacks. Without
-// the token it does nothing: the build still passes and treats Pro source as withheld.
+// while Pro is in preview, for the pages. With access to the private repo this clones it and
+// copies in every file this checkout lacks. Without access it does nothing: the build still
+// passes and treats Pro source as withheld.
 //
-//   PRO_REPO_TOKEN=github_pat_... node scripts/fetch-pro-source.mjs
+// Access, either one:
+//   PRO_REPO_DEPLOY_KEY  the repo's read-only deploy key (the private key, base64 so it fits
+//                        one line): base64 < ~/Documents/_secrets/tessera-pro-deploy-key | tr -d '\n'
+//   PRO_REPO_TOKEN       a GitHub token that can read the repo
 //
 // The copied paths are in .gitignore (scripts/export-pro-source.mjs keeps that list), so
 // they can't be committed to the public repo by accident.
@@ -16,8 +19,9 @@ import os from 'node:os'
 import path from 'node:path'
 
 const projectRoot = process.cwd()
-const proRepository = process.env.NEXT_PUBLIC_PRO_REPO || 'tessera-ui/tessera-ui-pro'
+const proRepository = process.env.NEXT_PUBLIC_PRO_REPO || 'tommypurcell-mobile-apps/tessera-ui-pro'
 const accessToken = process.env.PRO_REPO_TOKEN
+const deployKeyBase64 = process.env.PRO_REPO_DEPLOY_KEY
 
 function copyMissingFiles(sourceDirectory, targetDirectory) {
   let copiedCount = 0
@@ -35,22 +39,33 @@ function copyMissingFiles(sourceDirectory, targetDirectory) {
   return copiedCount
 }
 
-if (!accessToken) {
-  console.log('PRO_REPO_TOKEN not set: building without Pro source (treated as withheld).')
+if (!accessToken && !deployKeyBase64) {
+  console.log('No PRO_REPO_DEPLOY_KEY or PRO_REPO_TOKEN: building without Pro source (treated as withheld).')
 } else {
-  const checkoutDirectory = fs.mkdtempSync(path.join(os.tmpdir(), 'tessera-pro-'))
+  const workDirectory = fs.mkdtempSync(path.join(os.tmpdir(), 'tessera-pro-'))
+  const checkoutDirectory = path.join(workDirectory, 'repo')
+  const cloneEnvironment = { ...process.env }
+  let cloneUrl = `https://x-access-token:${accessToken}@github.com/${proRepository}.git`
+  if (deployKeyBase64) {
+    const keyPath = path.join(workDirectory, 'deploy-key')
+    const privateKey = Buffer.from(deployKeyBase64, 'base64').toString('utf8').trim()
+    fs.writeFileSync(keyPath, `${privateKey}\n`, { mode: 0o600 })
+    const knownHostsPath = path.join(workDirectory, 'known_hosts')
+    cloneEnvironment.GIT_SSH_COMMAND = `ssh -i ${keyPath} -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=${knownHostsPath}`
+    cloneUrl = `git@github.com:${proRepository}.git`
+  }
   try {
-    execFileSync(
-      'git',
-      ['clone', '--depth', '1', '--quiet', `https://x-access-token:${accessToken}@github.com/${proRepository}.git`, checkoutDirectory],
-      { stdio: ['ignore', 'ignore', 'pipe'] },
-    )
+    execFileSync('git', ['clone', '--depth', '1', '--quiet', cloneUrl, checkoutDirectory], {
+      env: cloneEnvironment,
+      stdio: ['ignore', 'ignore', 'pipe'],
+    })
   } catch {
-    // The URL holds the token, so never print git's own message.
-    console.error(`Could not clone ${proRepository}. Check PRO_REPO_TOKEN can read it.`)
+    // The URL can hold a token, so never print git's own message.
+    fs.rmSync(workDirectory, { recursive: true, force: true })
+    console.error(`Could not clone ${proRepository}. Check PRO_REPO_DEPLOY_KEY or PRO_REPO_TOKEN can read it.`)
     process.exit(1)
   }
   const copiedCount = copyMissingFiles(path.join(checkoutDirectory, 'registry'), path.join(projectRoot, 'registry'))
-  fs.rmSync(checkoutDirectory, { recursive: true, force: true })
+  fs.rmSync(workDirectory, { recursive: true, force: true })
   console.log(`Copied ${copiedCount} Pro source files from ${proRepository}.`)
 }
