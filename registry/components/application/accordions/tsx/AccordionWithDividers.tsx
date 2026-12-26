@@ -59,10 +59,9 @@ export function AccordionWithDividers({
 
           <div className="py-4">
             <p className="text-gray-700">
-              Lorem, ipsum dolor sit amet consectetur adipisicing elit. Deserunt similique, quae hic
-              dicta quo facere facilis praesentium a sunt, est quia pariatur nam, modi aut minus
-              iste odio consectetur molestias iusto cupiditate ullam laborum veniam quos officia.
-              Quos, temporibus perspiciatis!
+              Update your name, profile photo, and time zone from the account page. Changing your
+              login email requires confirmation from the new address and takes effect as soon as you
+              click the link we send.
             </p>
           </div>
         </details>
@@ -90,10 +89,9 @@ export function AccordionWithDividers({
 
           <div className="py-4">
             <p className="text-gray-700">
-              Lorem, ipsum dolor sit amet consectetur adipisicing elit. Deserunt similique, quae hic
-              dicta quo facere facilis praesentium a sunt, est quia pariatur nam, modi aut minus
-              iste odio consectetur molestias iusto cupiditate ullam laborum veniam quos officia.
-              Quos, temporibus perspiciatis!
+              Choose who can see your profile, which apps can access your data, and whether
+              teammates can share your files outside the company. You can revoke any connected app
+              at any time from this list.
             </p>
           </div>
         </details>
@@ -121,10 +119,9 @@ export function AccordionWithDividers({
 
           <div className="py-4">
             <p className="text-gray-700">
-              Lorem, ipsum dolor sit amet consectetur adipisicing elit. Deserunt similique, quae hic
-              dicta quo facere facilis praesentium a sunt, est quia pariatur nam, modi aut minus
-              iste odio consectetur molestias iusto cupiditate ullam laborum veniam quos officia.
-              Quos, temporibus perspiciatis!
+              Pick which events send an email, a push notification, or nothing at all. Daily digests
+              bundle low-priority updates into one message, and quiet hours pause alerts outside
+              your working day.
             </p>
           </div>
         </details>

@@ -40,13 +40,12 @@ export function SectionsVariant4({
           <div className="space-y-4 md:space-y-8">
             <div className="max-w-prose">
               <h2 className="text-2xl font-semibold text-gray-900 sm:text-3xl">
-                Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                From first sketch to launch in one week
               </h2>
 
               <p className="mt-4 text-pretty text-gray-700">
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Tenetur doloremque saepe
-                architecto maiores repudiandae amet perferendis repellendus, reprehenderit voluptas
-                sequi.
+                Start from proven templates, collaborate in real time, and publish to the web with a
+                single click whenever you are ready.
               </p>
             </div>
 

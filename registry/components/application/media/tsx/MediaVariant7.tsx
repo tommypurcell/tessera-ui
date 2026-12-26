@@ -43,11 +43,11 @@ export function MediaVariant7({
             />
       
             <div>
-              <h3 className="font-medium text-gray-900 sm:text-lg">Title goes here</h3>
+              <h3 className="font-medium text-gray-900 sm:text-lg">Episode 18 is now live</h3>
       
               <p className="mt-0.5 text-gray-700">
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptates voluptas distinctio
-                nesciunt quas non animi.
+                We talk about pricing a first product, finding early users, and when to raise
+                prices.
               </p>
             </div>
           </div>

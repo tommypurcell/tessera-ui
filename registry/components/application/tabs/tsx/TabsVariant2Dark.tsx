@@ -115,10 +115,9 @@ export function TabsVariant2Dark({
 
       <div role="tabpanel" className="mt-4">
         <p className="text-gray-700 dark:text-gray-200">
-          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Deserunt similique, quae hic
-          dicta quo facere facilis praesentium a sunt, est quia pariatur nam, modi aut minus iste
-          odio consectetur molestias iusto cupiditate ullam laborum veniam quos officia. Quos,
-          temporibus perspiciatis!
+          Keep your public details up to date. Your display name, pronouns, and job title appear on
+          every comment and task you create, and your local time helps teammates schedule meetings
+          at a sensible hour.
         </p>
       </div>
     </>

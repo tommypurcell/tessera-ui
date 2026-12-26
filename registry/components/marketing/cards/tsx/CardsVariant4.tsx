@@ -63,8 +63,8 @@ export function CardsVariant4({
             <h3 className="mt-4 text-xl font-medium sm:text-2xl">Go around the world</h3>
 
             <p className="mt-4 text-sm sm:text-base">
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Cupiditate, praesentium
-              voluptatem omnis atque culpa repellendus.
+              Twelve countries, four continents, and one carry-on bag. Here is how we planned a full
+              year of slow travel.
             </p>
 
             <p className="mt-8 font-bold">Read more</p>

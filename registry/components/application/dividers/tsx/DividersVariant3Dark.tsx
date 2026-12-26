@@ -36,7 +36,7 @@ export function DividersVariant3Dark({
   const defaultContent = (
     <>
       <span className="flex items-center">
-            <span className="shrink-0 pe-4 text-gray-900 dark:text-white"> Title goes here </span>
+            <span className="shrink-0 pe-4 text-gray-900 dark:text-white"> Recent activity </span>
       
             <span className="h-px flex-1 bg-gray-300 dark:bg-gray-600"></span>
           </span>

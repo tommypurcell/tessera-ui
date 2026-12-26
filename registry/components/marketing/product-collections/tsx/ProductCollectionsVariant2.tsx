@@ -41,8 +41,8 @@ export function ProductCollectionsVariant2({
             <h2 className="text-xl font-bold text-gray-900 sm:text-3xl">Product Collection</h2>
 
             <p className="mx-auto mt-4 max-w-md text-gray-500">
-              Lorem ipsum, dolor sit amet consectetur adipisicing elit. Itaque praesentium cumque
-              iure dicta incidunt est ipsam, officia dolor fugit natus?
+              Soft, heavyweight cotton essentials in everyday colors. Cut for a relaxed fit and made
+              to last through hundreds of washes.
             </p>
           </header>
 

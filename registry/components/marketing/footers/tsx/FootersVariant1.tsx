@@ -59,8 +59,8 @@ export function FootersVariant1({
                   <h2 className="text-2xl font-bold text-gray-900">Get the latest news!</h2>
 
                   <p className="mt-4 text-gray-500">
-                    Lorem ipsum dolor, sit amet consectetur adipisicing elit. Esse non cupiditate
-                    quae nam molestias.
+                    Product updates, industry insights, and helpful guides delivered to your inbox
+                    twice a month.
                   </p>
                 </div>
               </div>

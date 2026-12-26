@@ -43,9 +43,8 @@ export function NewsletterSignupVariant1Dark({
             </h2>
 
             <p className="mt-4 text-pretty text-gray-700 dark:text-gray-200">
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Tenetur doloremque saepe
-              architecto maiores repudiandae amet perferendis repellendus, reprehenderit voluptas
-              sequi.
+              Join 12,000 founders who get one practical growth tip every Tuesday. Five minutes to
+              read, no fluff, and you can unsubscribe anytime.
             </p>
           </div>
 

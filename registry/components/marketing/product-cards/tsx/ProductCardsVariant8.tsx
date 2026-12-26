@@ -71,8 +71,8 @@ export function ProductCardsVariant8({
           <h3 className="mt-1.5 text-lg font-medium text-gray-900">Wireless Headphones</h3>
 
           <p className="mt-1.5 line-clamp-3 text-gray-700">
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Labore nobis iure obcaecati
-            pariatur. Officiis qui, enim cupiditate aliquam corporis iste.
+            Over-ear headphones with deep, balanced sound, plush memory-foam cushions, and up to 40
+            hours of playback on a single charge.
           </p>
 
           <form className="mt-4 flex gap-4">

@@ -178,9 +178,9 @@ export function SideMenuVariant1Dark({
             />
 
             <p className="text-xs text-gray-900 dark:text-white">
-              <strong className="block font-medium">Eric Frusciante</strong>
+              <strong className="block font-medium">Eric Halvorsen</strong>
 
-              <span> eric@frusciante.com </span>
+              <span> eric@example.com </span>
             </p>
           </a>
         </div>

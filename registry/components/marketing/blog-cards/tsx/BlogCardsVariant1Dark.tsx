@@ -54,10 +54,9 @@ export function BlogCardsVariant1Dark({
           </a>
 
           <p className="mt-2 line-clamp-3 text-sm/relaxed text-gray-500 dark:text-gray-400">
-            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Recusandae dolores, possimus
-            pariatur animi temporibus nesciunt praesentium dolore sed nulla ipsum eveniet corporis
-            quidem, mollitia itaque minus soluta, voluptates neque explicabo tempora nisi culpa eius
-            atque dignissimos. Molestias explicabo corporis voluptatem?
+            A few small changes, like facing your desk toward the door and keeping walkways clear,
+            can make a room feel calmer and more open. Here are seven layout tips our interior team
+            swears by, with before and after photos from real homes.
           </p>
         </div>
       </article>

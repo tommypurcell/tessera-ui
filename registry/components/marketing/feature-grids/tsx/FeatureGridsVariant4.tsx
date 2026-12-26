@@ -60,8 +60,8 @@ export function FeatureGridsVariant4({
               <h3 className="text-lg font-semibold text-gray-900">High performance</h3>
 
               <p className="mt-2 text-pretty text-gray-700">
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Aut accusamus consectetur
-                eius quo ea ipsa illum eos amet velit assumenda.
+                Pages load in under a second on any connection, thanks to edge caching, image
+                optimization, and a lightweight runtime.
               </p>
             </div>
           </div>
@@ -89,8 +89,8 @@ export function FeatureGridsVariant4({
               <h3 className="text-lg font-semibold text-gray-900">Enterprise security</h3>
 
               <p className="mt-2 text-pretty text-gray-700">
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Est optio fugit eos quia
-                ipsam ullam pariatur iusto accusantium possimus distinctio?
+                Single sign-on, audit logs, and encryption at rest come standard, so your security
+                team can approve the rollout in days.
               </p>
             </div>
           </div>
@@ -118,8 +118,8 @@ export function FeatureGridsVariant4({
               <h3 className="text-lg font-semibold text-gray-900">Highly configurable</h3>
 
               <p className="mt-2 text-pretty text-gray-700">
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Omnis ea cum harum corporis
-                debitis. Nobis officia dignissimos aliquam praesentium quod?
+                Custom fields, workflows, and themes let you shape the product around the way your
+                team already works today.
               </p>
             </div>
           </div>
@@ -147,8 +147,8 @@ export function FeatureGridsVariant4({
               <h3 className="text-lg font-semibold text-gray-900">Advanced reporting</h3>
 
               <p className="mt-2 text-pretty text-gray-700">
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Omnis ea cum harum corporis
-                debitis. Nobis officia dignissimos aliquam praesentium quod?
+                Live dashboards and scheduled exports show what is working, what is not, and where
+                to focus next quarter.
               </p>
             </div>
           </div>

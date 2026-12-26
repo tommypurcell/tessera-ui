@@ -62,7 +62,7 @@ export function ToastsVariant6Dark({
         </div>
 
         <p className="mt-1 text-sm text-blue-700 dark:text-blue-200">
-          Lorem ipsum dolor sit amet consectetur, adipisicing elit. Ducimus, dignissimos.
+          Scheduled maintenance on Sunday from 02:00 to 03:00 UTC.
         </p>
       </div>
     </>

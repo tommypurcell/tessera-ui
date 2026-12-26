@@ -41,13 +41,12 @@ export function SectionsVariant1({
             <div>
               <div className="max-w-prose md:max-w-none">
                 <h2 className="text-2xl font-semibold text-gray-900 sm:text-3xl">
-                  Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                  Everything your team needs to ship faster
                 </h2>
 
                 <p className="mt-4 text-pretty text-gray-700">
-                  Lorem ipsum dolor sit amet consectetur adipisicing elit. Tenetur doloremque saepe
-                  architecto maiores repudiandae amet perferendis repellendus, reprehenderit
-                  voluptas sequi.
+                  Plan sprints, review code, and track releases in one place, so nobody has to chase
+                  updates across five different tools.
                 </p>
               </div>
             </div>

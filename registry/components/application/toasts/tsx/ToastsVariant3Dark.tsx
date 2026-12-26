@@ -62,7 +62,7 @@ export function ToastsVariant3Dark({
             </strong>
 
             <p className="mt-0.5 text-sm text-amber-700 dark:text-amber-200">
-              Lorem ipsum dolor sit amet consectetur, adipisicing elit. Ducimus, dignissimos.
+              Your storage is 90% full. Free up space to keep syncing.
             </p>
           </div>
         </div>

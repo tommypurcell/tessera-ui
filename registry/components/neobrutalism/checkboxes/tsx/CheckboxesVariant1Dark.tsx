@@ -49,7 +49,7 @@ export function CheckboxesVariant1Dark({
               id="Option1"
             />
 
-            <span className="font-semibold"> Option 1 </span>
+            <span className="font-semibold"> Product updates </span>
           </label>
 
           <label
@@ -62,7 +62,7 @@ export function CheckboxesVariant1Dark({
               id="Option2"
             />
 
-            <span className="font-semibold"> Option 2 </span>
+            <span className="font-semibold"> Event invites </span>
           </label>
 
           <label
@@ -75,7 +75,7 @@ export function CheckboxesVariant1Dark({
               id="Option3"
             />
 
-            <span className="font-semibold"> Option 3 </span>
+            <span className="font-semibold"> Tips and tutorials </span>
           </label>
         </div>
       </fieldset>

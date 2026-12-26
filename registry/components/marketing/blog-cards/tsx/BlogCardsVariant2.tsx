@@ -44,14 +44,13 @@ export function BlogCardsVariant2({
 
         <div className="p-4">
           <a href="#">
-            <h3 className="text-lg font-medium text-gray-900">Finding the Journey to Mordor</h3>
+            <h3 className="text-lg font-medium text-gray-900">A Week on Foot Through Patagonia</h3>
           </a>
 
           <p className="mt-2 line-clamp-3 text-sm/relaxed text-gray-500">
-            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Recusandae dolores, possimus
-            pariatur animi temporibus nesciunt praesentium dolore sed nulla ipsum eveniet corporis
-            quidem, mollitia itaque minus soluta, voluptates neque explicabo tempora nisi culpa eius
-            atque dignissimos. Molestias explicabo corporis voluptatem?
+            We packed light, slept in mountain refuges, and walked 110 kilometers through Torres del
+            Paine. This is our day-by-day route, what we would change next time, and the gear that
+            earned its place in our bags.
           </p>
         </div>
       </article>

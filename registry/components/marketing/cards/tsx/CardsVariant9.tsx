@@ -54,8 +54,8 @@ export function CardsVariant9({
             </h3>
 
             <p className="line-clamp-2 text-sm text-gray-700">
-              Lorem ipsum dolor, sit amet consectetur adipisicing elit. Accusamus, accusantium
-              temporibus iure delectus ut totam natus nesciunt ex? Ducimus, enim.
+              My list re-renders every time the parent state changes, even with memoized items. What
+              am I missing here, and how should I debug it?
             </p>
 
             <div className="mt-2 sm:flex sm:items-center sm:gap-2">

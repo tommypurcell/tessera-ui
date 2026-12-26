@@ -62,7 +62,7 @@ export function ToastsVariant4Dark({
             </strong>
 
             <p className="mt-0.5 text-sm text-blue-700 dark:text-blue-200">
-              Lorem ipsum dolor sit amet consectetur, adipisicing elit. Ducimus, dignissimos.
+              A new version is available. Refresh to get the latest features.
             </p>
           </div>
         </div>

@@ -97,9 +97,8 @@ export function FootersVariant6({
                   <h2 className="text-2xl font-medium text-gray-900">Request a Demo</h2>
 
                   <p className="mt-4 max-w-lg text-gray-500">
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Veritatis, harum
-                    deserunt nesciunt praesentium, repellendus eum perspiciatis ratione pariatur a
-                    aperiam eius numquam doloribus asperiores sunt.
+                    See how teams like yours save hours every week. Leave your email and we will set
+                    up a personalized 30-minute walkthrough at a time that suits you.
                   </p>
                 </div>
 

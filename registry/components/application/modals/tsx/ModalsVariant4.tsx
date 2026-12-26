@@ -50,7 +50,7 @@ export function ModalsVariant4({
           >
             <div className="flex flex-col gap-4">
               <div className="flex items-start justify-between">
-                <h2 id="modalTitle" className="text-xl font-bold text-gray-900 sm:text-2xl">Modal Title</h2>
+                <h2 id="modalTitle" className="text-xl font-bold text-gray-900 sm:text-2xl">Archive this project?</h2>
       
                 <button
                   type="button"
@@ -77,8 +77,8 @@ export function ModalsVariant4({
               </div>
       
               <p id="modalDescription" className="text-pretty text-gray-700">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque euismod, nisi eu
-                consectetur. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                Archived projects become read-only and leave the sidebar. Members keep access to
+                files and comments, and you can restore the project whenever you need it.
               </p>
       
               <div className="flex justify-end gap-2">
