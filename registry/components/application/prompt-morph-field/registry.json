@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "name": "application-prompt-morph-field",
+  "title": "Prompt Morph Field",
+  "description": "A chat input that grows into the widget it was asked for: submit a prompt and the field expands, skeleton slots stream in, then a small chart, checklist or invite form settles in the same card, all from a scripted demo with no model.",
+  "category": "application/ai-composer",
+  "section": "ai-and-agents",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "ai",
+    "prompt",
+    "composer",
+    "generative-ui",
+    "widget",
+    "morph",
+    "chat",
+    "animation"
+  ],
+  "useWhen": [
+    "Showing an AI product where the answer to a prompt is a small interface (a chart, a checklist, a form) instead of a paragraph of text.",
+    "A landing page or docs page needs a self-running demo of generative UI that works without an API key or network.",
+    "You want the composer and its result to read as one object: the input stays at the top and the widget grows out of it."
+  ],
+  "avoidWhen": [
+    "You need a real message composer with attachments, a model picker and send-state handling; use `application-ai-composer`.",
+    "The result is a streamed text conversation with turns and citations; use `application-ai-chat-thread` or `application-ai-answer-sources`.",
+    "The widgets are fixed dashboard tiles that never depend on a typed request; use a card or chart component from the charts section."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The card fills its container at every width. The prompt chips wrap onto extra lines below 400 px, the chart keeps seven equal bars, and the invite form keeps the role select and button on one row down to 320 px.",
+  "accessibility": [
+    "The prompt input has a screen-reader label, the form submits with Enter or the Build button, and every control has a visible focus ring.",
+    "Progress is announced in a polite status region (\"Building a widget...\", \"Signups chart ready.\"); the skeleton is hidden from assistive tech.",
+    "The chart is a single image with a text alternative listing every value, the checklist uses real checkboxes, and the entrance animation is skipped under Reduce Motion."
+  ],
+  "compatibleWith": [
+    "application-ai-composer",
+    "application-ai-chat-thread",
+    "application-agent-run"
+  ],
+  "integration": {
+    "note": "The example page shows the finished chart. Open it with ?autoplay=1 (hero and grid previews do this) to type the three demo prompts on a loop while on screen; any press or keystroke in the field stops the loop. The TSX takes `autoplay` and `buildDelayMs`. Swap the three widget blocks for your own output and extend PROMPT_MORPH_SCENARIOS to route real prompts."
+  },
+  "variants": [
+    {
+      "id": "prompt-morph-field-1",
+      "title": "Prompt that grows into a widget",
+      "description": "A prompt field with three example chips. The chart widget is shown first; chips and typed prompts morph the card into a launch checklist or an invite form after a short skeleton.",
+      "source": {
+        "html": "../../../../public/examples/application/prompt-morph-field/1.html",
+        "tsx": "tsx/PromptMorphFieldVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "idle",
+        "building",
+        "ready",
+        "chart",
+        "checklist",
+        "invite-form"
+      ],
+      "accessibility": [
+        "Without ?autoplay=1 the finished chart is shown and the field waits for input; with the flag the demo prompts type themselves and stop on the first press."
+      ]
+    },
+    {
+      "id": "prompt-morph-field-1-dark",
+      "title": "Prompt that grows into a widget (Dark)",
+      "description": "Prompt Morph Field tuned for dark surfaces: gray-900 card on a gray-950 page, blue-400 accents and re-balanced chart bars.",
+      "source": {
+        "html": "../../../../public/examples/application/prompt-morph-field/1-dark.html",
+        "tsx": "tsx/PromptMorphFieldVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "idle",
+        "building",
+        "ready",
+        "chart",
+        "checklist",
+        "invite-form"
+      ],
+      "accessibility": [
+        "Text, borders, bars and the focus ring are re-tuned for WCAG AA contrast on the dark surface rather than inverted."
+      ]
+    }
+  ]
+}

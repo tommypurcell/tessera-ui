@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en" class="dark bg-gray-950 font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prompt Morph Field (dark)</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-xl bg-gray-950 p-6">
+    <section data-tessera-root class="group w-full rounded-2xl border border-gray-800 bg-gray-900 p-3 shadow-none" data-phase="ready" aria-label="Prompt morph field">
+      <form data-prompt-form>
+        <label for="prompt-morph-input" class="sr-only">Describe the widget you want</label>
+        <div class="flex items-center gap-2 rounded-xl border border-gray-800 bg-gray-800/50 py-1.5 pr-1.5 pl-3 transition-colors focus-within:border-blue-400 focus-within:bg-gray-900 group-data-[phase=building]:border-blue-400 group-data-[phase=building]:bg-gray-900">
+          <svg class="size-4 shrink-0 text-blue-400 group-data-[phase=building]:animate-pulse motion-reduce:animate-none" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M7.2 1.6a.5.5 0 0 1 .96 0l.9 2.7a2 2 0 0 0 1.3 1.3l2.7.9a.5.5 0 0 1 0 .96l-2.7.9a2 2 0 0 0-1.3 1.3l-.9 2.7a.5.5 0 0 1-.96 0l-.9-2.7a2 2 0 0 0-1.3-1.3l-2.7-.9a.5.5 0 0 1 0-.96l2.7-.9a2 2 0 0 0 1.3-1.3l.9-2.7Z" /></svg>
+          <input id="prompt-morph-input" data-prompt-input type="text" value="show signups this week" placeholder="Ask for a widget" autocomplete="off" class="min-w-0 flex-1 border-0 bg-transparent p-0 py-1 text-sm text-gray-100 placeholder:text-gray-500 focus:ring-0 focus:outline-none" />
+          <button type="submit" class="inline-flex h-8 shrink-0 items-center rounded-lg bg-blue-500 px-3 text-xs font-medium text-gray-950 hover:bg-blue-400 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 focus-visible:outline-none">Build</button>
+        </div>
+      </form>
+      <div class="mt-2 flex flex-wrap gap-1.5" role="group" aria-label="Example prompts">
+        <button type="button" data-prompt-chip="show signups this week" class="rounded-full border border-gray-800 bg-gray-900 px-2.5 py-1 text-xs text-gray-300 hover:bg-gray-800/50 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 focus-visible:outline-none">Signups this week</button>
+        <button type="button" data-prompt-chip="plan a launch checklist" class="rounded-full border border-gray-800 bg-gray-900 px-2.5 py-1 text-xs text-gray-300 hover:bg-gray-800/50 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 focus-visible:outline-none">Launch checklist</button>
+        <button type="button" data-prompt-chip="invite a teammate" class="rounded-full border border-gray-800 bg-gray-900 px-2.5 py-1 text-xs text-gray-300 hover:bg-gray-800/50 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 focus-visible:outline-none">Invite a teammate</button>
+      </div>
+      <p data-status class="sr-only" role="status" aria-live="polite">Signups chart ready.</p>
+
+      <div class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 ease-out group-data-[phase=building]:grid-rows-[1fr] group-data-[phase=ready]:grid-rows-[1fr] motion-reduce:transition-none">
+        <div class="min-h-0 overflow-hidden">
+          <div class="mt-3 rounded-xl border border-gray-800 p-4">
+            <div class="hidden space-y-3 group-data-[phase=building]:block" aria-hidden="true">
+              <div class="flex items-center justify-between"><div class="h-3 w-24 animate-pulse rounded bg-gray-800 motion-reduce:animate-none"></div><div class="h-5 w-20 animate-pulse rounded-full bg-gray-800 motion-reduce:animate-none"></div></div>
+              <div class="h-24 animate-pulse rounded-lg bg-gray-800 motion-reduce:animate-none"></div>
+              <div class="h-3 w-2/3 animate-pulse rounded bg-gray-800 motion-reduce:animate-none"></div>
+            </div>
+
+            <div data-widget="chart">
+              <div data-slot class="flex items-start justify-between gap-3">
+                <div><p class="text-xs text-gray-400">New signups, Mon to Sun</p><p class="text-2xl font-semibold text-gray-100 tabular-nums">1,284</p></div>
+                <span class="rounded-full bg-green-500/10 px-2 py-0.5 text-xs font-medium text-green-400 ring-1 ring-green-400/25 ring-inset">+12% vs last week</span>
+              </div>
+              <div data-slot class="mt-4 flex h-24 items-end gap-2" role="img" aria-label="Signups per day: Monday 120, Tuesday 164, Wednesday 188, Thursday 241, Friday 226, Saturday 150, Sunday 195">
+                <div class="flex h-full flex-1 flex-col justify-end"><div data-bar class="origin-bottom rounded-t-md bg-blue-400/40" style="height: 50%"></div></div>
+                <div class="flex h-full flex-1 flex-col justify-end"><div data-bar class="origin-bottom rounded-t-md bg-blue-400/40" style="height: 68%"></div></div>
+                <div class="flex h-full flex-1 flex-col justify-end"><div data-bar class="origin-bottom rounded-t-md bg-blue-400/40" style="height: 78%"></div></div>
+                <div class="flex h-full flex-1 flex-col justify-end"><div data-bar class="origin-bottom rounded-t-md bg-blue-500" style="height: 100%"></div></div>
+                <div class="flex h-full flex-1 flex-col justify-end"><div data-bar class="origin-bottom rounded-t-md bg-blue-400/40" style="height: 94%"></div></div>
+                <div class="flex h-full flex-1 flex-col justify-end"><div data-bar class="origin-bottom rounded-t-md bg-blue-400/40" style="height: 62%"></div></div>
+                <div class="flex h-full flex-1 flex-col justify-end"><div data-bar class="origin-bottom rounded-t-md bg-blue-400/40" style="height: 81%"></div></div>
+              </div>
+              <div data-slot class="mt-1.5 flex gap-2 text-[11px] text-gray-400" aria-hidden="true">
+                <span class="flex-1 text-center">M</span><span class="flex-1 text-center">T</span><span class="flex-1 text-center">W</span><span class="flex-1 text-center">T</span><span class="flex-1 text-center">F</span><span class="flex-1 text-center">S</span><span class="flex-1 text-center">S</span>
+              </div>
+            </div>
+
+            <div data-widget="checklist" hidden>
+              <div data-slot class="flex items-center justify-between gap-3">
+                <p class="text-sm font-medium text-gray-100">Launch checklist</p>
+                <p data-checklist-count class="text-xs text-gray-400 tabular-nums">2 of 4 done</p>
+              </div>
+              <div data-slot class="mt-2 h-1 overflow-hidden rounded-full bg-gray-800" aria-hidden="true"><div data-checklist-fill class="h-full origin-left rounded-full bg-blue-500 transition-transform duration-300 motion-reduce:transition-none" style="transform: scaleX(0.5)"></div></div>
+              <ul class="mt-2 divide-y divide-gray-800">
+                <li data-slot><label class="flex cursor-pointer items-center gap-2.5 py-2 text-sm text-gray-300"><input type="checkbox" checked class="size-4 shrink-0 accent-blue-400" />Write the changelog</label></li>
+                <li data-slot><label class="flex cursor-pointer items-center gap-2.5 py-2 text-sm text-gray-300"><input type="checkbox" checked class="size-4 shrink-0 accent-blue-400" />Record the demo video</label></li>
+                <li data-slot><label class="flex cursor-pointer items-center gap-2.5 py-2 text-sm text-gray-300"><input type="checkbox" class="size-4 shrink-0 accent-blue-400" />Update the pricing page</label></li>
+                <li data-slot><label class="flex cursor-pointer items-center gap-2.5 py-2 text-sm text-gray-300"><input type="checkbox" class="size-4 shrink-0 accent-blue-400" />Schedule the announcement</label></li>
+              </ul>
+            </div>
+
+            <div data-widget="invite" hidden>
+              <p data-slot class="text-sm font-medium text-gray-100">Invite a teammate</p>
+              <form data-invite-form class="mt-3 space-y-3">
+                <div data-slot>
+                  <label for="prompt-morph-email" class="text-xs font-medium text-gray-300">Work email</label>
+                  <input id="prompt-morph-email" type="email" placeholder="sam@acme.co" autocomplete="off" class="mt-1 block h-9 w-full rounded-lg border border-gray-800 bg-gray-900 px-3 text-sm text-gray-100 placeholder:text-gray-500 focus:border-blue-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/30" />
+                </div>
+                <div data-slot class="flex items-end gap-2">
+                  <div class="min-w-0 flex-1">
+                    <label for="prompt-morph-role" class="text-xs font-medium text-gray-300">Role</label>
+                    <select id="prompt-morph-role" class="mt-1 block h-9 w-full rounded-lg border border-gray-800 bg-gray-900 px-2 text-sm text-gray-100 focus:border-blue-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/30"><option>Viewer</option><option>Editor</option><option>Admin</option></select>
+                  </div>
+                  <button type="submit" class="inline-flex h-9 shrink-0 items-center rounded-lg bg-blue-500 px-3 text-sm font-medium text-gray-950 hover:bg-blue-400 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 focus-visible:outline-none">Send invite</button>
+                </div>
+              </form>
+            </div>
+          </div>
+          <p class="mt-2 px-1 text-[11px] text-gray-400">Scripted demo: canned widgets, no model, no network.</p>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      ;(function () {
+        "use strict";
+        const PROMPT_MORPH_SCENARIOS = [
+            { widgetName: 'checklist', matcher: /check|launch|todo|task|plan/i, readyMessage: 'Launch checklist ready.' },
+            { widgetName: 'invite', matcher: /invite|teammate|member|people|team/i, readyMessage: 'Invite form ready.' },
+            { widgetName: 'chart', matcher: /signup|user|chart|revenue|traffic|week/i, readyMessage: 'Signups chart ready.' },
+        ];
+        const PROMPT_MORPH_DEMO_PROMPTS = ['show signups this week', 'plan a launch checklist', 'invite a teammate'];
+        function mount(root, options) {
+            const promptForm = root.querySelector('[data-prompt-form]');
+            const promptInput = root.querySelector('[data-prompt-input]');
+            const statusDisplay = root.querySelector('[data-status]');
+            const widgetElements = Array.from(root.querySelectorAll('[data-widget]'));
+            const chipElements = Array.from(root.querySelectorAll('[data-prompt-chip]'));
+            const checklistCountDisplay = root.querySelector('[data-checklist-count]');
+            const checklistFill = root.querySelector('[data-checklist-fill]');
+            const checklistInputs = Array.from(root.querySelectorAll('[data-widget="checklist"] input[type="checkbox"]'));
+            const inviteForm = root.querySelector('[data-invite-form]');
+            const isReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let buildTimerId = 0;
+            let demoTimerId = 0;
+            let isDemoRunning = false;
+            let isVisible = true;
+            function playEntrance(widgetElement) {
+                if (isReducedMotion() || !widgetElement.animate)
+                    return;
+                widgetElement.querySelectorAll('[data-slot]').forEach((slotElement, slotIndex) => {
+                    slotElement.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 450, delay: slotIndex * 80, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)', fill: 'backwards' });
+                });
+                widgetElement.querySelectorAll('[data-bar]').forEach((barElement, barIndex) => {
+                    barElement.animate([{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 600, delay: 160 + barIndex * 55, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)', fill: 'backwards' });
+                });
+            }
+            function refreshChecklist() {
+                const doneCount = checklistInputs.filter((checkbox) => checkbox.checked).length;
+                checklistCountDisplay.textContent = doneCount + ' of ' + checklistInputs.length + ' done';
+                checklistFill.style.transform = 'scaleX(' + doneCount / checklistInputs.length + ')';
+            }
+            function runPrompt(promptText) {
+                window.clearTimeout(buildTimerId);
+                const matchedScenario = PROMPT_MORPH_SCENARIOS.find(({ matcher }) => matcher.test(promptText)) || PROMPT_MORPH_SCENARIOS[2];
+                root.dataset.phase = 'building';
+                widgetElements.forEach((widgetElement) => { widgetElement.hidden = true; });
+                statusDisplay.textContent = 'Building a widget for "' + promptText + '".';
+                buildTimerId = window.setTimeout(() => {
+                    const readyWidget = widgetElements.find((widgetElement) => widgetElement.dataset.widget === matchedScenario.widgetName);
+                    readyWidget.hidden = false;
+                    root.dataset.phase = 'ready';
+                    statusDisplay.textContent = matchedScenario.readyMessage;
+                    playEntrance(readyWidget);
+                }, isReducedMotion() ? 0 : options.buildDelayMs);
+            }
+            function stopDemo() {
+                isDemoRunning = false;
+                window.clearTimeout(demoTimerId);
+            }
+            function playDemoStep(promptIndex) {
+                if (!isDemoRunning)
+                    return;
+                if (!isVisible || document.hidden) {
+                    demoTimerId = window.setTimeout(() => playDemoStep(promptIndex), 500);
+                    return;
+                }
+                const demoPrompt = PROMPT_MORPH_DEMO_PROMPTS[promptIndex % PROMPT_MORPH_DEMO_PROMPTS.length];
+                let typedCount = 0;
+                promptInput.value = '';
+                const typeNextLetter = () => {
+                    if (!isDemoRunning)
+                        return;
+                    typedCount += 1;
+                    promptInput.value = demoPrompt.slice(0, typedCount);
+                    if (typedCount < demoPrompt.length) {
+                        demoTimerId = window.setTimeout(typeNextLetter, 55);
+                        return;
+                    }
+                    demoTimerId = window.setTimeout(() => {
+                        runPrompt(demoPrompt);
+                        demoTimerId = window.setTimeout(() => playDemoStep(promptIndex + 1), 5200);
+                    }, 450);
+                };
+                typeNextLetter();
+            }
+            const handleSubmit = (submitEvent) => {
+                submitEvent.preventDefault();
+                stopDemo();
+                const promptText = promptInput.value.trim();
+                if (promptText)
+                    runPrompt(promptText);
+            };
+            const chipHandlers = chipElements.map((chipElement) => {
+                const handleChipClick = () => {
+                    stopDemo();
+                    promptInput.value = chipElement.dataset.promptChip || '';
+                    runPrompt(promptInput.value);
+                };
+                chipElement.addEventListener('click', handleChipClick);
+                return handleChipClick;
+            });
+            const handleInvite = (submitEvent) => {
+                submitEvent.preventDefault();
+                statusDisplay.textContent = 'Invite queued. This is a scripted demo, nothing was sent.';
+                const sendButton = inviteForm.querySelector('button[type="submit"]');
+                sendButton.textContent = 'Invite queued';
+                window.setTimeout(() => { sendButton.textContent = 'Send invite'; }, 1800);
+            };
+            const handleUserIntent = () => stopDemo();
+            promptForm.addEventListener('submit', handleSubmit);
+            inviteForm.addEventListener('submit', handleInvite);
+            checklistInputs.forEach((checkbox) => checkbox.addEventListener('change', refreshChecklist));
+            promptInput.addEventListener('pointerdown', handleUserIntent);
+            promptInput.addEventListener('keydown', handleUserIntent);
+            refreshChecklist();
+            const visibilityObserver = 'IntersectionObserver' in window
+                ? new IntersectionObserver((entryList) => { isVisible = entryList[entryList.length - 1].isIntersecting; })
+                : null;
+            visibilityObserver === null || visibilityObserver === void 0 ? void 0 : visibilityObserver.observe(root);
+            if (options.autoplay && !isReducedMotion()) {
+                isDemoRunning = true;
+                demoTimerId = window.setTimeout(() => playDemoStep(0), 600);
+            }
+            return () => {
+                stopDemo();
+                window.clearTimeout(buildTimerId);
+                visibilityObserver === null || visibilityObserver === void 0 ? void 0 : visibilityObserver.disconnect();
+                promptForm.removeEventListener('submit', handleSubmit);
+                inviteForm.removeEventListener('submit', handleInvite);
+                checklistInputs.forEach((checkbox) => checkbox.removeEventListener('change', refreshChecklist));
+                promptInput.removeEventListener('pointerdown', handleUserIntent);
+                promptInput.removeEventListener('keydown', handleUserIntent);
+                chipElements.forEach((chipElement, chipIndex) => chipElement.removeEventListener('click', chipHandlers[chipIndex]));
+            };
+        }
+
+        mount(document.querySelector('[data-tessera-root]'), { buildDelayMs: 900, autoplay: /[?&]autoplay=1(&|$)/.test(location.search) })
+      })()
+    </script>
+  </body>
+</html>
