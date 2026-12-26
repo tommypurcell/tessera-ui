@@ -9,6 +9,9 @@ import path from 'node:path'
 import { getIosPieces, hasIosSource, iosTypeLabels } from '../src/lib/ios-registry.js'
 import { proSourceLocked } from '../src/lib/pricing.js'
 
+// WITHHOLD_PRO_SOURCE=1: as in build-agent-registry.mjs (the npm package build).
+const isProSourceWithheld = proSourceLocked || process.env.WITHHOLD_PRO_SOURCE === '1'
+
 const root = process.cwd()
 const iosRoot = path.join(root, 'registry', 'ios')
 const outRoot = path.join(root, 'public', 'registry', 'ios')
@@ -118,7 +121,7 @@ for (const piece of pieces) {
   fs.writeFileSync(path.join(outRoot, `${piece.slug}.json`), `${JSON.stringify(piece, null, 2)}\n`)
   fs.mkdirSync(path.join(outRoot, piece.slug), { recursive: true })
   // Pro Swift stays in the private repo once Pro is on sale (proSourceLocked).
-  if ((proSourceLocked && piece.tier === 'pro') || !hasIosSource(piece)) {
+  if ((isProSourceWithheld && piece.tier === 'pro') || !hasIosSource(piece)) {
     continue
   }
   for (const file of piece.files) {
