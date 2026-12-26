@@ -24,7 +24,7 @@ export const proSourceLocked = checkoutReady
 
 // The private repo buyers are invited to (docs/stripe-go-live.md on feature/stripe-fulfillment:
 // the same value as the webhook's PRO_REPO). Pro files keep the same paths there.
-export const PRO_REPOSITORY_URL = `https://github.com/${process.env.NEXT_PUBLIC_PRO_REPO || 'tessera-ui/tessera-ui-pro'}`
+export const PRO_REPOSITORY_URL = `https://github.com/${process.env.NEXT_PUBLIC_PRO_REPO || 'tommypurcell-mobile-apps/tessera-ui-pro'}`
 
 // "$59" style label. Whole dollars only, so no decimals.
 export function formatPrice(amount, currency = pricing.currency) {
