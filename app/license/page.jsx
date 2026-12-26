@@ -56,7 +56,7 @@ export default function LicensePage() {
       <LegalSection heading="Yearly and Lifetime">
         <p>
           Code you copied while your plan was active stays yours to use under this license. A Yearly plan gives you access to the private
-          repository and new Pro pieces while it is active. A full refund removes access, see the <LegalLink href="/refunds">Refund Policy</LegalLink>.
+          repository and new Pro pieces while it is active. All sales are final, see the <LegalLink href="/refunds">Refund Policy</LegalLink>.
         </p>
       </LegalSection>
 

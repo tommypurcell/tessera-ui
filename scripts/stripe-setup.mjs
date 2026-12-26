@@ -7,6 +7,11 @@
 //   node scripts/stripe-setup.mjs --dry-run                                # print the plan, call nothing
 //
 // It prints two payment link URLs. Set them as NEXT_PUBLIC_STRIPE_LINK_YEARLY / _LIFETIME at build time.
+//
+// Lifetime shows its launch discount on Stripe's payment page: the price is the struck-through
+// `compare` amount ($199), and the link pre-fills the LAUNCH promotion code that takes it down to
+// `price` ($100). Stripe shows the $199 line, "LAUNCH -$99", and $100 due. The printed lifetime URL
+// carries ?prefilled_promo_code=LAUNCH; keep it in the env var.
 import { pricing } from '../src/lib/pricing.js'
 
 const SITE_URL = process.env.SITE_URL || 'https://www.tessera-ui.com'
@@ -18,10 +23,13 @@ const plans = [
   {
     id: 'lifetime',
     name: 'Tessera Pro (lifetime)',
-    amount: pricing.lifetime.price,
+    amount: pricing.lifetime.compare,
     recurring: null,
+    // Taken off at checkout by the pre-filled promotion code.
+    launchDiscount: pricing.lifetime.compare - pricing.lifetime.price,
   },
 ]
+const LAUNCH_CODE = 'LAUNCH'
 
 // Stripe takes form-encoded bodies with bracket keys: { a: { b: 1 } } -> a[b]=1
 function encode(value, prefix, out = new URLSearchParams()) {
@@ -56,10 +64,11 @@ async function ensurePrice(plan) {
   if (found.data.length) {
     return found.data[0]
   }
-  const product = await stripe('POST', 'products', {
-    name: plan.name,
-    metadata: { tessera_plan: plan.id },
-  })
+  // A new price for a plan goes on that plan's existing product (matched by metadata).
+  const products = await stripe('GET', 'products', { active: true, limit: 100 })
+  const product =
+    products.data.find((existingProduct) => existingProduct.metadata?.tessera_plan === plan.id) ??
+    (await stripe('POST', 'products', { name: plan.name, metadata: { tessera_plan: plan.id } }))
   return stripe('POST', 'prices', {
     product: product.id,
     currency: pricing.currency.toLowerCase(),
@@ -73,8 +82,36 @@ async function ensurePrice(plan) {
 // `session_id` for the Purchase event (Stripe fills in {CHECKOUT_SESSION_ID}).
 const thanksUrl = (plan) => `${SITE_URL}/pro/thanks/?plan=${plan.id}&session_id={CHECKOUT_SESSION_ID}`
 
+// The LAUNCH promotion code: a fixed amount off, only on this plan's product.
+async function ensureLaunchCode(plan, price) {
+  const couponId = `tessera_${plan.id}_launch_${plan.launchDiscount}`
+  const coupons = await stripe('GET', 'coupons', { limit: 100 })
+  if (!coupons.data.some(({ id }) => id === couponId)) {
+    await stripe('POST', 'coupons', {
+      id: couponId,
+      name: 'Launch price',
+      amount_off: plan.launchDiscount * 100,
+      currency: pricing.currency.toLowerCase(),
+      duration: 'once',
+      applies_to: { products: [price.product] },
+    })
+  }
+  const codes = await stripe('GET', 'promotion_codes', { code: LAUNCH_CODE, active: true, limit: 10 })
+  const existingCode = codes.data.find((promotionCode) => (promotionCode.coupon?.id ?? promotionCode.promotion?.coupon) === couponId)
+  if (!existingCode) {
+    for (const oldCode of codes.data) {
+      await stripe('POST', `promotion_codes/${oldCode.id}`, { active: false })
+    }
+    await stripe('POST', 'promotion_codes', { promotion: { type: 'coupon', coupon: couponId }, code: LAUNCH_CODE })
+  }
+}
+
 async function ensureLink(plan, price) {
   const links = await stripe('GET', 'payment_links', { active: true, limit: 100 })
+  // Links for this plan at an older price are switched off, so only one stays live.
+  for (const oldLink of links.data.filter((link) => link.metadata?.tessera_plan === plan.id && link.metadata?.tessera_price !== price.id)) {
+    await stripe('POST', `payment_links/${oldLink.id}`, { active: false })
+  }
   const found = links.data.find((link) => link.metadata?.tessera_price === price.id)
   const afterCompletion = { type: 'redirect', redirect: { url: thanksUrl(plan) } }
   if (found) {
@@ -98,9 +135,8 @@ async function ensureLink(plan, price) {
 
 if (DRY_RUN) {
   for (const plan of plans) {
-    console.log(
-      `${plan.name}: $${plan.amount} ${plan.recurring ? `per ${plan.recurring}` : 'once'}`,
-    )
+    const discountNote = plan.launchDiscount ? `, ${LAUNCH_CODE} takes off $${plan.launchDiscount} -> $${plan.amount - plan.launchDiscount}` : ''
+    console.log(`${plan.name}: $${plan.amount} ${plan.recurring ? `per ${plan.recurring}` : 'once'}${discountNote}`)
   }
   for (const plan of plans) {
     console.log(`${plan.id} buyers return to ${thanksUrl(plan)}`)
@@ -112,7 +148,10 @@ if (DRY_RUN) {
   console.log(KEY.startsWith('sk_live') ? 'LIVE mode' : 'Test mode')
   for (const plan of plans) {
     const price = await ensurePrice(plan)
+    if (plan.launchDiscount) {
+      await ensureLaunchCode(plan, price)
+    }
     const link = await ensureLink(plan, price)
-    console.log(`${plan.id}: ${link.url}`)
+    console.log(`${plan.id}: ${link.url}${plan.launchDiscount ? `?prefilled_promo_code=${LAUNCH_CODE}` : ''}`)
   }
 }

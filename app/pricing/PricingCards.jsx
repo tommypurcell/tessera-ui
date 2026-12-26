@@ -168,8 +168,8 @@ export default function PricingCards({ counts }) {
         </article>
       </div>
       <p className="pr-preview-note">
-        By buying you agree to the <Link href="/terms">Terms</Link> and the <Link href="/license">Pro License</Link>. Refunds within 14
-        days, see <Link href="/refunds">Refund Policy</Link>.
+        By buying you agree to the <Link href="/terms">Terms</Link> and the <Link href="/license">Pro License</Link>. All sales are final,
+        see <Link href="/refunds">Refund Policy</Link>.
       </p>
       {!checkoutReady && (
         <p className="pr-preview-note">

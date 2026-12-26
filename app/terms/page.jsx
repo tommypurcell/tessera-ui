@@ -62,9 +62,10 @@ export default function TermsPage() {
         </p>
       </LegalSection>
 
-      <LegalSection heading="Refunds">
+      <LegalSection heading="All sales are final">
         <p>
-          You can get a full refund within 14 days of payment. Details are on the <LegalLink href="/refunds">Refund Policy</LegalLink> page.
+          Pro is digital content you get right after payment, so all sales are final and we do not give refunds, except where the law
+          requires one. Details are on the <LegalLink href="/refunds">Refund Policy</LegalLink> page.
         </p>
       </LegalSection>
 
@@ -87,8 +88,6 @@ export default function TermsPage() {
           To the extent the law allows, we are not liable for damages that come from using the site or the components.
         </p>
       </LegalSection>
-
-      {/* TODO Tommy: add a governing law and jurisdiction clause here once you know which law and courts apply. */}
 
       <LegalSection heading="Changes">
         <p>
