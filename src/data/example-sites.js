@@ -51,7 +51,49 @@ export const exampleSites = [
     stack: 'Next.js + Tailwind · 6 Tessera application components',
     thumbnail: { light: '/example-sites/ledgerline.jpg', dark: '/example-sites/ledgerline-dark.jpg' },
   },
-
+  // Pro templates: each is one Pro component, shown whole. `template` is its
+  // slug in the templates collection (its example page and component page).
+  ...[
+    {
+      slug: 'kestrel',
+      template: 'agent-product-landing',
+      title: 'Kestrel',
+      category: 'AI agent product landing page',
+      summary: 'A landing page for a fictional AI agent product.',
+      description:
+        'Kestrel is a fictional AI agent product. The page opens on a scripted agent run that ends in an approve-and-publish step, then a glow bento, a tabbed product deep-dive, Free / Pro / Team pricing with a yearly toggle, testimonials and an FAQ.',
+    },
+    {
+      slug: 'relay',
+      template: 'developer-api-landing',
+      title: 'Relay',
+      category: 'Developer API landing page',
+      summary: 'A landing page for a fictional developer API.',
+      description:
+        'Relay is a fictional developer API. The page has curl, TypeScript and Python code tabs with copy buttons, a live deliveries ticker, benchmarks, a usage-based pricing calculator, testimonials and an FAQ.',
+    },
+    {
+      slug: 'loop',
+      template: 'mobile-app-landing',
+      title: 'Loop',
+      category: 'Mobile app landing page',
+      summary: 'A landing page for a fictional consumer mobile app.',
+      description:
+        'Loop is a fictional consumer mobile app. The page has two iPhone frames with a tappable Today screen, store badges, rating proof, bento benefits, a scrolling strip of app screens, pricing, reviews and an FAQ.',
+    },
+  ].map((site) => ({
+    ...site,
+    pro: true,
+    componentsUsed: [`templates-${site.template}`],
+    route: `/example-sites/${site.slug}`,
+    stack: 'One Pro template · React + Tailwind source',
+    example: { light: `/examples/templates/${site.template}/1.html`, dark: `/examples/templates/${site.template}/1-dark.html` },
+    component: `/components/templates/${site.template}`,
+    thumbnail: {
+      light: `/screenshots/components/templates-${site.template}/${site.template}-1.jpg`,
+      dark: `/screenshots/components/templates-${site.template}/${site.template}-1-dark.jpg`,
+    },
+  })),
 ]
 
 export function getExampleSites() {

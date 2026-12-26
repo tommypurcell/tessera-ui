@@ -242,7 +242,7 @@ export function getSidebarGroups() {
   return getCollectionNames().map((category) => ({
     category,
     title: collectionTitles[category] ?? category,
-    components: getCollection(category).map(({ slug, title }) => ({ slug, title })),
+    components: getCollection(category).map(({ slug, title, pro }) => ({ slug, title, pro })),
   }))
 }
 
