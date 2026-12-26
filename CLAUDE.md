@@ -46,6 +46,7 @@ pnpm release:check       # everything, before a release
 8. Look at the result in light, dark and at phone width before calling it done. Passing checks is not enough.
 9. Never run `pnpm registry:generate` on an existing group: it rewrites each `registry.json` it touches (see `reference/learnings.md`).
 10. Code style: full descriptive names, no abbreviations (`.claude/rules/code-style.md`).
+11. Pro source (`tsx/` of a Pro component, `swift/` of a Pro SwiftUI piece) never goes in this public repo. It lives in the private repo `tommypurcell-mobile-apps/tessera-ui-pro`; get it with `PRO_REPO_TOKEN=$(gh auth token) pnpm pro:fetch`. New or newly Pro pieces: `pnpm pro:export -- --to <its checkout>`. `pnpm registry:validate` fails if Pro source is committed. Details: `docs/pro-funnel.md`.
 
 ## Folders
 - `app/`: Next.js routes. `app/components/[category]/[slug]/page.jsx` is the component page. `app/ios/` is the SwiftUI track. `app/ui/` holds shared React pieces.
