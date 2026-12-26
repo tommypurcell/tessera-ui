@@ -41,7 +41,7 @@ export function BulkActionBar({ count, actions, onClear }: BulkActionBarVariant1
             className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-100 focus:ring-2 focus:ring-blue-500 focus:outline-none"
           >
             {action.icon}
-            {action.label}
+            <span className="max-sm:sr-only">{action.label}</span>
           </button>
         ))}
       </div>

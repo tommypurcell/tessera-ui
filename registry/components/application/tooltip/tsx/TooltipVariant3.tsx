@@ -22,7 +22,7 @@ export function Tooltip({ title, description, children, id }: TooltipVariant3Pro
       <div
         id={id}
         role="tooltip"
-        className="pointer-events-none absolute top-1/2 left-full z-10 ml-2 w-56 -translate-y-1/2 rounded-md bg-gray-900 p-3 text-left opacity-0 shadow-lg transition-opacity group-hover:opacity-100 group-focus-within:opacity-100"
+        className="pointer-events-none absolute top-1/2 left-full z-10 ml-2 w-36 -translate-y-1/2 sm:w-56 rounded-md bg-gray-900 p-3 text-left opacity-0 shadow-lg transition-opacity group-hover:opacity-100 group-focus-within:opacity-100"
       >
         <p className="text-xs font-semibold text-white">{title}</p>
         <p className="mt-1 text-xs text-gray-300">{description}</p>

@@ -40,7 +40,7 @@ export function TabsVariant2({
           <button
             role="tab"
             aria-selected="true"
-            className="flex items-center gap-2 border-b-2 border-blue-600 px-4 py-2 text-sm font-medium text-blue-600 transition-colors hover:text-blue-700"
+            className="flex items-center gap-2 border-b-2 border-blue-600 px-2 py-2 text-sm sm:px-4 font-medium text-blue-600 transition-colors hover:text-blue-700"
           >
             <svg
               aria-hidden="true"
@@ -63,7 +63,7 @@ export function TabsVariant2({
           <button
             role="tab"
             aria-selected="false"
-            className="flex items-center gap-2 border-b-2 border-transparent px-4 py-2 text-sm font-medium text-gray-600 transition-colors hover:text-gray-700"
+            className="flex items-center gap-2 border-b-2 border-transparent px-2 py-2 text-sm sm:px-4 font-medium text-gray-600 transition-colors hover:text-gray-700"
           >
             <svg
               aria-hidden="true"
@@ -91,7 +91,7 @@ export function TabsVariant2({
           <button
             role="tab"
             aria-selected="false"
-            className="flex items-center gap-2 border-b-2 border-transparent px-4 py-2 text-sm font-medium text-gray-600 transition-colors hover:text-gray-700"
+            className="flex items-center gap-2 border-b-2 border-transparent px-2 py-2 text-sm sm:px-4 font-medium text-gray-600 transition-colors hover:text-gray-700"
           >
             <svg
               aria-hidden="true"

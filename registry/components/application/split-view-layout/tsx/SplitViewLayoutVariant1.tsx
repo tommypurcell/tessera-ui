@@ -33,8 +33,8 @@ export function SplitViewLayout({
   ...props
 }: SplitViewLayoutVariant1Props) {
   return (
-    <div className={`flex h-96 overflow-hidden rounded-xl border border-gray-200 ${className ?? ''}`} {...props}>
-      <div className="flex w-72 shrink-0 flex-col border-r border-gray-200">
+    <div className={`flex h-96 flex-col overflow-hidden sm:flex-row rounded-xl border border-gray-200 ${className ?? ''}`} {...props}>
+      <div className="flex h-40 shrink-0 flex-col border-b sm:h-auto sm:w-72 sm:border-r sm:border-b-0 border-gray-200">
         <div className="flex items-center justify-between border-b border-gray-200 px-4 py-3">
           <span className="text-sm font-semibold text-gray-900">{listTitle}</span>
           <button type="button" aria-label="Collapse list" onClick={onCollapseList} className="text-gray-400 hover:text-gray-600">
@@ -60,9 +60,9 @@ export function SplitViewLayout({
         </div>
       </div>
 
-      <div className="w-1.5 shrink-0 cursor-col-resize bg-gray-100 hover:bg-gray-200" role="separator" aria-orientation="vertical" aria-label="Resize panels" />
+      <div className="hidden w-1.5 shrink-0 cursor-col-resize sm:block bg-gray-100 hover:bg-gray-200" role="separator" aria-orientation="vertical" aria-label="Resize panels" />
 
-      <div className="flex flex-1 flex-col">
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col">
         <div className="border-b border-gray-200 px-5 py-3">
           <h2 className="text-sm font-semibold text-gray-900">{detailTitle}</h2>
           <p className="mt-0.5 text-xs text-gray-500">{detailSubtitle}</p>

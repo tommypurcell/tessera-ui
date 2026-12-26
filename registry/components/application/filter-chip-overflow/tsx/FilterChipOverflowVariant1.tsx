@@ -22,7 +22,7 @@ export function FilterChipOverflow({ filters, visibleCount = 3, onRemove }: Filt
   const overflow = filters.slice(visibleCount)
 
   return (
-    <div className="flex w-full flex-wrap items-center gap-1.5">
+    <div className="relative flex w-full flex-wrap items-center gap-1.5">
       {visible.map((filter) => (
         <span key={filter.id} className="inline-flex items-center gap-1 rounded-full bg-gray-100 py-1 pl-3 pr-1.5 text-sm text-gray-700">
           {filter.label}
@@ -40,7 +40,7 @@ export function FilterChipOverflow({ filters, visibleCount = 3, onRemove }: Filt
       ))}
 
       {overflow.length > 0 ? (
-        <div className="relative">
+        <div className="sm:relative">
           <button
             type="button"
             aria-haspopup="dialog"

@@ -11,7 +11,7 @@ export type TableLoadingSkeletonVariant1DarkProps = {
  */
 export function TableLoadingSkeletonDark({ columns, rowWidths, rowCount = rowWidths.length }: TableLoadingSkeletonVariant1DarkProps) {
   return (
-    <div className="overflow-hidden rounded-xl border border-gray-700">
+    <div className="relative overflow-x-auto rounded-xl border border-gray-700">
       <table className="min-w-full divide-y divide-gray-700" role="status" aria-label="Loading table data">
         <thead className="ltr:text-left rtl:text-right">
           <tr className="*:px-4 *:py-2.5 *:text-xs *:font-medium *:text-gray-400">

@@ -36,7 +36,7 @@ export function MegaMenuPanelVariant1Dark({
 }: MegaMenuPanelVariant1DarkProps) {
   const defaultContent = (
     <>
-<nav className="flex items-center gap-6 border-b border-gray-700 bg-gray-900 px-6 py-3">
+<nav className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-gray-700 bg-gray-900 px-6 py-3">
       <span className="text-sm font-semibold text-white">Tessera</span>
       <button type="button" aria-expanded="true" className="flex items-center gap-1 text-sm font-medium text-white">
         Products
@@ -50,7 +50,7 @@ export function MegaMenuPanelVariant1Dark({
     </nav>
 
     <div className="border-b border-gray-700 bg-gray-900 shadow-lg shadow-black/40">
-      <div className="mx-auto grid max-w-3xl grid-cols-[1fr_1fr_1fr_1.1fr] gap-6 px-6 py-6">
+      <div className="mx-auto grid max-w-3xl grid-cols-2 gap-6 sm:grid-cols-[1fr_1fr_1fr_1.1fr] px-6 py-6">
         <div>
           <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">Build</p>
           <ul className="mt-3 space-y-3">

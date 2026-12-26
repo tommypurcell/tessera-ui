@@ -45,6 +45,7 @@ export function InvoiceTable({ invoiceNumber, status, items, taxRate }: InvoiceT
         <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${statusStyles[status]}`}>{statusLabels[status]}</span>
       </div>
 
+      <div className="overflow-x-auto">
       <table className="w-full text-left text-sm">
         <thead>
           <tr className="border-b border-gray-100 text-xs text-gray-500">
@@ -93,6 +94,7 @@ export function InvoiceTable({ invoiceNumber, status, items, taxRate }: InvoiceT
           </tr>
         </tfoot>
       </table>
+      </div>
     </div>
   )
 }

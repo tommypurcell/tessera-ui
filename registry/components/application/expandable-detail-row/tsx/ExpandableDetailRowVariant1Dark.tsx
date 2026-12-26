@@ -26,7 +26,7 @@ export type ExpandableDetailRowVariant1DarkProps = Omit<HTMLAttributes<HTMLDivEl
  */
 export function ExpandableDetailRowDark({ className, rows, onToggle, ...props }: ExpandableDetailRowVariant1DarkProps) {
   return (
-    <div className={`overflow-hidden rounded-xl border border-gray-800 ${className ?? ''}`} {...props}>
+    <div className={`relative overflow-x-auto rounded-xl border border-gray-800 ${className ?? ''}`} {...props}>
       <table className="min-w-full divide-y divide-gray-800">
         <thead className="bg-gray-900">
           <tr>

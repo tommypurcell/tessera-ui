@@ -36,7 +36,7 @@ export function DealPipelineStageVariant2({
 }: DealPipelineStageVariant2Props) {
   const defaultContent = (
     <>
-      <div className="flex gap-3">
+      <div className="flex flex-col gap-3 sm:flex-row">
             <div className="w-56 rounded-lg border border-gray-200 bg-gray-100 p-2">
               <div className="flex items-center justify-between px-1.5 py-1">
                 <h3 className="text-sm font-semibold text-gray-900">Proposal <span className="text-xs font-normal text-gray-400">(2)</span></h3>

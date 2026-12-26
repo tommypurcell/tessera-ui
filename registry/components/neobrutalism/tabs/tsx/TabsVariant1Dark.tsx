@@ -40,7 +40,7 @@ export function TabsVariant1Dark({
           <button
             role="tab"
             aria-selected="true"
-            className="border-2 border-black bg-yellow-200 px-6 py-2 font-semibold text-black focus:ring-2 focus:ring-yellow-300 focus:outline-0 dark:border-white dark:bg-yellow-700 dark:text-white dark:focus:ring-yellow-600"
+            className="border-2 border-black bg-yellow-200 px-3 py-2 sm:px-6 font-semibold text-black focus:ring-2 focus:ring-yellow-300 focus:outline-0 dark:border-white dark:bg-yellow-700 dark:text-white dark:focus:ring-yellow-600"
           >
             Profile
           </button>
@@ -48,7 +48,7 @@ export function TabsVariant1Dark({
           <button
             role="tab"
             aria-selected="false"
-            className="border-2 border-transparent px-6 py-2 font-semibold text-black hover:bg-black hover:text-white focus:ring-2 focus:ring-yellow-300 focus:outline-0 dark:text-white dark:hover:bg-white dark:hover:text-gray-900 dark:focus:ring-yellow-600"
+            className="border-2 border-transparent px-3 py-2 sm:px-6 font-semibold text-black hover:bg-black hover:text-white focus:ring-2 focus:ring-yellow-300 focus:outline-0 dark:text-white dark:hover:bg-white dark:hover:text-gray-900 dark:focus:ring-yellow-600"
           >
             Account
           </button>
@@ -56,7 +56,7 @@ export function TabsVariant1Dark({
           <button
             role="tab"
             aria-selected="false"
-            className="border-2 border-transparent px-6 py-2 font-semibold text-black hover:bg-black hover:text-white focus:ring-2 focus:ring-yellow-300 focus:outline-0 dark:text-white dark:hover:bg-white dark:hover:text-gray-900 dark:focus:ring-yellow-600"
+            className="border-2 border-transparent px-3 py-2 sm:px-6 font-semibold text-black hover:bg-black hover:text-white focus:ring-2 focus:ring-yellow-300 focus:outline-0 dark:text-white dark:hover:bg-white dark:hover:text-gray-900 dark:focus:ring-yellow-600"
           >
             Notifications
           </button>

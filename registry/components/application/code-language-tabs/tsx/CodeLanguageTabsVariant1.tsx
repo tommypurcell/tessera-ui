@@ -72,19 +72,19 @@ export function CodeLanguageTabsVariant1({
               </button>
             </div>
       
-            <div className="hidden p-4 font-mono text-sm text-gray-300 peer-checked/curl:block">
+            <div className="hidden overflow-x-auto p-4 font-mono text-sm text-gray-300 peer-checked/curl:block">
               <pre className="whitespace-pre-wrap">{`curl -X POST https://api.tessera.dev/v1/components \\
         -H "Authorization: Bearer $TOKEN" \\
         -d '{"slug": "rating"}'`}</pre>
             </div>
-            <div className="hidden p-4 font-mono text-sm text-gray-300 peer-checked/js:block">
+            <div className="hidden overflow-x-auto p-4 font-mono text-sm text-gray-300 peer-checked/js:block">
               <pre className="whitespace-pre-wrap">{`const res = await fetch('https://api.tessera.dev/v1/components', {
         method: 'POST',
         headers: { Authorization: \`Bearer \${TOKEN}\` },
         body: JSON.stringify({ slug: 'rating' }),
       })`}</pre>
             </div>
-            <div className="hidden p-4 font-mono text-sm text-gray-300 peer-checked/py:block">
+            <div className="hidden overflow-x-auto p-4 font-mono text-sm text-gray-300 peer-checked/py:block">
               <pre className="whitespace-pre-wrap">{`import requests
 
       requests.post(
