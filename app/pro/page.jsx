@@ -9,11 +9,8 @@ import PricingCards from '../pricing/PricingCards'
 import IosCard from '../ui/IosCard'
 import IosGrid from '../ui/IosGrid'
 import BuyLink from '../ui/pro/BuyLink'
-import ExplodeButton from '../ui/pro/ExplodeButton'
 import ProBuyBar from '../ui/pro/ProBuyBar'
 import ProStage from '../ui/pro/ProStage'
-import ShowpieceFrame from '../ui/pro/ShowpieceFrame'
-import { showpieceHref, showpieces } from '../ui/pro/showpieces'
 import { orderForBrowsing, toCardData } from '../../src/lib/featured'
 import { collectionTitles, getCollection, getCollectionNames, getTierCounts } from '../../src/lib/content'
 import { getIosPieces, iosTypeLabels } from '../../src/lib/ios-registry'
@@ -55,9 +52,8 @@ const catalogLast = [
 
 const pick = (items, slugs) => slugs.map((slug) => items.find((item) => item.slug === slug)).filter(Boolean)
 
-// The Pro sales page. Top to bottom: the offer beside the lead showpiece
-// running live, the stage that runs the best product screens and then the
-// other showpieces in one frame, SwiftUI pieces, how installing works, the plans, then the whole catalog.
+// The Pro sales page. Top to bottom: the offer, the stage that runs the best
+// product screens and then every showpiece live in one frame, SwiftUI pieces, how installing works, the plans, then the whole catalog.
 // Counts come from the registry at build time, prices from src/lib/pricing.
 export default function ProPage() {
   const collections = getCollectionNames().map((category) => ({
@@ -80,7 +76,6 @@ export default function ProPage() {
 
   const screens = stagePicks.flatMap(({ slug, ...copy }) => pick(components, [slug]).map((component) => ({ ...component, ...copy })))
   const phones = pick(pieces, iosPicks)
-  const lead = showpieces.find((piece) => piece.lead)
   const lifetime = formatPrice(pricing.lifetime.price)
   const yearly = formatPrice(pricing.yearly.price)
 
@@ -93,8 +88,7 @@ export default function ProPage() {
   return (
     <main id="main-content" className="pro-page mx-auto max-w-7xl px-4 pt-6 pb-24 lg:pt-10">
       <header className="pro-hero">
-        <div className="pro-hero-top">
-          <div className="pro-hero-copy">
+        <div className="pro-hero-copy">
           <p className="pro-hero-chip">Tessera UI Pro · launch price</p>
           <h1>The screens your app needs, already finished.</h1>
           <p className="pro-hero-sub">
@@ -104,18 +98,6 @@ export default function ProPage() {
             <BuyLink />
           </div>
           <p className="pro-hero-terms">One payment. Every future Pro piece included.</p>
-          </div>
-          {lead && (
-            <figure className="pro-hero-object">
-              <ShowpieceFrame piece={lead} crop />
-              <figcaption>
-                <span className="pro-hero-live" aria-hidden="true" />
-                Live, not a video.
-                <ExplodeButton stage=".pro-hero-object">Explode it</ExplodeButton>
-                <Link href={showpieceHref(lead)}>{lead.name}</Link>
-              </figcaption>
-            </figure>
-          )}
         </div>
         <ProStage screens={screens} />
       </header>

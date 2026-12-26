@@ -14,8 +14,8 @@ const MAX_ENLARGE = 1.5
 // loop, timers and image loading) and the stored screenshot stands in. So the
 // page never runs more showpieces than the visitor can see.
 // `crop` shows only `piece.crop`, a rectangle of the wide layout in px (the
-// 3D object without the example's own copy, in the /pro hero). `contain` is
-// for a box whose size the parent sets (the
+// 3D object without the example's own copy); `crop="narrow"` does that at
+// phone width only. `contain` is for a box whose size the parent sets (the
 // /pro stage): the example is fitted inside it, and small ones are enlarged.
 export default function ShowpieceFrame({ piece, crop = false, contain = false }) {
   const boxReference = useRef(null)
@@ -49,7 +49,7 @@ export default function ShowpieceFrame({ piece, crop = false, contain = false })
   }, [])
 
   const narrow = boxWidth > 0 && boxWidth < (piece.narrowBelow ?? NARROW_BELOW)
-  const region = crop ? (piece.crop ?? null) : null
+  const region = (crop === 'narrow' ? narrow : crop) ? (piece.crop ?? null) : null
   const size = !region && narrow ? piece.narrow : piece.wide
   const shown = region ?? size
   // Fit the width, never enlarge, and respect a tile's height cap. A cropped
