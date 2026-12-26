@@ -20,7 +20,8 @@ Items marked **Check** are legal or tax questions. This doc does not answer them
 1. Choose the delivery method: private repo or something else. See `docs/pro-fulfillment.md`.
 2. Choose what happens to git history: rewrite it (`git filter-repo`), or accept that today's Pro files stay in old commits.
 3. Decide what a yearly buyer keeps when the plan ends. The webhook removes repo access when the subscription ends.
-4. Write the refund policy, for example "full refund within 14 days, and access is removed". The webhook removes access on a full refund only.
+4. Refund policy: decided 2026-12-26, all sales final (/refunds). If you refund someone anyway (a double charge), the webhook removes access on a full refund.
+5. Prices: decided 2026-12-26, $59 a year; lifetime $100, shown as $199 with the LAUNCH code pre-filled on Stripe's page (`scripts/stripe-setup.mjs`). Governing-law clause: left out.
 
 ## 2. Activate the Stripe account (30 to 60 min, then up to a few days for review)
 

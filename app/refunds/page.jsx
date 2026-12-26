@@ -2,46 +2,41 @@ import LegalPage, { LegalLink, LegalSection, SupportEmailLink } from '../ui/Lega
 
 export const metadata = {
   title: 'Refund Policy',
-  description: 'Full refund within 14 days of payment for Tessera Pro.',
+  description: 'All Tessera Pro sales are final.',
   alternates: { canonical: '/refunds' },
 }
 
 export default function RefundsPage() {
   return (
-    <LegalPage title="Refund Policy" description="If Pro is not right for you, ask within 14 days and you get your money back.">
-      <LegalSection heading="14-day full refund">
+    <LegalPage title="Refund Policy" description="All sales are final. Look through the live previews before you buy.">
+      <LegalSection heading="All sales are final">
         <p>
-          You can get a full refund within 14 days of payment. This applies to the Yearly plan and the Lifetime plan. No reason needed.
+          Tessera Pro is digital source code that you get right after you pay, so we do not give refunds. This applies to the Yearly plan and
+          the Lifetime plan.
+        </p>
+        <p>
+          The only exception is where the law where you live requires a refund. If you think that applies to you, email <SupportEmailLink />.
         </p>
       </LegalSection>
 
-      <LegalSection heading="How to ask">
+      <LegalSection heading="Try it before you buy">
         <p>
-          Email <SupportEmailLink /> from the address you used at checkout. Include your GitHub username. We will confirm and send the
-          refund through Stripe.
+          Every Pro component and SwiftUI piece runs live on the site, with its description, when to use it, and its props. Check that a piece
+          does what you need before you buy.
         </p>
       </LegalSection>
 
-      <LegalSection heading="What happens to your access">
+      <LegalSection heading="If something is wrong">
         <p>
-          A full refund removes your access to the private Pro repository. 
-        </p>
-        <p>A partial refund does not remove your access.</p>
-      </LegalSection>
-
-      <LegalSection heading="After 14 days">
-        <p>
-          After 14 days we do not give refunds, except where the law requires it.
+          If you were charged twice, or you paid and did not get access to the private repository, email <SupportEmailLink /> from the address
+          you used at checkout, with your GitHub username. We will fix it.
         </p>
       </LegalSection>
 
-      <LegalSection heading="Cancelling">
-        <p>You can cancel a yearly plan at any time to stop the next renewal. Cancelling alone does not refund the current period.</p>
-      </LegalSection>
-
-      <LegalSection heading="How long it takes">
+      <LegalSection heading="Cancelling a yearly plan">
         <p>
-          Stripe sends the refund to your original payment method. Your bank decides how fast it shows up. It can take several business days.
+          You can cancel a yearly plan at any time to stop the next renewal. It stays active until the end of the year you paid for. Cancelling
+          does not refund the current year.
         </p>
         <p>
           More in the <LegalLink href="/terms">Terms of Service</LegalLink>.

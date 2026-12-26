@@ -2,19 +2,19 @@ import LegalPage, { ISSUES_URL, LegalLink, LegalSection, SupportEmailLink } from
 
 export const metadata = {
   title: 'Contact',
-  description: 'How to reach Tessera UI for support, refunds, privacy requests, and team pricing.',
+  description: 'How to reach Tessera UI for support, Pro access, privacy requests, and team pricing.',
   alternates: { canonical: '/contact' },
 }
 
 export default function ContactPage() {
   return (
-    <LegalPage title="Contact" description="Questions, bugs, refunds, or team pricing. Here is how to reach us.">
+    <LegalPage title="Contact" description="Questions, bugs, Pro access, or team pricing. Here is how to reach us.">
       <LegalSection heading="Email">
         <p>
           <SupportEmailLink />
         </p>
         <p>
-          Use email for Pro access problems, refunds, privacy requests, and team pricing. If you bought Pro, write from the address you used at
+          Use email for Pro access problems, billing mistakes, privacy requests, and team pricing. If you bought Pro, write from the address you used at
           checkout and include your GitHub username.
         </p>
       </LegalSection>
@@ -28,7 +28,7 @@ export default function ContactPage() {
       <LegalSection heading="Related pages">
         <p>
           <LegalLink href="/terms">Terms</LegalLink>, <LegalLink href="/privacy">Privacy</LegalLink>,{' '}
-          <LegalLink href="/refunds">Refunds</LegalLink>, <LegalLink href="/license">License</LegalLink>.
+          <LegalLink href="/refunds">Refund Policy</LegalLink>, <LegalLink href="/license">License</LegalLink>.
         </p>
       </LegalSection>
     </LegalPage>

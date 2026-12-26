@@ -90,9 +90,11 @@ export default function PricingPage() {
             </p>
           </details>
           <details>
-            {/* TODO Tommy: confirm the refund window (14 days assumed). */}
             <summary>Can I get a refund?</summary>
-            <p>Yes. If Pro is not right for you, ask within 14 days of paying for a full refund.</p>
+            <p>
+              No, all sales are final, because Pro is source code you get right after paying. Every Pro piece runs live on the site, so try it
+              first. See the <Link href="/refunds">Refund Policy</Link>.
+            </p>
           </details>
           <details>
             <summary>Does the CLI work with Pro?</summary>
