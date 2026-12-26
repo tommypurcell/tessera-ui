@@ -36,13 +36,13 @@ export function HoverCardVariant1({
 }: HoverCardVariant1Props) {
   const defaultContent = (
     <>
-      <p className="max-w-sm text-sm leading-relaxed text-gray-600">
+      <p className="relative max-w-sm text-sm leading-relaxed text-gray-600">
             Design review scheduled by
-            <span className="relative inline-block">
+            <span className="inline-block sm:relative">
               <a href="#" className="font-medium text-gray-900 underline decoration-gray-300 underline-offset-2 hover:decoration-gray-500">@sophia-chen</a>
       
               <span className="absolute left-1/2 top-full z-10 mt-2 w-72 -translate-x-1/2 rounded-lg border border-gray-200 bg-white p-4 text-left align-top shadow-lg shadow-gray-900/5">
-                <span className="absolute -top-1.5 left-1/2 block size-3 -translate-x-1/2 rotate-45 border-l border-t border-gray-200 bg-white"></span>
+                <span className="absolute -top-1.5 left-1/2 hidden size-3 sm:block -translate-x-1/2 rotate-45 border-l border-t border-gray-200 bg-white"></span>
                 <span className="relative flex gap-3">
                   <img src="https://i.pravatar.cc/64?img=47" alt="" className="size-10 shrink-0 rounded-full" />
                   <span className="flex min-w-0 flex-col">

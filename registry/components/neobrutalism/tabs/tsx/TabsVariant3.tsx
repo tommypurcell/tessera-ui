@@ -36,11 +36,11 @@ export function TabsVariant3({
   const defaultContent = (
     <>
       <div>
-        <div role="tablist" className="-mb-0.5 flex gap-3">
+        <div role="tablist" className="-mb-0.5 flex gap-1 sm:gap-3">
           <button
             role="tab"
             aria-selected="true"
-            className="border-2 border-black bg-yellow-200 px-6 py-2 font-semibold text-black shadow-[4px_4px_0_0] shadow-black focus:ring-2 focus:ring-yellow-300 focus:outline-0"
+            className="border-2 border-black bg-yellow-200 px-3 py-2 sm:px-6 font-semibold text-black shadow-[4px_4px_0_0] shadow-black focus:ring-2 focus:ring-yellow-300 focus:outline-0"
           >
             Profile
           </button>
@@ -48,7 +48,7 @@ export function TabsVariant3({
           <button
             role="tab"
             aria-selected="false"
-            className="border-2 border-black px-6 py-2 font-semibold text-black shadow-[4px_4px_0_0] shadow-black hover:translate-1 hover:shadow-none focus:ring-2 focus:ring-yellow-300 focus:outline-0"
+            className="border-2 border-black px-3 py-2 sm:px-6 font-semibold text-black shadow-[4px_4px_0_0] shadow-black hover:translate-1 hover:shadow-none focus:ring-2 focus:ring-yellow-300 focus:outline-0"
           >
             Account
           </button>
@@ -56,7 +56,7 @@ export function TabsVariant3({
           <button
             role="tab"
             aria-selected="false"
-            className="border-2 border-black px-6 py-2 font-semibold text-black shadow-[4px_4px_0_0] shadow-black hover:translate-1 hover:shadow-none focus:ring-2 focus:ring-yellow-300 focus:outline-0"
+            className="border-2 border-black px-3 py-2 sm:px-6 font-semibold text-black shadow-[4px_4px_0_0] shadow-black hover:translate-1 hover:shadow-none focus:ring-2 focus:ring-yellow-300 focus:outline-0"
           >
             Notifications
           </button>
@@ -65,10 +65,9 @@ export function TabsVariant3({
 
       <div role="tabpanel" className="mt-4">
         <p className="text-black">
-          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Deserunt similique, quae hic
-          dicta quo facere facilis praesentium a sunt, est quia pariatur nam, modi aut minus iste
-          odio consectetur molestias iusto cupiditate ullam laborum veniam quos officia. Quos,
-          temporibus perspiciatis!
+          Hey, I’m Sam. I design playful interfaces for indie games and small studios. When I’m not
+          pushing pixels, I’m restoring old bikes or hunting for the best noodle shop in town. Say
+          hi anytime, I love hearing about new projects.
         </p>
       </div>
     </>

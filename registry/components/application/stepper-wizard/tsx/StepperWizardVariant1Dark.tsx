@@ -38,7 +38,7 @@ export function StepperWizardDark({
   return (
     <div className={`overflow-hidden rounded-xl border border-gray-800 bg-gray-900 shadow-sm ${className ?? ''}`} {...props}>
       <div className="border-b border-gray-800 px-6 py-5">
-        <ol className="flex items-center">
+        <ol className="flex flex-wrap items-center gap-y-2 sm:flex-nowrap">
           {steps.map((step, index) => (
             <li key={step.id} className="flex items-center">
               <div className="flex items-center gap-2">
@@ -58,10 +58,10 @@ export function StepperWizardDark({
                     {index + 1}
                   </span>
                 )}
-                <span className={`text-sm font-medium ${step.status === 'upcoming' ? 'text-gray-500' : 'text-white'}`}>{step.label}</span>
+                <span className={`text-sm font-medium ${step.status === 'current' ? '' : 'max-sm:sr-only'} ${step.status === 'upcoming' ? 'text-gray-500' : 'text-white'}`}>{step.label}</span>
               </div>
               {index < steps.length - 1 ? (
-                <div className={`mx-3 h-px w-8 sm:w-12 ${step.status === 'complete' ? 'bg-white' : 'bg-gray-800'}`} />
+                <div className={`mx-1.5 h-px w-4 sm:mx-3 sm:w-12 ${step.status === 'complete' ? 'bg-white' : 'bg-gray-800'}`} />
               ) : null}
             </li>
           ))}

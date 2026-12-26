@@ -99,9 +99,8 @@ export function FootersVariant6Dark({
                   </h2>
 
                   <p className="mt-4 max-w-lg text-gray-500 dark:text-gray-400">
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Veritatis, harum
-                    deserunt nesciunt praesentium, repellendus eum perspiciatis ratione pariatur a
-                    aperiam eius numquam doloribus asperiores sunt.
+                    See how teams like yours save hours every week. Leave your email and we will set
+                    up a personalized 30-minute walkthrough at a time that suits you.
                   </p>
                 </div>
 

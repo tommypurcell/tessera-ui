@@ -35,7 +35,7 @@ export function NpsRatingScale({ label, value, onChange }: NpsRatingScaleVariant
     <fieldset className="flex flex-col gap-2">
       <legend className="text-sm font-medium text-gray-900">{label}</legend>
 
-      <div role="radiogroup" aria-label={label} className="flex gap-1.5">
+      <div role="radiogroup" aria-label={label} className="flex gap-1 sm:gap-1.5">
         {Array.from({ length: 11 }, (_, score) => (
           <button
             key={score}
@@ -43,7 +43,7 @@ export function NpsRatingScale({ label, value, onChange }: NpsRatingScaleVariant
             role="radio"
             aria-checked={selected === score}
             onClick={() => select(score)}
-            className={`flex size-9 shrink-0 items-center justify-center rounded-md border text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1 ${zoneStyles(score, selected === score)}`}
+            className={`flex h-9 min-w-0 flex-1 shrink-0 items-center sm:size-9 sm:flex-none justify-center rounded-md border text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1 ${zoneStyles(score, selected === score)}`}
           >
             {score}
           </button>

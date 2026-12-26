@@ -81,10 +81,9 @@ export function AccordionNestedDark({
 
               <div className="p-4">
                 <p className="text-gray-700 dark:text-gray-200">
-                  Lorem, ipsum dolor sit amet consectetur adipisicing elit. Deserunt similique, quae
-                  hic dicta quo facere facilis praesentium a sunt, est quia pariatur nam, modi aut
-                  minus iste odio consectetur molestias iusto cupiditate ullam laborum veniam quos
-                  officia. Quos, temporibus perspiciatis!
+                  Invite people by email or share a join link that expires after seven days. New
+                  members land in the default team and can be moved, suspended, or removed by any
+                  workspace admin.
                 </p>
               </div>
             </details>
@@ -112,10 +111,9 @@ export function AccordionNestedDark({
 
               <div className="p-4">
                 <p className="text-gray-700 dark:text-gray-200">
-                  Lorem, ipsum dolor sit amet consectetur adipisicing elit. Deserunt similique, quae
-                  hic dicta quo facere facilis praesentium a sunt, est quia pariatur nam, modi aut
-                  minus iste odio consectetur molestias iusto cupiditate ullam laborum veniam quos
-                  officia. Quos, temporibus perspiciatis!
+                  Owners manage billing and security, admins manage people and projects, and members
+                  work inside the projects they are added to. Custom roles let you fine-tune access
+                  on the Business plan.
                 </p>
               </div>
             </details>
@@ -167,10 +165,9 @@ export function AccordionNestedDark({
 
               <div className="p-4">
                 <p className="text-gray-700 dark:text-gray-200">
-                  Lorem, ipsum dolor sit amet consectetur adipisicing elit. Deserunt similique, quae
-                  hic dicta quo facere facilis praesentium a sunt, est quia pariatur nam, modi aut
-                  minus iste odio consectetur molestias iusto cupiditate ullam laborum veniam quos
-                  officia. Quos, temporibus perspiciatis!
+                  Create separate keys for production and testing, and give each one only the scopes
+                  it needs. Keys are shown once at creation, so save them to your secrets manager
+                  before closing this panel.
                 </p>
               </div>
             </details>

@@ -62,7 +62,7 @@ export function ToastsVariant1Dark({
             </strong>
 
             <p className="mt-0.5 text-sm text-green-700 dark:text-green-200">
-              Lorem ipsum dolor sit amet consectetur, adipisicing elit. Ducimus, dignissimos.
+              Your changes were saved and synced across all your devices.
             </p>
           </div>
         </div>

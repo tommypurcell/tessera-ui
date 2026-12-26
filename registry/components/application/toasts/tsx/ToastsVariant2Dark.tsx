@@ -62,7 +62,7 @@ export function ToastsVariant2Dark({
             </strong>
 
             <p className="mt-0.5 text-sm text-red-700 dark:text-red-200">
-              Lorem ipsum dolor sit amet consectetur, adipisicing elit. Ducimus, dignissimos.
+              We couldn’t upload report.pdf. Check your connection and try again.
             </p>
           </div>
         </div>

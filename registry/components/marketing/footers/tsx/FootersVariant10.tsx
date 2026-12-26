@@ -91,8 +91,8 @@ export function FootersVariant10({
               </div>
 
               <p className="mt-6 max-w-md text-center leading-relaxed text-gray-500 sm:max-w-xs sm:text-left">
-                Lorem ipsum dolor, sit amet consectetur adipisicing elit. Incidunt consequuntur amet
-                culpa cum itaque neque.
+                A web agency helping local businesses get found online with fast websites and smart
+                ad campaigns.
               </p>
 
               <ul className="mt-8 flex justify-center gap-6 sm:justify-start md:gap-8">
@@ -332,7 +332,7 @@ export function FootersVariant10({
                         />
                       </svg>
 
-                      <span className="text-gray-700">john@doe.com</span>
+                      <span className="text-gray-700">hello@example.com</span>
                     </a>
                   </li>
 

@@ -41,6 +41,8 @@ export function HeatmapCalendarVariant1Dark({
         <h3 className="text-sm font-semibold text-white">312 contributions in the last 5 months</h3>
       </div>
 
+      <div className="overflow-x-auto">
+      <div className="w-max">
       <div className="flex gap-1 pl-8 text-xs text-gray-400">
         <span className="w-[52px]">Jan</span>
         <span className="w-[52px]">Feb</span>
@@ -237,6 +239,9 @@ export function HeatmapCalendarVariant1Dark({
           <div className="size-3 rounded-sm bg-gray-800"></div>
         </div>
         </div>
+      </div>
+
+      </div>
       </div>
 
       <div className="mt-3 flex items-center justify-end gap-1.5 text-xs text-gray-400">

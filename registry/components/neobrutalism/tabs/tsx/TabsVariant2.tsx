@@ -40,7 +40,7 @@ export function TabsVariant2({
           <button
             role="tab"
             aria-selected="true"
-            className="border-2 border-black bg-yellow-200 px-6 py-2 font-semibold text-black focus:ring-2 focus:ring-yellow-300 focus:outline-0"
+            className="border-2 border-black bg-yellow-200 px-3 py-2 sm:px-6 font-semibold text-black focus:ring-2 focus:ring-yellow-300 focus:outline-0"
           >
             Profile
           </button>
@@ -48,7 +48,7 @@ export function TabsVariant2({
           <button
             role="tab"
             aria-selected="false"
-            className="border-2 border-transparent px-6 py-2 font-semibold text-black hover:bg-black hover:text-white focus:ring-2 focus:ring-yellow-300 focus:outline-0"
+            className="border-2 border-transparent px-3 py-2 sm:px-6 font-semibold text-black hover:bg-black hover:text-white focus:ring-2 focus:ring-yellow-300 focus:outline-0"
           >
             Account
           </button>
@@ -56,7 +56,7 @@ export function TabsVariant2({
           <button
             role="tab"
             aria-selected="false"
-            className="border-2 border-transparent px-6 py-2 font-semibold text-black hover:bg-black hover:text-white focus:ring-2 focus:ring-yellow-300 focus:outline-0"
+            className="border-2 border-transparent px-3 py-2 sm:px-6 font-semibold text-black hover:bg-black hover:text-white focus:ring-2 focus:ring-yellow-300 focus:outline-0"
           >
             Notifications
           </button>
@@ -68,10 +68,9 @@ export function TabsVariant2({
         className="-mt-0.5 border-2 border-black p-4 shadow-[4px_4px_0_0] shadow-black"
       >
         <p className="text-black">
-          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Deserunt similique, quae hic
-          dicta quo facere facilis praesentium a sunt, est quia pariatur nam, modi aut minus iste
-          odio consectetur molestias iusto cupiditate ullam laborum veniam quos officia. Quos,
-          temporibus perspiciatis!
+          Hey, I’m Sam. I design playful interfaces for indie games and small studios. When I’m not
+          pushing pixels, I’m restoring old bikes or hunting for the best noodle shop in town. Say
+          hi anytime, I love hearing about new projects.
         </p>
       </div>
     </>

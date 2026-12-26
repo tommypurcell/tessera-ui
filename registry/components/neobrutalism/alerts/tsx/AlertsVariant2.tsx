@@ -56,7 +56,7 @@ export function AlertsVariant2({
 
           <strong className="block flex-1 leading-tight font-semibold">
             <span className="sr-only">Success: </span>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Quas, eos!
+            Payment received. Your receipt is on its way to your inbox.
           </strong>
         </div>
       </div>

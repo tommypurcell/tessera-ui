@@ -66,10 +66,9 @@ export function TabsVariant3({
 
         <div role="tabpanel" className="flex-1">
           <p className="text-gray-700">
-            Lorem, ipsum dolor sit amet consectetur adipisicing elit. Deserunt similique, quae hic
-            dicta quo facere facilis praesentium a sunt, est quia pariatur nam, modi aut minus iste
-            odio consectetur molestias iusto cupiditate ullam laborum veniam quos officia. Quos,
-            temporibus perspiciatis!
+            Set your workspace name, default language, and first day of the week. These preferences
+            apply to everyone on the team, and only owners and admins can change them once the
+            workspace has five or more members.
           </p>
         </div>
       </div>

@@ -41,13 +41,13 @@ export function CtasVariant4({
             <div className="bg-gray-100 p-8 md:p-12 lg:px-16 lg:py-24">
               <div className="mx-auto max-w-xl text-center">
                 <h2 className="text-2xl font-bold text-gray-900 md:text-3xl">
-                  Lorem, ipsum dolor sit amet consectetur adipisicing elit
+                  Book a demo and see it in action today
                 </h2>
 
                 <p className="hidden text-gray-700 sm:mt-4 sm:block">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Et, egestas tempus tellus
-                  etiam sed. Quam a scelerisque amet ullamcorper eu enim et fermentum, augue.
-                  Aliquet amet volutpat quisque ut interdum tincidunt duis.
+                  Spend 30 minutes with our team and we will walk you through a setup tailored to
+                  your business, answer your questions, and help you plan a smooth move from your
+                  current tools.
                 </p>
 
                 <div className="mt-4 md:mt-8">

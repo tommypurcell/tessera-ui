@@ -1,0 +1,82 @@
+---
+title: Theming
+description: Make installed components match your brand's colors, corners and fonts.
+group: Guides
+order: 4
+---
+
+## How theming works
+
+Components read a small set of CSS variables, each with a fallback: `--color-brand`, `--color-brand-fg`, `--color-surface`, `--radius`, `--font-sans`, `--font-mono` and `--shadow`. Tessera learns your values and writes them into a `theme.css` file that your project imports once.
+
+The first time you run `add` in a project with no theme, the CLI scans the project, shows the tokens it found, and asks whether to use them. After you confirm, every later install reuses the theme.
+
+The steps below are for when you want to review or change the theme yourself.
+
+## Use an existing design document
+
+If your project has a `design.md` or `design.json`, Tessera treats it as the source of truth:
+
+```sh
+npx tessera-ui@latest theme scan
+npx tessera-ui@latest theme import ./docs/design.md
+```
+
+`theme scan` finds and imports a design document on its own. `theme import` points at one directly.
+
+A `design.md` can hold tokens as a fenced `json` block, a fenced `css` block of custom properties, or a simple two-column table of labels and values, such as "Brand color" and `#4f46e5`.
+
+## Scan your codebase
+
+Without a design document, the CLI reads your project in this order:
+
+1. Your Tailwind config.
+2. Tailwind v4 `@theme` and `:root` CSS variables.
+3. How often each class is used.
+4. Your font imports.
+
+```sh
+npx tessera-ui@latest theme scan
+```
+
+The scan writes `tessera-theme.proposed.json`. It never invents a value. Every token cites the evidence for it, and anything unclear becomes a question under `_review.questions`.
+
+## Confirm the theme
+
+Read the proposal, correct any values, and answer the questions. Then promote it:
+
+```sh
+npx tessera-ui@latest theme confirm
+npx tessera-ui@latest theme show
+npx tessera-ui@latest theme eject
+```
+
+- `theme confirm` writes the theme into `tessera-ui.json`.
+- `theme show` prints the active or proposed theme.
+- `theme eject` writes `theme.css` and adds `@import './theme.css';` to your global stylesheet, after the Tailwind import.
+
+Without that import, the variables never load. Pass `--no-link` if you want to add it yourself.
+
+## Apply it to installed components
+
+Components install with literal Tailwind classes, such as `bg-indigo-600`. Run `theme apply` to rewrite the installed files so they read your variables. The original value stays as the fallback.
+
+```sh
+npx tessera-ui@latest theme apply --dry-run
+npx tessera-ui@latest theme apply
+```
+
+`theme apply` only changes files already in your project, and it is safe to run again.
+
+## Brand the colors
+
+By default, `theme apply` changes corners and fonts only. Color is opt-in, because rebranding every color would also recolor a green success state or a red error.
+
+Name the colors that stand for your brand:
+
+```sh
+npx tessera-ui@latest theme apply --colors indigo
+npx tessera-ui@latest theme apply --colors indigo,blue
+```
+
+`--all-colors` brands every palette color. Review the difference before you keep it.

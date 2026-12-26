@@ -39,13 +39,12 @@ export function CtasVariant2Dark({
         <div className="p-8 md:p-12 lg:px-16 lg:py-24">
           <div className="mx-auto max-w-lg text-center">
             <h2 className="text-2xl font-bold text-gray-900 md:text-3xl dark:text-white">
-              Lorem, ipsum dolor sit amet consectetur adipisicing elit
+              Get product tips and updates in your inbox
             </h2>
 
             <p className="hidden text-gray-500 sm:mt-4 sm:block dark:text-gray-400">
-              Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quae dolor officia
-              blanditiis repellat in, vero, aperiam porro ipsum laboriosam consequuntur
-              exercitationem incidunt tempora nisi?
+              One short email every other week with new features, customer stories, and practical
+              advice. No spam, and you can unsubscribe with one click anytime.
             </p>
           </div>
 

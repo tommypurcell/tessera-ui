@@ -50,12 +50,12 @@ export function ModalsVariant3Dark({
           >
             <div className="flex flex-col gap-4">
               <h2 id="modalTitle" className="text-xl font-bold text-gray-900 sm:text-2xl dark:text-white">
-                Modal Title
+                Publish changes?
               </h2>
       
               <p id="modalDescription" className="text-pretty text-gray-700 dark:text-gray-200">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque euismod, nisi eu
-                consectetur. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                Your edits to the pricing page will go live for every visitor right away. You can
+                roll back to the previous version from page history at any time.
               </p>
       
               <div className="flex justify-end gap-2">

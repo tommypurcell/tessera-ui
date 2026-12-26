@@ -41,7 +41,7 @@ export function HoverCardVariant2({
             <span className="relative inline-block">
               <a href="#" className="font-medium text-gray-900 underline decoration-gray-300 underline-offset-2 hover:decoration-gray-500">tessera-ui.com/blog/theming</a>
       
-              <span className="absolute left-0 top-full z-10 mt-2 w-80 rounded-lg border border-gray-200 bg-white shadow-lg shadow-gray-900/5">
+              <span className="absolute left-0 top-full z-10 mt-2 w-80 max-w-[calc(100vw-3rem)] rounded-lg border border-gray-200 bg-white shadow-lg shadow-gray-900/5">
                 <span className="block aspect-[2/1] w-full rounded-t-lg bg-gradient-to-br from-gray-100 to-gray-200"></span>
                 <span className="block p-4">
                   <span className="text-xs font-medium uppercase tracking-wide text-gray-400">tessera-ui.com</span>

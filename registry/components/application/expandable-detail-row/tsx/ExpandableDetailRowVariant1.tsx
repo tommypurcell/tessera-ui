@@ -26,7 +26,7 @@ export type ExpandableDetailRowVariant1Props = Omit<HTMLAttributes<HTMLDivElemen
  */
 export function ExpandableDetailRow({ className, rows, onToggle, ...props }: ExpandableDetailRowVariant1Props) {
   return (
-    <div className={`overflow-hidden rounded-xl border border-gray-200 ${className ?? ''}`} {...props}>
+    <div className={`relative overflow-x-auto rounded-xl border border-gray-200 ${className ?? ''}`} {...props}>
       <table className="min-w-full divide-y divide-gray-200">
         <thead className="bg-gray-50">
           <tr>

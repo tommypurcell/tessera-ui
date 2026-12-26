@@ -251,3 +251,19 @@ test('serves the agent map: llms.txt, a section, a contract and the docs page', 
   await expect(page.getByRole('heading', { name: 'Agent map', exact: true })).toBeVisible()
   await expect(page.getByRole('link', { name: /Charts and visualization/ })).toHaveAttribute('href', '/context/charts.md')
 })
+
+test('renders docs pages with their navigation and a Markdown version', async ({ page, request }) => {
+  await page.goto('/docs/installation')
+  await expect(page).toHaveTitle('Installation · Docs | Tessera UI')
+  await expect(page.getByRole('heading', { level: 1, name: 'Installation' })).toBeVisible()
+  await expect(page.getByRole('navigation', { name: 'Docs', exact: true }).getByRole('link', { name: 'Installation' })).toHaveAttribute(
+    'aria-current',
+    'page',
+  )
+
+  await page.getByRole('navigation', { name: 'More docs' }).getByRole('link', { name: /CLI reference/ }).click()
+  await expect(page.getByRole('heading', { level: 1, name: 'CLI reference' })).toBeVisible()
+
+  const markdown = await request.get('/docs/installation/markdown.md')
+  expect(await markdown.text()).toContain('# Installation')
+})

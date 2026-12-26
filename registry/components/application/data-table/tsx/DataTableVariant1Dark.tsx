@@ -52,7 +52,7 @@ export function DataTableDark<T extends { id: string }>({
 }: DataTableVariant1DarkProps<T>) {
   return (
     <div className={`overflow-hidden rounded-xl border border-gray-800 ${className ?? ''}`} {...props}>
-      <div className="overflow-x-auto">
+      <div className="relative overflow-x-auto">
         <table className="min-w-full divide-y divide-gray-800">
           <thead className="bg-gray-900">
             <tr>

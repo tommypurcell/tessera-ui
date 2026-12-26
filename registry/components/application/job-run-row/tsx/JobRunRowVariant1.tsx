@@ -30,9 +30,9 @@ export function JobRunRow({ jobName, status, durationSeconds, recordsProcessed, 
   const style = statusStyles[status]
 
   return (
-    <div className="flex items-center gap-4 rounded-md border border-gray-200 bg-white px-4 py-3 text-sm">
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 rounded-md border border-gray-200 bg-white px-4 py-3 text-sm">
       <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-medium ${style.className}`}>{style.label}</span>
-      <span className="min-w-0 flex-1 truncate font-medium text-gray-900">{jobName}</span>
+      <span className="min-w-0 flex-[1_1_8rem] truncate font-medium text-gray-900">{jobName}</span>
       <span className="shrink-0 text-xs text-gray-500">{formatDuration(durationSeconds)}</span>
       <span className="shrink-0 text-xs text-gray-500">{recordsProcessed.toLocaleString()} records</span>
       <a href={logsUrl} className="shrink-0 text-xs font-medium text-blue-600 hover:underline">

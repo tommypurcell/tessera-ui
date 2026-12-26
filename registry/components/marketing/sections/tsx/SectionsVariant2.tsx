@@ -41,13 +41,12 @@ export function SectionsVariant2({
             <div className="md:col-span-1">
               <div className="max-w-prose md:max-w-none">
                 <h2 className="text-2xl font-semibold text-gray-900 sm:text-3xl">
-                  Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                  Built for teams who care about the details
                 </h2>
 
                 <p className="mt-4 text-pretty text-gray-700">
-                  Lorem ipsum dolor sit amet consectetur adipisicing elit. Tenetur doloremque saepe
-                  architecto maiores repudiandae amet perferendis repellendus, reprehenderit
-                  voluptas sequi.
+                  Pixel-perfect previews, instant feedback on every change, and version history that
+                  lets you undo any mistake in seconds.
                 </p>
               </div>
             </div>

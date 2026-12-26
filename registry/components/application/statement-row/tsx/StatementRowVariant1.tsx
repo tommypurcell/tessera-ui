@@ -21,6 +21,7 @@ export function StatementRow({ startingBalance, transactions }: StatementRowVari
   let runningBalance = startingBalance
 
   return (
+    <div className="w-full max-w-xl overflow-x-auto">
     <table className="w-full max-w-xl border-collapse overflow-hidden rounded-lg border border-gray-200 bg-white text-sm">
       <thead>
         <tr className="border-b border-gray-100 text-left text-xs text-gray-500">
@@ -48,5 +49,6 @@ export function StatementRow({ startingBalance, transactions }: StatementRowVari
         })}
       </tbody>
     </table>
+    </div>
   )
 }

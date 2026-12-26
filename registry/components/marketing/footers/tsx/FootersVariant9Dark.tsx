@@ -114,8 +114,8 @@ export function FootersVariant9Dark({
               </div>
 
               <p className="mx-auto mt-6 max-w-md text-center leading-relaxed text-gray-500 lg:text-left dark:text-gray-400">
-                Lorem ipsum dolor, sit amet consectetur adipisicing elit. Incidunt consequuntur amet
-                culpa cum itaque neque.
+                Handmade ceramics from our small studio, fired in small batches and shipped
+                carefully to your door.
               </p>
             </div>
 

@@ -22,7 +22,7 @@ export function BulkActionBar({ count, actions, onClear }: BulkActionBarVariant2
     <div
       role="toolbar"
       aria-label="Bulk actions"
-      className="flex w-full items-center justify-between rounded-t-lg border border-b-0 border-blue-900 bg-blue-950/40 px-4 py-3"
+      className="flex w-full flex-wrap items-center justify-between gap-2 rounded-t-lg border border-b-0 border-blue-900 bg-blue-950/40 px-4 py-3"
     >
       <div className="flex items-center gap-3">
         <button

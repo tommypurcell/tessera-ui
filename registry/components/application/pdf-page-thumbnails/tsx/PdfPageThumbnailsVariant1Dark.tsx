@@ -37,7 +37,7 @@ export function PdfPageThumbnailsVariant1Dark({
   const defaultContent = (
     <>
 <div className="flex w-full max-w-xl overflow-hidden rounded-lg border border-gray-700 bg-gray-900 shadow-sm">
-      <nav aria-label="Page thumbnails" className="flex w-28 shrink-0 flex-col gap-2.5 overflow-y-auto border-r border-gray-700 bg-white/5 p-3">
+      <nav aria-label="Page thumbnails" className="flex w-20 shrink-0 flex-col sm:w-28 gap-2.5 overflow-y-auto border-r border-gray-700 bg-white/5 p-3">
         <button type="button" aria-current="true" className="group flex flex-col items-center gap-1">
           <span className="flex aspect-[3/4] w-full items-center justify-center rounded-sm border-2 border-white bg-gray-800 shadow-sm">
             <span className="w-3/4 space-y-1">

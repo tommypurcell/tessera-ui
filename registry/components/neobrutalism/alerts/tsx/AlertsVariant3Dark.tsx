@@ -56,7 +56,7 @@ export function AlertsVariant3Dark({
 
           <strong className="block flex-1 leading-tight font-semibold">
             <span className="sr-only">Error: </span>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Quas, eos!
+            We couldn’t save your changes. Please check your connection.
           </strong>
         </div>
       </div>

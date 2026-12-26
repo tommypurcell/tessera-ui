@@ -91,8 +91,8 @@ export function FootersVariant3Dark({
               </div>
 
               <p className="mt-4 max-w-xs text-gray-500 dark:text-gray-400">
-                Lorem ipsum dolor, sit amet consectetur adipisicing elit. Esse non cupiditate quae
-                nam molestias.
+                We help small businesses grow with honest advice, practical coaching, and clear
+                financial reviews.
               </p>
 
               <ul className="mt-8 flex gap-6">

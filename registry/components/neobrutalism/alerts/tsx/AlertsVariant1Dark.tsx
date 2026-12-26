@@ -56,7 +56,7 @@ export function AlertsVariant1Dark({
 
           <strong className="block flex-1 leading-tight font-semibold">
             <span className="sr-only">Info: </span>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Quas, eos!
+            Your trial ends in 3 days. Upgrade to keep your projects.
           </strong>
         </div>
       </div>

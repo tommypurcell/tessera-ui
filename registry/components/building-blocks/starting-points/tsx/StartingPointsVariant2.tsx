@@ -35,7 +35,7 @@ export function StartingPointsVariant2({
 }: StartingPointsVariant2Props) {
   const defaultContent = (
     <>
-      <div className="flex w-96 items-center gap-3 rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
+      <div className="flex w-96 max-w-[calc(100vw-2rem)] items-center gap-3 rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
             <label className="text-sm font-medium text-slate-900">City</label>
             <input className="min-w-0 flex-1 rounded-md border border-slate-300 px-3 py-2 text-sm" placeholder="San Francisco" />
             <button className="rounded-md bg-slate-900 px-3 py-2 text-sm font-medium text-white">Search</button>

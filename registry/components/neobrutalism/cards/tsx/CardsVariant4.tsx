@@ -51,8 +51,8 @@ export function CardsVariant4({
           <h3 className="text-lg font-semibold">Retro Window</h3>
 
           <p className="mt-2 text-sm text-pretty">
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Magnam nihil, sit quod quos
-            quibusdam quam ducimus dolore necessitatibus delectus perspiciatis.
+            Your files were backed up successfully. The next automatic backup is scheduled for
+            Friday at 9:00 PM. Please keep this window open.
           </p>
         </div>
       </article>

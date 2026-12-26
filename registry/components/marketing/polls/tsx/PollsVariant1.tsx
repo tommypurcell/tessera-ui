@@ -42,9 +42,9 @@ export function PollsVariant1({
           </h2>
 
           <p className="mt-4 text-pretty text-gray-700">
-            Lorem ipsum dolor sit, amet consectetur adipisicing elit. Saepe maiores exercitationem
-            id soluta eaque harum eligendi distinctio sapiente esse ad! Sit expedita eos quam
-            numquam ea, assumenda officiis minus ut!
+            We’re booking a table for the team lunch on Friday. Vote for your favorite before
+            Thursday at noon and we’ll reserve a spot at the winner. Any dietary needs? Add them in
+            the team chat.
           </p>
         </div>
 
@@ -70,7 +70,7 @@ export function PollsVariant1({
                     className="size-5 border-gray-300 shadow-sm"
                   />
 
-                  <span className="font-medium text-gray-900"> Option 1 </span>
+                  <span className="font-medium text-gray-900"> Noodle bar </span>
                 </div>
               </label>
 
@@ -95,7 +95,7 @@ export function PollsVariant1({
                     className="size-5 border-gray-300 shadow-sm"
                   />
 
-                  <span className="font-medium text-gray-900"> Option 2 </span>
+                  <span className="font-medium text-gray-900"> Taco truck </span>
                 </div>
               </label>
 
@@ -120,7 +120,7 @@ export function PollsVariant1({
                     className="size-5 border-gray-300 shadow-sm"
                   />
 
-                  <span className="font-medium text-gray-900"> Option 3 </span>
+                  <span className="font-medium text-gray-900"> Salad place </span>
                 </div>
               </label>
 

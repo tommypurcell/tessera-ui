@@ -37,10 +37,10 @@ export function PipelineFlowNodeVariant1Dark({
   const defaultContent = (
     <>
 <div className="relative w-full max-w-lg" style={{backgroundImage: 'radial-gradient(#353536 1px, transparent 1px)', backgroundSize: '18px 18px'}}>
-      <div className="flex items-center justify-center gap-16 py-10">
+      <div className="flex items-center justify-center gap-1.5 py-10 sm:gap-16">
         <div className="relative">
           <span className="absolute right-0 top-1/2 size-2.5 -translate-y-1/2 translate-x-1/2 rounded-full border-2 border-gray-900 bg-gray-500 shadow"></span>
-          <div className="w-40 cursor-grab rounded-lg border-2 border-white bg-gray-800 p-3 shadow-md">
+          <div className="w-[7.5rem] cursor-grab sm:w-40 rounded-lg border-2 border-white bg-gray-800 p-3 shadow-md">
             <div className="flex items-center gap-2">
               <span className="flex size-6 shrink-0 items-center justify-center rounded bg-blue-900 text-blue-300">
                 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="size-3.5">
@@ -56,7 +56,7 @@ export function PipelineFlowNodeVariant1Dark({
           </div>
         </div>
 
-        <svg viewBox="0 0 64 24" className="w-16 shrink-0 text-gray-600" aria-hidden="true">
+        <svg viewBox="0 0 64 24" className="w-8 shrink-0 sm:w-16 text-gray-600" aria-hidden="true">
           <path d="M2,12 H62" fill="none" stroke="currentColor" strokeWidth="2" />
           <path d="M56,6 L62,12 L56,18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
@@ -64,7 +64,7 @@ export function PipelineFlowNodeVariant1Dark({
         <div className="relative">
           <span className="absolute left-0 top-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-gray-900 bg-gray-500 shadow"></span>
           <span className="absolute right-0 top-1/2 size-2.5 -translate-y-1/2 translate-x-1/2 rounded-full border-2 border-gray-900 bg-gray-500 shadow"></span>
-          <div className="w-40 cursor-grab rounded-lg border border-gray-700 bg-gray-800 p-3 shadow-md">
+          <div className="w-[7.5rem] cursor-grab sm:w-40 rounded-lg border border-gray-700 bg-gray-800 p-3 shadow-md">
             <div className="flex items-center gap-2">
               <span className="flex size-6 shrink-0 items-center justify-center rounded bg-violet-900 text-violet-300">
                 <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="size-3.5">

@@ -50,10 +50,10 @@ export function CheckboxesVariant3({
             />
 
             <div className="text-black">
-              <strong className="font-semibold"> Option 1 </strong>
+              <strong className="font-semibold"> Product updates </strong>
 
               <p className="mt-0.5 text-sm text-pretty">
-                Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ea, distinctio.
+                New features and improvements, sent about once a month.
               </p>
             </div>
           </label>
@@ -69,10 +69,10 @@ export function CheckboxesVariant3({
             />
 
             <div className="text-black">
-              <strong className="font-semibold"> Option 2 </strong>
+              <strong className="font-semibold"> Event invites </strong>
 
               <p className="mt-0.5 text-sm text-pretty">
-                Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ea, distinctio.
+                Invitations to live demos and local community meetups.
               </p>
             </div>
           </label>
@@ -88,10 +88,10 @@ export function CheckboxesVariant3({
             />
 
             <div className="text-black">
-              <strong className="font-semibold"> Option 3 </strong>
+              <strong className="font-semibold"> Tips and tutorials </strong>
 
               <p className="mt-0.5 text-sm text-pretty">
-                Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ea, distinctio.
+                Short, practical guides to help you get more done.
               </p>
             </div>
           </label>

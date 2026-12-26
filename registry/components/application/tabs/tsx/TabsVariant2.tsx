@@ -40,7 +40,7 @@ export function TabsVariant2({
           <button
             role="tab"
             aria-selected="true"
-            className="flex items-center gap-2 border-b-2 border-blue-600 px-4 py-2 text-sm font-medium text-blue-600 transition-colors hover:text-blue-700"
+            className="flex items-center gap-2 border-b-2 border-blue-600 px-2 py-2 text-sm sm:px-4 font-medium text-blue-600 transition-colors hover:text-blue-700"
           >
             <svg
               aria-hidden="true"
@@ -63,7 +63,7 @@ export function TabsVariant2({
           <button
             role="tab"
             aria-selected="false"
-            className="flex items-center gap-2 border-b-2 border-transparent px-4 py-2 text-sm font-medium text-gray-600 transition-colors hover:text-gray-700"
+            className="flex items-center gap-2 border-b-2 border-transparent px-2 py-2 text-sm sm:px-4 font-medium text-gray-600 transition-colors hover:text-gray-700"
           >
             <svg
               aria-hidden="true"
@@ -91,7 +91,7 @@ export function TabsVariant2({
           <button
             role="tab"
             aria-selected="false"
-            className="flex items-center gap-2 border-b-2 border-transparent px-4 py-2 text-sm font-medium text-gray-600 transition-colors hover:text-gray-700"
+            className="flex items-center gap-2 border-b-2 border-transparent px-2 py-2 text-sm sm:px-4 font-medium text-gray-600 transition-colors hover:text-gray-700"
           >
             <svg
               aria-hidden="true"
@@ -115,10 +115,9 @@ export function TabsVariant2({
 
       <div role="tabpanel" className="mt-4">
         <p className="text-gray-700">
-          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Deserunt similique, quae hic
-          dicta quo facere facilis praesentium a sunt, est quia pariatur nam, modi aut minus iste
-          odio consectetur molestias iusto cupiditate ullam laborum veniam quos officia. Quos,
-          temporibus perspiciatis!
+          Keep your public details up to date. Your display name, pronouns, and job title appear on
+          every comment and task you create, and your local time helps teammates schedule meetings
+          at a sensible hour.
         </p>
       </div>
     </>

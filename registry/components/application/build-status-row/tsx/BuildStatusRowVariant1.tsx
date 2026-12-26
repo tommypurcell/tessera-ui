@@ -30,7 +30,7 @@ const stageStyles: Record<BuildStageStatus, { className: string; path: string; s
  */
 export function BuildStatusRow({ pipelineName, stages, duration }: BuildStatusRowVariant1Props) {
   return (
-    <div className="flex items-center gap-3 rounded-md border border-gray-200 bg-white px-4 py-3 text-sm">
+    <div className="flex flex-wrap items-center gap-3 rounded-md border border-gray-200 bg-white px-4 py-3 text-sm">
       <span className="shrink-0 font-medium text-gray-900">{pipelineName}</span>
 
       <div className="flex flex-1 items-center gap-1.5">

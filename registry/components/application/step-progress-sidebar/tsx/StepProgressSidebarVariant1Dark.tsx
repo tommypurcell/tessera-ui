@@ -36,8 +36,8 @@ export function StepProgressSidebarVariant1Dark({
 }: StepProgressSidebarVariant1DarkProps) {
   const defaultContent = (
     <>
-<div className="flex w-full max-w-2xl overflow-hidden rounded-lg border border-gray-700 bg-gray-900 shadow-sm">
-      <nav aria-label="Onboarding steps" className="w-56 shrink-0 border-r border-gray-700 bg-white/5 p-5">
+<div className="flex w-full max-w-2xl flex-col overflow-hidden rounded-lg sm:flex-row border border-gray-700 bg-gray-900 shadow-sm">
+      <nav aria-label="Onboarding steps" className="shrink-0 border-b sm:w-56 sm:border-r sm:border-b-0 border-gray-700 bg-white/5 p-5">
         <ol className="space-y-1">
           <li>
             <div className="flex items-center gap-3 rounded-md px-2 py-2">
@@ -80,7 +80,7 @@ export function StepProgressSidebarVariant1Dark({
         </ol>
       </nav>
 
-      <div className="flex-1 p-6">
+      <div className="min-w-0 flex-1 p-6">
         <h2 className="text-sm font-semibold text-white">Invite your team</h2>
         <p className="mt-1 text-xs text-gray-400">Add teammates by email — you can always invite more later.</p>
 
