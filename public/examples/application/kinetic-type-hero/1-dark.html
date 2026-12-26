@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" class="dark bg-gray-950 font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+    <style>
+      /* Mesh: five soft colour fields drifting on long, out-of-phase loops (transform only). */
+      .kth-blob { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, var(--c), transparent); animation: var(--drift) var(--t) ease-in-out infinite alternate; will-change: transform; }
+      @keyframes kth-drift-a { to { transform: translate3d(-22%, 18%, 0) scale(1.18); } }
+      @keyframes kth-drift-b { to { transform: translate3d(26%, -14%, 0) scale(0.86); } }
+      @keyframes kth-drift-c { to { transform: translate3d(-16%, -24%, 0) scale(1.12) rotate(24deg); } }
+      .kth-grain { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+      /* Type: each word is a fixed-width box (set by the script) so the tracking change never reflows the line. */
+      .kth-word { display: inline-block; white-space: nowrap; }
+      .kth-word > span { display: inline-block; }
+      .kth[data-play='pending'] :is(.kth-word > span, .kth-rise, .kth-mesh) { opacity: 0; }
+      .kth[data-play='run'] .kth-word > span { animation: kth-word 1100ms cubic-bezier(0.16, 0.84, 0.24, 1) var(--d, 0ms) both; }
+      .kth[data-play='run'] .kth-rise { animation: kth-rise 900ms cubic-bezier(0.16, 0.84, 0.24, 1) var(--d, 0ms) both; }
+      .kth[data-play='run'] .kth-mesh { animation: kth-mesh 2400ms ease-out both; }
+      @keyframes kth-word { from { opacity: 0; filter: blur(0.22em); transform: translate3d(0, 0.42em, 0); letter-spacing: 0.06em; } 55% { opacity: 1; } }
+      @keyframes kth-rise { from { opacity: 0; filter: blur(6px); transform: translate3d(0, 14px, 0); } }
+      @keyframes kth-mesh { from { opacity: 0; transform: scale(1.18); } }
+      /* Reduce Motion: the finished frame, a still mesh, no replay. */
+      @media (prefers-reduced-motion: reduce) {
+        .kth-blob, .kth[data-play] :is(.kth-word > span, .kth-rise, .kth-mesh) { animation: none; opacity: 1; }
+      }
+    </style>
+  </head>
+  <body class="bg-gray-950 p-4 sm:p-6">
+    <section id="kinetic-type-hero-1" class="kth relative isolate mx-auto flex min-h-[600px] max-w-7xl flex-col overflow-hidden rounded-3xl bg-gray-950 p-6 ring-1 ring-white/10 sm:min-h-[660px] sm:p-10 lg:p-14" aria-labelledby="kinetic-type-hero-1-title">
+      <div class="kth-mesh absolute inset-0 -z-10" aria-hidden="true">
+        <span class="kth-blob top-[-30%] right-[-12%] size-[78%]" style="--c: #7c3aedb8; --drift: kth-drift-a; --t: 19s"></span>
+        <span class="kth-blob right-[8%] bottom-[-38%] size-[70%]" style="--c: #9333ea80; --drift: kth-drift-c; --t: 23s"></span>
+        <span class="kth-blob bottom-[-36%] left-[-18%] size-[72%]" style="--c: #4338caa6; --drift: kth-drift-b; --t: 27s"></span>
+        <span class="kth-blob top-[-20%] left-[18%] size-[52%]" style="--c: #312e81cc; --drift: kth-drift-b; --t: 17s"></span>
+        <span class="kth-blob top-[14%] right-[14%] size-[52%]" style="--c: #a78bfa40; --drift: kth-drift-a; --t: 31s"></span>
+        <span class="kth-grain absolute inset-0 opacity-20 mix-blend-overlay"></span>
+      </div>
+
+      <div class="kth-rise flex items-center justify-between gap-4" style="--d: 150ms">
+        <p class="inline-flex items-center gap-2 rounded-full bg-white/10 py-1 pr-3 pl-2.5 text-xs font-medium text-white ring-1 ring-white/15 backdrop-blur-sm"><span class="size-1.5 rounded-full bg-violet-400" aria-hidden="true"></span>New: scene timing</p>
+        <p class="font-mono text-xs text-gray-400" aria-hidden="true">SC 01 / Title</p>
+      </div>
+
+      <div class="mt-auto pt-16">
+        <h1 id="kinetic-type-hero-1-title" class="text-[clamp(2.75rem,9.2vw,7.5rem)] leading-[0.94] font-medium tracking-[-0.035em] text-white" aria-label="Every word lands on its own beat.">
+          <span class="block" aria-hidden="true"><span class="kth-word" style="--d: 300ms"><span>Every</span></span> <span class="kth-word" style="--d: 430ms"><span>word</span></span></span>
+          <span class="block" aria-hidden="true"><span class="kth-word" style="--d: 820ms"><span>lands</span></span> <span class="kth-word" style="--d: 930ms"><span>on</span></span> <span class="kth-word" style="--d: 1040ms"><span>its</span></span></span>
+          <span class="block" aria-hidden="true"><span class="kth-word" style="--d: 1480ms"><span>own</span></span> <span class="kth-word" style="--d: 1860ms"><span>beat<span class="text-violet-400">.</span></span></span></span>
+        </h1>
+        <p class="kth-rise mt-6 max-w-md text-base/7 text-gray-300 sm:text-lg/8" style="--d: 2500ms">Write the line, pick a rhythm, and ship a title sequence your launch deserves. No timeline, no keyframes.</p>
+        <div class="kth-rise mt-7 flex flex-wrap items-center gap-x-6 gap-y-3" style="--d: 2680ms">
+          <a href="#" class="inline-flex h-11 items-center rounded-full bg-white px-5 text-sm font-medium text-gray-950 hover:bg-gray-200 focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-950 focus-visible:outline-none">Start a sequence</a>
+          <a href="#" class="group inline-flex h-11 items-center gap-2 rounded-full text-sm font-medium text-white focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-950 focus-visible:outline-none">
+            <span class="flex size-7 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/20 transition group-hover:bg-white/20"><svg class="size-2.5" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M3 1.8v8.4a.6.6 0 0 0 .9.5l6.6-4.2a.6.6 0 0 0 0-1L3.9 1.3a.6.6 0 0 0-.9.5Z" /></svg></span>
+            Watch the reel <span class="font-mono text-xs font-normal text-gray-400 tabular-nums">0:42</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="kth-rise mt-10 flex items-center justify-between gap-4 border-t border-white/10 pt-4" style="--d: 150ms">
+        <p class="js-timecode font-mono text-xs text-gray-400 tabular-nums" aria-hidden="true">00:00:03:14</p>
+        <button type="button" class="js-replay inline-flex h-8 items-center gap-1.5 rounded-full bg-white/10 px-3 text-xs font-medium text-white ring-1 ring-white/15 backdrop-blur-sm hover:bg-white/20 focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:outline-none motion-reduce:hidden">
+          <svg class="size-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.75 8a5.25 5.25 0 1 0 1.6-3.77" /><path d="M2.75 2.5v2.75H5.5" /></svg>
+          Replay
+        </button>
+      </div>
+    </section>
+
+    <script>
+      ;(function () {
+        var root = document.getElementById('kinetic-type-hero-1')
+        var words = [].slice.call(root.querySelectorAll('.kth-word')), clock = root.querySelector('.js-timecode')
+        var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches
+        var LENGTH = 3600 // ms from the first frame to the last element settling
+        var start = 0, raf = 0, done = 0, away = false
+        if (reduced) return
+
+        function two(n) { return (n < 10 ? '0' : '') + n }
+        // Film-style timecode at 24 fps that runs with the sequence and stops on the final frame.
+        function tick(now) {
+          var t = Math.min(now - start, LENGTH), s = Math.floor(t / 1000)
+          clock.textContent = '00:00:' + two(s) + ':' + two(Math.floor(((t - s * 1000) / 1000) * 24))
+          raf = t < LENGTH ? requestAnimationFrame(tick) : 0
+        }
+        function play() {
+          clearTimeout(done)
+          cancelAnimationFrame(raf)
+          root.removeAttribute('data-play')
+          // Lock every word to its settled width, then restart the keyframes.
+          words.forEach(function (w) { w.style.width = '' })
+          words.forEach(function (w) { w.style.width = w.getBoundingClientRect().width + 'px' })
+          void root.offsetWidth
+          root.setAttribute('data-play', 'run')
+          start = performance.now()
+          raf = requestAnimationFrame(tick)
+          done = setTimeout(function () { words.forEach(function (w) { w.style.width = '' }) }, LENGTH)
+        }
+
+        // Hold a blank first frame until the webfont is in, so widths are measured on the real glyphs.
+        root.setAttribute('data-play', 'pending')
+        var ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()
+        var opened = false
+        function open() { if (!opened) { opened = true; play() } }
+        setTimeout(open, 1200)
+        ready.then(open)
+
+        root.querySelector('.js-replay').addEventListener('click', play)
+        // Replay when the hero scrolls back into view after leaving it completely.
+        if (window.IntersectionObserver) {
+          new IntersectionObserver(function (entries) {
+            var visible = entries[entries.length - 1].isIntersecting
+            if (visible && away) play()
+            away = !visible
+          }).observe(root)
+        }
+      })()
+    </script>
+  </body>
+</html>

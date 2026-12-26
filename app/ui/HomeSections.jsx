@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { Plus } from 'lucide-react'
 
 import PremiumBand from './home/PremiumBand'
+import ProShowpieces from './pro/ProShowpieces'
 import LibraryExplorer from './LibraryExplorer'
 
 const questions = [
@@ -38,6 +39,7 @@ export default function HomeSections({ tabs, iosTypeLabels, agentSection = null,
   return (
     <>
       <LibraryExplorer tabs={tabs} iosTypeLabels={iosTypeLabels} />
+      <ProShowpieces />
       <PremiumBand pro={counts.pro} iosPro={counts.iosPro} />
 
       {agentSection}

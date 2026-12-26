@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "name": "application-kinetic-type-hero",
+  "title": "Kinetic Type Hero",
+  "description": "A hero that plays like a title sequence: the headline arrives word by word with blur, rise and tracking settling in, on an uneven rhythm, over a slowly drifting mesh gradient with film grain; the subheadline and actions follow, with a running timecode and a Replay button.",
+  "category": "application/media",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "hero",
+    "kinetic type",
+    "text reveal",
+    "headline",
+    "mesh gradient",
+    "animation",
+    "landing page",
+    "motion"
+  ],
+  "useWhen": [
+    "The first screen of a launch, product or studio page where a short headline (four to nine words) is the whole message.",
+    "You want a film-like opening without video, WebGL or an animation library.",
+    "A screen recording or social clip needs a hero that can be replayed on demand."
+  ],
+  "avoidWhen": [
+    "The headline is long or has to be read instantly, as in docs or app screens; use `marketing-headers`.",
+    "Only one word should change in an otherwise still headline; use `marketing-rotating-text`.",
+    "You need a looping highlight on already-visible text; use `application-text-shimmer`."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The headline scales with the viewport from 44 px on phones to 120 px on wide screens and keeps its line breaks; the subheadline is capped at 28rem and the two actions wrap under each other on narrow screens. The panel is at least 600 px tall (660 px from 640 px up) and fits 390 px with no sideways scroll.",
+  "accessibility": [
+    "The h1 carries the full headline as its accessible name; the per-word spans are aria-hidden so screen readers hear one sentence, not seven fragments.",
+    "The sequence runs once (about 3.6 s) and stops; only the mesh keeps drifting, slowly and behind the text.",
+    "Under Reduce Motion the finished frame is shown at once, the mesh stands still and the Replay button is hidden.",
+    "Text stays gray-950 on the pastel mesh (light) and white on colour fields kept below 70% strength (dark); the timecode and scene label are decorative and aria-hidden."
+  ],
+  "compatibleWith": [
+    "marketing-headers",
+    "marketing-logo-clouds",
+    "application-icon-glow-card"
+  ],
+  "integration": {
+    "note": "No animation library: the sequence is CSS keyframes started by a `data-play` attribute. Pass `headline` as one string per line and `beats` as the millisecond start of each word; uneven gaps are what make it feel edited. `colors` takes five mesh colours. The React version renders hidden until it mounts (so the first frame is blank, not the finished headline), which means the headline needs JavaScript to appear unless Reduce Motion is on."
+  },
+  "variants": [
+    {
+      "id": "kinetic-type-hero-1",
+      "title": "Title sequence hero",
+      "description": "\"Every word lands on its own beat.\" in three lines on a gray-50 panel with brand violet, indigo and soft lilac colour fields, a dark pill action and a reel link.",
+      "source": {
+        "html": "../../../../public/examples/application/kinetic-type-hero/1.html",
+        "tsx": "tsx/KineticTypeHeroVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "pending",
+        "playing",
+        "settled",
+        "reduced-motion"
+      ],
+      "accessibility": [
+        "Replays when the hero scrolls back into view after leaving it completely, and from the Replay button."
+      ]
+    },
+    {
+      "id": "kinetic-type-hero-1-dark",
+      "title": "Title sequence hero (Dark)",
+      "description": "The same sequence on a gray-950 panel with deep violet, indigo and lilac fields, white type and a white pill action.",
+      "source": {
+        "html": "../../../../public/examples/application/kinetic-type-hero/1-dark.html",
+        "tsx": "tsx/KineticTypeHeroVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "pending",
+        "playing",
+        "settled",
+        "reduced-motion"
+      ],
+      "accessibility": [
+        "Mesh colours are darker, lower-strength versions chosen for the dark panel so white text keeps AA contrast everywhere it sits."
+      ]
+    }
+  ]
+}

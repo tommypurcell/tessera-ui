@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "name": "application-tilt-sheen-cards",
+  "title": "Tilt Sheen Cards",
+  "description": "A row of three plan cards that tilt in 3D toward the pointer with eased inertia, carry a specular sheen that follows the light, and hold their icon, price and text on separate depth planes for a subtle parallax, with a filled brand-violet featured card.",
+  "category": "application/data-display",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "card",
+    "tilt",
+    "3d",
+    "parallax",
+    "sheen",
+    "pricing",
+    "hover",
+    "animation"
+  ],
+  "useWhen": [
+    "A pricing or plan section of two to four cards should feel like objects worth picking up.",
+    "A short row of feature or product cards on a landing page needs one tactile, pointer-driven effect.",
+    "One card should stand out as the recommended choice."
+  ],
+  "avoidWhen": [
+    "The cards contain forms, tables or long text that people work in; use `application-card`.",
+    "People need to compare many features line by line; use `application-feature-comparison-matrix`.",
+    "There is a billing-period switch or plan logic to handle; use `marketing-pricing` and add the tilt later."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "Three equal columns from 768 px with every card stretched to the tallest; one column on phones. On touch the card tilts under a moving finger and settles when it lifts; nothing is hidden behind hover.",
+  "accessibility": [
+    "Each card is an article with a heading, a price, a feature list and one link; the sheen layer is aria-hidden.",
+    "Keyboard focus on a card's action shows a focus outline and tilts the card into a fixed pose, so focus is as visible as hover.",
+    "Under Reduce Motion the cards stay flat and keep the resting sheen; nothing follows the pointer.",
+    "Tilt is capped at 9 degrees and text stays on its own plane, so copy remains readable at full tilt."
+  ],
+  "compatibleWith": [
+    "marketing-pricing",
+    "application-card",
+    "application-feature-comparison-matrix"
+  ],
+  "integration": {
+    "note": "Pass `cards` (name, price, chip, description, features, action, icon, featured). `maxTilt` sets the degrees at the edge and `lag` the inertia in ms. The card must not get overflow-hidden, which would flatten the 3D planes; the sheen clips itself with the card's radius instead."
+  },
+  "variants": [
+    {
+      "id": "tilt-sheen-cards-1",
+      "title": "Three plans",
+      "description": "Starter ($0), Studio ($24, filled violet, most popular) and Scale ($79) with tile-motif icons, three features each and a pill action.",
+      "source": {
+        "html": "../../../../public/examples/application/tilt-sheen-cards/1.html",
+        "tsx": "tsx/TiltSheenCardsVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "idle",
+        "tilted",
+        "focused",
+        "reduced-motion"
+      ],
+      "accessibility": [
+        "On the white cards the sheen is a faint violet wash, so gray-950 and gray-600 text keep their contrast; the violet card uses white and violet-100 text."
+      ]
+    },
+    {
+      "id": "tilt-sheen-cards-1-dark",
+      "title": "Three plans (Dark)",
+      "description": "The same row on gray-900 cards with a lilac sheen, white pill actions and the violet featured card unchanged.",
+      "source": {
+        "html": "../../../../public/examples/application/tilt-sheen-cards/1-dark.html",
+        "tsx": "tsx/TiltSheenCardsVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "idle",
+        "tilted",
+        "focused",
+        "reduced-motion"
+      ],
+      "accessibility": [
+        "Sheen, shadow and text colours are re-tuned for dark surfaces rather than inverted."
+      ]
+    }
+  ]
+}

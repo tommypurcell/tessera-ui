@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "name": "marketing-mosaic-object-hero",
+  "tier": "pro",
+  "title": "Mosaic Object Hero",
+  "description": "Split hero with a real three.js object beside the copy: 150 glazed and polished tiles fly in and assemble into a rounded cube that turns slowly, tilts toward the pointer with eased inertia, lifts the tiles under the cursor, spins on drag, pulses on click and explodes on double-click (or the Explode button) before flying back together, lit by a studio environment map built in code.",
+  "category": "marketing/hero",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "hero",
+    "3d",
+    "three",
+    "webgl",
+    "mosaic",
+    "tiles",
+    "pointer-parallax",
+    "drag-to-rotate",
+    "landing-page",
+    "motion"
+  ],
+  "useWhen": [
+    "A landing page for a system, platform or toolkit where many small parts coming together is the message, and a 3D object can say it faster than a screenshot.",
+    "You want a physically lit object in the hero without downloading an HDRI or a model file; the tiles, the core and the studio lighting are all generated in code.",
+    "A hero people should play with: the object reacts to hover, drag and click, which also makes it a good screen recording."
+  ],
+  "avoidWhen": [
+    "Visitors need to see the actual product UI first; use marketing-banners with a screenshot or custom-laptop-mockup instead.",
+    "You cannot add the three library to the page; use marketing-shader-hero, which runs on plain WebGL with no dependency.",
+    "The hero has to work as a full-bleed background behind centered copy; use marketing-shader-hero."
+  ],
+  "dependencies": [
+    "three"
+  ],
+  "responsiveBehavior": "Two columns from the lg breakpoint with copy on the left and a 600px square stage on the right; below that the stage stacks under the copy at up to 420px wide and the buttons go full width. The canvas bleeds 18% past the stage so flying tiles and the shadow are never clipped, and the stage keeps vertical touch scrolling while horizontal drags spin the object.",
+  "accessibility": [
+    "The canvas and the CSS mosaic behind it are aria-hidden decoration; the eyebrow, h1, paragraph, links and stats are ordinary HTML and never depend on the object.",
+    "With prefers-reduced-motion the tiles skip the fly-in and the object renders one still frame; when WebGL is missing a CSS mosaic of tiles stays in its place.",
+    "Rendering pauses when the stage scrolls off screen or the tab is hidden, and the device pixel ratio is capped at 2.",
+    "Dragging the object is optional and has no function beyond play, so nothing is lost for keyboard and switch users; every link has a visible focus ring."
+  ],
+  "compatibleWith": [
+    "marketing-headers",
+    "marketing-logo-clouds",
+    "marketing-feature-grids",
+    "marketing-ctas"
+  ],
+  "variants": [
+    {
+      "id": "mosaic-object-hero-1",
+      "title": "Assembling tile cube",
+      "description": "White hero with violet, lilac and pearl tiles over a deep violet core, a soft violet contact shadow and a violet-600 primary button.",
+      "source": {
+        "html": "../../../../public/examples/marketing/mosaic-object-hero/1.html",
+        "tsx": "tsx/MosaicObjectHeroVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "assembling",
+        "idle-spin",
+        "pointer-tilt",
+        "hover-lift",
+        "dragging",
+        "click-pulse",
+        "exploding",
+        "reduced-motion",
+        "no-webgl"
+      ],
+      "accessibility": [
+        "Body copy and stat labels are gray-600 on white, above 4.5:1; the drag hint only appears once the object is live."
+      ]
+    },
+    {
+      "id": "mosaic-object-hero-1-dark",
+      "title": "Assembling tile cube (Dark)",
+      "description": "Gray-950 hero with deeper violet glazes, a core that glows through the grout lines, a pool of violet light under the object and a violet-400 primary button with dark text.",
+      "source": {
+        "html": "../../../../public/examples/marketing/mosaic-object-hero/1-dark.html",
+        "tsx": "tsx/MosaicObjectHeroVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "assembling",
+        "idle-spin",
+        "pointer-tilt",
+        "hover-lift",
+        "dragging",
+        "click-pulse",
+        "exploding",
+        "reduced-motion",
+        "no-webgl"
+      ],
+      "accessibility": [
+        "Body copy is gray-300 and stat labels gray-400 on gray-950, both above 4.5:1; the primary button uses gray-950 text on violet-400."
+      ]
+    }
+  ]
+}

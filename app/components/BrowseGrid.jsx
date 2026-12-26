@@ -14,7 +14,9 @@ const LIVE_CARDS = 9
 // that filter every component, then 48 cards at a time with "Show 48 more".
 // `?page=3` (the first 144 matches) keeps a longer list shareable. The site
 // is a static export, so the page number is read and written on the client.
-export default function BrowseGrid({ components, tabs, tint = null }) {
+// `initial` is how many cards show before the first "Show more" (/pro shows
+// a short first page).
+export default function BrowseGrid({ components, tabs, tint = null, initial = PAGE_SIZE }) {
   const [query, setQuery] = useState('')
   const [activeTab, setActiveTab] = useState('all')
   const [page, setPage] = useState(1)
@@ -35,7 +37,7 @@ export default function BrowseGrid({ components, tabs, tint = null }) {
     const text = [component.title, component.description, ...(component.terms ?? [])].join(' ').toLowerCase()
     return words.every((word) => text.includes(word))
   })
-  const visible = matches.slice(0, page * PAGE_SIZE)
+  const visible = matches.slice(0, initial + (page - 1) * PAGE_SIZE)
 
   return (
     <>

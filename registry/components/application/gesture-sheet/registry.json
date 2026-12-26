@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "name": "application-gesture-sheet",
+  "tier": "pro",
+  "title": "Gesture Sheet",
+  "description": "Bottom sheet with real gesture physics: it follows the finger or mouse, rubber-bands with resistance past its top stop, snaps to peek, half or full using release velocity, dismisses on a fast flick down, and dims the backdrop with progress. Pointer events and a small spring, no library.",
+  "category": "application/overlays",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "application",
+    "sheet",
+    "bottom-sheet",
+    "drawer",
+    "gesture",
+    "drag",
+    "rubber-band",
+    "snap-points",
+    "velocity",
+    "mobile",
+    "checkout"
+  ],
+  "useWhen": [
+    "A mobile or phone-width flow where a panel should feel native: checkout, share, filters or a map detail panel the user sizes with a drag.",
+    "The same panel needs several resting heights, such as a peek with the total, a half view with the items and a full view with every option.",
+    "You want drag, momentum and rubber-band behavior without adding a gesture or animation library."
+  ],
+  "avoidWhen": [
+    "The panel is a short list of actions with no dragging; use application-action-sheet.",
+    "A desktop side panel that slides in from an edge; use application-drawer or application-sheet.",
+    "A blocking confirmation with one decision; use application-alert-dialog or application-transaction-confirm-sheet."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The sheet lives inside a positioned container, here a 390px phone frame that shrinks to the column width on small screens. Stops are fractions of the container height, so they hold at any size, and the footer stays pinned to the container's bottom edge at every stop. The demo controls sit beside the frame from the lg breakpoint and stack above it below that.",
+  "accessibility": [
+    "The sheet is a role=\"dialog\" with aria-modal and a labelled title; opening moves focus to the handle, Tab and Shift+Tab stay inside the sheet, Escape closes it, and focus returns to the button that opened it.",
+    "The handle is a button with role=\"slider\" that reports the current stop; Arrow Up and Arrow Down move between stops, Home and End jump to the smallest and largest, and Enter or Space cycles, so every height is reachable without dragging.",
+    "The content behind the sheet is inert while it is open, and a drag that starts on a button does not also click it.",
+    "With prefers-reduced-motion the sheet jumps to its stop instead of springing; dragging still tracks the pointer directly."
+  ],
+  "compatibleWith": [
+    "application-action-sheet",
+    "application-checkout-order-summary",
+    "application-bottom-sheet-nav",
+    "application-transaction-confirm-sheet"
+  ],
+  "variants": [
+    {
+      "id": "gesture-sheet-1",
+      "title": "Checkout sheet in a phone frame",
+      "description": "Order sheet over a cafe pickup screen with peek, half and full stops, a tip selector that updates the total, and live readouts of stop, visible height and speed.",
+      "source": {
+        "html": "../../../../public/examples/application/gesture-sheet/1.html",
+        "tsx": "tsx/GestureSheetVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "peek",
+        "half",
+        "full",
+        "dragging",
+        "rubber-band",
+        "flick-dismiss",
+        "closed",
+        "reduced-motion"
+      ],
+      "accessibility": [
+        "The tip options are a role=\"radiogroup\" with aria-checked kept in sync, and the stop buttons beside the frame use aria-pressed."
+      ]
+    },
+    {
+      "id": "gesture-sheet-1-dark",
+      "title": "Checkout sheet in a phone frame (Dark)",
+      "description": "The same checkout sheet on dark surfaces: gray-950 app, gray-900 sheet and a violet-400 pay button with dark text.",
+      "source": {
+        "html": "../../../../public/examples/application/gesture-sheet/1-dark.html",
+        "tsx": "tsx/GestureSheetVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "peek",
+        "half",
+        "full",
+        "dragging",
+        "rubber-band",
+        "flick-dismiss",
+        "closed",
+        "reduced-motion"
+      ],
+      "accessibility": [
+        "Secondary text is gray-400 on gray-900 and the pay button uses gray-950 text on violet-400, both above 4.5:1."
+      ]
+    }
+  ]
+}

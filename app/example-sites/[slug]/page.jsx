@@ -8,6 +8,7 @@ import { SheetwiseWorkflow } from '../../../registry/components/marketing/rebuil
 import { FinanceWorkspace } from '../../../registry/components/application/rebuilt-dashboard/tsx/FinanceWorkspace'
 import { OpsDashboardWorkspace } from '../../../registry/components/application/rebuilt-dashboard/tsx/OpsDashboardWorkspace'
 import { getExampleSite, getExampleSites } from '../../../src/data/example-sites'
+import TemplateSite from '../TemplateSite'
 
 export function generateStaticParams() {
   return getExampleSites().map((site) => ({ slug: site.slug }))
@@ -66,6 +67,10 @@ export default async function ExampleSitePage({ params }) {
 
   if (!site) {
     notFound()
+  }
+
+  if (site.example) {
+    return <TemplateSite site={site} />
   }
 
   if (slug === 'sheetwise') {

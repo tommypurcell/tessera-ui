@@ -1,0 +1,508 @@
+/* /pro, the Pro sales page. Light values first, `.dark` swaps them. */
+.pro-page {
+  --pro-ink: #0e0e10;
+  --pro-muted: #52525b;
+  --pro-faint: #71717a;
+  --pro-line: rgb(14 14 16 / 0.1);
+  --pro-line-strong: rgb(14 14 16 / 0.18);
+  --pro-chip: #f4f1ff;
+  --pro-chip-ink: #5b21b6;
+  --pro-bar: rgb(255 255 255 / 0.86);
+  --pro-groups-on: #ffffff;
+  --pro-tab-on: #ece5ff;
+}
+.dark .pro-page {
+  --pro-ink: #ffffff;
+  --pro-muted: #a9a9ae;
+  --pro-faint: #85858b;
+  --pro-line: rgb(255 255 255 / 0.1);
+  --pro-line-strong: rgb(255 255 255 / 0.2);
+  --pro-chip: rgb(139 92 246 / 0.14);
+  --pro-chip-ink: #c4b5fd;
+  --pro-bar: rgb(18 18 19 / 0.86);
+  --pro-groups-on: #2a2a2d;
+  --pro-tab-on: #2b2447;
+}
+
+/* Hero: the offer, centred, over the stage. */
+.pro-hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* The stage: one frame that every showpiece plays in. The rail of names sits
+   on top, the screen keeps one shape whatever is playing, so nothing under
+   it moves when the piece changes. */
+.pro-stage {
+  max-width: 1180px;
+  margin: 40px auto 0;
+  overflow: hidden;
+  border: 1px solid var(--pro-line-strong);
+  border-radius: 24px;
+  scroll-margin-top: 88px;
+  box-shadow: 0 40px 120px -60px rgb(124 58 237 / 0.55);
+}
+.pro-stage-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border-bottom: 1px solid var(--pro-line);
+}
+/* Which kind of piece the rail lists. */
+.pro-stage-groups {
+  display: flex;
+  flex: none;
+  padding: 3px;
+  border-radius: 12px;
+  background: var(--pro-line);
+}
+.pro-stage-groups button {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--pro-muted);
+}
+.pro-stage-groups button[aria-pressed='true'] {
+  background: var(--pro-groups-on);
+  color: var(--pro-ink);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.12);
+}
+.pro-stage-rail {
+  display: flex;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.pro-stage-tab {
+  position: relative;
+  flex: 1 0 auto;
+  height: 36px;
+  padding: 0 12px;
+  overflow: hidden;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--pro-faint);
+  transition: color 160ms ease-out, background-color 160ms ease-out;
+}
+.pro-stage-tab:hover {
+  color: var(--pro-ink);
+}
+.pro-stage-tab[aria-current='true'] {
+  background: var(--pro-tab-on);
+  color: var(--pro-ink);
+}
+.pro-stage-tab:focus-visible,
+.pro-stage-groups button:focus-visible,
+.pro-stage-explode:focus-visible {
+  outline: 2px solid #8b5cf6;
+  outline-offset: -2px;
+}
+/* Fills along the bottom of the current name; its end moves the stage on. */
+.pro-stage-progress {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: #8b5cf6;
+  transform-origin: left;
+  animation: pro-stage-fill 8s linear forwards;
+}
+/* The screens share a board, so each needs less time than a showpiece. */
+.pro-stage-progress[data-kind='screen'] {
+  animation-duration: 5s;
+}
+.pro-stage[data-waiting='true'] .pro-stage-progress {
+  animation-play-state: paused;
+}
+.pro-stage[data-playing='false'] .pro-stage-progress {
+  animation: none;
+}
+@keyframes pro-stage-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+.pro-stage-screen {
+  aspect-ratio: 12 / 7;
+}
+/* The board: the product screens together, three across, like one app. */
+.pro-stage-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  height: 100%;
+  background: var(--pro-line);
+}
+.pro-stage-cell {
+  position: relative;
+  background: var(--color-gray-50, #fafafa);
+  transition: background-color 300ms ease-out;
+}
+.dark .pro-stage-cell {
+  background: #0e0e0f;
+}
+/* The current screen: a violet wash, and a violet line along its top that
+   continues the bar under its name on the rail. */
+.pro-stage-board .pro-stage-cell[data-current='true'] {
+  background: #f3eeff;
+  box-shadow: inset 0 2px 0 #8b5cf6;
+}
+.dark .pro-stage-board .pro-stage-cell[data-current='true'] {
+  background: #1d1830;
+}
+.pro-stage-cell-name {
+  position: absolute;
+  top: 10px;
+  left: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--pro-faint);
+  pointer-events: none;
+  transition: color 300ms ease-out;
+}
+.pro-stage-cell-name::before {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--pro-line-strong);
+  content: '';
+  transition: background-color 300ms ease-out;
+}
+.pro-stage-cell[data-current='true'] .pro-stage-cell-name {
+  color: var(--pro-ink);
+}
+.pro-stage-cell[data-current='true'] .pro-stage-cell-name::before {
+  background: #8b5cf6;
+}
+.pro-stage-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  min-height: 56px;
+  padding: 10px 20px;
+  border-top: 1px solid var(--pro-line);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--pro-muted);
+}
+.pro-stage-caption strong {
+  font-weight: 500;
+  color: var(--pro-ink);
+}
+.pro-stage-live {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 8px;
+  border-radius: 999px;
+  background: #8b5cf6;
+  vertical-align: middle;
+}
+.pro-stage-links {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 16px;
+}
+.pro-stage-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 500;
+  color: var(--pro-chip-ink);
+}
+/* Phones show the object alone, without the example's own Explode button. */
+.pro-stage-explode {
+  display: none;
+  height: 28px;
+  padding: 0 12px;
+  border: 1px solid var(--pro-line-strong);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--pro-ink);
+  transition: background-color 160ms ease-out;
+}
+.pro-stage-explode:hover {
+  background: var(--pro-line);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pro-stage-progress {
+    animation: none;
+  }
+}
+.pro-hero-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--pro-chip);
+  color: var(--pro-chip-ink);
+  font-size: 13px;
+  font-weight: 500;
+}
+.pro-hero h1 {
+  margin-top: 18px;
+  font-size: clamp(34px, 4.6vw, 60px);
+  line-height: 1.04;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  color: var(--pro-ink);
+  text-wrap: balance;
+}
+.pro-hero-sub {
+  max-width: 36rem;
+  margin-top: 16px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--pro-muted);
+  text-wrap: pretty;
+}
+.pro-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+.pro-hero-actions .premium-cta {
+  height: 48px;
+  padding: 0 22px;
+  font-size: 16px;
+}
+.pro-hero-terms {
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--pro-faint);
+}
+
+/* How it works: three numbered steps in a row. */
+.pro-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+.pro-steps li {
+  padding: 24px;
+  border: 1px solid var(--pro-line);
+  border-radius: 20px;
+}
+.pro-step-number {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--pro-chip);
+  color: var(--pro-chip-ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+.pro-steps h3 {
+  margin-top: 16px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--pro-ink);
+}
+.pro-steps p {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--pro-muted);
+}
+.pro-steps code {
+  font-family: var(--font-geist-mono, ui-monospace, monospace);
+  font-size: 13px;
+  color: var(--pro-ink);
+  overflow-wrap: anywhere;
+}
+
+/* Plans: the /pricing cards, inside this page's column. */
+.pro-plans.pricing {
+  max-width: none;
+  margin-top: 96px;
+  padding: 0;
+  scroll-margin-top: 96px;
+}
+.pro-plans-head {
+  max-width: 40rem;
+  margin: 0 auto 40px;
+  text-align: center;
+}
+.pro-plans-head h2 {
+  font-size: clamp(30px, 4vw, 44px);
+  line-height: 1.08;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  color: var(--ink-1);
+}
+.pro-plans-head p {
+  margin-top: 12px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.pro-faq {
+  max-width: 48rem;
+  margin: 48px auto 0;
+}
+.pro-faq-more {
+  padding-top: 18px;
+  font-size: 14px;
+}
+
+/* Buy bar: pinned to the bottom once the hero button has scrolled away. */
+.pro-buybar {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 40;
+  padding: 0 16px calc(16px + env(safe-area-inset-bottom));
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 200ms ease-out, transform 200ms ease-out;
+}
+.pro-buybar[data-shown='true'] {
+  opacity: 1;
+  transform: none;
+}
+.pro-buybar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 44rem;
+  margin-inline: auto;
+  padding: 10px 10px 10px 20px;
+  border: 1px solid var(--pro-line);
+  border-radius: 20px;
+  background: var(--pro-bar);
+  box-shadow: 0 16px 40px -16px rgb(0 0 0 / 0.35);
+  backdrop-filter: blur(16px) saturate(1.4);
+}
+.pro-buybar[data-shown='true'] .pro-buybar-inner {
+  pointer-events: auto;
+}
+.pro-buybar-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  min-width: 0;
+}
+.pro-buybar-name {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--pro-ink);
+}
+.pro-buybar-summary {
+  font-size: 13px;
+  color: var(--pro-muted);
+}
+.pro-buybar .premium-cta {
+  flex: none;
+}
+
+@media (max-width: 767px) {
+  .pro-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pro-plans.pricing {
+    margin-top: 64px;
+  }
+  .pro-hero h1 {
+    margin-top: 12px;
+  }
+  .pro-hero-sub {
+    margin-top: 10px;
+    font-size: 16px;
+  }
+  .pro-hero-actions {
+    width: 100%;
+    margin-top: 18px;
+  }
+  .pro-hero-actions .premium-cta {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+  /* The first screen of a phone: the offer, the button, the top of the stage. */
+  .pro-hero-terms {
+    display: none;
+  }
+  .pro-stage-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .pro-stage-groups button {
+    flex: 1;
+  }
+  .pro-stage {
+    margin-top: 24px;
+    border-radius: 20px;
+  }
+  .pro-stage-tab {
+    flex: none;
+  }
+  /* A phone-shaped screen: the examples switch to their phone layouts. */
+  .pro-stage-screen {
+    aspect-ratio: auto;
+    height: min(560px, 150vw);
+  }
+  /* One product screen is a card, shorter than a showpiece's phone layout. */
+  .pro-stage-screen[data-kind='screen'] {
+    height: min(440px, 120vw);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .pro-stage-explode {
+      display: block;
+    }
+  }
+  .pro-stage-caption {
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 112px;
+    padding: 12px 16px;
+  }
+}
+/* On phones the bar is just the button, full width. */
+@media (max-width: 520px) {
+  .pro-buybar-copy {
+    display: none;
+  }
+  .pro-buybar-inner {
+    padding: 4px;
+    border-radius: 18px;
+  }
+  .pro-buybar .premium-cta {
+    flex: 1;
+    justify-content: center;
+    height: 40px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pro-buybar {
+    transition: none;
+  }
+}
+/* Stacked plans lead with lifetime, the plan the buy buttons point at. */
+@media (max-width: 720px) {
+  .pro-plans .pr-card--lifetime {
+    order: -1;
+  }
+}

@@ -71,11 +71,16 @@ export default function ComponentsSidebar({ groups }) {
                       <Link
                         ref={isActive ? activeItemRef : undefined}
                         href={href}
-                        className={`block rounded-md px-2 py-1.5 text-sm transition-colors ${
+                        className={`flex items-center justify-between gap-2 rounded-md px-2 py-1.5 text-sm transition-colors ${
                           isActive ? 'bg-gray-100 font-medium text-gray-950' : 'text-gray-600 hover:bg-gray-50 hover:text-gray-950'
                         }`}
                       >
-                        {component.title}
+                        <span className="min-w-0 truncate">{component.title}</span>
+                        {component.pro && (
+                          <span className="shrink-0 rounded-full border border-violet-600/60 px-1.5 text-[10.5px] leading-4 font-medium text-violet-600 dark:border-violet-400/60 dark:text-violet-400">
+                            Pro
+                          </span>
+                        )}
                       </Link>
                     </li>
                   )

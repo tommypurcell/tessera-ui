@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "name": "application-hold-to-confirm-button",
+  "title": "Hold to Confirm Button",
+  "description": "A button that only fires after a press-and-hold: a brand-violet fill sweeps across it (or a ring closes) while held, letting go early springs it back, and holding to the end lands on a success state before it resets. Shown on three actions: publish, send a payment and delete.",
+  "category": "application/buttons",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "button",
+    "hold",
+    "confirm",
+    "long press",
+    "destructive",
+    "progress",
+    "animation",
+    "danger zone"
+  ],
+  "useWhen": [
+    "An action is destructive or hard to reverse (delete, publish, pay) and a confirm dialog would be one interruption too many.",
+    "People repeat the action often enough that a modal slows them down, but a stray click must never fire it.",
+    "A settings or danger-zone list where several such actions sit together."
+  ],
+  "avoidWhen": [
+    "The consequences need explaining or a typed name to confirm; use `application-modals`.",
+    "The action is easy to undo; fire it at once and offer `application-undo-toast`.",
+    "It is an ordinary action; use `application-buttons`."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "In the card, each row puts its text left and a 176 px button right from 640 px; on phones the button drops under the text at full width. The button is 40 px tall, and long-press menus and text selection are suppressed on touch.",
+  "accessibility": [
+    "Works from the keyboard: hold Space or Enter to fill, release to cancel; key repeat is ignored and leaving the button cancels.",
+    "The hold requirement is stated in text (the label says \"Hold to ...\" and the card hint is linked with aria-describedby), not only shown by the fill.",
+    "Completion is announced through a polite live region and the row's note changes; the success state adds a check mark as well as colour.",
+    "Under Reduce Motion the fill still tracks the hold, because it is the feedback, but the spring-back, pop and check-draw animations are removed.",
+    "Note for strict WCAG 2.5.1 contexts: a hold is a timed gesture, so offer another route (for example a menu item with a confirm dialog) where that applies."
+  ],
+  "compatibleWith": [
+    "application-buttons",
+    "application-modals",
+    "application-undo-toast"
+  ],
+  "integration": {
+    "note": "The React file exports the single `HoldToConfirmButton` (props: label, doneLabel, icon, tone, duration, resetAfter, onConfirm) as well as the demo card. `tone` picks the look: brand is a violet sweep, danger a red sweep, neutral a ring that closes and then fills violet. Do the real work in `onConfirm`; the button resets itself after `resetAfter` ms."
+  },
+  "variants": [
+    {
+      "id": "hold-to-confirm-button-1",
+      "title": "Release steps card",
+      "description": "A card with three held actions: publish release 2.4 (violet sweep), pay a $1,250 invoice (closing ring) and delete a staging workspace (red sweep, 1.4 s).",
+      "source": {
+        "html": "../../../../public/examples/application/hold-to-confirm-button/1.html",
+        "tsx": "tsx/HoldToConfirmButtonVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "idle",
+        "holding",
+        "released-early",
+        "confirmed"
+      ],
+      "accessibility": [
+        "The label inverts to white exactly where the fill has reached, so it stays readable at every point of the sweep."
+      ]
+    },
+    {
+      "id": "hold-to-confirm-button-1-dark",
+      "title": "Release steps card (Dark)",
+      "description": "The same card on gray-900 with a tinted violet publish button, gray-800 neutral buttons and red-400 delete text.",
+      "source": {
+        "html": "../../../../public/examples/application/hold-to-confirm-button/1-dark.html",
+        "tsx": "tsx/HoldToConfirmButtonVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "idle",
+        "holding",
+        "released-early",
+        "confirmed"
+      ],
+      "accessibility": [
+        "Resting colours are re-tuned for the dark card (violet-200 and red-400 text) while the fills stay violet-600 and red-600 under white text."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "name": "application-corner-progress-card",
+  "tier": "pro",
+  "title": "Corner Progress Card",
+  "description": "Scrollable card whose scroll progress is drawn as a violet line that travels around the card's rounded border, wrapping each corner, with a head marker at its tip and a percentage readout that turns into Done when the loop closes.",
+  "category": "application/scroll-area",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "application",
+    "scroll-progress",
+    "progress",
+    "card",
+    "border",
+    "svg",
+    "reading",
+    "scroll-area",
+    "article"
+  ],
+  "useWhen": [
+    "A card holds more text than it shows, such as an article, release notes or terms, and readers should see how far through they are.",
+    "You want a scroll indicator that belongs to the card itself instead of a native scrollbar or a bar across the top of the page.",
+    "A flow where reaching the end matters and a closed loop around the card is a clear signal that the reader got there."
+  ],
+  "avoidWhen": [
+    "The content fits without scrolling; use application-card.",
+    "Progress is a task or upload, not a scroll position; use application-progress-bars or application-progress-ring-cluster.",
+    "You only need a styled scroll container with a visible scrollbar; use application-scroll-area."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The card fills its container up to max-w-md at a fixed 540px height. The border path is rebuilt from the card's measured width, height and corner radius whenever it resizes, so the line stays on the border and the corners stay round at any width.",
+  "accessibility": [
+    "The scroll area is a focusable role=\"region\" named after the article, so arrow keys, Page Up, Page Down, Space, Home and End scroll it and move the line.",
+    "The readout is a role=\"progressbar\" with aria-valuenow from 0 to 100; the border line and its head are aria-hidden decoration that repeat the same value.",
+    "The line only moves when the reader scrolls, so it needs no reduced-motion variant; the time-left text and the Done state are plain text, not color alone."
+  ],
+  "compatibleWith": [
+    "application-scroll-area",
+    "application-card",
+    "application-progress-bars"
+  ],
+  "variants": [
+    {
+      "id": "corner-progress-card-1",
+      "title": "Article card with border progress",
+      "description": "Field guide article in a white card with a violet-600 line around the border, a percentage pill, and a time-left line beside the next-guide button.",
+      "source": {
+        "html": "../../../../public/examples/application/corner-progress-card/1.html",
+        "tsx": "tsx/CornerProgressCardVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "start",
+        "scrolling",
+        "corner-wrap",
+        "done"
+      ],
+      "accessibility": [
+        "The percentage pill is violet-800 on violet-50 and the body copy gray-700 on white, both above 4.5:1."
+      ]
+    },
+    {
+      "id": "corner-progress-card-1-dark",
+      "title": "Article card with border progress (Dark)",
+      "description": "The same article card on gray-900 with a violet-400 line that carries a soft glow and a white next-guide button.",
+      "source": {
+        "html": "../../../../public/examples/application/corner-progress-card/1-dark.html",
+        "tsx": "tsx/CornerProgressCardVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "start",
+        "scrolling",
+        "corner-wrap",
+        "done"
+      ],
+      "accessibility": [
+        "Body copy is gray-300 on gray-900 and the percentage pill violet-200 on a violet tint, both above 4.5:1."
+      ]
+    }
+  ]
+}

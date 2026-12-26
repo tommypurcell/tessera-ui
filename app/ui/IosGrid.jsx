@@ -7,7 +7,8 @@ import CountTabs from './CountTabs'
 import IosCard from './IosCard'
 
 // /ios: type tabs, then 48 phones at a time ("Show N more", `?page=`).
-export default function IosGrid({ pieces, typeLabels }) {
+// `initial` is how many phones show before the first "Show more".
+export default function IosGrid({ pieces, typeLabels, initial = PAGE_SIZE }) {
   const [active, setActive] = useState('all')
   const [page, setPage] = useState(1)
 
@@ -29,7 +30,7 @@ export default function IosGrid({ pieces, typeLabels }) {
     })),
   ]
   const matches = active === 'all' ? pieces : pieces.filter(({ type }) => type === active)
-  const visible = matches.slice(0, page * PAGE_SIZE)
+  const visible = matches.slice(0, initial + (page - 1) * PAGE_SIZE)
 
   return (
     <>
