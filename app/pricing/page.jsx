@@ -1,6 +1,7 @@
 import Link from 'next/link'
 
 import { getTierCounts } from '../../src/lib/content'
+import { checkoutReady } from '../../src/lib/pricing'
 import { getIosPieces } from '../../src/lib/ios-registry'
 import PricingCards from './PricingCards'
 import './pricing.css'
@@ -81,11 +82,11 @@ export default function PricingPage() {
             </p>
           </details>
           <details>
-            {/* TODO Tommy: confirm one licence = one developer, and whether a team plan is coming. */}
             <summary>Is there a team licence?</summary>
             <p>
-              Not yet. A licence covers one developer. If your team needs Pro, open an issue on{' '}
-              <a href="https://github.com/tommypurcell/tessera-ui">GitHub</a> and we will set it up.
+              A licence covers one developer, so each developer on a team needs one. For team pricing, email{' '}
+              <a href="mailto:tommypurcelljr@gmail.com">tommypurcelljr@gmail.com</a>. The details are on the{' '}
+              <a href="/license">License</a> page.
             </p>
           </details>
           <details>
@@ -96,18 +97,21 @@ export default function PricingPage() {
           <details>
             <summary>Does the CLI work with Pro?</summary>
             <p>
-              Yes. <code>npx tessera-ui@latest add &lt;id&gt;</code> installs Pro components the same way as free ones, and{' '}
-              <code>tessera-ui theme</code> maps them to your tokens.
+              Free components install with <code>npx tessera-ui@latest add &lt;id&gt;</code>. Pro source comes from the private
+              GitHub repository you get after checkout, at the same paths, and <code>tessera-ui theme</code> maps Pro
+              components to your tokens the same way.
             </p>
           </details>
-          <details>
-            {/* TODO Tommy: set the date or trigger for the end of the free preview. */}
-            <summary>When does Pro stop being free?</summary>
-            <p>
-              When checkout opens. Until then every Pro component is free to add, and anything you add stays yours.{' '}
-              <Link href="/components">Browse components</Link>.
-            </p>
-          </details>
+          {/* Only during the free preview; it goes away once a payment link is set. */}
+          {!checkoutReady && (
+            <details>
+              <summary>When does Pro stop being free?</summary>
+              <p>
+                When checkout opens. Until then every Pro component is free to add, and anything you add stays yours.{' '}
+                <Link href="/components">Browse components</Link>.
+              </p>
+            </details>
+          )}
         </div>
       </section>
     </main>
