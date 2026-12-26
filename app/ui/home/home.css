@@ -150,62 +150,7 @@ html:has(.home) body {
   color: var(--ink);
   font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
 }
-@media (min-width: 1024px) {
-  .field {
-    height: clamp(720px, calc(100svh - 64px), 900px);
-  }
-}
-
-/* ---------- Field ---------- */
-.field-stage {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-.field-layer,
-.field-drift {
-  position: absolute;
-  inset: 0;
-}
-.field-layer {
-  will-change: transform;
-}
-/* Large slow motion: each depth drifts on its own long loop. */
-@keyframes field-drift-0 {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(-12px, 8px, 0);
-  }
-}
-@keyframes field-drift-1 {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(16px, -10px, 0);
-  }
-}
-@keyframes field-drift-2 {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(-20px, -12px, 0);
-  }
-}
-/* Desktop tiles are moved by the bounce loop in HomeHero.jsx (screensaver
-   style: drift, hit an edge or the copy, reflect), so the CSS drift and bob
-   stay off there. The phone strip keeps its own motion. */
-.field-stage .field-drift,
-.field-stage .field-float {
-  animation: none;
-}
-
+/* ---------- Tiles ---------- */
 .field-tile {
   position: absolute;
   translate: -50% -50%;
@@ -213,21 +158,6 @@ html:has(.home) body {
     transform 360ms var(--ease-expo),
     opacity 360ms var(--ease-out);
 }
-.field-tile[data-depth='0'] {
-  opacity: 0.72;
-  transform: scale(0.97);
-}
-.field-tile[data-depth='1'] {
-  opacity: 0.8;
-  transform: scale(0.98);
-}
-:root:not(.dark) .field-tile[data-depth='0'] {
-  opacity: 0.8;
-}
-:root:not(.dark) .field-tile[data-depth='1'] {
-  opacity: 0.86;
-}
-
 /* Soft rise + fade, 80 ms apart, all in by ~1.2 s. */
 @keyframes field-enter {
   from {
@@ -253,7 +183,7 @@ html:has(.home) body {
   animation: field-float var(--float, 7s) ease-in-out var(--float-delay, 0s) infinite;
   will-change: transform;
 }
-.field[data-offscreen] :is(.field-drift, .field-float) {
+.field[data-offscreen] .field-float {
   animation-play-state: paused;
 }
 
@@ -353,76 +283,63 @@ html:has(.home) body {
   display: block;
 }
 
-/* The tile nearest the pointer comes forward and takes input. */
-.field-tile[data-near] {
-  z-index: 5;
-  opacity: 1;
-  transform: scale(1.05);
-  pointer-events: auto;
+/* ---------- Hero: copy beside the live object ---------- */
+.field-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 500px);
+  align-items: center;
+  gap: 48px;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding: 48px 16px 0;
 }
-/* Grab layer over each tile: drag moves the tile, a plain click hands the
-   pointer to the live component underneath until the pointer leaves. */
-.field-grab {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  border-radius: 16px;
-  cursor: grab;
-  touch-action: none;
-  pointer-events: auto;
+.field-object {
+  width: 100%;
 }
-.field-tile {
-  will-change: translate;
+.field-object .showpiece-well {
+  background: transparent;
 }
-.field-tile[data-dragging] {
-  z-index: 6;
+.field-object figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink-3);
 }
-.field-tile[data-dragging] .field-grab {
-  cursor: grabbing;
+.field-object-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
-.field-tile[data-interactive] .field-grab {
-  pointer-events: none;
+.field-object figcaption a {
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
-.field-tile[data-near] .field-card {
-  border-color: color-mix(in oklab, var(--accent) 50%, transparent);
-  box-shadow:
-    0 0 0 4px var(--accent-soft),
-    0 32px 64px -28px rgb(0 0 0 / 0.45);
+.field-object-live {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #8b5cf6;
 }
-.field-tile[data-near] .field-card-phone {
-  border-color: transparent;
-  box-shadow: none;
+.field-object-explode {
+  height: 28px;
+  padding: 0 12px;
+  border: 1px solid color-mix(in oklab, var(--ink) 20%, transparent);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  transition: background-color 160ms ease-out;
 }
-.field-tile[data-near] .field-tile-label {
-  opacity: 1;
-  translate: -50% 0;
+.field-object-explode:hover {
+  background: color-mix(in oklab, var(--ink) 8%, transparent);
 }
-
-/* Soft light the copy sits on, plus an edge fade so tiles never hard-crop. */
-.field-light {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(
-      ellipse 36% 34% at 50% 50%,
-      var(--ground) 0%,
-      color-mix(in oklab, var(--ground) 88%, transparent) 55%,
-      transparent 100%
-    ),
-    radial-gradient(ellipse 30% 30% at 50% 48%, var(--hero-tint), transparent 70%),
-    linear-gradient(to bottom, var(--ground), transparent 7%, transparent 93%, var(--ground)),
-    linear-gradient(to right, var(--ground), transparent 4%, transparent 96%, var(--ground));
-}
-.field-light::before {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: 48%;
-  width: 760px;
-  height: 460px;
-  translate: -50% -50%;
-  background: radial-gradient(closest-side, var(--hero-light), transparent);
+.field-object-explode:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 /* ---------- Copy ---------- */
@@ -431,18 +348,14 @@ html:has(.home) body {
   position: relative;
   z-index: 10;
   display: flex;
-  height: 100%;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  /* A little below centre, so the two top tiles clear the headline. */
-  padding: 56px 20px 0;
-  text-align: center;
+  align-items: flex-start;
+  text-align: left;
 }
 .field-copy-box {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   pointer-events: none;
 }
 .field-copy-box > * {
@@ -508,7 +421,6 @@ html:has(.home) body {
    column (1023px and under). The wide hero keeps its tuned gap between the
    drifting tiles: headline, button, command. */
 .field-sub {
-  display: none;
   margin-top: 20px;
   max-width: 31rem;
   font-size: 17px;
@@ -599,7 +511,6 @@ html:has(.home) body {
   outline-offset: 2px;
 }
 .field-proof {
-  display: none;
   margin-top: 14px;
   font-size: 12.5px;
   line-height: 1.5;
@@ -622,18 +533,73 @@ html:has(.home) body {
   }
 }
 
-/* ---------- Phone strip ---------- */
+/* ---------- Tile row ----------
+   A swipeable row under the hero: on a phone one component tile fills most
+   of the screen and the next shows 62px in under a 24px fade at the right
+   edge, so it reads as scrollable. Tapping a tile opens the quick look. */
 .field-strip {
+  display: block;
+  position: relative;
+  margin: 20px 0 0;
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 24px), rgb(0 0 0 / 0.3));
+  mask-image: linear-gradient(90deg, #000 calc(100% - 24px), rgb(0 0 0 / 0.3));
+}
+.field-strip-track {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 16px 32px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 16px;
+  scrollbar-width: none;
+}
+.field-strip-track::-webkit-scrollbar {
   display: none;
 }
-@media (max-width: 1023px) {
-  .field-stage,
-  .field-light {
-    display: none;
+.field-strip .field-tile {
+  position: relative;
+  translate: none;
+  flex: none;
+  pointer-events: auto;
+  scroll-snap-align: start;
+}
+.field-strip .field-tile:nth-child(2n) {
+  margin-top: 20px;
+}
+.field-open {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: 16px;
+  cursor: pointer;
+}
+.field-open:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+@media (min-width: 1024px) {
+  .field-strip-track {
+    padding-inline: max(16px, calc((100vw - 80rem) / 2 + 16px));
+    scroll-padding-inline: max(16px, calc((100vw - 80rem) / 2 + 16px));
   }
-  .field-copy {
-    height: auto;
-    padding: 56px 16px 0;
+}
+@media (max-width: 1023px) {
+  .field-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding-top: 24px;
+  }
+  .field-object {
+    order: -1;
+    max-width: 240px;
+    margin-inline: auto;
+  }
+  .field-copy,
+  .field-copy-box {
+    align-items: center;
+    text-align: center;
   }
   .field-title {
     text-wrap: balance;
@@ -644,61 +610,25 @@ html:has(.home) body {
   .field-line + .field-line::before {
     content: ' ';
   }
-  .field-sub,
-  .field-proof {
-    display: block;
-  }
   .field-cta {
     margin-top: 24px;
   }
-  /* A swipeable row: one component tile fills most of a 390px screen and
-     the next tile shows 62px in under a 24px fade at the right edge, so it
-     reads as scrollable. Tapping a tile opens the quick look. */
-  .field-strip {
-    display: block;
-    position: relative;
-    margin: 20px 0 0;
-    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 24px), rgb(0 0 0 / 0.3));
-    mask-image: linear-gradient(90deg, #000 calc(100% - 24px), rgb(0 0 0 / 0.3));
+}
+/* Phones: a small object and only its button, so the page's own button
+   stays on the first screen. */
+@media (max-width: 640px) {
+  .field-hero {
+    padding-top: 12px;
   }
-  .field-strip-track {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 16px 16px 32px;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: 16px;
-    scrollbar-width: none;
+  .field-object {
+    max-width: 180px;
   }
-  .field-strip-track::-webkit-scrollbar {
+  .field-object-note,
+  .field-object figcaption a {
     display: none;
-  }
-  .field-strip .field-tile {
-    position: relative;
-    translate: none;
-    flex: none;
-    pointer-events: auto;
-    scroll-snap-align: start;
-  }
-  .field-strip .field-tile:nth-child(2n) {
-    margin-top: 20px;
-  }
-  .field-open {
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    border-radius: 16px;
-    cursor: pointer;
-  }
-  .field-open:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
   }
 }
 
-/* ---------- Scroll toast ---------- */
 .field-toast {
   position: fixed;
   right: 24px;
@@ -844,7 +774,6 @@ html:has(.home) body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .field-drift,
   .field-float,
   .field-enter,
   .field-word,
@@ -896,46 +825,6 @@ html:has(.home) body {
 }
 
 /* ---------- Tile impact ---------- */
-/* A tile that hits a wall or another tile squashes along the contact axis
-   and settles, so the bounce reads as contact instead of a direction flip. */
-@keyframes field-bump-x {
-  0% {
-    transform: scale(1, 1);
-  }
-  35% {
-    transform: scale(0.965, 1.02);
-  }
-  70% {
-    transform: scale(1.012, 0.994);
-  }
-  100% {
-    transform: scale(1, 1);
-  }
-}
-@keyframes field-bump-y {
-  0% {
-    transform: scale(1, 1);
-  }
-  35% {
-    transform: scale(1.02, 0.965);
-  }
-  70% {
-    transform: scale(0.994, 1.012);
-  }
-  100% {
-    transform: scale(1, 1);
-  }
-}
-.field-stage .field-tile[data-bump='x'] .field-float {
-  animation: field-bump-x 360ms var(--ease-out);
-}
-.field-stage .field-tile[data-bump='y'] .field-float {
-  animation: field-bump-y 360ms var(--ease-out);
-}
-.field-stage .field-tile[data-bump] .field-card {
-  border-color: var(--line-strong);
-}
-
 /* ---------- Quick look ---------- */
 /* A 56px header and footer around a stage that takes the component's own
    height (QuickLook.jsx sizes it; the panel never outgrows the viewport). */
@@ -1252,8 +1141,7 @@ html:has(.home) body {
 }
 @media (prefers-reduced-motion: reduce) {
   .quick,
-  .quick-panel,
-  .field-stage .field-tile[data-bump] .field-float {
+  .quick-panel {
     animation: none !important;
   }
   .quick-panel,

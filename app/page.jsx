@@ -3,7 +3,7 @@ import path from 'node:path'
 
 import { Geist_Mono } from 'next/font/google'
 
-import { heroField, heroStrip, previewWidths, toCardData } from '../src/lib/featured'
+import { heroStrip, previewWidths, toCardData } from '../src/lib/featured'
 import { getHomeData } from '../src/lib/home'
 import { SEO_DESCRIPTION_SITE, SEO_TITLE_SITE } from '../src/constants/seo'
 import HomeSections from './ui/HomeSections'
@@ -132,14 +132,13 @@ export default function HomePage() {
   const tiers = getTierCounts()
   const counts = { pro: tiers.pro, iosPro: getIosPieces().filter((piece) => piece.tier === 'pro').length }
   const resolve = (list) => list.map(heroTile).filter(Boolean)
-  const heroPaths = [...heroField, ...heroStrip].map(({ path, ios }) => (ios ? `ios/${ios}` : path))
+  const heroPaths = heroStrip.map(({ path, ios }) => (ios ? `ios/${ios}` : path))
 
   return (
     <main id="main-content" className={`home ${mono.variable}`}>
       <HomeHero
         total={total}
         free={tiers.free}
-        tiles={resolve(heroField)}
         stripTiles={resolve(heroStrip)}
         quickItems={quickLookData(home, heroPaths)}
       />
