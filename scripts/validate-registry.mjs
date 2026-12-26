@@ -42,6 +42,11 @@ function validateRegistryFile(registryFilePath) {
   for (const registryVariant of parsedRegistry.data.variants) {
     for (const sourcePath of Object.values(registryVariant.source)) {
       const absoluteSourcePath = path.resolve(registryDirectory, sourcePath)
+      // Pro TSX lives in the private repo; a checkout without it is fine (scripts/fetch-pro-source.mjs).
+      if (!fs.existsSync(absoluteSourcePath) && parsedRegistry.data.tier === 'pro' && sourcePath.endsWith('.tsx')) {
+        withheldProSourceCount += 1
+        continue
+      }
       if (!fs.existsSync(absoluteSourcePath)) {
         throw new Error(`Missing source file for ${parsedRegistry.data.name}: ${sourcePath}`)
       }
@@ -49,6 +54,7 @@ function validateRegistryFile(registryFilePath) {
   }
 }
 
+let withheldProSourceCount = 0
 const categoryFilter = getSelectedCategories()
 const registryFiles = findRegistryFiles(registryRoot).filter((registryFilePath) => {
   if (!categoryFilter) {
@@ -60,3 +66,6 @@ const registryFiles = findRegistryFiles(registryRoot).filter((registryFilePath) 
 })
 registryFiles.forEach(validateRegistryFile)
 console.log(`Validated ${registryFiles.length} registry entries.`)
+if (withheldProSourceCount > 0) {
+  console.log(`${withheldProSourceCount} Pro TSX files are not in this checkout (private repo).`)
+}

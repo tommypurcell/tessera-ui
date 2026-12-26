@@ -236,7 +236,8 @@ export function getRegistryTsxSource(category, slug, index, dark) {
   }
 
   const tsxSourcePath = path.resolve(path.dirname(registryFilePath), registryVariant.source.tsx)
-  return fs.readFileSync(tsxSourcePath, 'utf8').trim()
+  // Pro TSX may not be in this checkout (it lives in the private repo).
+  return fs.existsSync(tsxSourcePath) ? fs.readFileSync(tsxSourcePath, 'utf8').trim() : null
 }
 
 export function getRegistryEntry(category, slug) {

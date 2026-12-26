@@ -330,10 +330,15 @@ function buildSourceArtifact(registryDirectory, componentName, variant) {
 function toManifest(registryEntry, registryDirectory) {
   // Once Pro is on sale (payment links set at build time), a Pro manifest keeps its
   // description and props but ships no source; buyers use the private repo.
-  const isSourceWithheld = proSourceLocked && registryEntry.tier === 'pro'
+  // Also when this checkout has no copy of the Pro TSX (it lives in the private repo).
+  const isTsxMissing = registryEntry.variants.some(
+    (variant) => !fs.existsSync(path.resolve(registryDirectory, variant.source.tsx)),
+  )
+  const isSourceWithheld = registryEntry.tier === 'pro' && (proSourceLocked || isTsxMissing)
   const repositoryPath = path.relative(registryRoot, registryDirectory).split(path.sep).join('/')
   const variantFiles = registryEntry.variants.map((variant) => {
-    const props = inferVariantProps(registryDirectory, registryEntry.name, variant)
+    const hasTsx = fs.existsSync(path.resolve(registryDirectory, variant.source.tsx))
+    const props = hasTsx ? inferVariantProps(registryDirectory, registryEntry.name, variant) : []
     const supportsApplicationStates = props.some((prop) => prop.name === 'state')
 
     return {
@@ -569,7 +574,8 @@ for (const registryFilePath of registryFiles) {
   for (const variant of parsedRegistry.variants) {
     for (const sourcePath of Object.values(variant.source)) {
       const absoluteSourcePath = path.resolve(registryDirectory, sourcePath)
-      if (!fs.existsSync(absoluteSourcePath)) {
+      const isWithheldProTsx = parsedRegistry.tier === 'pro' && sourcePath.endsWith('.tsx')
+      if (!fs.existsSync(absoluteSourcePath) && !isWithheldProTsx) {
         throw new Error(`Missing source file for ${parsedRegistry.name}: ${sourcePath}`)
       }
     }

@@ -29,7 +29,18 @@ if (contract.schemaVersion !== 1 || Object.keys(contract.files).length === 0) {
   throw new Error('The default UI contract is missing or empty.')
 }
 
+// Pro TSX lives in the private repo; skip what this checkout does not have
+// (scripts/fetch-pro-source.mjs puts it back for the production build).
+const proDirectories = findFiles(registryRoot, 'registry.json')
+  .filter((registryFile) => JSON.parse(fs.readFileSync(registryFile, 'utf8')).tier === 'pro')
+  .map((registryFile) => path.dirname(registryFile) + path.sep)
+const isWithheldProSource = (absolutePath) =>
+  !fs.existsSync(absolutePath) && proDirectories.some((directory) => absolutePath.startsWith(directory))
+
 for (const [relativePath, expectedHash] of Object.entries(contract.files)) {
+  if (isWithheldProSource(path.join(projectRoot, relativePath))) {
+    continue
+  }
   const source = fs.readFileSync(path.join(projectRoot, relativePath), 'utf8')
   const markupStart = source.indexOf(defaultContentPrefix) + defaultContentPrefix.length
   const markupEnd = source.indexOf(defaultContentSuffix, markupStart)
@@ -59,6 +70,9 @@ for (const registryFile of registryFiles) {
 const missingProps = []
 
 for (const sourcePath of variantSources) {
+  if (isWithheldProSource(sourcePath)) {
+    continue
+  }
   const relativePath = path.relative(projectRoot, sourcePath).split(path.sep).join('/')
   const source = fs.readFileSync(sourcePath, 'utf8')
   const hasUniversalContract = Object.hasOwn(contract.files, relativePath)

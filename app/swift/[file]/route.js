@@ -1,4 +1,4 @@
-import { getIosPiece, getIosPieces, getIosSources } from '../../../src/lib/ios-registry'
+import { getIosPiece, getIosPieces, getIosSources, hasIosSource } from '../../../src/lib/ios-registry'
 import { proSourceLocked } from '../../../src/lib/pricing'
 
 // /swift/<slug>.swift: a SwiftUI piece's code as one plain-text file (its
@@ -10,7 +10,7 @@ export const dynamicParams = false
 
 export function generateStaticParams() {
   return getIosPieces()
-    .filter(({ tier }) => !(proSourceLocked && tier === 'pro'))
+    .filter((piece) => !(proSourceLocked && piece.tier === 'pro') && hasIosSource(piece))
     .map((piece) => ({ file: `${piece.slug}.swift` }))
 }
 

@@ -6,7 +6,7 @@ import IosCard from '../../ui/IosCard'
 import IosCode from '../../ui/IosCode'
 import IosPhone from '../../ui/IosPhone'
 import ProCodeLock from '../../ui/ProCodeLock'
-import { getIosPiece, getIosPieces, getIosSources, iosTypeLabels } from '../../../src/lib/ios-registry'
+import { getIosPiece, getIosPieces, getIosSources, hasIosSource, iosTypeLabels } from '../../../src/lib/ios-registry'
 import { proSourceLocked } from '../../../src/lib/pricing'
 
 export const dynamicParams = false
@@ -61,7 +61,8 @@ export default async function IosPiecePage({ params }) {
   const previous = pieces[position - 1]
   const next = pieces[position + 1]
   // Once Pro is on sale a Pro piece's Swift stays off the page (see proSourceLocked).
-  const isProLocked = proSourceLocked && piece.tier === 'pro'
+  // Also when this checkout has no copy of the Swift (it lives in the private repo).
+  const isProLocked = piece.tier === 'pro' && (proSourceLocked || !hasIosSource(piece))
   const sources = isProLocked ? [] : getIosSources(piece)
   const related = piece.related.map((relatedSlug) => pieces.find((item) => item.slug === relatedSlug)).filter(Boolean)
   const req = piece.requirements

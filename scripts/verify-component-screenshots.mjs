@@ -34,7 +34,10 @@ for (const { id: componentId } of registryIndex.components) {
       throw new Error(`Missing screenshot manifest entry for ${key}.`)
     }
     const htmlFile = variant.files.find((file) => file.format === 'html')
-    if (screenshot.sourceSha256 !== htmlFile?.sha256) {
+    // A Pro manifest with its source withheld has no file hashes to compare; the
+    // screenshot itself is still checked below.
+    const isSourceWithheld = variant.files.length === 0 && component.access?.tier === 'pro'
+    if (!isSourceWithheld && screenshot.sourceSha256 !== htmlFile?.sha256) {
       throw new Error(`Stale screenshot for ${key}.`)
     }
     const screenshotPath = path.join(projectRoot, 'public', screenshot.url.replace(/^\//, ''))
