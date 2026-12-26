@@ -47,8 +47,8 @@ Set each payment link's after-payment redirect to
 ```
 
 Stripe fills in `{CHECKOUT_SESSION_ID}`. Without `plan` the Purchase event says `unknown`;
-the session id stops a reload from counting a sale twice. (`scripts/stripe-setup.mjs` on
-`feature/stripe-checkout` sets the plain `/pro/thanks/` URL; update it to these.)
+the session id stops a reload from counting a sale twice. `scripts/stripe-setup.mjs` sets these,
+and updates links it made earlier.
 
 ## Pro source on the site
 

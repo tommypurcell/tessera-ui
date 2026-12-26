@@ -69,17 +69,26 @@ async function ensurePrice(plan) {
   })
 }
 
+// Where Stripe sends a buyer after paying. /pro/thanks reads `plan` and
+// `session_id` for the Purchase event (Stripe fills in {CHECKOUT_SESSION_ID}).
+const thanksUrl = (plan) => `${SITE_URL}/pro/thanks/?plan=${plan.id}&session_id={CHECKOUT_SESSION_ID}`
+
 async function ensureLink(plan, price) {
   const links = await stripe('GET', 'payment_links', { active: true, limit: 100 })
   const found = links.data.find((link) => link.metadata?.tessera_price === price.id)
+  const afterCompletion = { type: 'redirect', redirect: { url: thanksUrl(plan) } }
   if (found) {
+    // Links made before the redirect changed get the current one.
+    if (found.after_completion?.redirect?.url !== thanksUrl(plan)) {
+      return stripe('POST', `payment_links/${found.id}`, { after_completion: afterCompletion })
+    }
     return found
   }
   return stripe('POST', 'payment_links', {
     line_items: [{ price: price.id, quantity: 1 }],
     metadata: { tessera_plan: plan.id, tessera_price: price.id },
     allow_promotion_codes: true,
-    after_completion: { type: 'redirect', redirect: { url: `${SITE_URL}/pro/thanks/` } },
+    after_completion: afterCompletion,
     // Pro access is tied to a GitHub account, so ask for it at checkout.
     custom_fields: [
       { key: 'github', type: 'text', label: { type: 'custom', custom: 'GitHub username' } },
@@ -93,7 +102,9 @@ if (DRY_RUN) {
       `${plan.name}: $${plan.amount} ${plan.recurring ? `per ${plan.recurring}` : 'once'}`,
     )
   }
-  console.log(`Buyers return to ${SITE_URL}/pro/thanks/`)
+  for (const plan of plans) {
+    console.log(`${plan.id} buyers return to ${thanksUrl(plan)}`)
+  }
 } else {
   if (!KEY) {
     throw new Error('Set STRIPE_SECRET_KEY first.')
