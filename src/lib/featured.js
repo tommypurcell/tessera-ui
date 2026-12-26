@@ -143,7 +143,7 @@ export const heroStrip = [
 // Tile height / width: content at 92% of the width plus a 4% inset.
 export const tileRatio = (layoutWidth, contentHeight) => 0.92 * (contentHeight / layoutWidth) + 0.08
 
-// Height / width of the iPhone frame (public/ios/frame/iphone.png, 667 x 1402).
+// Height / width of the iPhone frame (public/ios/frame/iphone.webp, 667 x 1402).
 export const phoneRatio = 1402 / 667
 
 // Layout width for grid card previews. Cards show the component at its real

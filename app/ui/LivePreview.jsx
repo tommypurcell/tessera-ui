@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react'
 
+import usePageLoaded from './usePageLoaded'
+
 // Narrowest layout width a hero tile example gets.
 const MIN_LAYOUT_WIDTH = 440
 // Grid cards show the component at its real size, as an object on the
@@ -101,7 +103,9 @@ const withAutoplay = (url) => (url ? `${url}?autoplay=1` : url)
 const SHADES = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]
 const BRAND_TINT = `:root{${['blue', 'sky', 'indigo'].flatMap((hue) => SHADES.map((shade) => `--color-${hue}-${shade}:var(--color-violet-${shade})`)).join(';')}}`
 
-export default function LivePreview({ example, thumbnails, title, bare = false, autoplay = true, tint = null }) {
+// `lazy`: a hero tile (`bare`) that still waits until it is near the viewport,
+// like the copies in the drifting hero row.
+export default function LivePreview({ example, thumbnails, title, bare = false, lazy = false, autoplay = true, tint = null }) {
   const dark = useIsDark()
   const boxReference = useRef(null)
   const frameReference = useRef(null)
@@ -109,7 +113,8 @@ export default function LivePreview({ example, thumbnails, title, bare = false, 
   const [cropped, setCropped] = useState(false)
   // Below-the-fold cards mount their example (and screenshot) only within
   // 600 px of the viewport. Hero tiles (`bare`) mount at once.
-  const [near, setNear] = useState(bare)
+  const [near, setNear] = useState(bare && !lazy)
+  const isPageLoaded = usePageLoaded()
   useEffect(() => {
     const box = boxReference.current
     if (near || !box) {
@@ -129,7 +134,9 @@ export default function LivePreview({ example, thumbnails, title, bare = false, 
   }, [near])
   // A light-only example shows its light page in dark mode too (the
   // screenshot would be the same white block, without the fit).
-  const page = dark === null || !near ? null : dark ? (example.dark ?? example.light) : example.light
+  // The example itself also waits for the page load (see usePageLoaded); the
+  // screenshot shows until then.
+  const page = dark === null || !near || !isPageLoaded ? null : dark ? (example.dark ?? example.light) : example.light
   // The frame's root follows the site theme either way (a mismatched
   // color-scheme paints the frame white); a light page's body stays light.
   const darkPage = Boolean(dark && example.dark)
@@ -393,6 +400,8 @@ export default function LivePreview({ example, thumbnails, title, bare = false, 
         <img
           src={thumbnail}
           alt=""
+          loading="lazy"
+          decoding="async"
           className={`absolute inset-0 size-full ${bare ? 'object-contain' : 'object-contain object-top p-[12%]'}`}
         />
       )}
