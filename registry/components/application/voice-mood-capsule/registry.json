@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "name": "application-voice-mood-capsule",
+  "title": "Voice Mood Capsule",
+  "description": "A voice pill that shifts hue with pitch and swells with loudness, with a 24-bar level meter and readouts. It runs a scripted demo signal by default and only asks for the microphone when you press Use microphone. Loudness and pitch only, no emotion detection.",
+  "category": "application/ai-voice",
+  "section": "ai-and-agents",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "voice",
+    "audio",
+    "microphone",
+    "waveform",
+    "pitch",
+    "ai",
+    "capsule",
+    "animation"
+  ],
+  "useWhen": [
+    "A voice assistant or dictation feature needs a compact listening indicator that visibly reacts to how loudly and how high someone speaks.",
+    "A demo or docs page must show a voice UI without prompting for the microphone on load.",
+    "You want an opt-in microphone path with a clear on/off button and a plain-language privacy line."
+  ],
+  "avoidWhen": [
+    "You need speech recognition, transcripts or sentiment; this reads loudness and pitch only. Pair it with `application-ai-composer` or a transcript list.",
+    "A single static level meter inside a media player is enough; use a progress or meter from the data-display section.",
+    "The page must work with the microphone blocked and show nothing but real data. The default signal is scripted, so label it as a demo."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The capsule keeps one row from 320 px: the badge, 24 level bars and the mood words share the width and the readouts sit two across below it. The aura is clipped to the card so it never causes horizontal scroll.",
+  "accessibility": [
+    "The microphone is opt-in through a real button with aria-pressed; the page never requests permission on load, and a polite status line reports waiting, listening, blocked and demo states.",
+    "Loudness and pitch are also shown as text (a percentage, hertz and a word), so color and bar height are never the only signal.",
+    "The bars and aura are hidden from assistive tech; under Reduce Motion the demo shows one still frame, and microphone updates skip the aura pulse."
+  ],
+  "compatibleWith": [
+    "application-ai-composer",
+    "application-ai-chat-thread",
+    "application-live-presence-avatars"
+  ],
+  "integration": {
+    "note": "The demo signal is readDemoSignal(); replace it with your own source or keep the microphone path, which uses Web Audio (an AnalyserNode with autocorrelation pitch). Audio is never recorded or sent. The TSX takes `demoLoopSeconds`."
+  },
+  "variants": [
+    {
+      "id": "voice-mood-capsule-1",
+      "title": "Voice capsule with demo signal and mic opt-in",
+      "description": "A pill whose hue follows pitch and whose bars and aura follow loudness, driven by a looping scripted signal, with readouts and a Use microphone toggle.",
+      "source": {
+        "html": "../../../../public/examples/application/voice-mood-capsule/1.html",
+        "tsx": "tsx/VoiceMoodCapsuleVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "demo-signal",
+        "requesting-microphone",
+        "listening",
+        "microphone-blocked",
+        "still-frame"
+      ],
+      "accessibility": [
+        "The preview never asks for the microphone; pressing Use microphone triggers the browser prompt and Use demo signal switches back."
+      ]
+    },
+    {
+      "id": "voice-mood-capsule-1-dark",
+      "title": "Voice capsule with demo signal and mic opt-in (Dark)",
+      "description": "Voice Mood Capsule tuned for dark surfaces: a deep tinted capsule, brighter bars and a stronger glow.",
+      "source": {
+        "html": "../../../../public/examples/application/voice-mood-capsule/1-dark.html",
+        "tsx": "tsx/VoiceMoodCapsuleVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "demo-signal",
+        "requesting-microphone",
+        "listening",
+        "microphone-blocked",
+        "still-frame"
+      ],
+      "accessibility": [
+        "The tinted fill, bars and text are re-tuned for contrast on the dark surface rather than inverted."
+      ]
+    }
+  ]
+}

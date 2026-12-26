@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en" class="font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edge Crawler</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-xl bg-white p-6">
+    <section data-tessera-root class="w-full overflow-hidden rounded-2xl border border-gray-200 bg-white" aria-label="Edge crawler demo">
+      <header class="flex items-center justify-between gap-3 border-b border-gray-100 px-4 py-3">
+        <div class="min-w-0">
+          <h2 class="text-sm font-medium text-gray-900">Edge crawler</h2>
+          <p class="mt-0.5 text-xs text-gray-500">It follows your pointer or focus along card edges.</p>
+        </div>
+        <div class="inline-flex shrink-0 rounded-lg border border-gray-200 p-0.5" role="group" aria-label="Stage content">
+          <button type="button" data-mode-button="cards" aria-pressed="true" class="rounded-md px-2.5 py-1 text-xs font-medium text-gray-600 aria-pressed:bg-gray-900 aria-pressed:text-white focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white focus-visible:outline-none">Cards</button>
+          <button type="button" data-mode-button="empty" aria-pressed="false" class="rounded-md px-2.5 py-1 text-xs font-medium text-gray-600 aria-pressed:bg-gray-900 aria-pressed:text-white focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white focus-visible:outline-none">404</button>
+        </div>
+      </header>
+      <div data-stage class="relative overflow-hidden bg-gray-50 px-8 py-10 sm:px-12">
+        <div data-cards-view class="grid grid-cols-2 gap-6">
+          <div data-crawl-edge class="col-span-2 rounded-xl border border-gray-200 bg-white p-4">
+            <p class="text-sm font-medium text-gray-900">Production deploy</p>
+            <p class="mt-1 text-xs text-gray-500">Shipped 4 minutes ago by Dana</p>
+            <div class="mt-3 flex flex-wrap items-center gap-2">
+              <span class="rounded-full bg-green-50 px-2 py-0.5 text-xs font-medium text-green-700 ring-1 ring-green-600/20 ring-inset">Healthy</span>
+              <button type="button" class="rounded-md border border-gray-200 bg-white px-2 py-1 text-xs font-medium text-gray-700 hover:bg-gray-50 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white focus-visible:outline-none">Open logs</button>
+            </div>
+          </div>
+          <div data-crawl-edge class="rounded-xl border border-gray-200 bg-white p-4">
+            <p class="text-xs text-gray-500">Errors</p>
+            <p class="mt-1 text-lg font-semibold whitespace-nowrap text-gray-900 tabular-nums">0.02%</p>
+          </div>
+          <div data-crawl-edge class="rounded-xl border border-gray-200 bg-white p-4">
+            <p class="text-xs text-gray-500">Latency</p>
+            <p class="mt-1 text-lg font-semibold whitespace-nowrap text-gray-900 tabular-nums">148 ms</p>
+          </div>
+        </div>
+        <div data-empty-view hidden>
+          <div data-crawl-edge class="rounded-xl border border-dashed border-gray-300 bg-white px-4 py-10 text-center">
+            <p class="text-4xl font-semibold text-gray-300 tabular-nums">404</p>
+            <p class="mt-2 text-sm font-medium text-gray-900">Nothing lives here</p>
+            <p class="mt-1 text-xs text-gray-500">The page moved, or it never existed.</p>
+          </div>
+        </div>
+        <div data-crawler class="pointer-events-none absolute top-0 left-0 size-0 will-change-transform" aria-hidden="true">
+          <svg class="absolute -top-[22px] -left-[16px] overflow-visible" width="32" height="26" viewBox="-16 -22 32 26" fill="none">
+            <g data-pose="walk">
+              <g data-leg="-7" transform="translate(-7 -5)"><line x1="0" y1="0" x2="0" y2="5.5" class="stroke-indigo-700" stroke-width="1.8" stroke-linecap="round" /></g>
+              <g data-leg="-2.5" transform="translate(-2.5 -5)"><line x1="0" y1="0" x2="0" y2="5.5" class="stroke-indigo-700" stroke-width="1.8" stroke-linecap="round" /></g>
+              <g data-leg="2" transform="translate(2 -5)"><line x1="0" y1="0" x2="0" y2="5.5" class="stroke-indigo-700" stroke-width="1.8" stroke-linecap="round" /></g>
+              <g data-leg="6.5" transform="translate(6.5 -5)"><line x1="0" y1="0" x2="0" y2="5.5" class="stroke-indigo-700" stroke-width="1.8" stroke-linecap="round" /></g>
+              <path d="M-8 -17h12a4 4 0 0 1 4 4v5a3 3 0 0 1-3 3h-14a3 3 0 0 1-3-3v-5a4 4 0 0 1 4-4Z" class="fill-indigo-500" />
+              <rect x="-9" y="-16" width="9" height="9" rx="2" class="fill-indigo-300" />
+              <circle cx="5.5" cy="-12.5" r="1.9" class="fill-white" />
+              <circle cx="6" cy="-12.5" r="0.9" class="fill-indigo-900" />
+              <path d="M8 -17l3-4M5 -17l1-4" class="stroke-indigo-700" stroke-width="1.2" stroke-linecap="round" />
+            </g>
+            <g data-pose="curl" style="display: none">
+              <circle cx="0" cy="-8" r="8" class="fill-indigo-500" />
+              <path d="M-5 -8a5 5 0 0 1 9-3M-2 -8a2 2 0 0 1 3.5-1.2" class="stroke-indigo-300" stroke-width="1.3" stroke-linecap="round" />
+              <text x="9" y="-13" font-size="6" font-weight="600" class="fill-gray-400">z</text>
+              <text x="13" y="-18" font-size="4.5" font-weight="600" class="fill-gray-400">z</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      ;(function () {
+        "use strict";
+        const CRAWLER_HOP_DURATION_MS = 380;
+        const CRAWLER_ARRIVAL_DISTANCE = 1.5;
+        function clampNumber(value, lowest, highest) {
+            return Math.min(highest, Math.max(lowest, value));
+        }
+        // Walks the rectangle clockwise from its top-left corner. sideIndex: 0 top, 1 right, 2 bottom, 3 left.
+        function readPerimeterPoint(rect, perimeterOffset) {
+            const perimeterLength = 2 * (rect.width + rect.height);
+            let remaining = ((perimeterOffset % perimeterLength) + perimeterLength) % perimeterLength;
+            if (remaining < rect.width)
+                return { x: rect.x + remaining, y: rect.y, sideIndex: 0 };
+            remaining -= rect.width;
+            if (remaining < rect.height)
+                return { x: rect.x + rect.width, y: rect.y + remaining, sideIndex: 1 };
+            remaining -= rect.height;
+            if (remaining < rect.width)
+                return { x: rect.x + rect.width - remaining, y: rect.y + rect.height, sideIndex: 2 };
+            remaining -= rect.width;
+            return { x: rect.x, y: rect.y + rect.height - remaining, sideIndex: 3 };
+        }
+        function findNearestPerimeterOffset(rect, point) {
+            const right = rect.x + rect.width;
+            const bottom = rect.y + rect.height;
+            let spotX = clampNumber(point.x, rect.x, right);
+            let spotY = clampNumber(point.y, rect.y, bottom);
+            const isInside = point.x > rect.x && point.x < right && point.y > rect.y && point.y < bottom;
+            if (isInside) {
+                const edgeDistances = [point.y - rect.y, right - point.x, bottom - point.y, point.x - rect.x];
+                const nearestSideIndex = edgeDistances.indexOf(Math.min(...edgeDistances));
+                if (nearestSideIndex === 0)
+                    spotY = rect.y;
+                else if (nearestSideIndex === 1)
+                    spotX = right;
+                else if (nearestSideIndex === 2)
+                    spotY = bottom;
+                else
+                    spotX = rect.x;
+            }
+            if (spotY === rect.y)
+                return spotX - rect.x;
+            if (spotX === right)
+                return rect.width + (spotY - rect.y);
+            if (spotY === bottom)
+                return rect.width + rect.height + (right - spotX);
+            return 2 * rect.width + rect.height + (bottom - spotY);
+        }
+        function measureDistanceToRect(rect, point) {
+            const offsetX = Math.max(rect.x - point.x, 0, point.x - (rect.x + rect.width));
+            const offsetY = Math.max(rect.y - point.y, 0, point.y - (rect.y + rect.height));
+            return Math.hypot(offsetX, offsetY);
+        }
+        function mount(root, options) {
+            const stageElement = root.querySelector('[data-stage]');
+            const crawlerElement = root.querySelector('[data-crawler]');
+            const walkPose = root.querySelector('[data-pose="walk"]');
+            const curlPose = root.querySelector('[data-pose="curl"]');
+            const legElements = Array.from(root.querySelectorAll('[data-leg]'));
+            const cardsView = root.querySelector('[data-cards-view]');
+            const emptyView = root.querySelector('[data-empty-view]');
+            const modeButtons = Array.from(root.querySelectorAll('[data-mode-button]'));
+            const isReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let mode = 'cards';
+            let currentEdge = null;
+            let perimeterOffset = 0;
+            let angleDegrees = 0;
+            let stepPhase = 0;
+            let direction = 1;
+            let isCurled = false;
+            let isWalking = false;
+            let attractorPoint = null;
+            let hop = null;
+            let lastFrameTime = 0;
+            let frameId = 0;
+            let isVisible = true;
+            let lastPoint = { x: 0, y: 0 };
+            function readStageRect(element) {
+                const stageBox = stageElement.getBoundingClientRect();
+                const box = element.getBoundingClientRect();
+                return { x: box.left - stageBox.left, y: box.top - stageBox.top, width: box.width, height: box.height };
+            }
+            function listEdgeElements() {
+                return Array.from(stageElement.querySelectorAll('[data-crawl-edge]')).filter((edgeElement) => edgeElement.offsetWidth > 0);
+            }
+            function pickTarget() {
+                const edgeElements = listEdgeElements();
+                if (edgeElements.length === 0)
+                    return null;
+                if (mode === 'empty') {
+                    const emptyRect = readStageRect(edgeElements[0]);
+                    return { edgeElement: edgeElements[0], perimeterOffset: emptyRect.width / 2, isSleepSpot: true };
+                }
+                if (!attractorPoint)
+                    return currentEdge && edgeElements.includes(currentEdge) ? { edgeElement: currentEdge, perimeterOffset, isSleepSpot: false } : { edgeElement: edgeElements[0], perimeterOffset: readStageRect(edgeElements[0]).width * 0.18, isSleepSpot: false };
+                const pointer = attractorPoint;
+                let nearestElement = edgeElements[0];
+                let nearestDistance = Infinity;
+                edgeElements.forEach((edgeElement) => {
+                    const distance = measureDistanceToRect(readStageRect(edgeElement), pointer);
+                    if (distance < nearestDistance) {
+                        nearestDistance = distance;
+                        nearestElement = edgeElement;
+                    }
+                });
+                return { edgeElement: nearestElement, perimeterOffset: findNearestPerimeterOffset(readStageRect(nearestElement), pointer), isSleepSpot: false };
+            }
+            function render(position, liftPixels) {
+                lastPoint = position;
+                const flip = direction < 0 ? -1 : 1;
+                crawlerElement.style.transform = 'translate3d(' + position.x.toFixed(1) + 'px,' + (position.y - liftPixels).toFixed(1) + 'px,0) rotate(' + angleDegrees.toFixed(1) + 'deg) scale(' + flip + ',1)';
+                walkPose.style.display = isCurled ? 'none' : '';
+                curlPose.style.display = isCurled ? '' : 'none';
+                legElements.forEach((legElement, legIndex) => {
+                    const swing = isWalking ? Math.sin(stepPhase + legIndex * 1.6) * 30 : 0;
+                    legElement.setAttribute('transform', 'translate(' + legElement.dataset.leg + ' -5) rotate(' + swing.toFixed(1) + ')');
+                });
+            }
+            function placeAtRest() {
+                const target = pickTarget();
+                if (!target)
+                    return;
+                currentEdge = target.edgeElement;
+                perimeterOffset = target.perimeterOffset;
+                isCurled = target.isSleepSpot;
+                isWalking = false;
+                hop = null;
+                const spot = readPerimeterPoint(readStageRect(currentEdge), perimeterOffset);
+                angleDegrees = spot.sideIndex * 90;
+                render(spot, 0);
+            }
+            function runFrame(frameTime) {
+                frameId = 0;
+                const elapsedSeconds = Math.min((frameTime - (lastFrameTime || frameTime)) / 1000, 0.05);
+                lastFrameTime = frameTime;
+                const target = pickTarget();
+                if (!target)
+                    return;
+                let needsAnotherFrame = false;
+                let liftPixels = 0;
+                let position;
+                if (!hop && target.edgeElement !== currentEdge) {
+                    const fromPoint = { x: lastPoint.x, y: lastPoint.y, sideIndex: 0 };
+                    const toRect = readStageRect(target.edgeElement);
+                    const toOffset = findNearestPerimeterOffset(toRect, fromPoint);
+                    hop = { from: fromPoint, to: readPerimeterPoint(toRect, toOffset), toOffset, toEdge: target.edgeElement, startedAt: frameTime };
+                    isCurled = false;
+                }
+                if (hop) {
+                    const progress = clampNumber((frameTime - hop.startedAt) / CRAWLER_HOP_DURATION_MS, 0, 1);
+                    const landing = readPerimeterPoint(readStageRect(hop.toEdge), hop.toOffset);
+                    position = { x: hop.from.x + (landing.x - hop.from.x) * progress, y: hop.from.y + (landing.y - hop.from.y) * progress };
+                    liftPixels = Math.sin(progress * Math.PI) * 16;
+                    const angleDelta = ((landing.sideIndex * 90 - angleDegrees + 540) % 360) - 180;
+                    angleDegrees += angleDelta * Math.min(1, elapsedSeconds * 12);
+                    stepPhase += elapsedSeconds * 24;
+                    isWalking = true;
+                    if (progress >= 1) {
+                        currentEdge = hop.toEdge;
+                        perimeterOffset = hop.toOffset;
+                        hop = null;
+                    }
+                    render(position, liftPixels);
+                    frameId = requestAnimationFrame(runFrame);
+                    return;
+                }
+                const edgeRect = readStageRect(currentEdge);
+                const perimeterLength = 2 * (edgeRect.width + edgeRect.height);
+                const remainingDistance = ((target.perimeterOffset - perimeterOffset + perimeterLength * 1.5) % perimeterLength) - perimeterLength / 2;
+                if (Math.abs(remainingDistance) > CRAWLER_ARRIVAL_DISTANCE) {
+                    const stepDistance = Math.min(Math.abs(remainingDistance), options.speedPixelsPerSecond * elapsedSeconds);
+                    direction = remainingDistance < 0 ? -1 : 1;
+                    perimeterOffset += direction * stepDistance;
+                    stepPhase += elapsedSeconds * 16;
+                    isWalking = true;
+                    isCurled = false;
+                    needsAnotherFrame = true;
+                }
+                else {
+                    isWalking = false;
+                    isCurled = target.isSleepSpot;
+                    if (target.isSleepSpot)
+                        direction = 1;
+                }
+                const spot = readPerimeterPoint(edgeRect, perimeterOffset);
+                const angleDelta = ((spot.sideIndex * 90 - angleDegrees + 540) % 360) - 180;
+                angleDegrees += angleDelta * Math.min(1, elapsedSeconds * 14);
+                if (Math.abs(angleDelta) > 0.5)
+                    needsAnotherFrame = true;
+                render(spot, 0);
+                if (needsAnotherFrame)
+                    frameId = requestAnimationFrame(runFrame);
+                else
+                    lastFrameTime = 0;
+            }
+            function requestCrawl() {
+                if (isReducedMotion()) {
+                    placeAtRest();
+                    return;
+                }
+                if (!frameId && isVisible)
+                    frameId = requestAnimationFrame(runFrame);
+            }
+            function setMode(nextMode) {
+                mode = nextMode;
+                cardsView.hidden = mode !== 'cards';
+                emptyView.hidden = mode !== 'empty';
+                modeButtons.forEach((modeButton) => modeButton.setAttribute('aria-pressed', String(modeButton.dataset.modeButton === mode)));
+                requestCrawl();
+            }
+            const handlePointerMove = (pointerEvent) => {
+                const stageBox = stageElement.getBoundingClientRect();
+                attractorPoint = { x: pointerEvent.clientX - stageBox.left, y: pointerEvent.clientY - stageBox.top };
+                requestCrawl();
+            };
+            const handlePointerLeave = () => { attractorPoint = null; };
+            const handleFocusIn = (focusEvent) => {
+                const focusedElement = focusEvent.target.closest('[data-crawl-edge]');
+                if (!focusedElement)
+                    return;
+                const focusedRect = readStageRect(focusedElement);
+                attractorPoint = { x: focusedRect.x + focusedRect.width / 2, y: focusedRect.y + focusedRect.height / 2 };
+                requestCrawl();
+            };
+            const modeHandlers = modeButtons.map((modeButton) => {
+                const handleModeClick = () => setMode(modeButton.dataset.modeButton || 'cards');
+                modeButton.addEventListener('click', handleModeClick);
+                return handleModeClick;
+            });
+            stageElement.addEventListener('pointermove', handlePointerMove);
+            stageElement.addEventListener('pointerleave', handlePointerLeave);
+            stageElement.addEventListener('focusin', handleFocusIn);
+            const visibilityObserver = 'IntersectionObserver' in window
+                ? new IntersectionObserver((entryList) => {
+                    isVisible = entryList[entryList.length - 1].isIntersecting;
+                    if (!isVisible && frameId) {
+                        cancelAnimationFrame(frameId);
+                        frameId = 0;
+                        lastFrameTime = 0;
+                    }
+                    else if (isVisible && attractorPoint)
+                        requestCrawl();
+                })
+                : null;
+            visibilityObserver === null || visibilityObserver === void 0 ? void 0 : visibilityObserver.observe(root);
+            const resizeObserver = 'ResizeObserver' in window ? new ResizeObserver(() => { if (!hop)
+                placeAtRest(); }) : null;
+            resizeObserver === null || resizeObserver === void 0 ? void 0 : resizeObserver.observe(stageElement);
+            placeAtRest();
+            return () => {
+                if (frameId)
+                    cancelAnimationFrame(frameId);
+                visibilityObserver === null || visibilityObserver === void 0 ? void 0 : visibilityObserver.disconnect();
+                resizeObserver === null || resizeObserver === void 0 ? void 0 : resizeObserver.disconnect();
+                stageElement.removeEventListener('pointermove', handlePointerMove);
+                stageElement.removeEventListener('pointerleave', handlePointerLeave);
+                stageElement.removeEventListener('focusin', handleFocusIn);
+                modeButtons.forEach((modeButton, modeIndex) => modeButton.removeEventListener('click', modeHandlers[modeIndex]));
+            };
+        }
+
+        mount(document.querySelector('[data-tessera-root]'), { speedPixelsPerSecond: 150 })
+      })()
+    </script>
+  </body>
+</html>
