@@ -16,7 +16,7 @@ export const showpieces = [
     // Shown whole on phones: the 3D object sits below the copy there.
     narrow: { width: 390, height: 1053 },
     lead: true,
-    // The 3D object alone, in the wide layout: what the /pro stage shows on phones.
+    // The 3D object alone, in the wide layout: what the /pro hero shows.
     crop: { x: 612, y: 66, width: 628, height: 560 },
   },
   {

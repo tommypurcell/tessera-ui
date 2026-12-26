@@ -24,12 +24,70 @@
   --pro-tab-on: #2b2447;
 }
 
-/* Hero: the offer, centred, over the stage. */
+/* Hero: the offer beside the lead showpiece (the 3D object, live), over the
+   stage. Two columns from 1024 up; below that the object sits small on top
+   and everything is centred. */
+.pro-hero-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+  align-items: center;
+  gap: 48px;
+  max-width: 1180px;
+  margin-inline: auto;
+}
 .pro-hero-copy {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
+}
+.pro-hero-object {
+  width: 100%;
+}
+.pro-hero-object .showpiece-well {
+  background: transparent;
+}
+.pro-hero-object figcaption {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  text-align: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--pro-faint);
+}
+.pro-hero-object figcaption a {
+  color: var(--pro-muted);
+  text-decoration: underline;
+  text-decoration-color: var(--pro-line-strong);
+  text-underline-offset: 3px;
+}
+.pro-hero-live {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #8b5cf6;
+}
+.pro-hero-explode {
+  height: 28px;
+  padding: 0 12px;
+  border: 1px solid var(--pro-line-strong);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--pro-ink);
+  transition: background-color 160ms ease-out;
+}
+.pro-hero-explode:hover {
+  background: var(--pro-line);
+}
+.pro-hero-explode:focus-visible {
+  outline: 2px solid #8b5cf6;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pro-hero-explode {
+    display: none;
+  }
 }
 
 /* The stage: one frame that every showpiece plays in. The rail of names sits
@@ -101,8 +159,7 @@
   color: var(--pro-ink);
 }
 .pro-stage-tab:focus-visible,
-.pro-stage-groups button:focus-visible,
-.pro-stage-explode:focus-visible {
+.pro-stage-groups button:focus-visible {
   outline: 2px solid #8b5cf6;
   outline-offset: -2px;
 }
@@ -224,21 +281,6 @@
   font-weight: 500;
   color: var(--pro-chip-ink);
 }
-/* Phones show the object alone, without the example's own Explode button. */
-.pro-stage-explode {
-  display: none;
-  height: 28px;
-  padding: 0 12px;
-  border: 1px solid var(--pro-line-strong);
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--pro-ink);
-  transition: background-color 160ms ease-out;
-}
-.pro-stage-explode:hover {
-  background: var(--pro-line);
-}
 @media (prefers-reduced-motion: reduce) {
   .pro-stage-progress {
     animation: none;
@@ -276,7 +318,6 @@
 .pro-hero-actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 12px;
   margin-top: 24px;
 }
@@ -419,6 +460,24 @@
   flex: none;
 }
 
+@media (max-width: 1023px) {
+  .pro-hero-top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .pro-hero-copy {
+    align-items: center;
+    text-align: center;
+  }
+  .pro-hero-object {
+    order: -1;
+    max-width: 220px;
+    margin-inline: auto;
+  }
+  .pro-hero-actions {
+    justify-content: center;
+  }
+}
 @media (max-width: 767px) {
   .pro-steps {
     grid-template-columns: minmax(0, 1fr);
@@ -467,11 +526,6 @@
   /* One product screen is a card, shorter than a showpiece's phone layout. */
   .pro-stage-screen[data-kind='screen'] {
     height: min(440px, 120vw);
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .pro-stage-explode {
-      display: block;
-    }
   }
   .pro-stage-caption {
     flex-direction: column;

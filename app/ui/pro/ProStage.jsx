@@ -23,7 +23,8 @@ const BOARD_QUERY = '(min-width: 1024px)'
 // The /pro stage: Pro running live in one frame. It opens on the product
 // screens (`screens`, picked by the page): on a desktop all of them at once
 // on a board, like one app, with the current one marked; on a phone one at a
-// time. The showpieces follow, one at a time. A rail names everything in the
+// time. The showpieces follow, one at a time (all but the lead one, which
+// the page's hero shows). A rail names everything in the
 // current group and the stage plays through all of it by itself, a bar on
 // the current name filling until the next one. It waits while the pointer or
 // the keyboard is on the stage, while the stage is off screen and while the
@@ -42,7 +43,7 @@ export default function ProStage({ screens }) {
 
   const items = [
     ...screens.map((screen) => ({ ...screen, kind: 'screen', id: `${screen.category}-${screen.slug}`, href: `/components/${screen.category}/${screen.slug}` })),
-    ...showpieces.map((piece) => ({ ...piece, kind: 'showpiece', href: showpieceHref(piece) })),
+    ...showpieces.filter((piece) => !piece.lead).map((piece) => ({ ...piece, kind: 'showpiece', href: showpieceHref(piece) })),
   ]
   const item = items[index]
 
@@ -81,7 +82,6 @@ export default function ProStage({ screens }) {
     setIndex(next)
     setPlaying(false)
   }
-  const explode = () => rootReference.current.querySelector('iframe')?.contentDocument?.querySelector('[data-mosaic-explode]')?.click()
 
   return (
     <section
@@ -117,7 +117,7 @@ export default function ProStage({ screens }) {
         </div>
       </div>
       <div className="pro-stage-screen" data-kind={item.kind}>
-        {item.kind === 'showpiece' && <ShowpieceFrame key={item.id} piece={item} crop="narrow" contain />}
+        {item.kind === 'showpiece' && <ShowpieceFrame key={item.id} piece={item} contain />}
         {item.kind === 'screen' && board && (
           <div className="pro-stage-board">
             {screens.map((screen) => (
@@ -140,11 +140,6 @@ export default function ProStage({ screens }) {
           <strong>Live, not a video.</strong> {item.hook}
         </p>
         <div className="pro-stage-links">
-          {item.lead && (
-            <button type="button" className="pro-stage-explode" onClick={explode}>
-              Explode it
-            </button>
-          )}
           <Link href={item.href}>
             Get the code<span className="sr-only"> for {item.name ?? item.title}</span>
             <Arrow />
