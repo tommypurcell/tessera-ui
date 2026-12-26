@@ -6,6 +6,7 @@ Reads the Figma mockup layers from SwiftUI-Styles-Figma (read-only):
   mask.png   626x1360, the screen shape
 and writes:
   public/ios/frame/iphone.png       bezel ring + glare, transparent screen hole
+  public/ios/frame/iphone.webp      the same, what the pages load
   public/ios/frame/screen-mask.png  the screen shape as an alpha mask (for CSS mask-image)
 
 Usage: python3 scripts/ios/build-frame.py "<path to build/figma-mockup>"
@@ -41,6 +42,8 @@ frame.putalpha(ring_alpha)
 frame.alpha_composite(over)  # glare is only inside the screen box
 
 frame.crop(CROP).save(out / 'iphone.png', optimize=True)
+# The pages use the WebP: a third of the PNG's size, same look (lossless alpha).
+frame.crop(CROP).save(out / 'iphone.webp', quality=86, method=6, alpha_quality=100)
 
 mask_rgba = Image.new('RGBA', screen.size, (0, 0, 0, 0))
 mask_rgba.putalpha(screen)

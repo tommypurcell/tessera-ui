@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react'
 
+import usePageLoaded from '../usePageLoaded'
+
 // A phone-width tile shows the example's own phone layout instead of a
 // shrunken desktop one.
 const NARROW_BELOW = 520
@@ -24,6 +26,7 @@ export default function ShowpieceFrame({ piece, crop = false, contain = false })
   const [loaded, setLoaded] = useState(false)
   const [boxWidth, setBoxWidth] = useState(0)
   const [boxHeight, setBoxHeight] = useState(0)
+  const isPageLoaded = usePageLoaded()
 
   useEffect(() => {
     const root = document.documentElement
@@ -67,7 +70,8 @@ export default function ShowpieceFrame({ piece, crop = false, contain = false })
   const left = (boxWidth - shown.width * fit) / 2 - (region?.x ?? 0) * fit
   const top = ((boxHeight || height) - shown.height * fit) / 2 - (region?.y ?? 0) * fit
   const base = `/examples/${piece.category}/${piece.slug}/${dark ? '1-dark' : '1'}.html`
-  const src = visible && dark !== null && fit > 0 ? `${base}${piece.autoplay ? '?autoplay=1' : ''}` : null
+  // Waits for the page load too, so a WebGL showpiece never holds the page's loading back.
+  const src = isPageLoaded && visible && dark !== null && fit > 0 ? `${base}${piece.autoplay ? '?autoplay=1' : ''}` : null
   const poster = `/screenshots/components/${piece.id}/${piece.slug}-1${dark ? '-dark' : ''}.jpg`
 
   useEffect(() => {

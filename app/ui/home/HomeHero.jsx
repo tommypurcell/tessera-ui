@@ -65,7 +65,7 @@ function HeroPhone({ tile }) {
   return (
     <Link href={`/ios/${tile.slug}`} tabIndex={-1} className="field-phone">
       <span className="field-phone-screen" style={{ ...screenBox, ...screenMask }}>
-        <img src={media.poster} alt="" draggable="false" />
+        <img src={media.poster} alt="" draggable="false" loading="lazy" decoding="async" />
         <video
           ref={videoReference}
           src={media.video}
@@ -79,12 +79,14 @@ function HeroPhone({ tile }) {
           onPlaying={() => setPlaying(true)}
         />
       </span>
-      <img className="field-phone-frame" src={tile.preview.frame} alt="" draggable="false" />
+      <img className="field-phone-frame" src={tile.preview.frame} alt="" draggable="false" loading="lazy" decoding="async" />
     </Link>
   )
 }
 
-function Tile({ tile, index, style }) {
+// `isCopy`: a tile in the drifting row's second set, which loads its live
+// example only when it scrolls into view.
+function Tile({ tile, index, style, isCopy = false }) {
   const phone = tile.kind === 'ios'
   return (
     <div className="field-tile" style={style}>
@@ -105,6 +107,7 @@ function Tile({ tile, index, style }) {
                 thumbnails={tile.thumbnails}
                 title={tile.title}
                 bare
+                lazy={isCopy}
                 tint="brand"
               />
             )}
@@ -339,6 +342,7 @@ function Strip({ tiles }) {
                 tile={tile}
                 index={index + tiles.length}
                 style={{ width: `${tile.w}px` }}
+                isCopy
               />
             ))}
           </div>
