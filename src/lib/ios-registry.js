@@ -131,6 +131,12 @@ export function getIosPiece(pieceSlug) {
   return getIosPieces().find((piece) => piece.slug === pieceSlug)
 }
 
+// False when a piece's Swift is not in this checkout: Pro Swift lives in the
+// private repo, and scripts/fetch-pro-source.mjs puts it back for production.
+export function hasIosSource(piece) {
+  return piece.files.every((file) => fs.existsSync(path.join(iosRoot, piece.slug, file.path)))
+}
+
 // Source files in display order: what you paste first, demo scaffolding last.
 export function getIosSources(piece) {
   const roleOrder = { component: 0, app: 1, shader: 2, demo: 3 }

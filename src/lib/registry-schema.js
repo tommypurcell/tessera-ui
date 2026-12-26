@@ -19,6 +19,7 @@ export const componentRegistrySchema = z.object({
   title: z.string().min(1),
   description: z.string().min(20),
   category: z.string().min(1),
+  tier: z.enum(['free', 'pro']).optional(),
   frameworks: z.array(z.enum(['html', 'react'])).min(1),
   styling: z.literal('tailwind'),
   tags: z.array(z.string()).min(3),

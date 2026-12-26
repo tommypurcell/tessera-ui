@@ -22,7 +22,8 @@ const lines = [
 const HEADLINE = 'A UI library made for your agent.'
 
 const quickKey = (tile) => ({ kind: tile.kind === 'ios' ? 'ios' : 'web', slug: tile.slug, category: tile.category })
-const openQuickLook = (tile) => window.dispatchEvent(new CustomEvent(QUICK_LOOK_EVENT, { detail: quickKey(tile) }))
+const openQuickLook = (tile) =>
+  window.dispatchEvent(new CustomEvent(QUICK_LOOK_EVENT, { detail: { ...quickKey(tile), from: 'hero' } }))
 
 function Arrow() {
   return (
@@ -222,6 +223,131 @@ export function ScrollToast({ pro, heroSelector = '#home-hero' }) {
   )
 }
 
+// The tile row drifts right to left on its own, about 40 px a second, and
+// loops: the tiles render twice and the scroll jumps back one set when it
+// reaches the copy, so the seam never shows. It keeps moving under the
+// mouse. It is still a real scroller: a swipe, drag or wheel takes over and
+// the drift picks up 2 s later; tabbing into it stops the drift. Off with Reduce Motion, and
+// paused while the hero is off screen.
+const DRIFT_PIXELS_PER_SECOND = 40
+const RESUME_AFTER_MS = 2000
+
+function Strip({ tiles }) {
+  const trackReference = useRef(null)
+  const [isDriftOn, setIsDriftOn] = useState(false)
+
+  useEffect(() => {
+    setIsDriftOn(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+  }, [])
+
+  useEffect(() => {
+    const trackElement = trackReference.current
+    if (!isDriftOn || !trackElement) {
+      return undefined
+    }
+    const firstCloneElement = trackElement.querySelector('[data-clone]').firstElementChild
+    const measureLoopWidth = () =>
+      firstCloneElement.offsetLeft - trackElement.firstElementChild.offsetLeft
+    let loopWidth = measureLoopWidth()
+    // Kept as a float: scrollLeft rounds to whole pixels on some screens,
+    // which would stall a slow drift.
+    let scrollPosition = trackElement.scrollLeft
+    let isFocused = false
+    let isVisible = true
+    let heldUntilTime = 0
+    let lastFrameTime = performance.now()
+    let animationFrameId
+
+    const stepDrift = (frameTime) => {
+      const elapsedSeconds = Math.min(frameTime - lastFrameTime, 100) / 1000
+      lastFrameTime = frameTime
+      if (isVisible && !isFocused && frameTime > heldUntilTime) {
+        scrollPosition += DRIFT_PIXELS_PER_SECOND * elapsedSeconds
+        if (scrollPosition >= loopWidth) {
+          scrollPosition -= loopWidth
+        }
+        trackElement.scrollLeft = scrollPosition
+      } else {
+        scrollPosition = trackElement.scrollLeft
+      }
+      animationFrameId = requestAnimationFrame(stepDrift)
+    }
+    animationFrameId = requestAnimationFrame(stepDrift)
+
+    // A swipe can carry the row past either end of the first set: wrap it.
+    const wrapScroll = () => {
+      if (trackElement.scrollLeft >= loopWidth) {
+        trackElement.scrollLeft -= loopWidth
+      } else if (trackElement.scrollLeft <= 0 && performance.now() < heldUntilTime) {
+        trackElement.scrollLeft += loopWidth
+      }
+    }
+    const holdDrift = () => {
+      heldUntilTime = performance.now() + RESUME_AFTER_MS
+    }
+    const markFocused = () => {
+      isFocused = true
+    }
+    const markBlurred = () => {
+      isFocused = false
+    }
+    const refreshLoopWidth = () => {
+      loopWidth = measureLoopWidth()
+    }
+    const visibilityObserver = new IntersectionObserver(([trackEntry]) => {
+      isVisible = trackEntry.isIntersecting
+    })
+    visibilityObserver.observe(trackElement)
+
+    trackElement.addEventListener('scroll', wrapScroll, { passive: true })
+    trackElement.addEventListener('pointerdown', holdDrift)
+    trackElement.addEventListener('touchmove', holdDrift, { passive: true })
+    trackElement.addEventListener('wheel', holdDrift, { passive: true })
+    trackElement.addEventListener('focusin', markFocused)
+    trackElement.addEventListener('focusout', markBlurred)
+    window.addEventListener('resize', refreshLoopWidth)
+    return () => {
+      cancelAnimationFrame(animationFrameId)
+      visibilityObserver.disconnect()
+      trackElement.removeEventListener('scroll', wrapScroll)
+      trackElement.removeEventListener('pointerdown', holdDrift)
+      trackElement.removeEventListener('touchmove', holdDrift)
+      trackElement.removeEventListener('wheel', holdDrift)
+      trackElement.removeEventListener('focusin', markFocused)
+      trackElement.removeEventListener('focusout', markBlurred)
+      window.removeEventListener('resize', refreshLoopWidth)
+    }
+  }, [isDriftOn])
+
+  return (
+    <div
+      className="field-strip"
+      data-drift={isDriftOn || undefined}
+      aria-label="Live component previews"
+    >
+      <div ref={trackReference} className="field-strip-track">
+        {tiles.map((tile, index) => (
+          <Tile key={tile.slug} tile={tile} index={index} style={{ width: `${tile.w}px` }} />
+        ))}
+        {isDriftOn && (
+          // The second set only feeds the loop: hidden from screen readers
+          // and out of the tab order.
+          <div data-clone className="field-strip-clone" aria-hidden="true" inert>
+            {tiles.map((tile, index) => (
+              <Tile
+                key={tile.slug}
+                tile={tile}
+                index={index + tiles.length}
+                style={{ width: `${tile.w}px` }}
+              />
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}
+
 export default function HomeHero({ total, free, stripTiles, quickItems }) {
   const sectionReference = useRef(null)
   const quickOrder = useMemo(() => stripTiles.map(quickKey), [stripTiles])
@@ -294,13 +420,7 @@ export default function HomeHero({ total, free, stripTiles, quickItems }) {
         )}
       </div>
 
-      <div className="field-strip" aria-label="Live component previews">
-        <div className="field-strip-track">
-          {stripTiles.map((tile, index) => (
-            <Tile key={tile.slug} tile={tile} index={index} style={{ width: `${tile.w}px` }} />
-          ))}
-        </div>
-      </div>
+      <Strip tiles={stripTiles} />
       <QuickLook items={quickItems} order={quickOrder} />
     </section>
   )

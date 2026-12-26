@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react'
 import { notFound } from 'next/navigation'
 
+import { checkoutReady, proSourceLocked } from '../../../../src/lib/pricing'
 import { absoluteUrl } from '../../../../src/lib/site'
 import {
   collectionTitles,
@@ -9,6 +10,7 @@ import {
   getCollectionNames,
   getComponent,
   getExampleMarkup,
+  getExampleSrc,
   getRegistryEntry,
   getRegistryTsxSource,
   getSidebarGroups,
@@ -16,6 +18,7 @@ import {
 import ComponentCard from '../../../ui/ComponentCard'
 import ComponentPreview from '../../../ui/ComponentPreview'
 import ComponentsSidebar from '../../../ui/ComponentsSidebar'
+import ProCodeLock from '../../../ui/ProCodeLock'
 import CopyCommand from '../../../ui/CopyCommand'
 import CopyPageButton from '../../../ui/CopyPageButton'
 import OnThisPage from '../../../ui/OnThisPage'
@@ -156,6 +159,9 @@ export default async function ComponentPage({ params }) {
   const previous = siblings[position - 1]
   const next = siblings[position + 1]
   const isPro = registryEntry?.tier === 'pro' || component.pro === true
+  // Once Pro is on sale its source stays off this page (see proSourceLocked).
+  const isProLocked = isPro && proSourceLocked
+  const componentId = `${category}/${slug}`
 
   const notes = [
     { id: 'when-to-use', label: 'When to use', items: registryEntry?.useWhen },
@@ -223,7 +229,7 @@ export default async function ComponentPage({ params }) {
             {isPro && (
               <p className="mt-3 inline-flex items-center gap-2 text-sm text-gray-500">
                 <span className="rounded-full border border-gray-300 px-2 py-0.5 text-xs font-medium text-gray-700">Pro</span>
-                Pro component · included free while Pro is in preview
+                {checkoutReady ? 'Pro component' : 'Pro component · included free while Pro is in preview'}
               </p>
             )}
             <p className="mt-4 max-w-2xl text-lg leading-8 text-gray-600">{component.description}</p>
@@ -257,7 +263,16 @@ export default async function ComponentPage({ params }) {
             />
 
             <section id="installation" className="mt-8 scroll-mt-24">
-              <CopyCommand command={`npx tessera-ui@latest add ${category}-${slug}`} className="w-full sm:w-auto" />
+              {isProLocked ? (
+                <ProCodeLock
+                  component={componentId}
+                  title={component.title}
+                  repositoryPath={`registry/components/${category}/${slug}`}
+                  trigger="install"
+                />
+              ) : (
+                <CopyCommand command={`npx tessera-ui@latest add ${category}-${slug}`} className="w-full sm:w-auto" />
+              )}
             </section>
 
             <div className="mt-12 space-y-14">
@@ -267,8 +282,17 @@ export default async function ComponentPage({ params }) {
                   component={preview}
                   category={category}
                   slug={slug}
-                  markup={getExampleMarkup(category, slug, preview.index, preview.dark)}
-                  tsxMarkup={getRegistryTsxSource(category, slug, preview.index, preview.dark)}
+                  markup={isProLocked ? null : getExampleMarkup(category, slug, preview.index, preview.dark)}
+                  tsxMarkup={isProLocked ? null : getRegistryTsxSource(category, slug, preview.index, preview.dark)}
+                  proLock={
+                    isProLocked
+                      ? {
+                          component: componentId,
+                          repositoryPath: `registry/components/${category}/${slug}`,
+                          exampleSrc: getExampleSrc(category, slug, preview.index, preview.dark),
+                        }
+                      : null
+                  }
                   themeVisibility={
                     preview.dark
                       ? 'hidden dark:block'

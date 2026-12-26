@@ -2,6 +2,7 @@ import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 
+import { PRO_REPOSITORY_URL, proSourceLocked } from '../src/lib/pricing.js'
 import { componentRegistrySchema } from '../src/lib/registry-schema.js'
 
 const projectRoot = process.cwd()
@@ -327,8 +328,17 @@ function buildSourceArtifact(registryDirectory, componentName, variant) {
 }
 
 function toManifest(registryEntry, registryDirectory) {
+  // Once Pro is on sale (payment links set at build time), a Pro manifest keeps its
+  // description and props but ships no source; buyers use the private repo.
+  // Also when this checkout has no copy of the Pro TSX (it lives in the private repo).
+  const isTsxMissing = registryEntry.variants.some(
+    (variant) => !fs.existsSync(path.resolve(registryDirectory, variant.source.tsx)),
+  )
+  const isSourceWithheld = registryEntry.tier === 'pro' && (proSourceLocked || isTsxMissing)
+  const repositoryPath = path.relative(registryRoot, registryDirectory).split(path.sep).join('/')
   const variantFiles = registryEntry.variants.map((variant) => {
-    const props = inferVariantProps(registryDirectory, registryEntry.name, variant)
+    const hasTsx = fs.existsSync(path.resolve(registryDirectory, variant.source.tsx))
+    const props = hasTsx ? inferVariantProps(registryDirectory, registryEntry.name, variant) : []
     const supportsApplicationStates = props.some((prop) => prop.name === 'state')
 
     return {
@@ -342,7 +352,7 @@ function toManifest(registryEntry, registryDirectory) {
       accessibility: variant.accessibility,
       props,
       screenshotUrl: screenshotUrl(registryEntry.name, variant.id),
-      files: buildSourceArtifact(registryDirectory, registryEntry.name, variant),
+      files: isSourceWithheld ? [] : buildSourceArtifact(registryDirectory, registryEntry.name, variant),
     }
   })
   const files = variantFiles.flatMap((variant) =>
@@ -370,6 +380,12 @@ function toManifest(registryEntry, registryDirectory) {
     title: registryEntry.title,
     summary: registryEntry.description,
     category: registryEntry.category,
+    access: {
+      tier: registryEntry.tier ?? 'free',
+      note: isSourceWithheld
+        ? `${registryEntry.name} is a Tessera Pro component. Get Pro at ${publicSiteUrl}/pricing. Buyers copy it from ${PRO_REPOSITORY_URL} (registry/components/${repositoryPath}).`
+        : 'Source files are listed in `files`.',
+    },
     intent: {
       useFor: registryEntry.useWhen,
       doNotUseFor: registryEntry.avoidWhen,
@@ -471,7 +487,7 @@ function componentSchema() {
         minItems: 1,
         items: { type: 'object', required: ['id', 'props', 'files'] },
       },
-      files: { type: 'array', minItems: 1 },
+      files: { type: 'array', description: 'Empty for a Pro component while Pro source is withheld; see access.note.' },
       installation: { type: 'object', required: ['command', 'steps'] },
       validation: { type: 'object', required: ['command', 'checks'] },
     },
@@ -480,11 +496,12 @@ function componentSchema() {
 
 function buildInstructionFiles(manifests) {
   const index = manifests.map(
-    ({ id, title, summary, category, intent, installation, variants }) => ({
+    ({ id, title, summary, category, access, intent, installation, variants }) => ({
       id,
       title,
       summary,
       category,
+      tier: access.tier,
       useFor: intent.useFor,
       installCommand: installation.command,
       screenshotUrl: variants[0]?.screenshotUrl,
@@ -557,7 +574,8 @@ for (const registryFilePath of registryFiles) {
   for (const variant of parsedRegistry.variants) {
     for (const sourcePath of Object.values(variant.source)) {
       const absoluteSourcePath = path.resolve(registryDirectory, sourcePath)
-      if (!fs.existsSync(absoluteSourcePath)) {
+      const isWithheldProTsx = parsedRegistry.tier === 'pro' && sourcePath.endsWith('.tsx')
+      if (!fs.existsSync(absoluteSourcePath) && !isWithheldProTsx) {
         throw new Error(`Missing source file for ${parsedRegistry.name}: ${sourcePath}`)
       }
     }

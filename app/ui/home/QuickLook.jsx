@@ -1,10 +1,13 @@
 'use client'
 
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 
-import { trackCopy } from '../../../src/lib/track'
+import { proSourceLocked } from '../../../src/lib/pricing'
+import { hasProAccess } from '../../../src/lib/pro-access'
+import { rememberCheckoutSource, trackCopy, trackProGate, trackQuickLook } from '../../../src/lib/track'
 import { screenBox, screenMask } from '../IosPhone'
 
 // Quick look: a component (live) or a SwiftUI piece (its recording in the
@@ -15,8 +18,14 @@ import { screenBox, screenMask } from '../IosPhone'
 // Opening it from anywhere on the homepage:
 //
 //   window.dispatchEvent(new CustomEvent('tessera:quicklook', {
-//     detail: { kind: 'web' | 'ios', slug, category? },
+//     detail: { kind: 'web' | 'ios', slug, category?, from? },
 //   }))
+//
+// `from` names the opener for analytics ("hero" for the tile row); cards
+// leave it out and count as "library".
+//
+// Pro pieces: for a visitor without Pro, Copy and Open go to /pricing
+// instead. Every step is an analytics event; the list is in src/lib/track.js.
 //
 // `slug` is the component or SwiftUI piece slug. Web pieces are looked up by
 // `category/slug` when `category` is given, else by slug alone (the first
@@ -360,6 +369,9 @@ function PhoneStage({ item }) {
   )
 }
 
+// "application/agent-swarm" or "ios/koi": the id every analytics event uses.
+const componentIdFor = (item) => (item.kind === 'ios' ? `ios/${item.slug}` : `${item.category}/${item.slug}`)
+
 function useCopy() {
   const [copied, setCopied] = useState(false)
   const timer = useRef(0)
@@ -378,6 +390,7 @@ function useCopy() {
 }
 
 export default function QuickLook({ items, order = [], onOpenChange }) {
+  const router = useRouter()
   const [current, setCurrent] = useState(null)
   const [viewport, setViewport] = useState(null)
   const [stageHeight, setStageHeight] = useState(null)
@@ -422,8 +435,10 @@ export default function QuickLook({ items, order = [], onOpenChange }) {
   // Open on the page-wide event.
   useEffect(() => {
     const onOpen = (event) => {
-      if (resolve(event.detail)) {
+      const openedItem = resolve(event.detail)
+      if (openedItem) {
         setCurrent(event.detail)
+        trackQuickLook(componentIdFor(openedItem), event.detail.from ?? 'library')
       }
     }
     window.addEventListener(QUICK_LOOK_EVENT, onOpen)
@@ -500,7 +515,9 @@ export default function QuickLook({ items, order = [], onOpenChange }) {
     setStageHeight(null)
     setContentWidth(null)
     resetCopied()
-    if (item?.kind === 'ios' && !swiftCache.current.has(item.slug)) {
+    // Pro Swift has no /swift file once Pro is on sale (proSourceLocked).
+    const isSwiftWithheld = item?.pro && proSourceLocked
+    if (item?.kind === 'ios' && !isSwiftWithheld && !swiftCache.current.has(item.slug)) {
       const request = fetch(`/swift/${item.slug}.swift`).then((response) => {
         if (!response.ok) {
           throw new Error(String(response.status))
@@ -546,8 +563,28 @@ export default function QuickLook({ items, order = [], onOpenChange }) {
   const description = firstSentence(item.description)
   const stepper = index !== -1 && order.length > 1
 
+  const component = componentIdFor(item)
+  // A Pro piece without Pro: send them to the plans, remembering the piece
+  // so the Purchase event after checkout can name it.
+  const isProLocked = item.pro && !hasProAccess()
+  const sendToPricing = (trigger) => {
+    trackProGate(component, trigger)
+    rememberCheckoutSource(component)
+    close()
+    router.push('/pricing')
+  }
   const copyAction = () => {
-    trackCopy(phone ? 'swift' : 'command', phone ? `ios/${item.slug}` : `${item.category}/${item.slug}`)
+    if (isProLocked) {
+      sendToPricing('copy')
+      return
+    }
+    // A Pro buyer, with the source withheld from the site: its page says where it is.
+    if (item.pro && proSourceLocked) {
+      close()
+      router.push(href)
+      return
+    }
+    trackCopy(phone ? 'swift' : 'command', component)
     if (phone) {
       const cached = swiftCache.current.get(item.slug)
       copy(cached ?? fetch(`/swift/${item.slug}.swift`).then((response) => response.text()))
@@ -629,7 +666,16 @@ export default function QuickLook({ items, order = [], onOpenChange }) {
               <CopyIcon done={copied} />
               <span aria-live="polite">{copied ? 'Copied' : phone ? 'Copy Swift' : 'Copy install'}</span>
             </button>
-            <Link href={href} className="quick-button quick-button-primary">
+            <Link
+              href={isProLocked ? '/pricing' : href}
+              className="quick-button quick-button-primary"
+              onClick={(clickEvent) => {
+                if (isProLocked) {
+                  clickEvent.preventDefault()
+                  sendToPricing('open')
+                }
+              }}
+            >
               {phone ? 'Open SwiftUI page' : 'Open page'}
               <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
                 <path d="M4 10h11M11 5.5 15.5 10 11 14.5" strokeLinecap="round" strokeLinejoin="round" />

@@ -38,3 +38,48 @@ export function trackProClick(to) {
 export function trackCheckoutClick(plan) {
   send('Checkout click', { plan, from: window.location.pathname })
 }
+
+// The Pro funnel, one event per step, read top to bottom in the Events panel:
+//   Quick look     a tile or card opened in the quick look   { component, from }
+//   Pro gate       Copy or Open on a Pro piece without Pro (quick look), or
+//                  "See Pro plans" on a locked Pro page (ProCodeLock),
+//                  which sends the visitor to /pricing       { component, trigger }
+//   Checkout click a plan chosen on /pricing (above)         { plan, from }
+//   Purchase       back from Stripe on /pro/thanks           { plan, component }
+// `from` is where the quick look opened: "hero" (the tile row) or "library"
+// (the homepage cards). `trigger` is "copy" or "open" in the quick look, "code" or
+// "install" on a component or SwiftUI page.
+export function trackQuickLook(component, from) {
+  send('Quick look', { component, from })
+}
+
+export function trackProGate(component, trigger) {
+  send('Pro gate', { component, trigger })
+}
+
+export function trackPurchase(plan, component) {
+  send('Purchase', { plan, component })
+}
+
+// The piece that sent a visitor to checkout, kept until they come back from
+// Stripe so the Purchase event can name it. Storage can be off: then the
+// purchase still counts, with component "unknown".
+const CHECKOUT_SOURCE_KEY = 'tessera-ui:checkout-source'
+
+export function rememberCheckoutSource(component) {
+  try {
+    localStorage.setItem(CHECKOUT_SOURCE_KEY, component)
+  } catch {
+    // Storage blocked: the Purchase event falls back to "unknown".
+  }
+}
+
+export function takeCheckoutSource() {
+  try {
+    const storedComponent = localStorage.getItem(CHECKOUT_SOURCE_KEY)
+    localStorage.removeItem(CHECKOUT_SOURCE_KEY)
+    return storedComponent || 'unknown'
+  } catch {
+    return 'unknown'
+  }
+}
