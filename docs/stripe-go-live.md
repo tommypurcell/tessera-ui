@@ -1,5 +1,16 @@
 # Stripe go-live checklist (Tommy only)
 
+## Status (2026-12-26)
+
+Done by Claude, in sandbox or without your login:
+
+- Delivery: private repo `tommypurcell-mobile-apps/tessera-ui-pro`, holding all 265 Pro files. The public repo no longer holds them (PR #99); git history still does.
+- Site build fetches Pro source with a read-only deploy key (Vercel `PRO_REPO_DEPLOY_KEY`).
+- Webhook deployed: Vercel project `tessera-ui-fulfillment`, https://tessera-ui-fulfillment.vercel.app/api/stripe-webhook. It is registered in the Stripe **sandbox** with all four events, and `PRO_REPO` is set.
+- Sandbox test: a test-card lifetime purchase redirected to `/pro/thanks/?plan=lifetime&session_id=…`, and the webhook received the event (dry-run).
+
+Still yours: steps 1 (decisions), 2 to 4 (activate Stripe, branding, tax), the GitHub token in step 5 (fine-grained, owner `tommypurcell-mobile-apps`, repo `tessera-ui-pro`), and the live key for steps 6 to 8. Claude can run 6 to 9 once you give it the live key and the token.
+
 Everything below needs Tommy's identity, money, accounts or a business decision, so no agent can do it. Do the steps in order. Times are rough.
 
 Items marked **Check** are legal or tax questions. This doc does not answer them. Ask an accountant or read the official page.
