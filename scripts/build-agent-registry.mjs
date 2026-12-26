@@ -3,6 +3,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 
 import { componentRegistrySchema } from '../src/lib/registry-schema.js'
+import { buildAgentContext, readSections } from './agent-context.mjs'
 
 const projectRoot = process.cwd()
 const registryRoot = path.join(projectRoot, 'registry', 'components')
@@ -327,6 +328,10 @@ function buildSourceArtifact(registryDirectory, componentName, variant) {
 }
 
 function toManifest(registryEntry, registryDirectory) {
+  // registry/components/<group>/<slug> is the page /components/<group>/<slug>, when its MDX exists.
+  const groupAndSlug = path.relative(registryRoot, registryDirectory).split(path.sep).join('/')
+  const hasPage = fs.existsSync(path.join(projectRoot, 'src', 'content', 'collection', `${groupAndSlug}.mdx`))
+  const page = hasPage ? `/components/${groupAndSlug}` : null
   const variantFiles = registryEntry.variants.map((variant) => {
     const props = inferVariantProps(registryDirectory, registryEntry.name, variant)
     const supportsApplicationStates = props.some((prop) => prop.name === 'state')
@@ -370,6 +375,9 @@ function toManifest(registryEntry, registryDirectory) {
     title: registryEntry.title,
     summary: registryEntry.description,
     category: registryEntry.category,
+    section: registryEntry.section,
+    tier: registryEntry.tier ?? 'free',
+    page,
     intent: {
       useFor: registryEntry.useWhen,
       doNotUseFor: registryEntry.avoidWhen,
@@ -480,31 +488,26 @@ function componentSchema() {
 
 function buildInstructionFiles(manifests) {
   const index = manifests.map(
-    ({ id, title, summary, category, intent, installation, variants }) => ({
+    ({ id, title, summary, category, section, tier, intent, installation, variants }) => ({
       id,
       title,
       summary,
       category,
+      section,
+      tier,
       useFor: intent.useFor,
       installCommand: installation.command,
       screenshotUrl: variants[0]?.screenshotUrl,
     }),
   )
-  const shortInstructions = [
-    '# Tessera UI',
-    '',
-    'Use the machine-readable registry instead of scraping the website.',
-    '',
-    '- Registry index: `/registry.json`',
-    '- Component manifest: `/registry/components/{component-id}.json`',
-    '- Source files: URLs listed in each manifest `files` field',
-    '- Search locally: `npx tessera-ui search "your intent"`',
-    '- Inspect: `npx tessera-ui info {component-id}`',
-    '- Install: `npx tessera-ui add {component-id} --variant {variant-id} --yes`',
-    '- Validate: `npx tessera-ui validate {component-id}`',
-    '',
-    `The registry currently contains ${manifests.length} component collections.`,
-  ].join('\n')
+  // llms.txt is Layer 0 of the agent map; buildAgentContext also writes /context/**.
+  const shortInstructions = buildAgentContext({
+    manifests,
+    sections: readSections(projectRoot),
+    iosPieceCount: fs.readdirSync(path.join(projectRoot, 'registry', 'ios')).length,
+    siteUrl: publicSiteUrl,
+    publicRoot: path.join(projectRoot, 'public'),
+  })
   const fullInstructions = [
     shortInstructions,
     '',

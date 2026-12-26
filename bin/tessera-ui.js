@@ -332,6 +332,11 @@ function commandInit(options) {
   console.log(`Created ${configPath}`)
 }
 
+// --section <id> keeps only one section of the agent map (ids are listed in /llms.txt).
+function componentsInSection(components, sectionId) {
+  return sectionId ? components.filter(({ section }) => section === sectionId) : components
+}
+
 async function commandSearch(client, query, options) {
   if (!query) {
     throw new Error('provide a search query.')
@@ -341,7 +346,7 @@ async function commandSearch(client, query, options) {
   if (!Number.isInteger(limit) || limit < 1) {
     throw new Error('--limit must be a positive integer')
   }
-  const results = index.components
+  const results = componentsInSection(index.components, options.section)
     .map((component) => ({ ...component, score: scoreComponent(component, query) }))
     .filter((component) => component.score > 0)
     .sort((left, right) => right.score - left.score || left.title.localeCompare(right.title))
@@ -355,6 +360,9 @@ async function commandSearch(client, query, options) {
   results.forEach((component, indexPosition) => {
     console.log(`${indexPosition + 1}. ${component.id}`)
     console.log(`   ${component.summary}`)
+    if (component.section) {
+      console.log(`   Section: ${component.section} · Tier: ${component.tier ?? 'free'}`)
+    }
     if (component.screenshotUrl) {
       console.log(`   Preview: ${component.screenshotUrl}`)
     }
@@ -949,6 +957,7 @@ Commands:
 
 Options:
   --variant <id>       Select a component variant
+  --section <id>       list/search: only one section (e.g. charts, form-inputs; see /llms.txt)
   --format <tsx|html>  Select the source format
   --directory <path>   Override the configured component directory
   --registry-url <url> Download from a hosted registry
@@ -983,11 +992,12 @@ try {
     const client = registryClient(options)
     if (command === 'list') {
       const index = await client.index()
+      const listedComponents = componentsInSection(index.components, options.section)
       if (options.json) {
-        console.log(JSON.stringify(index.components, null, 2))
+        console.log(JSON.stringify(listedComponents, null, 2))
       } else {
         console.log(
-          index.components.map((component) => `${component.id}\t${component.title}`).join('\n'),
+          listedComponents.map((component) => `${component.id}\t${component.title}`).join('\n'),
         )
       }
     } else if (command === 'search') {

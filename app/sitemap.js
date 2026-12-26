@@ -14,6 +14,7 @@ export default function sitemap() {
     '/tools/typography-mapper',
     '/example-sites',
     '/pricing',
+    '/docs/agents',
   ]
 
   const componentUrls = getCollectionNames().flatMap((category) => [

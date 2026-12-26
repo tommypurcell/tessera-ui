@@ -19,6 +19,9 @@ export const componentRegistrySchema = z.object({
   title: z.string().min(1),
   description: z.string().min(20),
   category: z.string().min(1),
+  // An id from registry/sections.json; validate-registry checks it is one.
+  section: z.string().regex(/^[a-z0-9-]+$/),
+  tier: z.enum(['free', 'pro']).optional(),
   frameworks: z.array(z.enum(['html', 'react'])).min(1),
   styling: z.literal('tailwind'),
   tags: z.array(z.string()).min(3),
