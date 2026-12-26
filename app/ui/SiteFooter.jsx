@@ -19,6 +19,7 @@ const columns = [
   {
     title: 'AI',
     links: [
+      ['Agent map', '/docs/agents'],
       ['SKILL.md', '/SKILL.md'],
       ['llms.txt', '/llms.txt'],
       ['llms-full.txt', '/llms-full.txt'],

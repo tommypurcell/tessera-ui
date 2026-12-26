@@ -148,6 +148,15 @@ Search by the user's intent rather than guessing an identifier:
 npx tessera-ui@latest search "pricing table" --json
 ```
 
+When you are not sure what to search for, browse the agent map instead of listing everything.
+Every component belongs to one section (forms, charts, AI and agents, navigation, and so on):
+
+1. `https://www.tessera-ui.com/llms.txt`: the sections, each with a "go here when" line.
+2. `https://www.tessera-ui.com/context/<section>.md`: one line per component, with when to use it.
+3. `https://www.tessera-ui.com/context/<section>/<component-id>.md`: one component's full contract.
+
+The CLI narrows by the same sections: `search "<intent>" --section <id>` and `list --section <id>`.
+
 Use `list --json` when broad enumeration is needed. Inspect the best candidates, including their
 intended and discouraged use cases and available variants:
 

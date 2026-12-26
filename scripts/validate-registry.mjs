@@ -5,6 +5,9 @@ import path from 'node:path'
 import { componentRegistrySchema } from '../src/lib/registry-schema.js'
 
 const registryRoot = path.join(process.cwd(), 'registry', 'components')
+const sectionIds = new Set(
+  JSON.parse(fs.readFileSync(path.join(process.cwd(), 'registry', 'sections.json'), 'utf8')).sections.map(({ id }) => id),
+)
 const selectedCategories = process.argv.slice(2)
 
 function getSelectedCategories() {
@@ -57,6 +60,12 @@ function validateRegistryFile(registryFilePath) {
       .map((issue) => `  - ${issue.path.join('.')}: ${issue.message}`)
       .join('\n')
     throw new Error(`Invalid registry entry: ${registryFilePath}\n${formattedErrors}`)
+  }
+
+  if (!sectionIds.has(parsedRegistry.data.section)) {
+    throw new Error(
+      `Unknown section "${parsedRegistry.data.section}" in ${registryFilePath}. Use an id from registry/sections.json.`,
+    )
   }
 
   for (const registryVariant of parsedRegistry.data.variants) {

@@ -479,3 +479,35 @@ test('theme scan does not invent values on an empty project', async () => {
     true,
   )
 })
+
+// The agent map (scripts/agent-context.mjs), built by `pnpm registry:build`.
+test('every component has a section and the agent map covers all of them', () => {
+  const { sections } = JSON.parse(fs.readFileSync(path.join(projectRoot, 'registry', 'sections.json'), 'utf8'))
+  const sectionIds = new Set(sections.map(({ id }) => id))
+  const { components } = JSON.parse(fs.readFileSync(path.join(projectRoot, 'public', 'registry.json'), 'utf8'))
+  const layerZero = fs.readFileSync(path.join(projectRoot, 'public', 'llms.txt'), 'utf8')
+
+  for (const { id } of sections) {
+    assert.ok(layerZero.includes(`/context/${id}.md`), `llms.txt links section ${id}`)
+    assert.ok(fs.existsSync(path.join(projectRoot, 'public', 'context', `${id}.md`)), `Layer 1 file for ${id}`)
+  }
+  for (const { id, section } of components) {
+    assert.ok(sectionIds.has(section), `${id} has a known section`)
+    const layerTwoPath = path.join(projectRoot, 'public', 'context', section, `${id}.md`)
+    assert.ok(fs.existsSync(layerTwoPath), `Layer 2 contract for ${id}`)
+    const sectionMap = fs.readFileSync(path.join(projectRoot, 'public', 'context', `${section}.md`), 'utf8')
+    assert.ok(sectionMap.includes(`\`${id}\``), `${section}.md lists ${id}`)
+  }
+})
+
+test('list and search narrow to one section', async () => {
+  const { stdout: listOutput } = await cli(['list', '--section', 'templates', '--json', '--registry', registryRoot], projectRoot)
+  const listedComponents = JSON.parse(listOutput)
+  assert.ok(listedComponents.length > 0)
+  assert.ok(listedComponents.every(({ section }) => section === 'templates'))
+
+  const { stdout: searchOutput } = await cli(['search', 'chart', '--section', 'charts', '--json', '--registry', registryRoot], projectRoot)
+  const searchResults = JSON.parse(searchOutput)
+  assert.ok(searchResults.length > 0)
+  assert.ok(searchResults.every(({ section }) => section === 'charts'))
+})

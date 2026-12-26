@@ -245,6 +245,26 @@ export function getRegistryEntry(category, slug) {
   return fs.existsSync(registryFilePath) ? JSON.parse(fs.readFileSync(registryFilePath, 'utf8')) : null
 }
 
+// The agent-map sections (registry/sections.json) with how many components each holds,
+// counted from every registry.json's `section` field.
+export function getSectionsWithCounts() {
+  const { sections } = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'registry', 'sections.json'), 'utf8'))
+  const componentCountBySection = new Map()
+  for (const category of collections) {
+    const categoryDirectory = path.join(registryRoot, category)
+    if (!fs.existsSync(categoryDirectory)) {
+      continue
+    }
+    for (const slug of fs.readdirSync(categoryDirectory)) {
+      const registryEntry = getRegistryEntry(category, slug)
+      if (registryEntry?.section) {
+        componentCountBySection.set(registryEntry.section, (componentCountBySection.get(registryEntry.section) ?? 0) + 1)
+      }
+    }
+  }
+  return sections.map((section) => ({ ...section, componentCount: componentCountBySection.get(section.id) ?? 0 }))
+}
+
 // Sidebar data: names and links only, so pages don't ship every MDX body.
 export function getSidebarGroups() {
   return getCollectionNames().map((category) => ({
