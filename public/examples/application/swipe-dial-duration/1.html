@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en" class="font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+    <style>
+      @keyframes dial-pop { 0% { transform: scale(1) } 40% { transform: scale(1.06) } 100% { transform: scale(1) } }
+      .dial-pop { animation: dial-pop 180ms ease-out; transform-origin: left center; }
+      @media (prefers-reduced-motion: reduce) { .dial-pop { animation: none; } }
+    </style>
+  </head>
+  <body class="mx-auto max-w-xl bg-white p-6">
+    <section id="swipe-dial-1" class="rounded-2xl border border-gray-200 bg-white p-5" aria-label="Timer">
+      <div class="flex items-center justify-between gap-4">
+        <div class="min-w-0">
+          <p class="js-label text-xs font-medium tracking-wide uppercase text-gray-500">Timer</p>
+          <p class="js-readout mt-1 text-4xl font-semibold sm:text-5xl tabular-nums text-gray-900" aria-hidden="true">25:00</p>
+          <div class="js-track mt-3 h-1 overflow-hidden rounded-full bg-gray-100" aria-hidden="true" hidden><div class="js-fill h-full w-0 rounded-full bg-orange-500"></div></div>
+        </div>
+        <div class="js-dial relative flex h-44 w-28 shrink-0 items-center">
+          <button type="button" role="slider" class="js-thumb relative z-10 grid size-14 shrink-0 touch-none select-none place-items-center rounded-full shadow-md focus-visible:ring-offset-2 transition-transform duration-150 outline-none focus-visible:ring-2 data-[dragging=true]:scale-110 motion-reduce:transition-none bg-gray-900 text-white hover:bg-gray-800 focus-visible:ring-orange-500 focus-visible:ring-offset-white" aria-label="Timer duration in minutes" aria-orientation="vertical" aria-valuemin="1" aria-valuemax="90" aria-valuenow="25" aria-valuetext="25 minutes. Release or press Enter to start.">
+            <svg class="size-6" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 8.5 4-4 4 4M5 13.5l4 4 4-4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+          <div class="js-ruler pointer-events-none absolute inset-y-0 right-0 w-8 text-gray-400 [mask-image:linear-gradient(to_bottom,transparent,#000_28%,#000_72%,transparent)] bg-repeat-y" style="background-image: linear-gradient(to bottom, currentColor 1px, transparent 1px), linear-gradient(to bottom, currentColor 1px, transparent 1px); background-size: 22px 30px, 12px 6px; background-position: 100% -62px, 100% -62px" aria-hidden="true"></div>
+          <span class="pointer-events-none absolute top-1/2 right-0 h-0.5 w-8 -translate-y-1/2 rounded-full bg-orange-500" aria-hidden="true"></span>
+        </div>
+        <button type="button" class="js-action inline-flex h-9 items-center rounded-full border px-4 text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-offset-2 border-gray-200 bg-white text-gray-700 hover:bg-gray-50 focus-visible:ring-orange-500 focus-visible:ring-offset-white js-cancel" hidden>Cancel</button>
+      </div>
+      <p class="js-hint mt-3 text-xs text-gray-500">Press the dial, drag up or down, let go to start.</p>
+      <p class="js-status sr-only" role="status"></p>
+    </section>
+    <script>
+      ;(function () {
+        var root = document.getElementById('swipe-dial-1')
+        var thumb = root.querySelector('.js-thumb')
+        var dialElement = root.querySelector('.js-dial')
+        var rulerElement = root.querySelector('.js-ruler')
+        var readoutElement = root.querySelector('.js-readout')
+        var labelElement = root.querySelector('.js-label')
+        var hintElement = root.querySelector('.js-hint')
+        var trackElement = root.querySelector('.js-track')
+        var fillElement = root.querySelector('.js-fill')
+        var cancelButton = root.querySelector('.js-cancel')
+        var statusElement = root.querySelector('.js-status')
+        var MINIMUM_MINUTES = 1
+        var MAXIMUM_MINUTES = 90
+        var PIXELS_PER_MINUTE = 6
+        var DIAL_CENTER_PIXELS = 88
+        var DETENT_MINUTES = 5
+        var minutes = 25
+        var phase = 'idle'
+        var endTimestamp = 0
+        var intervalId = 0
+        var isOnScreen = true
+        var dragStartY = 0
+        var dragStartMinutes = 0
+        var isDragging = false
+        var hasMoved = false
+
+        function formatClock(totalSeconds) {
+          var wholeSeconds = Math.max(0, Math.ceil(totalSeconds))
+          var minutePart = Math.floor(wholeSeconds / 60)
+          var secondPart = wholeSeconds % 60
+          return minutePart + ':' + (secondPart < 10 ? '0' : '') + secondPart
+        }
+        function renderMinutes() {
+          var offsetPixels = DIAL_CENTER_PIXELS - minutes * PIXELS_PER_MINUTE
+          rulerElement.style.backgroundPosition = '100% ' + offsetPixels + 'px, 100% ' + offsetPixels + 'px'
+          readoutElement.textContent = formatClock(minutes * 60)
+          thumb.setAttribute('aria-valuenow', String(minutes))
+          thumb.setAttribute('aria-valuetext', minutes + (minutes === 1 ? ' minute' : ' minutes') + '. Release or press Enter to start.')
+        }
+        function pulseReadout() {
+          readoutElement.classList.remove('dial-pop')
+          void readoutElement.offsetWidth
+          readoutElement.classList.add('dial-pop')
+        }
+        function setMinutes(requestedMinutes) {
+          var nextMinutes = Math.min(MAXIMUM_MINUTES, Math.max(MINIMUM_MINUTES, Math.round(requestedMinutes)))
+          if (nextMinutes === minutes) return
+          minutes = nextMinutes
+          renderMinutes()
+          if (minutes % DETENT_MINUTES === 0) {
+            pulseReadout()
+            if (navigator.vibrate) navigator.vibrate(8)
+          }
+        }
+        function showPhase(nextPhase) {
+          phase = nextPhase
+          var isIdle = nextPhase === 'idle'
+          dialElement.hidden = !isIdle
+          cancelButton.hidden = isIdle
+          trackElement.hidden = isIdle
+          hintElement.hidden = !isIdle
+          cancelButton.textContent = nextPhase === 'done' ? 'Reset' : 'Cancel'
+          labelElement.textContent = nextPhase === 'running' ? 'Running' : nextPhase === 'done' ? 'Time is up' : 'Timer'
+        }
+        function renderCountdown() {
+          var totalSeconds = minutes * 60
+          var remainingSeconds = Math.max(0, (endTimestamp - Date.now()) / 1000)
+          readoutElement.textContent = formatClock(remainingSeconds)
+          fillElement.style.width = ((1 - remainingSeconds / totalSeconds) * 100) + '%'
+          if (remainingSeconds <= 0) finishTimer()
+        }
+        function startTimer() {
+          if (phase !== 'idle') return
+          endTimestamp = Date.now() + minutes * 60 * 1000
+          showPhase('running')
+          statusElement.textContent = 'Timer started for ' + minutes + ' minutes.'
+          renderCountdown()
+          intervalId = window.setInterval(function () {
+            if (isOnScreen && !document.hidden) renderCountdown()
+          }, 250)
+        }
+        function finishTimer() {
+          window.clearInterval(intervalId)
+          showPhase('done')
+          statusElement.textContent = 'Time is up.'
+          cancelButton.focus()
+        }
+        function resetTimer() {
+          window.clearInterval(intervalId)
+          fillElement.style.width = '0%'
+          showPhase('idle')
+          renderMinutes()
+          statusElement.textContent = 'Timer cleared.'
+          thumb.focus()
+        }
+        thumb.addEventListener('pointerdown', function (pointerEvent) {
+          thumb.setPointerCapture(pointerEvent.pointerId)
+          isDragging = true
+          hasMoved = false
+          dragStartY = pointerEvent.clientY
+          dragStartMinutes = minutes
+          thumb.dataset.dragging = 'true'
+        })
+        thumb.addEventListener('pointermove', function (pointerEvent) {
+          if (!isDragging) return
+          var draggedPixels = dragStartY - pointerEvent.clientY
+          if (Math.abs(draggedPixels) > 3) hasMoved = true
+          setMinutes(dragStartMinutes + draggedPixels / PIXELS_PER_MINUTE)
+        })
+        thumb.addEventListener('pointerup', function () {
+          if (!isDragging) return
+          isDragging = false
+          thumb.dataset.dragging = 'false'
+          startTimer()
+        })
+        thumb.addEventListener('pointercancel', function () {
+          isDragging = false
+          thumb.dataset.dragging = 'false'
+        })
+        thumb.addEventListener('click', function (clickEvent) {
+          if (clickEvent.detail === 0) startTimer()
+        })
+        thumb.addEventListener('keydown', function (keyEvent) {
+          var stepMap = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1, PageUp: DETENT_MINUTES, PageDown: -DETENT_MINUTES }
+          if (keyEvent.key in stepMap) {
+            keyEvent.preventDefault()
+            setMinutes(minutes + stepMap[keyEvent.key])
+          } else if (keyEvent.key === 'Home') {
+            keyEvent.preventDefault()
+            setMinutes(MINIMUM_MINUTES)
+          } else if (keyEvent.key === 'End') {
+            keyEvent.preventDefault()
+            setMinutes(MAXIMUM_MINUTES)
+          }
+        })
+        cancelButton.addEventListener('click', resetTimer)
+        if (window.IntersectionObserver) {
+          new IntersectionObserver(function (entryList) {
+            isOnScreen = entryList[entryList.length - 1].isIntersecting
+          }).observe(root)
+        }
+        renderMinutes()
+      })()
+    </script>
+  </body>
+</html>

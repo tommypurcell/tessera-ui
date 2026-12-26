@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "name": "application-impact-controls",
+  "title": "Impact Controls",
+  "description": "A cartoon-physics control set: a button that squashes on press and stretches with a ring of splash lines on release, a switch whose knob stretches and leaves a smear trail, and a slider that kicks up dust as the thumb moves.",
+  "category": "application/buttons",
+  "section": "actions",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "button",
+    "switch",
+    "slider",
+    "squash",
+    "stretch",
+    "cartoon",
+    "physics",
+    "playful",
+    "animation"
+  ],
+  "useWhen": [
+    "A playful product (games, kids, creative tools, onboarding demos) where controls should feel weighty and every press needs visible feedback.",
+    "You want a button, a switch and a slider that share one motion language: squash, stretch, trail, dust.",
+    "The controls are native inputs underneath, so forms and keyboard use keep working while the surface is animated."
+  ],
+  "avoidWhen": [
+    "A serious or dense admin surface where motion on every control is noise; use `application-buttons`, `application-toggles` and `application-range-inputs`.",
+    "You need a destructive action with a deliberate delay; use `application-hold-to-confirm-button`.",
+    "Only the switch is needed and you want a calm, fast state change; use `application-toggles`."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "Each row is a label column that can shrink beside a fixed-size control, so it fits at 292 px content width; the slider spans the full row and its fill and thumb are positioned with percentages, so they stay in step at any width.",
+  "accessibility": [
+    "Built on a real button, a checkbox with role=\"switch\" labelled by its heading, and an input type=\"range\" with a visible label and an output, so Space, Enter, arrows and screen readers work as native.",
+    "The splash lines, smear ghosts and dust puffs are decorative, aria-hidden, created for a moment and removed; none of them carries state.",
+    "Under prefers-reduced-motion the squash, stretch, splash, smear trail and dust are all skipped and the controls change state instantly. Focus rings are orange with an offset."
+  ],
+  "compatibleWith": [
+    "application-buttons",
+    "application-toggles",
+    "application-range-inputs"
+  ],
+  "variants": [
+    {
+      "id": "impact-controls-1",
+      "title": "Squash, smear and dust set",
+      "description": "Three rows in a white card: an orange Slam button, a haptic-taps switch and a Power slider at 60.",
+      "source": {
+        "html": "../../../../public/examples/application/impact-controls/1.html",
+        "tsx": "tsx/ImpactControlsVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "rest",
+        "pressed",
+        "released",
+        "checked",
+        "dragging",
+        "focus-visible"
+      ],
+      "accessibility": [
+        "Switch state is shown by knob position as well as track color, and the slider shows its numeric value."
+      ]
+    },
+    {
+      "id": "impact-controls-1-dark",
+      "title": "Squash, smear and dust set (Dark)",
+      "description": "The same set on a gray-900 card with orange-400 accents, gray-700 tracks and a light thumb.",
+      "source": {
+        "html": "../../../../public/examples/application/impact-controls/1-dark.html",
+        "tsx": "tsx/ImpactControlsVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "rest",
+        "pressed",
+        "released",
+        "checked",
+        "dragging",
+        "focus-visible"
+      ],
+      "accessibility": [
+        "Orange-400 accents, track greys and the thumb ring are re-balanced to keep contrast on gray-900."
+      ]
+    }
+  ]
+}

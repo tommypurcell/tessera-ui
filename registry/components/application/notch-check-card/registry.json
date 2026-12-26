@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "name": "application-notch-check-card",
+  "title": "Notch Check Card",
+  "description": "Radio-group plan cards whose corner is bitten out around the check mark: picking a card opens a round notch with a spring and the check pops into it, using a CSS mask so it works in every browser.",
+  "category": "application/forms",
+  "section": "form-inputs",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "radio",
+    "card",
+    "select",
+    "plan",
+    "pricing",
+    "notch",
+    "mask",
+    "spring",
+    "form"
+  ],
+  "useWhen": [
+    "Picking one plan, tier or mode where each option needs a name, a price and a line of detail, and the selection should feel physical.",
+    "A pricing or onboarding step where the choice is a single radio group and keyboard arrows must keep working with no script.",
+    "You want a distinctive selected state beyond a border color change, but still pure CSS on native inputs."
+  ],
+  "avoidWhen": [
+    "Options are short single words with no description; use `application-radio-groups` or `application-toggle-group`.",
+    "You want a calm, flat selectable card with a plain checkmark badge; use `application-toggle-card-group`.",
+    "More than one option can be selected; use `application-checkboxes`, because the notch reads as exclusive choice."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "Cards stack in one column below 640 px and sit in a three-column row from sm up; the notch and badge stay pinned to each card corner at every width and content keeps a 40 px right gutter so text never runs under the check.",
+  "accessibility": [
+    "Built on native radio inputs inside a fieldset with a legend, so arrow keys, Tab, Space and screen-reader group announcements come from the browser.",
+    "Focus is shown as a violet ring around the whole card via has(:focus-visible); the notch and badge are decorative and aria-hidden since checked state is exposed by the input.",
+    "Under prefers-reduced-motion the notch and check change instantly instead of springing."
+  ],
+  "compatibleWith": [
+    "application-toggle-card-group",
+    "application-radio-groups",
+    "application-billing-toggle"
+  ],
+  "variants": [
+    {
+      "id": "notch-check-card-1",
+      "title": "Plan cards with a notch",
+      "description": "Three plan cards on a white page; Team is selected, its top-right corner bitten open around a violet check badge.",
+      "source": {
+        "html": "../../../../public/examples/application/notch-check-card/1.html",
+        "tsx": "tsx/NotchCheckCardVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "unchecked",
+        "checked",
+        "hover",
+        "focus-visible"
+      ],
+      "accessibility": [
+        "Selection never relies on color alone: the notch shape and the check mark change with it."
+      ]
+    },
+    {
+      "id": "notch-check-card-1-dark",
+      "title": "Plan cards with a notch (Dark)",
+      "description": "The same cards on a gray-950 page with gray-900 surfaces and violet-400 selection, tuned for contrast rather than inverted.",
+      "source": {
+        "html": "../../../../public/examples/application/notch-check-card/1-dark.html",
+        "tsx": "tsx/NotchCheckCardVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "unchecked",
+        "checked",
+        "hover",
+        "focus-visible"
+      ],
+      "accessibility": [
+        "Violet-400 outline and text colors are re-balanced to keep WCAG AA contrast on gray-900."
+      ]
+    }
+  ]
+}

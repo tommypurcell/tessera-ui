@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "name": "application-origin-morph-panel",
+  "title": "Origin Morph Panel",
+  "description": "A notifications panel that grows out of its bell button instead of fading in: the card is clipped to the button shape and morphs open from that exact spot, anchors to the trigger side, and folds back into it on close.",
+  "category": "application/overlays",
+  "section": "overlays",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "panel",
+    "popover",
+    "notifications",
+    "morph",
+    "origin-aware",
+    "inbox",
+    "animation",
+    "clip-path"
+  ],
+  "useWhen": [
+    "A header icon (bell, avatar, inbox) opens a small panel and you want it to feel like the same object growing, so users see where it came from.",
+    "A non-modal notifications or activity list that sits beside the page content and closes on Escape or an outside click.",
+    "You want a single reusable open animation that works from a trigger on either side of the stage."
+  ],
+  "avoidWhen": [
+    "The overlay is a full notification history with filters and tabs; use `application-notification-center`.",
+    "The content blocks the page and needs a focus trap, such as a form or confirmation; use `application-alert-dialog` or `application-modals`.",
+    "A tiny label on hover or focus is enough; use `application-tooltip` instead of a morphing panel."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The panel is 22 rem wide and shrinks to the stage width minus 1 rem on a 340 px screen; it re-anchors to the trigger on resize and its list rows wrap text instead of overflowing.",
+  "accessibility": [
+    "The trigger is a button with aria-expanded, aria-controls and a label that includes the unread count; the panel is a labelled dialog that does not trap focus, and the next Tab from the bell lands inside it.",
+    "Escape closes the panel and returns focus to the trigger; pressing outside also closes it.",
+    "Unread state is a dot plus hidden \"(unread)\" text, never color alone. Under prefers-reduced-motion the morph becomes a 140 ms fade."
+  ],
+  "compatibleWith": [
+    "application-notification-center",
+    "application-popover",
+    "application-notification-matrix"
+  ],
+  "integration": {
+    "note": "The morph needs only a trigger button and a positioned stage. On open, the panel is placed at the trigger and its clip-path animates from the trigger rectangle (round, half its height) to the full card. Change the trigger icon or content freely; keep the trigger above the panel in z-order so it stays clickable as the close button."
+  },
+  "variants": [
+    {
+      "id": "origin-morph-panel-1",
+      "title": "Bell panel morph",
+      "description": "A gray stage with a bell trigger at the top right and the notifications panel already open, four rows with two unread.",
+      "source": {
+        "html": "../../../../public/examples/application/origin-morph-panel/1.html",
+        "tsx": "tsx/OriginMorphPanelVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "open",
+        "closed",
+        "opening",
+        "closing",
+        "focus-visible"
+      ],
+      "accessibility": [
+        "Focus rings are indigo with a white offset; the panel keeps its place in the tab order right after the bell."
+      ]
+    },
+    {
+      "id": "origin-morph-panel-1-dark",
+      "title": "Bell panel morph (Dark)",
+      "description": "The same panel on a gray-950 stage with a gray-900 card, gray-700 hairline and an indigo-400 unread dot.",
+      "source": {
+        "html": "../../../../public/examples/application/origin-morph-panel/1-dark.html",
+        "tsx": "tsx/OriginMorphPanelVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "open",
+        "closed",
+        "opening",
+        "closing",
+        "focus-visible"
+      ],
+      "accessibility": [
+        "Row text, hairlines and the unread dot are re-tuned for contrast on gray-900 instead of inverted."
+      ]
+    }
+  ]
+}
