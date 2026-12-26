@@ -3,6 +3,10 @@ import fs from 'node:fs'
 import path from 'node:path'
 
 import { PRO_REPOSITORY_URL, proSourceLocked } from '../src/lib/pricing.js'
+
+// WITHHOLD_PRO_SOURCE=1 withholds Pro source even while Pro is in preview: the npm package
+// is built this way (prepack), because what ships to npm stays public for good.
+const isProSourceWithheld = proSourceLocked || process.env.WITHHOLD_PRO_SOURCE === '1'
 import { componentRegistrySchema } from '../src/lib/registry-schema.js'
 import { buildAgentContext, readSections } from './agent-context.mjs'
 
@@ -339,7 +343,7 @@ function toManifest(registryEntry, registryDirectory) {
   const isTsxMissing = registryEntry.variants.some(
     (variant) => !fs.existsSync(path.resolve(registryDirectory, variant.source.tsx)),
   )
-  const isSourceWithheld = registryEntry.tier === 'pro' && (proSourceLocked || isTsxMissing)
+  const isSourceWithheld = registryEntry.tier === 'pro' && (isProSourceWithheld || isTsxMissing)
   const repositoryPath = path.relative(registryRoot, registryDirectory).split(path.sep).join('/')
   const variantFiles = registryEntry.variants.map((variant) => {
     const hasTsx = fs.existsSync(path.resolve(registryDirectory, variant.source.tsx))

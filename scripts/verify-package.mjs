@@ -31,6 +31,11 @@ for (const summary of index.components) {
     throw new Error(`Missing manifest: ${summary.id}`)
   }
   const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'))
+  // Whatever ships to npm is public for good: no Pro source, ever (prepack builds it withheld).
+  const proFilesDirectory = path.join(registryRoot, 'files', summary.id)
+  if (manifest.access?.tier === 'pro' && (manifest.files.length > 0 || fs.existsSync(proFilesDirectory))) {
+    throw new Error(`Pro source in the package: ${summary.id}. Pack with \`npm pack\` (prepack withholds it).`)
+  }
   for (const sourceFile of manifest.files) {
     const sourcePath = path.resolve(registryRoot, sourceFile.path)
     if (!sourcePath.startsWith(`${registryRoot}${path.sep}`) || !fs.existsSync(sourcePath)) {
@@ -41,6 +46,16 @@ for (const summary of index.components) {
       throw new Error(`Checksum mismatch: ${sourceFile.path}`)
     }
     fileCount += 1
+  }
+}
+
+const iosIndexPath = path.join(registryRoot, 'ios.json')
+if (fs.existsSync(iosIndexPath)) {
+  for (const { slug, tier } of JSON.parse(fs.readFileSync(iosIndexPath, 'utf8')).pieces) {
+    const swiftDirectory = path.join(registryRoot, 'ios', slug)
+    if (tier === 'pro' && fs.existsSync(swiftDirectory) && fs.readdirSync(swiftDirectory).length > 0) {
+      throw new Error(`Pro Swift in the package: ios/${slug}. Pack with \`npm pack\` (prepack withholds it).`)
+    }
   }
 }
 
