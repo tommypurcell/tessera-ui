@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "name": "application-magnet-bento",
+  "title": "Magnet Bento",
+  "description": "A bento grid of stat tiles with a single magnetic highlight that glides and resizes to whichever tile you hover or focus, while the tile text leans toward the pointer. The web twin of the SwiftUI Magnetic bento.",
+  "category": "application/forms-and-layout",
+  "section": "layout",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "bento",
+    "grid",
+    "magnetic",
+    "hover",
+    "highlight",
+    "dashboard",
+    "tiles",
+    "animation"
+  ],
+  "useWhen": [
+    "A dashboard or landing overview made of mixed-size tiles where the hovered tile should be obvious and the highlight should travel, not blink.",
+    "Tiles are links or entry points (stats, features, roadmap) and keyboard users need the same moving highlight as pointer users.",
+    "You want an attention-guiding hover without heavy tilt or glare effects."
+  ],
+  "avoidWhen": [
+    "The tiles are selectable options in a form; use `application-toggle-card-group` so the choice stays a real input.",
+    "You need plain stat cards with no hover choreography; use `application-stats` or `application-stat-tile`.",
+    "The grid is long and uniform (a list of records); a table or `application-card` grid is cheaper than a moving overlay."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "Two columns below 640 px (the wide tiles span both) and four columns from sm up where the roadmap tile spans two rows; the highlight is re-measured on resize and when fonts load so it never drifts off its tile.",
+  "accessibility": [
+    "Tiles are real links in the tab order; keyboard focus moves the highlight exactly like hover, and each tile shows a visible focus ring with an offset.",
+    "The highlight is decorative and aria-hidden; active state is also carried by the tile text color and the arrow, not only the fill.",
+    "Under prefers-reduced-motion the highlight jumps without gliding, tiles do not lean and the preview tour does not run. The tour pauses while off screen and stops on first touch."
+  ],
+  "compatibleWith": [
+    "application-card",
+    "application-stats",
+    "application-toggle-card-group"
+  ],
+  "integration": {
+    "note": "Highlight position is measured with offsetLeft/offsetTop from the grid, so tiles can have any spans. Add ?autoplay=1 to the example (or autoplay in TSX) for a hands-free tour."
+  },
+  "variants": [
+    {
+      "id": "magnet-bento-1",
+      "title": "Magnetic stat bento",
+      "description": "Six tiles (revenue, users, uptime, roadmap, deploys, rating) on white with a violet highlight resting on the revenue tile.",
+      "source": {
+        "html": "../../../../public/examples/application/magnet-bento/1.html",
+        "tsx": "tsx/MagnetBentoVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "resting",
+        "hover",
+        "focus-visible"
+      ],
+      "accessibility": [
+        "The active tile changes text color and shows an arrow, so the highlight is never the only cue."
+      ]
+    },
+    {
+      "id": "magnet-bento-1-dark",
+      "title": "Magnetic stat bento (Dark)",
+      "description": "The same grid on gray-950 with a translucent violet-500 highlight and violet-300 active text.",
+      "source": {
+        "html": "../../../../public/examples/application/magnet-bento/1-dark.html",
+        "tsx": "tsx/MagnetBentoVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "resting",
+        "hover",
+        "focus-visible"
+      ],
+      "accessibility": [
+        "Hairlines, labels and the translucent highlight are tuned for AA contrast on near-black rather than inverted."
+      ]
+    }
+  ]
+}

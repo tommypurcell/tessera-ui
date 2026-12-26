@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "name": "application-edge-crawler",
+  "title": "Edge Crawler",
+  "description": "A small tile-bodied creature that walks along the real borders of cards and buttons toward the pointer or keyboard focus, hops from card to card, and curls up asleep on an empty or 404 state. Transform-only, pauses off screen, still pose under Reduce Motion.",
+  "category": "application/motion",
+  "section": "motion-and-effects",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "creature",
+    "mascot",
+    "cursor",
+    "follow",
+    "empty-state",
+    "404",
+    "playful",
+    "animation"
+  ],
+  "useWhen": [
+    "A product with a playful brand wants a small character that reacts to the pointer and to keyboard focus on a card grid or settings page.",
+    "A 404 or empty state should feel alive: the creature walks to the empty card and curls up instead of a static illustration.",
+    "You want a decorative delight layer that never blocks clicks (pointer-events are off) and costs nothing when scrolled away."
+  ],
+  "avoidWhen": [
+    "The page is a dense data table or a form people work in for hours; a moving character will distract. Use `application-empty-states` for a calm empty state.",
+    "You need a pointer-following cursor ornament without any layout awareness; use a plain cursor or the effects in `application-tilt-sheen-cards`.",
+    "The animation must carry information. It is decorative and hidden from assistive tech, so state belongs in text."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The stage keeps 32 px of padding (48 px from 640 px) so the creature has room outside the cards. At 340 px the stat cards sit two across and the crawler still walks their edges; positions are re-measured on resize.",
+  "accessibility": [
+    "The creature is aria-hidden and pointer-events-none, so it never takes focus or blocks a click; it also walks to whichever card holds keyboard focus.",
+    "Under Reduce Motion it never moves: it stands still on the first card, or sleeps curled on the 404 card, and the Cards / 404 toggle still works.",
+    "The Cards and 404 buttons are real buttons with aria-pressed and visible focus rings; the loop stops when the stage is off screen or the pointer is still."
+  ],
+  "compatibleWith": [
+    "application-empty-states",
+    "application-tilt-sheen-cards",
+    "application-card"
+  ],
+  "integration": {
+    "note": "Mark any element with data-crawl-edge and the creature will walk its border. The stage needs position: relative and padding for the creature to stand in. The TSX takes `speedPixelsPerSecond`. To change the sleep spot, edit pickTarget."
+  },
+  "variants": [
+    {
+      "id": "edge-crawler-1",
+      "title": "Crawler on a card grid with a 404 mode",
+      "description": "Three stat cards and a button on a stage; the creature follows the pointer or focus along their edges and the 404 toggle sends it to a dashed empty card where it curls up.",
+      "source": {
+        "html": "../../../../public/examples/application/edge-crawler/1.html",
+        "tsx": "tsx/EdgeCrawlerVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "idle",
+        "walking",
+        "hopping",
+        "curled",
+        "still-pose"
+      ],
+      "accessibility": [
+        "The first render shows the creature standing on the top edge of the first card; it only moves while the pointer or focus is on the stage."
+      ]
+    },
+    {
+      "id": "edge-crawler-1-dark",
+      "title": "Crawler on a card grid with a 404 mode (Dark)",
+      "description": "Edge Crawler tuned for dark surfaces: gray-950 stage, gray-900 cards and a lighter indigo creature with a dark eye.",
+      "source": {
+        "html": "../../../../public/examples/application/edge-crawler/1-dark.html",
+        "tsx": "tsx/EdgeCrawlerVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "idle",
+        "walking",
+        "hopping",
+        "curled",
+        "still-pose"
+      ],
+      "accessibility": [
+        "Card text, borders and the creature are re-tuned for contrast on the dark stage rather than inverted."
+      ]
+    }
+  ]
+}

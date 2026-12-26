@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "name": "application-swipe-dial-duration",
+  "title": "Swipe Dial Duration",
+  "description": "A timer you set with one gesture: press the round dial, drag up or down to scrub minutes along a ruler with a detent and buzz every five, watch the big readout follow, and let go to start the countdown.",
+  "category": "application/forms",
+  "section": "form-inputs",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "timer",
+    "duration",
+    "dial",
+    "drag",
+    "slider",
+    "detent",
+    "haptic",
+    "gesture"
+  ],
+  "useWhen": [
+    "Setting a single duration in minutes (focus timer, cooking timer, snooze, auto-lock) where a quick one-handed drag beats typing.",
+    "You want release-to-start: the gesture that picks the value also commits it, with a live readout and a cancel.",
+    "A mobile-first control where the value range is roughly 1 to 120 and round numbers (5, 10, 25) matter, which the detents emphasise."
+  ],
+  "avoidWhen": [
+    "Users must type or paste an exact value with hours and seconds; use `application-duration-input`.",
+    "The value is a plain number on a bounded scale with no commit step; use `application-range-inputs`.",
+    "You need a calendar time or date rather than a length of time; use `application-calendar` or a time picker."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The readout and the dial sit in one row from 292 px up; the readout is a flexible column that never wraps its digits, and the dial is a fixed 112 px by 176 px so touch travel stays the same on every screen.",
+  "accessibility": [
+    "The dial is a real button with role=\"slider\", aria-valuemin/max/now and a spoken aria-valuetext; Arrow keys change one minute, PageUp/PageDown five, Home/End jump to the limits, Enter or Space starts.",
+    "Start, finish and cancel are announced through a polite status region, so the ticking digits themselves are aria-hidden and never spam a screen reader.",
+    "Under prefers-reduced-motion the readout stops pulsing on detents; dragging still moves the ruler because that is direct input. The countdown render pauses while the card is off screen."
+  ],
+  "compatibleWith": [
+    "application-duration-input",
+    "application-range-inputs",
+    "application-countdown-ring-timer"
+  ],
+  "variants": [
+    {
+      "id": "swipe-dial-duration-1",
+      "title": "Swipe dial timer",
+      "description": "A white card with a 25:00 readout and a black round dial beside an orange-marked ruler, ready to drag.",
+      "source": {
+        "html": "../../../../public/examples/application/swipe-dial-duration/1.html",
+        "tsx": "tsx/SwipeDialDurationVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "idle",
+        "dragging",
+        "running",
+        "done",
+        "focus-visible"
+      ],
+      "accessibility": [
+        "Focus shows an orange ring with an offset around the dial; the release-to-start behaviour is also available from the keyboard with Enter."
+      ]
+    },
+    {
+      "id": "swipe-dial-duration-1-dark",
+      "title": "Swipe dial timer (Dark)",
+      "description": "A gray-900 card with a light dial, gray-600 ruler ticks and an orange-400 marker, tuned for dark surfaces.",
+      "source": {
+        "html": "../../../../public/examples/application/swipe-dial-duration/1-dark.html",
+        "tsx": "tsx/SwipeDialDurationVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "idle",
+        "dragging",
+        "running",
+        "done",
+        "focus-visible"
+      ],
+      "accessibility": [
+        "Ruler ticks, hint text and the orange-400 marker are re-balanced to keep contrast on gray-900."
+      ]
+    }
+  ]
+}

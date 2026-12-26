@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "name": "application-shader-spinners",
+  "title": "Shader Spinners",
+  "description": "Six tiny loaders drawn by fragment shaders on 72 px WebGL canvases (mosaic tiles, ink blobs, orbit, ripple, bloom, helix), each with a CSS fallback when WebGL is unavailable, throttled to 30 fps, paused off screen, with a Pause button.",
+  "category": "application/loaders",
+  "section": "feedback",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "loader",
+    "spinner",
+    "shader",
+    "webgl",
+    "loading",
+    "progress",
+    "animation",
+    "gpu"
+  ],
+  "useWhen": [
+    "A product page needs a distinctive branded loader for a splash, an empty-then-loading state or a long generation step.",
+    "You want a few loader styles to choose from and a guaranteed CSS fallback when WebGL is blocked.",
+    "The loader appears before heavy assets load, so it must be a single small canvas rather than a library."
+  ],
+  "avoidWhen": [
+    "A standard inline spinner or progress bar in a button or table will do; use `application-loaders` or `application-progress-bars`.",
+    "You need determinate progress with a percentage; use `application-progress-bars` so the value is exposed to assistive tech.",
+    "Dozens of loaders will show at once. Each tile holds its own WebGL context; use the CSS fallbacks or a skeleton instead."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "Two tiles per row below 640 px and three from 640 px. Canvases stay 72 px so GPU cost does not grow with the viewport.",
+  "accessibility": [
+    "Each loader is role=\"img\" with a name; the canvases are hidden from assistive tech. Pair a real loader with a live status message (\"Loading...\") where it matters.",
+    "A Pause / Play button with aria-pressed lets people stop the motion; the page starts paused with a still frame under Reduce Motion.",
+    "Drawing stops when the card is off screen or the tab is hidden, and each tile switches to its CSS fallback if the WebGL context is unavailable or lost."
+  ],
+  "compatibleWith": [
+    "application-loaders",
+    "application-progress-bars",
+    "building-blocks-skeletons"
+  ],
+  "integration": {
+    "note": "Each loader is one fragment-shader function, shade(uv), returning a color and alpha. Copy a single tile for one loader. Colors come from data-color-a and data-color-b on the root. The TSX takes `frameIntervalMs` (33 is about 30 fps)."
+  },
+  "variants": [
+    {
+      "id": "shader-spinners-1",
+      "title": "Six shader loaders with fallbacks",
+      "description": "A grid of mosaic, ink, orbit, ripple, bloom and helix loaders, each on its own 72 px canvas with a Pause control; unsupported browsers see the matching CSS loader.",
+      "source": {
+        "html": "../../../../public/examples/application/shader-spinners/1.html",
+        "tsx": "tsx/ShaderSpinnersVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "running",
+        "paused",
+        "webgl-fallback",
+        "still-frame"
+      ],
+      "accessibility": [
+        "Under Reduce Motion the loaders show one still frame and the button reads Play; pressing it starts them."
+      ]
+    },
+    {
+      "id": "shader-spinners-1-dark",
+      "title": "Six shader loaders with fallbacks (Dark)",
+      "description": "Shader Spinners tuned for dark surfaces: blue-400 and violet-400 shader colors on gray-900 tiles.",
+      "source": {
+        "html": "../../../../public/examples/application/shader-spinners/1-dark.html",
+        "tsx": "tsx/ShaderSpinnersVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "running",
+        "paused",
+        "webgl-fallback",
+        "still-frame"
+      ],
+      "accessibility": [
+        "Shader colors and labels are re-tuned for contrast on the dark tiles rather than inverted."
+      ]
+    }
+  ]
+}

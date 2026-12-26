@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en" class="dark bg-gray-950 font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-xl bg-gray-950 p-6">
+    <section id="impact-controls-1" class="rounded-2xl border border-gray-800 bg-gray-900" aria-label="Impact controls">
+      <div class="divide-y divide-gray-800">
+        <div class="flex items-center justify-between gap-4 p-4">
+          <div class="min-w-0">
+            <p class="text-sm font-medium text-gray-50">Slam</p>
+            <p class="mt-0.5 text-xs text-gray-400">Squashes on press, stretches and splashes on release.</p>
+          </div>
+          <span class="relative inline-block shrink-0">
+            <span class="js-burst pointer-events-none absolute inset-0 text-orange-400" aria-hidden="true"></span>
+            <button type="button" class="js-slam relative z-10 inline-flex h-11 items-center rounded-full border px-6 text-sm font-semibold shadow-sm outline-none transition-colors active:scale-x-110 active:scale-y-[0.84] motion-reduce:active:scale-100 focus-visible:ring-2 focus-visible:ring-offset-2 border-transparent bg-orange-400 text-gray-950 hover:bg-orange-300 focus-visible:ring-orange-400 focus-visible:ring-offset-gray-900">Slam it</button>
+          </span>
+        </div>
+        <div class="flex items-center justify-between gap-4 p-4">
+          <div class="min-w-0">
+            <p id="impact-controls-1-switch-label" class="text-sm font-medium text-gray-50">Haptic taps</p>
+            <p class="mt-0.5 text-xs text-gray-400">The knob stretches and leaves a smear trail.</p>
+          </div>
+          <label class="group relative inline-flex shrink-0 cursor-pointer items-center">
+            <input type="checkbox" role="switch" class="js-switch peer sr-only" aria-labelledby="impact-controls-1-switch-label" />
+            <span class="relative block h-8 w-14 rounded-full transition-colors duration-200 peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 motion-reduce:transition-none bg-gray-700 peer-checked:bg-orange-400 peer-focus-visible:ring-orange-400 peer-focus-visible:ring-offset-gray-900">
+              <span class="absolute top-1 left-1 size-6 scale-90 rounded-full bg-gray-100/50 transition-transform duration-[460ms] ease-out group-has-[:checked]:translate-x-6 motion-reduce:hidden" aria-hidden="true"></span>
+              <span class="absolute top-1 left-1 size-6 scale-90 rounded-full bg-gray-100/50 transition-transform duration-[340ms] ease-out group-has-[:checked]:translate-x-6 motion-reduce:hidden" aria-hidden="true"></span>
+              <span class="absolute top-1 left-1 size-6 scale-90 rounded-full bg-gray-100/50 transition-transform duration-[250ms] ease-out group-has-[:checked]:translate-x-6 motion-reduce:hidden" aria-hidden="true"></span>
+              <span class="js-knob absolute top-1 left-1 z-10 size-6 rounded-full bg-white shadow transition-transform duration-200 group-has-[:checked]:translate-x-6 motion-reduce:transition-none" aria-hidden="true"></span>
+            </span>
+          </label>
+        </div>
+        <div class="p-4">
+          <div class="flex items-center justify-between gap-4">
+            <label for="impact-controls-1-power" class="text-sm font-medium text-gray-50">Power</label>
+            <output for="impact-controls-1-power" class="js-output text-sm tabular-nums text-gray-400">60</output>
+          </div>
+          <div class="js-slider group relative mt-2 h-10 text-gray-500" style="--fill-fraction: 0.6">
+            <span class="absolute inset-x-0 top-1/2 h-2 -translate-y-1/2 rounded-full bg-gray-700" aria-hidden="true"></span>
+            <span class="absolute top-1/2 left-0 h-2 -translate-y-1/2 rounded-full bg-orange-400" style="width: calc(var(--fill-fraction) * (100% - 24px) + 12px)" aria-hidden="true"></span>
+            <span class="js-dust pointer-events-none absolute inset-0" aria-hidden="true"></span>
+            <span class="absolute top-1/2 size-6 -translate-y-1/2 rounded-full shadow transition-transform duration-150 ease-[cubic-bezier(.34,1.56,.64,1)] group-active:scale-x-125 group-active:scale-y-75 motion-reduce:transition-none motion-reduce:group-active:scale-100 border border-gray-500 bg-gray-50 group-has-[:focus-visible]:ring-offset-2 group-has-[:focus-visible]:ring-orange-400 group-has-[:focus-visible]:ring-offset-gray-900 group-has-[:focus-visible]:ring-2" style="left: calc(var(--fill-fraction) * (100% - 24px))" aria-hidden="true"></span>
+            <input id="impact-controls-1-power" type="range" min="0" max="100" value="60" class="js-range absolute inset-0 h-full w-full cursor-pointer opacity-0" />
+          </div>
+        </div>
+      </div>
+    </section>
+    <script>
+      ;(function () {
+        var root = document.getElementById('impact-controls-1')
+        var slamButton = root.querySelector('.js-slam')
+        var burstElement = root.querySelector('.js-burst')
+        var switchInput = root.querySelector('.js-switch')
+        var knobElement = root.querySelector('.js-knob')
+        var sliderElement = root.querySelector('.js-slider')
+        var rangeInput = root.querySelector('.js-range')
+        var dustElement = root.querySelector('.js-dust')
+        var outputDisplay = root.querySelector('.js-output')
+        var SPLASH_LINE_COUNT = 12
+        var DUST_MINIMUM_GAP_MS = 55
+        var lastDustTimestamp = 0
+        var lastRangeValue = Number(rangeInput.value)
+
+        function isReducedMotion() {
+          return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        }
+        // Cartoon release: stretch tall, settle, and throw short lines off the button edge.
+        function playSlam() {
+          if (isReducedMotion()) return
+          slamButton.animate(
+            [
+              { transform: 'scale(1.08, 0.86)' },
+              { transform: 'scale(0.9, 1.16)', offset: 0.32 },
+              { transform: 'scale(1.05, 0.96)', offset: 0.6 },
+              { transform: 'scale(1, 1)' },
+            ],
+            { duration: 440, easing: 'ease-out' }
+          )
+          var radiusX = burstElement.offsetWidth / 2 + 5
+          var radiusY = burstElement.offsetHeight / 2 + 5
+          for (var lineIndex = 0; lineIndex < SPLASH_LINE_COUNT; lineIndex++) {
+            var angleRadians = (lineIndex / SPLASH_LINE_COUNT) * Math.PI * 2
+            var angleDegrees = (angleRadians * 180) / Math.PI - 90
+            var startX = Math.cos(angleRadians) * radiusX
+            var startY = Math.sin(angleRadians) * radiusY
+            var lineElement = document.createElement('span')
+            lineElement.style.cssText = 'position:absolute;left:50%;top:50%;width:3px;height:11px;margin:-5px 0 0 -1.5px;border-radius:2px;background:currentColor'
+            burstElement.appendChild(lineElement)
+            var basePose = 'translate(' + startX.toFixed(1) + 'px,' + startY.toFixed(1) + 'px) rotate(' + angleDegrees.toFixed(1) + 'deg)'
+            var travelAnimation = lineElement.animate(
+              [
+                { transform: basePose + ' translateY(0) scaleY(0.3)', opacity: 1 },
+                { transform: basePose + ' translateY(8px) scaleY(1)', opacity: 1, offset: 0.35 },
+                { transform: basePose + ' translateY(20px) scaleY(0.2)', opacity: 0 },
+              ],
+              { duration: 460, easing: 'cubic-bezier(.2,.8,.2,1)' }
+            )
+            travelAnimation.onfinish = (function (finishedLine) {
+              return function () { finishedLine.remove() }
+            })(lineElement)
+          }
+        }
+        slamButton.addEventListener('click', playSlam)
+
+        // Switch: the knob stretches as it travels; the trailing ghosts are plain CSS transitions.
+        switchInput.addEventListener('change', function () {
+          if (isReducedMotion()) return
+          knobElement.animate(
+            [
+              { transform: 'scale(1, 1)' },
+              { transform: 'scale(1.55, 0.78)', offset: 0.35 },
+              { transform: 'scale(0.92, 1.08)', offset: 0.7 },
+              { transform: 'scale(1, 1)' },
+            ],
+            { duration: 380, easing: 'ease-out' }
+          )
+        })
+
+        // Slider: every step the thumb takes kicks up a few dust puffs behind it.
+        function spawnDust(thumbX, directionSign) {
+          var puffCount = 3
+          for (var puffIndex = 0; puffIndex < puffCount; puffIndex++) {
+            var puffSize = 5 + Math.random() * 5
+            var puffElement = document.createElement('span')
+            puffElement.style.cssText = 'position:absolute;border-radius:9999px;background:currentColor;opacity:0;left:' + (thumbX - puffSize / 2) + 'px;top:calc(50% + 6px);width:' + puffSize + 'px;height:' + puffSize + 'px'
+            dustElement.appendChild(puffElement)
+            var driftX = -directionSign * (8 + Math.random() * 16)
+            var driftY = -(6 + Math.random() * 16)
+            var puffAnimation = puffElement.animate(
+              [
+                { transform: 'translate(0,0) scale(0.6)', opacity: 0.8 },
+                { transform: 'translate(' + driftX.toFixed(1) + 'px,' + driftY.toFixed(1) + 'px) scale(1.5)', opacity: 0 },
+              ],
+              { duration: 520 + Math.random() * 160, easing: 'ease-out' }
+            )
+            puffAnimation.onfinish = (function (finishedPuff) {
+              return function () { finishedPuff.remove() }
+            })(puffElement)
+          }
+        }
+        rangeInput.addEventListener('input', function () {
+          var currentValue = Number(rangeInput.value)
+          var maximumValue = Number(rangeInput.max)
+          var fillFraction = currentValue / maximumValue
+          sliderElement.style.setProperty('--fill-fraction', String(fillFraction))
+          outputDisplay.textContent = String(currentValue)
+          var now = Date.now()
+          if (!isReducedMotion() && now - lastDustTimestamp > DUST_MINIMUM_GAP_MS) {
+            lastDustTimestamp = now
+            var thumbX = 12 + fillFraction * (sliderElement.clientWidth - 24)
+            spawnDust(thumbX, currentValue >= lastRangeValue ? 1 : -1)
+          }
+          lastRangeValue = currentValue
+        })
+      })()
+    </script>
+  </body>
+</html>

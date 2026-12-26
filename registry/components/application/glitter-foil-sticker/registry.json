@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "name": "application-glitter-foil-sticker",
+  "title": "Glitter Foil Sticker",
+  "description": "A die-cut holographic sticker with a white border, a foil sheen that slides with the pointer and sparse four-point glitter flakes that glint only when their angle catches the light, plus a drag-or-arrow-key peel corner that folds back to a paper backing.",
+  "category": "application/motion",
+  "section": "motion-and-effects",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "sticker",
+    "glitter",
+    "foil",
+    "holographic",
+    "tilt",
+    "peel",
+    "hover",
+    "animation"
+  ],
+  "useWhen": [
+    "A launch, reward or achievement badge on a marketing page should feel like a physical collectible sticker.",
+    "One hero object needs a tactile pointer response: tilt, glint and a peelable corner.",
+    "You want sparkle that reads as flakes catching light, not a flat gradient sheen."
+  ],
+  "avoidWhen": [
+    "You need a smooth sheen across a row of cards with parallax and no flakes or peel; use `application-tilt-sheen-cards`.",
+    "The badge shows a status that changes (verified, new); use a static badge from the data-display section so the effect does not compete with meaning.",
+    "Many stickers must render at once. Each runs its own loop; a grid of them should use a single static foil image instead."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The sticker is a fixed 224 px square centered in the card and scales no larger, so it fits a 340 px viewport with room to tilt. Touch drags tilt the sticker and the peel corner uses a 56 px touch target.",
+  "accessibility": [
+    "The peel corner is a slider (role=\"slider\", 0 to 100) with a name, reachable by Tab, moved with the arrow keys, Home, End and Escape, and it releases on blur.",
+    "The sticker art is decorative; the word on it is real text. Glitter and foil are hidden from assistive tech and carry no information.",
+    "Idle shimmer and tilt pause when the sticker is off screen and are replaced by a still glint under Reduce Motion; pointer glints still respond because the user is driving them."
+  ],
+  "compatibleWith": [
+    "application-tilt-sheen-cards",
+    "application-achievement-toast",
+    "marketing-liquid-distortion-card"
+  ],
+  "integration": {
+    "note": "Swap the bolt SVG and the \"Ship it\" text for your own art. The flakes are generated markup (34 spans); remove some for a sparser look. The TSX takes `isIdleShimmerEnabled` to turn off the self-driven sweep."
+  },
+  "variants": [
+    {
+      "id": "glitter-foil-sticker-1",
+      "title": "Holographic sticker with peel corner",
+      "description": "A square die-cut sticker with a bolt and \"Ship it\" label: foil and glitter respond to the pointer, an idle shimmer sweeps while untouched, and the bottom-right corner peels back and eases flat on release.",
+      "source": {
+        "html": "../../../../public/examples/application/glitter-foil-sticker/1.html",
+        "tsx": "tsx/GlitterFoilStickerVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "idle-shimmer",
+        "pointer-tilt",
+        "peeled",
+        "flat"
+      ],
+      "accessibility": [
+        "Keyboard users move the peel slider with the arrow keys; blur or Escape lays the corner flat again."
+      ]
+    },
+    {
+      "id": "glitter-foil-sticker-1-dark",
+      "title": "Holographic sticker with peel corner (Dark)",
+      "description": "Glitter Foil Sticker tuned for dark surfaces: deeper indigo and rose base, screen-blended foil and a violet glow instead of a drop shadow.",
+      "source": {
+        "html": "../../../../public/examples/application/glitter-foil-sticker/1-dark.html",
+        "tsx": "tsx/GlitterFoilStickerVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "idle-shimmer",
+        "pointer-tilt",
+        "peeled",
+        "flat"
+      ],
+      "accessibility": [
+        "The sticker label keeps a dark text shadow for legibility and the peel handle focus ring is visible against the dark stage."
+      ]
+    }
+  ]
+}
