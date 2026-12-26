@@ -6,15 +6,11 @@ import './pro.css'
 
 import BrowseGrid from '../components/BrowseGrid'
 import PricingCards from '../pricing/PricingCards'
-import ComponentCard from '../ui/ComponentCard'
 import IosCard from '../ui/IosCard'
 import IosGrid from '../ui/IosGrid'
 import BuyLink from '../ui/pro/BuyLink'
-import ExplodeButton from '../ui/pro/ExplodeButton'
 import ProBuyBar from '../ui/pro/ProBuyBar'
-import ProShowpieces from '../ui/pro/ProShowpieces'
-import ShowpieceFrame from '../ui/pro/ShowpieceFrame'
-import { showpieceHref, showpieces } from '../ui/pro/showpieces'
+import ProStage from '../ui/pro/ProStage'
 import { orderForBrowsing, toCardData } from '../../src/lib/featured'
 import { collectionTitles, getCollection, getCollectionNames, getTierCounts } from '../../src/lib/content'
 import { getIosPieces, iosTypeLabels } from '../../src/lib/ios-registry'
@@ -22,13 +18,21 @@ import { formatPrice, pricing } from '../../src/lib/pricing'
 
 export const metadata = {
   title: 'Tessera UI Pro',
-  description: 'Every Pro component and SwiftUI piece in Tessera UI, running live, with source you keep.',
+  description: 'The screens your app needs, already finished: every Pro component and SwiftUI piece in Tessera UI, running live, with source you keep.',
 }
 
-// Shown first under the showpieces: the Pro components that rated highest in
-// the quality pass (2026-12-25), then the SwiftUI pieces that lead the
+// The product screens the stage opens on: the Pro components that rated
+// highest in the quality pass (2026-12-25), each with its name on the rail
+// and the line under the stage. Then the SwiftUI pieces that lead the
 // homepage. Edit these lists to change what a buyer sees before the catalog.
-const kitPicks = ['agent-timeline', 'pipeline-flow', 'usage-forecast', 'onboarding-tour', 'team-invite-roster', 'support-inbox']
+const stagePicks = [
+  { slug: 'agent-timeline', tab: 'Agent timeline', hook: 'A multi-agent run you can scrub: who was thinking, who called a tool, who waited.' },
+  { slug: 'pipeline-flow', tab: 'Pipeline flow', hook: 'Events streaming from sources to destinations, with a backpressure switch.' },
+  { slug: 'usage-forecast', tab: 'Usage forecast', hook: 'Usage against budget, with the projection to the end of the month. Drag the budget.' },
+  { slug: 'onboarding-tour', tab: 'Onboarding tour', hook: 'A step-by-step product tour whose spotlight moves from control to control.' },
+  { slug: 'team-invite-roster', tab: 'Team invites', hook: 'Invites with email checks, roles and a seat limit, over a searchable member list.' },
+  { slug: 'support-inbox', tab: 'Support inbox', hook: 'A support queue with filters and timers that turn red when a reply is overdue.' },
+]
 const iosPicks = ['now-playing-expand', 'share-fan', 'koi', 'parallax-carousel']
 
 // Pro pieces that rated 3 in the same pass: they go last in the catalog.
@@ -48,9 +52,8 @@ const catalogLast = [
 
 const pick = (items, slugs) => slugs.map((slug) => items.find((item) => item.slug === slug)).filter(Boolean)
 
-// The Pro sales page. Top to bottom: the offer with one showpiece running
-// under it, the rest of the showpieces, the best working components and
-// SwiftUI pieces, how installing works, the plans, then the whole catalog.
+// The Pro sales page. Top to bottom: the offer, the stage that runs the best
+// product screens and then every showpiece live in one frame, SwiftUI pieces, how installing works, the plans, then the whole catalog.
 // Counts come from the registry at build time, prices from src/lib/pricing.
 export default function ProPage() {
   const collections = getCollectionNames().map((category) => ({
@@ -71,8 +74,7 @@ export default function ProPage() {
   const tiers = getTierCounts()
   const counts = { ...tiers, ios: allPieces.length, iosPro: pieces.length, iosFree: allPieces.length - pieces.length }
 
-  const lead = showpieces.find((piece) => piece.lead)
-  const kit = pick(components, kitPicks)
+  const screens = stagePicks.flatMap(({ slug, ...copy }) => pick(components, [slug]).map((component) => ({ ...component, ...copy })))
   const phones = pick(pieces, iosPicks)
   const lifetime = formatPrice(pricing.lifetime.price)
   const yearly = formatPrice(pricing.yearly.price)
@@ -88,53 +90,17 @@ export default function ProPage() {
       <header className="pro-hero">
         <div className="pro-hero-copy">
           <p className="pro-hero-chip">Tessera UI Pro · launch price</p>
-          <h1>The pieces people stop and play with.</h1>
+          <h1>The screens your app needs, already finished.</h1>
           <p className="pro-hero-sub">
             {components.length} Pro components and {pieces.length} SwiftUI pieces. One command copies the source into your project, and it stays yours.
           </p>
           <div id="pro-hero-actions" className="pro-hero-actions">
             <BuyLink />
-            <a href="#showpieces" className="premium-cta-secondary">
-              Try them live
-            </a>
           </div>
           <p className="pro-hero-terms">One payment. Every future Pro piece included.</p>
         </div>
-        {lead && (
-          <figure className="pro-hero-stage">
-            <ShowpieceFrame piece={lead} crop />
-            <figcaption>
-              <span className="pro-hero-live" aria-hidden="true" />
-              Live, not a video.
-              <ExplodeButton stage=".pro-hero-stage">Explode it</ExplodeButton>
-              <Link href={showpieceHref(lead)}>{lead.name}</Link>
-            </figcaption>
-          </figure>
-        )}
+        <ProStage screens={screens} />
       </header>
-
-      <ProShowpieces />
-
-      <section className="mt-16 md:mt-24" aria-labelledby="pro-kit">
-        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-2xl">
-            <h2 id="pro-kit" className="text-2xl font-medium tracking-tight text-gray-950 md:text-3xl">
-              And the screens your product needs
-            </h2>
-            <p className="mt-2 text-base leading-7 text-gray-600">
-              Agent runs, billing, onboarding, team settings. Finished down to the empty states, so you drop them in and move on.
-            </p>
-          </div>
-          <a href="#catalog" className="premium-cta-secondary self-start md:self-auto">
-            See all {components.length}
-          </a>
-        </div>
-        <ul className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
-          {kit.map((component) => (
-            <ComponentCard key={component.slug} component={component} live tint="brand" />
-          ))}
-        </ul>
-      </section>
 
       {phones.length > 0 && (
         <section className="mt-16 md:mt-24" aria-labelledby="pro-phones">

@@ -9,9 +9,9 @@ const Arrow = () => (
   </svg>
 )
 
-export function Tile({ piece, span }) {
+function Tile({ piece }) {
   return (
-    <article className={`flex flex-col overflow-hidden rounded-[20px] border border-gray-200 bg-white ${span}`}>
+    <article className="flex flex-col overflow-hidden rounded-[20px] border border-gray-200 bg-white">
       <ShowpieceFrame piece={piece} />
       <div className="flex items-end justify-between gap-4 border-t border-gray-200 px-5 py-4">
         <div className="min-w-0">
@@ -30,50 +30,28 @@ export function Tile({ piece, span }) {
   )
 }
 
-// The Pro showpieces, running live. On /pro: a bento grid of every piece but
-// the lead (the page's hero shows that one). `teaser` (the homepage) shows two small ones and
-// links to the full set. Each tile mounts its example only while on screen.
-export default function ProShowpieces({ teaser = false }) {
-  if (teaser) {
-    const pieces = showpieces.filter((piece) => piece.teaser)
-    return (
-      <section className="mx-auto max-w-7xl px-4 pb-10 md:pb-14" aria-labelledby="showpieces-teaser">
-        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-2xl">
-            <p className="font-mono text-xs text-violet-600 dark:text-violet-400">New in Pro</p>
-            <h2 id="showpieces-teaser" className="mt-2 text-2xl font-medium tracking-tight text-gray-950 md:text-3xl">
-              Showpieces you can touch
-            </h2>
-            <p className="mt-2 text-base leading-7 text-gray-600">These two are running right here. Hold a button to confirm it, then walk the dock with your pointer or the arrow keys.</p>
-          </div>
-          <Link href="/pro#showpieces" className="premium-cta-secondary self-start md:self-auto">
-            See all {showpieces.length} live
-          </Link>
-        </div>
-        <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-2">
-          {pieces.map((piece) => (
-            <Tile key={piece.id} piece={piece} span="" />
-          ))}
-        </div>
-      </section>
-    )
-  }
-
-  // /pro shows the lead piece in its hero, so the grid starts after it.
-  const pieces = showpieces.filter((piece) => !piece.lead)
+// The homepage's taste of the Pro showpieces: two small ones running live,
+// with a link to the stage on /pro that plays all of them. Each tile mounts
+// its example only while on screen.
+export default function ProShowpieces() {
+  const pieces = showpieces.filter((piece) => piece.teaser)
   return (
-    <section id="showpieces" className="mt-16 scroll-mt-24 md:mt-24" aria-labelledby="showpieces-title">
-      <div className="max-w-2xl">
-        <h2 id="showpieces-title" className="text-2xl font-medium tracking-tight text-gray-950 md:text-3xl">
-          Go on, touch them
-        </h2>
-        <p className="mt-2 text-base leading-7 text-gray-600">
-          These are the real components, running on this page. Hold the buttons, tilt the cards, drag the sheet.
-        </p>
+    <section className="mx-auto max-w-7xl px-4 pb-10 md:pb-14" aria-labelledby="showpieces-teaser">
+      <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div className="max-w-2xl">
+          <p className="font-mono text-xs text-violet-600 dark:text-violet-400">New in Pro</p>
+          <h2 id="showpieces-teaser" className="mt-2 text-2xl font-medium tracking-tight text-gray-950 md:text-3xl">
+            Showpieces you can touch
+          </h2>
+          <p className="mt-2 text-base leading-7 text-gray-600">These two are running right here. Hold a button to confirm it, then walk the dock with your pointer or the arrow keys.</p>
+        </div>
+        <Link href="/pro#showpieces" className="premium-cta-secondary self-start md:self-auto">
+          See all {showpieces.length} live
+        </Link>
       </div>
-      <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-12">
+      <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-2">
         {pieces.map((piece) => (
-          <Tile key={piece.id} piece={piece} span={piece.span} />
+          <Tile key={piece.id} piece={piece} />
         ))}
       </div>
     </section>

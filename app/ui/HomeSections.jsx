@@ -39,7 +39,7 @@ export default function HomeSections({ tabs, iosTypeLabels, agentSection = null,
   return (
     <>
       <LibraryExplorer tabs={tabs} iosTypeLabels={iosTypeLabels} />
-      <ProShowpieces teaser />
+      <ProShowpieces />
       <PremiumBand pro={counts.pro} iosPro={counts.iosPro} />
 
       {agentSection}
