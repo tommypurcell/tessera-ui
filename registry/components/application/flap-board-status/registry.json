@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "name": "application-flap-board-status",
+  "title": "Flap Board Status",
+  "description": "A release board whose status cells flip letter by letter like a departures board: each character turns over a real hinge (top leaf falls, bottom leaf lands) through the alphabet to its new value, with a colored status dot, Pause control and an instant swap under Reduce Motion.",
+  "category": "application/motion",
+  "section": "motion-and-effects",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "split-flap",
+    "status",
+    "board",
+    "flip",
+    "departures",
+    "kinetic-type",
+    "deploy",
+    "animation"
+  ],
+  "useWhen": [
+    "A status or schedule changes often and you want each change to be noticed without a toast (deploys, departures, queue states).",
+    "A landing or ops page needs a tactile, mechanical piece of motion around short uppercase values."
+  ],
+  "avoidWhen": [
+    "Values are long sentences or change many times a second; the flip needs short words and a pause between changes.",
+    "You need a full status page with uptime history; use `application-status-page-board`."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The service column truncates and the six flap cells keep their size, so the board fits a 320 px screen; the header button stays on the first row.",
+  "accessibility": [
+    "Each status has a screen reader text that updates when the flip settles; the flap cells are hidden from assistive tech.",
+    "A Pause / Play button with aria-pressed stops the cycling, and the board starts paused under Reduce Motion with no flip animation.",
+    "The loop stops when the card is off screen or the tab is hidden."
+  ],
+  "compatibleWith": [
+    "application-status-page-board",
+    "application-provider-status-board",
+    "application-slot-text"
+  ],
+  "variants": [
+    {
+      "id": "flap-board-status-1",
+      "title": "Release board",
+      "description": "Four services whose statuses flip in turn on dark flap tiles with a status dot.",
+      "source": {
+        "html": "../../../../public/examples/application/flap-board-status/1.html",
+        "tsx": "tsx/FlapBoardStatusVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "cycling",
+        "flipping",
+        "paused",
+        "reduced-motion"
+      ],
+      "accessibility": [
+        "Each status has a screen reader text that updates when the flip settles; the flap cells are hidden from assistive tech."
+      ]
+    },
+    {
+      "id": "flap-board-status-1-dark",
+      "title": "Release board (Dark)",
+      "description": "Flap Board Status tuned for dark surfaces. Dark mode uses amber characters on near-black tiles with a faint edge, tuned for contrast rather than inverted.",
+      "source": {
+        "html": "../../../../public/examples/application/flap-board-status/1-dark.html",
+        "tsx": "tsx/FlapBoardStatusVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "cycling",
+        "flipping",
+        "paused",
+        "reduced-motion"
+      ],
+      "accessibility": [
+        "Dark mode uses amber characters on near-black tiles with a faint edge, tuned for contrast rather than inverted."
+      ]
+    }
+  ]
+}

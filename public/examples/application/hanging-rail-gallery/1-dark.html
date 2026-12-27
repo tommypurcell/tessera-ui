@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en" class="dark bg-gray-950 font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hanging Rail Gallery (dark)</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+    <style>
+      .rail-stage { touch-action: pan-y; }
+      .rail-item { position: absolute; top: 0; left: 0; transform-origin: 50% 0; will-change: transform; background: none; border: 0; padding: 0; cursor: pointer; }
+      .rail-item svg { display: block; width: 100%; height: auto; overflow: visible; }
+      .rail-item .rail-cloth { transition: filter 200ms ease; filter: drop-shadow(0 10px 12px rgb(0 0 0 / 0.16)); }
+      .rail-item[aria-pressed='true'] .rail-cloth { filter: drop-shadow(0 18px 18px rgb(0 0 0 / 0.26)); }
+      .rail-detail-enter { animation: rail-detail-in 360ms cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+      @keyframes rail-detail-in { from { opacity: 0; transform: translateY(6px); } }
+      @media (prefers-reduced-motion: reduce) {
+        .rail-detail-enter { animation: none; }
+      }
+    </style>
+  </head>
+  <body class="mx-auto max-w-4xl bg-gray-950 p-4 sm:p-6">
+    <section data-tessera-root class="w-full overflow-hidden rounded-2xl border border-stone-800 bg-[#1a1816]" data-rope-color="#a8a29e" aria-labelledby="rail-title">
+      <div class="flex items-end justify-between gap-3 px-5 pt-5">
+        <div class="min-w-0">
+          <p class="text-xs font-medium tracking-[0.18em] uppercase text-stone-400">Autumn edit</p>
+          <h2 id="rail-title" class="mt-1 text-xl font-medium tracking-tight text-stone-100">Pieces that hang right.</h2>
+        </div>
+        <p class="hidden text-xs sm:block text-stone-400">Brush the line to set it swinging.</p>
+      </div>
+      <div class="rail-stage relative mt-2 h-52 sm:h-72" data-rail-stage>
+        <svg class="pointer-events-none absolute inset-0 size-full" aria-hidden="true"><path data-rail-rope fill="none" stroke-width="1.5" stroke-linecap="round" /></svg>
+        <ul class="contents" role="list">
+          <li class="contents"><button type="button" class="rail-item rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-stone-100" data-rail-item="trench" data-name="Belted trench" data-price="$240" aria-pressed="false" aria-label="Belted trench, $240">
+            <svg viewBox="0 -3.5 60 136" aria-hidden="true"><path d="M26 -3 a4 4 0 1 1 4 4 v3 M30 4 L15 12.5 H45 Z" fill="none" stroke="#d6d3d1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /><path class="rail-cloth" d="M30 12 L18 16 L8 40 L14 44 L20 30 L18 118 L42 118 L40 30 L46 44 L52 40 L42 16 Z M20 62 H40" fill="#c8a27a" stroke="rgb(255 255 255 / 0.14)" stroke-width="0.8" stroke-linejoin="round" /></svg>
+          </button></li>
+          <li class="contents"><button type="button" class="rail-item rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-stone-100" data-rail-item="slip" data-name="Silk slip dress" data-price="$165" aria-pressed="true" aria-label="Silk slip dress, $165">
+            <svg viewBox="0 -3.5 60 136" aria-hidden="true"><path d="M26 -3 a4 4 0 1 1 4 4 v3 M30 4 L15 12.5 H45 Z" fill="none" stroke="#d6d3d1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /><path class="rail-cloth" d="M23 12 L22 24 L16 56 L12 120 L48 120 L44 56 L38 24 L37 12 L34 22 L26 22 Z" fill="#7f1d1d" stroke="rgb(255 255 255 / 0.14)" stroke-width="0.8" stroke-linejoin="round" /></svg>
+          </button></li>
+          <li class="contents"><button type="button" class="rail-item rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-stone-100" data-rail-item="shirt" data-name="Poplin shirt" data-price="$95" aria-pressed="false" aria-label="Poplin shirt, $95">
+            <svg viewBox="0 -3.5 60 136" aria-hidden="true"><path d="M26 -3 a4 4 0 1 1 4 4 v3 M30 4 L15 12.5 H45 Z" fill="none" stroke="#d6d3d1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /><path class="rail-cloth" d="M30 12 L18 15 L6 30 L12 36 L18 28 L18 84 L42 84 L42 28 L48 36 L54 30 L42 15 Z M30 14 V84" fill="#f5f0e6" stroke="rgb(255 255 255 / 0.14)" stroke-width="0.8" stroke-linejoin="round" /></svg>
+          </button></li>
+          <li class="contents"><button type="button" class="rail-item rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-stone-100" data-rail-item="coat" data-name="Wool overcoat" data-price="$310" aria-pressed="false" aria-label="Wool overcoat, $310">
+            <svg viewBox="0 -3.5 60 136" aria-hidden="true"><path d="M26 -3 a4 4 0 1 1 4 4 v3 M30 4 L15 12.5 H45 Z" fill="none" stroke="#d6d3d1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /><path class="rail-cloth" d="M30 12 L16 16 L6 46 L12 50 L18 34 L17 124 L43 124 L42 34 L48 50 L54 46 L44 16 Z M30 16 V124" fill="#1f2937" stroke="rgb(255 255 255 / 0.14)" stroke-width="0.8" stroke-linejoin="round" /></svg>
+          </button></li>
+          <li class="contents"><button type="button" class="rail-item rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-stone-100" data-rail-item="skirt" data-name="Pleated midi skirt" data-price="$120" aria-pressed="false" aria-label="Pleated midi skirt, $120">
+            <svg viewBox="0 -3.5 60 136" aria-hidden="true"><path d="M26 -3 a4 4 0 1 1 4 4 v3 M30 4 L15 12.5 H45 Z" fill="none" stroke="#d6d3d1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /><path class="rail-cloth" d="M19 14 H41 L50 100 H10 Z M24 14 L20 100 M30 14 V100 M36 14 L40 100" fill="#a8a29e" stroke="rgb(255 255 255 / 0.14)" stroke-width="0.8" stroke-linejoin="round" /></svg>
+          </button></li>
+          <li class="contents"><button type="button" class="rail-item rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-stone-100" data-rail-item="knit" data-name="Ribbed knit" data-price="$130" aria-pressed="false" aria-label="Ribbed knit, $130">
+            <svg viewBox="0 -3.5 60 136" aria-hidden="true"><path d="M26 -3 a4 4 0 1 1 4 4 v3 M30 4 L15 12.5 H45 Z" fill="none" stroke="#d6d3d1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /><path class="rail-cloth" d="M30 12 L17 16 L5 44 L11 48 L19 32 L19 82 L41 82 L41 32 L49 48 L55 44 L43 16 Z M19 76 H41" fill="#d6b98c" stroke="rgb(255 255 255 / 0.14)" stroke-width="0.8" stroke-linejoin="round" /></svg>
+          </button></li>
+          <li class="contents"><button type="button" class="rail-item rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-stone-100" data-rail-item="gown" data-name="Column gown" data-price="$280" aria-pressed="false" aria-label="Column gown, $280">
+            <svg viewBox="0 -3.5 60 136" aria-hidden="true"><path d="M26 -3 a4 4 0 1 1 4 4 v3 M30 4 L15 12.5 H45 Z" fill="none" stroke="#d6d3d1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /><path class="rail-cloth" d="M24 12 L22 30 L20 60 L14 128 L46 128 L40 60 L38 30 L36 12 L32 26 L28 26 Z" fill="#e7dccb" stroke="rgb(255 255 255 / 0.14)" stroke-width="0.8" stroke-linejoin="round" /></svg>
+          </button></li>
+        </ul>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-3 border-t px-5 py-4 border-stone-800" data-rail-detail aria-live="polite">
+        <div class="min-w-0">
+          <p class="text-sm font-medium text-stone-100" data-rail-name>Silk slip dress</p>
+          <p class="font-mono text-xs text-stone-400" data-rail-price>$165</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="flex gap-1" role="group" aria-label="Size">
+            <button type="button" data-rail-size aria-pressed="false" class="h-8 min-w-8 rounded-md border px-2 text-xs font-medium border-stone-700 text-stone-300 aria-pressed:border-stone-100 aria-pressed:bg-stone-100 aria-pressed:text-stone-950 focus-visible:ring-stone-100 focus-visible:ring-offset-[#1a1816] focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none">S</button>
+            <button type="button" data-rail-size aria-pressed="true" class="h-8 min-w-8 rounded-md border px-2 text-xs font-medium border-stone-700 text-stone-300 aria-pressed:border-stone-100 aria-pressed:bg-stone-100 aria-pressed:text-stone-950 focus-visible:ring-stone-100 focus-visible:ring-offset-[#1a1816] focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none">M</button>
+            <button type="button" data-rail-size aria-pressed="false" class="h-8 min-w-8 rounded-md border px-2 text-xs font-medium border-stone-700 text-stone-300 aria-pressed:border-stone-100 aria-pressed:bg-stone-100 aria-pressed:text-stone-950 focus-visible:ring-stone-100 focus-visible:ring-offset-[#1a1816] focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none">L</button>
+          </div>
+          <button type="button" data-rail-add class="h-8 rounded-md px-3 text-xs font-semibold bg-stone-100 text-stone-950 hover:bg-white focus-visible:ring-stone-100 focus-visible:ring-offset-[#1a1816] focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"><span data-rail-add-label>Add to bag</span></button>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      ;(function () {
+        'use strict'
+        function mount(root, options) {
+            const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const stageElement = root.querySelector('[data-rail-stage]');
+            const ropePath = root.querySelector('[data-rail-rope]');
+            const nameDisplay = root.querySelector('[data-rail-name]');
+            const priceDisplay = root.querySelector('[data-rail-price]');
+            const detailElement = root.querySelector('[data-rail-detail]');
+            const addButton = root.querySelector('[data-rail-add]');
+            const addLabel = root.querySelector('[data-rail-add-label]');
+            const sizeButtons = [...root.querySelectorAll('[data-rail-size]')];
+            ropePath.setAttribute('stroke', root.dataset.ropeColor || '#737374');
+            const items = [...root.querySelectorAll('[data-rail-item]')].map((buttonElement, itemIndex) => ({ buttonElement, angle: (itemIndex % 2 ? 1 : -1) * 0.05, velocity: 0, lift: 0, anchorX: 0, anchorY: 0, width: 60 }));
+            const pointer = { x: -9999, y: 0, velocityX: 0, lastX: -9999 };
+            let stageWidth = 0;
+            let ropeY = 26;
+            let sag = 0;
+            let ropeBounce = 0;
+            let ropeBounceVelocity = 0;
+            let frameId = 0;
+            let lastTime = 0;
+            let isVisible = true;
+            let addTimerId = 0;
+            function ropePointAt(progress) {
+                const totalSag = sag + ropeBounce;
+                return [progress * stageWidth, ropeY + 4 * totalSag * progress * (1 - progress)];
+            }
+            function layoutRail() {
+                stageWidth = stageElement.clientWidth;
+                sag = stageElement.clientHeight * options.sagRatio;
+                const itemWidth = Math.min(86, stageWidth / (items.length * 0.8));
+                items.forEach((item, itemIndex) => {
+                    const progress = (itemIndex + 0.75) / (items.length + 0.5);
+                    const [anchorX, anchorY] = ropePointAt(progress);
+                    item.anchorX = anchorX;
+                    item.anchorY = anchorY;
+                    item.width = itemWidth;
+                    item.buttonElement.style.width = itemWidth + 'px';
+                });
+            }
+            function paintRail() {
+                const midSag = sag + ropeBounce;
+                ropePath.setAttribute('d', 'M -4 ' + ropeY + ' Q ' + stageWidth / 2 + ' ' + (ropeY + 2 * midSag) + ' ' + (stageWidth + 4) + ' ' + ropeY);
+                items.forEach((item, itemIndex) => {
+                    const progress = (itemIndex + 0.75) / (items.length + 0.5);
+                    const [anchorX, anchorY] = ropePointAt(progress);
+                    const isPressed = item.buttonElement.getAttribute('aria-pressed') === 'true';
+                    item.lift += ((isPressed ? 1 : 0) - item.lift) * (isReducedMotion ? 1 : 0.15);
+                    const hookOffset = (item.width * 0.5) / 60;
+                    item.buttonElement.style.transform = 'translate(' + (anchorX - item.width / 2).toFixed(1) + 'px, ' + (anchorY - hookOffset - item.lift * 10).toFixed(1) + 'px) rotate(' + item.angle.toFixed(4) + 'rad) scale(' + (1 + item.lift * 0.06).toFixed(3) + ')';
+                });
+            }
+            function stepPhysics(now) {
+                const elapsed = Math.min(0.033, (now - (lastTime || now)) / 1000);
+                lastTime = now;
+                ropeBounceVelocity += (-ropeBounce * 120 - ropeBounceVelocity * 6) * elapsed;
+                ropeBounce += ropeBounceVelocity * elapsed;
+                items.forEach((item, itemIndex) => {
+                    const breezeTorque = Math.sin(now * 0.0009 + itemIndex * 1.7) * Math.sin(now * 0.00031 + itemIndex) * options.breeze;
+                    const distanceToPointer = Math.abs(pointer.x - item.anchorX);
+                    const pointerTorque = distanceToPointer < item.width * 1.2 && pointer.y > item.anchorY ? pointer.velocityX * 0.0009 * (1 - distanceToPointer / (item.width * 1.2)) : 0;
+                    item.velocity += (-item.angle * 26 - item.velocity * 1.6 + breezeTorque) * elapsed + pointerTorque;
+                    item.angle = Math.max(-0.9, Math.min(0.9, item.angle + item.velocity * elapsed));
+                });
+                pointer.velocityX *= 0.8;
+            }
+            function runFrame(now) {
+                frameId = requestAnimationFrame(runFrame);
+                stepPhysics(now);
+                paintRail();
+            }
+            function refreshLoop() {
+                cancelAnimationFrame(frameId);
+                lastTime = 0;
+                if (!isReducedMotion && isVisible && !document.hidden)
+                    frameId = requestAnimationFrame(runFrame);
+                else
+                    paintRail();
+            }
+            function handlePointerMove(pointerEvent) {
+                const stageBox = stageElement.getBoundingClientRect();
+                const pointerX = pointerEvent.clientX - stageBox.left;
+                if (pointer.lastX > -9000)
+                    pointer.velocityX = pointerX - pointer.lastX;
+                pointer.lastX = pointerX;
+                pointer.x = pointerX;
+                pointer.y = pointerEvent.clientY - stageBox.top;
+            }
+            function handlePointerLeave() {
+                pointer.x = -9999;
+                pointer.lastX = -9999;
+            }
+            function selectItem(selectedItem) {
+                items.forEach((item) => item.buttonElement.setAttribute('aria-pressed', String(item === selectedItem)));
+                nameDisplay.textContent = selectedItem.buttonElement.dataset.name || '';
+                priceDisplay.textContent = selectedItem.buttonElement.dataset.price || '';
+                addLabel.textContent = 'Add to bag';
+                if (!isReducedMotion) {
+                    selectedItem.velocity += (Math.random() < 0.5 ? -1 : 1) * 1.6;
+                    ropeBounceVelocity += 60;
+                    detailElement.classList.remove('rail-detail-enter');
+                    void detailElement.offsetWidth;
+                    detailElement.classList.add('rail-detail-enter');
+                }
+                else {
+                    paintRail();
+                }
+            }
+            function handleSizeClick(clickEvent) {
+                const sizeButton = clickEvent.currentTarget;
+                sizeButtons.forEach((otherButton) => otherButton.setAttribute('aria-pressed', String(otherButton === sizeButton)));
+            }
+            function handleAddClick() {
+                addLabel.textContent = 'Added';
+                window.clearTimeout(addTimerId);
+                addTimerId = window.setTimeout(() => { addLabel.textContent = 'Add to bag'; }, 1600);
+            }
+            const itemListeners = items.map((item) => {
+                const handleItemClick = () => selectItem(item);
+                item.buttonElement.addEventListener('click', handleItemClick);
+                return () => item.buttonElement.removeEventListener('click', handleItemClick);
+            });
+            function handleResize() {
+                layoutRail();
+                paintRail();
+            }
+            handleResize();
+            const resizeObserver = 'ResizeObserver' in window ? new ResizeObserver(handleResize) : null;
+            resizeObserver?.observe(stageElement);
+            const visibilityObserver = 'IntersectionObserver' in window
+                ? new IntersectionObserver((entryList) => {
+                    isVisible = entryList.some((entry) => entry.isIntersecting);
+                    refreshLoop();
+                })
+                : null;
+            visibilityObserver?.observe(root);
+            document.addEventListener('visibilitychange', refreshLoop);
+            stageElement.addEventListener('pointermove', handlePointerMove);
+            stageElement.addEventListener('pointerleave', handlePointerLeave);
+            sizeButtons.forEach((sizeButton) => sizeButton.addEventListener('click', handleSizeClick));
+            addButton.addEventListener('click', handleAddClick);
+            refreshLoop();
+            return () => {
+                cancelAnimationFrame(frameId);
+                window.clearTimeout(addTimerId);
+                resizeObserver?.disconnect();
+                visibilityObserver?.disconnect();
+                document.removeEventListener('visibilitychange', refreshLoop);
+                stageElement.removeEventListener('pointermove', handlePointerMove);
+                stageElement.removeEventListener('pointerleave', handlePointerLeave);
+                sizeButtons.forEach((sizeButton) => sizeButton.removeEventListener('click', handleSizeClick));
+                addButton.removeEventListener('click', handleAddClick);
+                itemListeners.forEach((removeListener) => removeListener());
+            };
+        }
+
+        mount(document.querySelector('[data-tessera-root]'), {sagRatio: 0.1,breeze: 0.6})
+      })()
+    </script>
+  </body>
+</html>

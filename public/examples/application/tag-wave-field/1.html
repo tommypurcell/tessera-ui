@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en" class="font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tag Wave Field</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+    <style>
+      .tag-wave-stage canvas { display: block; width: 100%; height: 100%; }
+      .tag-wave-crt { pointer-events: none; opacity: 0; transition: opacity 300ms ease; background: repeating-linear-gradient(to bottom, rgb(0 0 0 / 0.22) 0 1px, transparent 1px 3px), radial-gradient(ellipse at center, transparent 55%, rgb(0 0 0 / 0.55) 100%); mix-blend-mode: multiply; }
+      [data-crt='on'] .tag-wave-crt { opacity: 1; }
+      [data-crt='on'] .tag-wave-stage canvas { filter: saturate(1.25) contrast(1.08); }
+      .tag-wave-range { accent-color: var(--tag-wave-accent); }
+    </style>
+  </head>
+  <body class="mx-auto max-w-4xl bg-white p-4 sm:p-6">
+    <section data-tessera-root class="w-full overflow-hidden rounded-2xl border border-gray-200 bg-white [--tag-wave-accent:#7c3aed]" data-crt="off" data-stage-color="#f5f5f6" data-dim-color="#e2e2e4" data-palette="#6ee7b7,#c4b5fd,#f9a8d4,#fcd34d,#7dd3fc,#bef264" data-ink-on-fill="#151516" data-glow="off" aria-labelledby="tag-wave-title">
+      <div class="flex items-center justify-between gap-3 border-b border-gray-100 px-4 py-3">
+        <div class="min-w-0">
+          <h2 id="tag-wave-title" class="text-sm font-medium text-gray-900">API surface</h2>
+          <p class="mt-0.5 text-xs text-gray-500">Every capability, lit by a moving wave. Hover to pull it toward you.</p>
+        </div>
+        <button type="button" data-pause-button aria-pressed="false" class="inline-flex h-7 shrink-0 items-center rounded-md border px-2.5 text-xs font-medium border-gray-200 text-gray-700 hover:bg-gray-50 focus-visible:ring-violet-500 focus-visible:ring-offset-white focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"><span data-pause-label>Pause</span></button>
+      </div>
+      <div class="grid md:grid-cols-[minmax(0,1fr)_13rem]">
+        <div class="tag-wave-stage relative h-72 overflow-hidden sm:h-80 bg-gray-100" data-tag-stage role="img" aria-label="A field of API capability tags lighting up in a moving wave">
+          <canvas data-tag-canvas aria-hidden="true"></canvas>
+          <div class="tag-wave-crt absolute inset-0" aria-hidden="true"></div>
+        </div>
+        <form class="grid grid-cols-2 gap-x-4 gap-y-4 border-t border-gray-100 p-4 md:grid-cols-1 md:border-t-0 md:border-l" data-tag-controls>
+          <label class="block text-xs font-medium text-gray-900"><span class="flex justify-between"><span>Speed</span><output data-output-for="speed" class="font-mono text-gray-500">1.0x</output></span><input type="range" name="speed" min="0" max="3" step="0.1" value="1" class="tag-wave-range mt-2 w-full" /></label>
+          <label class="block text-xs font-medium text-gray-900"><span class="flex justify-between"><span>Scale</span><output data-output-for="scale" class="font-mono text-gray-500">1.0x</output></span><input type="range" name="scale" min="0.4" max="2.5" step="0.1" value="1" class="tag-wave-range mt-2 w-full" /></label>
+          <label class="block text-xs font-medium text-gray-900"><span class="flex justify-between"><span>Contrast</span><output data-output-for="contrast" class="font-mono text-gray-500">0.70</output></span><input type="range" name="contrast" min="0.1" max="1" step="0.05" value="0.7" class="tag-wave-range mt-2 w-full" /></label>
+          <label class="block text-xs font-medium text-gray-900"><span class="flex justify-between"><span>Threshold</span><output data-output-for="threshold" class="font-mono text-gray-500">0.45</output></span><input type="range" name="threshold" min="0" max="0.9" step="0.05" value="0.45" class="tag-wave-range mt-2 w-full" /></label>
+          <label class="col-span-2 flex items-center justify-between gap-3 text-xs font-medium md:col-span-1 text-gray-900"><span>CRT scanlines</span><input type="checkbox" name="crt" class="size-4 rounded border-gray-300 text-violet-600 focus:ring-violet-500" /></label>
+        </form>
+      </div>
+    </section>
+
+    <script>
+      ;(function () {
+        'use strict'
+        const TAG_HEIGHT = 18;
+        const TAG_GAP_X = 5;
+        const TAG_GAP_Y = 6;
+        function sampleWave(x, y, time, scale) {
+            const scaledX = x / (220 * scale);
+            const scaledY = y / (220 * scale);
+            const value = Math.sin(scaledX * 2.1 + time * 0.9) * Math.cos(scaledY * 1.7 - time * 0.6)
+                + Math.sin((scaledX + scaledY) * 1.3 - time * 1.1) * 0.7
+                + Math.sin(Math.hypot(scaledX - 1.4, scaledY - 0.8) * 3.2 - time * 1.6) * 0.45;
+            return value / 2.15 * 0.5 + 0.5;
+        }
+        function drawRoundedRect(drawingContext, x, y, width, height, radius) {
+            drawingContext.beginPath();
+            drawingContext.moveTo(x + radius, y);
+            drawingContext.arcTo(x + width, y, x + width, y + height, radius);
+            drawingContext.arcTo(x + width, y + height, x, y + height, radius);
+            drawingContext.arcTo(x, y + height, x, y, radius);
+            drawingContext.arcTo(x, y, x + width, y, radius);
+            drawingContext.closePath();
+        }
+        function mount(root, options) {
+            const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const stageElement = root.querySelector('[data-tag-stage]');
+            const canvasElement = root.querySelector('[data-tag-canvas]');
+            const controlsForm = root.querySelector('[data-tag-controls]');
+            const pauseButton = root.querySelector('[data-pause-button]');
+            const pauseLabel = root.querySelector('[data-pause-label]');
+            const drawingContext = canvasElement.getContext('2d');
+            if (!drawingContext)
+                return () => { };
+            const paletteColors = (root.dataset.palette || '#34d399').split(',');
+            const stageColor = root.dataset.stageColor || '#0b0b0c';
+            const dimColor = root.dataset.dimColor || '#2a2a2c';
+            const inkOnFill = root.dataset.inkOnFill || '#0b0b0c';
+            const hasGlow = root.dataset.glow === 'on';
+            const fontFamily = getComputedStyle(root).fontFamily || 'monospace';
+            const settings = { speed: 1, scale: 1, contrast: 0.7, threshold: 0.45 };
+            const pointer = { x: -9999, y: -9999, strength: 0 };
+            let placedTags = [];
+            let stageWidth = 0;
+            let stageHeight = 0;
+            let waveTime = 0;
+            let lastFrameTime = 0;
+            let lastDrawTime = 0;
+            let frameId = 0;
+            let isPaused = isReducedMotion;
+            let isVisible = true;
+            function layoutTags() {
+                const stageBox = stageElement.getBoundingClientRect();
+                const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+                stageWidth = stageBox.width;
+                stageHeight = stageBox.height;
+                canvasElement.width = Math.round(stageWidth * pixelRatio);
+                canvasElement.height = Math.round(stageHeight * pixelRatio);
+                drawingContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+                drawingContext.font = '500 10px ' + fontFamily;
+                placedTags = [];
+                let tagIndex = 0;
+                for (let rowIndex = 0, rowY = 6; rowY < stageHeight; rowIndex += 1, rowY += TAG_HEIGHT + TAG_GAP_Y) {
+                    let rowX = rowIndex % 2 === 0 ? -14 : -40;
+                    while (rowX < stageWidth) {
+                        const labelHash = Math.abs(Math.sin(tagIndex * 12.9898 + rowIndex * 78.233) * 43758.5453) % 1;
+                        const label = options.tags[Math.floor(labelHash * options.tags.length)];
+                        const width = Math.ceil(drawingContext.measureText(label).width) + 14;
+                        placedTags.push({ label, x: rowX, y: rowY, width, colorIndex: Math.floor(((labelHash * 7.31) % 1) * paletteColors.length), phase: ((tagIndex * 9301 + 49297) % 233280) / 233280 });
+                        rowX += width + TAG_GAP_X;
+                        tagIndex += 1;
+                    }
+                }
+            }
+            function drawField() {
+                drawingContext.fillStyle = stageColor;
+                drawingContext.fillRect(0, 0, stageWidth, stageHeight);
+                drawingContext.font = '500 10px ' + fontFamily;
+                drawingContext.textBaseline = 'middle';
+                const lowEdge = settings.threshold;
+                const highEdge = Math.min(1, lowEdge + (1.05 - settings.contrast) * 0.6);
+                for (const placedTag of placedTags) {
+                    const centerX = placedTag.x + placedTag.width / 2;
+                    const centerY = placedTag.y + TAG_HEIGHT / 2;
+                    let level = sampleWave(centerX, centerY, waveTime, settings.scale);
+                    const pointerDistance = Math.hypot(centerX - pointer.x, centerY - pointer.y);
+                    level += Math.max(0, 1 - pointerDistance / 110) * 0.6 * pointer.strength;
+                    const glint = Math.sin(waveTime * 3 + placedTag.phase * 40) > 0.985 ? 0.4 : 0;
+                    const lit = Math.min(1, Math.max(0, (level + glint - lowEdge) / Math.max(0.02, highEdge - lowEdge)));
+                    const fillColor = paletteColors[placedTag.colorIndex];
+                    if (lit <= 0.02) {
+                        drawingContext.globalAlpha = 0.55;
+                        drawingContext.fillStyle = dimColor;
+                        drawRoundedRect(drawingContext, placedTag.x, placedTag.y, placedTag.width, TAG_HEIGHT, 4);
+                        drawingContext.fill();
+                        continue;
+                    }
+                    drawingContext.globalAlpha = 0.35 + lit * 0.65;
+                    drawingContext.fillStyle = lit > 0.5 ? fillColor : dimColor;
+                    const liftPx = lit > 0.5 ? (lit - 0.5) * 2.4 : 0;
+                    if (hasGlow && lit > 0.75) {
+                        drawingContext.shadowColor = fillColor;
+                        drawingContext.shadowBlur = (lit - 0.75) * 40;
+                    }
+                    drawRoundedRect(drawingContext, placedTag.x - liftPx, placedTag.y - liftPx, placedTag.width + liftPx * 2, TAG_HEIGHT + liftPx * 2, 4 + liftPx);
+                    drawingContext.fill();
+                    drawingContext.shadowBlur = 0;
+                    if (lit <= 0.5) {
+                        drawingContext.globalAlpha = lit * 1.6;
+                        drawingContext.strokeStyle = fillColor;
+                        drawingContext.lineWidth = 1;
+                        drawingContext.stroke();
+                    }
+                    drawingContext.globalAlpha = 0.45 + lit * 0.55;
+                    drawingContext.fillStyle = lit > 0.5 ? inkOnFill : fillColor;
+                    drawingContext.fillText(placedTag.label, placedTag.x + 7, centerY + 0.5);
+                }
+                drawingContext.globalAlpha = 1;
+            }
+            function runFrame(now) {
+                frameId = requestAnimationFrame(runFrame);
+                const elapsedSeconds = Math.min(0.05, (now - (lastFrameTime || now)) / 1000);
+                lastFrameTime = now;
+                waveTime += elapsedSeconds * settings.speed;
+                pointer.strength += ((pointer.x > -9000 ? 1 : 0) - pointer.strength) * 0.08;
+                if (now - lastDrawTime < options.frameIntervalMs)
+                    return;
+                lastDrawTime = now;
+                drawField();
+            }
+            function refreshLoop() {
+                cancelAnimationFrame(frameId);
+                lastFrameTime = 0;
+                if (!isPaused && isVisible && !document.hidden)
+                    frameId = requestAnimationFrame(runFrame);
+            }
+            function refreshPauseButton() {
+                pauseButton.setAttribute('aria-pressed', String(isPaused));
+                pauseLabel.textContent = isPaused ? 'Play' : 'Pause';
+            }
+            function handlePauseClick() {
+                isPaused = !isPaused;
+                refreshPauseButton();
+                refreshLoop();
+            }
+            function handleControlInput(inputEvent) {
+                const changedInput = inputEvent.target;
+                if (changedInput.name === 'crt') {
+                    root.dataset.crt = changedInput.checked ? 'on' : 'off';
+                    return;
+                }
+                const settingName = changedInput.name;
+                settings[settingName] = Number(changedInput.value);
+                const outputElement = root.querySelector('[data-output-for="' + settingName + '"]');
+                if (outputElement)
+                    outputElement.textContent = settingName === 'speed' || settingName === 'scale' ? settings[settingName].toFixed(1) + 'x' : settings[settingName].toFixed(2);
+                if (isPaused || !isVisible)
+                    drawField();
+            }
+            function handlePointerMove(pointerEvent) {
+                const stageBox = stageElement.getBoundingClientRect();
+                pointer.x = pointerEvent.clientX - stageBox.left;
+                pointer.y = pointerEvent.clientY - stageBox.top;
+                if (isPaused) {
+                    pointer.strength = 1;
+                    drawField();
+                }
+            }
+            function handlePointerLeave() {
+                pointer.x = -9999;
+                pointer.y = -9999;
+                if (isPaused) {
+                    pointer.strength = 0;
+                    drawField();
+                }
+            }
+            function handleResize() {
+                layoutTags();
+                drawField();
+            }
+            layoutTags();
+            waveTime = 2.4;
+            drawField();
+            if (document.fonts)
+                document.fonts.ready.then(handleResize);
+            const resizeObserver = 'ResizeObserver' in window ? new ResizeObserver(handleResize) : null;
+            resizeObserver?.observe(stageElement);
+            const visibilityObserver = 'IntersectionObserver' in window
+                ? new IntersectionObserver((entryList) => {
+                    isVisible = entryList.some((entry) => entry.isIntersecting);
+                    refreshLoop();
+                })
+                : null;
+            visibilityObserver?.observe(root);
+            document.addEventListener('visibilitychange', refreshLoop);
+            pauseButton.addEventListener('click', handlePauseClick);
+            controlsForm.addEventListener('input', handleControlInput);
+            stageElement.addEventListener('pointermove', handlePointerMove);
+            stageElement.addEventListener('pointerleave', handlePointerLeave);
+            refreshPauseButton();
+            refreshLoop();
+            return () => {
+                cancelAnimationFrame(frameId);
+                resizeObserver?.disconnect();
+                visibilityObserver?.disconnect();
+                document.removeEventListener('visibilitychange', refreshLoop);
+                pauseButton.removeEventListener('click', handlePauseClick);
+                controlsForm.removeEventListener('input', handleControlInput);
+                stageElement.removeEventListener('pointermove', handlePointerMove);
+                stageElement.removeEventListener('pointerleave', handlePointerLeave);
+            };
+        }
+
+        mount(document.querySelector('[data-tessera-root]'), {tags: ["Auth","Webhooks","Rate limit","Tokens","Scopes","Audit log","Gateway","Routes","Metrics","Quotas","Events","Usage","Policies","Key rotation","RBAC","Endpoints","Retries","Caching","Streams","Regions","Billing","Sessions","Exports","Signing","Queues","Traces","Alerts","Schemas","Uploads","Search"],frameIntervalMs: 33})
+      })()
+    </script>
+  </body>
+</html>
