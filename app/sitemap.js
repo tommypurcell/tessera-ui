@@ -11,6 +11,7 @@ export default function sitemap() {
     '/rss.xml',
     '/tools',
     '/tools/dark-mode-generator',
+    '/tools/theme-playground',
     '/tools/typography-mapper',
     '/example-sites',
     '/pricing',

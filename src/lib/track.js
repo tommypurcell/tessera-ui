@@ -30,6 +30,12 @@ export function trackCopy(kind, component) {
   send('Copy', { kind: kind || 'code', component: component ?? componentFromPath() })
 }
 
+// A control used on a /tools page, e.g. ("theme-playground", "accent").
+// Pages send it once per control per visit, not on every slider step.
+export function trackToolControl(tool, control) {
+  send('Tool control', { tool, control })
+}
+
 // A click on a link to /pro or /pricing; `from` is the page it happened on.
 export function trackProClick(to) {
   send('Pro click', { to, from: window.location.pathname })

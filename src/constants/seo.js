@@ -36,3 +36,7 @@ export const SEO_TITLE_DARK_MODE_GENERATOR = 'Tailwind CSS Dark Mode Generator'
 export const SEO_DESCRIPTION_TYPOGRAPHY_MAPPER =
   'Enter font size and line height in pixels from a Figma handoff and get the exact Tailwind CSS class, or the nearest tokens with an arbitrary value fallback.'
 export const SEO_TITLE_TYPOGRAPHY_MAPPER = 'Tailwind CSS Typography Mapper'
+
+export const SEO_DESCRIPTION_THEME_PLAYGROUND =
+  'Pick a mode, accent, radius, density, font and shadow, and watch a full app screen restyle live. Copy the Tailwind v4 CSS variables, design.json or tessera-ui CLI commands that re-theme Tessera components.'
+export const SEO_TITLE_THEME_PLAYGROUND = 'Tailwind CSS Theme Playground'

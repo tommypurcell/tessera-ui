@@ -511,3 +511,31 @@ test('list and search narrow to one section', async () => {
   assert.ok(searchResults.length > 0)
   assert.ok(searchResults.every(({ section }) => section === 'charts'))
 })
+
+test('a theme playground design.json imports and ejects to the CSS the playground shows', async () => {
+  const { buildThemeTokens, renderDesignJson } = await import(
+    '../app/tools/theme-playground/playground-theme.js'
+  )
+  const { renderThemeCss } = await import('../scripts/theme/render-css.mjs')
+  const settings = {
+    mode: 'dark',
+    accent: 'amber',
+    radius: 12,
+    density: 3.5,
+    font: 'geist',
+    shadow: 'lifted',
+    layout: 'fit',
+  }
+  const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'tessera-ui-theme-playground-'))
+  fs.writeFileSync(path.join(cwd, 'design.json'), renderDesignJson(settings))
+  await cli(['init', '--cwd', cwd], cwd)
+  await cli(['theme', 'import', 'design.json', '--cwd', cwd], cwd)
+  await cli(['theme', 'eject', '--cwd', cwd, '--no-link'], cwd)
+
+  const themeCss = fs.readFileSync(path.join(cwd, 'theme.css'), 'utf8')
+  assert.equal(themeCss, renderThemeCss(buildThemeTokens(settings)))
+  assert.match(themeCss, /--color-brand: #f59e0b;/)
+  assert.match(themeCss, /--color-brand-fg: #111113;/)
+  assert.match(themeCss, /--radius: 0\.75rem;/)
+  assert.match(themeCss, /--spacing: 0\.219rem;/)
+})

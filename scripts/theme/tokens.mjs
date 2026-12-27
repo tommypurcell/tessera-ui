@@ -21,6 +21,8 @@ export const cssVariableMap = {
   'fontFamily.sans': '--font-sans',
   'fontFamily.mono': '--font-mono',
   'shadow.DEFAULT': '--shadow',
+  // Tailwind v4's base spacing unit: every p-*, m-*, gap-* is a multiple of it (density).
+  'spacing.DEFAULT': '--spacing',
 }
 
 export const tokenGroups = ['colors', 'radius', 'fontFamily', 'shadow', 'spacing']
