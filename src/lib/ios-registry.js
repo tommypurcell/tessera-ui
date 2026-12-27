@@ -113,13 +113,14 @@ export function getIosPieces() {
   if (!fs.existsSync(iosRoot)) {
     return []
   }
+  // A folder without registry.json is Pro Swift fetched from the private repo for a piece
+  // this branch does not have yet (scripts/fetch-pro-source.mjs). Skip it.
   const pieces = fs
     .readdirSync(iosRoot, { withFileTypes: true })
     .filter((entry) => entry.isDirectory())
-    .map((entry) => {
-      const file = path.join(iosRoot, entry.name, 'registry.json')
-      return iosRegistrySchema.parse(JSON.parse(fs.readFileSync(file, 'utf8')))
-    })
+    .map((entry) => path.join(iosRoot, entry.name, 'registry.json'))
+    .filter((registryFile) => fs.existsSync(registryFile))
+    .map((registryFile) => iosRegistrySchema.parse(JSON.parse(fs.readFileSync(registryFile, 'utf8'))))
   const rank = (piece) => {
     const index = order.indexOf(piece.slug)
     return index === -1 ? order.length : index

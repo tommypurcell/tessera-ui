@@ -524,7 +524,9 @@ function buildInstructionFiles(manifests) {
   const shortInstructions = buildAgentContext({
     manifests,
     sections: readSections(projectRoot),
-    iosPieceCount: fs.readdirSync(path.join(projectRoot, 'registry', 'ios')).length,
+    iosPieceCount: fs
+      .readdirSync(path.join(projectRoot, 'registry', 'ios'))
+      .filter((pieceFolder) => fs.existsSync(path.join(projectRoot, 'registry', 'ios', pieceFolder, 'registry.json'))).length,
     siteUrl: publicSiteUrl,
     publicRoot: path.join(projectRoot, 'public'),
   })
