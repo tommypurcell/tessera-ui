@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "name": "application-vinyl-shelf-picker",
+  "title": "Vinyl Shelf Picker",
+  "description": "A record shelf you browse by hand: spines lean away from the pointer and lift on hover, and picking one pulls its sleeve up out of the shelf and turns it to face you while the disc rolls out and spins, with a play and pause control and arrow-key browsing.",
+  "category": "application/media",
+  "section": "media",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "music",
+    "vinyl",
+    "record",
+    "album",
+    "picker",
+    "shelf",
+    "player",
+    "browse",
+    "listbox",
+    "now-playing"
+  ],
+  "useWhen": [
+    "A music, podcast or audiobook product wants a memorable way to pick one album, playlist or episode from a short collection.",
+    "You want a now-playing card where the chosen item is physically pulled from a set the user can still see.",
+    "Choosing should work by keyboard (arrow keys, Home, End) as well as by hover and click."
+  ],
+  "avoidWhen": [
+    "The library has more than about 14 items; a searchable list or grid scales better.",
+    "You need full playback controls (seek, queue, volume); pair it with or use `application-now-playing-bar`.",
+    "Items have no cover art or color identity; the spines and sleeves rely on it."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "Ten spines of 20 to 32 px fit side by side from 300 px up, centered on the ledge; the sleeve is 128 px (144 px from sm up) above the shelf, and the progress bar hides below sm so the title keeps its room.",
+  "accessibility": [
+    "Spines are buttons in a horizontal listbox with aria-selected and a roving tabindex; Left, Right, Home and End move and pick.",
+    "Each spine has an aria-label with title and artist; the title line below is aria-live polite, and play and pause use aria-pressed with a changing label.",
+    "Under Reduce Motion records swap without the pull-out flight, the disc does not spin and spines do not lean."
+  ],
+  "compatibleWith": [
+    "application-now-playing-bar",
+    "application-album-grid-card",
+    "application-queue-list"
+  ],
+  "variants": [
+    {
+      "id": "vinyl-shelf-picker-1",
+      "title": "Record shelf with a pulled sleeve",
+      "description": "Colorful spines on a white ledge against a pale gray wall, with a coral sleeve pulled out and a black disc beside it.",
+      "source": {
+        "html": "../../../../public/examples/application/vinyl-shelf-picker/1.html",
+        "tsx": "tsx/VinylShelfPickerVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "browsing",
+        "spine-hover",
+        "record-pulled",
+        "playing",
+        "paused",
+        "keyboard-focus",
+        "reduced-motion"
+      ],
+      "accessibility": [
+        "Spine titles switch between dark and white ink by spine brightness; the focused spine lifts and shows an indigo outline."
+      ]
+    },
+    {
+      "id": "vinyl-shelf-picker-1-dark",
+      "title": "Record shelf with a pulled sleeve (Dark)",
+      "description": "The same shelf on a charcoal wall with a dark ledge, white play button and a white progress fill.",
+      "source": {
+        "html": "../../../../public/examples/application/vinyl-shelf-picker/1-dark.html",
+        "tsx": "tsx/VinylShelfPickerVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "browsing",
+        "spine-hover",
+        "record-pulled",
+        "playing",
+        "paused",
+        "keyboard-focus",
+        "reduced-motion"
+      ],
+      "accessibility": [
+        "Title text is white and gray-400 on gray-900; the pulled-out spine dims so the gap reads as the selection."
+      ]
+    }
+  ]
+}
