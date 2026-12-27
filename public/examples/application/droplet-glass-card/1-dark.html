@@ -11,7 +11,7 @@
     <section data-tessera-root class="w-full overflow-hidden rounded-2xl border border-gray-800 bg-gray-950 text-left shadow-[0_0_40px_-14px_rgba(163,230,53,0.35)]" aria-label="Droplet glass card">
       <div data-stage class="relative h-72 touch-pan-y overflow-hidden">
         <canvas data-canvas class="absolute inset-0 size-full" aria-hidden="true"></canvas>
-        <div data-content class="absolute inset-0 flex flex-col justify-end bg-linear-to-br from-slate-950 to-teal-900 p-5">
+        <div data-content class="absolute inset-0 flex flex-col justify-end bg-linear-to-br from-slate-950 to-teal-900 p-5 [text-shadow:0_1px_10px_rgba(0,28,20,0.5)]">
           <p data-line class="whitespace-nowrap text-xs font-semibold uppercase tracking-widest text-lime-300">New this season</p>
           <h3 class="mt-2 text-3xl font-bold leading-tight tracking-tight text-white"><span data-line class="block whitespace-nowrap">Stay fresh</span><span data-line class="block whitespace-nowrap">all summer</span></h3>
           <p class="mt-2 text-sm leading-5 text-slate-200"><span data-line class="block whitespace-nowrap">Cold brew, tonic and sparkling,</span><span data-line class="block whitespace-nowrap">delivered free over $30.</span></p>
@@ -274,20 +274,12 @@
             setupWebGl();
             const hasWebGl = shaderProgram !== null;
             // The DOM content stays for assistive tech and as the no-WebGL fallback; with WebGL it is painted by the shader.
-            const hiddenElements = [contentElement, ...Array.from(contentElement.querySelectorAll('*'))];
+            // The DOM copy and button sit above the glass, crisp; only the content backdrop is made see-through.
             function setContentTransparent(isTransparent) {
-                hiddenElements.forEach((hiddenElement) => {
-                    if (isTransparent) {
-                        hiddenElement.style.setProperty('color', 'transparent', 'important');
-                        hiddenElement.style.setProperty('text-shadow', 'none', 'important');
-                        hiddenElement.style.setProperty('background', 'transparent', 'important');
-                        hiddenElement.style.setProperty('box-shadow', 'none', 'important');
-                    }
-                    else {
-                        ;
-                        ['color', 'text-shadow', 'background', 'box-shadow'].forEach((propertyName) => hiddenElement.style.removeProperty(propertyName));
-                    }
-                });
+                if (isTransparent)
+                    contentElement.style.setProperty('background', 'transparent', 'important');
+                else
+                    contentElement.style.removeProperty('background');
             }
             const textLines = lineElements.map((lineElement) => {
                 const lineStyle = getComputedStyle(lineElement);
@@ -349,6 +341,10 @@
             let sweepY = 0;
             let isSweeping = false;
             let isUnmounted = false;
+            let textAreaLeft = 0;
+            let textAreaTop = 0;
+            let textAreaRight = 0;
+            let textAreaBottom = 0;
             let sweepBrushRadius = SWEEP_BRUSH_RADIUS_PIXELS;
             let sweepSpeed = SWEEP_SPEED_PIXELS;
             let idleStreakTimerId = 0;
@@ -413,39 +409,24 @@
                     sceneContext.fill();
                 }
                 sceneContext.globalAlpha = 1;
-                sceneContext.textBaseline = 'middle';
-                textLines.forEach(({ element, text, font, color, letterSpacing }) => {
-                    const lineBox = element.getBoundingClientRect();
-                    sceneContext.font = font;
-                    sceneContext.fillStyle = color;
-                    if ('letterSpacing' in sceneContext)
-                        sceneContext.letterSpacing = letterSpacing;
-                    sceneContext.fillText(text, lineBox.left - stageBox.left, lineBox.top - stageBox.top + lineBox.height / 2 + 0.5);
-                });
-                if ('letterSpacing' in sceneContext)
-                    sceneContext.letterSpacing = '0px';
-                const buttonBox = callToActionButton.getBoundingClientRect();
-                sceneContext.fillStyle = buttonInfo.background;
-                sceneContext.beginPath();
-                const buttonLeft = buttonBox.left - stageBox.left;
-                const buttonTop = buttonBox.top - stageBox.top;
-                const buttonRadius = buttonBox.height / 2;
-                sceneContext.moveTo(buttonLeft + buttonRadius, buttonTop);
-                sceneContext.arc(buttonLeft + buttonBox.width - buttonRadius, buttonTop + buttonRadius, buttonRadius, -Math.PI / 2, Math.PI / 2);
-                sceneContext.arc(buttonLeft + buttonRadius, buttonTop + buttonRadius, buttonRadius, Math.PI / 2, Math.PI * 1.5);
-                sceneContext.closePath();
-                sceneContext.fill();
-                sceneContext.font = buttonInfo.font;
-                sceneContext.fillStyle = buttonInfo.color;
-                sceneContext.textAlign = 'center';
-                sceneContext.fillText(buttonInfo.text, buttonBox.left - stageBox.left + buttonBox.width / 2, buttonBox.top - stageBox.top + buttonBox.height / 2 + 0.5);
-                sceneContext.textAlign = 'start';
+                measureTextArea();
                 glContext.activeTexture(glContext.TEXTURE0);
                 glContext.bindTexture(glContext.TEXTURE_2D, sceneTexture);
                 glContext.texImage2D(glContext.TEXTURE_2D, 0, glContext.RGBA, glContext.RGBA, glContext.UNSIGNED_BYTE, sceneCanvas);
                 const frostColor = parseColor(colorMap.frost);
                 glContext.uniform3f(uniformLocations.uFrostColor, frostColor[0], frostColor[1], frostColor[2]);
-                glContext.uniform1f(uniformLocations.uFrost, 0.24);
+                glContext.uniform1f(uniformLocations.uFrost, 0.18);
+            }
+            function measureTextArea() {
+                const stageBox = stageElement.getBoundingClientRect();
+                const boxList = [...lineElements, callToActionButton].map((measuredElement) => measuredElement.getBoundingClientRect());
+                textAreaLeft = Math.min(...boxList.map(({ left }) => left)) - stageBox.left - 10;
+                textAreaTop = Math.min(...boxList.map(({ top }) => top)) - stageBox.top - 8;
+                textAreaRight = Math.max(...boxList.map(({ right }) => right)) - stageBox.left + 10;
+                textAreaBottom = Math.max(...boxList.map(({ bottom }) => bottom)) - stageBox.top + 8;
+            }
+            function isInsideTextArea(pointX, pointY, margin) {
+                return pointX > textAreaLeft - margin && pointX < textAreaRight + margin && pointY > textAreaTop - margin && pointY < textAreaBottom + margin;
             }
             function readMaskAt(pointX, pointY) {
                 const columnIndex = clampNumber(Math.floor(pointX / MASK_CELL_PIXELS), 0, maskColumns - 1);
@@ -505,6 +486,8 @@
                 if (!isInitial && readMaskAt(positionX, positionY) > 0.3)
                     return;
                 const radius = (isInitial ? 2 + Math.pow(randomGenerator(), 1.7) * 9 : 1.8 + randomGenerator() * 2.2) * unitScale;
+                if (isInsideTextArea(positionX, positionY, radius + 2))
+                    return;
                 const isOverlapping = droplets.some((existingDroplet) => Math.hypot(existingDroplet.positionX - positionX, existingDroplet.positionY - positionY) < (existingDroplet.radius + radius) * 1.15);
                 if (isOverlapping)
                     return;
@@ -549,6 +532,11 @@
             function stepDroplets(deltaSeconds) {
                 droplets.forEach((droplet) => {
                     const maskValue = readMaskAt(droplet.positionX, droplet.positionY);
+                    const isOverText = isInsideTextArea(droplet.positionX, droplet.positionY, droplet.radius);
+                    if (isOverText && droplet.radius > 3 * unitScale) {
+                        droplet.isDead = true;
+                        return;
+                    }
                     if (maskValue < 0.6 && droplet.radius < MAX_DROPLET_RADIUS * unitScale)
                         droplet.radius += deltaSeconds * droplet.growthRate * unitScale * (1 - maskValue);
                     droplet.visualRadius += (droplet.radius - droplet.visualRadius) * Math.min(1, deltaSeconds * 7);
