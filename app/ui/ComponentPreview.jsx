@@ -15,7 +15,8 @@ const previewWidths = [
 
 // The preview is a stage, not a strip: short components sit centred in at
 // least this much room, on a quiet dotted backdrop instead of a white box.
-const stageMinimumHeight = { phone: 380, desktop: 540 }
+// On desktop the stage fills what is left of the window under the title and toolbar.
+const stageMinimumHeight = { phone: 380, desktop: 420, desktopMaximum: 640, chromeAboveStage: 260 }
 const neutralBodyBackgrounds = ['bg-white', 'bg-gray-50', 'bg-gray-100', 'bg-gray-900', 'bg-gray-950', 'bg-black']
 const stageStyle = `
 html { min-height: 100%; height: 100%; }
@@ -166,7 +167,11 @@ export default function ComponentPreview({
 
     if (contentHeight > 0) {
       const isPhoneScreen = window.matchMedia('(max-width: 639px)').matches
-      setPreviewHeight(Math.max(isPhoneScreen ? stageMinimumHeight.phone : stageMinimumHeight.desktop, contentHeight))
+      const desktopStageHeight = Math.min(
+        stageMinimumHeight.desktopMaximum,
+        Math.max(stageMinimumHeight.desktop, window.innerHeight - stageMinimumHeight.chromeAboveStage),
+      )
+      setPreviewHeight(Math.max(isPhoneScreen ? stageMinimumHeight.phone : desktopStageHeight, contentHeight))
     }
   }
 
