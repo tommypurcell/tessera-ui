@@ -1,0 +1,866 @@
+<!doctype html>
+<html lang="en" class="font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Droplet Glass Card</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-xl bg-white p-6">
+    <section data-tessera-root class="w-full overflow-hidden rounded-2xl border border-gray-200 bg-white text-left shadow-sm" aria-label="Droplet glass card">
+      <div data-stage class="relative h-72 touch-pan-y overflow-hidden">
+        <canvas data-canvas class="absolute inset-0 size-full" aria-hidden="true"></canvas>
+        <div data-content class="absolute inset-0 flex flex-col justify-end bg-linear-to-br from-emerald-800 to-emerald-500 p-5">
+          <p data-line class="whitespace-nowrap text-xs font-semibold uppercase tracking-widest text-lime-100">New this season</p>
+          <h3 class="mt-2 text-3xl font-bold leading-tight tracking-tight text-white"><span data-line class="block whitespace-nowrap">Stay fresh</span><span data-line class="block whitespace-nowrap">all summer</span></h3>
+          <p class="mt-2 text-sm leading-5 text-emerald-50"><span data-line class="block whitespace-nowrap">Cold brew, tonic and sparkling,</span><span data-line class="block whitespace-nowrap">delivered free over $30.</span></p>
+          <button data-cta type="button" class="mt-4 cursor-pointer self-start rounded-full px-5 py-2.5 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 bg-white text-emerald-900 focus-visible:outline-white">Shop the drop</button>
+        </div>
+        <span data-color="backdropA" class="hidden text-emerald-800" aria-hidden="true"></span>
+        <span data-color="backdropB" class="hidden text-emerald-500" aria-hidden="true"></span>
+        <span data-color="highlight" class="hidden text-lime-200" aria-hidden="true"></span>
+        <span data-color="frost" class="hidden text-emerald-50" aria-hidden="true"></span>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-3">
+        <p class="text-xs text-gray-500">Move over the glass to wipe it.</p>
+        <button data-wipe-button type="button" class="rounded-full border border-gray-200 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 transition-colors hover:border-emerald-600 hover:text-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600">Wipe the glass</button>
+        <p data-status class="sr-only" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <script>
+      ;(function () {
+        "use strict";
+        const MASK_CELL_PIXELS = 4;
+        const DROPLET_LIMIT_MAX = 64;
+        const DROPLET_LIMIT_MIN = 12;
+        const BRUSH_RADIUS_PIXELS = 30;
+        const SWEEP_BRUSH_RADIUS_PIXELS = 40;
+        const SWEEP_SPEED_PIXELS = 520;
+        const REDUCED_MOTION_REFOG_MS = 5000;
+        const MAX_DROPLET_RADIUS = 20;
+        const VERTEX_SHADER_SOURCE = [
+            'attribute vec2 aPosition;',
+            'void main() { gl_Position = vec4(aPosition, 0.0, 1.0); }',
+        ].join('\n');
+        const FRAGMENT_SHADER_SOURCE = `
+        precision highp float;
+        uniform vec2 uSize;
+        uniform float uScale;
+        uniform float uTime;
+        uniform sampler2D uScene;
+        uniform sampler2D uMask;
+        uniform vec3 uDrops[__DROP_LIMIT__];
+        uniform vec3 uFrostColor;
+        uniform float uFrost;
+        uniform float uBlur;
+
+        const float THRESHOLD = 0.3;
+        const vec3 LIGHT = vec3(-0.5, -0.6, 0.62);
+
+        float hash(vec2 point) { return fract(sin(dot(point, vec2(12.9898, 78.233))) * 43758.5453); }
+        vec2 hash2(vec2 point) { return vec2(hash(point), hash(point + vec2(37.1, 17.7))); }
+        float noise(vec2 point) {
+          vec2 cell = floor(point);
+          vec2 local = fract(point);
+          local = local * local * (3.0 - 2.0 * local);
+          return mix(mix(hash(cell), hash(cell + vec2(1.0, 0.0)), local.x), mix(hash(cell + vec2(0.0, 1.0)), hash(cell + vec2(1.0, 1.0)), local.x), local.y);
+        }
+        vec3 sceneAt(vec2 point) {
+          return texture2D(uScene, clamp(point / uSize, vec2(0.002), vec2(0.998))).rgb;
+        }
+        vec3 blurAt(vec2 point, float radius) {
+          vec3 total = vec3(0.0);
+          float spin = hash(point) * 6.2831;
+          for (int tap = 0; tap < 14; tap++) {
+            float tapNumber = float(tap);
+            float angle = tapNumber * 2.39996 + spin;
+            float distance = radius * sqrt((tapNumber + 0.5) / 14.0);
+            total += sceneAt(point + vec2(cos(angle), sin(angle)) * distance);
+          }
+          return total / 14.0;
+        }
+
+        // A tiny bead: returns coverage in x, the unit offset from its center in yz, and its radius in w.
+        vec4 smallDrops(vec2 point, float cellSize, float seed, float minRadius, float maxRadius, float density) {
+          vec2 baseCell = floor(point / cellSize);
+          vec4 best = vec4(0.0);
+          for (int offsetY = -1; offsetY <= 1; offsetY++) {
+            for (int offsetX = -1; offsetX <= 1; offsetX++) {
+              vec2 cellId = baseCell + vec2(float(offsetX), float(offsetY));
+              if (hash(cellId * 1.7 + seed + 4.0) > density) continue;
+              float beadRadius = mix(minRadius, maxRadius, pow(hash(cellId + seed + 9.0), 1.6));
+              vec2 center = (cellId + 0.2 + 0.6 * hash2(cellId + seed)) * cellSize;
+              vec2 delta = point - center;
+              float cover = smoothstep(beadRadius, beadRadius - 1.0, length(delta));
+              if (cover > best.x) best = vec4(cover, delta / beadRadius, beadRadius);
+            }
+          }
+          return best;
+        }
+
+        vec3 shadeLens(vec3 seen, vec3 normal) {
+          vec3 lightDirection = normalize(LIGHT);
+          float rim = pow(1.0 - clamp(normal.z, 0.0, 1.0), 2.0);
+          float side = dot(normalize(normal.xy + vec2(0.0001)), normalize(lightDirection.xy));
+          vec3 color = seen * (0.86 + 0.16 * normal.z);
+          color *= 1.0 - 0.5 * rim * smoothstep(-0.2, 0.8, side);
+          color += vec3(0.9, 1.0, 0.95) * 0.5 * rim * smoothstep(-0.1, 0.9, -side);
+          vec3 halfVector = normalize(lightDirection + vec3(0.0, 0.0, 1.0));
+          color += vec3(1.0) * pow(max(dot(normal, halfVector), 0.0), 56.0) * 0.95;
+          return color;
+        }
+
+        void main() {
+          vec2 point = vec2(gl_FragCoord.x, uSize.y * uScale - gl_FragCoord.y) / uScale;
+          float clearAmount = texture2D(uMask, point / uSize).r;
+          float fog = 1.0 - smoothstep(0.12, 0.8, clearAmount);
+          vec3 sharp = sceneAt(point);
+          float film = 0.85 + 0.15 * noise(point * 0.035);
+          vec3 fogged = blurAt(point, uBlur);
+          fogged = mix(fogged, uFrostColor, uFrost * film);
+          fogged += (hash(point * 1.3) - 0.5) * 0.035;
+          vec3 color = mix(sharp, fogged, fog);
+
+          // Condensation beads that fog over a wiped area again as it closes up.
+          vec4 beadsLarge = smallDrops(point, 17.0, 1.0, 1.6, 5.0, 0.62);
+          vec4 beadsSmall = smallDrops(point, 7.5, 5.0, 0.8, 1.9, 0.7);
+          vec4 bead = beadsLarge.x >= beadsSmall.x ? beadsLarge : beadsSmall;
+          if (bead.x > 0.0) {
+            vec2 unitOffset = bead.yz;
+            float depthZ = sqrt(max(0.0, 1.0 - dot(unitOffset, unitOffset)));
+            vec3 normal = vec3(unitOffset, depthZ);
+            vec2 seenPoint = point - unitOffset * bead.w * 2.2;
+            vec3 lens = shadeLens(sceneAt(seenPoint) * 0.97, normal);
+            float beadAlpha = bead.x * smoothstep(0.55, 0.9, fog);
+            color = mix(color * (1.0 - 0.16 * beadAlpha), lens, beadAlpha);
+          }
+
+          // Live droplets as metaballs: the field of every drop, summed.
+          float field = 0.0;
+          vec2 gradient = vec2(0.0);
+          vec2 centroid = vec2(0.0);
+          float radiusSum = 0.0;
+          for (int dropIndex = 0; dropIndex < __DROP_LIMIT__; dropIndex++) {
+            vec3 drop = uDrops[dropIndex];
+            if (drop.z > 0.0) {
+              vec2 delta = point - drop.xy;
+              float influence = drop.z * 1.74;
+              float normalized = dot(delta, delta) / (influence * influence);
+              if (normalized < 1.0) {
+                float falloff = 1.0 - normalized;
+                float strength = falloff * falloff * falloff;
+                field += strength;
+                gradient += (-6.0 * falloff * falloff / (influence * influence)) * delta;
+                centroid += strength * drop.xy;
+                radiusSum += strength * drop.z;
+              }
+            }
+          }
+          if (field > 0.04) {
+            float averageRadius = radiusSum / field;
+            vec2 center = centroid / field;
+            float inside = smoothstep(THRESHOLD - 0.02, THRESHOLD + 0.02, field);
+            float halo = (1.0 - inside) * smoothstep(THRESHOLD - 0.2, THRESHOLD, field);
+            vec3 normal = normalize(vec3(-gradient * averageRadius * 2.3, 1.0));
+            float depthInside = smoothstep(THRESHOLD, THRESHOLD + 0.55, field);
+            vec2 shiftedPoint = point - normal.xy * averageRadius * 0.95;
+            vec2 flippedPoint = center + (center - point) * 0.7;
+            vec2 seenPoint = mix(shiftedPoint, flippedPoint, 0.55 * depthInside);
+            vec3 lens = shadeLens(sceneAt(seenPoint) * 0.97, normal);
+            color *= 1.0 - 0.3 * halo;
+            color = mix(color, lens, inside);
+          }
+          gl_FragColor = vec4(color, 1.0);
+        }
+        `;
+        function clampNumber(value, minimum, maximum) {
+            return Math.max(minimum, Math.min(maximum, value));
+        }
+        function seededRandom(seedNumber) {
+            let state = seedNumber >>> 0;
+            return () => {
+                state = (state * 1664525 + 1013904223) >>> 0;
+                return state / 4294967296;
+            };
+        }
+        function compileShader(gl, shaderType, source) {
+            const shader = gl.createShader(shaderType);
+            if (!shader)
+                return null;
+            gl.shaderSource(shader, source);
+            gl.compileShader(shader);
+            if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+                console.warn(gl.getShaderInfoLog(shader));
+                gl.deleteShader(shader);
+                return null;
+            }
+            return shader;
+        }
+        function mount(root, options) {
+            const canvasElement = root.querySelector('[data-canvas]');
+            const stageElement = root.querySelector('[data-stage]');
+            const contentElement = root.querySelector('[data-content]');
+            const callToActionButton = root.querySelector('[data-cta]');
+            const wipeButton = root.querySelector('[data-wipe-button]');
+            const statusDisplay = root.querySelector('[data-status]');
+            const lineElements = Array.from(root.querySelectorAll('[data-line]'));
+            const colorElements = Array.from(root.querySelectorAll('[data-color]'));
+            const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+            const isReducedMotion = () => motionQuery.matches;
+            const dropletLimit = clampNumber(Math.round(options.dropCount), DROPLET_LIMIT_MIN, DROPLET_LIMIT_MAX);
+            const fadeRatePerSecond = 1 / clampNumber(options.fogReturnSeconds, 4, 60);
+            const randomGenerator = seededRandom(5);
+            const glContext = canvasElement.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
+            const scratchCanvas = document.createElement('canvas');
+            scratchCanvas.width = 1;
+            scratchCanvas.height = 1;
+            const scratchContext = scratchCanvas.getContext('2d', { willReadFrequently: true });
+            const sceneCanvas = document.createElement('canvas');
+            const sceneContext = sceneCanvas.getContext('2d');
+            const uniformLocations = {};
+            let shaderProgram = null;
+            let positionBuffer = null;
+            let sceneTexture = null;
+            let maskTexture = null;
+            let activeDropletLimit = dropletLimit;
+            function setupWebGl() {
+                if (!glContext)
+                    return;
+                const maxUniformVectors = glContext.getParameter(glContext.MAX_FRAGMENT_UNIFORM_VECTORS);
+                activeDropletLimit = Math.max(DROPLET_LIMIT_MIN, Math.min(dropletLimit, maxUniformVectors - 24));
+                const fragmentSource = FRAGMENT_SHADER_SOURCE.split('__DROP_LIMIT__').join(String(activeDropletLimit));
+                const vertexShader = compileShader(glContext, glContext.VERTEX_SHADER, VERTEX_SHADER_SOURCE);
+                const fragmentShader = compileShader(glContext, glContext.FRAGMENT_SHADER, fragmentSource);
+                if (!vertexShader || !fragmentShader)
+                    return;
+                const program = glContext.createProgram();
+                if (!program)
+                    return;
+                glContext.attachShader(program, vertexShader);
+                glContext.attachShader(program, fragmentShader);
+                glContext.linkProgram(program);
+                if (!glContext.getProgramParameter(program, glContext.LINK_STATUS))
+                    return;
+                shaderProgram = program;
+                glContext.useProgram(program);
+                ['uSize', 'uScale', 'uTime', 'uScene', 'uMask', 'uDrops', 'uFrostColor', 'uFrost', 'uBlur'].forEach((uniformName) => {
+                    uniformLocations[uniformName] = glContext.getUniformLocation(program, uniformName);
+                });
+                positionBuffer = glContext.createBuffer();
+                glContext.bindBuffer(glContext.ARRAY_BUFFER, positionBuffer);
+                glContext.bufferData(glContext.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), glContext.STATIC_DRAW);
+                const positionLocation = glContext.getAttribLocation(program, 'aPosition');
+                glContext.enableVertexAttribArray(positionLocation);
+                glContext.vertexAttribPointer(positionLocation, 2, glContext.FLOAT, false, 0, 0);
+                [0, 1].forEach((textureUnit) => {
+                    glContext.activeTexture(glContext.TEXTURE0 + textureUnit);
+                    const texture = glContext.createTexture();
+                    glContext.bindTexture(glContext.TEXTURE_2D, texture);
+                    glContext.texParameteri(glContext.TEXTURE_2D, glContext.TEXTURE_MIN_FILTER, glContext.LINEAR);
+                    glContext.texParameteri(glContext.TEXTURE_2D, glContext.TEXTURE_MAG_FILTER, glContext.LINEAR);
+                    glContext.texParameteri(glContext.TEXTURE_2D, glContext.TEXTURE_WRAP_S, glContext.CLAMP_TO_EDGE);
+                    glContext.texParameteri(glContext.TEXTURE_2D, glContext.TEXTURE_WRAP_T, glContext.CLAMP_TO_EDGE);
+                    if (textureUnit === 0)
+                        sceneTexture = texture;
+                    else
+                        maskTexture = texture;
+                });
+                glContext.uniform1i(uniformLocations.uScene, 0);
+                glContext.uniform1i(uniformLocations.uMask, 1);
+                glContext.pixelStorei(glContext.UNPACK_ALIGNMENT, 1);
+            }
+            setupWebGl();
+            const hasWebGl = shaderProgram !== null;
+            // The DOM content stays for assistive tech and as the no-WebGL fallback; with WebGL it is painted by the shader.
+            const hiddenElements = [contentElement, ...Array.from(contentElement.querySelectorAll('*'))];
+            function setContentTransparent(isTransparent) {
+                hiddenElements.forEach((hiddenElement) => {
+                    if (isTransparent) {
+                        hiddenElement.style.setProperty('color', 'transparent', 'important');
+                        hiddenElement.style.setProperty('text-shadow', 'none', 'important');
+                        hiddenElement.style.setProperty('background', 'transparent', 'important');
+                        hiddenElement.style.setProperty('box-shadow', 'none', 'important');
+                    }
+                    else {
+                        ;
+                        ['color', 'text-shadow', 'background', 'box-shadow'].forEach((propertyName) => hiddenElement.style.removeProperty(propertyName));
+                    }
+                });
+            }
+            const textLines = lineElements.map((lineElement) => {
+                const lineStyle = getComputedStyle(lineElement);
+                return {
+                    element: lineElement,
+                    text: lineStyle.textTransform === 'uppercase' ? (lineElement.textContent || '').toUpperCase() : lineElement.textContent || '',
+                    font: lineStyle.fontStyle + ' ' + lineStyle.fontWeight + ' ' + lineStyle.fontSize + ' ' + lineStyle.fontFamily,
+                    color: lineStyle.color,
+                    letterSpacing: lineStyle.letterSpacing === 'normal' ? '0px' : lineStyle.letterSpacing,
+                };
+            });
+            const buttonStyle = getComputedStyle(callToActionButton);
+            const buttonInfo = {
+                text: callToActionButton.textContent || '',
+                font: buttonStyle.fontStyle + ' ' + buttonStyle.fontWeight + ' ' + buttonStyle.fontSize + ' ' + buttonStyle.fontFamily,
+                color: buttonStyle.color,
+                background: buttonStyle.backgroundColor,
+            };
+            const colorMap = {};
+            colorElements.forEach((colorElement) => {
+                colorMap[colorElement.dataset.color || ''] = getComputedStyle(colorElement).color;
+            });
+            if (hasWebGl)
+                setContentTransparent(true);
+            else
+                canvasElement.classList.add('hidden');
+            function parseColor(cssColor) {
+                scratchContext.clearRect(0, 0, 1, 1);
+                scratchContext.fillStyle = '#808080';
+                scratchContext.fillStyle = cssColor;
+                scratchContext.fillRect(0, 0, 1, 1);
+                const pixelData = scratchContext.getImageData(0, 0, 1, 1).data;
+                return [pixelData[0] / 255, pixelData[1] / 255, pixelData[2] / 255];
+            }
+            let stageWidth = 1;
+            let stageHeight = 1;
+            let pixelRatio = 1;
+            let unitScale = 1;
+            let maskColumns = 1;
+            let maskRows = 1;
+            let maskValues = new Float32Array(1);
+            let maskBytes = new Uint8Array(1);
+            let droplets = [];
+            const dropletUniformData = new Float32Array(DROPLET_LIMIT_MAX * 3);
+            let elapsedSeconds = 0;
+            let lastFrameTime = performance.now();
+            let frameId = 0;
+            let isVisible = true;
+            let isPointerPressed = false;
+            let lastPointerX = 0;
+            let lastPointerY = 0;
+            let hasLastPointer = false;
+            let isMaskDirty = true;
+            let reducedRefogTimerId = 0;
+            let statusTimerId = 0;
+            let sweepWaypoints = [];
+            let sweepIndex = 0;
+            let sweepX = 0;
+            let sweepY = 0;
+            let isSweeping = false;
+            let isUnmounted = false;
+            let sweepBrushRadius = SWEEP_BRUSH_RADIUS_PIXELS;
+            let sweepSpeed = SWEEP_SPEED_PIXELS;
+            let idleStreakTimerId = 0;
+            function resizeStage() {
+                const stageBox = stageElement.getBoundingClientRect();
+                pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+                stageWidth = Math.max(1, stageBox.width);
+                stageHeight = Math.max(1, stageBox.height);
+                unitScale = clampNumber(stageWidth / 330, 0.7, 1.6);
+                canvasElement.width = Math.round(stageWidth * pixelRatio);
+                canvasElement.height = Math.round(stageHeight * pixelRatio);
+                sceneCanvas.width = Math.round(stageWidth * pixelRatio);
+                sceneCanvas.height = Math.round(stageHeight * pixelRatio);
+                const nextColumns = Math.ceil(stageWidth / MASK_CELL_PIXELS);
+                const nextRows = Math.ceil(stageHeight / MASK_CELL_PIXELS);
+                if (nextColumns !== maskColumns || nextRows !== maskRows) {
+                    maskColumns = nextColumns;
+                    maskRows = nextRows;
+                    maskValues = new Float32Array(maskColumns * maskRows);
+                    maskBytes = new Uint8Array(maskColumns * maskRows);
+                }
+                isMaskDirty = true;
+                if (glContext && shaderProgram) {
+                    glContext.viewport(0, 0, canvasElement.width, canvasElement.height);
+                    glContext.uniform2f(uniformLocations.uSize, stageWidth, stageHeight);
+                    glContext.uniform1f(uniformLocations.uScale, pixelRatio);
+                    glContext.uniform1f(uniformLocations.uBlur, 4.6 * unitScale);
+                }
+            }
+            // What lies behind the glass: backdrop, headline, copy and the button, drawn where the DOM content sits.
+            function paintSceneTexture() {
+                if (!glContext || !shaderProgram)
+                    return;
+                const stageBox = stageElement.getBoundingClientRect();
+                sceneContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+                const backdropGradient = sceneContext.createLinearGradient(0, 0, stageWidth, stageHeight);
+                backdropGradient.addColorStop(0, colorMap.backdropA);
+                backdropGradient.addColorStop(1, colorMap.backdropB);
+                sceneContext.fillStyle = backdropGradient;
+                sceneContext.fillRect(0, 0, stageWidth, stageHeight);
+                const lightGradient = sceneContext.createRadialGradient(stageWidth * 0.82, stageHeight * 0.16, 0, stageWidth * 0.82, stageHeight * 0.16, stageWidth * 0.75);
+                sceneContext.globalAlpha = 0.6;
+                lightGradient.addColorStop(0, colorMap.highlight);
+                lightGradient.addColorStop(1, 'transparent');
+                sceneContext.fillStyle = lightGradient;
+                sceneContext.fillRect(0, 0, stageWidth, stageHeight);
+                const decorationRandom = seededRandom(11);
+                sceneContext.strokeStyle = colorMap.highlight;
+                sceneContext.lineWidth = 1.2 * unitScale;
+                sceneContext.globalAlpha = 0.16;
+                for (let veinIndex = 0; veinIndex < 9; veinIndex++) {
+                    sceneContext.beginPath();
+                    sceneContext.moveTo(-10, stageHeight * (0.55 + veinIndex * 0.07));
+                    sceneContext.bezierCurveTo(stageWidth * 0.3, stageHeight * (0.3 + veinIndex * 0.05), stageWidth * 0.62, stageHeight * (0.7 - veinIndex * 0.04), stageWidth + 10, stageHeight * (0.1 + veinIndex * 0.08));
+                    sceneContext.stroke();
+                }
+                sceneContext.fillStyle = colorMap.highlight;
+                for (let bokehIndex = 0; bokehIndex < 16; bokehIndex++) {
+                    sceneContext.globalAlpha = 0.07 + decorationRandom() * 0.12;
+                    sceneContext.beginPath();
+                    sceneContext.arc(decorationRandom() * stageWidth, decorationRandom() * stageHeight, (5 + decorationRandom() * 24) * unitScale, 0, Math.PI * 2);
+                    sceneContext.fill();
+                }
+                sceneContext.globalAlpha = 1;
+                sceneContext.textBaseline = 'middle';
+                textLines.forEach(({ element, text, font, color, letterSpacing }) => {
+                    const lineBox = element.getBoundingClientRect();
+                    sceneContext.font = font;
+                    sceneContext.fillStyle = color;
+                    if ('letterSpacing' in sceneContext)
+                        sceneContext.letterSpacing = letterSpacing;
+                    sceneContext.fillText(text, lineBox.left - stageBox.left, lineBox.top - stageBox.top + lineBox.height / 2 + 0.5);
+                });
+                if ('letterSpacing' in sceneContext)
+                    sceneContext.letterSpacing = '0px';
+                const buttonBox = callToActionButton.getBoundingClientRect();
+                sceneContext.fillStyle = buttonInfo.background;
+                sceneContext.beginPath();
+                const buttonLeft = buttonBox.left - stageBox.left;
+                const buttonTop = buttonBox.top - stageBox.top;
+                const buttonRadius = buttonBox.height / 2;
+                sceneContext.moveTo(buttonLeft + buttonRadius, buttonTop);
+                sceneContext.arc(buttonLeft + buttonBox.width - buttonRadius, buttonTop + buttonRadius, buttonRadius, -Math.PI / 2, Math.PI / 2);
+                sceneContext.arc(buttonLeft + buttonRadius, buttonTop + buttonRadius, buttonRadius, Math.PI / 2, Math.PI * 1.5);
+                sceneContext.closePath();
+                sceneContext.fill();
+                sceneContext.font = buttonInfo.font;
+                sceneContext.fillStyle = buttonInfo.color;
+                sceneContext.textAlign = 'center';
+                sceneContext.fillText(buttonInfo.text, buttonBox.left - stageBox.left + buttonBox.width / 2, buttonBox.top - stageBox.top + buttonBox.height / 2 + 0.5);
+                sceneContext.textAlign = 'start';
+                glContext.activeTexture(glContext.TEXTURE0);
+                glContext.bindTexture(glContext.TEXTURE_2D, sceneTexture);
+                glContext.texImage2D(glContext.TEXTURE_2D, 0, glContext.RGBA, glContext.RGBA, glContext.UNSIGNED_BYTE, sceneCanvas);
+                const frostColor = parseColor(colorMap.frost);
+                glContext.uniform3f(uniformLocations.uFrostColor, frostColor[0], frostColor[1], frostColor[2]);
+                glContext.uniform1f(uniformLocations.uFrost, 0.24);
+            }
+            function readMaskAt(pointX, pointY) {
+                const columnIndex = clampNumber(Math.floor(pointX / MASK_CELL_PIXELS), 0, maskColumns - 1);
+                const rowIndex = clampNumber(Math.floor(pointY / MASK_CELL_PIXELS), 0, maskRows - 1);
+                return maskValues[rowIndex * maskColumns + columnIndex];
+            }
+            function paintMask(centerX, centerY, brushRadius, strength) {
+                const cellRadius = brushRadius / MASK_CELL_PIXELS;
+                const centerColumn = centerX / MASK_CELL_PIXELS;
+                const centerRow = centerY / MASK_CELL_PIXELS;
+                const firstColumn = Math.max(0, Math.floor(centerColumn - cellRadius - 1));
+                const lastColumn = Math.min(maskColumns - 1, Math.ceil(centerColumn + cellRadius + 1));
+                const firstRow = Math.max(0, Math.floor(centerRow - cellRadius - 1));
+                const lastRow = Math.min(maskRows - 1, Math.ceil(centerRow + cellRadius + 1));
+                for (let rowIndex = firstRow; rowIndex <= lastRow; rowIndex++) {
+                    for (let columnIndex = firstColumn; columnIndex <= lastColumn; columnIndex++) {
+                        const cellDistance = Math.hypot(columnIndex + 0.5 - centerColumn, rowIndex + 0.5 - centerRow) / cellRadius;
+                        if (cellDistance >= 1)
+                            continue;
+                        const falloff = clampNumber((1 - cellDistance) / 0.45, 0, 1);
+                        const maskIndex = rowIndex * maskColumns + columnIndex;
+                        maskValues[maskIndex] = Math.max(maskValues[maskIndex], strength * falloff);
+                    }
+                }
+                isMaskDirty = true;
+            }
+            function fadeMask(deltaSeconds) {
+                let hasAnyClear = false;
+                for (let rowIndex = 0; rowIndex < maskRows; rowIndex++) {
+                    for (let columnIndex = 0; columnIndex < maskColumns; columnIndex++) {
+                        const maskIndex = rowIndex * maskColumns + columnIndex;
+                        const maskValue = maskValues[maskIndex];
+                        if (maskValue <= 0)
+                            continue;
+                        const leftValue = columnIndex > 0 ? maskValues[maskIndex - 1] : maskValue;
+                        const rightValue = columnIndex < maskColumns - 1 ? maskValues[maskIndex + 1] : maskValue;
+                        const upValue = rowIndex > 0 ? maskValues[maskIndex - maskColumns] : maskValue;
+                        const downValue = rowIndex < maskRows - 1 ? maskValues[maskIndex + maskColumns] : maskValue;
+                        const neighborAverage = (leftValue + rightValue + upValue + downValue) / 4;
+                        const fadeRate = fadeRatePerSecond * (0.55 + 3.2 * (1 - neighborAverage));
+                        maskValues[maskIndex] = Math.max(0, maskValue - deltaSeconds * fadeRate);
+                        hasAnyClear = true;
+                    }
+                }
+                if (hasAnyClear)
+                    isMaskDirty = true;
+            }
+            function createDroplet(positionX, positionY, radius) {
+                return {
+                    positionX, positionY, radius, visualRadius: radius, velocityX: 0, velocityY: 0,
+                    growthRate: 0.35 + randomGenerator() * 0.9, slideRadius: 8.5 + randomGenerator() * 4.5, phase: randomGenerator() * 6.28, isDead: false,
+                };
+            }
+            function spawnDroplet(isInitial) {
+                const positionX = randomGenerator() * stageWidth;
+                const positionY = randomGenerator() * stageHeight;
+                if (!isInitial && readMaskAt(positionX, positionY) > 0.3)
+                    return;
+                const radius = (isInitial ? 2 + Math.pow(randomGenerator(), 1.7) * 9 : 1.8 + randomGenerator() * 2.2) * unitScale;
+                const isOverlapping = droplets.some((existingDroplet) => Math.hypot(existingDroplet.positionX - positionX, existingDroplet.positionY - positionY) < (existingDroplet.radius + radius) * 1.15);
+                if (isOverlapping)
+                    return;
+                droplets.push(createDroplet(positionX, positionY, radius));
+            }
+            function mergeDroplets(deltaSeconds) {
+                for (let firstIndex = 0; firstIndex < droplets.length; firstIndex++) {
+                    const firstDroplet = droplets[firstIndex];
+                    if (firstDroplet.isDead)
+                        continue;
+                    for (let secondIndex = firstIndex + 1; secondIndex < droplets.length; secondIndex++) {
+                        const secondDroplet = droplets[secondIndex];
+                        if (secondDroplet.isDead)
+                            continue;
+                        const deltaX = secondDroplet.positionX - firstDroplet.positionX;
+                        const deltaY = secondDroplet.positionY - firstDroplet.positionY;
+                        const separation = Math.hypot(deltaX, deltaY) || 0.001;
+                        const touchDistance = firstDroplet.radius + secondDroplet.radius;
+                        if (separation > touchDistance * 0.92)
+                            continue;
+                        const firstArea = firstDroplet.radius * firstDroplet.radius;
+                        const secondArea = secondDroplet.radius * secondDroplet.radius;
+                        const totalArea = firstArea + secondArea;
+                        const pullDistance = Math.min(separation, 46 * unitScale * deltaSeconds);
+                        firstDroplet.positionX += (deltaX / separation) * pullDistance * (secondArea / totalArea);
+                        firstDroplet.positionY += (deltaY / separation) * pullDistance * (secondArea / totalArea);
+                        secondDroplet.positionX -= (deltaX / separation) * pullDistance * (firstArea / totalArea);
+                        secondDroplet.positionY -= (deltaY / separation) * pullDistance * (firstArea / totalArea);
+                        if (separation < Math.max(firstDroplet.radius, secondDroplet.radius) * 0.5) {
+                            firstDroplet.positionX = (firstDroplet.positionX * firstArea + secondDroplet.positionX * secondArea) / totalArea;
+                            firstDroplet.positionY = (firstDroplet.positionY * firstArea + secondDroplet.positionY * secondArea) / totalArea;
+                            firstDroplet.velocityX = (firstDroplet.velocityX * firstArea + secondDroplet.velocityX * secondArea) / totalArea;
+                            firstDroplet.velocityY = (firstDroplet.velocityY * firstArea + secondDroplet.velocityY * secondArea) / totalArea;
+                            firstDroplet.radius = Math.sqrt(totalArea);
+                            firstDroplet.slideRadius = Math.min(firstDroplet.slideRadius, secondDroplet.slideRadius);
+                            secondDroplet.isDead = true;
+                        }
+                    }
+                }
+                droplets = droplets.filter(({ isDead }) => !isDead);
+            }
+            function stepDroplets(deltaSeconds) {
+                droplets.forEach((droplet) => {
+                    const maskValue = readMaskAt(droplet.positionX, droplet.positionY);
+                    if (maskValue < 0.6 && droplet.radius < MAX_DROPLET_RADIUS * unitScale)
+                        droplet.radius += deltaSeconds * droplet.growthRate * unitScale * (1 - maskValue);
+                    droplet.visualRadius += (droplet.radius - droplet.visualRadius) * Math.min(1, deltaSeconds * 7);
+                    const isSliding = droplet.radius > droplet.slideRadius * unitScale;
+                    if (isSliding) {
+                        const stickSlip = 0.2 + 0.8 * Math.pow(Math.max(0, Math.sin(elapsedSeconds * 1.25 + droplet.phase)), 2);
+                        const targetSpeed = (12 + (droplet.radius / unitScale) * 4.6) * unitScale * stickSlip;
+                        droplet.velocityY += (targetSpeed - droplet.velocityY) * Math.min(1, deltaSeconds * 3);
+                        droplet.velocityX += (Math.sin(elapsedSeconds * 0.9 + droplet.phase) * 3.5 * unitScale - droplet.velocityX) * Math.min(1, deltaSeconds * 2);
+                        paintMask(droplet.positionX, droplet.positionY - droplet.radius * 0.25, Math.max(droplet.radius * 0.62, MASK_CELL_PIXELS * 1.7), 0.9);
+                    }
+                    else {
+                        droplet.velocityX *= Math.exp(-deltaSeconds * 5);
+                        droplet.velocityY *= Math.exp(-deltaSeconds * 5);
+                    }
+                    droplet.positionX += droplet.velocityX * deltaSeconds;
+                    droplet.positionY += droplet.velocityY * deltaSeconds;
+                    if (droplet.positionY - droplet.radius > stageHeight || droplet.positionX < -droplet.radius * 2 || droplet.positionX > stageWidth + droplet.radius * 2)
+                        droplet.isDead = true;
+                });
+                droplets = droplets.filter(({ isDead }) => !isDead);
+                mergeDroplets(deltaSeconds);
+                if (droplets.length < activeDropletLimit * 0.82 && randomGenerator() < deltaSeconds * 14)
+                    spawnDroplet(false);
+                while (droplets.length > activeDropletLimit)
+                    droplets.shift();
+            }
+            // Wipe a streak from one point to the next: clear the fog, and plow droplets to the edge of the streak.
+            function wipeSegment(startX, startY, endX, endY, brushRadius, canScheduleRefog = true) {
+                const segmentX = endX - startX;
+                const segmentY = endY - startY;
+                const segmentLength = Math.hypot(segmentX, segmentY);
+                const stepCount = Math.max(1, Math.ceil(segmentLength / (MASK_CELL_PIXELS * 0.75)));
+                for (let stepIndex = 0; stepIndex <= stepCount; stepIndex++) {
+                    const stepRatio = stepIndex / stepCount;
+                    paintMask(startX + segmentX * stepRatio, startY + segmentY * stepRatio, brushRadius, 1);
+                }
+                const segmentLengthSquared = segmentX * segmentX + segmentY * segmentY;
+                droplets.forEach((droplet) => {
+                    const projectionRatio = segmentLengthSquared > 0
+                        ? clampNumber(((droplet.positionX - startX) * segmentX + (droplet.positionY - startY) * segmentY) / segmentLengthSquared, 0, 1)
+                        : 0;
+                    const closestX = startX + segmentX * projectionRatio;
+                    const closestY = startY + segmentY * projectionRatio;
+                    let awayX = droplet.positionX - closestX;
+                    let awayY = droplet.positionY - closestY;
+                    let awayDistance = Math.hypot(awayX, awayY);
+                    const edgeDistance = brushRadius + droplet.radius * 0.5;
+                    if (awayDistance >= edgeDistance)
+                        return;
+                    if (awayDistance < 0.01) {
+                        const sideSign = Math.sin(droplet.phase * 7) > 0 ? 1 : -1;
+                        awayX = -segmentY * sideSign;
+                        awayY = segmentX * sideSign;
+                        awayDistance = Math.hypot(awayX, awayY) || 1;
+                        if (segmentLength === 0) {
+                            awayX = 1;
+                            awayY = 0;
+                            awayDistance = 1;
+                        }
+                    }
+                    droplet.positionX = closestX + (awayX / awayDistance) * (edgeDistance + 0.8);
+                    droplet.positionY = closestY + (awayY / awayDistance) * (edgeDistance + 0.8);
+                    droplet.velocityX += (segmentX / (segmentLength || 1)) * 8 * unitScale;
+                    droplet.velocityY += (segmentY / (segmentLength || 1)) * 8 * unitScale;
+                });
+                if (isReducedMotion()) {
+                    mergeDroplets(0.05);
+                    if (canScheduleRefog)
+                        scheduleReducedRefog();
+                }
+            }
+            function startSweep() {
+                const leftX = -20;
+                const rightX = stageWidth + 20;
+                sweepWaypoints = [
+                    { pointX: leftX, pointY: stageHeight * 0.2 }, { pointX: rightX, pointY: stageHeight * 0.2 },
+                    { pointX: rightX, pointY: stageHeight * 0.52 }, { pointX: leftX, pointY: stageHeight * 0.52 },
+                    { pointX: leftX, pointY: stageHeight * 0.84 }, { pointX: rightX, pointY: stageHeight * 0.84 },
+                ];
+                sweepIndex = 1;
+                sweepX = sweepWaypoints[0].pointX;
+                sweepY = sweepWaypoints[0].pointY;
+                sweepBrushRadius = SWEEP_BRUSH_RADIUS_PIXELS;
+                sweepSpeed = SWEEP_SPEED_PIXELS;
+                if (isReducedMotion()) {
+                    for (let waypointIndex = 1; waypointIndex < sweepWaypoints.length; waypointIndex++) {
+                        wipeSegment(sweepWaypoints[waypointIndex - 1].pointX, sweepWaypoints[waypointIndex - 1].pointY, sweepWaypoints[waypointIndex].pointX, sweepWaypoints[waypointIndex].pointY, SWEEP_BRUSH_RADIUS_PIXELS * unitScale);
+                    }
+                    renderFrame();
+                }
+                else {
+                    isSweeping = true;
+                    requestFrame();
+                }
+                statusDisplay.textContent = 'Glass wiped. The offer is clear.';
+                window.clearTimeout(statusTimerId);
+                statusTimerId = window.setTimeout(() => { statusDisplay.textContent = ''; }, 4000);
+            }
+            // A natural S-shaped streak across the headline and the button.
+            function buildStreakWaypoints() {
+                return [
+                    [-0.05, 0.43], [0.4, 0.46], [0.8, 0.52], [0.78, 0.67], [0.3, 0.7], [0.08, 0.76], [0.2, 0.9], [0.7, 0.9], [1.05, 0.8],
+                ].map(([ratioX, ratioY]) => ({ pointX: ratioX * stageWidth, pointY: ratioY * stageHeight }));
+            }
+            function applyStreakInstantly() {
+                const waypointList = buildStreakWaypoints();
+                for (let waypointIndex = 1; waypointIndex < waypointList.length; waypointIndex++) {
+                    wipeSegment(waypointList[waypointIndex - 1].pointX, waypointList[waypointIndex - 1].pointY, waypointList[waypointIndex].pointX, waypointList[waypointIndex].pointY, 34 * unitScale, false);
+                }
+                for (let settleIndex = 0; settleIndex < 12; settleIndex++)
+                    mergeDroplets(0.05);
+            }
+            function scheduleIdleStreak() {
+                window.clearTimeout(idleStreakTimerId);
+                if (isReducedMotion() || !hasWebGl)
+                    return;
+                idleStreakTimerId = window.setTimeout(() => {
+                    let clearTotal = 0;
+                    for (let maskIndex = 0; maskIndex < maskValues.length; maskIndex++)
+                        clearTotal += maskValues[maskIndex];
+                    if (isVisible && !isSweeping && clearTotal / maskValues.length < 0.12) {
+                        sweepWaypoints = buildStreakWaypoints();
+                        sweepIndex = 1;
+                        sweepX = sweepWaypoints[0].pointX;
+                        sweepY = sweepWaypoints[0].pointY;
+                        sweepBrushRadius = 34;
+                        sweepSpeed = 300;
+                        isSweeping = true;
+                        requestFrame();
+                    }
+                    scheduleIdleStreak();
+                }, 9000);
+            }
+            function stepSweep(deltaSeconds) {
+                if (!isSweeping)
+                    return;
+                let travelBudget = sweepSpeed * unitScale * deltaSeconds;
+                while (travelBudget > 0 && sweepIndex < sweepWaypoints.length) {
+                    const targetWaypoint = sweepWaypoints[sweepIndex];
+                    const remainingX = targetWaypoint.pointX - sweepX;
+                    const remainingY = targetWaypoint.pointY - sweepY;
+                    const remainingDistance = Math.hypot(remainingX, remainingY);
+                    const stepDistance = Math.min(travelBudget, remainingDistance);
+                    const nextX = remainingDistance > 0 ? sweepX + (remainingX / remainingDistance) * stepDistance : sweepX;
+                    const nextY = remainingDistance > 0 ? sweepY + (remainingY / remainingDistance) * stepDistance : sweepY;
+                    wipeSegment(sweepX, sweepY, nextX, nextY, sweepBrushRadius * unitScale);
+                    sweepX = nextX;
+                    sweepY = nextY;
+                    travelBudget -= stepDistance;
+                    if (remainingDistance - stepDistance < 0.01)
+                        sweepIndex += 1;
+                }
+                if (sweepIndex >= sweepWaypoints.length)
+                    isSweeping = false;
+            }
+            function scheduleReducedRefog() {
+                window.clearTimeout(reducedRefogTimerId);
+                reducedRefogTimerId = window.setTimeout(() => {
+                    maskValues.fill(0);
+                    isMaskDirty = true;
+                    renderFrame();
+                }, REDUCED_MOTION_REFOG_MS);
+            }
+            function renderFrame() {
+                if (!glContext || !shaderProgram)
+                    return;
+                for (let dropletIndex = 0; dropletIndex < activeDropletLimit; dropletIndex++) {
+                    const droplet = droplets[dropletIndex];
+                    dropletUniformData[dropletIndex * 3] = droplet ? droplet.positionX : 0;
+                    dropletUniformData[dropletIndex * 3 + 1] = droplet ? droplet.positionY : 0;
+                    dropletUniformData[dropletIndex * 3 + 2] = droplet ? droplet.visualRadius : 0;
+                }
+                glContext.uniform3fv(uniformLocations.uDrops, dropletUniformData.subarray(0, activeDropletLimit * 3));
+                glContext.uniform1f(uniformLocations.uTime, elapsedSeconds);
+                if (isMaskDirty) {
+                    for (let maskIndex = 0; maskIndex < maskValues.length; maskIndex++)
+                        maskBytes[maskIndex] = Math.round(maskValues[maskIndex] * 255);
+                    glContext.activeTexture(glContext.TEXTURE1);
+                    glContext.bindTexture(glContext.TEXTURE_2D, maskTexture);
+                    glContext.texImage2D(glContext.TEXTURE_2D, 0, glContext.LUMINANCE, maskColumns, maskRows, 0, glContext.LUMINANCE, glContext.UNSIGNED_BYTE, maskBytes);
+                    isMaskDirty = false;
+                }
+                glContext.drawArrays(glContext.TRIANGLES, 0, 3);
+            }
+            function runFrame(frameTime) {
+                frameId = 0;
+                const deltaSeconds = Math.min(0.05, (frameTime - lastFrameTime) / 1000);
+                lastFrameTime = frameTime;
+                elapsedSeconds += deltaSeconds;
+                stepSweep(deltaSeconds);
+                stepDroplets(deltaSeconds);
+                fadeMask(deltaSeconds);
+                renderFrame();
+                if (isVisible)
+                    frameId = requestAnimationFrame(runFrame);
+            }
+            function requestFrame() {
+                if (!frameId && isVisible && hasWebGl && !isReducedMotion()) {
+                    lastFrameTime = performance.now();
+                    frameId = requestAnimationFrame(runFrame);
+                }
+            }
+            function wipeToPointer(pointerEvent) {
+                const stageBox = stageElement.getBoundingClientRect();
+                const pointerX = pointerEvent.clientX - stageBox.left;
+                const pointerY = pointerEvent.clientY - stageBox.top;
+                const startX = hasLastPointer ? lastPointerX : pointerX;
+                const startY = hasLastPointer ? lastPointerY : pointerY;
+                wipeSegment(startX, startY, pointerX, pointerY, BRUSH_RADIUS_PIXELS * unitScale);
+                lastPointerX = pointerX;
+                lastPointerY = pointerY;
+                hasLastPointer = true;
+                if (isReducedMotion())
+                    renderFrame();
+            }
+            const handlePointerMove = (pointerEvent) => {
+                if (options.isHoverWiping || isPointerPressed)
+                    wipeToPointer(pointerEvent);
+                else
+                    hasLastPointer = false;
+            };
+            const handlePointerDown = (pointerEvent) => {
+                isPointerPressed = true;
+                hasLastPointer = false;
+                wipeToPointer(pointerEvent);
+            };
+            const handlePointerUp = () => { isPointerPressed = false; };
+            const handlePointerLeave = () => {
+                isPointerPressed = false;
+                hasLastPointer = false;
+            };
+            const handleWipeClick = () => startSweep();
+            const handleMotionChange = () => {
+                scheduleIdleStreak();
+                if (isReducedMotion()) {
+                    window.cancelAnimationFrame(frameId);
+                    frameId = 0;
+                    renderFrame();
+                }
+                else
+                    requestFrame();
+            };
+            const resizeObserver = new ResizeObserver(() => {
+                resizeStage();
+                paintSceneTexture();
+                if (!isReducedMotion())
+                    requestFrame();
+                else
+                    renderFrame();
+            });
+            const visibilityObserver = 'IntersectionObserver' in window
+                ? new IntersectionObserver((entryList) => {
+                    isVisible = entryList[entryList.length - 1].isIntersecting;
+                    if (isVisible)
+                        requestFrame();
+                })
+                : null;
+            resizeStage();
+            paintSceneTexture();
+            const initialDropletCount = Math.round(activeDropletLimit * 0.78);
+            for (let attemptIndex = 0; attemptIndex < initialDropletCount * 6 && droplets.length < initialDropletCount; attemptIndex++)
+                spawnDroplet(true);
+            applyStreakInstantly();
+            scheduleIdleStreak();
+            stageElement.addEventListener('pointermove', handlePointerMove);
+            stageElement.addEventListener('pointerdown', handlePointerDown);
+            window.addEventListener('pointerup', handlePointerUp);
+            stageElement.addEventListener('pointerleave', handlePointerLeave);
+            wipeButton.addEventListener('click', handleWipeClick);
+            motionQuery.addEventListener('change', handleMotionChange);
+            resizeObserver.observe(stageElement);
+            visibilityObserver === null || visibilityObserver === void 0 ? void 0 : visibilityObserver.observe(root);
+            if (document.fonts && document.fonts.ready)
+                document.fonts.ready.then(() => { if (isUnmounted)
+                    return; paintSceneTexture(); if (isReducedMotion())
+                    renderFrame(); });
+            if (isReducedMotion())
+                renderFrame();
+            else
+                requestFrame();
+            return () => {
+                isUnmounted = true;
+                cancelAnimationFrame(frameId);
+                window.clearTimeout(reducedRefogTimerId);
+                window.clearTimeout(idleStreakTimerId);
+                window.clearTimeout(statusTimerId);
+                resizeObserver.disconnect();
+                visibilityObserver === null || visibilityObserver === void 0 ? void 0 : visibilityObserver.disconnect();
+                motionQuery.removeEventListener('change', handleMotionChange);
+                stageElement.removeEventListener('pointermove', handlePointerMove);
+                stageElement.removeEventListener('pointerdown', handlePointerDown);
+                window.removeEventListener('pointerup', handlePointerUp);
+                stageElement.removeEventListener('pointerleave', handlePointerLeave);
+                wipeButton.removeEventListener('click', handleWipeClick);
+                if (hasWebGl)
+                    setContentTransparent(false);
+                if (glContext) {
+                    if (shaderProgram)
+                        glContext.deleteProgram(shaderProgram);
+                    if (positionBuffer)
+                        glContext.deleteBuffer(positionBuffer);
+                    if (sceneTexture)
+                        glContext.deleteTexture(sceneTexture);
+                    if (maskTexture)
+                        glContext.deleteTexture(maskTexture);
+                }
+            };
+        }
+
+        mount(document.querySelector('[data-tessera-root]'), { dropCount: 56, fogReturnSeconds: 18, isHoverWiping: true })
+      })()
+    </script>
+  </body>
+</html>
