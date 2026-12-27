@@ -15,3 +15,6 @@ Real gotchas found in the repo. Add one line each time something bites. Do not a
 - iOS preview video must be 1.5 MB or less (`build-ios-registry.mjs`).
 - `scripts/ios/record-sim.sh` points at projects outside this repo (`~/Documents/motion-lab/SwiftUI`, `~/Documents/ios apps/...`).
 - Agent skill installs run `theme scan` on the first `add` in a project. See `reference/theme-system.md`.
+- `record-sim.sh` swaps `FingerDot` for a view with no properties, so a demo that calls `FingerDot(pressed: ...)` fails to build in the recording (and the stale app then fails to install). Call `FingerDot()` only.
+- Simulator recordings are variable frame rate: no frames while the screen is still. Seeking the raw `.mov` with `-ss` lands on the next changed frame, so `build-media.sh` takes posters from the finished loop.
+- Building plus booting the Simulator pushes the shared Mac's load from ~10 to 50–130. Check `uptime` before each recording, run one at a time, and build with `JOBS=2`.

@@ -10,7 +10,7 @@ How to use this file:
 4. Read Accessibility and apply it; the original demos do not handle Reduce Motion.
 
 Index: https://www.tessera-ui.com/registry/ios.json · Web components: https://www.tessera-ui.com/llms.txt
-Pieces: 54 (5 free)
+Pieces: 59 (5 free)
 
 ## Parallax carousel (`parallax-carousel`)
 
@@ -1197,6 +1197,41 @@ Install (paste):
 2. Show GlitchText(text: "GLITCH") on a dark background.
 CLI (coming): `npx tessera-ui add --swift glitch-text`
 
+## Glitter foil sticker (`glitter-foil-sticker`)
+
+A die-cut holographic sticker that tilts as you drag (or tilt the phone). A Metal shader slides rainbow bands, a light streak and glitter across it, and the corner peels back when you pull it.
+
+- Type: Component · Tier: pro · Min iOS: 17.0 (project target 17.0) · Packages: none
+- Frameworks: SwiftUI, Metal (shader file in the target), CoreMotion · Key APIs: colorEffect, ShaderLibrary, rotation3DEffect, Path.intersection, CMMotionManager, TimelineView, DragGesture
+- Assets you must supply: none
+- Page: https://www.tessera-ui.com/ios/glitter-foil-sticker · Manifest: https://www.tessera-ui.com/registry/ios/glitter-foil-sticker.json
+
+Use when:
+- A reward, badge or launch moment that should feel collectible.
+- Showing off a Metal colorEffect that reacts to touch and device motion.
+
+Avoid when:
+- Dense screens: the sheen pulls the eye away from everything else.
+- Content people must read: glitter over small text hurts legibility.
+
+Accessibility:
+- The source has no accessibility labels and no Reduce Motion handling; add both before shipping.
+- Give the sticker a label (for example its title) and treat it as an image.
+- When Reduce Motion is on, stop the motion tilt and keep a still sheen.
+
+Files:
+- GlitterFoilSticker.swift (component, 250 lines): https://www.tessera-ui.com/registry/ios/glitter-foil-sticker/GlitterFoilSticker.swift
+- Foil.metal (shader, 50 lines): https://www.tessera-ui.com/registry/ios/glitter-foil-sticker/Foil.metal
+- Reel.swift (demo, 71 lines): https://www.tessera-ui.com/registry/ios/glitter-foil-sticker/Reel.swift
+
+Integration: On a device with motion data the phone's tilt drives the foil; on the Simulator the autoplay does. Reel.swift (included) holds the autoplay helpers and FingerDot; the recording hides the dot. Touch takes over from the autoplay. Keep: GlitterFoilSticker; Foil.metal foilSheen shader; PeelCutShape / PeelFlapShape; StickerArt (replace with your art).
+
+Install (paste):
+1. Copy GlitterFoilSticker.swift, Foil.metal and Reel.swift into your Xcode target.
+2. Make sure Foil.metal is a member of the app target so ShaderLibrary.foilSheen resolves.
+3. Show GlitterFoilSticker(), or swap StickerArt for your own artwork.
+CLI (coming): `npx tessera-ui add --swift glitter-foil-sticker`
+
 ## Gooey tab pull (`gooey-tab-pull`)
 
 A tab you pull off its bar like goo: a thick neck stretches, thins and tears, then the tab springs back with a wobble or swaps places. SwiftUI remake of a popular web/X animation post.
@@ -1295,6 +1330,39 @@ Install (paste):
 2. Add image sets named photo_mountain, photo_lighthouse, photo_desert to your asset catalog (not included; use your own images).
 3. Show TiltParallax() full screen; it fills the screen and sets its own background.
 CLI (coming): `npx tessera-ui add --swift gyro-photo-cards`
+
+## Hinge split view (`hinge-split-view`)
+
+A dual-screen layout: a list and its detail meet at a hinge you can drag. Pull the hinge to an edge and that pane folds shut around it in 3D; let go and it springs to the nearest detent.
+
+- Type: Screen · Tier: pro · Min iOS: 17.0 (project target 17.0) · Packages: none
+- Frameworks: SwiftUI · Key APIs: rotation3DEffect, DragGesture, TimelineView, spring animation
+- Assets you must supply: none
+- Page: https://www.tessera-ui.com/ios/hinge-split-view · Manifest: https://www.tessera-ui.com/registry/ios/hinge-split-view.json
+
+Use when:
+- A list and detail that both deserve room, where people choose how much each pane gets.
+- Foldable or dual-screen style demos where the fold itself should read as physical.
+
+Avoid when:
+- Compact iPhone apps with deep navigation: a NavigationStack push is clearer than two narrow panes.
+- iPad apps that already use NavigationSplitView; use the system columns there.
+
+Accessibility:
+- The source has no accessibility labels and no Reduce Motion handling; add both before shipping.
+- Give the hinge an accessibility label and adjustable actions (increment and decrement through the detents).
+- Skip the 3D fold and jump between detents when Reduce Motion is on.
+
+Files:
+- HingeSplitView.swift (component, 294 lines): https://www.tessera-ui.com/registry/ios/hinge-split-view/HingeSplitView.swift
+- Reel.swift (demo, 71 lines): https://www.tessera-ui.com/registry/ios/hinge-split-view/Reel.swift
+
+Integration: Detents are 0, 0.38, 0.5, 0.62 and 1; inside the outer 20% a pane rotates shut instead of squeezing. Reel.swift (included) holds the autoplay helpers and FingerDot; the recording hides the dot. Touch takes over from the autoplay. Keep: HingeSplitView; HingeBar; HingeListPane / HingeDetailPane (swap in your own panes).
+
+Install (paste):
+1. Copy HingeSplitView.swift and Reel.swift into your Xcode target.
+2. Show HingeSplitView() full screen, or replace HingeListPane and HingeDetailPane with your own views.
+CLI (coming): `npx tessera-ui add --swift hinge-split-view`
 
 ## Keycap keyboard (`keycap-keyboard`)
 
@@ -1492,6 +1560,39 @@ Install (paste):
 1. Copy OpusMotion.swift and Reel.swift into your Xcode target.
 2. Show OpusMotion() full screen; it fills the screen and sets its own background.
 CLI (coming): `npx tessera-ui add --swift one-shape-morph`
+
+## Origin morph panel (`origin-morph-panel`)
+
+A notification chip that grows out of its exact spot into a full panel and shrinks back into it. The surface, bell and badge are shared through matchedGeometryEffect, so the panel always starts and ends at the chip.
+
+- Type: Component · Tier: pro · Min iOS: 17.0 (project target 17.0) · Packages: none
+- Frameworks: SwiftUI · Key APIs: matchedGeometryEffect, Namespace, spring animation, asymmetric transitions
+- Assets you must supply: none
+- Page: https://www.tessera-ui.com/ios/origin-morph-panel · Manifest: https://www.tessera-ui.com/registry/ios/origin-morph-panel.json
+
+Use when:
+- A compact control that opens a larger surface: notifications, filters, a quick composer.
+- You want people to see where a panel came from and where it goes back to.
+
+Avoid when:
+- Panels taller than the screen: use a sheet.
+- Triggers inside scroll views that move under the panel while it is open.
+
+Accessibility:
+- The source has no accessibility labels and no Reduce Motion handling; add both before shipping.
+- Label the chip with the unread count and move VoiceOver focus into the panel when it opens.
+- Cross-fade instead of morphing when Reduce Motion is on.
+
+Files:
+- OriginMorphPanel.swift (component, 253 lines): https://www.tessera-ui.com/registry/ios/origin-morph-panel/OriginMorphPanel.swift
+- Reel.swift (demo, 71 lines): https://www.tessera-ui.com/registry/ios/origin-morph-panel/Reel.swift
+
+Integration: AppBackdrop is a stand-in screen behind the panel; delete it in your app. Reel.swift (included) holds the autoplay helpers and FingerDot; the recording hides the dot. Touch takes over from the autoplay. Keep: OriginMorphPanel (chip, panel, surface); MorphNotification (replace with your data).
+
+Install (paste):
+1. Copy OriginMorphPanel.swift and Reel.swift into your Xcode target.
+2. Show OriginMorphPanel() over your screen, or move the chip and panel into your own top bar.
+CLI (coming): `npx tessera-ui add --swift origin-morph-panel`
 
 ## Parallax photo strip (`parallax-photo-strip`)
 
@@ -1725,6 +1826,39 @@ Install (paste):
 2. Show SnakeLoginForm() full screen; it fills the screen and sets its own background.
 CLI (coming): `npx tessera-ui add --swift snake-focus-form`
 
+## Swipe dial duration (`swipe-dial-duration`)
+
+Swipe around a dial to set a duration in minutes. One turn is an hour, a second lap goes to 90; a light haptic ticks each minute, a firmer one every five, and the big readout rolls to the new number.
+
+- Type: Component · Tier: pro · Min iOS: 17.0 (project target 17.0) · Packages: none
+- Frameworks: SwiftUI · Key APIs: DragGesture, Canvas, sensoryFeedback, contentTransition(.numericText), TimelineView
+- Assets you must supply: none
+- Page: https://www.tessera-ui.com/ios/swipe-dial-duration · Manifest: https://www.tessera-ui.com/registry/ios/swipe-dial-duration.json
+
+Use when:
+- Setting a timer, focus session or reminder length with one thumb.
+- A playful replacement for a wheel picker when minutes are the only unit.
+
+Avoid when:
+- Exact values far apart (seconds, hours and days): a picker or text field is faster.
+- Forms with many inputs: the dial takes most of the screen.
+
+Accessibility:
+- The source has no accessibility labels and no Reduce Motion handling; add both before shipping.
+- Make the dial an adjustable element (accessibilityAdjustableAction) that steps by one or five minutes and reads the value.
+- Keep the haptics, but drop the rolling digits when Reduce Motion is on.
+
+Files:
+- SwipeDialDuration.swift (component, 182 lines): https://www.tessera-ui.com/registry/ios/swipe-dial-duration/SwipeDialDuration.swift
+- Reel.swift (demo, 71 lines): https://www.tessera-ui.com/registry/ios/swipe-dial-duration/Reel.swift
+
+Integration: The drag adds the swept angle since the last change, so crossing 12 o'clock keeps counting. Reel.swift (included) holds the autoplay helpers and FingerDot; the recording hides the dot. Touch takes over from the autoplay. Keep: SwipeDialDuration; dialDrag (the swept-angle gesture); ticks.
+
+Install (paste):
+1. Copy SwipeDialDuration.swift and Reel.swift into your Xcode target.
+2. Show SwipeDialDuration() full screen and read minutes where you start the timer.
+CLI (coming): `npx tessera-ui add --swift swipe-dial-duration`
+
 ## Texture progress bars (`texture-progress-bars`)
 
 Six progress bars filling on a loop, each with its own material (ember, ocean, hex, grass, smoke) plus a black liquid-drop loader. SwiftUI remake of a popular web/X animation post.
@@ -1824,3 +1958,37 @@ Install (paste):
 1. Copy ViewTransitions.swift and Reel.swift into your Xcode target.
 2. Show ViewTransitions() full screen; it fills the screen and sets its own background.
 CLI (coming): `npx tessera-ui add --swift toast-stack-morph`
+
+## Voice mood capsule (`voice-mood-capsule`)
+
+A capsule that reacts to your voice's loudness and pitch only: louder makes the bars taller and the glow wider, higher pitch moves the colour from amber to violet. It does not detect emotion, and runs on a demo signal until you turn the mic on.
+
+- Type: Component · Tier: pro · Min iOS: 17.0 (project target 17.0) · Packages: none
+- Frameworks: SwiftUI, AVFoundation · Key APIs: AVAudioEngine, installTap, AVAudioApplication.requestRecordPermission, Canvas, TimelineView
+- Assets you must supply: none
+- Page: https://www.tessera-ui.com/ios/voice-mood-capsule · Manifest: https://www.tessera-ui.com/registry/ios/voice-mood-capsule.json
+
+Use when:
+- A voice input or voice assistant screen that should show it is listening.
+- Feedback for speaking practice where loudness and pitch are the useful signals.
+
+Avoid when:
+- Claiming to read mood or emotion: it measures loudness and pitch, nothing more.
+- Screens that cannot ask for microphone access; it falls back to the demo signal only.
+
+Accessibility:
+- The source has no accessibility labels and no Reduce Motion handling; add both before shipping.
+- Announce listening state changes, and keep the loudness and pitch words as text, not only colour.
+- Calm the ripple and glow when Reduce Motion is on.
+
+Files:
+- VoiceMoodCapsule.swift (component, 284 lines): https://www.tessera-ui.com/registry/ios/voice-mood-capsule/VoiceMoodCapsule.swift
+- Reel.swift (demo, 71 lines): https://www.tessera-ui.com/registry/ios/voice-mood-capsule/Reel.swift
+
+Integration: Needs NSMicrophoneUsageDescription in Info.plist. DemoVoice is an 8 s scripted signal used before the mic is on and on the Simulator. Reel.swift (included) provides Reel.time for the half-speed recording. Keep: VoiceCapsule; VoiceReading; VoiceLevelMeter (mic, RMS and autocorrelation pitch); DemoVoice (Simulator fallback).
+
+Install (paste):
+1. Copy VoiceMoodCapsule.swift and Reel.swift into your Xcode target.
+2. Add NSMicrophoneUsageDescription to Info.plist.
+3. Show VoiceMoodCapsule(), or use VoiceCapsule with your own VoiceLevelMeter.
+CLI (coming): `npx tessera-ui add --swift voice-mood-capsule`

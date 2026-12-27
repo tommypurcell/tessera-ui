@@ -12,7 +12,9 @@ ML=$HOME/Documents/motion-lab/SwiftUI
 SF="$HOME/Documents/ios apps/SwiftUI-Styles-Figma"
 mkdir -p $WORK
 
-# slug | project dir | scheme | launch args | seconds to record (wall clock)
+# slug | project dir | scheme | launch args | seconds to record (wall clock) | root view
+# Project dir "registry" builds registry/ios/<slug>/swift/ inside scripts/ios/registry-app (scheme TesseraDemo),
+# with a generated @main that shows the root view. Pro Swift must be present (pnpm pro:fetch).
 jobs=(
   "parallax-carousel|$ML/ParallaxCarousel|ParallaxCarousel||40"
   "thinking-orb|$ML/ThinkingDotOrb|ThinkingDotOrb||52"
@@ -22,7 +24,13 @@ jobs=(
   "liquid-tab-bar|$ML/LiquidTabBar|LiquidTabBar|-demo|20"
   "dock-magnify|$SF/DockMagnifyProof|DockMagnifyProof||38"
   "jelly-button|$SF/JellyButtonProof|JellyButtonProof||38"
+  "hinge-split-view|registry|TesseraDemo|-slow 2|34|HingeSplitView"
+  "glitter-foil-sticker|registry|TesseraDemo|-slow 2|30|GlitterFoilSticker"
+  "swipe-dial-duration|registry|TesseraDemo|-slow 2|34|SwipeDialDuration"
+  "origin-morph-panel|registry|TesseraDemo|-slow 2|30|OriginMorphPanel"
+  "voice-mood-capsule|registry|TesseraDemo|-slow 2|34|VoiceMoodCapsule"
 )
+REPO=${0:A:h:h:h}
 
 UDID=$(xcrun simctl list devices | grep "Tessera-Rec (" | grep -oE '[0-9A-F-]{36}' | head -1 || true)
 if [[ -z $UDID ]]; then
@@ -33,10 +41,17 @@ xcrun simctl bootstatus $UDID -b >/dev/null
 xcrun simctl status_bar $UDID override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 --dataNetwork wifi
 
 for job in $jobs; do
-  IFS='|' read -r slug dir scheme args secs <<< "$job"
+  IFS='|' read -r slug dir scheme args secs view <<< "$job"
   (( $# == 0 )) || [[ " $* " == *" $slug "* ]] || continue
   echo "== $slug"
-  p=$WORK/src/$slug; rm -rf $p; mkdir -p ${p:h}; cp -R "$dir" $p; rm -rf $p/*.xcodeproj(N) $p/preview.*(N)
+  p=$WORK/src/$slug; rm -rf $p; mkdir -p ${p:h}
+  if [[ $dir == registry ]]; then
+    mkdir -p $p/App; cp $REPO/scripts/ios/registry-app/project.yml $p/
+    cp $REPO/registry/ios/$slug/swift/* $p/App/
+    printf 'import SwiftUI\n\n@main\nstruct DemoApp: App {\n    var body: some Scene { WindowGroup { %s().ignoresSafeArea() } }\n}\n' $view > $p/App/DemoApp.swift
+  else
+    cp -R "$dir" $p; rm -rf $p/*.xcodeproj(N) $p/preview.*(N)
+  fi
   # Hide the finger dot.
   python3 - $p <<'PY'
 import sys, pathlib, re
@@ -51,7 +66,7 @@ print('patched files:', hits)
 assert hits, 'no finger dot found'
 PY
   (cd $p && xcodegen -q >/dev/null)
-  xcodebuild -project $p/$scheme.xcodeproj -scheme $scheme -destination "id=$UDID" -derivedDataPath $WORK/dd/$slug \
+  xcodebuild -project $p/$scheme.xcodeproj -scheme $scheme -destination "id=$UDID" -derivedDataPath $WORK/dd/$slug -jobs ${JOBS:-4} \
     CODE_SIGNING_ALLOWED=NO build -quiet 2>&1 | grep -E "error:" && exit 1
   app=$(find $WORK/dd/$slug/Build/Products -name "*.app" -maxdepth 2 | head -1)
   bundle=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' $app/Info.plist)

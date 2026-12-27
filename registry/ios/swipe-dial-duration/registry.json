@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "platform": "ios",
+  "name": "ios-swipe-dial-duration",
+  "slug": "swipe-dial-duration",
+  "title": "Swipe dial duration",
+  "description": "Swipe around a dial to set a duration in minutes. One turn is an hour, a second lap goes to 90; a light haptic ticks each minute, a firmer one every five, and the big readout rolls to the new number.",
+  "type": "component",
+  "category": "inputs",
+  "tier": "pro",
+  "tags": [
+    "dial",
+    "timer",
+    "duration",
+    "haptics",
+    "sensoryFeedback",
+    "numericText",
+    "drag",
+    "picker"
+  ],
+  "useWhen": [
+    "Setting a timer, focus session or reminder length with one thumb.",
+    "A playful replacement for a wheel picker when minutes are the only unit."
+  ],
+  "avoidWhen": [
+    "Exact values far apart (seconds, hours and days): a picker or text field is faster.",
+    "Forms with many inputs: the dial takes most of the screen."
+  ],
+  "accessibility": [
+    "The source has no accessibility labels and no Reduce Motion handling; add both before shipping.",
+    "Make the dial an adjustable element (accessibilityAdjustableAction) that steps by one or five minutes and reads the value.",
+    "Keep the haptics, but drop the rolling digits when Reduce Motion is on."
+  ],
+  "related": [
+    "application-swipe-dial-duration",
+    "easing-curves"
+  ],
+  "requirements": {
+    "minIOS": "17.0",
+    "minIOSSource": "built with xcodebuild in a host app at this deployment target on 2026-12-27; run on the iOS 26.5 Simulator, not on iOS 17",
+    "projectTarget": "17.0",
+    "xcode": "26",
+    "frameworks": [
+      "SwiftUI"
+    ],
+    "packages": [],
+    "assets": [],
+    "apis": [
+      "DragGesture",
+      "Canvas",
+      "sensoryFeedback",
+      "contentTransition(.numericText)",
+      "TimelineView"
+    ]
+  },
+  "files": [
+    {
+      "path": "swift/SwipeDialDuration.swift",
+      "role": "component",
+      "language": "swift",
+      "lines": 182
+    },
+    {
+      "path": "swift/Reel.swift",
+      "role": "demo",
+      "language": "swift",
+      "lines": 71
+    }
+  ],
+  "integration": {
+    "kind": "drop-in",
+    "extract": [
+      "SwipeDialDuration",
+      "dialDrag (the swept-angle gesture)",
+      "ticks"
+    ],
+    "note": "The drag adds the swept angle since the last change, so crossing 12 o'clock keeps counting. Reel.swift (included) holds the autoplay helpers and FingerDot; the recording hides the dot. Touch takes over from the autoplay."
+  },
+  "preview": {
+    "video": "/ios/swipe-dial-duration.mp4",
+    "poster": "/ios/swipe-dial-duration.jpg",
+    "frame": "/ios/frame/iphone.webp",
+    "width": 540,
+    "height": 1174,
+    "fps": 30,
+    "durationSeconds": 11.0,
+    "source": "Simulator recording (iPhone 17 Pro, iOS 26.5) of a host app (scripts/ios/registry-app) showing SwipeDialDuration() at half speed, scripted finger dot hidden; cut to a seamless loop"
+  },
+  "install": {
+    "paste": [
+      "Copy SwipeDialDuration.swift and Reel.swift into your Xcode target.",
+      "Show SwipeDialDuration() full screen and read minutes where you start the timer."
+    ],
+    "cli": {
+      "command": "npx tessera-ui add --swift swipe-dial-duration",
+      "status": "coming"
+    }
+  },
+  "source": {
+    "repo": "tessera-ui-pro",
+    "path": "registry/ios/swipe-dial-duration/swift",
+    "license": "Tessera UI Pro licence"
+  }
+}

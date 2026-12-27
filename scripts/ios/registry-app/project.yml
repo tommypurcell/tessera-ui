@@ -1,0 +1,19 @@
+# Host app for recording a registry/ios piece whose Swift lives in this repo (or, for Pro, in the
+# private repo). record-sim.sh copies registry/ios/<slug>/swift/ into App/ and writes App/DemoApp.swift
+# showing the piece's root view, so no Swift is kept here.
+name: TesseraDemo
+options:
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  TesseraDemo:
+    type: application
+    platform: iOS
+    sources: [App]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.tessera.registrydemo
+      GENERATE_INFOPLIST_FILE: YES
+      INFOPLIST_KEY_UILaunchScreen_Generation: YES
+      INFOPLIST_KEY_NSMicrophoneUsageDescription: "Reads loudness and pitch for the demo. Nothing is recorded or sent."
+      SWIFT_VERSION: "5.0"
+      CODE_SIGNING_ALLOWED: NO
