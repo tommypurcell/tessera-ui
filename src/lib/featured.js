@@ -14,8 +14,9 @@ export const featuredComponents = [
   'application/particle-word-swap',
   'application/usage-forecast',
   'application/onboarding-tour',
-  'application/team-invite-roster',
+  'application/dock',
   // Then the rest, strongest first.
+  'application/team-invite-roster',
   'application/pipeline-flow',
   'application/agent-timeline',
   'application/comparison-slider',
@@ -214,6 +215,7 @@ export function orderForBrowsing(items) {
 
 // The newest showpieces: their cards carry a "New" tag instead of "Pro".
 export const newComponents = [
+  'application/dock',
   'application/halftone-scene',
   'application/particle-word-swap',
   'application/agent-swarm',
@@ -227,6 +229,7 @@ export const newComponents = [
 // Blocks, SwiftUI. Featured picks are mapped by hand; anything else is matched
 // on its slug and search terms, then falls back to its collection.
 const featuredLabels = {
+  'application/dock': 'Navigation',
   'application/halftone-scene': 'Blocks',
   'application/particle-word-swap': 'Marketing',
   'application/agent-swarm': 'Agents',
