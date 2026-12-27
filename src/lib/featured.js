@@ -127,24 +127,29 @@ export const heroField = [
   },
 ]
 
-// Phones: one swipeable strip under the copy. Each component tile is 300px
-// wide, laid out narrow (`lw`, with `h` its measured height at that width) so
-// its text stays readable at 0.7 to 0.8 scale. At 390 the first tile leaves
-// 62px of the next one showing, which reads as swipeable.
-export const heroStrip = [
-  { path: 'application/agent-swarm', w: 300, lw: 388, h: 437, float: 7.2 },
-  { ios: 'parallax-carousel', w: 150, float: 8.2 },
-  { path: 'application/usage-forecast', w: 300, lw: 360, h: 417, float: 8.4 },
-  { ios: 'koi', w: 150, float: 6.9 },
-  { path: 'application/pipeline-flow', w: 300, lw: 360, h: 364, float: 6.6 },
-  { ios: 'thinking-orb', w: 150, float: 7.4 },
-]
-
 // Tile height / width: content at 92% of the width plus a 4% inset.
 export const tileRatio = (layoutWidth, contentHeight) => 0.92 * (contentHeight / layoutWidth) + 0.08
 
 // Height / width of the iPhone frame (public/ios/frame/iphone.webp, 667 x 1402).
 export const phoneRatio = 1402 / 667
+
+// The hero strip: one drifting row under the copy. Every tile is the same
+// height, the height of a 150px-wide phone, so the row reads as one even
+// band; each component tile's width follows from its ratio. Components are
+// laid out narrow (`lw`, with `h` their measured height at that width) so
+// their text stays readable when scaled down.
+const STRIP_PHONE_WIDTH = 150
+const STRIP_TILE_HEIGHT = STRIP_PHONE_WIDTH * phoneRatio
+const stripComponentTile = ({ lw, h, ...rest }) => ({ ...rest, lw, h, w: Math.round(STRIP_TILE_HEIGHT / tileRatio(lw, h)) })
+
+export const heroStrip = [
+  stripComponentTile({ path: 'application/agent-swarm', lw: 388, h: 437, float: 7.2 }),
+  { ios: 'parallax-carousel', w: STRIP_PHONE_WIDTH, float: 8.2 },
+  stripComponentTile({ path: 'application/usage-forecast', lw: 360, h: 417, float: 8.4 }),
+  { ios: 'koi', w: STRIP_PHONE_WIDTH, float: 6.9 },
+  stripComponentTile({ path: 'application/pipeline-flow', lw: 360, h: 364, float: 6.6 }),
+  { ios: 'thinking-orb', w: STRIP_PHONE_WIDTH, float: 7.4 },
+]
 
 // Layout width for grid card previews. Cards show the component at its real
 // size on the preview well: laid out at this width, scale 1 when the well
