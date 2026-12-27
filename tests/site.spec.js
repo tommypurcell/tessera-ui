@@ -104,6 +104,31 @@ test.describe('Next.js site', () => {
     await page.getByRole('button', { name: 'Generate dark-mode variant' }).click()
     await expect(page.getByLabel('Generated HTML')).toHaveValue(/dark:bg-black/)
   })
+
+  test('theme playground restyles the preview, updates the CSS and shares the theme in the URL', async ({ page }) => {
+    await page.goto('/tools/theme-playground')
+    const preview = page.getByTestId('theme-preview')
+    const codePanel = page.locator('#theme-code-panel')
+    await expect(codePanel).toContainText('--color-brand: #4f46e5;')
+
+    await page.getByRole('radiogroup', { name: 'Accent' }).getByRole('radio', { name: 'Rose' }).click()
+    await expect(codePanel).toContainText('--color-brand: #e11d48;')
+    await expect
+      .poll(() => preview.evaluate((element) => element.style.getPropertyValue('--color-brand')))
+      .toBe('#e11d48')
+    await expect(page).toHaveURL(/accent=rose/)
+
+    await page.getByRole('radiogroup', { name: 'Mode' }).getByRole('radio', { name: 'Ink' }).click()
+    await expect(codePanel).toContainText('--color-surface: #0d0d0f;')
+
+    await page.reload()
+    await expect(codePanel).toContainText('--color-brand: #e11d48;')
+    await expect(page.getByRole('radiogroup', { name: 'Mode' }).getByRole('radio', { name: 'Ink' })).toHaveAttribute('aria-checked', 'true')
+
+    await page.getByRole('button', { name: 'Reset' }).click()
+    await expect(codePanel).toContainText('--color-brand: #4f46e5;')
+    await expect(page).not.toHaveURL(/accent=/)
+  })
 })
 
 test('switches the site to persistent dark mode', async ({ page }) => {
