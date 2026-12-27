@@ -10,12 +10,14 @@ export const featuredComponents = [
   // violet phone, then the five web pieces that scored 5. The home tab shows
   // exactly these two rows; the rest feed the quick look and other tabs.
   'ios/now-playing-expand',
-  'application/pipeline-flow',
-  'application/agent-timeline',
+  'application/halftone-scene',
+  'application/particle-word-swap',
   'application/usage-forecast',
   'application/onboarding-tour',
   'application/team-invite-roster',
   // Then the rest, strongest first.
+  'application/pipeline-flow',
+  'application/agent-timeline',
   'application/comparison-slider',
   'ios/share-fan',
   'application/window-range-chart',
@@ -212,6 +214,8 @@ export function orderForBrowsing(items) {
 
 // The newest showpieces: their cards carry a "New" tag instead of "Pro".
 export const newComponents = [
+  'application/halftone-scene',
+  'application/particle-word-swap',
   'application/agent-swarm',
   'application/agent-timeline',
   'application/pipeline-flow',
@@ -223,6 +227,8 @@ export const newComponents = [
 // Blocks, SwiftUI. Featured picks are mapped by hand; anything else is matched
 // on its slug and search terms, then falls back to its collection.
 const featuredLabels = {
+  'application/halftone-scene': 'Blocks',
+  'application/particle-word-swap': 'Marketing',
   'application/agent-swarm': 'Agents',
   'application/agent-timeline': 'Agents',
   'application/pipeline-flow': 'Data',
