@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "name": "application-agent-state-particles",
+  "title": "Agent State Particles",
+  "description": "A 3D particle glyph that morphs into a different shape for each agent state (reading rings, recall helix, weighing orbits, search shell, drafting spiral, listening ripples, planning cube, converging core), with a state picker, a live status line and particles that scatter from the pointer.",
+  "category": "application/loaders",
+  "section": "ai-and-agents",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "agent",
+    "ai",
+    "status",
+    "thinking",
+    "particles",
+    "canvas",
+    "3d",
+    "morph",
+    "loader"
+  ],
+  "useWhen": [
+    "An agent or assistant runs for seconds to minutes and you want each phase (reading, searching, drafting, planning) to look different, not one generic spinner.",
+    "A hero or empty panel of an AI product needs a living centerpiece that also tells the user what the agent is doing right now.",
+    "You stream agent phase events and want a single place to map each event name to a shape and a plain-language status line."
+  ],
+  "avoidWhen": [
+    "You need the step-by-step history of a run; use `application-agent-timeline`, which lists every step instead of showing only the current one.",
+    "The wait is under a second or happens inline in a button; a small spinner such as `application-shader-spinners` is lighter.",
+    "The page already has a heavy canvas or WebGL scene in view; two animated particle fields compete for attention and battery."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The glyph canvas is square and caps at 16 rem, centered; it resizes with a ResizeObserver and redraws at device pixel ratio up to 2. State chips wrap onto two or three centered rows on narrow cards, so nothing scrolls sideways at 340 px.",
+  "accessibility": [
+    "The state picker is a radio group of native buttons with roving tabindex: arrow keys, Home and End move the selection, and aria-checked marks the active state.",
+    "The status line is aria-live polite, so screen readers hear 'Searching your library…' when the phase changes; the canvas itself is aria-hidden.",
+    "Under prefers-reduced-motion the glyph stops rotating, each shape appears in place without the spring morph, and auto-cycling is off."
+  ],
+  "compatibleWith": [
+    "application-agent-timeline",
+    "application-prompt-morph-field",
+    "application-voice-mood-capsule"
+  ],
+  "variants": [
+    {
+      "id": "agent-state-particles-1",
+      "title": "Agent state glyph",
+      "description": "A white card with a violet radial wash: the particle glyph, the status line and detail, and eight state chips; Reading is selected.",
+      "source": {
+        "html": "../../../../public/examples/application/agent-state-particles/1.html",
+        "tsx": "tsx/AgentStateParticlesVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "reading",
+        "recalling",
+        "weighing",
+        "searching",
+        "drafting",
+        "listening",
+        "planning",
+        "converging",
+        "hover",
+        "focus-visible"
+      ],
+      "accessibility": [
+        "The state is named in text and in the chip, never by the shape alone."
+      ]
+    },
+    {
+      "id": "agent-state-particles-1-dark",
+      "title": "Agent state glyph (Dark)",
+      "description": "The same glyph on a near-black card with a plum glow; particles blend additively so they read as light, and the selected chip is violet-400 with dark text.",
+      "source": {
+        "html": "../../../../public/examples/application/agent-state-particles/1-dark.html",
+        "tsx": "tsx/AgentStateParticlesVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "reading",
+        "recalling",
+        "weighing",
+        "searching",
+        "drafting",
+        "listening",
+        "planning",
+        "converging",
+        "hover",
+        "focus-visible"
+      ],
+      "accessibility": [
+        "Chip text and status colors are tuned for AA contrast on gray-900, not inverted from the light card."
+      ]
+    }
+  ]
+}
