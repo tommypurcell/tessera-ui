@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en" class="dark bg-gray-950 font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Truchet Cube Field (dark)</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-xl bg-gray-950 p-6">
+    <section data-tessera-root class="relative isolate h-[460px] w-full overflow-hidden rounded-2xl border border-gray-800 bg-gray-950" aria-label="Truchet cube field">
+      <canvas data-truchet-canvas class="absolute inset-0 size-full cursor-pointer touch-pan-y" aria-hidden="true"></canvas>
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-gray-950 via-gray-950/80 to-transparent"></div>
+      <div class="absolute inset-x-3 bottom-3 rounded-xl border border-white/10 bg-gray-900/75 p-4 shadow-lg shadow-black/40 backdrop-blur-md sm:inset-x-auto sm:left-4 sm:bottom-4 sm:max-w-xs">
+        <p class="text-xs font-medium tracking-wide text-indigo-300 uppercase">Pattern field</p>
+        <h2 class="mt-1 text-base font-semibold text-balance sm:text-lg text-white">Every tile turns when the wave reaches it</h2>
+        <p class="mt-1 hidden text-sm text-gray-300 sm:block">Move across the blocks to lift them. Tap anywhere to send a ripple.</p>
+        <div class="mt-3 flex flex-wrap gap-2">
+          <button type="button" data-shuffle-button class="rounded-lg bg-indigo-400 px-3 py-1.5 text-sm font-medium text-indigo-950 hover:bg-indigo-300 focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 focus-visible:outline-none">Shuffle tiles</button>
+          <button type="button" data-motion-button aria-pressed="false" class="rounded-lg border border-gray-700 bg-gray-900 px-3 py-1.5 text-sm font-medium text-gray-100 hover:bg-gray-800 aria-pressed:border-indigo-400 aria-pressed:bg-indigo-400 aria-pressed:text-indigo-950 focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 focus-visible:outline-none">Pause motion</button>
+        </div>
+      </div>
+    </section>
+    <script>
+      ;(function () {
+        "use strict";
+        const TRUCHET_SPRING_STIFFNESS = 0.09;
+        const TRUCHET_SPRING_DAMPING = 0.78;
+        const TRUCHET_RIPPLE_SPEED_CELLS_PER_SECOND = 14;
+        function mount(root, options) {
+            const canvasElement = root.querySelector('[data-truchet-canvas]');
+            const shuffleButton = root.querySelector('[data-shuffle-button]');
+            const motionButton = root.querySelector('[data-motion-button]');
+            const drawingContext = canvasElement.getContext('2d');
+            if (!drawingContext)
+                return () => { };
+            const context = drawingContext;
+            const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+            const palette = options.palette;
+            let canvasWidth = 0;
+            let canvasHeight = 0;
+            let tileWidth = 48;
+            let tileHeight = 24;
+            let unitHeight = 22;
+            let gridSize = 0;
+            let originX = 0;
+            let originY = 0;
+            let columns = [];
+            let pointerCell = null;
+            let frameId = 0;
+            let isVisible = true;
+            let isMotionPaused = false;
+            let ripples = [];
+            let lastAutoPulseAt = 0;
+            function isReducedMotion() {
+                return reducedMotionQuery.matches || isMotionPaused;
+            }
+            function readColumn(cellI, cellJ) {
+                if (cellI < 0 || cellJ < 0 || cellI >= gridSize || cellJ >= gridSize)
+                    return null;
+                return columns[cellI * gridSize + cellJ];
+            }
+            function projectPoint(cellI, cellJ, heightUnits) {
+                return {
+                    x: originX + (cellI - cellJ) * (tileWidth / 2),
+                    y: originY + (cellI + cellJ) * (tileHeight / 2) - heightUnits * unitHeight,
+                };
+            }
+            function seedOrientation(cellI, cellJ) {
+                const hashed = Math.sin(cellI * 127.1 + cellJ * 311.7) * 43758.5453;
+                return hashed - Math.floor(hashed) > 0.5 ? 1 : 0;
+            }
+            // Integer terraces so the field reads as stacked blocks, not a flat pattern.
+            function seedBaseHeight(cellI, cellJ) {
+                const terrain = Math.sin(cellI * 0.62 + 1.3) * Math.cos(cellJ * 0.54 - 0.4) * 1.6 + Math.sin((cellI + cellJ) * 0.31) * 0.9;
+                return Math.max(0, Math.round(terrain));
+            }
+            function resizeCanvas() {
+                const bounds = canvasElement.getBoundingClientRect();
+                const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+                canvasWidth = Math.max(1, bounds.width);
+                canvasHeight = Math.max(1, bounds.height);
+                canvasElement.width = Math.round(canvasWidth * pixelRatio);
+                canvasElement.height = Math.round(canvasHeight * pixelRatio);
+                context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+                tileWidth = Math.max(46, Math.min(76, canvasWidth / 6));
+                tileHeight = tileWidth / 2;
+                unitHeight = tileHeight * 0.95;
+                const nextGridSize = Math.ceil(canvasWidth / tileWidth + canvasHeight / tileHeight) + 3;
+                if (nextGridSize !== gridSize) {
+                    gridSize = nextGridSize;
+                    columns = [];
+                    for (let cellI = 0; cellI < gridSize; cellI++) {
+                        for (let cellJ = 0; cellJ < gridSize; cellJ++) {
+                            const baseHeight = seedBaseHeight(cellI, cellJ);
+                            columns.push({ baseHeight, height: baseHeight, velocity: 0, orientation: seedOrientation(cellI, cellJ), popUntil: 0 });
+                        }
+                    }
+                }
+                originX = canvasWidth / 2;
+                originY = canvasHeight / 2 - gridSize * (tileHeight / 2);
+            }
+            function traceTruchetTile(orientation) {
+                context.beginPath();
+                if (orientation === 0) {
+                    context.moveTo(0.5, 0);
+                    context.arc(0, 0, 0.5, 0, Math.PI / 2);
+                    context.moveTo(1, 0.5);
+                    context.arc(1, 1, 0.5, -Math.PI / 2, Math.PI, true);
+                }
+                else {
+                    context.moveTo(0, 0.5);
+                    context.arc(0, 1, 0.5, -Math.PI / 2, 0);
+                    context.moveTo(0.5, 0);
+                    context.arc(1, 0, 0.5, Math.PI, Math.PI / 2, true);
+                }
+            }
+            function drawFace(corner, edgeU, edgeV, fillColor, orientation, clipTop, clipBottom) {
+                const pixelRatio = canvasElement.width / canvasWidth;
+                context.save();
+                context.setTransform(edgeU.x * pixelRatio, edgeU.y * pixelRatio, edgeV.x * pixelRatio, edgeV.y * pixelRatio, corner.x * pixelRatio, corner.y * pixelRatio);
+                context.beginPath();
+                context.rect(-0.02, clipTop - 0.02, 1.04, clipBottom - clipTop + 0.04);
+                context.fillStyle = fillColor;
+                context.fill();
+                context.clip();
+                traceTruchetTile(orientation);
+                context.lineCap = 'round';
+                if (palette.inkGlow !== 'transparent') {
+                    context.strokeStyle = palette.inkGlow;
+                    context.lineWidth = 0.26;
+                    context.stroke();
+                }
+                context.strokeStyle = palette.ink;
+                context.lineWidth = 0.1;
+                context.stroke();
+                context.beginPath();
+                context.rect(0, clipTop, 1, clipBottom - clipTop);
+                context.strokeStyle = palette.edge;
+                context.lineWidth = 0.035;
+                context.stroke();
+                context.restore();
+            }
+            function drawSideFace(cellI, cellJ, isRightSide, column, neighbourHeight) {
+                const visibleBottom = Math.max(neighbourHeight, -0.5);
+                if (column.height <= visibleBottom + 0.01)
+                    return;
+                const fillColor = isRightSide ? palette.rightFace : palette.leftFace;
+                const startI = isRightSide ? cellI + 1 : cellI;
+                const startJ = isRightSide ? cellJ : cellJ + 1;
+                const endI = cellI + 1;
+                const endJ = cellJ + 1;
+                for (let levelIndex = 0; column.height - levelIndex > visibleBottom; levelIndex++) {
+                    const levelTop = column.height - levelIndex;
+                    const corner = projectPoint(startI, startJ, levelTop);
+                    const cornerAlongEdge = projectPoint(endI, endJ, levelTop);
+                    const edgeU = { x: cornerAlongEdge.x - corner.x, y: cornerAlongEdge.y - corner.y };
+                    const edgeV = { x: 0, y: unitHeight };
+                    const clipBottom = Math.min(1, levelTop - visibleBottom);
+                    drawFace(corner, edgeU, edgeV, fillColor, (column.orientation + levelIndex + (isRightSide ? 1 : 0)) % 2, 0, clipBottom);
+                }
+            }
+            function drawField() {
+                context.fillStyle = palette.background;
+                context.fillRect(0, 0, canvasWidth, canvasHeight);
+                for (let diagonalIndex = 0; diagonalIndex <= (gridSize - 1) * 2; diagonalIndex++) {
+                    for (let cellI = Math.max(0, diagonalIndex - gridSize + 1); cellI <= Math.min(gridSize - 1, diagonalIndex); cellI++) {
+                        const cellJ = diagonalIndex - cellI;
+                        const column = columns[cellI * gridSize + cellJ];
+                        const topCorner = projectPoint(cellI, cellJ, column.height);
+                        if (topCorner.x < -tileWidth || topCorner.x > canvasWidth + tileWidth)
+                            continue;
+                        if (topCorner.y < -tileHeight * 2 || topCorner.y > canvasHeight + tileHeight * 6)
+                            continue;
+                        const rightNeighbour = readColumn(cellI + 1, cellJ);
+                        const leftNeighbour = readColumn(cellI, cellJ + 1);
+                        drawSideFace(cellI, cellJ, true, column, rightNeighbour ? rightNeighbour.height : -0.5);
+                        drawSideFace(cellI, cellJ, false, column, leftNeighbour ? leftNeighbour.height : -0.5);
+                        const alongI = projectPoint(cellI + 1, cellJ, column.height);
+                        const alongJ = projectPoint(cellI, cellJ + 1, column.height);
+                        drawFace(topCorner, { x: alongI.x - topCorner.x, y: alongI.y - topCorner.y }, { x: alongJ.x - topCorner.x, y: alongJ.y - topCorner.y }, palette.topFace, column.orientation, 0, 1);
+                    }
+                }
+            }
+            function readTargetHeight(cellI, cellJ, timeSeconds, column, now) {
+                let targetHeight = column.baseHeight;
+                if (!isReducedMotion()) {
+                    targetHeight += 0.18 * Math.sin(cellI * 0.55 + timeSeconds * 1.1) * Math.sin(cellJ * 0.48 - timeSeconds * 0.8);
+                }
+                if (pointerCell) {
+                    const distanceSquared = (cellI + 0.5 - pointerCell.cellI) ** 2 + (cellJ + 0.5 - pointerCell.cellJ) ** 2;
+                    targetHeight += options.liftHeight * Math.exp(-distanceSquared / 3.2);
+                }
+                if (column.popUntil > now)
+                    targetHeight += 1.1;
+                return targetHeight;
+            }
+            function advanceRipples(now) {
+                ripples = ripples.filter((ripple) => {
+                    const radius = ((now - ripple.startedAt) / 1000) * TRUCHET_RIPPLE_SPEED_CELLS_PER_SECOND;
+                    for (let cellI = 0; cellI < gridSize; cellI++) {
+                        for (let cellJ = 0; cellJ < gridSize; cellJ++) {
+                            const cellIndex = cellI * gridSize + cellJ;
+                            if (ripple.flippedCells.has(cellIndex))
+                                continue;
+                            if (Math.hypot(cellI - ripple.centerI, cellJ - ripple.centerJ) <= radius) {
+                                ripple.flippedCells.add(cellIndex);
+                                const column = columns[cellIndex];
+                                column.orientation = 1 - column.orientation;
+                                column.velocity += 0.32;
+                            }
+                        }
+                    }
+                    return radius < gridSize * 1.5;
+                });
+            }
+            function stepFrame(now) {
+                frameId = 0;
+                const timeSeconds = now / 1000;
+                advanceRipples(now);
+                if (!pointerCell && now - lastAutoPulseAt > 2600) {
+                    lastAutoPulseAt = now;
+                    const centerI = Math.floor(gridSize / 2) + Math.round((Math.random() - 0.5) * 6);
+                    const centerJ = Math.floor(gridSize / 2) + Math.round((Math.random() - 0.5) * 6);
+                    const pulsedColumn = readColumn(centerI, centerJ);
+                    if (pulsedColumn)
+                        pulsedColumn.popUntil = now + 700;
+                }
+                for (let cellI = 0; cellI < gridSize; cellI++) {
+                    for (let cellJ = 0; cellJ < gridSize; cellJ++) {
+                        const column = columns[cellI * gridSize + cellJ];
+                        const targetHeight = readTargetHeight(cellI, cellJ, timeSeconds, column, now);
+                        column.velocity = (column.velocity + (targetHeight - column.height) * TRUCHET_SPRING_STIFFNESS) * TRUCHET_SPRING_DAMPING;
+                        column.height += column.velocity;
+                    }
+                }
+                drawField();
+                requestFrame();
+            }
+            function settleInstantly() {
+                const now = performance.now();
+                for (const ripple of ripples) {
+                    for (let cellIndex = 0; cellIndex < columns.length; cellIndex++) {
+                        if (!ripple.flippedCells.has(cellIndex))
+                            columns[cellIndex].orientation = 1 - columns[cellIndex].orientation;
+                    }
+                }
+                ripples = [];
+                for (let cellI = 0; cellI < gridSize; cellI++) {
+                    for (let cellJ = 0; cellJ < gridSize; cellJ++) {
+                        const column = columns[cellI * gridSize + cellJ];
+                        column.height = readTargetHeight(cellI, cellJ, 0, column, now);
+                        column.velocity = 0;
+                    }
+                }
+                drawField();
+            }
+            function requestFrame() {
+                if (frameId || !isVisible)
+                    return;
+                if (isReducedMotion()) {
+                    settleInstantly();
+                    return;
+                }
+                frameId = requestAnimationFrame(stepFrame);
+            }
+            function readPointerCell(clientX, clientY) {
+                const bounds = canvasElement.getBoundingClientRect();
+                const localX = clientX - bounds.left - originX;
+                const localY = clientY - bounds.top - originY + options.liftHeight * unitHeight * 0.5;
+                const differenceIJ = localX / (tileWidth / 2);
+                const sumIJ = localY / (tileHeight / 2);
+                return { cellI: (sumIJ + differenceIJ) / 2, cellJ: (sumIJ - differenceIJ) / 2 };
+            }
+            function handlePointerMove(pointerEvent) {
+                pointerCell = readPointerCell(pointerEvent.clientX, pointerEvent.clientY);
+                requestFrame();
+            }
+            function handlePointerLeave() {
+                pointerCell = null;
+                requestFrame();
+            }
+            function startRipple(centerI, centerJ) {
+                ripples.push({ centerI, centerJ, startedAt: performance.now(), flippedCells: new Set() });
+                requestFrame();
+            }
+            function handleCanvasClick(pointerEvent) {
+                const clickedCell = readPointerCell(pointerEvent.clientX, pointerEvent.clientY);
+                startRipple(clickedCell.cellI, clickedCell.cellJ);
+            }
+            function handleShuffleClick() {
+                startRipple(gridSize / 2, gridSize / 2);
+            }
+            function handleMotionClick() {
+                isMotionPaused = !isMotionPaused;
+                motionButton?.setAttribute('aria-pressed', String(isMotionPaused));
+                if (frameId) {
+                    cancelAnimationFrame(frameId);
+                    frameId = 0;
+                }
+                requestFrame();
+            }
+            function handleReducedMotionChange() {
+                requestFrame();
+            }
+            resizeCanvas();
+            const resizeObserver = 'ResizeObserver' in window ? new ResizeObserver(() => { resizeCanvas(); if (isReducedMotion())
+                settleInstantly();
+            else
+                requestFrame(); }) : null;
+            resizeObserver?.observe(canvasElement);
+            const visibilityObserver = 'IntersectionObserver' in window
+                ? new IntersectionObserver(([visibilityEntry]) => {
+                    isVisible = visibilityEntry.isIntersecting;
+                    if (!isVisible && frameId) {
+                        cancelAnimationFrame(frameId);
+                        frameId = 0;
+                    }
+                    else
+                        requestFrame();
+                })
+                : null;
+            visibilityObserver?.observe(root);
+            root.addEventListener('pointermove', handlePointerMove);
+            root.addEventListener('pointerleave', handlePointerLeave);
+            canvasElement.addEventListener('click', handleCanvasClick);
+            shuffleButton?.addEventListener('click', handleShuffleClick);
+            motionButton?.addEventListener('click', handleMotionClick);
+            reducedMotionQuery.addEventListener('change', handleReducedMotionChange);
+            requestFrame();
+            return () => {
+                if (frameId)
+                    cancelAnimationFrame(frameId);
+                resizeObserver?.disconnect();
+                visibilityObserver?.disconnect();
+                root.removeEventListener('pointermove', handlePointerMove);
+                root.removeEventListener('pointerleave', handlePointerLeave);
+                canvasElement.removeEventListener('click', handleCanvasClick);
+                shuffleButton?.removeEventListener('click', handleShuffleClick);
+                motionButton?.removeEventListener('click', handleMotionClick);
+                reducedMotionQuery.removeEventListener('change', handleReducedMotionChange);
+            };
+        }
+
+        mount(document.querySelector('[data-tessera-root]'), {"liftHeight":2.4,"palette":{"background":"#0b0b14","topFace":"#1b1b2e","leftFace":"#15152a","rightFace":"#0c0c18","ink":"#c7d2fe","inkGlow":"rgba(129,140,248,0.28)","edge":"rgba(199,210,254,0.16)"}})
+      })()
+    </script>
+  </body>
+</html>
