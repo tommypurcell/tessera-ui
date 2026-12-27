@@ -371,7 +371,7 @@ export default function LivePreview({ example, thumbnails, title, bare = false, 
     boxObserver.observe(box)
     // Hovering the grid card deepens the component's shadow inside the frame.
     const card = bare ? null : box.closest('.lib-card')
-    const setHover = (on) => () => frame.contentDocument?.documentElement.toggleAttribute('data-hover', on)
+    const setHover = (on) => () => frame.contentDocument?.documentElement?.toggleAttribute('data-hover', on)
     const hoverOn = setHover(true)
     const hoverOff = setHover(false)
     card?.addEventListener('pointerenter', hoverOn)
