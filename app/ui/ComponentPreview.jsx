@@ -210,9 +210,9 @@ export default function ComponentPreview({
   }
 
   const tabClass = (isActive) =>
-    `rounded-lg px-3.5 py-1.5 text-sm font-medium transition-colors ${isActive ? 'bg-white text-gray-950 shadow-sm' : 'text-gray-500 hover:text-gray-950'}`
+    `rounded-md px-2.5 py-1 text-sm font-medium transition-colors ${isActive ? 'bg-gray-100 text-gray-950' : 'text-gray-500 hover:text-gray-950'}`
   const iconButtonClass = (isActive) =>
-    `rounded-lg p-2 transition-colors ${isActive ? 'bg-gray-100 text-gray-950' : 'text-gray-500 hover:bg-gray-100 hover:text-gray-950'}`
+    `rounded-md p-1.5 transition-colors ${isActive ? 'bg-gray-100 text-gray-950' : 'text-gray-400 hover:bg-gray-100 hover:text-gray-950'}`
 
   return (
     <section id={component.id} className={`scroll-mt-24 ${themeVisibility ?? ''}`}>
@@ -228,62 +228,63 @@ export default function ComponentPreview({
         </>
       )}
 
-      <div className={`${isOnlyVariant ? '' : 'mt-4 '}flex flex-wrap items-center justify-between gap-3`}>
-        <div role="tablist" aria-label="Preview or code" className="inline-flex rounded-xl border border-gray-200 bg-gray-100 p-1">
-          <button type="button" role="tab" aria-selected={isPreviewVisible} onClick={() => setIsPreviewVisible(true)} className={tabClass(isPreviewVisible)}>
-            Preview
-          </button>
-          <button type="button" role="tab" aria-selected={!isPreviewVisible} onClick={() => setIsPreviewVisible(false)} className={tabClass(!isPreviewVisible)}>
-            Code
-          </button>
-        </div>
-
-        <div className="flex items-center gap-1">
-          {isPreviewVisible && (
-            <button
-              type="button"
-              title="Replay"
-              aria-label="Replay preview"
-              onClick={() => setReplayCount((count) => count + 1)}
-              className={iconButtonClass(false)}
-            >
-              <RotateCcw className="size-4" />
+      <div ref={stageReference} className={`${isOnlyVariant ? '' : 'mt-4 '}overflow-hidden rounded-2xl border border-gray-200 [&:fullscreen]:flex [&:fullscreen]:flex-col ${component.dark ? 'bg-[#0a0a0b]' : 'bg-[#fafafa]'}`}>
+        <div className="flex items-center justify-between gap-2 border-b border-gray-200 bg-white px-2 py-1.5 dark:bg-[#111112]">
+          <div role="tablist" aria-label="Preview or code" className="inline-flex gap-0.5">
+            <button type="button" role="tab" aria-selected={isPreviewVisible} onClick={() => setIsPreviewVisible(true)} className={tabClass(isPreviewVisible)}>
+              Preview
             </button>
-          )}
-          {isPreviewVisible &&
-            previewWidths.map(({ label, width, icon: Icon }) => (
+            <button type="button" role="tab" aria-selected={!isPreviewVisible} onClick={() => setIsPreviewVisible(false)} className={tabClass(!isPreviewVisible)}>
+              Code
+            </button>
+          </div>
+
+          <div className="flex items-center gap-0.5">
+            {isPreviewVisible && (
               <button
                 type="button"
-                title={label}
-                aria-label={`${label} preview`}
-                aria-pressed={previewWidth === width}
-                key={width}
-                onClick={() => setPreviewWidth(width)}
-                className={`${iconButtonClass(previewWidth === width)} max-sm:hidden`}
+                title="Replay"
+                aria-label="Replay preview"
+                onClick={() => setReplayCount((count) => count + 1)}
+                className={iconButtonClass(false)}
               >
-                <Icon className="size-4" />
+                <RotateCcw className="size-4" />
               </button>
-            ))}
-          {isPreviewVisible && !proLock && (
-          <button
-            type="button"
-            onClick={copyCode}
-            title={`Copy ${selectedCodeFormat.toUpperCase()}`}
-            className={iconButtonClass(false)}
-            aria-label={`Copy ${selectedCodeFormat.toUpperCase()} code`}
-          >
-            {hasCopiedCode ? <Check className="size-4 text-green-600" /> : <Copy className="size-4" />}
-          </button>
-          )}
-          {isPreviewVisible && (
-            <button type="button" title="Full screen" aria-label="Show preview full screen" onClick={openFullscreen} className={iconButtonClass(false)}>
-              <Expand className="size-4" />
+            )}
+            {isPreviewVisible && <span aria-hidden="true" className="mx-1 h-4 w-px bg-gray-200 max-sm:hidden" />}
+            {isPreviewVisible &&
+              previewWidths.map(({ label, width, icon: Icon }) => (
+                <button
+                  type="button"
+                  title={label}
+                  aria-label={`${label} preview`}
+                  aria-pressed={previewWidth === width}
+                  key={width}
+                  onClick={() => setPreviewWidth(width)}
+                  className={`${iconButtonClass(previewWidth === width)} max-sm:hidden`}
+                >
+                  <Icon className="size-4" />
+                </button>
+              ))}
+            {isPreviewVisible && <span aria-hidden="true" className="mx-1 h-4 w-px bg-gray-200 max-sm:hidden" />}
+            {isPreviewVisible && !proLock && (
+            <button
+              type="button"
+              onClick={copyCode}
+              title={`Copy ${selectedCodeFormat.toUpperCase()}`}
+              className={iconButtonClass(false)}
+              aria-label={`Copy ${selectedCodeFormat.toUpperCase()} code`}
+            >
+              {hasCopiedCode ? <Check className="size-4 text-green-600" /> : <Copy className="size-4" />}
             </button>
-          )}
+            )}
+            {isPreviewVisible && (
+              <button type="button" title="Full screen" aria-label="Show preview full screen" onClick={openFullscreen} className={iconButtonClass(false)}>
+                <Expand className="size-4" />
+              </button>
+            )}
+          </div>
         </div>
-      </div>
-
-      <div ref={stageReference} className={`mt-3 overflow-hidden rounded-2xl border border-gray-200 ${component.dark ? 'bg-[#0a0a0b]' : 'bg-[#fafafa]'}`}>
       {isPreviewVisible ? (
         <iframe
           key={replayCount}
@@ -292,7 +293,7 @@ export default function ComponentPreview({
           title={component.title}
           loading={component.index === 1 && !component.dark ? 'eager' : 'lazy'}
           onLoad={handlePreviewLoad}
-          className={`mx-auto block w-full transition-[max-width] duration-300 ${component.wrapper ?? ''} ${component.dark ? 'bg-[#0a0a0b]' : 'preview-frame--light bg-[#fafafa]'} [:fullscreen_&]:h-full!`}
+          className={`mx-auto block w-full transition-[max-width] duration-300 ${component.wrapper ?? ''} ${component.dark ? 'bg-[#0a0a0b]' : 'preview-frame--light bg-[#fafafa]'} [:fullscreen_&]:h-auto! [:fullscreen_&]:flex-1`}
           style={{
             maxWidth: previewWidth,
             ...(component.wrapper ? {} : { height: `${previewHeight}px` }),
