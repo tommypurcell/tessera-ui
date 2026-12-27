@@ -408,7 +408,7 @@ export default function LivePreview({ example, thumbnails, title, bare = false, 
   return (
     <div
       ref={boxReference}
-      className={`absolute inset-0 overflow-hidden ${cropped ? '[mask-image:linear-gradient(to_bottom,#000_calc(100%-56px),transparent_calc(100%-4px))]' : ''}`}
+      className={`absolute inset-0 overflow-hidden ${bare ? '' : 'z-[2]'} ${cropped ? '[mask-image:linear-gradient(to_bottom,#000_calc(100%-56px),transparent_calc(100%-4px))]' : ''}`}
     >
       {near && thumbnail && (!ready || !src) && (
         <img
