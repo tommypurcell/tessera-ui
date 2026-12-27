@@ -40,9 +40,9 @@ function InlineCode({ text }) {
 // Previous / next within the component's own category, with the counter.
 function PrevNext({ category, previous, next, position, total, groupName, className = '' }) {
   return (
-    <div className={`flex shrink-0 items-center gap-2 ${className}`}>
-      <span className="mr-1 text-sm text-gray-500 tabular-nums">
-        {position} of {total} in {groupName}
+    <div className={`flex shrink-0 items-center gap-0.5 ${className}`}>
+      <span className="mx-1 text-sm text-gray-400 tabular-nums" title={`${position} of ${total} in ${groupName}`}>
+        {position} / {total}
       </span>
       {[
         { item: previous, label: 'Previous component', Icon: ChevronLeft },
@@ -53,12 +53,12 @@ function PrevNext({ category, previous, next, position, total, groupName, classN
             key={label}
             href={`/components/${category}/${item.slug}`}
             aria-label={`${label}: ${item.title}`}
-            className="inline-flex size-9 items-center justify-center rounded-lg border border-gray-200 text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-950"
+            className="inline-flex size-8 items-center justify-center rounded-md text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-950"
           >
             <Icon className="size-4" />
           </Link>
         ) : (
-          <span key={label} aria-hidden="true" className="inline-flex size-9 items-center justify-center rounded-lg border border-gray-200 text-gray-300 dark:text-gray-700">
+          <span key={label} aria-hidden="true" className="inline-flex size-8 items-center justify-center rounded-md text-gray-300 dark:text-gray-700">
             <Icon className="size-4" />
           </span>
         ),
@@ -197,42 +197,35 @@ export default async function ComponentPage({ params }) {
         <ComponentsSidebar groups={sidebarGroups} />
         <main id="main-content" className="flex min-w-0 flex-1 justify-center gap-12 px-4 py-6 xl:px-10">
           <div className="w-full max-w-6xl min-w-0">
-            <div className="flex items-center justify-between gap-4">
-              <nav aria-label="Breadcrumb" className="hidden min-w-0 items-center gap-2 text-sm text-gray-500 sm:flex">
-                <Link href="/components" className="hover:text-gray-950">Components</Link>
-                <ChevronRight className="size-3.5 shrink-0" />
-                <Link href={`/components/${category}`} className="truncate hover:text-gray-950">{categoryTitle}</Link>
-                <ChevronRight className="size-3.5 shrink-0" />
-                <span className="truncate text-gray-950">{component.title}</span>
-              </nav>
-              <nav aria-label="Breadcrumb" className="sm:hidden">
-                <Link href={`/components/${category}`} className="-ml-1 inline-flex items-center gap-1 text-sm text-gray-500 hover:text-gray-950">
-                  <ChevronLeft className="size-4" />
-                  {categoryTitle}
-                </Link>
-              </nav>
-              <PrevNext
-                category={category}
-                previous={previous}
-                next={next}
-                position={position + 1}
-                total={siblings.length}
-                groupName={groupName}
-                className="max-sm:hidden"
-              />
-            </div>
-
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-              <h1 className="flex flex-wrap items-center gap-3 text-3xl font-medium tracking-tight text-gray-950">
-                {component.title}
+            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+              <div className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1">
+                <nav aria-label="Breadcrumb" className="max-sm:w-full">
+                  <Link href={`/components/${category}`} className="inline-flex items-center gap-1 text-sm tracking-tight text-gray-400 transition-colors hover:text-gray-950 sm:text-2xl">
+                    <ChevronLeft className="-ml-1 size-4 sm:hidden" />
+                    {categoryTitle}
+                    <span aria-hidden="true" className="ml-1.5 max-sm:hidden">/</span>
+                  </Link>
+                </nav>
+                <h1 className="text-2xl font-medium tracking-tight text-gray-950">{component.title}</h1>
                 {isPro && (
-                  <span className="rounded-full border border-gray-300 px-2 py-0.5 text-xs font-medium tracking-normal text-gray-700">Pro</span>
+                  <span className="rounded-full border border-gray-300 px-2 py-0.5 text-xs font-medium text-gray-700">Pro</span>
                 )}
-              </h1>
-              <CopyPageButton className="max-sm:hidden" markdownHref={`/components/${category}/${slug}/markdown.md`} />
+              </div>
+              <div className="flex items-center gap-1 max-sm:hidden">
+                <CopyPageButton iconOnly markdownHref={`/components/${category}/${slug}/markdown.md`} />
+                <PrevNext
+                  category={category}
+                  previous={previous}
+                  next={next}
+                  position={position + 1}
+                  total={siblings.length}
+                  groupName={groupName}
+                  className="max-sm:hidden"
+                />
+              </div>
             </div>
 
-            <div className="mt-5 space-y-14">
+            <div className="mt-4 space-y-14">
               {previews.map((preview) => (
                 <ComponentPreview
                   key={preview.id}
