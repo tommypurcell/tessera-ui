@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "name": "application-time-of-day-scene",
+  "title": "Time Of Day Scene",
+  "description": "A layered parallax creek landscape (sky, hills, trees, a cabin, a sparkling creek) whose lighting switches between Afternoon, Golden hour, Blue hour and Night: sky, sun and moon arc, light wash and shadows animate, cabin windows glow and fireflies drift at night.",
+  "category": "application/motion",
+  "section": "motion-and-effects",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "parallax",
+    "scene",
+    "time-of-day",
+    "landscape",
+    "canvas",
+    "weather",
+    "fireflies",
+    "hero",
+    "ambient"
+  ],
+  "useWhen": [
+    "A weather, travel or wellness header wants an ambient illustration that reflects the time of day or lets the visitor choose a mood.",
+    "A hero section should feel cozy and alive without video: slow clouds, drifting smoke, sparkling water and a pointer-driven parallax.",
+    "You want a segmented control that visibly changes a whole scene, not just a theme colour."
+  ],
+  "avoidWhen": [
+    "You need real weather or sun-position data; this is an illustration with four fixed presets, see `application-weather-widget` for data display.",
+    "The header sits on a page that already runs several animations; use a static image instead of a second continuous canvas.",
+    "The scene must match a brand illustration style exactly; the landscape is drawn in code and is hard to re-skin beyond its palette constants."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The scene fills the card width at a fixed 16 rem height and redraws at device pixel ratio up to 2 on resize; shapes scale from a 330 px reference width. The segmented control stretches across the card and its labels stay on one line down to 320 px.",
+  "accessibility": [
+    "The time-of-day control is a radio group of native buttons with roving tabindex: arrow keys, Home and End move the selection, and a sliding indicator follows aria-checked.",
+    "The clock time and a one-line weather summary are text in an aria-live polite region, so a change is announced; the canvas itself is aria-hidden.",
+    "Under prefers-reduced-motion the clouds, smoke, sparkles, fireflies and parallax stop, auto-cycling is off, and each preset shows as a still frame."
+  ],
+  "compatibleWith": [
+    "application-weather-widget",
+    "application-weather-forecast-row",
+    "application-water-style-shader"
+  ],
+  "variants": [
+    {
+      "id": "time-of-day-scene-1",
+      "title": "Creek scene",
+      "description": "A white card with the creek landscape on top (Afternoon, bright sky and sun), the place and clock time over the sky, and a four-segment pill control with a sliding white indicator.",
+      "source": {
+        "html": "../../../../public/examples/application/time-of-day-scene/1.html",
+        "tsx": "tsx/TimeOfDaySceneVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "afternoon",
+        "golden-hour",
+        "blue-hour",
+        "night",
+        "hover",
+        "focus-visible"
+      ],
+      "accessibility": [
+        "The chosen time is stated in text (clock and weather line), not only by the lighting."
+      ]
+    },
+    {
+      "id": "time-of-day-scene-1-dark",
+      "title": "Creek scene (Dark)",
+      "description": "The same scene on a near-black card; Night is selected first, so the moon, stars, lit cabin windows and fireflies show, and the indicator is indigo.",
+      "source": {
+        "html": "../../../../public/examples/application/time-of-day-scene/1-dark.html",
+        "tsx": "tsx/TimeOfDaySceneVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "afternoon",
+        "golden-hour",
+        "blue-hour",
+        "night",
+        "hover",
+        "focus-visible"
+      ],
+      "accessibility": [
+        "Segment labels and the indicator keep AA contrast on gray-900; the scene itself is the same art in both themes."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="en" class="font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Water Style Shader</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-xl bg-white p-6">
+    <section data-tessera-root class="w-full overflow-hidden rounded-2xl border border-gray-200 bg-white text-left shadow-sm" aria-label="Water style shader">
+      <div data-stage class="relative h-60 overflow-hidden">
+        <canvas data-canvas class="absolute inset-0 size-full touch-none" aria-hidden="true"></canvas>
+        <div class="pointer-events-none absolute inset-x-0 top-0 bg-linear-to-b from-black/65 to-transparent px-4 pb-8 pt-3">
+          <p data-style-label class="text-lg font-semibold tracking-tight text-white" aria-live="polite">Lagoon</p>
+          <p data-style-detail class="text-xs text-white/90">Transmission, caustics, reflections and foam.</p>
+        </div>
+        <p class="pointer-events-none absolute bottom-3 right-3 rounded-full bg-black/35 px-2.5 py-1 text-[0.6875rem] font-medium text-white/90 backdrop-blur-sm">Move or tap the water</p>
+      </div>
+      <div class="flex flex-col gap-3 px-4 pb-4 pt-3.5">
+        <div class="flex flex-col gap-1.5">
+          <p class="text-[0.6875rem] font-medium uppercase tracking-wider text-gray-500" id="water-style-label">Style</p>
+          <div class="flex flex-wrap gap-1.5" role="radiogroup" aria-labelledby="water-style-label">
+            <button type="button" role="radio" aria-checked="true" tabindex="0" data-style="lagoon" class="rounded-full border px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 border-gray-200 bg-white text-gray-600 hover:border-gray-300 hover:text-gray-900 aria-checked:border-gray-900 aria-checked:bg-gray-900 aria-checked:text-white focus-visible:outline-gray-900 inline-flex items-center gap-1.5"><span class="size-2 rounded-full bg-teal-500 ring-1 ring-black/10" aria-hidden="true"></span>Lagoon</button>
+            <button type="button" role="radio" aria-checked="false" tabindex="-1" data-style="woodblock" class="rounded-full border px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 border-gray-200 bg-white text-gray-600 hover:border-gray-300 hover:text-gray-900 aria-checked:border-gray-900 aria-checked:bg-gray-900 aria-checked:text-white focus-visible:outline-gray-900 inline-flex items-center gap-1.5"><span class="size-2 rounded-full bg-indigo-800 ring-1 ring-black/10" aria-hidden="true"></span>Woodblock</button>
+            <button type="button" role="radio" aria-checked="false" tabindex="-1" data-style="glow" class="rounded-full border px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 border-gray-200 bg-white text-gray-600 hover:border-gray-300 hover:text-gray-900 aria-checked:border-gray-900 aria-checked:bg-gray-900 aria-checked:text-white focus-visible:outline-gray-900 inline-flex items-center gap-1.5"><span class="size-2 rounded-full bg-cyan-400 ring-1 ring-black/10" aria-hidden="true"></span>Glow</button>
+            <button type="button" role="radio" aria-checked="false" tabindex="-1" data-style="lava" class="rounded-full border px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 border-gray-200 bg-white text-gray-600 hover:border-gray-300 hover:text-gray-900 aria-checked:border-gray-900 aria-checked:bg-gray-900 aria-checked:text-white focus-visible:outline-gray-900 inline-flex items-center gap-1.5"><span class="size-2 rounded-full bg-orange-500 ring-1 ring-black/10" aria-hidden="true"></span>Lava</button>
+            <button type="button" role="radio" aria-checked="false" tabindex="-1" data-style="ice" class="rounded-full border px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 border-gray-200 bg-white text-gray-600 hover:border-gray-300 hover:text-gray-900 aria-checked:border-gray-900 aria-checked:bg-gray-900 aria-checked:text-white focus-visible:outline-gray-900 inline-flex items-center gap-1.5"><span class="size-2 rounded-full bg-sky-200 ring-1 ring-black/10" aria-hidden="true"></span>Ice</button>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <p class="mr-1 text-[0.6875rem] font-medium uppercase tracking-wider text-gray-500">Layers</p>
+          <button type="button" aria-pressed="true" data-layer="foam" class="rounded-full border px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 border-gray-200 bg-white text-gray-500 hover:text-gray-900 aria-pressed:border-teal-600 aria-pressed:bg-teal-50 aria-pressed:text-teal-800 focus-visible:outline-teal-600">Foam</button>
+          <button type="button" aria-pressed="true" data-layer="reflection" class="rounded-full border px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 border-gray-200 bg-white text-gray-500 hover:text-gray-900 aria-pressed:border-teal-600 aria-pressed:bg-teal-50 aria-pressed:text-teal-800 focus-visible:outline-teal-600">Reflections</button>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      ;(function () {
+        "use strict";
+        const AUTO_CYCLE_DELAY_MS = 6500;
+        const IDLE_RIPPLE_DELAY_MS = 2600;
+        const RIPPLE_SLOT_COUNT = 8;
+        const RIPPLE_LIFETIME_SECONDS = 4;
+        const RIPPLE_SPAWN_DISTANCE_PX = 18;
+        const BLEND_SPEED = 3.2;
+        const HORIZON_HEIGHT = 0.24;
+        const CAMERA_HEIGHT = 1.1;
+        const FOCAL_LENGTH = 1.25;
+        const VERTEX_SHADER_SOURCE = [
+            'attribute vec2 aPosition;',
+            'void main() { gl_Position = vec4(aPosition, 0.0, 1.0); }',
+        ].join('\n');
+        const FRAGMENT_SHADER_SOURCE = `
+        precision highp float;
+        uniform vec2 uResolution;
+        uniform float uTime;
+        uniform vec4 uRipples[8];
+        uniform vec3 uSkyTop;
+        uniform vec3 uSkyHorizon;
+        uniform vec3 uDeep;
+        uniform vec3 uShallow;
+        uniform vec3 uGlowColor;
+        uniform vec3 uFoamColor;
+        uniform vec3 uSunColor;
+        uniform vec3 uHillColor;
+        uniform vec3 uBuoyA;
+        uniform vec3 uBuoyB;
+        uniform float uCaustic;
+        uniform float uCrack;
+        uniform float uHalo;
+        uniform float uGlow;
+        uniform float uSparkle;
+        uniform float uContour;
+        uniform float uFoam;
+        uniform float uReflect;
+        uniform float uSpecular;
+        uniform float uFlow;
+        uniform float uWave;
+        uniform float uCell;
+        uniform float uSunDisc;
+        uniform float uBuoyGlow;
+        uniform float uFoamOn;
+        uniform float uReflectOn;
+
+        const float HORIZON = 0.24;
+        const float CAMERA = 1.1;
+        const float FOCAL = 1.25;
+
+        vec2 hash22(vec2 point) {
+          point = vec2(dot(point, vec2(127.1, 311.7)), dot(point, vec2(269.5, 183.3)));
+          return fract(sin(point) * 43758.5453);
+        }
+        float hash21(vec2 point) { return fract(sin(dot(point, vec2(41.3, 289.1))) * 43758.5453); }
+        float noise(vec2 point) {
+          vec2 cell = floor(point);
+          vec2 local = fract(point);
+          local = local * local * (3.0 - 2.0 * local);
+          return mix(mix(hash21(cell), hash21(cell + vec2(1.0, 0.0)), local.x), mix(hash21(cell + vec2(0.0, 1.0)), hash21(cell + vec2(1.0, 1.0)), local.x), local.y);
+        }
+        float fbm(vec2 point) {
+          float total = 0.0;
+          float amplitude = 0.5;
+          for (int octave = 0; octave < 3; octave++) {
+            total += amplitude * noise(point);
+            point = point * 2.03 + vec2(1.7, 9.2);
+            amplitude *= 0.5;
+          }
+          return total;
+        }
+        vec3 voronoi(vec2 point, float time) {
+          vec2 cell = floor(point);
+          vec2 local = fract(point);
+          float nearest = 8.0;
+          float second = 8.0;
+          float cellId = 0.0;
+          for (int offsetY = -1; offsetY <= 1; offsetY++) {
+            for (int offsetX = -1; offsetX <= 1; offsetX++) {
+              vec2 grid = vec2(float(offsetX), float(offsetY));
+              vec2 jitter = hash22(cell + grid);
+              jitter = 0.5 + 0.5 * sin(time + 6.2831 * jitter);
+              vec2 delta = grid + jitter - local;
+              float distanceSquared = dot(delta, delta);
+              if (distanceSquared < nearest) {
+                second = nearest;
+                nearest = distanceSquared;
+                cellId = hash21(cell + grid);
+              } else if (distanceSquared < second) {
+                second = distanceSquared;
+              }
+            }
+          }
+          return vec3(sqrt(nearest), sqrt(second) - sqrt(nearest), cellId);
+        }
+
+        float rippleHeight(vec2 point, out float energy) {
+          float height = 0.0;
+          energy = 0.0;
+          for (int slot = 0; slot < 8; slot++) {
+            vec4 ripple = uRipples[slot];
+            if (ripple.w > 0.0) {
+              float distanceToCenter = length(point - ripple.xy);
+              float front = ripple.z * 1.5;
+              float band = exp(-pow((distanceToCenter - front) * 4.5, 2.0));
+              float fade = exp(-ripple.z * 0.8) * ripple.w;
+              height += sin((distanceToCenter - front) * 16.0) * band * fade * 0.05;
+              energy += band * fade;
+            }
+          }
+          return height;
+        }
+        float waveHeight(vec2 point, float time) {
+          float flowTime = time * uFlow;
+          float height = sin(dot(point, vec2(1.3, 0.5)) * 1.6 + flowTime * 0.9) * 0.05;
+          height += sin(dot(point, vec2(-0.6, 1.1)) * 2.7 + flowTime * 1.3) * 0.03;
+          height += (noise(point * 3.1 + vec2(flowTime * 0.35, -flowTime * 0.2)) - 0.5) * 0.06;
+          return height * uWave;
+        }
+
+        vec3 backdrop(vec2 screenPoint) {
+          float above = screenPoint.y - HORIZON;
+          float skyBlend = clamp(above * 2.6, 0.0, 1.0);
+          vec3 sky = mix(uSkyHorizon, uSkyTop, pow(skyBlend, 0.7));
+          vec2 sunCenter = vec2(0.2, HORIZON + 0.15);
+          float sunDistance = length(screenPoint - sunCenter);
+          sky = mix(sky, uSunColor, smoothstep(0.062, 0.056, sunDistance) * uSunDisc);
+          sky += uSunColor * 0.28 * uSunDisc * exp(-sunDistance * 7.0);
+          float hillTop = HORIZON + 0.03 + 0.028 * sin(screenPoint.x * 5.0 + 1.0) + 0.016 * sin(screenPoint.x * 13.0 + 2.0);
+          float hillMask = smoothstep(hillTop + 0.004, hillTop - 0.004, screenPoint.y);
+          return mix(sky, mix(uHillColor, uSkyHorizon, 0.22), hillMask);
+        }
+
+        vec4 buoy(vec2 point, vec2 center, float radius) {
+          vec2 local = (point - center) / radius;
+          float radiusSquared = dot(local, local);
+          if (radiusSquared > 1.0) return vec4(0.0);
+          float depthZ = sqrt(1.0 - radiusSquared);
+          vec3 surfaceNormal = vec3(local, depthZ);
+          vec3 lightDirection = normalize(vec3(-0.45, 0.65, 0.6));
+          float diffuse = max(dot(surfaceNormal, lightDirection), 0.0);
+          float stripe = surfaceNormal.y * 0.95 - surfaceNormal.x * 0.26;
+          float band = 1.0 - smoothstep(0.13, 0.17, abs(stripe));
+          vec3 base = mix(uBuoyA, uBuoyB, band);
+          vec3 color = base * (0.34 + 0.8 * diffuse);
+          color += vec3(1.0) * pow(max(dot(reflect(-lightDirection, surfaceNormal), vec3(0.0, 0.0, 1.0)), 0.0), 32.0) * 0.55;
+          color += uGlowColor * uBuoyGlow * (0.35 + 0.9 * pow(1.0 - depthZ, 2.0));
+          return vec4(color, smoothstep(1.0, 0.97, sqrt(radiusSquared)));
+        }
+
+        void main() {
+          vec2 screenPoint = (gl_FragCoord.xy - 0.5 * uResolution) / uResolution.y;
+          vec3 rayDirection = normalize(vec3(screenPoint.x, screenPoint.y - HORIZON, -FOCAL));
+          float time = uTime;
+          vec3 color;
+          if (rayDirection.y > -0.004) {
+            color = backdrop(screenPoint);
+          } else {
+            float travel = CAMERA / -rayDirection.y;
+            vec2 world = rayDirection.xz * travel;
+            float distanceFade = 1.0 / (1.0 + travel * 0.1);
+            float epsilon = 0.02 * (1.0 + travel * 0.3);
+            float energy = 0.0;
+            float energyX = 0.0;
+            float energyZ = 0.0;
+            float centerHeight = waveHeight(world, time) + rippleHeight(world, energy);
+            float heightX = waveHeight(world + vec2(epsilon, 0.0), time) + rippleHeight(world + vec2(epsilon, 0.0), energyX);
+            float heightZ = waveHeight(world + vec2(0.0, epsilon), time) + rippleHeight(world + vec2(0.0, epsilon), energyZ);
+            float slopeDamp = 1.7 / (1.0 + travel * 0.1);
+            vec3 normal = normalize(vec3(-(heightX - centerHeight) / epsilon * slopeDamp, 1.0, -(heightZ - centerHeight) / epsilon * slopeDamp));
+            vec3 viewDirection = -rayDirection;
+            float facing = max(dot(normal, viewDirection), 0.0);
+            float fresnel = (0.04 + 0.96 * pow(1.0 - facing, 5.0)) * uReflect * uReflectOn;
+
+            float depthMix = clamp(0.22 + smoothstep(1.0, 9.0, travel) * 0.55 + (0.5 - normal.y) * 6.0 - centerHeight * 3.0, 0.0, 1.0);
+            vec3 body = mix(uShallow, uDeep, depthMix);
+
+            vec2 cellPoint = world * uCell + vec2(noise(world * 1.7 + time * 0.1 * uFlow), noise(world * 1.7 + 7.0)) * 1.6;
+            vec3 cells = voronoi(cellPoint, time * 0.7 * uFlow);
+            float softLines = 1.0 - smoothstep(0.0, 0.3, cells.y);
+            float thinLines = 1.0 - smoothstep(0.0, 0.07, cells.y);
+            float pulse = 0.65 + 0.35 * sin(time * uFlow * 1.6 + cells.z * 6.2831);
+
+            body *= mix(0.82 + 0.36 * noise(world * 5.0), 1.0, uContour);
+            body += uGlowColor * softLines * softLines * uCaustic * distanceFade * pulse;
+            body += uGlowColor * (thinLines * 1.2 + softLines * uHalo) * uCrack * pulse * (0.55 + 0.45 * distanceFade);
+            body += uGlowColor * (energy * 1.6 + softLines * energy * 2.0) * uGlow;
+            float plankton = smoothstep(0.86, 1.0, hash21(floor(world * 34.0) + floor(time * 2.0 * uFlow)));
+            body += uGlowColor * plankton * uSparkle * (0.5 + energy * 3.0) * distanceFade;
+
+            vec3 sunDirection = normalize(vec3(0.3, 0.32, -1.0));
+            vec3 reflected = reflect(rayDirection, normal);
+            reflected.y = max(reflected.y, 0.002);
+            vec2 reflectedScreen = vec2(reflected.x * FOCAL / -reflected.z, reflected.y * FOCAL / -reflected.z + HORIZON);
+            vec3 mirrorColor = backdrop(reflectedScreen);
+            float highlight = pow(max(dot(reflected, sunDirection), 0.0), 140.0) * uSpecular;
+            float glints = smoothstep(0.82, 1.0, noise(world * 18.0 + time * 0.8 * uFlow)) * uSpecular * 0.35 * distanceFade;
+
+            float contourField = fbm(world * 0.8 + vec2(time * 0.03 * uFlow, 0.0)) * 9.0 + centerHeight * 10.0;
+            float contourLine = smoothstep(0.4, 0.47, abs(fract(contourField) - 0.5)) * uContour * exp(-travel * 0.1);
+
+            color = mix(body, mirrorColor, clamp(fresnel, 0.0, 1.0));
+            color += uSunColor * (highlight * 2.6 + glints);
+
+            float crestMask = smoothstep(-0.012, 0.05, centerHeight);
+            float foamAmount = (cells.y < 0.12 ? (1.0 - smoothstep(0.0, 0.12, cells.y)) : 0.0) * crestMask * 1.6;
+            foamAmount += energy * 0.55;
+            foamAmount *= uFoam * uFoamOn * (0.4 + 0.6 * distanceFade);
+            foamAmount += noise(world * 9.0 + time * 0.2) * crestMask * 0.12 * uFoam * uFoamOn;
+            foamAmount = mix(foamAmount, step(0.42, foamAmount) * (1.0 - smoothstep(3.0, 8.0, travel)), uContour);
+
+            if (uContour > 0.01) {
+              float toneIndex = mod(floor(contourField), 3.0) / 2.0;
+              vec3 flatInk = mix(uShallow, uDeep, toneIndex * 0.9 + 0.05);
+              color = mix(color, flatInk, uContour * 0.92);
+              color = mix(color, uFoamColor * 0.96, contourLine * 0.75);
+            }
+            color = mix(color, uFoamColor, clamp(foamAmount, 0.0, 1.0));
+
+            vec2 buoyCenter = vec2(0.02 + 0.012 * sin(time * 0.7), -0.085 + 0.007 * sin(time * 1.3 + 1.0));
+            float buoyRadius = 0.135;
+            float waterLine = buoyCenter.y - buoyRadius * 0.28;
+            float shadow = smoothstep(buoyRadius * 1.5, buoyRadius * 0.3, length(vec2(screenPoint.x - buoyCenter.x, (screenPoint.y - waterLine) * 3.6)));
+            color *= 1.0 - 0.28 * shadow;
+            if (screenPoint.y < waterLine) {
+              vec2 mirrorPoint = vec2(screenPoint.x + normal.x * 0.05 + sin(screenPoint.y * 60.0 + time * 2.0) * 0.004, 2.0 * waterLine - screenPoint.y);
+              vec4 mirrored = buoy(mirrorPoint, buoyCenter, buoyRadius);
+              color = mix(color, mirrored.rgb * 0.78, mirrored.a * 0.55 * uReflect * uReflectOn);
+            }
+            float ringDistance = length(vec2(screenPoint.x - buoyCenter.x, (screenPoint.y - waterLine) * 3.4));
+            float ring = smoothstep(buoyRadius * 1.3, buoyRadius * 1.02, ringDistance) * smoothstep(buoyRadius * 0.7, buoyRadius * 1.0, ringDistance);
+            ring *= 0.45 + 0.55 * noise(vec2(screenPoint.x * 40.0, time * 1.5));
+            color = mix(color, uFoamColor, ring * min(1.0, uFoam * uFoamOn * 1.1));
+
+            color = mix(color, uSkyHorizon, smoothstep(5.0, 18.0, travel) * 0.55);
+            color += uGlowColor * uGlow * 0.05;
+
+            vec4 buoyColor = buoy(screenPoint, buoyCenter, buoyRadius);
+            if (buoyColor.a > 0.0) {
+              float submerged = smoothstep(waterLine + 0.012, waterLine - 0.012, screenPoint.y);
+              vec3 buoyBody = mix(buoyColor.rgb, color * 1.05 + buoyColor.rgb * 0.18, submerged * 0.62);
+              color = mix(color, buoyBody, buoyColor.a);
+            }
+          }
+          float vignette = 1.0 - dot(screenPoint, screenPoint) * 0.42;
+          gl_FragColor = vec4(color * vignette, 1.0);
+        }
+        `;
+        const UNIFORM_NAMES = [
+            'uResolution', 'uTime', 'uRipples', 'uSkyTop', 'uSkyHorizon', 'uDeep', 'uShallow', 'uGlowColor', 'uFoamColor', 'uSunColor',
+            'uHillColor', 'uBuoyA', 'uBuoyB', 'uCaustic', 'uCrack', 'uHalo', 'uGlow', 'uSparkle', 'uContour', 'uFoam', 'uReflect', 'uSpecular',
+            'uFlow', 'uWave', 'uCell', 'uSunDisc', 'uBuoyGlow', 'uFoamOn', 'uReflectOn',
+        ];
+        const STYLE_PRESETS = {
+            lagoon: {
+                label: 'Lagoon',
+                detail: 'Transmission, caustics, reflections and foam.',
+                values: {
+                    uSkyTop: [0.42, 0.66, 0.9], uSkyHorizon: [0.84, 0.93, 0.96], uDeep: [0.0, 0.27, 0.33], uShallow: [0.08, 0.62, 0.6],
+                    uGlowColor: [0.8, 1.0, 0.9], uFoamColor: [0.96, 1.0, 1.0], uSunColor: [1.0, 0.96, 0.85], uHillColor: [0.27, 0.38, 0.33],
+                    uBuoyA: [0.88, 0.14, 0.1], uBuoyB: [0.93, 0.9, 0.84],
+                    uCaustic: [0.3], uCrack: [0], uHalo: [0.3], uGlow: [0], uSparkle: [0], uContour: [0], uFoam: [0.55], uReflect: [0.8], uSpecular: [1],
+                    uFlow: [1], uWave: [1], uCell: [3.0], uSunDisc: [0], uBuoyGlow: [0],
+                },
+            },
+            woodblock: {
+                label: 'Woodblock',
+                detail: 'Flat inks, contour lines and cream foam curls.',
+                values: {
+                    uSkyTop: [0.93, 0.86, 0.7], uSkyHorizon: [0.97, 0.91, 0.77], uDeep: [0.07, 0.2, 0.38], uShallow: [0.2, 0.42, 0.58],
+                    uGlowColor: [0.95, 0.9, 0.78], uFoamColor: [0.96, 0.92, 0.8], uSunColor: [0.85, 0.2, 0.15], uHillColor: [0.4, 0.52, 0.55],
+                    uBuoyA: [0.85, 0.16, 0.12], uBuoyB: [0.95, 0.9, 0.8],
+                    uCaustic: [0.08], uCrack: [0], uHalo: [0.3], uGlow: [0], uSparkle: [0], uContour: [1], uFoam: [0.9], uReflect: [0], uSpecular: [0],
+                    uFlow: [0.7], uWave: [1.1], uCell: [2.6], uSunDisc: [1], uBuoyGlow: [0],
+                },
+            },
+            glow: {
+                label: 'Glow',
+                detail: 'Bioluminescent plankton that lights up where you touch.',
+                values: {
+                    uSkyTop: [0.01, 0.025, 0.08], uSkyHorizon: [0.05, 0.12, 0.24], uDeep: [0.005, 0.02, 0.06], uShallow: [0.02, 0.09, 0.17],
+                    uGlowColor: [0.1, 0.85, 1.0], uFoamColor: [0.55, 0.95, 1.0], uSunColor: [0.72, 0.86, 1.0], uHillColor: [0.01, 0.04, 0.08],
+                    uBuoyA: [0.4, 0.05, 0.08], uBuoyB: [0.2, 0.42, 0.62],
+                    uCaustic: [0.05], uCrack: [0.1], uHalo: [0.3], uGlow: [1.1], uSparkle: [0.9], uContour: [0], uFoam: [0.15], uReflect: [0.45], uSpecular: [0.7],
+                    uFlow: [0.8], uWave: [1], uCell: [3.4], uSunDisc: [0.75], uBuoyGlow: [0.5],
+                },
+            },
+            lava: {
+                label: 'Lava',
+                detail: 'A dark crust split by glowing cracks.',
+                values: {
+                    uSkyTop: [0.1, 0.015, 0.02], uSkyHorizon: [0.6, 0.13, 0.04], uDeep: [0.05, 0.015, 0.015], uShallow: [0.18, 0.045, 0.03],
+                    uGlowColor: [1.0, 0.45, 0.08], uFoamColor: [1.0, 0.7, 0.25], uSunColor: [1.0, 0.5, 0.2], uHillColor: [0.08, 0.015, 0.015],
+                    uBuoyA: [0.95, 0.35, 0.06], uBuoyB: [0.55, 0.12, 0.05],
+                    uCaustic: [0.0], uCrack: [1.5], uHalo: [0.35], uGlow: [0.35], uSparkle: [0.35], uContour: [0], uFoam: [0.22], uReflect: [0.05], uSpecular: [0.2],
+                    uFlow: [0.35], uWave: [0.45], uCell: [2.3], uSunDisc: [0], uBuoyGlow: [0.9],
+                },
+            },
+            ice: {
+                label: 'Ice',
+                detail: 'Frozen surface with fine white cracks.',
+                values: {
+                    uSkyTop: [0.55, 0.72, 0.9], uSkyHorizon: [0.9, 0.95, 1.0], uDeep: [0.16, 0.34, 0.5], uShallow: [0.52, 0.74, 0.86],
+                    uGlowColor: [0.95, 1.0, 1.0], uFoamColor: [0.96, 0.99, 1.0], uSunColor: [1.0, 1.0, 0.95], uHillColor: [0.72, 0.83, 0.92],
+                    uBuoyA: [0.88, 0.14, 0.1], uBuoyB: [0.93, 0.92, 0.9],
+                    uCaustic: [0.0], uCrack: [1.2], uHalo: [0.0], uGlow: [0], uSparkle: [0], uContour: [0], uFoam: [0.5], uReflect: [0.7], uSpecular: [0.12],
+                    uFlow: [0.04], uWave: [0.03], uCell: [2.2], uSunDisc: [0], uBuoyGlow: [0],
+                },
+            },
+        };
+        function readShaderLog(gl, shader) {
+            return gl.getShaderInfoLog(shader) || 'shader error';
+        }
+        function compileShader(gl, shaderType, source) {
+            const shader = gl.createShader(shaderType);
+            if (!shader)
+                return null;
+            gl.shaderSource(shader, source);
+            gl.compileShader(shader);
+            if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+                console.warn(readShaderLog(gl, shader));
+                gl.deleteShader(shader);
+                return null;
+            }
+            return shader;
+        }
+        function toCssColor(colorValues, brightness) {
+            const channelList = colorValues.map((channelValue) => Math.round(Math.max(0, Math.min(1, channelValue * brightness)) * 255));
+            return 'rgb(' + channelList.join(',') + ')';
+        }
+        function mount(root, options) {
+            const canvasElement = root.querySelector('[data-canvas]');
+            const stageElement = root.querySelector('[data-stage]');
+            const styleLabel = root.querySelector('[data-style-label]');
+            const styleDetail = root.querySelector('[data-style-detail]');
+            const styleButtons = Array.from(root.querySelectorAll('[data-style]'));
+            const foamSwitch = root.querySelector('[data-layer="foam"]');
+            const reflectionSwitch = root.querySelector('[data-layer="reflection"]');
+            const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+            const isReducedMotion = () => motionQuery.matches;
+            const renderScale = Math.max(0.5, Math.min(1.5, options.renderScale || 1));
+            const glContext = canvasElement.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
+            const uniformLocations = {};
+            let shaderProgram = null;
+            let positionBuffer = null;
+            if (glContext) {
+                const vertexShader = compileShader(glContext, glContext.VERTEX_SHADER, VERTEX_SHADER_SOURCE);
+                const fragmentShader = compileShader(glContext, glContext.FRAGMENT_SHADER, FRAGMENT_SHADER_SOURCE);
+                if (vertexShader && fragmentShader) {
+                    shaderProgram = glContext.createProgram();
+                    if (shaderProgram) {
+                        glContext.attachShader(shaderProgram, vertexShader);
+                        glContext.attachShader(shaderProgram, fragmentShader);
+                        glContext.linkProgram(shaderProgram);
+                        if (!glContext.getProgramParameter(shaderProgram, glContext.LINK_STATUS))
+                            shaderProgram = null;
+                    }
+                }
+                if (shaderProgram) {
+                    glContext.useProgram(shaderProgram);
+                    UNIFORM_NAMES.forEach((uniformName) => {
+                        uniformLocations[uniformName] = glContext.getUniformLocation(shaderProgram, uniformName);
+                    });
+                    positionBuffer = glContext.createBuffer();
+                    glContext.bindBuffer(glContext.ARRAY_BUFFER, positionBuffer);
+                    glContext.bufferData(glContext.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), glContext.STATIC_DRAW);
+                    const positionLocation = glContext.getAttribLocation(shaderProgram, 'aPosition');
+                    glContext.enableVertexAttribArray(positionLocation);
+                    glContext.vertexAttribPointer(positionLocation, 2, glContext.FLOAT, false, 0, 0);
+                }
+            }
+            const hasWebGl = shaderProgram !== null;
+            if (!hasWebGl)
+                canvasElement.classList.add('hidden');
+            const initialStyleIndex = Math.max(0, styleButtons.findIndex((styleButton) => styleButton.getAttribute('aria-checked') === 'true'));
+            let activeStyleIndex = initialStyleIndex;
+            const currentValues = {};
+            const targetValues = {};
+            Object.entries(STYLE_PRESETS[styleButtons[initialStyleIndex].dataset.style || 'lagoon'].values).forEach(([uniformName, uniformValue]) => {
+                currentValues[uniformName] = uniformValue.slice();
+                targetValues[uniformName] = uniformValue.slice();
+            });
+            currentValues.uFoamOn = [options.isFoamEnabled ? 1 : 0];
+            targetValues.uFoamOn = [options.isFoamEnabled ? 1 : 0];
+            currentValues.uReflectOn = [options.isReflectionEnabled ? 1 : 0];
+            targetValues.uReflectOn = [options.isReflectionEnabled ? 1 : 0];
+            const ripples = [];
+            const rippleUniformData = new Float32Array(RIPPLE_SLOT_COUNT * 4);
+            let canvasPixelWidth = 1;
+            let canvasPixelHeight = 1;
+            let elapsedSeconds = isReducedMotion() ? 3 : 0;
+            let lastFrameTime = performance.now();
+            let frameId = 0;
+            let autoCycleTimerId = 0;
+            let idleRippleTimerId = 0;
+            let isVisible = true;
+            let isUserPinned = false;
+            let lastRippleClientX = -9999;
+            let lastRippleClientY = -9999;
+            function applyFallbackBackground() {
+                const skyColor = toCssColor(currentValues.uSkyHorizon, 1);
+                const topColor = toCssColor(currentValues.uSkyTop, 1);
+                const hillColor = toCssColor(currentValues.uHillColor, 1);
+                const shallowColor = toCssColor(currentValues.uShallow, 1);
+                const deepColor = toCssColor(currentValues.uDeep, 1);
+                stageElement.style.background =
+                    'linear-gradient(180deg,' + topColor + ' 0%,' + skyColor + ' 20%,' + hillColor + ' 24%,' + shallowColor + ' 38%,' + deepColor + ' 100%)';
+            }
+            function resizeCanvas() {
+                const stageBox = stageElement.getBoundingClientRect();
+                const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5) * renderScale;
+                canvasPixelWidth = Math.max(1, Math.round(stageBox.width * pixelRatio));
+                canvasPixelHeight = Math.max(1, Math.round(stageBox.height * pixelRatio));
+                canvasElement.width = canvasPixelWidth;
+                canvasElement.height = canvasPixelHeight;
+                if (glContext)
+                    glContext.viewport(0, 0, canvasPixelWidth, canvasPixelHeight);
+            }
+            // The same camera as the shader: turn a point on screen into a point on the water plane.
+            function projectToWater(clientX, clientY) {
+                const stageBox = stageElement.getBoundingClientRect();
+                const screenX = (clientX - stageBox.left - stageBox.width / 2) / stageBox.height;
+                const screenY = -(clientY - stageBox.top - stageBox.height / 2) / stageBox.height;
+                const directionX = screenX;
+                const directionY = screenY - HORIZON_HEIGHT;
+                const directionLength = Math.hypot(directionX, directionY, FOCAL_LENGTH);
+                const normalizedY = directionY / directionLength;
+                if (normalizedY > -0.03)
+                    return null;
+                const travel = CAMERA_HEIGHT / -normalizedY;
+                return { worldX: (directionX / directionLength) * travel, worldZ: (-FOCAL_LENGTH / directionLength) * travel };
+            }
+            function addRipple(worldX, worldZ, strength) {
+                ripples.push({ worldX, worldZ, startSeconds: elapsedSeconds, strength });
+                if (ripples.length > RIPPLE_SLOT_COUNT)
+                    ripples.shift();
+            }
+            function addRippleAtClient(clientX, clientY, strength) {
+                const waterPoint = projectToWater(clientX, clientY);
+                if (waterPoint)
+                    addRipple(waterPoint.worldX, waterPoint.worldZ, strength);
+            }
+            function addIdleRipple() {
+                const stageBox = stageElement.getBoundingClientRect();
+                const randomX = stageBox.left + stageBox.width * (0.15 + Math.random() * 0.7);
+                const randomY = stageBox.top + stageBox.height * (0.5 + Math.random() * 0.42);
+                addRippleAtClient(randomX, randomY, 0.9);
+            }
+            function writeRippleUniforms() {
+                rippleUniformData.fill(0);
+                ripples.forEach(({ worldX, worldZ, startSeconds, strength }, rippleIndex) => {
+                    const ageSeconds = elapsedSeconds - startSeconds;
+                    const isAlive = ageSeconds >= 0 && ageSeconds < RIPPLE_LIFETIME_SECONDS;
+                    rippleUniformData[rippleIndex * 4] = worldX;
+                    rippleUniformData[rippleIndex * 4 + 1] = worldZ;
+                    rippleUniformData[rippleIndex * 4 + 2] = ageSeconds;
+                    rippleUniformData[rippleIndex * 4 + 3] = isAlive ? strength : 0;
+                });
+            }
+            function blendValues(blendAmount) {
+                Object.entries(targetValues).forEach(([uniformName, targetList]) => {
+                    const currentList = currentValues[uniformName];
+                    for (let valueIndex = 0; valueIndex < targetList.length; valueIndex++) {
+                        currentList[valueIndex] += (targetList[valueIndex] - currentList[valueIndex]) * blendAmount;
+                    }
+                });
+            }
+            function drawScene() {
+                if (!glContext || !shaderProgram)
+                    return;
+                glContext.uniform2f(uniformLocations.uResolution, canvasPixelWidth, canvasPixelHeight);
+                glContext.uniform1f(uniformLocations.uTime, elapsedSeconds);
+                writeRippleUniforms();
+                glContext.uniform4fv(uniformLocations.uRipples, rippleUniformData);
+                Object.entries(currentValues).forEach(([uniformName, valueList]) => {
+                    const location = uniformLocations[uniformName];
+                    if (location === undefined)
+                        return;
+                    if (valueList.length === 3)
+                        glContext.uniform3f(location, valueList[0], valueList[1], valueList[2]);
+                    else
+                        glContext.uniform1f(location, valueList[0]);
+                });
+                glContext.drawArrays(glContext.TRIANGLES, 0, 3);
+            }
+            function runFrame(frameTime) {
+                frameId = 0;
+                const deltaSeconds = Math.min(0.05, (frameTime - lastFrameTime) / 1000);
+                lastFrameTime = frameTime;
+                if (!isReducedMotion())
+                    elapsedSeconds += deltaSeconds;
+                blendValues(1 - Math.exp(-deltaSeconds * BLEND_SPEED));
+                drawScene();
+                const isStillBlending = Object.entries(targetValues).some(([uniformName, targetList]) => targetList.some((targetValue, valueIndex) => Math.abs(targetValue - currentValues[uniformName][valueIndex]) > 0.002));
+                if (isVisible && (!isReducedMotion() || isStillBlending))
+                    frameId = requestAnimationFrame(runFrame);
+            }
+            function requestFrame() {
+                if (!frameId && isVisible && hasWebGl) {
+                    lastFrameTime = performance.now();
+                    frameId = requestAnimationFrame(runFrame);
+                }
+            }
+            function scheduleAutoCycle() {
+                window.clearTimeout(autoCycleTimerId);
+                if (!options.isAutoCycling || isUserPinned || !isVisible || isReducedMotion())
+                    return;
+                autoCycleTimerId = window.setTimeout(() => selectStyle(activeStyleIndex + 1, false), AUTO_CYCLE_DELAY_MS);
+            }
+            function scheduleIdleRipple() {
+                window.clearTimeout(idleRippleTimerId);
+                if (!isVisible || isReducedMotion() || !hasWebGl)
+                    return;
+                idleRippleTimerId = window.setTimeout(() => {
+                    addIdleRipple();
+                    scheduleIdleRipple();
+                }, IDLE_RIPPLE_DELAY_MS);
+            }
+            function selectStyle(nextStyleIndex, isFromUser) {
+                activeStyleIndex = (nextStyleIndex + styleButtons.length) % styleButtons.length;
+                styleButtons.forEach((styleButton, buttonIndex) => {
+                    const isActive = buttonIndex === activeStyleIndex;
+                    styleButton.setAttribute('aria-checked', String(isActive));
+                    styleButton.tabIndex = isActive ? 0 : -1;
+                });
+                const preset = STYLE_PRESETS[styleButtons[activeStyleIndex].dataset.style || 'lagoon'];
+                Object.entries(preset.values).forEach(([uniformName, uniformValue]) => {
+                    targetValues[uniformName] = uniformValue.slice();
+                });
+                styleLabel.textContent = preset.label;
+                styleDetail.textContent = preset.detail;
+                if (isFromUser)
+                    isUserPinned = true;
+                if (isReducedMotion() || !hasWebGl) {
+                    Object.entries(targetValues).forEach(([uniformName, targetList]) => {
+                        currentValues[uniformName] = targetList.slice();
+                    });
+                    applyFallbackBackground();
+                }
+                applyFallbackBackground();
+                scheduleAutoCycle();
+                requestFrame();
+                if (isReducedMotion())
+                    drawScene();
+            }
+            function toggleLayer(layerSwitch, uniformName) {
+                const isNowOn = layerSwitch.getAttribute('aria-pressed') !== 'true';
+                layerSwitch.setAttribute('aria-pressed', String(isNowOn));
+                targetValues[uniformName] = [isNowOn ? 1 : 0];
+                if (isReducedMotion())
+                    currentValues[uniformName] = [isNowOn ? 1 : 0];
+                requestFrame();
+                if (isReducedMotion())
+                    drawScene();
+            }
+            const handleFoamClick = () => { if (foamSwitch)
+                toggleLayer(foamSwitch, 'uFoamOn'); };
+            const handleReflectionClick = () => { if (reflectionSwitch)
+                toggleLayer(reflectionSwitch, 'uReflectOn'); };
+            const handleStyleClick = (clickEvent) => {
+                const clickedButton = clickEvent.target.closest('[data-style]');
+                if (clickedButton)
+                    selectStyle(styleButtons.indexOf(clickedButton), true);
+            };
+            const handleStyleKeyDown = (keyEvent) => {
+                const keyOffsetMap = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+                let nextStyleIndex = activeStyleIndex;
+                if (keyEvent.key in keyOffsetMap)
+                    nextStyleIndex = activeStyleIndex + keyOffsetMap[keyEvent.key];
+                else if (keyEvent.key === 'Home')
+                    nextStyleIndex = 0;
+                else if (keyEvent.key === 'End')
+                    nextStyleIndex = styleButtons.length - 1;
+                else
+                    return;
+                keyEvent.preventDefault();
+                selectStyle(nextStyleIndex, true);
+                styleButtons[activeStyleIndex].focus();
+            };
+            const handlePointerMove = (pointerEvent) => {
+                const movedDistance = Math.hypot(pointerEvent.clientX - lastRippleClientX, pointerEvent.clientY - lastRippleClientY);
+                if (movedDistance < RIPPLE_SPAWN_DISTANCE_PX)
+                    return;
+                lastRippleClientX = pointerEvent.clientX;
+                lastRippleClientY = pointerEvent.clientY;
+                addRippleAtClient(pointerEvent.clientX, pointerEvent.clientY, 0.75);
+                requestFrame();
+                if (isReducedMotion())
+                    drawScene();
+            };
+            const handleStagePointerDown = (pointerEvent) => {
+                addRippleAtClient(pointerEvent.clientX, pointerEvent.clientY, 1.6);
+                requestFrame();
+            };
+            const handleContextLost = (lostEvent) => {
+                lostEvent.preventDefault();
+                canvasElement.classList.add('hidden');
+            };
+            const handleMotionChange = () => {
+                scheduleAutoCycle();
+                scheduleIdleRipple();
+                requestFrame();
+            };
+            const resizeObserver = new ResizeObserver(() => {
+                resizeCanvas();
+                if (isReducedMotion())
+                    drawScene();
+                else
+                    requestFrame();
+            });
+            const visibilityObserver = 'IntersectionObserver' in window
+                ? new IntersectionObserver((entryList) => {
+                    isVisible = entryList[entryList.length - 1].isIntersecting;
+                    if (isVisible)
+                        requestFrame();
+                    scheduleAutoCycle();
+                    scheduleIdleRipple();
+                })
+                : null;
+            resizeCanvas();
+            selectStyle(initialStyleIndex, false);
+            if (!options.isFoamEnabled && foamSwitch)
+                foamSwitch.setAttribute('aria-pressed', 'false');
+            if (!options.isReflectionEnabled && reflectionSwitch)
+                reflectionSwitch.setAttribute('aria-pressed', 'false');
+            stageElement.addEventListener('pointermove', handlePointerMove);
+            stageElement.addEventListener('pointerdown', handleStagePointerDown);
+            canvasElement.addEventListener('webglcontextlost', handleContextLost);
+            styleButtons.forEach((styleButton) => {
+                styleButton.addEventListener('click', handleStyleClick);
+                styleButton.addEventListener('keydown', handleStyleKeyDown);
+            });
+            foamSwitch === null || foamSwitch === void 0 ? void 0 : foamSwitch.addEventListener('click', handleFoamClick);
+            reflectionSwitch === null || reflectionSwitch === void 0 ? void 0 : reflectionSwitch.addEventListener('click', handleReflectionClick);
+            motionQuery.addEventListener('change', handleMotionChange);
+            resizeObserver.observe(stageElement);
+            visibilityObserver === null || visibilityObserver === void 0 ? void 0 : visibilityObserver.observe(root);
+            scheduleIdleRipple();
+            if (isReducedMotion())
+                drawScene();
+            else
+                requestFrame();
+            return () => {
+                cancelAnimationFrame(frameId);
+                window.clearTimeout(autoCycleTimerId);
+                window.clearTimeout(idleRippleTimerId);
+                resizeObserver.disconnect();
+                visibilityObserver === null || visibilityObserver === void 0 ? void 0 : visibilityObserver.disconnect();
+                motionQuery.removeEventListener('change', handleMotionChange);
+                stageElement.removeEventListener('pointermove', handlePointerMove);
+                stageElement.removeEventListener('pointerdown', handleStagePointerDown);
+                canvasElement.removeEventListener('webglcontextlost', handleContextLost);
+                styleButtons.forEach((styleButton) => {
+                    styleButton.removeEventListener('click', handleStyleClick);
+                    styleButton.removeEventListener('keydown', handleStyleKeyDown);
+                });
+                foamSwitch === null || foamSwitch === void 0 ? void 0 : foamSwitch.removeEventListener('click', handleFoamClick);
+                reflectionSwitch === null || reflectionSwitch === void 0 ? void 0 : reflectionSwitch.removeEventListener('click', handleReflectionClick);
+                if (glContext) {
+                    if (shaderProgram)
+                        glContext.deleteProgram(shaderProgram);
+                    if (positionBuffer)
+                        glContext.deleteBuffer(positionBuffer);
+                }
+            };
+        }
+
+        mount(document.querySelector('[data-tessera-root]'), { isAutoCycling: true, isFoamEnabled: true, isReflectionEnabled: true, renderScale: 1 })
+      })()
+    </script>
+  </body>
+</html>
