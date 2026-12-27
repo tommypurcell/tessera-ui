@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "name": "application-undo-refresh-pill",
+  "title": "Undo Refresh Pill",
+  "description": "A phone-width feed with pull-to-refresh and a header Refresh button. When new posts land at the top, a pill with a countdown ring offers to take the reader back to the exact post they were reading, anchored to that row so the inserted posts do not throw it off. It dismisses itself after six seconds, on use, or when the reader scrolls.",
+  "category": "application/feedback",
+  "section": "feedback",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "feed",
+    "pull-to-refresh",
+    "undo",
+    "scroll-restoration",
+    "pill",
+    "mobile",
+    "countdown"
+  ],
+  "useWhen": [
+    "A feed, inbox or activity list jumps to the top when it refreshes and readers lose the post they were halfway through.",
+    "New items are inserted above the reader's position and you want a one-tap way back that survives the inserted rows.",
+    "A mobile-style list needs both a pull gesture and a visible Refresh button for mouse and keyboard users."
+  ],
+  "avoidWhen": [
+    "You only need the pull indicator itself, with no list or position restore; use `application-pull-to-refresh`.",
+    "The action to reverse is a delete or a change of data rather than a scroll jump; use `application-toast-action-undo` or `application-undo-toast`.",
+    "New items should wait above the fold until the reader asks for them (a 'new posts' banner that does not move the list); this component jumps first and offers the way back."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The panel is max-w-sm and centred; the scroll area is a fixed 460 px tall so the feed scrolls inside it. At 340 px the rows keep avatar, name, time, title and a two-line snippet, and the pill stays on one line centred near the top.",
+  "accessibility": [
+    "Refresh is a labelled icon button, the feed is a focusable scroll region, and an aria-live polite status reports refreshing, how many posts arrived and that the Back pill is available.",
+    "The pill is a real button; its countdown pauses while it is hovered or focused, and after use focus returns to the feed instead of being lost.",
+    "Under Reduce Motion the jump back is instant and the pill appears without sliding; the pull gesture and button work the same."
+  ],
+  "compatibleWith": [
+    "application-pull-to-refresh",
+    "application-activity-feed",
+    "application-toast-action-undo"
+  ],
+  "integration": {
+    "note": "Replace the timeout in runRefresh with your fetch and build rows from the response (buildPostRow clones the first row and fills its data-post-* fields). The anchor is the first row whose bottom is below the top edge plus its pixel offset, so restoring stays exact however many rows are inserted. Props: `pillDurationMs`, `refreshDelayMs`, `startRowIndex`."
+  },
+  "variants": [
+    {
+      "id": "undo-refresh-pill-1",
+      "title": "Feed with pull-to-refresh and a Back pill",
+      "description": "A team journal feed with initial avatars, author and team, time, title and a two-line snippet; it opens part way down so a refresh and the dark Back pill are easy to see.",
+      "source": {
+        "html": "../../../../public/examples/application/undo-refresh-pill/1.html",
+        "tsx": "tsx/UndoRefreshPillVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "idle",
+        "pulling",
+        "release-to-refresh",
+        "refreshing",
+        "new-posts",
+        "pill-countdown",
+        "restored"
+      ],
+      "accessibility": [
+        "New posts carry a visible New badge and a faint tint, so the change is not shown by colour alone."
+      ]
+    },
+    {
+      "id": "undo-refresh-pill-1-dark",
+      "title": "Feed with pull-to-refresh and a Back pill (Dark)",
+      "description": "Gray-900 panel with gray-800 dividers, softened avatar tints and a white Back pill that stands out against the dark feed.",
+      "source": {
+        "html": "../../../../public/examples/application/undo-refresh-pill/1-dark.html",
+        "tsx": "tsx/UndoRefreshPillVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "idle",
+        "pulling",
+        "release-to-refresh",
+        "refreshing",
+        "new-posts",
+        "pill-countdown",
+        "restored"
+      ],
+      "accessibility": [
+        "Avatar initials use 200-level tints on 15% colour fills for contrast on gray-900."
+      ]
+    }
+  ]
+}

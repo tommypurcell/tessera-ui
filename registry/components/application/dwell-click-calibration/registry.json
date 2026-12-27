@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "name": "application-dwell-click-calibration",
+  "title": "Dwell Click Calibration",
+  "description": "A three-step setup card for hands-free pointer control (head, eye or neural cursor): connect a sensor, calibrate dwell on five targets whose rings fill while the pointer rests on them, then choose what a dwell does. Ends with a summary of average dwell time and accuracy and a Recalibrate button.",
+  "category": "application/forms-and-layout",
+  "section": "forms-and-flows",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "accessibility",
+    "dwell-click",
+    "calibration",
+    "onboarding",
+    "head-tracking",
+    "eye-tracking",
+    "wizard",
+    "stepper"
+  ],
+  "useWhen": [
+    "An assistive or hands-free input product (head tracking, eye tracking, a brain-computer cursor) needs a first-run flow that pairs the device and tunes dwell clicking.",
+    "You want a calibration step where users hit a sequence of targets by resting on them, with progress dots and live feedback for each hit.",
+    "Users must pick a default dwell action (left click, right click, drag, scroll, dictation, keyboard) from a grid that itself works by dwelling."
+  ],
+  "avoidWhen": [
+    "The flow is an ordinary multi-step form with fields; use `application-stepper-wizard` or `application-form-field-wizard`.",
+    "You only need a press-and-hold confirmation on one button; `application-hold-to-confirm-button` is lighter.",
+    "You are teaching a product UI with tooltips rather than tuning an input device; use `application-onboarding-tour`."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The card fills its container; every step panel uses the same fixed 224 px stage height so the card never jumps between steps. Targets are placed in percentages of the stage, so at 340 px they stay inside it with room for the ring. The action grid is two columns by three rows on phones and three by two from 640 px.",
+  "accessibility": [
+    "Each step change moves focus to the new step heading and an aria-live region announces the step, the connection result and every target hit.",
+    "Targets are real buttons: keyboard users Tab to one and press Enter or Space (or hold it) and the ring fills by itself; touch users press and hold or tap.",
+    "The action grid is a radiogroup with roving tabindex, arrow-key, Home and End selection, and aria-checked on the chosen option. Under Reduce Motion the target halo, entry scale and hit burst are off while the ring still fills."
+  ],
+  "compatibleWith": [
+    "application-keyboard-focus-ring-demo",
+    "application-onboarding-checklist",
+    "application-settings-nav-list"
+  ],
+  "integration": {
+    "note": "The Connect step simulates a handshake with `connectDelayMs`; replace the setTimeout in handleConnectClick with your device pairing. `dwellDurationMs` (900 by default) drives both the target rings and the action grid. Accuracy is the share of targets hit without the ring draining first."
+  },
+  "variants": [
+    {
+      "id": "dwell-click-calibration-1",
+      "title": "Connect, calibrate and choose a dwell action",
+      "description": "White card with a three-step indicator, a soft sky-to-indigo stage for the sensor and the five calibration targets, a six-option action grid and a summary panel.",
+      "source": {
+        "html": "../../../../public/examples/application/dwell-click-calibration/1.html",
+        "tsx": "tsx/DwellClickCalibrationVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "not-connected",
+        "connecting",
+        "connected",
+        "calibrating",
+        "dwelling",
+        "target-hit",
+        "choosing-action",
+        "complete"
+      ],
+      "accessibility": [
+        "The first render is step 1 with a real Connect button; the step indicator marks it with aria-current=\"step\"."
+      ]
+    },
+    {
+      "id": "dwell-click-calibration-1-dark",
+      "title": "Connect, calibrate and choose a dwell action (Dark)",
+      "description": "Gray-900 card with a deep night-blue stage, indigo-300 rings and an indigo-400 primary button tuned for dark surfaces.",
+      "source": {
+        "html": "../../../../public/examples/application/dwell-click-calibration/1-dark.html",
+        "tsx": "tsx/DwellClickCalibrationVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "not-connected",
+        "connecting",
+        "connected",
+        "calibrating",
+        "dwelling",
+        "target-hit",
+        "choosing-action",
+        "complete"
+      ],
+      "accessibility": [
+        "Target faces are gray-900 with a light indigo ring so the fill reads clearly against the night-blue stage."
+      ]
+    }
+  ]
+}

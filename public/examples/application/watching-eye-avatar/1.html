@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en" class="font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Watching Eye Avatar</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-xl bg-white p-6">
+    <section data-tessera-root data-appearance="light" class="group w-full overflow-hidden rounded-2xl border border-gray-200 bg-white" aria-label="Watching eye avatars">
+      <header class="flex items-center justify-between gap-3 border-b border-gray-100 px-4 py-3">
+        <div class="min-w-0">
+          <h2 class="text-sm font-medium text-gray-900">Watching eyes</h2>
+          <p class="mt-0.5 text-xs text-gray-500">They follow your pointer anywhere on the page, or your keyboard focus.</p>
+        </div>
+        <button type="button" data-light-button aria-pressed="false" class="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-gray-200 text-gray-700 hover:bg-gray-50 aria-pressed:border-amber-400 aria-pressed:bg-amber-100 aria-pressed:text-amber-900 px-2.5 py-1.5 text-xs font-medium focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-white focus-visible:ring-offset-2 focus-visible:outline-none">
+          <svg class="size-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="2.75" /><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.06 1.06M11.54 11.54l1.06 1.06M3.4 12.6l1.06-1.06M11.54 4.46l1.06-1.06" /></svg>
+          Bright light
+        </button>
+      </header>
+      <div class="relative flex flex-col items-center px-4 pt-10 pb-6 transition-colors duration-300 bg-gray-50 group-data-[bright]:bg-amber-50/70">
+        <p class="absolute top-3 left-3 rounded-md border border-gray-200 bg-white/80 text-gray-500 px-2 py-1 font-mono text-[11px] tabular-nums">Pupil <span data-pupil-display class="text-gray-800">3.8 mm</span></p>
+        <div class="rounded-full p-1.5 shadow-sm ring-1 bg-white ring-gray-200">
+          <svg data-eye="hero" data-seed="7" viewBox="-50 -50 100 100" class="block size-40 rounded-full sm:size-48" aria-hidden="true"></svg>
+        </div>
+        <p class="mt-3 flex items-center gap-1.5 text-sm font-medium text-gray-900">Iris <span class="inline-flex items-center gap-1 text-xs font-normal text-gray-500"><span class="size-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span>watching</span></p>
+        <ul class="mt-6 flex flex-wrap justify-center gap-2 sm:gap-4" aria-label="Avatars">
+          <li>
+            <button type="button" data-blink-button aria-label="Make Mira blink" class="flex flex-col items-center gap-1.5 rounded-xl px-2 py-1.5 hover:bg-white focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-gray-50 focus-visible:ring-offset-2 focus-visible:outline-none">
+              <span class="rounded-full p-1 shadow-sm ring-1 bg-white ring-gray-200">
+                <svg data-eye="avatar" data-hue="28" data-seed="3" viewBox="-50 -50 100 100" class="block size-12 rounded-full sm:size-14" aria-hidden="true"></svg>
+              </span>
+              <span class="text-xs font-medium text-gray-800">Mira</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" data-blink-button aria-label="Make Theo blink" class="flex flex-col items-center gap-1.5 rounded-xl px-2 py-1.5 hover:bg-white focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-gray-50 focus-visible:ring-offset-2 focus-visible:outline-none">
+              <span class="rounded-full p-1 shadow-sm ring-1 bg-white ring-gray-200">
+                <svg data-eye="avatar" data-hue="142" data-seed="11" viewBox="-50 -50 100 100" class="block size-12 rounded-full sm:size-14" aria-hidden="true"></svg>
+              </span>
+              <span class="text-xs font-medium text-gray-800">Theo</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" data-blink-button aria-label="Make Sol blink" class="flex flex-col items-center gap-1.5 rounded-xl px-2 py-1.5 hover:bg-white focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-gray-50 focus-visible:ring-offset-2 focus-visible:outline-none">
+              <span class="rounded-full p-1 shadow-sm ring-1 bg-white ring-gray-200">
+                <svg data-eye="avatar" data-hue="268" data-seed="5" viewBox="-50 -50 100 100" class="block size-12 rounded-full sm:size-14" aria-hidden="true"></svg>
+              </span>
+              <span class="text-xs font-medium text-gray-800">Sol</span>
+            </button>
+          </li>
+        </ul>
+        <p class="mt-4 max-w-xs text-center text-xs text-gray-500">Hover one to widen its pupil. Tap a small avatar to make it blink, or stop moving and they all will.</p>
+      </div>
+    </section>
+
+    <script>
+      ;(function () {
+        "use strict";
+        "use strict";
+        const EYE_SVG_NAMESPACE = 'http://www.w3.org/2000/svg';
+        const EYE_HALF_WIDTH = 44;
+        const UPPER_LID_OPEN = -31;
+        const LOWER_LID_OPEN = 28;
+        const LID_CLOSED = 7;
+        const GAZE_LIMIT_X = 15;
+        const GAZE_LIMIT_Y = 7;
+        const PUPIL_RESTING_RADIUS = 6.8;
+        const PUPIL_DILATED_RADIUS = 9.4;
+        const PUPIL_BRIGHT_RADIUS = 4.4;
+        const BLINK_DURATION_MS = 180;
+        const IDLE_BLINK_DELAY_MS = 3000;
+        const GAZE_SMOOTHING_PER_SECOND = 9;
+        const PUPIL_SMOOTHING_PER_SECOND = 5;
+        // Small deterministic random generator so every eye draws the same iris on each load.
+        function createSeededRandom(seedNumber) {
+            let stateNumber = seedNumber >>> 0;
+            return () => {
+                stateNumber = (stateNumber + 0x6d2b79f5) >>> 0;
+                let mixedNumber = stateNumber;
+                mixedNumber = Math.imul(mixedNumber ^ (mixedNumber >>> 15), mixedNumber | 1);
+                mixedNumber ^= mixedNumber + Math.imul(mixedNumber ^ (mixedNumber >>> 7), mixedNumber | 61);
+                return ((mixedNumber ^ (mixedNumber >>> 14)) >>> 0) / 4294967296;
+            };
+        }
+        function createEyeElement(tagName, attributeMap, parentElement) {
+            const createdElement = document.createElementNS(EYE_SVG_NAMESPACE, tagName);
+            for (const [attributeName, attributeValue] of Object.entries(attributeMap))
+                createdElement.setAttribute(attributeName, attributeValue);
+            parentElement?.appendChild(createdElement);
+            return createdElement;
+        }
+        function formatLidCurve(controlY) {
+            return 'M' + -EYE_HALF_WIDTH + ' 0C' + -EYE_HALF_WIDTH * 0.55 + ' ' + controlY.toFixed(2) + ' ' + EYE_HALF_WIDTH * 0.55 + ' ' + controlY.toFixed(2) + ' ' + EYE_HALF_WIDTH + ' 0';
+        }
+        function readBlinkAmount(elapsedMs) {
+            if (elapsedMs < 0 || elapsedMs > BLINK_DURATION_MS)
+                return 0;
+            const progress = elapsedMs / BLINK_DURATION_MS;
+            const easeValue = (value) => value * value * (3 - 2 * value);
+            return progress < 0.4 ? easeValue(progress / 0.4) : 1 - easeValue((progress - 0.4) / 0.6);
+        }
+        function mount(root, options) {
+            const svgElements = Array.from(root.querySelectorAll('[data-eye]'));
+            const lightButton = root.querySelector('[data-light-button]');
+            const blinkButtons = Array.from(root.querySelectorAll('[data-blink-button]'));
+            const pupilDisplay = root.querySelector('[data-pupil-display]');
+            const isDarkAppearance = root.dataset.appearance === 'dark';
+            const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+            const idPrefix = 'watching-eye-' + Math.random().toString(36).slice(2, 8);
+            let lookTarget = null;
+            let isBrightLight = false;
+            let lastActivityTime = performance.now();
+            let hasIdleBlinked = false;
+            let frameId = 0;
+            let wakeTimerId = 0;
+            let lastFrameTime = 0;
+            let isOnScreen = true;
+            const eyeStates = svgElements.map((svgElement, eyeIndex) => {
+                const isHero = eyeIndex === 0 && svgElement.dataset.eye === 'hero';
+                const hueNumber = isHero ? options.heroHue : Number(svgElement.dataset.hue || 200);
+                const random = createSeededRandom(Number(svgElement.dataset.seed || eyeIndex + 1) * 9973);
+                const eyeId = idPrefix + '-' + eyeIndex;
+                const skinColor = isDarkAppearance ? 'hsl(' + hueNumber + ' 22% 19%)' : 'hsl(' + hueNumber + ' 38% 93%)';
+                const lashColor = isDarkAppearance ? 'hsl(' + hueNumber + ' 30% 7%)' : 'hsl(' + hueNumber + ' 28% 20%)';
+                const almondPath = formatLidCurve(UPPER_LID_OPEN) + 'C' + EYE_HALF_WIDTH * 0.55 + ' ' + LOWER_LID_OPEN + ' ' + -EYE_HALF_WIDTH * 0.55 + ' ' + LOWER_LID_OPEN + ' ' + -EYE_HALF_WIDTH + ' 0Z';
+                svgElement.replaceChildren();
+                const definitionsElement = createEyeElement('defs', {}, svgElement);
+                const clipElement = createEyeElement('clipPath', { id: eyeId + '-clip' }, definitionsElement);
+                createEyeElement('path', { d: almondPath }, clipElement);
+                const scleraGradient = createEyeElement('radialGradient', { id: eyeId + '-sclera', cx: '0.5', cy: '0.56', r: '0.6' }, definitionsElement);
+                const scleraStops = isDarkAppearance ? [['0', '#eceef2'], ['0.7', '#d3d6de'], ['1', '#a3a8b6']] : [['0', '#ffffff'], ['0.72', '#f0f2f6'], ['1', '#d5d9e2']];
+                for (const [stopOffset, stopColor] of scleraStops)
+                    createEyeElement('stop', { offset: stopOffset, 'stop-color': stopColor }, scleraGradient);
+                const irisGradient = createEyeElement('radialGradient', { id: eyeId + '-iris' }, definitionsElement);
+                const irisStops = [
+                    ['0', 'hsl(' + (hueNumber + 32) + ' 45% 46%)'], ['0.38', 'hsl(' + (hueNumber + 20) + ' 48% 50%)'],
+                    ['0.62', 'hsl(' + hueNumber + ' 55% 45%)'], ['0.9', 'hsl(' + hueNumber + ' 60% 30%)'], ['1', 'hsl(' + hueNumber + ' 62% 18%)'],
+                ];
+                for (const [stopOffset, stopColor] of irisStops)
+                    createEyeElement('stop', { offset: stopOffset, 'stop-color': stopColor }, irisGradient);
+                createEyeElement('rect', { x: '-60', y: '-60', width: '120', height: '120', fill: skinColor }, svgElement);
+                createEyeElement('path', { d: almondPath, fill: 'url(#' + eyeId + '-sclera)' }, svgElement);
+                const clippedGroup = createEyeElement('g', { 'clip-path': 'url(#' + eyeId + '-clip)' }, svgElement);
+                const irisGroup = createEyeElement('g', {}, clippedGroup);
+                createEyeElement('circle', { r: '21', fill: 'url(#' + eyeId + '-iris)' }, irisGroup);
+                // Radial fibres in four colour buckets, so each eye costs four paths instead of hundreds.
+                const fiberBuckets = [
+                    { stroke: 'hsl(' + hueNumber + ' 60% 22%)', opacity: '0.55', width: '0.7', pathData: '' },
+                    { stroke: 'hsl(' + hueNumber + ' 62% 40%)', opacity: '0.5', width: '0.55', pathData: '' },
+                    { stroke: 'hsl(' + (hueNumber + 8) + ' 70% 64%)', opacity: '0.42', width: '0.5', pathData: '' },
+                    { stroke: 'hsl(' + (hueNumber + 36) + ' 60% 74%)', opacity: '0.36', width: '0.38', pathData: '' },
+                ];
+                for (let fiberIndex = 0; fiberIndex < options.fiberCount; fiberIndex += 1) {
+                    const fiberAngle = (fiberIndex / options.fiberCount) * Math.PI * 2 + (random() - 0.5) * 0.05;
+                    const innerRadius = 4.6 + random() * 2.4;
+                    const outerRadius = 11 + random() * 9.6;
+                    const bendAngle = fiberAngle + (random() - 0.5) * 0.12;
+                    const middleRadius = (innerRadius + outerRadius) / 2;
+                    const bucketIndex = Math.min(3, Math.floor(random() * random() * 4.6));
+                    fiberBuckets[bucketIndex].pathData += 'M' + (Math.cos(fiberAngle) * innerRadius).toFixed(2) + ' ' + (Math.sin(fiberAngle) * innerRadius).toFixed(2)
+                        + 'Q' + (Math.cos(bendAngle) * middleRadius).toFixed(2) + ' ' + (Math.sin(bendAngle) * middleRadius).toFixed(2) + ' ' + (Math.cos(fiberAngle) * outerRadius).toFixed(2) + ' ' + (Math.sin(fiberAngle) * outerRadius).toFixed(2);
+                }
+                for (const fiberBucket of fiberBuckets)
+                    createEyeElement('path', { d: fiberBucket.pathData, fill: 'none', stroke: fiberBucket.stroke, 'stroke-opacity': fiberBucket.opacity, 'stroke-width': fiberBucket.width, 'stroke-linecap': 'round' }, irisGroup);
+                let collarettePath = '';
+                const collaretteSteps = 54;
+                for (let stepIndex = 0; stepIndex < collaretteSteps; stepIndex += 1) {
+                    const stepAngle = (stepIndex / collaretteSteps) * Math.PI * 2;
+                    const stepRadius = 10.2 + (random() - 0.5) * 2.2;
+                    collarettePath += (stepIndex === 0 ? 'M' : 'L') + (Math.cos(stepAngle) * stepRadius).toFixed(2) + ' ' + (Math.sin(stepAngle) * stepRadius).toFixed(2);
+                }
+                createEyeElement('path', { d: collarettePath + 'Z', fill: 'none', stroke: 'hsl(' + (hueNumber + 30) + ' 55% 72%)', 'stroke-opacity': '0.38', 'stroke-width': '0.8', 'stroke-linejoin': 'round' }, irisGroup);
+                createEyeElement('circle', { r: '20.4', fill: 'none', stroke: 'hsl(' + hueNumber + ' 60% 12%)', 'stroke-opacity': '0.85', 'stroke-width': '2.6' }, irisGroup);
+                createEyeElement('circle', { r: '21.6', fill: 'none', stroke: 'hsl(' + hueNumber + ' 50% 20%)', 'stroke-opacity': '0.22', 'stroke-width': '1.6' }, irisGroup);
+                const pupilElement = createEyeElement('circle', { r: String(PUPIL_RESTING_RADIUS), fill: 'hsl(' + hueNumber + ' 30% 6%)' }, irisGroup);
+                const glintGroup = createEyeElement('g', {}, clippedGroup);
+                createEyeElement('ellipse', { cx: '-7', cy: '-8', rx: '3.8', ry: '2.9', fill: '#ffffff', 'fill-opacity': '0.92', transform: 'rotate(-25 -7 -8)' }, glintGroup);
+                createEyeElement('circle', { cx: '6.5', cy: '6.5', r: '1.3', fill: '#ffffff', 'fill-opacity': '0.55' }, glintGroup);
+                const lidShadowElement = createEyeElement('path', { fill: 'none', stroke: lashColor, 'stroke-opacity': isDarkAppearance ? '0.2' : '0.09', 'stroke-width': '5', transform: 'translate(0 2)' }, clippedGroup);
+                const upperLidElement = createEyeElement('path', { fill: skinColor }, clippedGroup);
+                const lowerLidElement = createEyeElement('path', { fill: skinColor }, clippedGroup);
+                const lowerLineElement = createEyeElement('path', { fill: 'none', stroke: lashColor, 'stroke-opacity': '0.28', 'stroke-width': '1.2', 'stroke-linecap': 'round' }, svgElement);
+                const creaseElement = createEyeElement('path', { fill: 'none', stroke: lashColor, 'stroke-opacity': '0.1', 'stroke-width': '1.1', 'stroke-linecap': 'round' }, svgElement);
+                const lashElement = createEyeElement('path', { fill: 'none', stroke: lashColor, 'stroke-width': '2.8', 'stroke-linecap': 'round' }, svgElement);
+                return {
+                    svgElement, irisGroup, glintGroup, pupilElement, upperLidElement, lowerLidElement, lashElement, lowerLineElement, creaseElement, lidShadowElement,
+                    gazeX: 0, gazeY: 0, pupilRadius: PUPIL_RESTING_RADIUS, blinkStartTime: -Infinity,
+                    nextBlinkTime: performance.now() + 2600 + random() * 4200, isHovered: false,
+                };
+            });
+            function readGazeTarget(eyeState) {
+                if (!lookTarget)
+                    return { targetX: 0, targetY: 0 };
+                const eyeBox = eyeState.svgElement.getBoundingClientRect();
+                const offsetX = lookTarget.x - (eyeBox.left + eyeBox.width / 2);
+                const offsetY = lookTarget.y - (eyeBox.top + eyeBox.height / 2);
+                const pointerDistance = Math.hypot(offsetX, offsetY);
+                if (pointerDistance < 0.5)
+                    return { targetX: 0, targetY: 0 };
+                const reachAmount = pointerDistance / (pointerDistance + Math.max(60, eyeBox.width * 0.9));
+                return { targetX: (offsetX / pointerDistance) * reachAmount * GAZE_LIMIT_X, targetY: (offsetY / pointerDistance) * reachAmount * GAZE_LIMIT_Y * 1.25 };
+            }
+            function readPupilTarget(eyeState) {
+                if (isBrightLight)
+                    return eyeState.isHovered ? PUPIL_BRIGHT_RADIUS + 1.2 : PUPIL_BRIGHT_RADIUS;
+                return eyeState.isHovered ? PUPIL_DILATED_RADIUS : PUPIL_RESTING_RADIUS;
+            }
+            function drawEye(eyeState, blinkAmount) {
+                // Looking down lowers the upper lid a little; looking up lifts the lower lid. Lids never open wider than the almond.
+                const upperOpen = UPPER_LID_OPEN + Math.max(0, eyeState.gazeY) * 0.6;
+                const lowerOpen = LOWER_LID_OPEN + Math.min(0, eyeState.gazeY) * 0.5;
+                const upperControl = upperOpen + (LID_CLOSED - upperOpen) * blinkAmount;
+                const lowerControl = lowerOpen + (LID_CLOSED - lowerOpen) * blinkAmount;
+                const upperCurve = formatLidCurve(upperControl);
+                eyeState.upperLidElement.setAttribute('d', 'M-62 0L' + upperCurve.slice(1) + 'L62 0L62 -62L-62 -62Z');
+                eyeState.lowerLidElement.setAttribute('d', 'M-62 0L' + formatLidCurve(lowerControl).slice(1) + 'L62 0L62 62L-62 62Z');
+                eyeState.lashElement.setAttribute('d', upperCurve);
+                eyeState.lidShadowElement.setAttribute('d', upperCurve);
+                eyeState.lowerLineElement.setAttribute('d', formatLidCurve(lowerControl));
+                const creaseControl = upperControl - 6 + blinkAmount * 3;
+                const creaseEndY = (-11 + blinkAmount * 5).toFixed(2);
+                eyeState.creaseElement.setAttribute('d', 'M-27 ' + creaseEndY + 'C-13 ' + creaseControl.toFixed(2) + ' 13 ' + creaseControl.toFixed(2) + ' 27 ' + creaseEndY);
+                eyeState.irisGroup.setAttribute('transform', 'translate(' + eyeState.gazeX.toFixed(2) + ' ' + eyeState.gazeY.toFixed(2) + ') scale(0.9)');
+                eyeState.glintGroup.setAttribute('transform', 'translate(' + (eyeState.gazeX * 0.7).toFixed(2) + ' ' + (eyeState.gazeY * 0.7).toFixed(2) + ')');
+                eyeState.pupilElement.setAttribute('r', eyeState.pupilRadius.toFixed(2));
+            }
+            function updatePupilDisplay() {
+                if (pupilDisplay && eyeStates[0])
+                    pupilDisplay.textContent = (eyeStates[0].pupilRadius * 0.56).toFixed(1) + ' mm';
+            }
+            function drawStill() {
+                for (const eyeState of eyeStates) {
+                    const { targetX, targetY } = readGazeTarget(eyeState);
+                    eyeState.gazeX = targetX;
+                    eyeState.gazeY = targetY;
+                    eyeState.pupilRadius = readPupilTarget(eyeState);
+                    drawEye(eyeState, 0);
+                }
+                updatePupilDisplay();
+            }
+            function scheduleWake(frameTime) {
+                window.clearTimeout(wakeTimerId);
+                let nextWakeTime = Math.min(...eyeStates.map(({ nextBlinkTime }) => nextBlinkTime));
+                if (!hasIdleBlinked)
+                    nextWakeTime = Math.min(nextWakeTime, lastActivityTime + IDLE_BLINK_DELAY_MS);
+                wakeTimerId = window.setTimeout(requestFrame, Math.max(16, nextWakeTime - frameTime));
+            }
+            function startBlink(eyeState, startTime) {
+                eyeState.blinkStartTime = startTime;
+                eyeState.nextBlinkTime = startTime + 2800 + Math.random() * 4800;
+            }
+            function runFrame(frameTime) {
+                frameId = 0;
+                const elapsedSeconds = Math.min((frameTime - (lastFrameTime || frameTime)) / 1000, 0.05);
+                lastFrameTime = frameTime;
+                if (!hasIdleBlinked && frameTime - lastActivityTime > IDLE_BLINK_DELAY_MS) {
+                    hasIdleBlinked = true;
+                    eyeStates.forEach((eyeState, eyeIndex) => startBlink(eyeState, frameTime + eyeIndex * 70));
+                }
+                let isMoving = false;
+                const gazeBlend = 1 - Math.exp(-GAZE_SMOOTHING_PER_SECOND * elapsedSeconds);
+                const pupilBlend = 1 - Math.exp(-PUPIL_SMOOTHING_PER_SECOND * elapsedSeconds);
+                for (const eyeState of eyeStates) {
+                    if (frameTime >= eyeState.nextBlinkTime) {
+                        startBlink(eyeState, frameTime);
+                        if (Math.random() < 0.15)
+                            eyeState.nextBlinkTime = frameTime + BLINK_DURATION_MS + 90;
+                    }
+                    const { targetX, targetY } = readGazeTarget(eyeState);
+                    eyeState.gazeX += (targetX - eyeState.gazeX) * gazeBlend;
+                    eyeState.gazeY += (targetY - eyeState.gazeY) * gazeBlend;
+                    const pupilTarget = readPupilTarget(eyeState);
+                    eyeState.pupilRadius += (pupilTarget - eyeState.pupilRadius) * pupilBlend;
+                    const blinkElapsed = frameTime - eyeState.blinkStartTime;
+                    const isBlinking = blinkElapsed >= 0 && blinkElapsed <= BLINK_DURATION_MS;
+                    if (isBlinking || Math.abs(targetX - eyeState.gazeX) > 0.03 || Math.abs(targetY - eyeState.gazeY) > 0.03 || Math.abs(pupilTarget - eyeState.pupilRadius) > 0.02)
+                        isMoving = true;
+                    drawEye(eyeState, readBlinkAmount(blinkElapsed));
+                }
+                updatePupilDisplay();
+                if (!isOnScreen || document.hidden) {
+                    lastFrameTime = 0;
+                    return;
+                }
+                if (isMoving)
+                    frameId = requestAnimationFrame(runFrame);
+                else {
+                    lastFrameTime = 0;
+                    scheduleWake(frameTime);
+                }
+            }
+            function requestFrame() {
+                if (reducedMotionQuery.matches) {
+                    drawStill();
+                    return;
+                }
+                if (!frameId && isOnScreen && !document.hidden)
+                    frameId = requestAnimationFrame(runFrame);
+            }
+            function noteActivity() {
+                lastActivityTime = performance.now();
+                hasIdleBlinked = false;
+            }
+            const handleWindowPointerMove = (pointerEvent) => {
+                lookTarget = { x: pointerEvent.clientX, y: pointerEvent.clientY };
+                let hasHoverChanged = false;
+                for (const eyeState of eyeStates) {
+                    const eyeBox = eyeState.svgElement.getBoundingClientRect();
+                    const isInside = Math.hypot(pointerEvent.clientX - (eyeBox.left + eyeBox.width / 2), pointerEvent.clientY - (eyeBox.top + eyeBox.height / 2)) <= eyeBox.width / 2;
+                    if (isInside !== eyeState.isHovered) {
+                        eyeState.isHovered = isInside;
+                        hasHoverChanged = true;
+                    }
+                }
+                noteActivity();
+                if (reducedMotionQuery.matches && !hasHoverChanged && !lookTarget)
+                    return;
+                requestFrame();
+            };
+            const handleFocusIn = (focusEvent) => {
+                const focusedElement = focusEvent.target;
+                if (!focusedElement || typeof focusedElement.getBoundingClientRect !== 'function')
+                    return;
+                const focusedBox = focusedElement.getBoundingClientRect();
+                lookTarget = { x: focusedBox.left + focusedBox.width / 2, y: focusedBox.top + focusedBox.height / 2 };
+                noteActivity();
+                requestFrame();
+            };
+            const handleLightClick = () => {
+                isBrightLight = !isBrightLight;
+                lightButton?.setAttribute('aria-pressed', String(isBrightLight));
+                root.toggleAttribute('data-bright', isBrightLight);
+                requestFrame();
+            };
+            const blinkHandlers = blinkButtons.map((blinkButton) => {
+                const handleBlinkClick = () => {
+                    const eyeState = eyeStates.find(({ svgElement }) => blinkButton.contains(svgElement));
+                    if (!eyeState || reducedMotionQuery.matches)
+                        return;
+                    startBlink(eyeState, performance.now());
+                    requestFrame();
+                };
+                blinkButton.addEventListener('click', handleBlinkClick);
+                return handleBlinkClick;
+            });
+            const handleVisibilityChange = () => {
+                if (document.hidden) {
+                    if (frameId)
+                        cancelAnimationFrame(frameId);
+                    frameId = 0;
+                    window.clearTimeout(wakeTimerId);
+                }
+                else
+                    requestFrame();
+            };
+            const handleMotionChange = () => {
+                if (reducedMotionQuery.matches) {
+                    if (frameId)
+                        cancelAnimationFrame(frameId);
+                    frameId = 0;
+                    window.clearTimeout(wakeTimerId);
+                }
+                requestFrame();
+            };
+            window.addEventListener('pointermove', handleWindowPointerMove, { passive: true });
+            root.addEventListener('focusin', handleFocusIn);
+            lightButton?.addEventListener('click', handleLightClick);
+            document.addEventListener('visibilitychange', handleVisibilityChange);
+            reducedMotionQuery.addEventListener('change', handleMotionChange);
+            const visibilityObserver = 'IntersectionObserver' in window
+                ? new IntersectionObserver((entryList) => {
+                    isOnScreen = entryList[entryList.length - 1].isIntersecting;
+                    if (!isOnScreen) {
+                        if (frameId)
+                            cancelAnimationFrame(frameId);
+                        frameId = 0;
+                        lastFrameTime = 0;
+                        window.clearTimeout(wakeTimerId);
+                    }
+                    else
+                        requestFrame();
+                })
+                : null;
+            visibilityObserver?.observe(root);
+            drawStill();
+            requestFrame();
+            return () => {
+                if (frameId)
+                    cancelAnimationFrame(frameId);
+                window.clearTimeout(wakeTimerId);
+                visibilityObserver?.disconnect();
+                window.removeEventListener('pointermove', handleWindowPointerMove);
+                root.removeEventListener('focusin', handleFocusIn);
+                lightButton?.removeEventListener('click', handleLightClick);
+                document.removeEventListener('visibilitychange', handleVisibilityChange);
+                reducedMotionQuery.removeEventListener('change', handleMotionChange);
+                blinkButtons.forEach((blinkButton, buttonIndex) => blinkButton.removeEventListener('click', blinkHandlers[buttonIndex]));
+                for (const { svgElement } of eyeStates)
+                    svgElement.replaceChildren();
+            };
+        }
+
+        document.querySelectorAll('[data-tessera-root]').forEach((rootElement) => mount(rootElement, { heroHue: 198, fiberCount: 240 }))
+      })()
+    </script>
+  </body>
+</html>

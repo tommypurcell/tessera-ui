@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "name": "application-mascot-reactor",
+  "title": "Mascot Reactor",
+  "description": "A sign-in card with an original layered SVG mascot, a round sprout creature, that reacts to the form: it breathes and blinks when idle, follows the email caret with its eyes, covers its eyes with both hands on the password field, peeks with one hand lowered when Show password is on, shakes its head with worried brows and red cheeks on invalid input, and hops with a closed-eye smile on success. Real form semantics, light and dark recolours, instant expressions under Reduce Motion.",
+  "category": "application/forms",
+  "section": "auth-and-settings",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "sign-in",
+    "login",
+    "mascot",
+    "character",
+    "form",
+    "password",
+    "playful",
+    "animation"
+  ],
+  "useWhen": [
+    "A consumer or playful product wants its sign-in screen to feel friendly without hiding the form behind the character.",
+    "You want visible, kind feedback on a wrong email or short password in addition to the text errors under the fields.",
+    "The brand has, or wants, a small mascot and a moment that shows it reacting to the person typing."
+  ],
+  "avoidWhen": [
+    "Enterprise, finance or admin sign-in where a character feels unserious; use `application-auth-card-shell` or `application-auth-split-page`.",
+    "You need social providers or passkeys as the main path; start from `application-social-login-buttons`.",
+    "You need a password rules meter; pair a plain card with `application-password-strength` instead."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The card is at most 384 px wide and fills smaller screens; the mascot stage stays 160 px tall and centred. At 340 px the password hint and the Show password checkbox wrap onto two lines.",
+  "accessibility": [
+    "Labelled email and password inputs with autocomplete email and current-password, a real submit button and novalidate so the card's own checks run; errors set aria-invalid and join aria-describedby.",
+    "The mascot is aria-hidden and purely decorative; the result is announced in a role=status live region (\"Welcome back...\" or \"Check the highlighted fields\") and focus moves to the first invalid field.",
+    "Under Reduce Motion expressions switch instantly with no breathing, blinking, shake or hop; breathing and blinking also pause off screen and in hidden tabs."
+  ],
+  "compatibleWith": [
+    "application-password-strength",
+    "application-social-login-buttons",
+    "application-magic-link-sent-state"
+  ],
+  "integration": {
+    "note": "Each mood is one entry in MOOD_POSES (pupil offset, brows, hand transforms, mouth). Swap the validation in handleSubmit for your real sign-in call and set reaction to 'error' or 'happy' from its result. The TSX takes minimumPasswordLength and welcomeName."
+  },
+  "variants": [
+    {
+      "id": "mascot-reactor-1",
+      "title": "Sign-in card with a reacting sprout mascot",
+      "description": "Mint sprout creature on a soft stage above email, password, Show password, Forgot password, Sign in and a status line.",
+      "source": {
+        "html": "../../../../public/examples/application/mascot-reactor/1.html",
+        "tsx": "tsx/MascotReactorVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "idle",
+        "watching-email",
+        "covering-eyes",
+        "peeking",
+        "error",
+        "success"
+      ],
+      "accessibility": [
+        "The status line and error texts carry every outcome in text; the mascot only echoes it."
+      ]
+    },
+    {
+      "id": "mascot-reactor-1-dark",
+      "title": "Sign-in card with a reacting sprout mascot (Dark)",
+      "description": "Mascot Reactor on a gray-900 card: deeper emerald body, brighter leaves, night stage glow, gray-950 inputs and a white primary button.",
+      "source": {
+        "html": "../../../../public/examples/application/mascot-reactor/1-dark.html",
+        "tsx": "tsx/MascotReactorVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "idle",
+        "watching-email",
+        "covering-eyes",
+        "peeking",
+        "error",
+        "success"
+      ],
+      "accessibility": [
+        "The mascot is recoloured for the dark stage (darker body, lighter leaves) and field text and rings are re-tuned for contrast."
+      ]
+    }
+  ]
+}
