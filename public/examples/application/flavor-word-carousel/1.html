@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en" class="font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flavor Word Carousel</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+    <style>
+      .flavor-stage { transition: background-color 700ms ease; }
+      .flavor-word { font-size: clamp(4.5rem, 21vw, 12.5rem); line-height: 0.8; letter-spacing: -0.04em; }
+      .flavor-word span { display: inline-block; }
+      .flavor-fruit { position: absolute; will-change: transform; transition: transform 600ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+      .flavor-bottle { filter: drop-shadow(0 28px 30px rgb(0 0 0 / 0.28)); }
+      .flavor-dot { transition: width 300ms ease, background-color 300ms ease; }
+    </style>
+  </head>
+  <body class="mx-auto max-w-4xl bg-white p-4 sm:p-6">
+    <section data-tessera-root class="w-full overflow-hidden rounded-3xl ring-1 ring-gray-950/5" aria-roledescription="carousel" aria-label="Flavors">
+      <div class="flavor-stage relative isolate flex min-h-[30rem] flex-col sm:min-h-[34rem]" data-flavor-stage>
+        <div class="flex items-center justify-between px-5 pt-5 sm:px-8 sm:pt-7">
+          <p class="text-sm font-bold tracking-[0.2em] text-gray-950">SUNDAY</p>
+          <button type="button" data-flavor-pause aria-pressed="false" class="rounded-full px-3 py-1 text-xs font-medium ring-1 backdrop-blur bg-white/35 text-gray-950 ring-gray-950/10 hover:bg-white/55 focus-visible:ring-2 focus-visible:ring-gray-950 focus-visible:outline-none"><span data-flavor-pause-label>Pause</span></button>
+        </div>
+        <div class="relative flex flex-1 items-center justify-center" data-flavor-scene>
+          <p class="flavor-word pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 text-center font-black whitespace-nowrap text-white/45" data-flavor-word aria-hidden="true">MANGO</p>
+          <svg class="flavor-fruit top-[8%] left-[8%] size-14 sm:size-20" viewBox="0 0 60 60" aria-hidden="true" data-flavor-fruit="a"><circle cx="30" cy="30" r="28" data-fruit-rind /><circle cx="30" cy="30" r="23" data-fruit-flesh /><g data-fruit-detail stroke-width="1.4" stroke-linecap="round"><path d="M30 9v42M9 30h42M15 15l30 30M45 15 15 45" /></g><circle cx="30" cy="30" r="4" data-fruit-core /></svg>
+          <svg class="flavor-fruit right-[6%] bottom-[14%] size-16 sm:size-24" viewBox="0 0 60 60" aria-hidden="true" data-flavor-fruit="b"><circle cx="30" cy="30" r="28" data-fruit-rind /><circle cx="30" cy="30" r="23" data-fruit-flesh /><g data-fruit-detail stroke-width="1.4" stroke-linecap="round"><path d="M30 9v42M9 30h42M15 15l30 30M45 15 15 45" /></g><circle cx="30" cy="30" r="4" data-fruit-core /></svg>
+          <svg class="flavor-fruit top-[14%] right-[18%] size-9 sm:size-12" viewBox="0 0 60 60" aria-hidden="true" data-flavor-fruit="c"><circle cx="30" cy="30" r="28" data-fruit-rind /><circle cx="30" cy="30" r="23" data-fruit-flesh /><g data-fruit-detail stroke-width="1.4" stroke-linecap="round"><path d="M30 9v42M9 30h42M15 15l30 30M45 15 15 45" /></g><circle cx="30" cy="30" r="4" data-fruit-core /></svg>
+          <svg class="flavor-fruit bottom-[8%] left-[20%] size-10 sm:size-14" viewBox="0 0 60 60" aria-hidden="true" data-flavor-fruit="d"><circle cx="30" cy="30" r="28" data-fruit-rind /><circle cx="30" cy="30" r="23" data-fruit-flesh /><g data-fruit-detail stroke-width="1.4" stroke-linecap="round"><path d="M30 9v42M9 30h42M15 15l30 30M45 15 15 45" /></g><circle cx="30" cy="30" r="4" data-fruit-core /></svg>
+          <div class="relative z-10 h-64 sm:h-80" data-flavor-bottle-wrap>
+            <svg class="flavor-bottle h-full w-auto" viewBox="0 0 120 300" aria-hidden="true">
+              <defs>
+                <linearGradient id="flavor-glass" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity="0.28" /><stop offset="0.35" stop-color="#fff" stop-opacity="0.18" /><stop offset="0.6" stop-color="#000" stop-opacity="0" /><stop offset="1" stop-color="#000" stop-opacity="0.35" /></linearGradient>
+              </defs>
+              <rect x="38" y="6" width="44" height="30" rx="6" data-bottle-cap />
+              <rect x="36" y="30" width="48" height="8" rx="3" fill="#000" fill-opacity="0.25" />
+              <path d="M42 38h36v18c0 10 26 22 26 48v170a20 20 0 0 1-20 20H36a20 20 0 0 1-20-20V104c0-26 26-38 26-48V38Z" data-bottle-liquid />
+              <path d="M42 38h36v18c0 10 26 22 26 48v170a20 20 0 0 1-20 20H36a20 20 0 0 1-20-20V104c0-26 26-38 26-48V38Z" fill="url(#flavor-glass)" />
+              <rect x="16" y="140" width="88" height="92" fill="#fff" fill-opacity="0.92" />
+              <text x="60" y="170" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="2" fill="#151516">SUNDAY</text>
+              <text x="60" y="196" text-anchor="middle" font-size="17" font-weight="800" data-bottle-label>MANGO</text>
+              <text x="60" y="218" text-anchor="middle" font-size="6.5" letter-spacing="0.8" fill="#525254">COLD PRESSED · 330 ML</text>
+              <rect x="24" y="60" width="7" height="200" rx="3.5" fill="#fff" fill-opacity="0.35" />
+            </svg>
+          </div>
+        </div>
+        <div class="relative z-10 flex flex-wrap items-end justify-between gap-4 px-5 pb-5 sm:px-8 sm:pb-7">
+          <div class="min-w-0" aria-live="polite">
+            <h2 class="text-lg font-semibold text-gray-950" data-flavor-name>Mango sunrise</h2>
+            <p class="mt-0.5 max-w-xs text-sm text-gray-900/75" data-flavor-note>Alphonso mango, lime and a pinch of chili.</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="flex items-center gap-1.5" data-flavor-dots></div>
+            <button type="button" data-flavor-prev class="flex size-10 items-center justify-center rounded-full ring-1 backdrop-blur bg-white/35 text-gray-950 ring-gray-950/10 hover:bg-white/55 focus-visible:ring-2 focus-visible:ring-gray-950 focus-visible:outline-none" aria-label="Previous flavor"><svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg></button>
+            <button type="button" data-flavor-next class="flex size-10 items-center justify-center rounded-full bg-gray-950 text-white hover:bg-gray-800 focus-visible:ring-2 focus-visible:ring-gray-950 focus-visible:ring-offset-2 focus-visible:outline-none" aria-label="Next flavor"><svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5" /></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      ;(function () {
+        'use strict'
+        function mount(root, options) {
+            const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const stageElement = root.querySelector('[data-flavor-stage]');
+            const sceneElement = root.querySelector('[data-flavor-scene]');
+            const wordElement = root.querySelector('[data-flavor-word]');
+            const bottleWrap = root.querySelector('[data-flavor-bottle-wrap]');
+            const nameDisplay = root.querySelector('[data-flavor-name]');
+            const noteDisplay = root.querySelector('[data-flavor-note]');
+            const dotsElement = root.querySelector('[data-flavor-dots]');
+            const previousButton = root.querySelector('[data-flavor-prev]');
+            const nextButton = root.querySelector('[data-flavor-next]');
+            const pauseButton = root.querySelector('[data-flavor-pause]');
+            const pauseLabel = root.querySelector('[data-flavor-pause-label]');
+            const fruitElements = [...root.querySelectorAll('[data-flavor-fruit]')];
+            const fruitDepths = [0.9, 1.4, 0.5, 0.7];
+            let activeIndex = 0;
+            let isPaused = isReducedMotion;
+            let isHovering = false;
+            let autoTimerId = 0;
+            const dotButtons = options.flavors.map((flavorItem, flavorIndex) => {
+                const dotButton = document.createElement('button');
+                dotButton.type = 'button';
+                dotButton.className = 'flavor-dot h-2 rounded-full focus-visible:ring-2 focus-visible:ring-current focus-visible:outline-none';
+                dotButton.setAttribute('aria-label', flavorItem.name);
+                dotButton.addEventListener('click', () => showFlavor(flavorIndex, flavorIndex > activeIndex ? 1 : -1));
+                dotsElement.append(dotButton);
+                return dotButton;
+            });
+            function splitWord(wordText) {
+                wordElement.textContent = '';
+                return [...wordText].map((letterText) => {
+                    const letterElement = document.createElement('span');
+                    letterElement.textContent = letterText;
+                    wordElement.append(letterElement);
+                    return letterElement;
+                });
+            }
+            function paintFlavor(flavorItem) {
+                stageElement.style.backgroundColor = flavorItem.background;
+                bottleWrap.querySelector('[data-bottle-liquid]')?.setAttribute('fill', flavorItem.liquid);
+                bottleWrap.querySelector('[data-bottle-cap]')?.setAttribute('fill', flavorItem.cap);
+                const labelText = bottleWrap.querySelector('[data-bottle-label]');
+                if (labelText) {
+                    labelText.textContent = flavorItem.word;
+                    labelText.setAttribute('fill', flavorItem.label);
+                }
+                fruitElements.forEach((fruitElement) => {
+                    fruitElement.querySelector('[data-fruit-rind]')?.setAttribute('fill', flavorItem.rind);
+                    fruitElement.querySelector('[data-fruit-flesh]')?.setAttribute('fill', flavorItem.flesh);
+                    fruitElement.querySelector('[data-fruit-core]')?.setAttribute('fill', flavorItem.rind);
+                    fruitElement.querySelector('[data-fruit-detail]')?.setAttribute('stroke', flavorItem.detail);
+                });
+                nameDisplay.textContent = flavorItem.name;
+                noteDisplay.textContent = flavorItem.note;
+                dotButtons.forEach((dotButton, dotIndex) => {
+                    const isActive = dotIndex === activeIndex;
+                    dotButton.style.width = isActive ? '1.5rem' : '0.5rem';
+                    dotButton.style.backgroundColor = isActive ? options.dotActive : options.dotIdle;
+                    dotButton.setAttribute('aria-current', String(isActive));
+                });
+            }
+            function showFlavor(nextIndex, travelDirection) {
+                const flavorCount = options.flavors.length;
+                activeIndex = (nextIndex + flavorCount) % flavorCount;
+                const flavorItem = options.flavors[activeIndex];
+                if (isReducedMotion) {
+                    splitWord(flavorItem.word);
+                    paintFlavor(flavorItem);
+                    return;
+                }
+                const oldLetters = [...wordElement.children];
+                oldLetters.forEach((letterElement, letterIndex) => letterElement.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(' + -60 * travelDirection + '%) rotate(' + -8 * travelDirection + 'deg)', opacity: 0 }], { duration: 320, delay: letterIndex * 30, easing: 'cubic-bezier(0.5, 0, 0.75, 0)', fill: 'forwards' }));
+                bottleWrap.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateX(' + -55 * travelDirection + '%) rotate(' + -14 * travelDirection + 'deg) scale(0.9)', opacity: 0 }], { duration: 360, easing: 'cubic-bezier(0.5, 0, 0.75, 0)', fill: 'forwards' });
+                fruitElements.forEach((fruitElement, fruitIndex) => fruitElement.animate([{ opacity: 1 }, { opacity: 0, transform: 'translate(' + -80 * travelDirection + 'px, ' + (fruitIndex % 2 ? 40 : -40) + 'px) rotate(' + 120 * travelDirection + 'deg) scale(0.6)' }], { duration: 380, easing: 'ease-in', fill: 'forwards' }));
+                window.setTimeout(() => {
+                    paintFlavor(flavorItem);
+                    const newLetters = splitWord(flavorItem.word);
+                    newLetters.forEach((letterElement, letterIndex) => letterElement.animate([{ transform: 'translateY(' + 70 * travelDirection + '%) rotate(' + 8 * travelDirection + 'deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 620, delay: letterIndex * 45, easing: 'cubic-bezier(0.2, 1.3, 0.4, 1)', fill: 'backwards' }));
+                    bottleWrap.animate([{ transform: 'translateX(' + 60 * travelDirection + '%) rotate(' + 16 * travelDirection + 'deg) scale(0.9)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 720, easing: 'cubic-bezier(0.2, 1.25, 0.4, 1)', fill: 'forwards' });
+                    fruitElements.forEach((fruitElement, fruitIndex) => fruitElement.animate([{ opacity: 0, transform: 'translate(' + 90 * travelDirection + 'px, ' + (fruitIndex % 2 ? -50 : 50) + 'px) rotate(' + -140 * travelDirection + 'deg) scale(0.5)' }, { opacity: 1, transform: 'none' }], { duration: 800, delay: 120 + fruitIndex * 70, easing: 'cubic-bezier(0.2, 1.2, 0.4, 1)', fill: 'both' }));
+                }, 360);
+            }
+            function scheduleNext() {
+                window.clearTimeout(autoTimerId);
+                if (isPaused || isHovering || document.hidden)
+                    return;
+                autoTimerId = window.setTimeout(() => {
+                    showFlavor(activeIndex + 1, 1);
+                    scheduleNext();
+                }, options.intervalMs);
+            }
+            function handlePointerMove(pointerEvent) {
+                if (isReducedMotion)
+                    return;
+                const sceneBox = sceneElement.getBoundingClientRect();
+                const offsetX = (pointerEvent.clientX - sceneBox.left) / sceneBox.width - 0.5;
+                const offsetY = (pointerEvent.clientY - sceneBox.top) / sceneBox.height - 0.5;
+                fruitElements.forEach((fruitElement, fruitIndex) => { fruitElement.style.transform = 'translate(' + (offsetX * 36 * fruitDepths[fruitIndex]).toFixed(1) + 'px, ' + (offsetY * 30 * fruitDepths[fruitIndex]).toFixed(1) + 'px) rotate(' + (offsetX * 30 * fruitDepths[fruitIndex]).toFixed(1) + 'deg)'; });
+                bottleWrap.style.transform = 'rotate(' + (offsetX * 6).toFixed(2) + 'deg)';
+            }
+            function handlePointerEnter() { isHovering = true; scheduleNext(); }
+            function handlePointerLeave() {
+                isHovering = false;
+                fruitElements.forEach((fruitElement) => { fruitElement.style.transform = ''; });
+                bottleWrap.style.transform = '';
+                scheduleNext();
+            }
+            function handlePrevious() { showFlavor(activeIndex - 1, -1); scheduleNext(); }
+            function handleNext() { showFlavor(activeIndex + 1, 1); scheduleNext(); }
+            function handlePauseClick() {
+                isPaused = !isPaused;
+                pauseButton.setAttribute('aria-pressed', String(isPaused));
+                pauseLabel.textContent = isPaused ? 'Play' : 'Pause';
+                scheduleNext();
+            }
+            function handleKeydown(keyEvent) {
+                if (keyEvent.key === 'ArrowRight')
+                    handleNext();
+                if (keyEvent.key === 'ArrowLeft')
+                    handlePrevious();
+            }
+            splitWord(options.flavors[0].word);
+            paintFlavor(options.flavors[0]);
+            pauseButton.setAttribute('aria-pressed', String(isPaused));
+            pauseLabel.textContent = isPaused ? 'Play' : 'Pause';
+            sceneElement.addEventListener('pointermove', handlePointerMove);
+            stageElement.addEventListener('pointerenter', handlePointerEnter);
+            stageElement.addEventListener('pointerleave', handlePointerLeave);
+            previousButton.addEventListener('click', handlePrevious);
+            nextButton.addEventListener('click', handleNext);
+            pauseButton.addEventListener('click', handlePauseClick);
+            root.addEventListener('keydown', handleKeydown);
+            document.addEventListener('visibilitychange', scheduleNext);
+            scheduleNext();
+            return () => {
+                window.clearTimeout(autoTimerId);
+                sceneElement.removeEventListener('pointermove', handlePointerMove);
+                stageElement.removeEventListener('pointerenter', handlePointerEnter);
+                stageElement.removeEventListener('pointerleave', handlePointerLeave);
+                previousButton.removeEventListener('click', handlePrevious);
+                nextButton.removeEventListener('click', handleNext);
+                pauseButton.removeEventListener('click', handlePauseClick);
+                root.removeEventListener('keydown', handleKeydown);
+                document.removeEventListener('visibilitychange', scheduleNext);
+                dotButtons.forEach((dotButton) => dotButton.remove());
+            };
+        }
+
+        mount(document.querySelector('[data-tessera-root]'), {flavors: [{word: "MANGO",name: "Mango sunrise",note: "Alphonso mango, lime and a pinch of chili.",background: "#fbbf24",liquid: "#fb923c",cap: "#7c2d12",label: "#c2410c",rind: "#16a34a",flesh: "#fdba74",detail: "#f97316"},{word: "BERRY",name: "Wild berry",note: "Blackberry, blueberry and cold-pressed apple.",background: "#c4b5fd",liquid: "#7e22ce",cap: "#3b0764",label: "#7e22ce",rind: "#4c1d95",flesh: "#c084fc",detail: "#7e22ce"},{word: "KIWI",name: "Kiwi cooler",note: "Gold kiwi, cucumber and fresh mint.",background: "#bef264",liquid: "#a3e635",cap: "#365314",label: "#4d7c0f",rind: "#78350f",flesh: "#bef264",detail: "#1a2e05"},{word: "PEACH",name: "Peach fizz",note: "White peach, ginger and sparkling water.",background: "#fda4af",liquid: "#fda4af",cap: "#881337",label: "#be123c",rind: "#e11d48",flesh: "#fed7aa",detail: "#fb7185"}],intervalMs: 4200,dotActive: "#151516",dotIdle: "rgb(21 21 22 / 0.3)"})
+      })()
+    </script>
+  </body>
+</html>

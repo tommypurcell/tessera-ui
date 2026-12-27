@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en" class="font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Goo Voice Composer</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+    <style>
+      /* Two blobs share one goo filter, so when the cancel dot leaves the pill it stretches a liquid neck and snaps free. */
+      .goo-row { position: relative; height: 2.75rem; }
+      .goo-layer { position: absolute; inset: 0; pointer-events: none; }
+      .goo-layer-blobs { filter: url(#goo-voice-filter); }
+      .goo-blob { position: absolute; top: 0; right: 0; height: 2.75rem; width: 2.75rem; border-radius: 9999px; background: var(--goo-blob); }
+      .goo-main { transition: width 560ms cubic-bezier(0.55, 0, 0.15, 1.18); }
+      .goo-cancel { transition: transform 720ms cubic-bezier(0.6, 0, 0.2, 1.12); }
+      [data-goo-state='recording'] .goo-main { width: calc(100% - 3.5rem); }
+      [data-goo-state='recording'] .goo-cancel { transform: translateX(var(--goo-travel, -200px)); }
+      .goo-input { transition: opacity 220ms ease, transform 300ms ease; }
+      [data-goo-state='recording'] .goo-input { opacity: 0; transform: translateX(-0.75rem); pointer-events: none; }
+      .goo-content-main, .goo-content-cancel { position: absolute; top: 0; height: 2.75rem; pointer-events: auto; }
+      .goo-content-main { right: 0; width: 2.75rem; transition: width 560ms cubic-bezier(0.55, 0, 0.15, 1.18); }
+      [data-goo-state='recording'] .goo-content-main { width: calc(100% - 3.5rem); }
+      .goo-content-cancel { right: 0; width: 2.75rem; opacity: 0; transform: translateX(0) scale(0.6); transition: transform 720ms cubic-bezier(0.6, 0, 0.2, 1.12), opacity 200ms ease; pointer-events: none; }
+      [data-goo-state='recording'] .goo-content-cancel { opacity: 1; transform: translateX(var(--goo-travel, -200px)) scale(1); transition-delay: 0ms, 380ms; pointer-events: auto; }
+      .goo-recording-only { opacity: 0; transition: opacity 180ms ease; }
+      [data-goo-state='recording'] .goo-recording-only { opacity: 1; transition-delay: 300ms; }
+      [data-goo-state='recording'] .goo-idle-only { opacity: 0; }
+      .goo-idle-only { transition: opacity 160ms ease; }
+      .goo-level { width: 3px; border-radius: 9999px; background: currentColor; height: 4px; transition: height 90ms ease; }
+      .goo-note-enter { animation: goo-note-pop 520ms cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+      @keyframes goo-note-pop { from { opacity: 0; transform: translateY(10px) scale(0.85); } }
+      .goo-pulse { animation: goo-pulse 1.2s ease-in-out infinite; }
+      @keyframes goo-pulse { 50% { opacity: 0.35; } }
+      @media (prefers-reduced-motion: reduce) {
+        .goo-main, .goo-cancel, .goo-content-main, .goo-content-cancel, .goo-input, .goo-recording-only, .goo-idle-only { transition: none !important; }
+        .goo-note-enter, .goo-pulse { animation: none; }
+      }
+    </style>
+  </head>
+  <body class="mx-auto max-w-md bg-white p-4 sm:p-6">
+    <section data-tessera-root class="w-full overflow-hidden rounded-2xl border border-gray-200 bg-white [--goo-blob:#151516]" data-goo-state="idle" aria-labelledby="goo-voice-title">
+      <svg class="absolute size-0" aria-hidden="true" focusable="false"><defs><filter id="goo-voice-filter"><feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blur" /><feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="goo" /><feComposite in="SourceGraphic" in2="goo" operator="atop" /></filter></defs></svg>
+      <header class="flex items-center gap-3 border-b border-gray-100 px-4 py-3">
+        <span class="flex size-8 items-center justify-center rounded-full bg-amber-100 text-amber-800 text-xs font-semibold">MR</span>
+        <div class="min-w-0">
+          <h2 id="goo-voice-title" class="text-sm font-medium text-gray-900">Maya Rivera</h2>
+          <p class="text-xs text-gray-500">Online</p>
+        </div>
+      </header>
+      <ol class="flex min-h-56 flex-col justify-end gap-2 px-4 py-4" data-goo-thread aria-live="polite">
+        <li class="max-w-[80%] self-start rounded-2xl rounded-bl-md px-3.5 py-2 text-sm bg-gray-100 text-gray-800">Can you walk me through the new onboarding?</li>
+        <li class="flex max-w-[80%] items-center gap-2.5 self-end rounded-2xl rounded-br-md px-3 py-2 text-sm bg-gray-900 text-white">
+          <span class="flex size-6 items-center justify-center rounded-full bg-white/15 text-white" aria-hidden="true"><svg class="size-2.5" viewBox="0 0 12 12" fill="currentColor"><path d="M3 1.8v8.4a.6.6 0 0 0 .9.5l6.6-4.2a.6.6 0 0 0 0-1L3.9 1.3a.6.6 0 0 0-.9.5Z" /></svg></span>
+          <span class="flex h-5 items-center gap-[2px]" aria-hidden="true"><span class="w-[3px] rounded-full bg-current" style="height: 6px"></span><span class="w-[3px] rounded-full bg-current" style="height: 10px"></span><span class="w-[3px] rounded-full bg-current" style="height: 14px"></span><span class="w-[3px] rounded-full bg-current" style="height: 8px"></span><span class="w-[3px] rounded-full bg-current" style="height: 16px"></span><span class="w-[3px] rounded-full bg-current" style="height: 12px"></span><span class="w-[3px] rounded-full bg-current" style="height: 6px"></span><span class="w-[3px] rounded-full bg-current" style="height: 10px"></span><span class="w-[3px] rounded-full bg-current" style="height: 18px"></span><span class="w-[3px] rounded-full bg-current" style="height: 12px"></span><span class="w-[3px] rounded-full bg-current" style="height: 8px"></span><span class="w-[3px] rounded-full bg-current" style="height: 14px"></span><span class="w-[3px] rounded-full bg-current" style="height: 6px"></span><span class="w-[3px] rounded-full bg-current" style="height: 9px"></span><span class="w-[3px] rounded-full bg-current" style="height: 12px"></span><span class="w-[3px] rounded-full bg-current" style="height: 7px"></span></span>
+          <span class="font-mono text-xs">0:14</span>
+          <span class="sr-only">Voice note, 14 seconds</span>
+        </li>
+      </ol>
+      <div class="border-t border-gray-100 p-3">
+        <div class="goo-row" data-goo-row>
+          <label class="goo-input absolute inset-y-0 right-14 left-0 flex"><span class="sr-only">Message</span><input type="text" placeholder="Message" class="h-11 w-full rounded-full border-0 px-4 text-sm ring-1 ring-inset focus:ring-2 bg-white text-gray-900 placeholder:text-gray-400 ring-gray-200 focus:ring-gray-900" /></label>
+          <div class="goo-layer goo-layer-blobs" aria-hidden="true">
+            <span class="goo-blob goo-cancel"></span>
+            <span class="goo-blob goo-main"></span>
+          </div>
+          <div class="goo-layer">
+            <button type="button" data-goo-cancel class="goo-content-cancel flex items-center justify-center rounded-full text-white focus-visible:ring-gray-900 focus-visible:ring-offset-white focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none" aria-label="Cancel recording" tabindex="-1"><svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg></button>
+            <button type="button" data-goo-main class="goo-content-main flex items-center justify-end overflow-hidden rounded-full text-white focus-visible:ring-gray-900 focus-visible:ring-offset-white focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none" aria-label="Record a voice note" aria-pressed="false">
+              <span class="goo-recording-only flex min-w-0 flex-1 items-center gap-2 pl-4" aria-hidden="true">
+                <span class="goo-pulse size-2 shrink-0 rounded-full bg-rose-500"></span>
+                <span class="font-mono text-xs tabular-nums" data-goo-timer>0:00</span>
+                <span class="flex h-5 min-w-0 flex-1 items-center gap-[2px] overflow-hidden" data-goo-levels></span>
+              </span>
+              <span class="relative flex size-11 shrink-0 items-center justify-center">
+                <svg class="goo-idle-only absolute size-[18px]" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="6" height="10" rx="3" /><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.5" /></svg>
+                <svg class="goo-recording-only absolute size-[18px]" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M3.4 9.2 15.6 3.6c.6-.3 1.2.3.9.9l-5.6 12.2c-.3.6-1.2.5-1.3-.2l-.9-4.3a1 1 0 0 0-.7-.7l-4.3-.9c-.7-.1-.8-1-.2-1.3Z" /></svg>
+              </span>
+            </button>
+          </div>
+        </div>
+        <p class="mt-2 text-center text-[11px] text-gray-500" data-goo-hint>Tap the mic to record. Tap again to send.</p>
+      </div>
+    </section>
+
+    <script>
+      ;(function () {
+        'use strict'
+        function formatElapsed(totalSeconds) {
+            return Math.floor(totalSeconds / 60) + ':' + String(Math.floor(totalSeconds % 60)).padStart(2, '0');
+        }
+        function mount(root, options) {
+            const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const rowElement = root.querySelector('[data-goo-row]');
+            const mainButton = root.querySelector('[data-goo-main]');
+            const cancelButton = root.querySelector('[data-goo-cancel]');
+            const timerDisplay = root.querySelector('[data-goo-timer]');
+            const levelsElement = root.querySelector('[data-goo-levels]');
+            const threadElement = root.querySelector('[data-goo-thread]');
+            const hintDisplay = root.querySelector('[data-goo-hint]');
+            const noteTemplate = threadElement.lastElementChild;
+            const levelElements = [];
+            for (let levelIndex = 0; levelIndex < options.levelCount; levelIndex += 1) {
+                const levelElement = document.createElement('span');
+                levelElement.className = 'goo-level shrink-0';
+                levelsElement.append(levelElement);
+                levelElements.push(levelElement);
+            }
+            let recordingStartTime = 0;
+            let tickTimerId = 0;
+            let recordedLevels = [];
+            function measureTravel() {
+                rowElement.style.setProperty('--goo-travel', -(rowElement.clientWidth - 44) + 'px');
+            }
+            function tickRecording() {
+                const elapsedSeconds = (performance.now() - recordingStartTime) / 1000;
+                timerDisplay.textContent = formatElapsed(elapsedSeconds);
+                const level = 0.25 + Math.abs(Math.sin(elapsedSeconds * 5.3) * Math.sin(elapsedSeconds * 2.1 + 1)) * 0.75 * (0.6 + Math.random() * 0.4);
+                recordedLevels.push(level);
+                levelElements.forEach((levelElement, levelIndex) => {
+                    const sourceIndex = recordedLevels.length - levelElements.length + levelIndex;
+                    const sourceLevel = sourceIndex >= 0 ? recordedLevels[sourceIndex] : 0.1;
+                    levelElement.style.height = Math.round(3 + sourceLevel * (isReducedMotion ? 10 : 16)) + 'px';
+                });
+                if (elapsedSeconds >= options.maxSeconds)
+                    sendRecording();
+            }
+            function startRecording() {
+                measureTravel();
+                root.dataset.gooState = 'recording';
+                mainButton.setAttribute('aria-pressed', 'true');
+                mainButton.setAttribute('aria-label', 'Send voice note');
+                cancelButton.tabIndex = 0;
+                hintDisplay.textContent = 'Recording. Tap send, or the cross to discard.';
+                recordingStartTime = performance.now();
+                recordedLevels = [];
+                tickRecording();
+                tickTimerId = window.setInterval(tickRecording, 110);
+            }
+            function stopRecording() {
+                window.clearInterval(tickTimerId);
+                root.dataset.gooState = 'idle';
+                mainButton.setAttribute('aria-pressed', 'false');
+                mainButton.setAttribute('aria-label', 'Record a voice note');
+                cancelButton.tabIndex = -1;
+            }
+            function sendRecording() {
+                const elapsedSeconds = Math.max(1, (performance.now() - recordingStartTime) / 1000);
+                stopRecording();
+                const noteElement = noteTemplate.cloneNode(true);
+                noteElement.classList.add('goo-note-enter');
+                const timeDisplay = noteElement.querySelector('.font-mono');
+                if (timeDisplay)
+                    timeDisplay.textContent = formatElapsed(elapsedSeconds);
+                const labelDisplay = noteElement.querySelector('.sr-only');
+                if (labelDisplay)
+                    labelDisplay.textContent = 'Voice note, ' + Math.round(elapsedSeconds) + ' seconds';
+                const barElements = [...noteElement.querySelectorAll('[aria-hidden="true"] > span.bg-current')];
+                barElements.forEach((barElement, barIndex) => {
+                    const sampleLevel = recordedLevels[Math.floor((barIndex / barElements.length) * recordedLevels.length)] ?? 0.4;
+                    barElement.style.height = Math.round(4 + sampleLevel * 14) + 'px';
+                });
+                threadElement.append(noteElement);
+                while (threadElement.children.length > 4)
+                    threadElement.firstElementChild?.remove();
+                hintDisplay.textContent = 'Sent. Tap the mic to record another.';
+            }
+            function handleMainClick() {
+                if (root.dataset.gooState === 'recording')
+                    sendRecording();
+                else
+                    startRecording();
+            }
+            function handleCancelClick() {
+                stopRecording();
+                hintDisplay.textContent = 'Discarded. Tap the mic to record.';
+                mainButton.focus();
+            }
+            function handleKeydown(keyEvent) {
+                if (keyEvent.key === 'Escape' && root.dataset.gooState === 'recording')
+                    handleCancelClick();
+            }
+            const resizeObserver = 'ResizeObserver' in window ? new ResizeObserver(measureTravel) : null;
+            resizeObserver?.observe(rowElement);
+            measureTravel();
+            mainButton.addEventListener('click', handleMainClick);
+            cancelButton.addEventListener('click', handleCancelClick);
+            root.addEventListener('keydown', handleKeydown);
+            return () => {
+                window.clearInterval(tickTimerId);
+                resizeObserver?.disconnect();
+                mainButton.removeEventListener('click', handleMainClick);
+                cancelButton.removeEventListener('click', handleCancelClick);
+                root.removeEventListener('keydown', handleKeydown);
+                levelElements.forEach((levelElement) => levelElement.remove());
+            };
+        }
+
+        mount(document.querySelector('[data-tessera-root]'), {maxSeconds: 60,levelCount: 28})
+      })()
+    </script>
+  </body>
+</html>

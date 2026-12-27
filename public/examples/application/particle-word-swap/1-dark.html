@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en" class="dark bg-gray-950 font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Particle Word Swap (dark)</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+    <style>
+      .particle-stage { touch-action: pan-y; }
+      .particle-stage canvas { display: block; width: 100%; height: 100%; }
+    </style>
+  </head>
+  <body class="mx-auto max-w-xl bg-gray-950 p-4 sm:p-6">
+    <section data-tessera-root class="w-full overflow-hidden rounded-2xl border border-gray-800 bg-gray-900" data-ink="#e5e5e6" data-accent="#c4b5fd" aria-labelledby="particle-word-title">
+      <header class="flex items-center justify-between gap-3 px-4 pt-4">
+        <div class="min-w-0">
+          <h2 id="particle-word-title" class="text-sm font-medium text-gray-100">From first note to launch</h2>
+          <p class="mt-0.5 text-xs text-gray-400">Each word breaks into dust and settles into the next.</p>
+        </div>
+        <button type="button" data-pause-button aria-pressed="false" class="inline-flex h-7 shrink-0 items-center rounded-md border px-2.5 text-xs font-medium border-gray-700 text-gray-200 hover:bg-gray-800 focus-visible:ring-violet-400 focus-visible:ring-offset-gray-900 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"><span data-pause-label>Pause</span></button>
+      </header>
+      <div class="particle-stage relative mx-4 mt-3 h-44 sm:h-52" data-particle-stage role="img" aria-label="Ideas">
+        <canvas data-particle-canvas aria-hidden="true"></canvas>
+        <p data-particle-fallback class="absolute inset-0 flex items-center justify-center text-5xl font-semibold tracking-tight text-gray-100" hidden>Ideas</p>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-3 border-t border-gray-800 px-4 py-3">
+        <div class="inline-flex rounded-lg p-0.5 bg-gray-950" role="group" aria-label="Word">
+          <button type="button" data-word-button="0" aria-pressed="true" class="rounded-md px-2.5 py-1 text-xs font-medium text-gray-400 aria-pressed:bg-gray-800 aria-pressed:text-gray-50 focus-visible:ring-violet-400 focus-visible:ring-offset-gray-950 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none">Ideas</button>
+          <button type="button" data-word-button="1" aria-pressed="false" class="rounded-md px-2.5 py-1 text-xs font-medium text-gray-400 aria-pressed:bg-gray-800 aria-pressed:text-gray-50 focus-visible:ring-violet-400 focus-visible:ring-offset-gray-950 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none">Drafts</button>
+          <button type="button" data-word-button="2" aria-pressed="false" class="rounded-md px-2.5 py-1 text-xs font-medium text-gray-400 aria-pressed:bg-gray-800 aria-pressed:text-gray-50 focus-visible:ring-violet-400 focus-visible:ring-offset-gray-950 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none">Shipped</button>
+        </div>
+        <p class="text-xs text-gray-400">Move the pointer through the letters.</p>
+      </div>
+    </section>
+
+    <script>
+      ;(function () {
+        'use strict'
+        function sampleWordPoints(word, width, height, gapPx, fontFamily, maxParticles) {
+            const sampleCanvas = document.createElement('canvas');
+            sampleCanvas.width = Math.max(1, Math.floor(width));
+            sampleCanvas.height = Math.max(1, Math.floor(height));
+            const sampleContext = sampleCanvas.getContext('2d', { willReadFrequently: true });
+            let fontSize = height * 0.62;
+            sampleContext.font = '650 ' + fontSize + 'px ' + fontFamily;
+            const measuredWidth = sampleContext.measureText(word).width;
+            if (measuredWidth > width * 0.9)
+                fontSize *= (width * 0.9) / measuredWidth;
+            sampleContext.font = '650 ' + fontSize + 'px ' + fontFamily;
+            sampleContext.textAlign = 'center';
+            sampleContext.textBaseline = 'middle';
+            sampleContext.fillStyle = '#000';
+            sampleContext.fillText(word, width / 2, height / 2);
+            const pixelData = sampleContext.getImageData(0, 0, sampleCanvas.width, sampleCanvas.height).data;
+            let gap = gapPx;
+            let samplePoints = [];
+            do {
+                samplePoints = [];
+                for (let pixelY = 0; pixelY < sampleCanvas.height; pixelY += gap) {
+                    for (let pixelX = 0; pixelX < sampleCanvas.width; pixelX += gap) {
+                        if (pixelData[(Math.floor(pixelY) * sampleCanvas.width + Math.floor(pixelX)) * 4 + 3] > 128)
+                            samplePoints.push({ x: pixelX, y: pixelY });
+                    }
+                }
+                gap += 0.5;
+            } while (samplePoints.length > maxParticles);
+            return samplePoints;
+        }
+        function mount(root, options) {
+            const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const stageElement = root.querySelector('[data-particle-stage]');
+            const canvasElement = root.querySelector('[data-particle-canvas]');
+            const fallbackElement = root.querySelector('[data-particle-fallback]');
+            const pauseButton = root.querySelector('[data-pause-button]');
+            const pauseLabel = root.querySelector('[data-pause-label]');
+            const wordButtons = [...root.querySelectorAll('[data-word-button]')];
+            const drawingContext = canvasElement.getContext('2d');
+            const inkColor = root.dataset.ink || '#151516';
+            const accentColor = root.dataset.accent || '#7c3aed';
+            const fontFamily = getComputedStyle(root).fontFamily || 'sans-serif';
+            if (!drawingContext) {
+                fallbackElement.hidden = false;
+                return () => { };
+            }
+            let particles = [];
+            let stageWidth = 0;
+            let stageHeight = 0;
+            let activeWordIndex = 0;
+            let isPaused = isReducedMotion;
+            let isVisible = true;
+            let frameId = 0;
+            let nextSwapTime = performance.now() + options.holdMs;
+            const pointer = { x: -9999, y: -9999 };
+            function resizeCanvas() {
+                const stageBox = stageElement.getBoundingClientRect();
+                const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+                stageWidth = stageBox.width;
+                stageHeight = stageBox.height;
+                canvasElement.width = Math.round(stageWidth * pixelRatio);
+                canvasElement.height = Math.round(stageHeight * pixelRatio);
+                drawingContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+            }
+            function assignWord(wordIndex, isInstant) {
+                activeWordIndex = wordIndex;
+                const word = options.words[wordIndex];
+                stageElement.setAttribute('aria-label', word);
+                fallbackElement.textContent = word;
+                wordButtons.forEach((wordButton) => wordButton.setAttribute('aria-pressed', String(Number(wordButton.dataset.wordButton) === wordIndex)));
+                const gapPx = stageWidth < 420 ? options.gapPx - 1 : options.gapPx;
+                const targetPoints = sampleWordPoints(word, stageWidth, stageHeight, gapPx, fontFamily, options.maxParticles);
+                for (let pointIndex = targetPoints.length - 1; pointIndex > 0; pointIndex -= 1) {
+                    const swapIndex = Math.floor(Math.random() * (pointIndex + 1));
+                    const heldPoint = targetPoints[pointIndex];
+                    targetPoints[pointIndex] = targetPoints[swapIndex];
+                    targetPoints[swapIndex] = heldPoint;
+                }
+                while (particles.length < targetPoints.length) {
+                    particles.push({ x: Math.random() * stageWidth, y: stageHeight + 10, velocityX: 0, velocityY: 0, targetX: 0, targetY: 0, isAccent: false, alpha: 0, targetAlpha: 1, seed: Math.random() * 1000 });
+                }
+                particles.forEach((particle, particleIndex) => {
+                    const targetPoint = targetPoints[particleIndex];
+                    if (targetPoint) {
+                        particle.targetX = targetPoint.x;
+                        particle.targetY = targetPoint.y;
+                        particle.targetAlpha = 1;
+                        particle.isAccent = Math.random() < Math.pow(targetPoint.x / stageWidth, 2.4);
+                        if (!isInstant) {
+                            // Break apart first: a burst away from the word before the spring pulls each speck home.
+                            particle.velocityX += (Math.random() - 0.5) * 9;
+                            particle.velocityY += (Math.random() - 0.5) * 9 - 2;
+                        }
+                    }
+                    else {
+                        particle.targetX = Math.random() * stageWidth;
+                        particle.targetY = stageHeight + 20;
+                        particle.targetAlpha = 0;
+                    }
+                    if (isInstant) {
+                        particle.x = particle.targetX;
+                        particle.y = particle.targetY;
+                        particle.alpha = particle.targetAlpha;
+                    }
+                });
+                particles = particles.filter((particle, particleIndex) => particleIndex < targetPoints.length + 400);
+            }
+            function drawParticles() {
+                drawingContext.clearRect(0, 0, stageWidth, stageHeight);
+                for (const particle of particles) {
+                    if (particle.alpha < 0.02)
+                        continue;
+                    drawingContext.globalAlpha = particle.alpha;
+                    drawingContext.fillStyle = particle.isAccent ? accentColor : inkColor;
+                    drawingContext.fillRect(particle.x - 1.1, particle.y - 1.1, 2.2, 2.2);
+                }
+                drawingContext.globalAlpha = 1;
+            }
+            function stepParticles(now) {
+                for (const particle of particles) {
+                    const deltaX = particle.targetX - particle.x;
+                    const deltaY = particle.targetY - particle.y;
+                    particle.velocityX = (particle.velocityX + deltaX * 0.045) * 0.84;
+                    particle.velocityY = (particle.velocityY + deltaY * 0.045) * 0.84;
+                    const pointerDeltaX = particle.x - pointer.x;
+                    const pointerDeltaY = particle.y - pointer.y;
+                    const pointerDistanceSquared = pointerDeltaX * pointerDeltaX + pointerDeltaY * pointerDeltaY;
+                    if (pointerDistanceSquared < 2600) {
+                        const pushStrength = (2600 - pointerDistanceSquared) / 2600;
+                        particle.velocityX += (pointerDeltaX / 40) * pushStrength * 3;
+                        particle.velocityY += (pointerDeltaY / 40) * pushStrength * 3;
+                    }
+                    particle.x += particle.velocityX + Math.sin(now * 0.002 + particle.seed) * 0.08;
+                    particle.y += particle.velocityY + Math.cos(now * 0.0017 + particle.seed) * 0.08;
+                    particle.alpha += (particle.targetAlpha - particle.alpha) * 0.08;
+                }
+            }
+            function runFrame(now) {
+                frameId = requestAnimationFrame(runFrame);
+                if (now >= nextSwapTime) {
+                    assignWord((activeWordIndex + 1) % options.words.length, false);
+                    nextSwapTime = now + options.holdMs;
+                }
+                stepParticles(now);
+                drawParticles();
+            }
+            function refreshLoop() {
+                cancelAnimationFrame(frameId);
+                if (!isPaused && isVisible && !document.hidden) {
+                    nextSwapTime = Math.max(nextSwapTime, performance.now() + 600);
+                    frameId = requestAnimationFrame(runFrame);
+                }
+            }
+            function refreshPauseButton() {
+                pauseButton.setAttribute('aria-pressed', String(isPaused));
+                pauseLabel.textContent = isPaused ? 'Play' : 'Pause';
+            }
+            function handlePauseClick() {
+                isPaused = !isPaused;
+                refreshPauseButton();
+                refreshLoop();
+            }
+            function handleWordClick(clickEvent) {
+                const wordButton = clickEvent.currentTarget;
+                const wordIndex = Number(wordButton.dataset.wordButton);
+                const isAnimated = !isPaused && !isReducedMotion;
+                assignWord(wordIndex, !isAnimated);
+                nextSwapTime = performance.now() + options.holdMs * 1.5;
+                if (!isAnimated)
+                    drawParticles();
+            }
+            function handlePointerMove(pointerEvent) {
+                const stageBox = stageElement.getBoundingClientRect();
+                pointer.x = pointerEvent.clientX - stageBox.left;
+                pointer.y = pointerEvent.clientY - stageBox.top;
+            }
+            function handlePointerLeave() {
+                pointer.x = -9999;
+                pointer.y = -9999;
+            }
+            function handleResize() {
+                resizeCanvas();
+                assignWord(activeWordIndex, true);
+                drawParticles();
+            }
+            resizeCanvas();
+            assignWord(0, true);
+            drawParticles();
+            if (document.fonts)
+                document.fonts.ready.then(handleResize);
+            const resizeObserver = 'ResizeObserver' in window ? new ResizeObserver(handleResize) : null;
+            resizeObserver?.observe(stageElement);
+            const visibilityObserver = 'IntersectionObserver' in window
+                ? new IntersectionObserver((entryList) => {
+                    isVisible = entryList.some((entry) => entry.isIntersecting);
+                    refreshLoop();
+                })
+                : null;
+            visibilityObserver?.observe(root);
+            document.addEventListener('visibilitychange', refreshLoop);
+            pauseButton.addEventListener('click', handlePauseClick);
+            wordButtons.forEach((wordButton) => wordButton.addEventListener('click', handleWordClick));
+            if (!isReducedMotion) {
+                stageElement.addEventListener('pointermove', handlePointerMove);
+                stageElement.addEventListener('pointerleave', handlePointerLeave);
+            }
+            refreshPauseButton();
+            refreshLoop();
+            return () => {
+                cancelAnimationFrame(frameId);
+                resizeObserver?.disconnect();
+                visibilityObserver?.disconnect();
+                document.removeEventListener('visibilitychange', refreshLoop);
+                pauseButton.removeEventListener('click', handlePauseClick);
+                wordButtons.forEach((wordButton) => wordButton.removeEventListener('click', handleWordClick));
+                stageElement.removeEventListener('pointermove', handlePointerMove);
+                stageElement.removeEventListener('pointerleave', handlePointerLeave);
+            };
+        }
+
+        mount(document.querySelector('[data-tessera-root]'), {words: ["Ideas","Drafts","Shipped"],holdMs: 3200,gapPx: 4,maxParticles: 1600})
+      })()
+    </script>
+  </body>
+</html>
