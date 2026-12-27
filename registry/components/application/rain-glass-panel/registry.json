@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "name": "application-rain-glass-panel",
+  "title": "Rain Glass Panel",
+  "description": "A weather panel behind fogged glass: drops sit and run down the pane, each one a tiny lens that shows the lights behind it upside down, running drops clear trails, and the pointer wipes the fog away before it slowly fogs over again.",
+  "category": "application/motion",
+  "section": "motion-and-effects",
+  "tier": "pro",
+  "frameworks": ["html", "react"],
+  "styling": "tailwind",
+  "tags": ["rain", "glass", "condensation", "weather", "bokeh", "canvas", "wipe", "refraction", "ambient"],
+  "useWhen": [
+    "A weather, travel, music or cosy-mood app wants an ambient backdrop that feels like looking out of a rainy window.",
+    "You want a hover or touch toy that rewards the visitor (wiping the fog) behind a small glass card of real content.",
+    "A forecast or 'now playing' card needs a rainy state that is more than a cloud icon."
+  ],
+  "avoidWhen": [
+    "The weather is not rain; the drops and fog read as rain only, so swap in a calmer backdrop.",
+    "The card holds a dense form or long text; the moving drops behind frosted glass distract from reading.",
+    "Low-end devices are the main audience; it composites several full-size canvases every frame."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The 420 px panel fills its container width; all canvases resize with a ResizeObserver at up to 1.5x pixel ratio and the scene is repainted. The glass card spans the bottom with a 12 px inset on phones and 16 px from sm up; the four-hour row stays four columns down to 300 px.",
+  "accessibility": [
+    "The canvas is aria-hidden; the location, condition, temperature and next-hours list are real text in a labelled section.",
+    "The frosted card uses a 55 percent surface with slate-900 or white text so contrast holds over the moving lights.",
+    "Under prefers-reduced-motion drops stop running and the fog does not animate, though a wipe still draws; the loop pauses off screen."
+  ],
+  "compatibleWith": ["application-liquid-glass-nav", "application-tilt-sheen-cards", "application-grotto-parallax-hero"],
+  "variants": [
+    {
+      "id": "rain-glass-panel-1",
+      "title": "Overcast day",
+      "description": "Blue-grey daylight with warm window lights behind pale fog, and a white frosted forecast card.",
+      "source": { "html": "../../../../public/examples/application/rain-glass-panel/1.html", "tsx": "tsx/RainGlassPanelVariant1.tsx" },
+      "appearance": "light",
+      "states": ["fogged", "wiping", "refogging", "running-drops", "reduced-motion"],
+      "accessibility": ["Slate-900 and slate-600 text on the white frosted card keep AA contrast."]
+    },
+    {
+      "id": "rain-glass-panel-1-dark",
+      "title": "Neon night (Dark)",
+      "description": "A night city of amber, magenta, cyan and violet bokeh behind thin fog, with a smoked-glass card and cyan rain chances.",
+      "source": { "html": "../../../../public/examples/application/rain-glass-panel/1-dark.html", "tsx": "tsx/RainGlassPanelVariant1Dark.tsx" },
+      "appearance": "dark",
+      "states": ["fogged", "wiping", "refogging", "running-drops", "reduced-motion"],
+      "accessibility": ["White and slate-300 text on the slate-900 frosted card keep AA contrast."]
+    }
+  ]
+}
