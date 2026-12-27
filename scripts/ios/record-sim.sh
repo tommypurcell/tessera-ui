@@ -15,6 +15,7 @@ mkdir -p $WORK
 # slug | project dir | scheme | launch args | seconds to record (wall clock) | root view
 # Project dir "registry" builds registry/ios/<slug>/swift/ inside scripts/ios/registry-app (scheme TesseraDemo),
 # with a generated @main that shows the root view. Pro Swift must be present (pnpm pro:fetch).
+# hinge-split-view is not recorded here: it is rendered frame by frame (scripts/ios/render-frames.sh).
 jobs=(
   "parallax-carousel|$ML/ParallaxCarousel|ParallaxCarousel||40"
   "thinking-orb|$ML/ThinkingDotOrb|ThinkingDotOrb||52"
@@ -24,7 +25,6 @@ jobs=(
   "liquid-tab-bar|$ML/LiquidTabBar|LiquidTabBar|-demo|20"
   "dock-magnify|$SF/DockMagnifyProof|DockMagnifyProof||38"
   "jelly-button|$SF/JellyButtonProof|JellyButtonProof||38"
-  "hinge-split-view|registry|TesseraDemo|-slow 2|34|HingeSplitView"
   "glitter-foil-sticker|registry|TesseraDemo|-slow 2|30|GlitterFoilSticker"
   "swipe-dial-duration|registry|TesseraDemo|-slow 2|34|SwipeDialDuration"
   "origin-morph-panel|registry|TesseraDemo|-slow 2|30|OriginMorphPanel"

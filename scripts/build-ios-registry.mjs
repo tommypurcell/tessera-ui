@@ -38,6 +38,9 @@ for (const piece of pieces) {
     }
   }
   for (const key of ['video', 'poster', 'frame']) {
+    if (key === 'frame' && !piece.preview.frame) {
+      continue
+    }
     const mediaPath = path.join(root, 'public', piece.preview[key])
     if (!fs.existsSync(mediaPath)) {
       problems.push(`${piece.slug}: missing preview ${piece.preview[key]}`)

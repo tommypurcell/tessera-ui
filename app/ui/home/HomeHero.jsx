@@ -79,7 +79,7 @@ function HeroPhone({ tile }) {
           onPlaying={() => setPlaying(true)}
         />
       </span>
-      <img className="field-phone-frame" src={tile.preview.frame} alt="" draggable="false" loading="lazy" decoding="async" />
+      {tile.preview.frame && <img className="field-phone-frame" src={tile.preview.frame} alt="" draggable="false" loading="lazy" decoding="async" />}
     </Link>
   )
 }

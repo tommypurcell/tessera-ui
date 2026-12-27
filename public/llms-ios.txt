@@ -1333,35 +1333,37 @@ CLI (coming): `npx tessera-ui add --swift gyro-photo-cards`
 
 ## Hinge split view (`hinge-split-view`)
 
-A dual-screen layout: a list and its detail meet at a hinge you can drag. Pull the hinge to an edge and that pane folds shut around it in 3D; let go and it springs to the nearest detent.
+A dual-screen layout for two portrait screens joined by a hinge. Four panes slide across the hinge two at a time; tap Span and the artifact stretches over both screens in two columns that keep clear of the seam. The preview runs it on a drawn two-screen foldable that folds shut to one screen and opens again.
 
 - Type: Screen · Tier: pro · Min iOS: 17.0 (project target 17.0) · Packages: none
-- Frameworks: SwiftUI · Key APIs: rotation3DEffect, DragGesture, TimelineView, spring animation
+- Frameworks: SwiftUI · Key APIs: DragGesture, rotation3DEffect, TimelineView, accessibilityAdjustableAction, ImageRenderer (preview only)
 - Assets you must supply: none
 - Page: https://www.tessera-ui.com/ios/hinge-split-view · Manifest: https://www.tessera-ui.com/registry/ios/hinge-split-view.json
 
 Use when:
-- A list and detail that both deserve room, where people choose how much each pane gets.
-- Foldable or dual-screen style demos where the fold itself should read as physical.
+- Apps for dual-screen or foldable devices, where two panes (list and detail, chat and artifact) each get a whole screen.
+- Wide layouts that should keep content out of a physical seam: give the hinge gap as the gutter and nothing lands under it.
 
 Avoid when:
 - Compact iPhone apps with deep navigation: a NavigationStack push is clearer than two narrow panes.
 - iPad apps that already use NavigationSplitView; use the system columns there.
 
 Accessibility:
-- The source has no accessibility labels and no Reduce Motion handling; add both before shipping.
-- Give the hinge an accessibility label and adjustable actions (increment and decrement through the detents).
-- Skip the 3D fold and jump between detents when Reduce Motion is on.
+- Swiping the lane is also an adjustable action: VoiceOver swipe up and down moves one pane pair at a time.
+- The Span button has a spoken label (Span across both screens / Show on one screen).
+- With Reduce Motion on, the autoplay tour does not run and pane changes jump instead of animating.
+- Thread rows use onTapGesture with the button trait; give each a fuller label (sender, subject) before shipping.
 
 Files:
-- HingeSplitView.swift (component, 294 lines): https://www.tessera-ui.com/registry/ios/hinge-split-view/HingeSplitView.swift
-- Reel.swift (demo, 71 lines): https://www.tessera-ui.com/registry/ios/hinge-split-view/Reel.swift
+- HingeSplitView.swift (component, 713 lines): https://www.tessera-ui.com/registry/ios/hinge-split-view/HingeSplitView.swift
+- DualScreenDevice.swift (demo, 138 lines): https://www.tessera-ui.com/registry/ios/hinge-split-view/DualScreenDevice.swift
+- Reel.swift (demo, 41 lines): https://www.tessera-ui.com/registry/ios/hinge-split-view/Reel.swift
 
-Integration: Detents are 0, 0.38, 0.5, 0.62 and 1; inside the outer 20% a pane rotates shut instead of squeezing. Reel.swift (included) holds the autoplay helpers and FingerDot; the recording hides the dot. Touch takes over from the autoplay. Keep: HingeSplitView; HingeBar; HingeListPane / HingeDetailPane (swap in your own panes).
+Integration: HingeSplitView fills its container: two screens of (width - hingeGap) / 2 with hingeGap (default 34 pt) between them, so set hingeGap to your device's seam. The layout is a pure function of DualScreenState (lanePosition 0...2, spanProgress 0...1, selected thread), so you can drive it from any posture source. DualScreenDevice.swift (demo) draws the two-screen device and the fold; Reel.swift holds the autoplay clock and FingerDot. Touch takes over from the autoplay. Keep: HingeSplitView; DualScreenLane / DualScreenWindow (one screen of the lane); DualScreenState; SidebarPane, ThreadListPane, ChatPane, ArtifactPane (swap in your own panes).
 
 Install (paste):
-1. Copy HingeSplitView.swift and Reel.swift into your Xcode target.
-2. Show HingeSplitView() full screen, or replace HingeListPane and HingeDetailPane with your own views.
+1. Copy HingeSplitView.swift and Reel.swift into your Xcode target (add DualScreenDevice.swift for the device mockup).
+2. Show HingeSplitView() in a wide container, or replace the four panes with your own views.
 CLI (coming): `npx tessera-ui add --swift hinge-split-view`
 
 ## Keycap keyboard (`keycap-keyboard`)

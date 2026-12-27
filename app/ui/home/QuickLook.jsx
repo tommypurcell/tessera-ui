@@ -347,6 +347,18 @@ function LiveStage({ item, availableWidth, maxStageHeight, onClose, onStep, onSi
 function PhoneStage({ item }) {
   const [reduced, setReduced] = useState(false)
   useEffect(() => setReduced(matchMedia('(prefers-reduced-motion: reduce)').matches), [])
+  // No bezel: the video shows its own device mockup.
+  if (!item.preview.frame) {
+    return (
+      <div className="quick-device">
+        {reduced ? (
+          <img src={item.preview.poster} alt="" draggable="false" />
+        ) : (
+          <video key={item.preview.video} src={item.preview.video} poster={item.preview.poster} autoPlay muted loop playsInline preload="auto" />
+        )}
+      </div>
+    )
+  }
   return (
     <div className="quick-phone">
       <span className="quick-phone-screen" style={{ ...screenBox, ...screenMask }}>

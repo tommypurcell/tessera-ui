@@ -125,7 +125,7 @@ export default async function IosPiecePage({ params }) {
             />
           </div>
           <p className="mt-3 text-center text-xs text-gray-500">
-            Recorded in the iOS Simulator, iPhone 17 Pro · {piece.preview.durationSeconds}s loop
+            {piece.preview.device ?? 'Recorded in the iOS Simulator, iPhone 17 Pro'} · {piece.preview.durationSeconds}s loop
           </p>
         </div>
 

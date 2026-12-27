@@ -53,7 +53,11 @@ export const iosRegistrySchema = z.object({
   preview: z.object({
     video: z.string().startsWith('/ios/'),
     poster: z.string().startsWith('/ios/'),
-    frame: z.string().startsWith('/ios/'),
+    // The iPhone bezel drawn around the video. Leave it out when the video already
+    // shows its own device (for example a drawn dual-screen mockup); `device` then
+    // names that device under the preview.
+    frame: z.string().startsWith('/ios/').optional(),
+    device: z.string().min(5).optional(),
     width: z.number().int(),
     height: z.number().int(),
     fps: z.number(),

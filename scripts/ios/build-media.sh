@@ -30,7 +30,6 @@ jobs=(
   "liquid-tab-bar|1|3.50|10.90|0|24|1"
   "dock-magnify|2|3.50|35.483|0|27|3"
   "jelly-button|2|3.50|35.50|0|27|3"
-  "hinge-split-view|2|4.00|25.82|0|23|3.5"
   "glitter-foil-sticker|2|4.00|18.40|0|23|6.3"
   "swipe-dial-duration|2|4.00|26.00|0|23|9.3"
   "origin-morph-panel|2|17.50|26.50|0|23|1.8"
