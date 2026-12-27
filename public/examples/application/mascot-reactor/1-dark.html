@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en" class="dark bg-gray-950 font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mascot Reactor (dark)</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-xl bg-gray-950 p-6">
+    <section data-tessera-root class="mx-auto w-full max-w-sm overflow-hidden rounded-2xl border border-gray-800 bg-gray-900 shadow-sm shadow-black/30" aria-label="Sign in with a reacting mascot">
+      <style>
+        @keyframes mascot-breathe { 0% { transform: scale(1, 1) } 100% { transform: scale(1.012, 1.03) } }
+        @keyframes mascot-shake { 0%, 100% { transform: translateX(0) } 15% { transform: translateX(-7px) rotate(-3deg) } 35% { transform: translateX(6px) rotate(3deg) } 55% { transform: translateX(-5px) rotate(-2deg) } 75% { transform: translateX(3px) rotate(1deg) } }
+        @keyframes mascot-hop { 0%, 100% { transform: translateY(0) scale(1, 1) } 18% { transform: translateY(2px) scale(1.04, 0.95) } 50% { transform: translateY(-14px) scale(0.98, 1.03) } 78% { transform: translateY(1px) scale(1.03, 0.97) } }
+        @keyframes mascot-shadow-hop { 0%, 100% { transform: scale(1) } 50% { transform: scale(0.75); opacity: 0.6 } }
+        .mascot-breathe { animation: mascot-breathe 2.8s ease-in-out infinite alternate; }
+        [data-mascot-paused] .mascot-breathe { animation-play-state: paused; }
+        .mascot-shake { animation: mascot-shake 0.52s ease-in-out; }
+        .mascot-hop { animation: mascot-hop 0.62s cubic-bezier(0.3, 0.7, 0.4, 1); }
+        .mascot-shadow-hop { animation: mascot-shadow-hop 0.62s cubic-bezier(0.3, 0.7, 0.4, 1); }
+        @media (prefers-reduced-motion: reduce) { .mascot-breathe, .mascot-shake, .mascot-hop, .mascot-shadow-hop { animation: none; } }
+      </style>
+      <div class="relative flex h-40 items-end justify-center overflow-hidden border-b border-gray-800 bg-linear-to-b from-emerald-950/60 to-gray-900" aria-hidden="true">
+        <div class="absolute inset-x-10 bottom-0 h-16 rounded-t-full bg-emerald-900/25"></div>
+        <svg data-mascot class="relative -mb-1 h-[150px] w-[200px] overflow-visible" viewBox="0 0 200 150" fill="none">
+          <ellipse data-mascot-shadow cx="100" cy="142" rx="44" ry="5" class="fill-black/45 [transform-box:fill-box] origin-center" />
+          <g data-mascot-motion class="[transform-box:fill-box] origin-bottom">
+            <g class="mascot-breathe [transform-box:fill-box] origin-bottom">
+              <path d="M101 52c0-9 1-16 4-22" class="stroke-lime-500" stroke-width="3" stroke-linecap="round" />
+              <path d="M103 38c-8-10-19-10-24-5 7 7 16 9 24 5Z" class="fill-lime-400" />
+              <path d="M105 31c5-11 16-14 22-10-4 9-13 13-22 10Z" class="fill-lime-300" />
+              <path d="M100 50c34 0 56 22 56 50 0 26-24 40-56 40s-56-14-56-40c0-28 22-50 56-50Z" class="fill-emerald-400" />
+              <ellipse cx="100" cy="118" rx="31" ry="16" class="fill-emerald-300/70" />
+              <ellipse cx="82" cy="62" rx="12" ry="5" transform="rotate(-18 82 62)" class="fill-white/30" />
+              <g data-mascot-face class="transition-transform duration-300 ease-out motion-reduce:transition-none">
+                <ellipse data-mascot-cheek cx="66" cy="106" rx="7.5" ry="4.5" class="fill-rose-400/70 transition-opacity duration-300 motion-reduce:transition-none" />
+                <ellipse data-mascot-cheek cx="134" cy="106" rx="7.5" ry="4.5" class="fill-rose-400/70 transition-opacity duration-300 motion-reduce:transition-none" />
+                <ellipse data-mascot-flush cx="66" cy="106" rx="8.5" ry="5" class="fill-rose-500 opacity-0 transition-opacity duration-200 motion-reduce:transition-none" />
+                <ellipse data-mascot-flush cx="134" cy="106" rx="8.5" ry="5" class="fill-rose-500 opacity-0 transition-opacity duration-200 motion-reduce:transition-none" />
+                <g data-mascot-eyes class="transition-opacity duration-200 motion-reduce:transition-none">
+                  <circle cx="80" cy="92" r="10" class="fill-white stroke-emerald-950/40" stroke-width="1" />
+                  <circle cx="120" cy="92" r="10" class="fill-white stroke-emerald-950/40" stroke-width="1" />
+                  <g data-mascot-pupil class="transition-transform duration-150 ease-out motion-reduce:transition-none"><circle cx="80" cy="92" r="5" class="fill-gray-950" /><circle cx="78.3" cy="90.2" r="1.6" class="fill-white" /></g>
+                  <g data-mascot-pupil class="transition-transform duration-150 ease-out motion-reduce:transition-none"><circle cx="120" cy="92" r="5" class="fill-gray-950" /><circle cx="118.3" cy="90.2" r="1.6" class="fill-white" /></g>
+                  <circle data-mascot-lid cx="80" cy="92" r="10.8" class="fill-emerald-500 [transform-box:fill-box] origin-top transition-transform duration-100 ease-out motion-reduce:transition-none" style="transform: scaleY(0)" />
+                  <circle data-mascot-lid cx="120" cy="92" r="10.8" class="fill-emerald-500 [transform-box:fill-box] origin-top transition-transform duration-100 ease-out motion-reduce:transition-none" style="transform: scaleY(0)" />
+                </g>
+                <g data-mascot-happy-eyes class="opacity-0 transition-opacity duration-200 motion-reduce:transition-none">
+                  <path d="M71 95c3-7 15-7 18 0" class="stroke-gray-950" stroke-width="3" stroke-linecap="round" />
+                  <path d="M111 95c3-7 15-7 18 0" class="stroke-gray-950" stroke-width="3" stroke-linecap="round" />
+                </g>
+                <path data-mascot-brow="left" d="M72 77c4-3 11-3 16-1" class="stroke-emerald-950 [transform-box:fill-box] origin-center transition-transform duration-300 ease-out motion-reduce:transition-none" stroke-width="2.6" stroke-linecap="round" />
+                <path data-mascot-brow="right" d="M112 76c5-2 12-2 16 1" class="stroke-emerald-950 [transform-box:fill-box] origin-center transition-transform duration-300 ease-out motion-reduce:transition-none" stroke-width="2.6" stroke-linecap="round" />
+                <path data-mascot-mouth="smile" d="M93 108c3 5 11 5 14 0" class="stroke-gray-950 transition-opacity duration-150 motion-reduce:transition-none" stroke-width="2.6" stroke-linecap="round" />
+                <ellipse data-mascot-mouth="curious" cx="100" cy="110" rx="3.2" ry="3.6" class="fill-gray-950 opacity-0 transition-opacity duration-150 motion-reduce:transition-none" />
+                <path data-mascot-mouth="frown" d="M93 113c3-5 11-5 14 0" class="stroke-gray-950 opacity-0 transition-opacity duration-150 motion-reduce:transition-none" stroke-width="2.6" stroke-linecap="round" />
+                <path data-mascot-mouth="grin" d="M89 105c1 13 21 13 22 0Z" class="fill-gray-950 opacity-0 transition-opacity duration-150 motion-reduce:transition-none" />
+              </g>
+              <g data-mascot-hand="left" class="[transform-box:fill-box] origin-center transition-transform duration-300 ease-[cubic-bezier(0.3,1.3,0.5,1)] motion-reduce:transition-none">
+                <ellipse cx="48" cy="118" rx="13.5" ry="11" class="fill-emerald-500 stroke-emerald-700/70" stroke-width="1.2" />
+                <path d="M43 112v6M48 111v7M53 112v6" class="stroke-emerald-700/70" stroke-width="1.6" stroke-linecap="round" />
+              </g>
+              <g data-mascot-hand="right" class="[transform-box:fill-box] origin-center transition-transform duration-300 ease-[cubic-bezier(0.3,1.3,0.5,1)] motion-reduce:transition-none">
+                <ellipse cx="152" cy="118" rx="13.5" ry="11" class="fill-emerald-500 stroke-emerald-700/70" stroke-width="1.2" />
+                <path d="M147 112v6M152 111v7M157 112v6" class="stroke-emerald-700/70" stroke-width="1.6" stroke-linecap="round" />
+              </g>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <form data-sign-in-form novalidate class="space-y-4 px-6 pt-5 pb-6">
+        <div>
+          <h2 class="text-base font-semibold text-gray-100">Welcome back</h2>
+          <p class="mt-0.5 text-sm text-gray-400">Sign in to pick up where you left off.</p>
+        </div>
+        <div>
+          <label for="mascot-email" class="text-xs font-medium text-gray-300">Email</label>
+          <input id="mascot-email" data-email-input name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" placeholder="you@studio.com" aria-describedby="mascot-email-error" class="mt-1.5 block w-full rounded-lg border-0 bg-gray-950 px-3 py-2 text-sm text-gray-100 shadow-xs ring-1 ring-gray-700 ring-inset placeholder:text-gray-600 focus:ring-2 focus:ring-emerald-500 focus:ring-inset focus:outline-none aria-invalid:ring-red-400" />
+          <p id="mascot-email-error" data-email-error hidden class="mt-1.5 text-xs text-red-400">Enter an email like name@example.com.</p>
+        </div>
+        <div>
+          <div class="flex items-center justify-between gap-3">
+            <label for="mascot-password" class="text-xs font-medium text-gray-300">Password</label>
+            <a href="#" class="rounded text-xs font-medium text-emerald-400 hover:text-emerald-300 focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:outline-none">Forgot password?</a>
+          </div>
+          <input id="mascot-password" data-password-input name="password" type="password" autocomplete="current-password" aria-describedby="mascot-password-hint" class="mt-1.5 block w-full rounded-lg border-0 bg-gray-950 px-3 py-2 text-sm text-gray-100 shadow-xs ring-1 ring-gray-700 ring-inset placeholder:text-gray-600 focus:ring-2 focus:ring-emerald-500 focus:ring-inset focus:outline-none aria-invalid:ring-red-400" />
+          <div class="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+            <p id="mascot-password-hint" class="text-xs text-gray-400">At least 8 characters.</p>
+            <label class="inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-gray-300">
+              <input type="checkbox" data-show-password class="size-4 rounded border-gray-600 bg-gray-950 text-emerald-500 focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 focus:ring-offset-gray-900" />
+              Show password
+            </label>
+          </div>
+          <p id="mascot-password-error" data-password-error hidden class="mt-1.5 text-xs text-red-400">Use at least 8 characters.</p>
+        </div>
+        <button type="submit" class="w-full rounded-lg bg-white px-3 py-2.5 text-sm font-medium text-gray-900 hover:bg-gray-200 focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 focus-visible:outline-none">Sign in</button>
+        <p data-sign-in-status role="status" aria-live="polite" class="min-h-4 text-center text-xs font-medium text-emerald-400 data-[tone=error]:text-red-400"></p>
+        <p class="text-center text-xs text-gray-400">New here? <a href="#" class="rounded font-medium text-gray-100 underline decoration-gray-600 underline-offset-2 hover:decoration-gray-100 focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:outline-none">Create an account</a></p>
+      </form>
+    </section>
+
+    <script>
+      ;(function () {
+        "use strict";
+        const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+        const ERROR_REACTION_MS = 1600;
+        const BLINK_DURATION_MS = 130;
+        const HAND_REST = 'translate(0px, 0px) rotate(0deg)';
+        const MOOD_POSES = {
+            idle: { pupilX: 0, pupilY: 0, faceY: 0, browLift: 0, browTilt: 0, leftHand: HAND_REST, rightHand: HAND_REST, mouth: 'smile', isHappyEyes: false, isFlushed: false },
+            watch: { pupilX: 0, pupilY: 3.6, faceY: 2.5, browLift: -1.5, browTilt: 0, leftHand: HAND_REST, rightHand: HAND_REST, mouth: 'curious', isHappyEyes: false, isFlushed: false },
+            cover: { pupilX: 0, pupilY: 0, faceY: 0, browLift: -3, browTilt: 0, leftHand: 'translate(32px, -27px) rotate(14deg)', rightHand: 'translate(-32px, -27px) rotate(-14deg)', mouth: 'smile', isHappyEyes: false, isFlushed: false },
+            peek: { pupilX: -2.5, pupilY: 4, faceY: 1.5, browLift: -2, browTilt: 0, leftHand: 'translate(32px, -27px) rotate(14deg)', rightHand: 'translate(-22px, -6px) rotate(-30deg)', mouth: 'curious', isHappyEyes: false, isFlushed: false },
+            error: { pupilX: 0, pupilY: 1.5, faceY: 1, browLift: -2, browTilt: 16, leftHand: HAND_REST, rightHand: HAND_REST, mouth: 'frown', isHappyEyes: false, isFlushed: true },
+            happy: { pupilX: 0, pupilY: 0, faceY: -1, browLift: -3, browTilt: 0, leftHand: 'translate(6px, -6px) rotate(-18deg)', rightHand: 'translate(-6px, -6px) rotate(18deg)', mouth: 'grin', isHappyEyes: true, isFlushed: false },
+        };
+        function clampNumber(value, lowest, highest) {
+            return Math.min(highest, Math.max(lowest, value));
+        }
+        function mount(root, options) {
+            const formElement = root.querySelector('[data-sign-in-form]');
+            const emailInput = root.querySelector('[data-email-input]');
+            const passwordInput = root.querySelector('[data-password-input]');
+            const showPasswordInput = root.querySelector('[data-show-password]');
+            const emailErrorDisplay = root.querySelector('[data-email-error]');
+            const passwordErrorDisplay = root.querySelector('[data-password-error]');
+            const statusDisplay = root.querySelector('[data-sign-in-status]');
+            const mascotElement = root.querySelector('[data-mascot]');
+            const motionElement = root.querySelector('[data-mascot-motion]');
+            const shadowElement = root.querySelector('[data-mascot-shadow]');
+            const faceElement = root.querySelector('[data-mascot-face]');
+            const eyesElement = root.querySelector('[data-mascot-eyes]');
+            const happyEyesElement = root.querySelector('[data-mascot-happy-eyes]');
+            const pupilElements = Array.from(root.querySelectorAll('[data-mascot-pupil]'));
+            const lidElements = Array.from(root.querySelectorAll('[data-mascot-lid]'));
+            const leftBrowElement = root.querySelector('[data-mascot-brow="left"]');
+            const rightBrowElement = root.querySelector('[data-mascot-brow="right"]');
+            const leftHandElement = root.querySelector('[data-mascot-hand="left"]');
+            const rightHandElement = root.querySelector('[data-mascot-hand="right"]');
+            const mouthElements = Array.from(root.querySelectorAll('[data-mascot-mouth]'));
+            const cheekElements = Array.from(root.querySelectorAll('[data-mascot-cheek]'));
+            const flushElements = Array.from(root.querySelectorAll('[data-mascot-flush]'));
+            const measureCanvas = document.createElement('canvas');
+            const measureContext = measureCanvas.getContext('2d');
+            const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+            let focusedField = 'none';
+            let reaction = 'none';
+            let caretRatio = 0.5;
+            let errorTimerId = 0;
+            let blinkTimerId = 0;
+            let blinkEndTimerId = 0;
+            let isOnScreen = true;
+            let isBlinking = false;
+            function isReducedMotion() {
+                return reducedMotionQuery.matches;
+            }
+            function readMood() {
+                if (reaction === 'happy')
+                    return 'happy';
+                if (reaction === 'error')
+                    return 'error';
+                if (focusedField === 'password')
+                    return showPasswordInput.checked ? 'peek' : 'cover';
+                if (focusedField === 'email')
+                    return 'watch';
+                return 'idle';
+            }
+            function measureCaretRatio() {
+                const inputStyle = window.getComputedStyle(emailInput);
+                const paddingLeft = parseFloat(inputStyle.paddingLeft) || 0;
+                const typedText = emailInput.value;
+                let caretIndex = typedText.length;
+                try {
+                    if (typeof emailInput.selectionStart === 'number')
+                        caretIndex = emailInput.selectionStart;
+                }
+                catch {
+                    caretIndex = typedText.length;
+                }
+                let textWidth = typedText.length * 7;
+                if (measureContext) {
+                    measureContext.font = inputStyle.font || inputStyle.fontSize + ' ' + inputStyle.fontFamily;
+                    textWidth = measureContext.measureText(typedText.slice(0, caretIndex)).width;
+                }
+                const caretPosition = paddingLeft + textWidth - emailInput.scrollLeft;
+                caretRatio = clampNumber(caretPosition / Math.max(1, emailInput.clientWidth), 0, 1);
+            }
+            function renderMascot() {
+                const mood = readMood();
+                const pose = MOOD_POSES[mood];
+                root.dataset.mascotMood = mood;
+                const pupilX = mood === 'watch' ? -4.5 + caretRatio * 9 : pose.pupilX;
+                pupilElements.forEach((pupilElement) => {
+                    pupilElement.style.transform = 'translate(' + pupilX.toFixed(2) + 'px, ' + pose.pupilY + 'px)';
+                });
+                faceElement.style.transform = 'translate(' + (mood === 'watch' ? (caretRatio - 0.5) * 3 : 0).toFixed(2) + 'px, ' + pose.faceY + 'px)';
+                leftBrowElement.style.transform = 'translateY(' + pose.browLift + 'px) rotate(' + -pose.browTilt + 'deg)';
+                rightBrowElement.style.transform = 'translateY(' + pose.browLift + 'px) rotate(' + pose.browTilt + 'deg)';
+                leftHandElement.style.transform = pose.leftHand;
+                rightHandElement.style.transform = pose.rightHand;
+                mouthElements.forEach((mouthElement) => {
+                    mouthElement.style.opacity = mouthElement.dataset.mascotMouth === pose.mouth ? '1' : '0';
+                });
+                eyesElement.style.opacity = pose.isHappyEyes ? '0' : '1';
+                happyEyesElement.style.opacity = pose.isHappyEyes ? '1' : '0';
+                flushElements.forEach((flushElement) => {
+                    flushElement.style.opacity = pose.isFlushed ? '0.75' : '0';
+                });
+                cheekElements.forEach((cheekElement) => {
+                    cheekElement.style.opacity = pose.isFlushed ? '0' : '1';
+                });
+                renderLids();
+            }
+            function renderLids() {
+                const mood = readMood();
+                const isClosed = isBlinking && (mood === 'idle' || mood === 'watch' || mood === 'error');
+                lidElements.forEach((lidElement) => {
+                    lidElement.style.transform = isClosed ? 'scaleY(1)' : mood === 'error' ? 'scaleY(0.28)' : 'scaleY(0)';
+                });
+            }
+            function playMotion(className) {
+                if (isReducedMotion())
+                    return;
+                motionElement.classList.remove('mascot-shake', 'mascot-hop');
+                shadowElement.classList.remove('mascot-shadow-hop');
+                void motionElement.getBoundingClientRect();
+                motionElement.classList.add(className);
+                if (className === 'mascot-hop')
+                    shadowElement.classList.add('mascot-shadow-hop');
+            }
+            function scheduleBlink() {
+                window.clearTimeout(blinkTimerId);
+                if (isReducedMotion() || !isOnScreen || document.hidden)
+                    return;
+                blinkTimerId = window.setTimeout(() => {
+                    isBlinking = true;
+                    renderLids();
+                    blinkEndTimerId = window.setTimeout(() => {
+                        isBlinking = false;
+                        renderLids();
+                        scheduleBlink();
+                    }, BLINK_DURATION_MS);
+                }, 2600 + Math.random() * 2600);
+            }
+            function updatePausedState() {
+                const isPaused = !isOnScreen || document.hidden;
+                root.toggleAttribute('data-mascot-paused', isPaused);
+                if (isPaused) {
+                    window.clearTimeout(blinkTimerId);
+                    window.clearTimeout(blinkEndTimerId);
+                    isBlinking = false;
+                    renderLids();
+                }
+                else
+                    scheduleBlink();
+            }
+            function setFieldError(fieldInput, errorDisplay, isInvalid, baseDescribedBy) {
+                errorDisplay.hidden = !isInvalid;
+                if (isInvalid)
+                    fieldInput.setAttribute('aria-invalid', 'true');
+                else
+                    fieldInput.removeAttribute('aria-invalid');
+                const describedBy = [baseDescribedBy, isInvalid ? errorDisplay.id : ''].filter(Boolean).join(' ');
+                if (describedBy)
+                    fieldInput.setAttribute('aria-describedby', describedBy);
+            }
+            function clearReaction() {
+                if (reaction === 'none')
+                    return;
+                reaction = 'none';
+                window.clearTimeout(errorTimerId);
+                statusDisplay.textContent = '';
+            }
+            const handleSubmit = (submitEvent) => {
+                submitEvent.preventDefault();
+                const isEmailValid = EMAIL_PATTERN.test(emailInput.value.trim());
+                const isPasswordValid = passwordInput.value.length >= options.minimumPasswordLength;
+                setFieldError(emailInput, emailErrorDisplay, !isEmailValid, '');
+                setFieldError(passwordInput, passwordErrorDisplay, !isPasswordValid, 'mascot-password-hint');
+                window.clearTimeout(errorTimerId);
+                if (!isEmailValid || !isPasswordValid) {
+                    reaction = 'error';
+                    statusDisplay.dataset.tone = 'error';
+                    statusDisplay.textContent = 'Check the highlighted fields.';
+                    renderMascot();
+                    playMotion('mascot-shake');
+                    (isEmailValid ? passwordInput : emailInput).focus({ preventScroll: true });
+                    errorTimerId = window.setTimeout(() => {
+                        reaction = 'none';
+                        renderMascot();
+                    }, ERROR_REACTION_MS);
+                    return;
+                }
+                reaction = 'happy';
+                statusDisplay.dataset.tone = 'success';
+                const emailName = emailInput.value.trim().split('@')[0];
+                statusDisplay.textContent = 'Welcome back, ' + (options.welcomeName || emailName) + '. You are signed in.';
+                document.activeElement?.blur();
+                focusedField = 'none';
+                renderMascot();
+                playMotion('mascot-hop');
+            };
+            const handleEmailFocus = () => {
+                focusedField = 'email';
+                measureCaretRatio();
+                renderMascot();
+            };
+            const handlePasswordFocus = () => {
+                focusedField = 'password';
+                renderMascot();
+            };
+            const handleFieldBlur = () => {
+                window.setTimeout(() => {
+                    const activeElement = document.activeElement;
+                    if (activeElement === emailInput)
+                        focusedField = 'email';
+                    else if (activeElement === passwordInput || activeElement === showPasswordInput)
+                        focusedField = 'password';
+                    else
+                        focusedField = 'none';
+                    renderMascot();
+                }, 0);
+            };
+            const handleEmailInput = () => {
+                if (reaction === 'happy')
+                    clearReaction();
+                if (!emailErrorDisplay.hidden && EMAIL_PATTERN.test(emailInput.value.trim()))
+                    setFieldError(emailInput, emailErrorDisplay, false, '');
+                measureCaretRatio();
+                renderMascot();
+            };
+            const handleEmailCaret = () => {
+                measureCaretRatio();
+                renderMascot();
+            };
+            const handlePasswordInput = () => {
+                if (reaction === 'happy')
+                    clearReaction();
+                if (!passwordErrorDisplay.hidden && passwordInput.value.length >= options.minimumPasswordLength)
+                    setFieldError(passwordInput, passwordErrorDisplay, false, 'mascot-password-hint');
+            };
+            const handleShowPasswordChange = () => {
+                passwordInput.type = showPasswordInput.checked ? 'text' : 'password';
+                if (focusedField === 'password' || document.activeElement === showPasswordInput)
+                    focusedField = 'password';
+                renderMascot();
+            };
+            const handleShowPasswordFocus = () => {
+                focusedField = 'password';
+                renderMascot();
+            };
+            const handleAnimationEnd = () => {
+                motionElement.classList.remove('mascot-shake', 'mascot-hop');
+                shadowElement.classList.remove('mascot-shadow-hop');
+            };
+            const handleVisibilityChange = () => updatePausedState();
+            const handleReducedMotionChange = () => {
+                handleAnimationEnd();
+                updatePausedState();
+            };
+            formElement.addEventListener('submit', handleSubmit);
+            emailInput.addEventListener('focus', handleEmailFocus);
+            emailInput.addEventListener('blur', handleFieldBlur);
+            emailInput.addEventListener('input', handleEmailInput);
+            emailInput.addEventListener('keyup', handleEmailCaret);
+            emailInput.addEventListener('click', handleEmailCaret);
+            passwordInput.addEventListener('focus', handlePasswordFocus);
+            passwordInput.addEventListener('blur', handleFieldBlur);
+            passwordInput.addEventListener('input', handlePasswordInput);
+            showPasswordInput.addEventListener('change', handleShowPasswordChange);
+            showPasswordInput.addEventListener('focus', handleShowPasswordFocus);
+            showPasswordInput.addEventListener('blur', handleFieldBlur);
+            motionElement.addEventListener('animationend', handleAnimationEnd);
+            document.addEventListener('visibilitychange', handleVisibilityChange);
+            reducedMotionQuery.addEventListener('change', handleReducedMotionChange);
+            const visibilityObserver = 'IntersectionObserver' in window
+                ? new IntersectionObserver((entryList) => {
+                    isOnScreen = entryList[entryList.length - 1].isIntersecting;
+                    updatePausedState();
+                })
+                : null;
+            visibilityObserver?.observe(mascotElement);
+            renderMascot();
+            updatePausedState();
+            return () => {
+                window.clearTimeout(errorTimerId);
+                window.clearTimeout(blinkTimerId);
+                window.clearTimeout(blinkEndTimerId);
+                visibilityObserver?.disconnect();
+                formElement.removeEventListener('submit', handleSubmit);
+                emailInput.removeEventListener('focus', handleEmailFocus);
+                emailInput.removeEventListener('blur', handleFieldBlur);
+                emailInput.removeEventListener('input', handleEmailInput);
+                emailInput.removeEventListener('keyup', handleEmailCaret);
+                emailInput.removeEventListener('click', handleEmailCaret);
+                passwordInput.removeEventListener('focus', handlePasswordFocus);
+                passwordInput.removeEventListener('blur', handleFieldBlur);
+                passwordInput.removeEventListener('input', handlePasswordInput);
+                showPasswordInput.removeEventListener('change', handleShowPasswordChange);
+                showPasswordInput.removeEventListener('focus', handleShowPasswordFocus);
+                showPasswordInput.removeEventListener('blur', handleFieldBlur);
+                motionElement.removeEventListener('animationend', handleAnimationEnd);
+                document.removeEventListener('visibilitychange', handleVisibilityChange);
+                reducedMotionQuery.removeEventListener('change', handleReducedMotionChange);
+            };
+        }
+
+        document.querySelectorAll('[data-tessera-root]').forEach((rootElement) => mount(rootElement, { minimumPasswordLength: 8, welcomeName: '' }))
+      })()
+    </script>
+  </body>
+</html>

@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en" class="dark bg-gray-950 font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wobble Jelly Block (dark)</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-xl bg-gray-950 p-6">
+    <section data-tessera-root data-appearance="dark" class="w-full overflow-hidden rounded-2xl border border-gray-800 bg-gray-900" aria-label="Wobble jelly block">
+      <header class="border-b border-gray-800 px-4 py-3">
+        <h2 class="text-sm font-medium text-gray-100">Wobble jelly</h2>
+        <p class="mt-0.5 text-xs text-gray-400">Press it, or grab an edge and pull. Space pokes, arrow keys nudge.</p>
+      </header>
+      <div data-jelly-stage role="button" tabindex="0" aria-label="Jelly block. Space or Enter pokes it, arrow keys nudge it from a side." class="relative h-72 cursor-grab touch-none bg-linear-to-b from-gray-900 to-gray-950 outline-none select-none active:cursor-grabbing focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-inset">
+        <canvas data-jelly-canvas class="absolute inset-0 size-full" aria-hidden="true"></canvas>
+        <div class="pointer-events-none absolute top-3 left-3 rounded-md border border-gray-800 bg-gray-900/80 text-gray-300 px-2 py-1 text-[11px] font-medium">
+          <span data-flavor-display>Cherry</span>
+        </div>
+        <div class="pointer-events-none absolute top-3 right-3 flex items-center gap-2 rounded-md border border-gray-800 bg-gray-900/80 text-gray-300 px-2 py-1 text-[11px] font-medium">
+          Wobble
+          <span class="block h-1 w-12 overflow-hidden rounded-full bg-gray-800"><span data-wobble-meter class="block h-full w-full origin-left scale-x-0 rounded-full bg-gray-100"></span></span>
+        </div>
+      </div>
+      <fieldset class="flex flex-wrap items-center gap-2 border-t border-gray-800 px-4 py-3">
+        <legend class="sr-only">Flavour</legend>
+          <label class="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-gray-700 text-gray-300 hover:bg-gray-800 has-checked:border-gray-100 has-checked:bg-gray-100 has-checked:text-gray-900 has-focus-visible:ring-indigo-400 has-focus-visible:ring-offset-gray-900 px-2.5 py-1 text-xs font-medium has-focus-visible:ring-2 has-focus-visible:ring-offset-2">
+            <input type="radio" name="jelly-flavor" value="cherry" data-flavor-input data-flavor-label="Cherry" class="sr-only" checked />
+            <span class="size-2.5 rounded-full bg-rose-500" aria-hidden="true"></span>
+            Cherry
+          </label>
+          <label class="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-gray-700 text-gray-300 hover:bg-gray-800 has-checked:border-gray-100 has-checked:bg-gray-100 has-checked:text-gray-900 has-focus-visible:ring-indigo-400 has-focus-visible:ring-offset-gray-900 px-2.5 py-1 text-xs font-medium has-focus-visible:ring-2 has-focus-visible:ring-offset-2">
+            <input type="radio" name="jelly-flavor" value="lime" data-flavor-input data-flavor-label="Lime" class="sr-only" />
+            <span class="size-2.5 rounded-full bg-lime-500" aria-hidden="true"></span>
+            Lime
+          </label>
+          <label class="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-gray-700 text-gray-300 hover:bg-gray-800 has-checked:border-gray-100 has-checked:bg-gray-100 has-checked:text-gray-900 has-focus-visible:ring-indigo-400 has-focus-visible:ring-offset-gray-900 px-2.5 py-1 text-xs font-medium has-focus-visible:ring-2 has-focus-visible:ring-offset-2">
+            <input type="radio" name="jelly-flavor" value="mango" data-flavor-input data-flavor-label="Mango" class="sr-only" />
+            <span class="size-2.5 rounded-full bg-amber-400" aria-hidden="true"></span>
+            Mango
+          </label>
+          <label class="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-gray-700 text-gray-300 hover:bg-gray-800 has-checked:border-gray-100 has-checked:bg-gray-100 has-checked:text-gray-900 has-focus-visible:ring-indigo-400 has-focus-visible:ring-offset-gray-900 px-2.5 py-1 text-xs font-medium has-focus-visible:ring-2 has-focus-visible:ring-offset-2">
+            <input type="radio" name="jelly-flavor" value="blueberry" data-flavor-input data-flavor-label="Blueberry" class="sr-only" />
+            <span class="size-2.5 rounded-full bg-indigo-400" aria-hidden="true"></span>
+            Blueberry
+          </label>
+      </fieldset>
+    </section>
+
+    <script>
+      ;(function () {
+        "use strict";
+        "use strict";
+        const JELLY_POINT_COUNT = 36;
+        const JELLY_STEP_SECONDS = 1 / 120;
+        const JELLY_NEIGHBOR_STIFFNESS = 40;
+        const JELLY_DAMPING = 5.2;
+        const JELLY_DRAG_THRESHOLD = 6;
+        const JELLY_POKE_DURATION_MS = 150;
+        const JELLY_SETTLE_ENERGY = 0.02;
+        const FLAVOR_MAP = {
+            cherry: { highlight: '#ff9db0', base: '#e11d48', deep: '#7f1231', glow: '#ffd3dc' },
+            lime: { highlight: '#d4f57a', base: '#65a30d', deep: '#2f4d0b', glow: '#efffc2' },
+            mango: { highlight: '#ffe08a', base: '#f59e0b', deep: '#9a3a0c', glow: '#fff1c4' },
+            blueberry: { highlight: '#b3bcff', base: '#4f46e5', deep: '#1c1960', glow: '#dfe3ff' },
+        };
+        const PLATE_MAP = {
+            light: { plateTop: '#ffffff', plateEdge: '#eef0f3', plateSide: '#e2e5ea', plateRim: '#d7dbe1', shadow: 'rgba(17, 24, 39, 0.28)', rimLight: '#ffffff', rimLightAlpha: 0.35 },
+            dark: { plateTop: '#273244', plateEdge: '#1b2433', plateSide: '#0d131d', plateRim: 'rgba(255, 255, 255, 0.10)', shadow: 'rgba(0, 0, 0, 0.6)', rimLight: '#ffffff', rimLightAlpha: 0.7 },
+        };
+        function clampValue(value, lowest, highest) {
+            return Math.min(highest, Math.max(lowest, value));
+        }
+        function mixHexColor(firstHex, secondHex, amount) {
+            const firstNumber = parseInt(firstHex.slice(1), 16);
+            const secondNumber = parseInt(secondHex.slice(1), 16);
+            const channelValues = [16, 8, 0].map((shiftAmount) => {
+                const firstChannel = (firstNumber >> shiftAmount) & 255;
+                const secondChannel = (secondNumber >> shiftAmount) & 255;
+                return Math.round(firstChannel + (secondChannel - firstChannel) * amount);
+            });
+            return 'rgb(' + channelValues.join(',') + ')';
+        }
+        function withAlpha(hexColor, alphaValue) {
+            const colorNumber = parseInt(hexColor.slice(1), 16);
+            return 'rgba(' + ((colorNumber >> 16) & 255) + ',' + ((colorNumber >> 8) & 255) + ',' + (colorNumber & 255) + ',' + alphaValue + ')';
+        }
+        // A rounded, slightly tapered block profile: index 0 is the bottom centre, then it runs up the left side, over the top and down the right.
+        function buildRestOutline(jellyWidth, jellyHeight) {
+            const outlinePoints = [];
+            for (let pointIndex = 0; pointIndex < JELLY_POINT_COUNT; pointIndex += 1) {
+                const angle = Math.PI / 2 + (pointIndex / JELLY_POINT_COUNT) * Math.PI * 2;
+                const cosine = Math.cos(angle);
+                const sine = Math.sin(angle);
+                const unitX = Math.sign(cosine) * Math.pow(Math.abs(cosine), 0.6);
+                const unitY = Math.sign(sine) * Math.pow(Math.abs(sine), 0.6);
+                const restY = Math.min(0, (unitY * jellyHeight) / 2 - jellyHeight / 2 + jellyHeight * 0.04);
+                const heightFraction = -restY / jellyHeight;
+                outlinePoints.push({ x: ((unitX * jellyWidth) / 2) * (1 - 0.15 * heightFraction), y: restY, heightFraction });
+            }
+            return outlinePoints;
+        }
+        function mount(root, options) {
+            const stageElement = root.querySelector('[data-jelly-stage]');
+            const canvasElement = root.querySelector('[data-jelly-canvas]');
+            const flavorInputs = Array.from(root.querySelectorAll('[data-flavor-input]'));
+            const flavorDisplay = root.querySelector('[data-flavor-display]');
+            const wobbleMeter = root.querySelector('[data-wobble-meter]');
+            const drawingContext = canvasElement.getContext('2d');
+            const platePalette = PLATE_MAP[root.dataset.appearance === 'dark' ? 'dark' : 'light'];
+            const isDarkAppearance = root.dataset.appearance === 'dark';
+            const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+            const checkedInput = flavorInputs.find((flavorInput) => flavorInput.checked);
+            let flavorName = checkedInput ? checkedInput.value : 'cherry';
+            let layout = { width: 0, height: 0, floorY: 0, anchorX: 0, jellyWidth: 0, jellyHeight: 0 };
+            let jellyPoints = [];
+            let squashLevel = 0;
+            let squashVelocity = 0;
+            let isPressing = false;
+            let isDragging = false;
+            let grabbedIndex = -1;
+            let pressStart = null;
+            let dragOffset = { x: 0, y: 0 };
+            let parallax = { x: 0, y: 0 };
+            let pokeTimerId = 0;
+            let frameId = 0;
+            let lastFrameTime = 0;
+            let accumulatedSeconds = 0;
+            let isOnScreen = true;
+            let wobbleEnergy = 0;
+            function resizeCanvas() {
+                const stageBox = stageElement.getBoundingClientRect();
+                const pixelRatio = Math.min(window.devicePixelRatio || 1, 2.5);
+                const width = Math.max(1, stageBox.width);
+                const height = Math.max(1, stageBox.height);
+                canvasElement.width = Math.round(width * pixelRatio);
+                canvasElement.height = Math.round(height * pixelRatio);
+                drawingContext?.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+                const jellyWidth = Math.min(width * 0.56, 210);
+                layout = { width, height, floorY: height * 0.76, anchorX: width / 2, jellyWidth, jellyHeight: jellyWidth * 0.76 };
+                jellyPoints = buildRestOutline(layout.jellyWidth, layout.jellyHeight).map((outlinePoint) => ({
+                    x: layout.anchorX + outlinePoint.x, y: layout.floorY + outlinePoint.y, velocityX: 0, velocityY: 0,
+                    restX: outlinePoint.x, restY: outlinePoint.y, heightFraction: outlinePoint.heightFraction,
+                }));
+                drawScene();
+            }
+            function readTarget(jellyPoint, pointIndex) {
+                const squashScale = squashLevel * options.squashAmount * (reducedMotionQuery.matches ? 0.6 : 1);
+                let targetX = layout.anchorX + jellyPoint.restX * (1 + squashScale * 0.7);
+                let targetY = layout.floorY + jellyPoint.restY * (1 - squashScale);
+                if (isDragging && grabbedIndex >= 0) {
+                    const ringDistance = Math.min(Math.abs(pointIndex - grabbedIndex), JELLY_POINT_COUNT - Math.abs(pointIndex - grabbedIndex));
+                    const falloff = Math.max(0, 1 - ringDistance / 9);
+                    const dragWeight = 0.12 + 0.88 * falloff * falloff;
+                    targetX += dragOffset.x * dragWeight;
+                    targetY += dragOffset.y * dragWeight * (0.25 + 0.75 * jellyPoint.heightFraction);
+                }
+                return { targetX, targetY };
+            }
+            function stepPhysics(stepSeconds) {
+                const isGentle = reducedMotionQuery.matches;
+                const squashTarget = isPressing ? 1 : 0;
+                if (isGentle) {
+                    squashLevel += (squashTarget - squashLevel) * Math.min(1, stepSeconds * 10);
+                    squashVelocity = 0;
+                }
+                else {
+                    const squashForce = 900 * (squashTarget - squashLevel) - 38 * squashVelocity;
+                    squashVelocity += squashForce * stepSeconds;
+                    squashLevel += squashVelocity * stepSeconds;
+                }
+                let energySum = 0;
+                const pointCount = jellyPoints.length;
+                const forceList = jellyPoints.map((jellyPoint, pointIndex) => {
+                    const { targetX, targetY } = readTarget(jellyPoint, pointIndex);
+                    const pointStiffness = options.stiffness * (1 - 0.38 * jellyPoint.heightFraction);
+                    const damping = isGentle ? 2 * Math.sqrt(pointStiffness) : JELLY_DAMPING;
+                    let forceX = pointStiffness * (targetX - jellyPoint.x) - damping * jellyPoint.velocityX;
+                    let forceY = pointStiffness * (targetY - jellyPoint.y) - damping * jellyPoint.velocityY;
+                    if (!isGentle) {
+                        const previousPoint = jellyPoints[(pointIndex - 1 + pointCount) % pointCount];
+                        const nextPoint = jellyPoints[(pointIndex + 1) % pointCount];
+                        forceX += JELLY_NEIGHBOR_STIFFNESS * ((previousPoint.x + nextPoint.x) / 2 - jellyPoint.x - ((previousPoint.restX + nextPoint.restX) / 2 - jellyPoint.restX));
+                        forceY += JELLY_NEIGHBOR_STIFFNESS * ((previousPoint.y + nextPoint.y) / 2 - jellyPoint.y - ((previousPoint.restY + nextPoint.restY) / 2 - jellyPoint.restY));
+                    }
+                    energySum += ((targetX - jellyPoint.x) ** 2 + (targetY - jellyPoint.y) ** 2) * 0.02 + (jellyPoint.velocityX ** 2 + jellyPoint.velocityY ** 2) * 0.0004;
+                    return { forceX, forceY };
+                });
+                jellyPoints.forEach((jellyPoint, pointIndex) => {
+                    jellyPoint.velocityX += forceList[pointIndex].forceX * stepSeconds;
+                    jellyPoint.velocityY += forceList[pointIndex].forceY * stepSeconds;
+                    jellyPoint.x += jellyPoint.velocityX * stepSeconds;
+                    jellyPoint.y += jellyPoint.velocityY * stepSeconds;
+                    if (jellyPoint.y > layout.floorY) {
+                        jellyPoint.y = layout.floorY;
+                        if (jellyPoint.velocityY > 0)
+                            jellyPoint.velocityY = 0;
+                        jellyPoint.velocityX *= 0.9;
+                    }
+                });
+                wobbleEnergy = energySum / pointCount + Math.abs(squashVelocity) * 0.002;
+            }
+            function traceBody(pathContext) {
+                const pointCount = jellyPoints.length;
+                pathContext.beginPath();
+                const lastPoint = jellyPoints[pointCount - 1];
+                pathContext.moveTo((lastPoint.x + jellyPoints[0].x) / 2, (lastPoint.y + jellyPoints[0].y) / 2);
+                for (let pointIndex = 0; pointIndex < pointCount; pointIndex += 1) {
+                    const currentPoint = jellyPoints[pointIndex];
+                    const nextPoint = jellyPoints[(pointIndex + 1) % pointCount];
+                    pathContext.quadraticCurveTo(currentPoint.x, currentPoint.y, (currentPoint.x + nextPoint.x) / 2, (currentPoint.y + nextPoint.y) / 2);
+                }
+                pathContext.closePath();
+            }
+            function drawScene() {
+                if (!drawingContext || jellyPoints.length === 0)
+                    return;
+                const context = drawingContext;
+                const flavor = FLAVOR_MAP[flavorName] || FLAVOR_MAP.cherry;
+                const { width, height, floorY, anchorX, jellyWidth, jellyHeight } = layout;
+                context.clearRect(0, 0, width, height);
+                // Plate: a shallow disc seen from slightly above.
+                const plateRadiusX = Math.min(width * 0.46, jellyWidth * 1.05);
+                const plateRadiusY = plateRadiusX * 0.2;
+                const plateCenterY = floorY - plateRadiusY * 0.3;
+                context.fillStyle = platePalette.plateSide;
+                context.beginPath();
+                context.ellipse(anchorX, plateCenterY + 7, plateRadiusX, plateRadiusY, 0, 0, Math.PI * 2);
+                context.fill();
+                const plateGradient = context.createLinearGradient(0, plateCenterY - plateRadiusY, 0, plateCenterY + plateRadiusY);
+                plateGradient.addColorStop(0, platePalette.plateEdge);
+                plateGradient.addColorStop(0.55, platePalette.plateTop);
+                plateGradient.addColorStop(1, platePalette.plateEdge);
+                context.fillStyle = plateGradient;
+                context.beginPath();
+                context.ellipse(anchorX, plateCenterY, plateRadiusX, plateRadiusY, 0, 0, Math.PI * 2);
+                context.fill();
+                context.strokeStyle = platePalette.plateRim;
+                context.lineWidth = 1;
+                context.stroke();
+                context.beginPath();
+                context.ellipse(anchorX, plateCenterY, plateRadiusX * 0.78, plateRadiusY * 0.72, 0, 0, Math.PI * 2);
+                context.strokeStyle = platePalette.plateRim;
+                context.globalAlpha = 0.6;
+                context.stroke();
+                context.globalAlpha = 1;
+                let minimumX = Infinity;
+                let maximumX = -Infinity;
+                let minimumY = Infinity;
+                let bottomMinimumX = Infinity;
+                let bottomMaximumX = -Infinity;
+                for (const jellyPoint of jellyPoints) {
+                    minimumX = Math.min(minimumX, jellyPoint.x);
+                    maximumX = Math.max(maximumX, jellyPoint.x);
+                    minimumY = Math.min(minimumY, jellyPoint.y);
+                    if (jellyPoint.heightFraction < 0.08) {
+                        bottomMinimumX = Math.min(bottomMinimumX, jellyPoint.x);
+                        bottomMaximumX = Math.max(bottomMaximumX, jellyPoint.x);
+                    }
+                }
+                const bodyCenterX = (minimumX + maximumX) / 2;
+                const bottomWidth = bottomMaximumX - bottomMinimumX;
+                // Contact shadow and the coloured light that passes through the jelly onto the plate.
+                const shadowGradient = context.createRadialGradient(bodyCenterX, floorY + 2, 0, bodyCenterX, floorY + 2, bottomWidth * 0.62);
+                shadowGradient.addColorStop(0, platePalette.shadow);
+                shadowGradient.addColorStop(1, 'rgba(0, 0, 0, 0)');
+                context.save();
+                context.translate(bodyCenterX, floorY + 2);
+                context.scale(1, 0.2);
+                context.translate(-bodyCenterX, -(floorY + 2));
+                context.fillStyle = shadowGradient;
+                context.beginPath();
+                context.arc(bodyCenterX, floorY + 2, bottomWidth * 0.62, 0, Math.PI * 2);
+                context.fill();
+                const causticGradient = context.createRadialGradient(bodyCenterX, floorY + 30, 0, bodyCenterX, floorY + 30, bottomWidth * 0.55);
+                causticGradient.addColorStop(0, withAlpha(flavor.base, isDarkAppearance ? 0.45 : 0.3));
+                causticGradient.addColorStop(1, withAlpha(flavor.base, 0));
+                context.fillStyle = causticGradient;
+                context.beginPath();
+                context.arc(bodyCenterX, floorY + 30, bottomWidth * 0.55, 0, Math.PI * 2);
+                context.fill();
+                context.restore();
+                // Body: vertical colour ramp, translucent core, moulded flutes, darker rim.
+                const bodyGradient = context.createLinearGradient(0, minimumY, 0, floorY);
+                bodyGradient.addColorStop(0, flavor.highlight);
+                bodyGradient.addColorStop(0.42, flavor.base);
+                bodyGradient.addColorStop(1, mixHexColor(flavor.base, flavor.deep, 0.55));
+                traceBody(context);
+                context.fillStyle = bodyGradient;
+                context.fill();
+                context.save();
+                traceBody(context);
+                context.clip();
+                const coreGradient = context.createRadialGradient(bodyCenterX, floorY - jellyHeight * 0.28, 0, bodyCenterX, floorY - jellyHeight * 0.28, jellyWidth * 0.55);
+                coreGradient.addColorStop(0, withAlpha(flavor.glow, 0.55));
+                coreGradient.addColorStop(1, withAlpha(flavor.glow, 0));
+                context.fillStyle = coreGradient;
+                context.fillRect(minimumX - 10, minimumY - 10, maximumX - minimumX + 20, floorY - minimumY + 20);
+                // Flutes follow the deformed outline: blend each left point with its mirrored right point.
+                const pointCount = jellyPoints.length;
+                for (const [fluteFraction, isLightFlute] of [[0.2, false], [0.34, true], [0.5, false], [0.66, true], [0.8, false]]) {
+                    context.beginPath();
+                    let hasStarted = false;
+                    for (let pairIndex = 2; pairIndex < pointCount / 2 - 3; pairIndex += 1) {
+                        const leftPoint = jellyPoints[pairIndex];
+                        const rightPoint = jellyPoints[pointCount - pairIndex];
+                        const fluteX = leftPoint.x + (rightPoint.x - leftPoint.x) * fluteFraction;
+                        const fluteY = leftPoint.y + (rightPoint.y - leftPoint.y) * fluteFraction;
+                        if (hasStarted)
+                            context.lineTo(fluteX, fluteY);
+                        else
+                            context.moveTo(fluteX, fluteY);
+                        hasStarted = true;
+                    }
+                    context.strokeStyle = isLightFlute ? withAlpha(flavor.glow, 0.16) : withAlpha(flavor.deep, 0.11);
+                    context.lineWidth = jellyWidth * (isLightFlute ? 0.07 : 0.05);
+                    context.lineCap = 'round';
+                    context.stroke();
+                }
+                // Top face of the block, seen from slightly above.
+                const topPoints = jellyPoints.filter(({ heightFraction }) => heightFraction > 0.9);
+                const topCenterX = topPoints.reduce((sum, topPoint) => sum + topPoint.x, 0) / Math.max(1, topPoints.length);
+                const topY = topPoints.reduce((sum, topPoint) => sum + topPoint.y, 0) / Math.max(1, topPoints.length);
+                const topGradient = context.createLinearGradient(0, topY, 0, topY + jellyWidth * 0.2);
+                topGradient.addColorStop(0, withAlpha(flavor.glow, 0.5));
+                topGradient.addColorStop(1, withAlpha(flavor.highlight, 0));
+                context.fillStyle = topGradient;
+                context.beginPath();
+                context.ellipse(topCenterX, topY + jellyWidth * 0.07, (maximumX - minimumX) * 0.4, jellyWidth * 0.085, 0, 0, Math.PI * 2);
+                context.fill();
+                traceBody(context);
+                context.strokeStyle = withAlpha(flavor.deep, 0.42);
+                context.lineWidth = jellyWidth * 0.12;
+                context.stroke();
+                context.restore();
+                traceBody(context);
+                context.strokeStyle = withAlpha(flavor.deep, 0.55);
+                context.lineWidth = 1.25;
+                context.stroke();
+                // Rim light along the upper right edge.
+                context.beginPath();
+                const rimStartIndex = Math.round(pointCount * 0.56);
+                const rimEndIndex = Math.round(pointCount * 0.86);
+                for (let pointIndex = rimStartIndex; pointIndex <= rimEndIndex; pointIndex += 1) {
+                    const rimPoint = jellyPoints[pointIndex % pointCount];
+                    const insetX = (bodyCenterX - rimPoint.x) * 0.035;
+                    const insetY = (floorY - jellyHeight * 0.5 - rimPoint.y) * 0.035;
+                    if (pointIndex === rimStartIndex)
+                        context.moveTo(rimPoint.x + insetX, rimPoint.y + insetY);
+                    else
+                        context.lineTo(rimPoint.x + insetX, rimPoint.y + insetY);
+                }
+                context.strokeStyle = withAlpha(platePalette.rimLight, platePalette.rimLightAlpha);
+                context.lineWidth = isDarkAppearance ? 2 : 1.5;
+                context.lineCap = 'round';
+                context.lineJoin = 'round';
+                context.stroke();
+                // Specular highlight rides on the upper left shoulder and leans toward the pointer.
+                const shoulderPoint = jellyPoints[Math.round(pointCount * 0.38)];
+                const highlightX = shoulderPoint.x + (bodyCenterX - shoulderPoint.x) * 0.3 + parallax.x * 5;
+                const highlightY = shoulderPoint.y + (floorY - jellyHeight * 0.5 - shoulderPoint.y) * 0.32 + parallax.y * 4;
+                context.save();
+                context.translate(highlightX, highlightY);
+                context.rotate(-0.55);
+                context.scale(1, 0.5);
+                const specularGradient = context.createRadialGradient(0, 0, 0, 0, 0, jellyWidth * 0.17);
+                specularGradient.addColorStop(0, 'rgba(255, 255, 255, 0.85)');
+                specularGradient.addColorStop(0.45, 'rgba(255, 255, 255, 0.32)');
+                specularGradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
+                context.fillStyle = specularGradient;
+                context.beginPath();
+                context.arc(0, 0, jellyWidth * 0.17, 0, Math.PI * 2);
+                context.fill();
+                context.restore();
+                context.fillStyle = 'rgba(255, 255, 255, 0.92)';
+                context.beginPath();
+                context.ellipse(highlightX + jellyWidth * 0.1, highlightY - jellyWidth * 0.035, jellyWidth * 0.022, jellyWidth * 0.014, -0.5, 0, Math.PI * 2);
+                context.fill();
+                if (wobbleMeter)
+                    wobbleMeter.style.transform = 'scaleX(' + clampValue(Math.sqrt(wobbleEnergy / 4), 0, 1).toFixed(3) + ')';
+            }
+            function runFrame(frameTime) {
+                frameId = 0;
+                const elapsedSeconds = Math.min((frameTime - (lastFrameTime || frameTime)) / 1000, 0.05);
+                lastFrameTime = frameTime;
+                accumulatedSeconds += elapsedSeconds;
+                while (accumulatedSeconds >= JELLY_STEP_SECONDS) {
+                    stepPhysics(JELLY_STEP_SECONDS);
+                    accumulatedSeconds -= JELLY_STEP_SECONDS;
+                }
+                drawScene();
+                const isActive = isPressing || isDragging || wobbleEnergy > JELLY_SETTLE_ENERGY || Math.abs(squashLevel) > 0.002;
+                if (isActive && isOnScreen && !document.hidden)
+                    frameId = requestAnimationFrame(runFrame);
+                else {
+                    lastFrameTime = 0;
+                    accumulatedSeconds = 0;
+                    if (!isActive) {
+                        wobbleEnergy = 0;
+                        drawScene();
+                    }
+                }
+            }
+            function requestAnimation() {
+                if (!frameId && isOnScreen && !document.hidden)
+                    frameId = requestAnimationFrame(runFrame);
+            }
+            function applyImpulse(impulseX, impulseY) {
+                if (reducedMotionQuery.matches) {
+                    impulseX *= 0.35;
+                    impulseY *= 0.35;
+                }
+                for (const jellyPoint of jellyPoints) {
+                    const heightWeight = 0.15 + jellyPoint.heightFraction;
+                    jellyPoint.velocityX += impulseX * heightWeight;
+                    jellyPoint.velocityY += impulseY * heightWeight;
+                }
+                requestAnimation();
+            }
+            function releasePress() {
+                if (!isPressing)
+                    return;
+                isPressing = false;
+                if (!reducedMotionQuery.matches)
+                    applyImpulse(0, -layout.jellyWidth * 0.9);
+                requestAnimation();
+            }
+            function pokeJelly() {
+                isPressing = true;
+                requestAnimation();
+                window.clearTimeout(pokeTimerId);
+                pokeTimerId = window.setTimeout(releasePress, JELLY_POKE_DURATION_MS);
+            }
+            function readLocalPoint(pointerEvent) {
+                const stageBox = stageElement.getBoundingClientRect();
+                return { x: pointerEvent.clientX - stageBox.left, y: pointerEvent.clientY - stageBox.top };
+            }
+            const handlePointerDown = (pointerEvent) => {
+                if (pointerEvent.button !== 0)
+                    return;
+                const localPoint = readLocalPoint(pointerEvent);
+                let nearestDistance = Infinity;
+                jellyPoints.forEach((jellyPoint, pointIndex) => {
+                    const pointDistance = Math.hypot(jellyPoint.x - localPoint.x, jellyPoint.y - localPoint.y);
+                    if (pointDistance < nearestDistance && jellyPoint.heightFraction > 0.04) {
+                        nearestDistance = pointDistance;
+                        grabbedIndex = pointIndex;
+                    }
+                });
+                pressStart = { pointerId: pointerEvent.pointerId, x: localPoint.x, y: localPoint.y };
+                stageElement.setPointerCapture(pointerEvent.pointerId);
+                window.clearTimeout(pokeTimerId);
+                isPressing = true;
+                requestAnimation();
+            };
+            const handlePointerMove = (pointerEvent) => {
+                const localPoint = readLocalPoint(pointerEvent);
+                parallax = { x: clampValue((localPoint.x - layout.anchorX) / (layout.width / 2 || 1), -1, 1), y: clampValue((localPoint.y - (layout.floorY - layout.jellyHeight / 2)) / (layout.height / 2 || 1), -1, 1) };
+                if (!pressStart || pressStart.pointerId !== pointerEvent.pointerId) {
+                    if (!frameId)
+                        drawScene();
+                    return;
+                }
+                const movedDistance = Math.hypot(localPoint.x - pressStart.x, localPoint.y - pressStart.y);
+                if (!isDragging && movedDistance > JELLY_DRAG_THRESHOLD && grabbedIndex >= 0) {
+                    isDragging = true;
+                    isPressing = false;
+                }
+                if (isDragging) {
+                    const maximumStretch = layout.jellyWidth * 0.45;
+                    const offsetX = localPoint.x - pressStart.x;
+                    const offsetY = localPoint.y - pressStart.y;
+                    const offsetLength = Math.hypot(offsetX, offsetY) || 1;
+                    const limitedLength = maximumStretch * Math.tanh(offsetLength / maximumStretch);
+                    dragOffset = { x: (offsetX / offsetLength) * limitedLength, y: (offsetY / offsetLength) * limitedLength };
+                    requestAnimation();
+                }
+            };
+            const handlePointerUp = (pointerEvent) => {
+                if (!pressStart || pressStart.pointerId !== pointerEvent.pointerId)
+                    return;
+                pressStart = null;
+                if (isDragging) {
+                    isDragging = false;
+                    dragOffset = { x: 0, y: 0 };
+                    grabbedIndex = -1;
+                    requestAnimation();
+                }
+                else
+                    releasePress();
+            };
+            const handlePointerLeave = () => {
+                parallax = { x: 0, y: 0 };
+                if (!frameId)
+                    drawScene();
+            };
+            const handleKeyDown = (keyEvent) => {
+                const nudgeStrength = layout.jellyWidth * 2.2;
+                if (keyEvent.key === ' ' || keyEvent.key === 'Enter') {
+                    if (!keyEvent.repeat)
+                        pokeJelly();
+                }
+                else if (keyEvent.key === 'ArrowLeft')
+                    applyImpulse(-nudgeStrength, 0);
+                else if (keyEvent.key === 'ArrowRight')
+                    applyImpulse(nudgeStrength, 0);
+                else if (keyEvent.key === 'ArrowUp')
+                    applyImpulse(0, -nudgeStrength * 0.8);
+                else if (keyEvent.key === 'ArrowDown')
+                    applyImpulse(0, nudgeStrength * 0.6);
+                else
+                    return;
+                keyEvent.preventDefault();
+            };
+            const flavorHandlers = flavorInputs.map((flavorInput) => {
+                const handleFlavorChange = () => {
+                    if (!flavorInput.checked)
+                        return;
+                    flavorName = flavorInput.value;
+                    if (flavorDisplay)
+                        flavorDisplay.textContent = flavorInput.dataset.flavorLabel || flavorInput.value;
+                    if (reducedMotionQuery.matches)
+                        drawScene();
+                    else
+                        applyImpulse(0, layout.jellyWidth * 0.8);
+                };
+                flavorInput.addEventListener('change', handleFlavorChange);
+                return handleFlavorChange;
+            });
+            const handleVisibilityChange = () => {
+                if (document.hidden && frameId) {
+                    cancelAnimationFrame(frameId);
+                    frameId = 0;
+                    lastFrameTime = 0;
+                }
+                else if (!document.hidden && wobbleEnergy > JELLY_SETTLE_ENERGY)
+                    requestAnimation();
+            };
+            stageElement.addEventListener('pointerdown', handlePointerDown);
+            stageElement.addEventListener('pointermove', handlePointerMove);
+            stageElement.addEventListener('pointerup', handlePointerUp);
+            stageElement.addEventListener('pointercancel', handlePointerUp);
+            stageElement.addEventListener('pointerleave', handlePointerLeave);
+            stageElement.addEventListener('keydown', handleKeyDown);
+            document.addEventListener('visibilitychange', handleVisibilityChange);
+            const resizeObserver = 'ResizeObserver' in window ? new ResizeObserver(() => resizeCanvas()) : null;
+            resizeObserver?.observe(stageElement);
+            const visibilityObserver = 'IntersectionObserver' in window
+                ? new IntersectionObserver((entryList) => {
+                    isOnScreen = entryList[entryList.length - 1].isIntersecting;
+                    if (!isOnScreen && frameId) {
+                        cancelAnimationFrame(frameId);
+                        frameId = 0;
+                        lastFrameTime = 0;
+                    }
+                    else if (isOnScreen && wobbleEnergy > JELLY_SETTLE_ENERGY)
+                        requestAnimation();
+                })
+                : null;
+            visibilityObserver?.observe(root);
+            resizeCanvas();
+            return () => {
+                if (frameId)
+                    cancelAnimationFrame(frameId);
+                window.clearTimeout(pokeTimerId);
+                resizeObserver?.disconnect();
+                visibilityObserver?.disconnect();
+                stageElement.removeEventListener('pointerdown', handlePointerDown);
+                stageElement.removeEventListener('pointermove', handlePointerMove);
+                stageElement.removeEventListener('pointerup', handlePointerUp);
+                stageElement.removeEventListener('pointercancel', handlePointerUp);
+                stageElement.removeEventListener('pointerleave', handlePointerLeave);
+                stageElement.removeEventListener('keydown', handleKeyDown);
+                document.removeEventListener('visibilitychange', handleVisibilityChange);
+                flavorInputs.forEach((flavorInput, flavorIndex) => flavorInput.removeEventListener('change', flavorHandlers[flavorIndex]));
+            };
+        }
+
+        document.querySelectorAll('[data-tessera-root]').forEach((rootElement) => mount(rootElement, { stiffness: 170, squashAmount: 0.24 }))
+      })()
+    </script>
+  </body>
+</html>

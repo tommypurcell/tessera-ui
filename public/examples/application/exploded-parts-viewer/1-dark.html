@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="en" class="dark bg-gray-950 font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exploded Parts Viewer (dark)</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-2xl bg-gray-950 p-6">
+    <section data-tessera-root data-appearance="dark" class="w-full overflow-hidden rounded-2xl border border-gray-800 bg-gray-900" aria-label="Exploded parts viewer">
+      <header class="flex items-center justify-between gap-3 border-b border-gray-800 px-4 py-3">
+        <div class="min-w-0">
+          <h2 class="text-sm font-medium text-gray-100">Desk speaker, exploded</h2>
+          <p class="mt-0.5 text-xs text-gray-400">Drag or use arrow keys to turn it. Hover a part to find it.</p>
+        </div>
+        <button type="button" data-explode-button aria-pressed="true" class="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-gray-700 text-gray-200 hover:bg-gray-800 aria-pressed:border-indigo-400 aria-pressed:bg-indigo-400 aria-pressed:text-gray-950 px-2.5 py-1.5 text-xs font-medium focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 focus-visible:outline-none">
+          <svg class="size-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.5v4M6 3.5l2-2 2 2M8 14.5v-4M6 12.5l2 2 2-2M3 8h10" /></svg>
+          Explode
+        </button>
+      </header>
+      <div data-stage tabindex="0" role="slider" aria-label="Turn the speaker. Enter toggles the exploded view." aria-valuemin="0" aria-valuemax="359" aria-valuenow="35" aria-valuetext="35 degrees, exploded" class="relative cursor-grab touch-pan-y bg-gray-950 bg-[radial-gradient(circle,#1f2937_1px,transparent_1px)] bg-[size:16px_16px] outline-none select-none active:cursor-grabbing focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-inset">
+        <div class="pointer-events-none absolute top-3 left-3 flex items-center gap-1.5 rounded-md border border-gray-800 bg-gray-900/90 text-gray-300 px-2 py-1 font-mono text-[11px] tabular-nums">
+          <span>6 parts</span>
+          <span class="text-gray-600">/</span>
+          <span data-angle-display>35°</span>
+          <span class="text-gray-600">/</span>
+          <span data-state-display>Exploded</span>
+        </div>
+        <p class="pointer-events-none absolute right-3 bottom-3 hidden text-[11px] text-gray-500 sm:block">Drag to turn</p>
+        <svg data-drawing class="block h-auto w-full" viewBox="0 0 560 380" aria-hidden="true">
+          <g data-model-layer></g>
+          <g data-callout-layer class="max-sm:hidden"></g>
+        </svg>
+      </div>
+      <ul class="grid grid-cols-1 gap-2 border-t border-gray-800 p-3 sm:grid-cols-3" aria-label="Parts">
+        <li>
+          <button type="button" data-part-button="5" aria-pressed="false" class="flex w-full items-start gap-2 rounded-lg border border-gray-800 bg-gray-900 hover:border-gray-700 data-[active=true]:border-indigo-400/60 data-[active=true]:bg-indigo-400/10 aria-pressed:border-indigo-400 px-2.5 py-2 text-left focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 focus-visible:outline-none">
+            <span class="mt-px font-mono text-[10px] text-gray-500 tabular-nums">01</span>
+            <span class="flex min-w-0 flex-1 items-baseline justify-between gap-2 sm:block">
+              <span data-part-name class="block truncate text-xs font-medium text-gray-100">Top cap</span>
+              <span data-part-spec class="block truncate text-right text-[11px] text-gray-400 sm:hidden">Anodised aluminium</span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" data-part-button="4" aria-pressed="false" class="flex w-full items-start gap-2 rounded-lg border border-gray-800 bg-gray-900 hover:border-gray-700 data-[active=true]:border-indigo-400/60 data-[active=true]:bg-indigo-400/10 aria-pressed:border-indigo-400 px-2.5 py-2 text-left focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 focus-visible:outline-none">
+            <span class="mt-px font-mono text-[10px] text-gray-500 tabular-nums">02</span>
+            <span class="flex min-w-0 flex-1 items-baseline justify-between gap-2 sm:block">
+              <span data-part-name class="block truncate text-xs font-medium text-gray-100">Control ring</span>
+              <span data-part-spec class="block truncate text-right text-[11px] text-gray-400 sm:hidden">24-step rotary dial</span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" data-part-button="3" aria-pressed="false" class="flex w-full items-start gap-2 rounded-lg border border-gray-800 bg-gray-900 hover:border-gray-700 data-[active=true]:border-indigo-400/60 data-[active=true]:bg-indigo-400/10 aria-pressed:border-indigo-400 px-2.5 py-2 text-left focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 focus-visible:outline-none">
+            <span class="mt-px font-mono text-[10px] text-gray-500 tabular-nums">03</span>
+            <span class="flex min-w-0 flex-1 items-baseline justify-between gap-2 sm:block">
+              <span data-part-name class="block truncate text-xs font-medium text-gray-100">Driver</span>
+              <span data-part-spec class="block truncate text-right text-[11px] text-gray-400 sm:hidden">40 mm neodymium</span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" data-part-button="2" aria-pressed="false" class="flex w-full items-start gap-2 rounded-lg border border-gray-800 bg-gray-900 hover:border-gray-700 data-[active=true]:border-indigo-400/60 data-[active=true]:bg-indigo-400/10 aria-pressed:border-indigo-400 px-2.5 py-2 text-left focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 focus-visible:outline-none">
+            <span class="mt-px font-mono text-[10px] text-gray-500 tabular-nums">04</span>
+            <span class="flex min-w-0 flex-1 items-baseline justify-between gap-2 sm:block">
+              <span data-part-name class="block truncate text-xs font-medium text-gray-100">Logic board</span>
+              <span data-part-spec class="block truncate text-right text-[11px] text-gray-400 sm:hidden">4-layer PCB, BLE 5.3</span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" data-part-button="1" aria-pressed="false" class="flex w-full items-start gap-2 rounded-lg border border-gray-800 bg-gray-900 hover:border-gray-700 data-[active=true]:border-indigo-400/60 data-[active=true]:bg-indigo-400/10 aria-pressed:border-indigo-400 px-2.5 py-2 text-left focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 focus-visible:outline-none">
+            <span class="mt-px font-mono text-[10px] text-gray-500 tabular-nums">05</span>
+            <span class="flex min-w-0 flex-1 items-baseline justify-between gap-2 sm:block">
+              <span data-part-name class="block truncate text-xs font-medium text-gray-100">Battery</span>
+              <span data-part-spec class="block truncate text-right text-[11px] text-gray-400 sm:hidden">2,600 mAh Li-ion</span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" data-part-button="0" aria-pressed="false" class="flex w-full items-start gap-2 rounded-lg border border-gray-800 bg-gray-900 hover:border-gray-700 data-[active=true]:border-indigo-400/60 data-[active=true]:bg-indigo-400/10 aria-pressed:border-indigo-400 px-2.5 py-2 text-left focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 focus-visible:outline-none">
+            <span class="mt-px font-mono text-[10px] text-gray-500 tabular-nums">06</span>
+            <span class="flex min-w-0 flex-1 items-baseline justify-between gap-2 sm:block">
+              <span data-part-name class="block truncate text-xs font-medium text-gray-100">Base</span>
+              <span data-part-spec class="block truncate text-right text-[11px] text-gray-400 sm:hidden">Weighted silicone foot</span>
+            </span>
+          </button>
+        </li>
+      </ul>
+    </section>
+
+    <script>
+      ;(function () {
+        "use strict";
+        "use strict";
+        const SVG_NAMESPACE = 'http://www.w3.org/2000/svg';
+        const VIEW_WIDTH = 560;
+        const VIEW_HEIGHT = 380;
+        const MODEL_SCALE = 1.2;
+        const PITCH_RADIANS = (26 * Math.PI) / 180;
+        const RING_SEGMENT_COUNT = 40;
+        const DEFAULT_YAW_DEGREES = 35;
+        const AUTO_TURN_DEGREES_PER_SECOND = 9;
+        const KEY_TURN_DEGREES = 15;
+        const DRAG_DEGREES_PER_PIXEL = 0.55;
+        const CALLOUT_MIN_GAP = 34;
+        const LEFT_LABEL_X = 150;
+        const RIGHT_LABEL_X = 410;
+        const PALETTE_MAP = {
+            light: { surface: '#ffffff', detailSurface: '#f3f4f6', edge: '#374151', hiddenEdge: '#9ca3af', accent: '#4f46e5', accentSurface: '#eef2ff', leader: '#9ca3af', labelName: '#111827', labelSpec: '#6b7280', accentLabel: '#4338ca' },
+            dark: { surface: '#111827', detailSurface: '#1f2937', edge: '#d1d5db', hiddenEdge: '#4b5563', accent: '#818cf8', accentSurface: '#232650', leader: '#4b5563', labelName: '#f3f4f6', labelSpec: '#9ca3af', accentLabel: '#a5b4fc' },
+        };
+        // An original compact desk speaker, listed from the base up. Units are millimetres-ish model units.
+        const PART_GEOMETRIES = [
+            { bottomY: 0, body: { kind: 'cylinder', bottomRadius: 56, topRadius: 62, height: 18 }, details: [{ kind: 'ring', radius: 50 }, { kind: 'ring', radius: 30 }] },
+            { bottomY: 20, body: { kind: 'box', width: 78, depth: 46, height: 22, offsetX: 0, offsetZ: 0 }, details: [{ kind: 'box', width: 10, depth: 12, height: 4, offsetX: -28, offsetZ: 0 }, { kind: 'outline', width: 38, depth: 26, offsetX: 12, offsetZ: 0 }] },
+            { bottomY: 44, body: { kind: 'box', width: 100, depth: 80, height: 5, offsetX: 0, offsetZ: 0 }, details: [{ kind: 'box', width: 26, depth: 26, height: 4, offsetX: 16, offsetZ: -8 }, { kind: 'box', width: 18, depth: 9, height: 6, offsetX: -32, offsetZ: 28 }, { kind: 'box', width: 11, depth: 11, height: 3, offsetX: -22, offsetZ: -22 }] },
+            { bottomY: 51, body: { kind: 'cylinder', bottomRadius: 24, topRadius: 50, height: 24 }, details: [{ kind: 'ring', radius: 35 }, { kind: 'ring', radius: 13 }, { kind: 'ribs', count: 8, innerRadius: 13, outerRadius: 35 }] },
+            { bottomY: 77, body: { kind: 'cylinder', bottomRadius: 62, topRadius: 62, height: 8 }, details: [{ kind: 'ticks', count: 24, innerRadius: 56, outerRadius: 62 }, { kind: 'box', width: 5, depth: 9, height: 3, offsetX: 0, offsetZ: 54 }] },
+            { bottomY: 87, body: { kind: 'cylinder', bottomRadius: 60, topRadius: 56, height: 10 }, details: [{ kind: 'ring', radius: 38 }, { kind: 'box', width: 14, depth: 6, height: 2.5, offsetX: 0, offsetZ: 45 }] },
+        ];
+        function computeConvexHull(pointList) {
+            const sortedPoints = pointList.slice().sort((first, second) => first.x - second.x || first.y - second.y);
+            if (sortedPoints.length < 3)
+                return sortedPoints;
+            const crossProduct = (origin, first, second) => (first.x - origin.x) * (second.y - origin.y) - (first.y - origin.y) * (second.x - origin.x);
+            const lowerHull = [];
+            for (const hullPoint of sortedPoints) {
+                while (lowerHull.length >= 2 && crossProduct(lowerHull[lowerHull.length - 2], lowerHull[lowerHull.length - 1], hullPoint) <= 0)
+                    lowerHull.pop();
+                lowerHull.push(hullPoint);
+            }
+            const upperHull = [];
+            for (let pointIndex = sortedPoints.length - 1; pointIndex >= 0; pointIndex -= 1) {
+                const hullPoint = sortedPoints[pointIndex];
+                while (upperHull.length >= 2 && crossProduct(upperHull[upperHull.length - 2], upperHull[upperHull.length - 1], hullPoint) <= 0)
+                    upperHull.pop();
+                upperHull.push(hullPoint);
+            }
+            return lowerHull.slice(0, -1).concat(upperHull.slice(0, -1));
+        }
+        function formatPolygon(pointList) {
+            if (pointList.length === 0)
+                return '';
+            return 'M' + pointList.map((polygonPoint) => polygonPoint.x.toFixed(1) + ' ' + polygonPoint.y.toFixed(1)).join('L') + 'Z';
+        }
+        function formatSegment(fromPoint, toPoint) {
+            return 'M' + fromPoint.x.toFixed(1) + ' ' + fromPoint.y.toFixed(1) + 'L' + toPoint.x.toFixed(1) + ' ' + toPoint.y.toFixed(1);
+        }
+        function createSvgElement(tagName, attributeMap) {
+            const createdElement = document.createElementNS(SVG_NAMESPACE, tagName);
+            for (const [attributeName, attributeValue] of Object.entries(attributeMap))
+                createdElement.setAttribute(attributeName, attributeValue);
+            return createdElement;
+        }
+        function mount(root, options) {
+            const stageElement = root.querySelector('[data-stage]');
+            const svgElement = root.querySelector('[data-drawing]');
+            const modelLayer = root.querySelector('[data-model-layer]');
+            const calloutLayer = root.querySelector('[data-callout-layer]');
+            const explodeButton = root.querySelector('[data-explode-button]');
+            const partButtons = Array.from(root.querySelectorAll('[data-part-button]'));
+            const angleDisplay = root.querySelector('[data-angle-display]');
+            const stateDisplay = root.querySelector('[data-state-display]');
+            const palette = PALETTE_MAP[root.dataset.appearance === 'dark' ? 'dark' : 'light'];
+            const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+            const wideLayoutQuery = window.matchMedia('(min-width: 640px)');
+            const partCount = PART_GEOMETRIES.length;
+            const topY = PART_GEOMETRIES[partCount - 1].bottomY + PART_GEOMETRIES[partCount - 1].body.height;
+            let yawDegrees = DEFAULT_YAW_DEGREES;
+            let isAutoTurning = options.isAutoTurning && !reducedMotionQuery.matches;
+            let isPinnedOpen = explodeButton.getAttribute('aria-pressed') === 'true';
+            let isStageHovered = false;
+            let isStageFocused = false;
+            let hoveredPartIndex = null;
+            let focusedButtonIndex = null;
+            let selectedPartIndex = null;
+            let dragStart = null;
+            const liftValues = PART_GEOMETRIES.map((partGeometry, partIndex) => (isPinnedOpen ? partIndex * options.explodeGap : 0));
+            const liftVelocities = PART_GEOMETRIES.map(() => 0);
+            let frameId = 0;
+            let lastFrameTime = 0;
+            let isOnScreen = true;
+            const partElementsList = PART_GEOMETRIES.map((partGeometry, partIndex) => {
+                const groupElement = createSvgElement('g', { 'data-part-index': String(partIndex), class: 'cursor-pointer' });
+                const fillElement = createSvgElement('path', { 'stroke-linejoin': 'round' });
+                const hiddenElement = createSvgElement('path', { fill: 'none', 'stroke-dasharray': '3 3', 'stroke-width': '0.9', 'vector-effect': 'non-scaling-stroke' });
+                const visibleElement = createSvgElement('path', { fill: 'none', 'stroke-width': '1.35', 'stroke-linejoin': 'round', 'stroke-linecap': 'round', 'vector-effect': 'non-scaling-stroke' });
+                const detailFillElement = createSvgElement('path', {});
+                const detailLineElement = createSvgElement('path', { fill: 'none', 'stroke-width': '0.9', 'stroke-linecap': 'round', 'vector-effect': 'non-scaling-stroke' });
+                groupElement.append(fillElement, hiddenElement, visibleElement, detailFillElement, detailLineElement);
+                modelLayer.appendChild(groupElement);
+                return { groupElement, fillElement, hiddenElement, visibleElement, detailFillElement, detailLineElement };
+            });
+            const partButtonMap = PART_GEOMETRIES.map((partGeometry, partIndex) => partButtons.find((partButton) => partButton.dataset.partButton === String(partIndex)));
+            const calloutElementsList = partButtonMap.map((partButton) => {
+                const leaderElement = createSvgElement('polyline', { fill: 'none', 'stroke-width': '1', 'vector-effect': 'non-scaling-stroke' });
+                const dotElement = createSvgElement('circle', { r: '2.5' });
+                const nameElement = createSvgElement('text', { 'font-size': '12', 'font-weight': '500' });
+                const specElement = createSvgElement('text', { 'font-size': '11' });
+                nameElement.textContent = partButton?.querySelector('[data-part-name]')?.textContent ?? '';
+                specElement.textContent = partButton?.querySelector('[data-part-spec]')?.textContent ?? '';
+                calloutLayer.append(leaderElement, dotElement, nameElement, specElement);
+                return { leaderElement, dotElement, nameElement, specElement };
+            });
+            function readActivePartIndex() {
+                if (hoveredPartIndex !== null)
+                    return hoveredPartIndex;
+                if (focusedButtonIndex !== null)
+                    return focusedButtonIndex;
+                return selectedPartIndex;
+            }
+            function isExplodedNow() {
+                return isPinnedOpen || isStageHovered || isStageFocused || readActivePartIndex() !== null;
+            }
+            function drawModel() {
+                const yawRadians = (yawDegrees * Math.PI) / 180;
+                const cosYaw = Math.cos(yawRadians);
+                const sinYaw = Math.sin(yawRadians);
+                const cosPitch = Math.cos(PITCH_RADIANS);
+                const sinPitch = Math.sin(PITCH_RADIANS);
+                const middleY = (topY + liftValues[partCount - 1]) / 2;
+                const centerX = VIEW_WIDTH / 2;
+                const centerY = VIEW_HEIGHT / 2 + 12;
+                const activePartIndex = readActivePartIndex();
+                const projectPoint = (worldPoint) => {
+                    const rotatedX = worldPoint.x * cosYaw + worldPoint.z * sinYaw;
+                    const rotatedZ = -worldPoint.x * sinYaw + worldPoint.z * cosYaw;
+                    return { x: centerX + rotatedX * MODEL_SCALE, y: centerY - (worldPoint.y - middleY) * cosPitch * MODEL_SCALE + rotatedZ * sinPitch * MODEL_SCALE };
+                };
+                const isFacingViewer = (normalX, normalY, normalZ) => normalY * sinPitch + (-normalX * sinYaw + normalZ * cosYaw) * cosPitch > 0.001;
+                const ringPoint = (radius, angle, worldY, offsetX = 0, offsetZ = 0) => projectPoint({ x: offsetX + radius * Math.cos(angle), y: worldY, z: offsetZ + radius * Math.sin(angle) });
+                function drawBox(boxShape, bottomY, visibleParts, hiddenParts) {
+                    const halfWidth = boxShape.width / 2;
+                    const halfDepth = boxShape.depth / 2;
+                    const cornerPoints = [];
+                    for (let cornerIndex = 0; cornerIndex < 8; cornerIndex += 1) {
+                        const signX = cornerIndex & 1 ? 1 : -1;
+                        const signY = cornerIndex & 2 ? 1 : 0;
+                        const signZ = cornerIndex & 4 ? 1 : -1;
+                        cornerPoints.push(projectPoint({ x: boxShape.offsetX + signX * halfWidth, y: bottomY + signY * boxShape.height, z: boxShape.offsetZ + signZ * halfDepth }));
+                    }
+                    const faceFacing = {
+                        left: isFacingViewer(-1, 0, 0), right: isFacingViewer(1, 0, 0),
+                        bottom: isFacingViewer(0, -1, 0), top: isFacingViewer(0, 1, 0),
+                        back: isFacingViewer(0, 0, -1), front: isFacingViewer(0, 0, 1),
+                    };
+                    // Each edge joins two corners and borders two faces.
+                    const edgeList = [
+                        [0, 1, faceFacing.bottom, faceFacing.back], [2, 3, faceFacing.top, faceFacing.back], [4, 5, faceFacing.bottom, faceFacing.front], [6, 7, faceFacing.top, faceFacing.front],
+                        [0, 2, faceFacing.left, faceFacing.back], [1, 3, faceFacing.right, faceFacing.back], [4, 6, faceFacing.left, faceFacing.front], [5, 7, faceFacing.right, faceFacing.front],
+                        [0, 4, faceFacing.left, faceFacing.bottom], [1, 5, faceFacing.right, faceFacing.bottom], [2, 6, faceFacing.left, faceFacing.top], [3, 7, faceFacing.right, faceFacing.top],
+                    ];
+                    for (const [fromIndex, toIndex, isFirstFaceShown, isSecondFaceShown] of edgeList) {
+                        const segmentPath = formatSegment(cornerPoints[fromIndex], cornerPoints[toIndex]);
+                        if (isFirstFaceShown || isSecondFaceShown)
+                            visibleParts.push(segmentPath);
+                        else if (hiddenParts)
+                            hiddenParts.push(segmentPath);
+                    }
+                    return cornerPoints;
+                }
+                function drawCylinder(cylinderShape, bottomY, visibleParts, hiddenParts) {
+                    const topRingY = bottomY + cylinderShape.height;
+                    const topRing = [];
+                    const bottomRing = [];
+                    for (let segmentIndex = 0; segmentIndex <= RING_SEGMENT_COUNT; segmentIndex += 1) {
+                        const angle = (segmentIndex / RING_SEGMENT_COUNT) * Math.PI * 2;
+                        topRing.push(ringPoint(cylinderShape.topRadius, angle, topRingY));
+                        bottomRing.push(ringPoint(cylinderShape.bottomRadius, angle, bottomY));
+                    }
+                    for (let segmentIndex = 0; segmentIndex < RING_SEGMENT_COUNT; segmentIndex += 1) {
+                        visibleParts.push(formatSegment(topRing[segmentIndex], topRing[segmentIndex + 1]));
+                        const middleAngle = ((segmentIndex + 0.5) / RING_SEGMENT_COUNT) * Math.PI * 2;
+                        const bottomSegment = formatSegment(bottomRing[segmentIndex], bottomRing[segmentIndex + 1]);
+                        if (isFacingViewer(Math.cos(middleAngle), 0, Math.sin(middleAngle)))
+                            visibleParts.push(bottomSegment);
+                        else
+                            hiddenParts.push(bottomSegment);
+                    }
+                    // Silhouette lines sit where the side surface turns edge-on to the viewer.
+                    for (const silhouetteAngle of [yawRadians, yawRadians + Math.PI]) {
+                        visibleParts.push(formatSegment(ringPoint(cylinderShape.bottomRadius, silhouetteAngle, bottomY), ringPoint(cylinderShape.topRadius, silhouetteAngle, topRingY)));
+                    }
+                    return topRing.concat(bottomRing);
+                }
+                const calloutAnchors = [];
+                PART_GEOMETRIES.forEach((partGeometry, partIndex) => {
+                    const partElements = partElementsList[partIndex];
+                    const bottomY = partGeometry.bottomY + liftValues[partIndex];
+                    const visibleParts = [];
+                    const hiddenParts = [];
+                    const detailFillParts = [];
+                    const detailLineParts = [];
+                    const bodyPoints = partGeometry.body.kind === 'box' ? drawBox(partGeometry.body, bottomY, visibleParts, hiddenParts) : drawCylinder(partGeometry.body, bottomY, visibleParts, hiddenParts);
+                    const hullPoints = computeConvexHull(bodyPoints);
+                    const detailY = bottomY + partGeometry.body.height;
+                    for (const topDetail of partGeometry.details) {
+                        if (topDetail.kind === 'box') {
+                            const detailCorners = drawBox(topDetail, detailY, detailLineParts, null);
+                            detailFillParts.push(formatPolygon(computeConvexHull(detailCorners)));
+                        }
+                        else if (topDetail.kind === 'ring') {
+                            const ringPoints = [];
+                            for (let segmentIndex = 0; segmentIndex < RING_SEGMENT_COUNT; segmentIndex += 1)
+                                ringPoints.push(ringPoint(topDetail.radius, (segmentIndex / RING_SEGMENT_COUNT) * Math.PI * 2, detailY));
+                            detailLineParts.push(formatPolygon(ringPoints));
+                        }
+                        else if (topDetail.kind === 'ticks' || topDetail.kind === 'ribs') {
+                            for (let tickIndex = 0; tickIndex < topDetail.count; tickIndex += 1) {
+                                const tickAngle = (tickIndex / topDetail.count) * Math.PI * 2;
+                                detailLineParts.push(formatSegment(ringPoint(topDetail.innerRadius, tickAngle, detailY), ringPoint(topDetail.outerRadius, tickAngle, detailY)));
+                            }
+                        }
+                        else {
+                            const halfWidth = topDetail.width / 2;
+                            const halfDepth = topDetail.depth / 2;
+                            detailLineParts.push(formatPolygon([
+                                projectPoint({ x: topDetail.offsetX - halfWidth, y: detailY, z: topDetail.offsetZ - halfDepth }),
+                                projectPoint({ x: topDetail.offsetX + halfWidth, y: detailY, z: topDetail.offsetZ - halfDepth }),
+                                projectPoint({ x: topDetail.offsetX + halfWidth, y: detailY, z: topDetail.offsetZ + halfDepth }),
+                                projectPoint({ x: topDetail.offsetX - halfWidth, y: detailY, z: topDetail.offsetZ + halfDepth }),
+                            ]));
+                        }
+                    }
+                    const isActivePart = activePartIndex === partIndex;
+                    const edgeColor = isActivePart ? palette.accent : palette.edge;
+                    partElements.fillElement.setAttribute('d', formatPolygon(hullPoints));
+                    partElements.fillElement.setAttribute('fill', isActivePart ? palette.accentSurface : palette.surface);
+                    partElements.hiddenElement.setAttribute('d', hiddenParts.join(''));
+                    partElements.hiddenElement.setAttribute('stroke', isActivePart ? palette.accent : palette.hiddenEdge);
+                    partElements.hiddenElement.setAttribute('stroke-opacity', isActivePart ? '0.6' : '1');
+                    partElements.visibleElement.setAttribute('d', visibleParts.join(''));
+                    partElements.visibleElement.setAttribute('stroke', edgeColor);
+                    partElements.detailFillElement.setAttribute('d', detailFillParts.join(''));
+                    partElements.detailFillElement.setAttribute('fill', isActivePart ? palette.accentSurface : palette.detailSurface);
+                    partElements.detailLineElement.setAttribute('d', detailLineParts.join(''));
+                    partElements.detailLineElement.setAttribute('stroke', edgeColor);
+                    const isLeftSide = partIndex % 2 === 0;
+                    const hullXValues = hullPoints.map((hullPoint) => hullPoint.x);
+                    const anchorMiddle = projectPoint({ x: 0, y: bottomY + partGeometry.body.height / 2, z: 0 });
+                    calloutAnchors.push({ anchorPoint: { x: isLeftSide ? Math.min(...hullXValues) : Math.max(...hullXValues), y: anchorMiddle.y }, isLeftSide });
+                });
+                // Spread the labels on each side so they keep a minimum gap, then clamp them inside the drawing.
+                for (const isLeftColumn of [true, false]) {
+                    const columnEntries = calloutAnchors.map((calloutAnchor, partIndex) => ({ ...calloutAnchor, partIndex, labelY: calloutAnchor.anchorPoint.y })).filter(({ isLeftSide }) => isLeftSide === isLeftColumn).sort((first, second) => first.labelY - second.labelY);
+                    for (let entryIndex = 1; entryIndex < columnEntries.length; entryIndex += 1)
+                        columnEntries[entryIndex].labelY = Math.max(columnEntries[entryIndex].labelY, columnEntries[entryIndex - 1].labelY + CALLOUT_MIN_GAP);
+                    const overflowAmount = columnEntries.length ? columnEntries[columnEntries.length - 1].labelY - (VIEW_HEIGHT - 24) : 0;
+                    if (overflowAmount > 0)
+                        columnEntries.forEach((columnEntry) => { columnEntry.labelY -= overflowAmount; });
+                    for (const { anchorPoint, partIndex, labelY } of columnEntries) {
+                        const calloutElements = calloutElementsList[partIndex];
+                        if (!calloutElements)
+                            continue;
+                        const isActivePart = activePartIndex === partIndex;
+                        const labelX = isLeftColumn ? LEFT_LABEL_X : RIGHT_LABEL_X;
+                        const elbowX = isLeftColumn ? labelX + 14 : labelX - 14;
+                        const anchorX = anchorPoint.x + (isLeftColumn ? -4 : 4);
+                        calloutElements.leaderElement.setAttribute('points', anchorX.toFixed(1) + ',' + anchorPoint.y.toFixed(1) + ' ' + elbowX.toFixed(1) + ',' + labelY.toFixed(1) + ' ' + labelX.toFixed(1) + ',' + labelY.toFixed(1));
+                        calloutElements.leaderElement.setAttribute('stroke', isActivePart ? palette.accent : palette.leader);
+                        calloutElements.dotElement.setAttribute('cx', anchorX.toFixed(1));
+                        calloutElements.dotElement.setAttribute('cy', anchorPoint.y.toFixed(1));
+                        calloutElements.dotElement.setAttribute('fill', isActivePart ? palette.accent : palette.leader);
+                        const textX = isLeftColumn ? labelX - 6 : labelX + 6;
+                        for (const textElement of [calloutElements.nameElement, calloutElements.specElement]) {
+                            textElement.setAttribute('x', textX.toFixed(1));
+                            textElement.setAttribute('text-anchor', isLeftColumn ? 'end' : 'start');
+                        }
+                        calloutElements.nameElement.setAttribute('y', (labelY - 2).toFixed(1));
+                        calloutElements.specElement.setAttribute('y', (labelY + 12).toFixed(1));
+                        calloutElements.nameElement.setAttribute('fill', isActivePart ? palette.accentLabel : palette.labelName);
+                        calloutElements.specElement.setAttribute('fill', palette.labelSpec);
+                    }
+                }
+                const roundedYaw = Math.round(((yawDegrees % 360) + 360) % 360);
+                stageElement.setAttribute('aria-valuenow', String(roundedYaw));
+                stageElement.setAttribute('aria-valuetext', roundedYaw + ' degrees, ' + (isExplodedNow() ? 'exploded' : 'assembled'));
+                if (angleDisplay)
+                    angleDisplay.textContent = roundedYaw + '°';
+                if (stateDisplay)
+                    stateDisplay.textContent = isExplodedNow() ? 'Exploded' : 'Assembled';
+                partButtons.forEach((partButton) => partButton.setAttribute('data-active', String(activePartIndex === Number(partButton.dataset.partButton))));
+            }
+            function updateViewBox() {
+                svgElement.setAttribute('viewBox', wideLayoutQuery.matches ? '0 0 ' + VIEW_WIDTH + ' ' + VIEW_HEIGHT : '130 -34 300 ' + (VIEW_HEIGHT + 34));
+            }
+            function stepSprings(elapsedSeconds) {
+                const isExploded = isExplodedNow();
+                let isSettled = true;
+                liftValues.forEach((liftValue, partIndex) => {
+                    const targetLift = isExploded ? partIndex * options.explodeGap : 0;
+                    if (reducedMotionQuery.matches) {
+                        liftValues[partIndex] = targetLift;
+                        liftVelocities[partIndex] = 0;
+                        return;
+                    }
+                    const stiffness = 150 + partIndex * 16;
+                    const damping = 2 * 0.58 * Math.sqrt(stiffness);
+                    const stepCount = Math.ceil(elapsedSeconds / (1 / 120));
+                    const stepSeconds = elapsedSeconds / Math.max(1, stepCount);
+                    for (let stepIndex = 0; stepIndex < stepCount; stepIndex += 1) {
+                        const springForce = -stiffness * (liftValues[partIndex] - targetLift) - damping * liftVelocities[partIndex];
+                        liftVelocities[partIndex] += springForce * stepSeconds;
+                        liftValues[partIndex] += liftVelocities[partIndex] * stepSeconds;
+                    }
+                    if (Math.abs(liftVelocities[partIndex]) > 0.05 || Math.abs(liftValues[partIndex] - targetLift) > 0.05)
+                        isSettled = false;
+                    else
+                        liftValues[partIndex] = targetLift;
+                });
+                return isSettled;
+            }
+            function runFrame(frameTime) {
+                frameId = 0;
+                const elapsedSeconds = Math.min((frameTime - (lastFrameTime || frameTime)) / 1000, 0.05);
+                lastFrameTime = frameTime;
+                if (isAutoTurning)
+                    yawDegrees += AUTO_TURN_DEGREES_PER_SECOND * elapsedSeconds;
+                const isSettled = stepSprings(elapsedSeconds);
+                drawModel();
+                if ((isAutoTurning || !isSettled) && isOnScreen && !document.hidden)
+                    frameId = requestAnimationFrame(runFrame);
+                else
+                    lastFrameTime = 0;
+            }
+            function requestRender() {
+                if (reducedMotionQuery.matches) {
+                    isAutoTurning = false;
+                    stepSprings(0);
+                    drawModel();
+                    return;
+                }
+                if (!frameId && isOnScreen && !document.hidden)
+                    frameId = requestAnimationFrame(runFrame);
+            }
+            function stopAutoTurn() {
+                isAutoTurning = false;
+            }
+            const handlePointerDown = (pointerEvent) => {
+                stopAutoTurn();
+                dragStart = { pointerId: pointerEvent.pointerId, clientX: pointerEvent.clientX, yawDegrees };
+                stageElement.setPointerCapture(pointerEvent.pointerId);
+                stageElement.focus({ preventScroll: true });
+            };
+            const handlePointerMove = (pointerEvent) => {
+                if (dragStart && dragStart.pointerId === pointerEvent.pointerId) {
+                    const scaleRatio = VIEW_WIDTH / Math.max(1, svgElement.getBoundingClientRect().width);
+                    yawDegrees = dragStart.yawDegrees - (pointerEvent.clientX - dragStart.clientX) * DRAG_DEGREES_PER_PIXEL * Math.min(1.6, scaleRatio);
+                    requestRender();
+                    return;
+                }
+                const hoveredGroup = pointerEvent.target?.closest?.('[data-part-index]');
+                const nextHoveredIndex = hoveredGroup ? Number(hoveredGroup.getAttribute('data-part-index')) : null;
+                if (nextHoveredIndex !== hoveredPartIndex) {
+                    hoveredPartIndex = nextHoveredIndex;
+                    requestRender();
+                }
+            };
+            const handlePointerUp = (pointerEvent) => {
+                if (dragStart && dragStart.pointerId === pointerEvent.pointerId)
+                    dragStart = null;
+            };
+            const handlePointerEnter = (pointerEvent) => {
+                if (pointerEvent.pointerType === 'touch')
+                    return;
+                isStageHovered = true;
+                requestRender();
+            };
+            const handlePointerLeave = () => {
+                isStageHovered = false;
+                hoveredPartIndex = null;
+                requestRender();
+            };
+            const handleStageFocus = () => {
+                isStageFocused = true;
+                requestRender();
+            };
+            const handleStageBlur = () => {
+                isStageFocused = false;
+                requestRender();
+            };
+            const handleStageKeyDown = (keyEvent) => {
+                let isHandled = true;
+                if (keyEvent.key === 'ArrowLeft' || keyEvent.key === 'ArrowDown')
+                    yawDegrees -= KEY_TURN_DEGREES;
+                else if (keyEvent.key === 'ArrowRight' || keyEvent.key === 'ArrowUp')
+                    yawDegrees += KEY_TURN_DEGREES;
+                else if (keyEvent.key === 'Home')
+                    yawDegrees = DEFAULT_YAW_DEGREES;
+                else if (keyEvent.key === 'Enter' || keyEvent.key === ' ')
+                    toggleExplode();
+                else
+                    isHandled = false;
+                if (!isHandled)
+                    return;
+                keyEvent.preventDefault();
+                stopAutoTurn();
+                requestRender();
+            };
+            function toggleExplode() {
+                isPinnedOpen = !isPinnedOpen;
+                explodeButton.setAttribute('aria-pressed', String(isPinnedOpen));
+                stopAutoTurn();
+                requestRender();
+            }
+            const handleExplodeClick = () => toggleExplode();
+            const partButtonHandlers = partButtons.map((partButton) => {
+                const partIndex = Number(partButton.dataset.partButton);
+                const handleEnter = () => { hoveredPartIndex = partIndex; requestRender(); };
+                const handleLeave = () => { hoveredPartIndex = null; requestRender(); };
+                const handleFocus = () => { focusedButtonIndex = partIndex; requestRender(); };
+                const handleBlur = () => { focusedButtonIndex = null; requestRender(); };
+                const handleClick = () => {
+                    selectedPartIndex = selectedPartIndex === partIndex ? null : partIndex;
+                    partButtons.forEach((otherButton) => otherButton.setAttribute('aria-pressed', String(selectedPartIndex === Number(otherButton.dataset.partButton))));
+                    stopAutoTurn();
+                    requestRender();
+                };
+                partButton.addEventListener('pointerenter', handleEnter);
+                partButton.addEventListener('pointerleave', handleLeave);
+                partButton.addEventListener('focus', handleFocus);
+                partButton.addEventListener('blur', handleBlur);
+                partButton.addEventListener('click', handleClick);
+                return { handleEnter, handleLeave, handleFocus, handleBlur, handleClick };
+            });
+            const handleVisibilityChange = () => {
+                if (document.hidden && frameId) {
+                    cancelAnimationFrame(frameId);
+                    frameId = 0;
+                    lastFrameTime = 0;
+                }
+                else if (!document.hidden)
+                    requestRender();
+            };
+            const handleLayoutChange = () => updateViewBox();
+            const handleMotionChange = () => {
+                if (reducedMotionQuery.matches)
+                    isAutoTurning = false;
+                requestRender();
+            };
+            stageElement.addEventListener('pointerdown', handlePointerDown);
+            stageElement.addEventListener('pointermove', handlePointerMove);
+            stageElement.addEventListener('pointerup', handlePointerUp);
+            stageElement.addEventListener('pointercancel', handlePointerUp);
+            stageElement.addEventListener('pointerenter', handlePointerEnter);
+            stageElement.addEventListener('pointerleave', handlePointerLeave);
+            stageElement.addEventListener('focus', handleStageFocus);
+            stageElement.addEventListener('blur', handleStageBlur);
+            stageElement.addEventListener('keydown', handleStageKeyDown);
+            explodeButton.addEventListener('click', handleExplodeClick);
+            document.addEventListener('visibilitychange', handleVisibilityChange);
+            wideLayoutQuery.addEventListener('change', handleLayoutChange);
+            reducedMotionQuery.addEventListener('change', handleMotionChange);
+            const visibilityObserver = 'IntersectionObserver' in window
+                ? new IntersectionObserver((entryList) => {
+                    isOnScreen = entryList[entryList.length - 1].isIntersecting;
+                    if (!isOnScreen && frameId) {
+                        cancelAnimationFrame(frameId);
+                        frameId = 0;
+                        lastFrameTime = 0;
+                    }
+                    else if (isOnScreen)
+                        requestRender();
+                })
+                : null;
+            visibilityObserver?.observe(root);
+            updateViewBox();
+            drawModel();
+            requestRender();
+            return () => {
+                if (frameId)
+                    cancelAnimationFrame(frameId);
+                visibilityObserver?.disconnect();
+                stageElement.removeEventListener('pointerdown', handlePointerDown);
+                stageElement.removeEventListener('pointermove', handlePointerMove);
+                stageElement.removeEventListener('pointerup', handlePointerUp);
+                stageElement.removeEventListener('pointercancel', handlePointerUp);
+                stageElement.removeEventListener('pointerenter', handlePointerEnter);
+                stageElement.removeEventListener('pointerleave', handlePointerLeave);
+                stageElement.removeEventListener('focus', handleStageFocus);
+                stageElement.removeEventListener('blur', handleStageBlur);
+                stageElement.removeEventListener('keydown', handleStageKeyDown);
+                explodeButton.removeEventListener('click', handleExplodeClick);
+                document.removeEventListener('visibilitychange', handleVisibilityChange);
+                wideLayoutQuery.removeEventListener('change', handleLayoutChange);
+                reducedMotionQuery.removeEventListener('change', handleMotionChange);
+                partButtons.forEach((partButton, partIndex) => {
+                    const { handleEnter, handleLeave, handleFocus, handleBlur, handleClick } = partButtonHandlers[partIndex];
+                    partButton.removeEventListener('pointerenter', handleEnter);
+                    partButton.removeEventListener('pointerleave', handleLeave);
+                    partButton.removeEventListener('focus', handleFocus);
+                    partButton.removeEventListener('blur', handleBlur);
+                    partButton.removeEventListener('click', handleClick);
+                });
+                modelLayer.replaceChildren();
+                calloutLayer.replaceChildren();
+            };
+        }
+
+        document.querySelectorAll('[data-tessera-root]').forEach((rootElement) => mount(rootElement, { isAutoTurning: true, explodeGap: 30 }))
+      })()
+    </script>
+  </body>
+</html>

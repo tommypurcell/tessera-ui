@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "name": "application-steady-shell-sidebar",
+  "title": "Steady Shell Sidebar",
+  "description": "An app shell whose sidebar toggle never moves: it sits at the far left of the top bar in both states while the sidebar width animates to 0 and the document tab strip slides in after it. Tabs add, close (a neighbour becomes active) and activate with arrow keys, overflow scrolls with fade edges, Ctrl or Cmd+B toggles, and below 640 px the sidebar becomes an overlay drawer with the toggle in the same spot.",
+  "category": "application/navigation",
+  "section": "layout",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "app-shell",
+    "sidebar",
+    "collapse",
+    "tabs",
+    "layout",
+    "drawer",
+    "keyboard"
+  ],
+  "useWhen": [
+    "A desktop-style web app (docs, editor, admin) has both a nav sidebar and document tabs, and collapsing the sidebar must not make the toggle or the tabs jump.",
+    "People toggle the sidebar often with the keyboard (Ctrl or Cmd+B) and need the button to stay where their pointer already is.",
+    "The same shell must work on phones, where the sidebar should cover the content as a drawer instead of squeezing it."
+  ],
+  "avoidWhen": [
+    "You only need a static sidebar page layout with no tabs; `application-sidebar-layout-shell` or `application-dashboard-sidebar` is simpler.",
+    "You need a tab strip on its own inside a page; use `application-tab-overflow-scroller` or `application-tabs`.",
+    "The app has a single screen with few destinations; a top bar or `application-tab-bar-mobile` is enough."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "From 640 px the sidebar is a 200 px column that collapses to 0 width; the app name fades and the tabs move left. Below 640 px the sidebar is a 216 px overlay drawer over a scrim, the app name is hidden, and the toggle stays at the same spot. The tab strip scrolls sideways with fade edges, never the page.",
+  "accessibility": [
+    "The toggle has aria-expanded and aria-controls pointing at the sidebar, a constant label, and aria-keyshortcuts for Ctrl or Cmd+B; the collapsed sidebar is inert so focus skips it.",
+    "Tabs are a role=tablist with roving tabindex: Left and Right arrows, Home and End move and activate, Delete closes; the panel is a labelled tabpanel. Escape closes the drawer.",
+    "Under Reduce Motion the sidebar and drawer snap open or shut with no transition; a small readout reports how far the toggle moved (0 px)."
+  ],
+  "compatibleWith": [
+    "application-command-menu-result-row",
+    "application-breadcrumbs",
+    "application-tab-overflow-scroller"
+  ],
+  "integration": {
+    "note": "The toggle lives outside the animated column, so nothing in its row ever pushes it. Only the sidebar head and nav widths transition (and the drawer's translate). Tabs are cloned from the first tab in the markup; edit the nav links and EDITED_TEXTS to fit. The TSX takes isDefaultExpanded and newTabTitle."
+  },
+  "variants": [
+    {
+      "id": "steady-shell-sidebar-1",
+      "title": "Shell with sidebar, document tabs and a fixed toggle",
+      "description": "Grey chrome with a fixed toggle, app mark, five nav links plus pinned items, three document tabs and a + button above a white panel with skeleton content and a drift readout.",
+      "source": {
+        "html": "../../../../public/examples/application/steady-shell-sidebar/1.html",
+        "tsx": "tsx/SteadyShellSidebarVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "expanded",
+        "collapsed",
+        "drawer-open",
+        "drawer-closed",
+        "tabs-overflowing",
+        "no-tabs"
+      ],
+      "accessibility": [
+        "The active tab is the only tab stop in the strip; close buttons are reachable by Delete on the focused tab and by pointer."
+      ]
+    },
+    {
+      "id": "steady-shell-sidebar-1-dark",
+      "title": "Shell with sidebar, document tabs and a fixed toggle (Dark)",
+      "description": "Steady Shell Sidebar on gray-950 chrome with a gray-900 panel, gray-800 hairlines and a lighter indigo accent.",
+      "source": {
+        "html": "../../../../public/examples/application/steady-shell-sidebar/1-dark.html",
+        "tsx": "tsx/SteadyShellSidebarVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "expanded",
+        "collapsed",
+        "drawer-open",
+        "drawer-closed",
+        "tabs-overflowing",
+        "no-tabs"
+      ],
+      "accessibility": [
+        "Active tab and nav item use a gray-900 surface with a gray-800 ring so they stand out from the gray-950 chrome without inverting."
+      ]
+    }
+  ]
+}

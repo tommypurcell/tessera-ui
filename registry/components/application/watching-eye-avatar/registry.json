@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "name": "application-watching-eye-avatar",
+  "title": "Watching Eye Avatar",
+  "description": "Stylised SVG eye avatars with procedural irises (hundreds of seeded radial fibres, a collarette and a dark limbal ring) that follow the pointer anywhere on the page or the keyboard focus, widen their pupils on hover, contract under a bright light toggle and blink when idle. Gaze snaps and blinking stops under Reduce Motion.",
+  "category": "application/motion",
+  "section": "motion-and-effects",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "avatar",
+    "eye",
+    "mascot",
+    "procedural",
+    "svg",
+    "cursor",
+    "follow",
+    "playful"
+  ],
+  "useWhen": [
+    "A brand mascot or assistant avatar should feel alive and attentive, looking at what the visitor points at or tabs to.",
+    "A team, about or waitlist page wants a playful row of avatars that react together instead of static photos.",
+    "An empty state or login screen needs a small character that follows the cursor (for example, looking at the field being filled in)."
+  ],
+  "avoidWhen": [
+    "You need real profile photos or initials for people; use `application-avatar` or `application-live-presence-avatars`.",
+    "The audience may find a watching eye unsettling (health, privacy or security pages); a calmer illustration is safer.",
+    "You want a creature that walks around the layout rather than a fixed avatar; use `application-edge-crawler`."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The hero eye is 160 px (192 px from 640 px) and the three small avatars are 48 px (56 px), wrapping centred; every eye measures its own position on each frame, so tracking stays correct at any width and scroll position.",
+  "accessibility": [
+    "The eyes are decorative SVGs marked aria-hidden; the Bright light toggle uses aria-pressed and each small avatar is a real button labelled \"Make <name> blink\".",
+    "Tabbing through the demo moves every gaze to the focused control, so keyboard users get the same effect as pointer users.",
+    "Under Reduce Motion the gaze snaps to the pointer without easing and the lids stay open; the loop sleeps between blinks and pauses off screen and in hidden tabs."
+  ],
+  "compatibleWith": [
+    "application-avatar",
+    "application-live-presence-avatars",
+    "application-edge-crawler"
+  ],
+  "integration": {
+    "note": "Each svg with data-eye is filled by JS: data-hue sets the iris hue and data-seed the fibre pattern (the hero hue comes from the heroHue option). The TSX takes `heroHue` and `fiberCount`."
+  },
+  "variants": [
+    {
+      "id": "watching-eye-avatar-1",
+      "title": "Hero eye with a row of avatars",
+      "description": "A large blue-green eye avatar named Iris with a pupil readout, three small avatars with amber, green and violet irises, and a Bright light toggle.",
+      "source": {
+        "html": "../../../../public/examples/application/watching-eye-avatar/1.html",
+        "tsx": "tsx/WatchingEyeAvatarVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "tracking-pointer",
+        "tracking-focus",
+        "dilated",
+        "bright-light",
+        "blinking",
+        "idle",
+        "reduced-motion"
+      ],
+      "accessibility": [
+        "On first render every eye looks straight ahead with open lids until the pointer moves or focus lands."
+      ]
+    },
+    {
+      "id": "watching-eye-avatar-1-dark",
+      "title": "Hero eye with a row of avatars (Dark)",
+      "description": "The same avatars on a gray-950 stage: deeper tinted skins, slightly dimmed sclera, gray-900 frames and an amber Bright light toggle.",
+      "source": {
+        "html": "../../../../public/examples/application/watching-eye-avatar/1-dark.html",
+        "tsx": "tsx/WatchingEyeAvatarVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "tracking-pointer",
+        "tracking-focus",
+        "dilated",
+        "bright-light",
+        "blinking",
+        "idle",
+        "reduced-motion"
+      ],
+      "accessibility": [
+        "Frames, labels and the toggle are re-tuned for contrast on the dark stage; the sclera is dimmed so it does not glare."
+      ]
+    }
+  ]
+}
