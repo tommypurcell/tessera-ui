@@ -17,7 +17,6 @@ import {
   THEME_MODES,
   buildPreviewStyle,
   findChangedLineIndexes,
-  findThemeMode,
   pickBrandForeground,
   readSettingsFromQuery,
   renderCliCommands,
@@ -186,21 +185,17 @@ export default function ThemePlayground() {
     }
   }
 
-  const themeMode = findThemeMode(settings.mode)
   const changedLineCount = highlightedLineIndexes.length
 
   return (
-    <main id="main-content" className="mx-auto w-full max-w-[1600px] px-4 py-10 sm:px-6">
-      <div className="max-w-3xl">
-        <p className="text-sm font-medium text-gray-600">Component tool</p>
-        <h1 className="mt-2 text-4xl font-medium tracking-tight text-gray-950">Theme Playground</h1>
-        <p className="mt-4 text-lg leading-8 text-gray-600">
-          Shape a theme with the controls and watch a full app screen follow along. The code updates as you go: copy the CSS variables Tessera components read, or the CLI commands that write them into your project.
-        </p>
+    <main id="main-content" className="mx-auto flex w-full max-w-[1800px] flex-col px-4 py-4 sm:px-6 lg:h-[calc(100dvh-65px)]">
+      <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+        <h1 className="text-xl font-medium tracking-tight text-gray-950">Theme Playground</h1>
+        <p className="text-sm text-gray-600">Move a control. The app and the CSS change live.</p>
       </div>
 
-      <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-[288px_minmax(0,1fr)] min-[85rem]:grid-cols-[288px_minmax(0,1fr)_minmax(0,400px)]">
-        <aside aria-label="Theme controls" className="rounded-xl border border-gray-200 bg-white lg:sticky lg:top-20 lg:self-start">
+      <div className="mt-4 grid min-h-0 flex-1 grid-cols-1 gap-4 lg:grid-cols-[260px_minmax(0,1fr)_minmax(0,360px)]">
+        <aside aria-label="Theme controls" className="rounded-xl border border-gray-200 bg-white lg:min-h-0 lg:overflow-y-auto">
           <div className="flex items-center justify-between gap-2 border-b border-gray-200 px-4 py-3">
             <h2 className="text-sm font-semibold text-gray-950">Controls</h2>
             <div className="flex items-center gap-1">
@@ -297,10 +292,10 @@ export default function ThemePlayground() {
           </div>
         </aside>
 
-        <section aria-label="Live preview" className="min-w-0">
+        <section aria-label="Live preview" className="min-w-0 lg:min-h-0 lg:overflow-y-auto">
           <div
             data-testid="theme-preview"
-            className={`playground-preview theme-fixed overflow-hidden rounded-xl border border-gray-200 ${settings.layout === 'fit' ? 'playground-canvas-dots p-3 sm:p-6' : ''}`}
+            className={`playground-preview theme-fixed overflow-hidden rounded-xl border border-gray-200 lg:min-h-full ${settings.layout === 'fit' ? 'playground-canvas-dots p-3 sm:p-6' : ''}`}
             style={previewStyle}
           >
             <div
@@ -313,14 +308,11 @@ export default function ThemePlayground() {
               <PlaygroundPreview />
             </div>
           </div>
-          <p className="mt-3 text-sm text-gray-500">
-            Harbor is a made-up app. Every color, corner, font, shadow and spacing step in it reads the variables you are editing ({themeMode.label} mode).
-          </p>
         </section>
 
         <section
           aria-label="Your CSS"
-          className="min-w-0 overflow-hidden rounded-xl border border-gray-200 bg-white lg:col-start-2 min-[85rem]:sticky min-[85rem]:top-20 min-[85rem]:col-start-3 min-[85rem]:row-start-1 min-[85rem]:self-start"
+          className="flex min-w-0 flex-col overflow-hidden rounded-xl border border-gray-200 bg-white lg:min-h-0"
         >
           <div className="flex items-center justify-between gap-3 px-4 pt-3">
             <h2 className="text-sm font-semibold text-gray-950">Your CSS</h2>
@@ -349,6 +341,7 @@ export default function ThemePlayground() {
               </button>
             ))}
           </div>
+          <div className="lg:min-h-0 lg:flex-1 lg:overflow-y-auto">
           <CodeBlock
             code={activeCode}
             language={activeTab.language}
@@ -359,8 +352,9 @@ export default function ThemePlayground() {
             onCopy={() => trackCopy(activeTab.copyKind, TRACKED_COMPONENT)}
             isCollapsible={false}
             isLineWrapped
-            maxHeightClassName="min-[85rem]:max-h-[calc(100vh-15rem)]"
+            maxHeightClassName="max-h-96 overflow-y-auto lg:max-h-none"
           />
+          </div>
           <p className="border-t border-gray-200 px-4 py-3 text-xs leading-5 text-gray-500">
             {activeTabId === 'cli'
               ? 'Run in your project. theme apply rewrites installed components to read these variables, keeping their old values as fallbacks.'
