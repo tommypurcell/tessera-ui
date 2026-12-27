@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "name": "application-lens-ride-picker",
+  "title": "Lens Ride Picker",
+  "description": "A ride choice sheet in frosted glass over a live map, where the selection is a liquid lens: a glass capsule that magnifies the row beneath it, springs and stretches as it moves between rows and can be dragged, on top of a native radio group so arrow keys and screen readers just work.",
+  "category": "application/forms",
+  "section": "form-inputs",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "radio",
+    "lens",
+    "glass",
+    "selection",
+    "ride",
+    "booking",
+    "bottom-sheet",
+    "magnify",
+    "map",
+    "liquid-glass"
+  ],
+  "useWhen": [
+    "A mobile-style booking or checkout step asks the user to pick one of three to five options with a name, detail and price.",
+    "You want the selected state to feel physical (a lens that slides and magnifies) while keeping a plain radio group underneath.",
+    "A frosted sheet sits over live content such as a map, and the selection should match that glass look."
+  ],
+  "avoidWhen": [
+    "Options are short labels with no detail; use `application-segmented-control` or `application-radio-groups`.",
+    "More than one option can be chosen; the lens reads as a single choice.",
+    "The list scrolls or holds more than about six rows; the lens and copy are sized for a short fixed list."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "Built phone-first: the map is 176 px tall and the sheet overlaps it by 24 px; rows are 56 px and fill the card width, and the lens is re-measured on resize so it stays aligned at any width from 300 px up.",
+  "accessibility": [
+    "Rides are native radio inputs in a fieldset with a hidden legend; Up and Down arrows move the choice and the lens follows.",
+    "The lens, its magnified copy and the map are aria-hidden and inert; the confirm button text names the chosen ride and price.",
+    "Keyboard focus outlines the lens in blue; under Reduce Motion the lens jumps without spring, stretch or map drift."
+  ],
+  "compatibleWith": [
+    "application-notch-check-card",
+    "application-liquid-glass-nav"
+  ],
+  "variants": [
+    {
+      "id": "lens-ride-picker-1",
+      "title": "Ride sheet with a liquid lens",
+      "description": "A white frosted sheet over a pale street map with a blue route; the lens is clear glass with blue and pink edge fringes.",
+      "source": {
+        "html": "../../../../public/examples/application/lens-ride-picker/1.html",
+        "tsx": "tsx/LensRidePickerVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "selected",
+        "lens-moving",
+        "lens-dragging",
+        "keyboard-focus",
+        "reduced-motion"
+      ],
+      "accessibility": [
+        "Row text is gray-900 and gray-500 on the white sheet; the confirm button is white on gray-950."
+      ]
+    },
+    {
+      "id": "lens-ride-picker-1-dark",
+      "title": "Ride sheet with a liquid lens (Dark)",
+      "description": "A charcoal frosted sheet over a night map with a light blue route; the lens glows faintly with a white rim.",
+      "source": {
+        "html": "../../../../public/examples/application/lens-ride-picker/1-dark.html",
+        "tsx": "tsx/LensRidePickerVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "selected",
+        "lens-moving",
+        "lens-dragging",
+        "keyboard-focus",
+        "reduced-motion"
+      ],
+      "accessibility": [
+        "Row text is white and gray-400 on the dark sheet; the confirm button is gray-950 on white."
+      ]
+    }
+  ]
+}
