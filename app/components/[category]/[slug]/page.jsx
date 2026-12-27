@@ -195,7 +195,7 @@ export default async function ComponentPage({ params }) {
       />
       <div className="flex w-full items-start">
         <ComponentsSidebar groups={sidebarGroups} />
-        <main id="main-content" className="flex min-w-0 flex-1 justify-center gap-12 px-4 py-10 xl:px-10">
+        <main id="main-content" className="flex min-w-0 flex-1 justify-center gap-12 px-4 py-6 xl:px-10">
           <div className="w-full max-w-6xl min-w-0">
             <div className="flex items-center justify-between gap-4">
               <nav aria-label="Breadcrumb" className="hidden min-w-0 items-center gap-2 text-sm text-gray-500 sm:flex">
@@ -222,20 +222,17 @@ export default async function ComponentPage({ params }) {
               />
             </div>
 
-            <div className="mt-6 flex flex-wrap items-start justify-between gap-4 sm:mt-8">
-              <h1 className="text-4xl font-medium tracking-tight text-gray-950 md:text-5xl">{component.title}</h1>
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+              <h1 className="flex flex-wrap items-center gap-3 text-3xl font-medium tracking-tight text-gray-950">
+                {component.title}
+                {isPro && (
+                  <span className="rounded-full border border-gray-300 px-2 py-0.5 text-xs font-medium tracking-normal text-gray-700">Pro</span>
+                )}
+              </h1>
               <CopyPageButton className="max-sm:hidden" markdownHref={`/components/${category}/${slug}/markdown.md`} />
             </div>
-            {isPro && (
-              <p className="mt-3 inline-flex items-center gap-2 text-sm text-gray-500">
-                <span className="rounded-full border border-gray-300 px-2 py-0.5 text-xs font-medium text-gray-700">Pro</span>
-                {checkoutReady ? 'Pro component' : 'Pro component · included free while Pro is in preview'}
-              </p>
-            )}
-            <p className="mt-4 max-w-2xl text-lg leading-8 text-gray-600">{component.description}</p>
 
-
-            <div className="mt-8 space-y-14">
+            <div className="mt-5 space-y-14">
               {previews.map((preview) => (
                 <ComponentPreview
                   key={preview.id}
@@ -264,6 +261,15 @@ export default async function ComponentPage({ params }) {
                 />
               ))}
             </div>
+
+            <section id="about" className="mt-10 scroll-mt-24">
+              <p className="max-w-2xl text-lg leading-8 text-gray-600">{component.description}</p>
+              {isPro && (
+                <p className="mt-2 text-sm text-gray-500">
+                  {checkoutReady ? 'Pro component.' : 'Pro component, included free while Pro is in preview.'}
+                </p>
+              )}
+            </section>
 
             <section id="installation" className="mt-10 scroll-mt-24">
               <h2 className="mb-4 text-2xl font-medium tracking-tight text-gray-950">Installation</h2>

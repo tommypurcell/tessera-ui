@@ -9,6 +9,8 @@ const placeholderModule = './app/example-sites/ProWorkspacePlaceholder.jsx'
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Lets the dev server be opened from a phone over Tailscale or the LAN.
+  allowedDevOrigins: ["100.81.109.80", "10.10.0.66"],
   output: 'export',
   trailingSlash: true,
   images: {
