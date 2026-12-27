@@ -177,12 +177,12 @@ export default async function ComponentPage({ params }) {
   // Only one of a light/dark preview pair is visible, so each gets its own
   // link that shows in the same theme as the preview.
   const tocItems = [
-    { id: 'installation', label: 'Installation' },
     ...previews.map((preview) => ({
       id: preview.id,
       label: preview.title,
       className: preview.dark ? 'hidden dark:block' : preview.hasDarkVariant ? 'dark:hidden' : undefined,
     })),
+    { id: 'installation', label: 'Installation' },
     ...notes.map(({ id, label }) => ({ id, label })),
     ...(related.length > 0 ? [{ id: 'related', label: 'Related' }] : []),
   ]
@@ -196,7 +196,7 @@ export default async function ComponentPage({ params }) {
       <div className="flex w-full items-start">
         <ComponentsSidebar groups={sidebarGroups} />
         <main id="main-content" className="flex min-w-0 flex-1 justify-center gap-12 px-4 py-10 xl:px-10">
-          <div className="w-full max-w-4xl min-w-0">
+          <div className="w-full max-w-6xl min-w-0">
             <div className="flex items-center justify-between gap-4">
               <nav aria-label="Breadcrumb" className="hidden min-w-0 items-center gap-2 text-sm text-gray-500 sm:flex">
                 <Link href="/components" className="hover:text-gray-950">Components</Link>
@@ -224,7 +224,7 @@ export default async function ComponentPage({ params }) {
 
             <div className="mt-6 flex flex-wrap items-start justify-between gap-4 sm:mt-8">
               <h1 className="text-4xl font-medium tracking-tight text-gray-950 md:text-5xl">{component.title}</h1>
-              <CopyPageButton markdownHref={`/components/${category}/${slug}/markdown.md`} />
+              <CopyPageButton className="max-sm:hidden" markdownHref={`/components/${category}/${slug}/markdown.md`} />
             </div>
             {isPro && (
               <p className="mt-3 inline-flex items-center gap-2 text-sm text-gray-500">
@@ -233,53 +233,14 @@ export default async function ComponentPage({ params }) {
               </p>
             )}
             <p className="mt-4 max-w-2xl text-lg leading-8 text-gray-600">{component.description}</p>
-            <div className="mt-4 flex flex-wrap items-center gap-2 text-sm text-gray-500">
-              <span>
-                {component.components.length} {component.components.length === 1 ? 'variant' : 'variants'}
-              </span>
-              <span aria-hidden="true">·</span>
-              <span>{previews.filter((item) => item.dark).length} with dark mode</span>
-              {component.updated?.date && (
-                <>
-                  <span aria-hidden="true">·</span>
-                  <span>
-                    Updated{' '}
-                    {new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' }).format(
-                      new Date(component.updated.date),
-                    )}
-                  </span>
-                </>
-              )}
-            </div>
 
-            <PrevNext
-              category={category}
-              previous={previous}
-              next={next}
-              position={position + 1}
-              total={siblings.length}
-              groupName={groupName}
-              className="mt-5 sm:hidden"
-            />
 
-            <section id="installation" className="mt-8 scroll-mt-24">
-              {isProLocked ? (
-                <ProCodeLock
-                  component={componentId}
-                  title={component.title}
-                  repositoryPath={`registry/components/${category}/${slug}`}
-                  trigger="install"
-                />
-              ) : (
-                <CopyCommand command={`npx tessera-ui@latest add ${category}-${slug}`} className="w-full sm:w-auto" />
-              )}
-            </section>
-
-            <div className="mt-12 space-y-14">
+            <div className="mt-8 space-y-14">
               {previews.map((preview) => (
                 <ComponentPreview
                   key={preview.id}
                   component={preview}
+                  isOnlyVariant={component.components.length === 1}
                   category={category}
                   slug={slug}
                   markup={isProLocked ? null : getExampleMarkup(category, slug, preview.index, preview.dark)}
@@ -304,6 +265,29 @@ export default async function ComponentPage({ params }) {
               ))}
             </div>
 
+            <section id="installation" className="mt-10 scroll-mt-24">
+              <h2 className="mb-4 text-2xl font-medium tracking-tight text-gray-950">Installation</h2>
+              {isProLocked ? (
+                <ProCodeLock
+                  component={componentId}
+                  title={component.title}
+                  repositoryPath={`registry/components/${category}/${slug}`}
+                  trigger="install"
+                />
+              ) : (
+                <CopyCommand command={`npx tessera-ui@latest add ${category}-${slug}`} className="w-full sm:w-auto" />
+              )}
+            </section>
+
+            <PrevNext
+              category={category}
+              previous={previous}
+              next={next}
+              position={position + 1}
+              total={siblings.length}
+              groupName={groupName}
+              className="mt-8 sm:hidden"
+            />
             {notes.map(({ id, label, items }) => (
               <section key={id} id={id} className="mt-14 scroll-mt-24">
                 <h2 className="text-2xl font-medium tracking-tight text-gray-950">{label}</h2>
