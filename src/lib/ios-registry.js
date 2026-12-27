@@ -115,7 +115,8 @@ export function getIosPieces() {
   }
   const pieces = fs
     .readdirSync(iosRoot, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory())
+    // pro:fetch can bring Swift for pieces whose public registry.json is on an unmerged branch; skip those.
+    .filter((entry) => entry.isDirectory() && fs.existsSync(path.join(iosRoot, entry.name, 'registry.json')))
     .map((entry) => {
       const file = path.join(iosRoot, entry.name, 'registry.json')
       return iosRegistrySchema.parse(JSON.parse(fs.readFileSync(file, 'utf8')))
