@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "name": "application-card-tunnel-gallery",
+  "title": "Card Tunnel Gallery",
+  "description": "A lookbook you fly through: image cards line the inside of a CSS-3D tube that drifts forward and bends toward the pointer, with drag to fly, tap a card to open it, and a caption bar with previous, next and Open that drives a lightbox for keyboard users.",
+  "category": "application/gallery",
+  "section": "media",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "gallery",
+    "3d",
+    "tunnel",
+    "lookbook",
+    "carousel",
+    "images",
+    "lightbox",
+    "perspective",
+    "immersive"
+  ],
+  "useWhen": [
+    "A fashion, travel or portfolio page wants a gallery that feels like a space to move through rather than a grid.",
+    "You have 8 to 30 images and want a showpiece hero that still lets people open any one of them.",
+    "The page needs depth and motion without WebGL; this is plain DOM with CSS 3D transforms."
+  ],
+  "avoidWhen": [
+    "People need to compare or scan many images at once; use `application-image-gallery-lightbox` or a plain grid.",
+    "Images carry fine detail or text that must be read in the tube; the walls show them at steep angles.",
+    "You want a flat row of cards on an arc you turn by hand; use `application-arc-wheel-carousel`."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The tube radius follows the smaller side of the 320 px stage, so the same eight cards per ring fill a phone or a desktop card; card width is recomputed from the ring circumference on resize and the caption bar truncates long titles.",
+  "accessibility": [
+    "The tunnel is pointer-only decoration; every look is reachable from the caption bar's Previous, Next and Open buttons.",
+    "The lightbox is a dialog with aria-modal, a labelled title, focus moved to Close, Escape to close, arrow keys to change looks, and focus returned on close.",
+    "Under Reduce Motion the tube stops drifting and swaying and only re-renders when you drag or change looks; it also pauses off screen."
+  ],
+  "compatibleWith": [
+    "application-image-gallery-lightbox",
+    "application-hanging-rail-gallery",
+    "application-arc-wheel-carousel"
+  ],
+  "variants": [
+    {
+      "id": "card-tunnel-gallery-1",
+      "title": "Lookbook tunnel",
+      "description": "Twelve looks on a pale indigo-to-gray tube with white fog at the far end and a dark Open button.",
+      "source": {
+        "html": "../../../../public/examples/application/card-tunnel-gallery/1.html",
+        "tsx": "tsx/CardTunnelGalleryVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "drifting",
+        "steering",
+        "dragging",
+        "featured-look",
+        "lightbox-open",
+        "reduced-motion"
+      ],
+      "accessibility": [
+        "Caption text is gray-900 and gray-500 on white; the featured look is marked by an indigo ring as well as the caption."
+      ]
+    },
+    {
+      "id": "card-tunnel-gallery-1-dark",
+      "title": "Lookbook tunnel (Dark)",
+      "description": "The same tube glowing from a deep indigo core on gray-950, with an indigo halo on the featured look's cards.",
+      "source": {
+        "html": "../../../../public/examples/application/card-tunnel-gallery/1-dark.html",
+        "tsx": "tsx/CardTunnelGalleryVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "drifting",
+        "steering",
+        "dragging",
+        "featured-look",
+        "lightbox-open",
+        "reduced-motion"
+      ],
+      "accessibility": [
+        "Caption text is white and gray-400 on gray-950; focus rings use indigo-400 with a dark offset."
+      ]
+    }
+  ]
+}
