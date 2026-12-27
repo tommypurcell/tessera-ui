@@ -115,7 +115,9 @@ export function getIosPieces() {
   }
   const pieces = fs
     .readdirSync(iosRoot, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory())
+    // A folder without registry.json is Pro Swift copied in by pro:fetch for a piece whose
+    // public registry.json is not merged yet. It is not a piece until that file lands.
+    .filter((entry) => entry.isDirectory() && fs.existsSync(path.join(iosRoot, entry.name, 'registry.json')))
     .map((entry) => {
       const file = path.join(iosRoot, entry.name, 'registry.json')
       return iosRegistrySchema.parse(JSON.parse(fs.readFileSync(file, 'utf8')))
