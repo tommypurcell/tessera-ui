@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "name": "application-flip-book-reader",
+  "title": "Flip Book Reader",
+  "description": "A hardcover book that swings open in 3D onto a two-page spread: a name, star count and blurb on the left, a live mini demo on the right (palette, bar chart, ticker, score ring). Pages turn with a real curl, shading and a moving highlight by dragging a corner, clicking, or arrow keys; narrow cards show one page at a time.",
+  "category": "application/media",
+  "section": "media",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "book",
+    "flip",
+    "page-turn",
+    "reader",
+    "3d",
+    "curl",
+    "showcase",
+    "resources"
+  ],
+  "useWhen": [
+    "You want to present a short, curated set of resources, libraries or chapters one at a time with a name, a number, a blurb and a live preview.",
+    "A docs, changelog or portfolio hero should feel tactile: a cover that opens and pages that curl as the reader moves on.",
+    "The same piece must work in a 330 px card and in a wide hero, switching between one page and a two-page spread."
+  ],
+  "avoidWhen": [
+    "You need long reading, search or text selection across many pages; a book metaphor with five leaves is for showcases, not documents.",
+    "The content is a flat grid of items to compare; use `application-album-grid-card` or a table instead of hiding items behind page turns.",
+    "You only need a simple card flip between two faces; `application-flashcard-flip` is far lighter than a segmented curl."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "Below 470 px of stage width the book shows one page at a time and pans between the left and right halves; above it the full spread is shown at up to 1.08 scale. The stage height follows the book scale, so the whole card is about 470 px tall at 330 px wide and about 440 px in a spread.",
+  "accessibility": [
+    "The book is a focusable group: Right Arrow, Page Down, Enter and Space turn forward, Left Arrow and Page Up turn back, Home and End jump to the first and last spread and Escape closes the cover.",
+    "Previous and Next are native buttons, the dots are buttons with aria-current, and an aria-live region reads the visible page text after each change.",
+    "Under prefers-reduced-motion the book opens already on the first spread, turns happen without animation and the demo values stay still."
+  ],
+  "compatibleWith": [
+    "application-album-grid-card",
+    "application-flashcard-flip",
+    "application-carousel"
+  ],
+  "variants": [
+    {
+      "id": "flip-book-reader-1",
+      "title": "Resource book",
+      "description": "A cream card holding a forest-green hardcover opened on the first spread: Paletta with stars and a blurb on the left, a live palette on the right, with page dots and buttons below.",
+      "source": {
+        "html": "../../../../public/examples/application/flip-book-reader/1.html",
+        "tsx": "tsx/FlipBookReaderVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "closed",
+        "opening",
+        "page curl",
+        "corner peek",
+        "dragging a corner",
+        "single page"
+      ],
+      "accessibility": [
+        "Every page is also available as text in the live region, so the artwork and demos are never the only source of the content."
+      ]
+    },
+    {
+      "id": "flip-book-reader-1-dark",
+      "title": "Resource book (Dark)",
+      "description": "The same book as a midnight-violet hardcover with silver foil, dark paper pages and lilac accents; demos keep their colors and sit on dark cards.",
+      "source": {
+        "html": "../../../../public/examples/application/flip-book-reader/1-dark.html",
+        "tsx": "tsx/FlipBookReaderVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "closed",
+        "opening",
+        "page curl",
+        "corner peek",
+        "dragging a corner",
+        "single page"
+      ],
+      "accessibility": [
+        "Paper, ink and accent colors are separately tuned for the dark theme, with body text above 4.5:1 on the page surface."
+      ]
+    }
+  ]
+}
