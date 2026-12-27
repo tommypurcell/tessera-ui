@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "name": "application-studio-turntable-viewer",
+  "title": "Studio Turntable Viewer",
+  "description": "A product turntable viewer rendered inline with raw WebGL: a raymarched cluster of glossy drupelets with soft studio light, rim light and a subsurface style glow. Drag with inertia, zoom into a macro close-up, and switch the backdrop between Studio white, Charcoal and Slate.",
+  "category": "application/media",
+  "section": "media",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "3d",
+    "webgl",
+    "turntable",
+    "product",
+    "viewer",
+    "macro",
+    "studio",
+    "shader",
+    "raymarching"
+  ],
+  "useWhen": [
+    "A product or portfolio page wants a real-time 3D hero that can be turned and zoomed without loading a model file or a 3D library.",
+    "You need to show how a glossy material looks on light and dark backdrops and let the visitor switch between them.",
+    "A launch page for a food, cosmetics or jewelry brand needs a tactile close-up moment."
+  ],
+  "avoidWhen": [
+    "You must show a specific product model or photographic textures; this draws one procedural object, so use real assets with `application-image-gallery-lightbox`.",
+    "The page already runs other WebGL scenes; each viewer renders a full-screen-pass shader and two together will cost battery.",
+    "The audience is on very old devices; the 2D fallback is shaded spheres, not the full lighting."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The viewer keeps a 10 to 9 aspect and fills the card width; the backdrop pills wrap to a second row if the card is narrower than about 300 px. Render resolution follows device pixel ratio up to 2 and steps down automatically on slow devices.",
+  "accessibility": [
+    "The viewer is a focusable group: arrow keys turn, plus and minus zoom, Home resets, and zoom buttons are native buttons with labels.",
+    "The backdrop picker is a radio group with roving tabindex; changes and zoom changes are announced in an aria-live line.",
+    "Under prefers-reduced-motion there is no idle spin or inertia and transitions jump straight to the end state; the canvases are aria-hidden."
+  ],
+  "compatibleWith": [
+    "application-image-gallery-lightbox",
+    "application-video-player",
+    "application-helix-card-carousel"
+  ],
+  "variants": [
+    {
+      "id": "studio-turntable-viewer-1",
+      "title": "Ruby drupe turntable",
+      "description": "A white card with the berry on a Studio white backdrop, zoom buttons and a zoom readout over the viewer, and a backdrop radio group below.",
+      "source": {
+        "html": "../../../../public/examples/application/studio-turntable-viewer/1.html",
+        "tsx": "tsx/StudioTurntableViewerVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "idle",
+        "dragging",
+        "zoomed",
+        "macro",
+        "backdrop-white",
+        "backdrop-charcoal",
+        "backdrop-slate",
+        "webgl-fallback",
+        "focus-visible"
+      ],
+      "accessibility": [
+        "The zoom level is also shown as text, and every control works from the keyboard."
+      ]
+    },
+    {
+      "id": "studio-turntable-viewer-1-dark",
+      "title": "Ruby drupe turntable (Dark)",
+      "description": "A near-black card with a rose accent; the berry sits on the Charcoal backdrop with a warm rim light, and the selected backdrop pill is rose-300.",
+      "source": {
+        "html": "../../../../public/examples/application/studio-turntable-viewer/1-dark.html",
+        "tsx": "tsx/StudioTurntableViewerVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "idle",
+        "dragging",
+        "zoomed",
+        "macro",
+        "backdrop-white",
+        "backdrop-charcoal",
+        "backdrop-slate",
+        "webgl-fallback",
+        "focus-visible"
+      ],
+      "accessibility": [
+        "Control pills and the zoom readout are tuned for AA contrast on the dark card."
+      ]
+    }
+  ]
+}
