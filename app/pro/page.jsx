@@ -26,12 +26,12 @@ export const metadata = {
 // and the line under the stage. Then the SwiftUI pieces that lead the
 // homepage. Edit these lists to change what a buyer sees before the catalog.
 const stagePicks = [
-  { slug: 'agent-timeline', tab: 'Agent timeline', hook: 'A multi-agent run you can scrub: who was thinking, who called a tool, who waited.' },
-  { slug: 'pipeline-flow', tab: 'Pipeline flow', hook: 'Events streaming from sources to destinations, with a backpressure switch.' },
-  { slug: 'usage-forecast', tab: 'Usage forecast', hook: 'Usage against budget, with the projection to the end of the month. Drag the budget.' },
-  { slug: 'onboarding-tour', tab: 'Onboarding tour', hook: 'A step-by-step product tour whose spotlight moves from control to control.' },
-  { slug: 'team-invite-roster', tab: 'Team invites', hook: 'Invites with email checks, roles and a seat limit, over a searchable member list.' },
-  { slug: 'support-inbox', tab: 'Support inbox', hook: 'A support queue with filters and timers that turn red when a reply is overdue.' },
+  { slug: 'procedural-city-block', tab: 'City block', hook: 'A whole city grown from one seed, with day and night, density and skyline controls.' },
+  { slug: 'exploded-parts-viewer', tab: 'Exploded view', hook: 'A product you can spin and pull apart, with every part labeled.' },
+  { slug: 'caustic-light-field', tab: 'Caustic light', hook: 'Pool light moving across a hero, drawn live with a shader.' },
+  { slug: 'flavor-word-carousel', tab: 'Product hero', hook: 'A product hero where the bottle sits inside a giant word, one flavor at a time.' },
+  { slug: 'halftone-scene', tab: 'Halftone', hook: 'One living scene re-printed as dots, ASCII, dither or blocks.' },
+  { slug: 'sound-take-composer', tab: 'Sound takes', hook: 'Type a prompt and get four takes back, each with its own waveform.' },
 ]
 const iosPicks = ['now-playing-expand', 'share-fan', 'koi', 'parallax-carousel']
 
