@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en" class="font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Confetti Storm Button</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-xl bg-white p-6">
+    <div
+      data-tessera-root=""
+      data-state="idle"
+      class="group/storm relative isolate w-full overflow-hidden rounded-3xl border border-gray-200 bg-white"
+    >
+      <style>
+        @keyframes confetti-storm-sheen {
+          0%,
+          62% {
+            transform: translateX(-120%) skewX(-18deg);
+          }
+          100% {
+            transform: translateX(260%) skewX(-18deg);
+          }
+        }
+        @keyframes confetti-storm-spin {
+          to {
+            transform: rotate(360deg);
+          }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          [data-sheen],
+          [data-spinner] {
+            animation: none !important;
+          }
+        }
+      </style>
+      <div
+        class="pointer-events-none absolute inset-x-0 top-0 h-40 bg-[radial-gradient(120%_100%_at_50%_0%,rgba(167,139,250,0.18),transparent_70%)]"
+        aria-hidden="true"
+      ></div>
+      <div class="relative px-6 pt-6 pb-10 sm:px-8">
+        <div class="flex items-center gap-3">
+          <span
+            class="grid size-10 shrink-0 place-items-center rounded-xl bg-violet-100 text-violet-700"
+            aria-hidden="true"
+            ><svg
+              viewBox="0 0 20 20"
+              class="size-5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M10 2.5v3M10 14.5v3M2.5 10h3M14.5 10h3M4.7 4.7l2.1 2.1M13.2 13.2l2.1 2.1M4.7 15.3l2.1-2.1M13.2 6.8l2.1-2.1"
+              ></path></svg
+          ></span>
+          <div class="min-w-0">
+            <p class="truncate text-sm font-semibold text-gray-900">northwind.studio</p>
+            <p class="truncate text-xs text-gray-500">Production · 42 pages · built in 18 s</p>
+          </div>
+        </div>
+        <ul class="mt-5 grid grid-cols-3 gap-2 text-center">
+          <li class="rounded-xl px-2 py-2.5 bg-gray-50 ring-1 ring-gray-200/70 ring-inset">
+            <span class="block text-base font-semibold tabular-nums text-gray-900">99</span
+            ><span class="block text-[11px] text-gray-500">Performance</span>
+          </li>
+          <li class="rounded-xl px-2 py-2.5 bg-gray-50 ring-1 ring-gray-200/70 ring-inset">
+            <span class="block text-base font-semibold tabular-nums text-gray-900">0</span
+            ><span class="block text-[11px] text-gray-500">Errors</span>
+          </li>
+          <li class="rounded-xl px-2 py-2.5 bg-gray-50 ring-1 ring-gray-200/70 ring-inset">
+            <span class="block text-base font-semibold tabular-nums text-gray-900">1.2 MB</span
+            ><span class="block text-[11px] text-gray-500">Bundle</span>
+          </li>
+        </ul>
+        <div class="mt-8 flex flex-col items-center gap-3">
+          <button
+            type="button"
+            data-celebrate-button="true"
+            data-idle-label="Publish site"
+            data-working-label="Publishing"
+            data-done-label="Published"
+            class="relative inline-flex h-14 min-w-52 translate-x-[var(--pull-x,0px)] translate-y-[var(--pull-y,0px)] items-center justify-center gap-2.5 overflow-hidden rounded-full px-8 text-base font-semibold text-white shadow-[0_10px_30px_-8px_rgba(109,40,217,0.6),inset_0_1px_0_rgba(255,255,255,0.35)] transition-[translate,background-color,box-shadow] duration-300 ease-out bg-[radial-gradient(circle_at_var(--glow-x,50%)_var(--glow-y,50%),#a78bfa,#7c3aed_45%,#5b21b6)] group-data-[state=done]/storm:bg-[radial-gradient(circle_at_var(--glow-x,50%)_var(--glow-y,50%),#6ee7b7,#10b981_45%,#047857)] group-data-[state=done]/storm:shadow-[0_10px_30px_-8px_rgba(4,120,87,0.6),inset_0_1px_0_rgba(255,255,255,0.35)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-violet-300"
+          >
+            <span
+              data-sheen="true"
+              class="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/40 to-transparent [animation:confetti-storm-sheen_3.4s_ease-in-out_infinite] group-data-[state=done]/storm:hidden"
+              aria-hidden="true"
+            ></span
+            ><span
+              data-spinner="true"
+              class="hidden size-4 rounded-full border-2 border-white/40 border-t-white [animation:confetti-storm-spin_0.7s_linear_infinite] group-data-[state=working]/storm:block"
+              aria-hidden="true"
+            ></span
+            ><svg
+              class="hidden size-5 group-data-[state=done]/storm:block"
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m4.5 10.5 3.5 3.5 7.5-8"></path></svg
+            ><span data-button-label="true" class="relative">Publish site</span>
+          </button>
+          <p data-status="true" role="status" aria-live="polite" class="min-h-4 text-xs font-medium text-gray-500"></p>
+          <button
+            type="button"
+            data-reset-button="true"
+            hidden=""
+            class="rounded-md px-2 py-1 text-xs font-medium underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 text-gray-600 focus-visible:ring-violet-500"
+          >
+            Reset
+          </button>
+        </div>
+      </div>
+      <div data-static-scatter="true" hidden="" class="pointer-events-none absolute inset-0" aria-hidden="true">
+        <span
+          class="absolute h-3 w-1.5 rounded-[1px] bg-rose-500"
+          style="left: 8%; top: 14%; transform: rotate(24deg)"
+        ></span
+        ><span
+          class="absolute h-3 w-1.5 rounded-[1px] bg-amber-400"
+          style="left: 22%; top: 6%; transform: rotate(-40deg)"
+        ></span
+        ><span
+          class="absolute h-3 w-1.5 rounded-[1px] bg-emerald-500"
+          style="left: 38%; top: 18%; transform: rotate(70deg)"
+        ></span
+        ><span
+          class="absolute h-3 w-1.5 rounded-[1px] bg-sky-500"
+          style="left: 58%; top: 8%; transform: rotate(-12deg)"
+        ></span
+        ><span
+          class="absolute h-3 w-1.5 rounded-[1px] bg-violet-500"
+          style="left: 74%; top: 16%; transform: rotate(48deg)"
+        ></span
+        ><span
+          class="absolute h-3 w-1.5 rounded-[1px] bg-pink-500"
+          style="left: 88%; top: 6%; transform: rotate(-64deg)"
+        ></span
+        ><span
+          class="absolute h-3 w-1.5 rounded-[1px] bg-indigo-500"
+          style="left: 14%; top: 34%; transform: rotate(12deg)"
+        ></span
+        ><span
+          class="absolute h-3 w-1.5 rounded-[1px] bg-yellow-400"
+          style="left: 84%; top: 32%; transform: rotate(-28deg)"
+        ></span>
+      </div>
+      <canvas
+        data-confetti-canvas="true"
+        class="pointer-events-none absolute inset-0 z-10 size-full"
+        aria-hidden="true"
+      ></canvas>
+    </div>
+    <script>
+      ;(function () {
+        'use strict'
+        const CONFETTI_PALETTE = [
+          ['#f43f5e', '#be123c'],
+          ['#f59e0b', '#b45309'],
+          ['#facc15', '#ca8a04'],
+          ['#10b981', '#047857'],
+          ['#06b6d4', '#0e7490'],
+          ['#6366f1', '#4338ca'],
+          ['#a855f7', '#7e22ce'],
+          ['#ec4899', '#be185d'],
+        ]
+        const CONFETTI_SHAPES = ['strip', 'strip', 'square', 'dot', 'ribbon', 'ribbon', 'star', 'triangle']
+        const GRAVITY_PER_FRAME = 0.34
+        const AIR_DRAG = 0.985
+        const FLOOR_FADE_MS = 2600
+        const SHOCK_RING_MS = 620
+        const GLINT_COLOR = '#f59e0b'
+        const GLINT_BLEND = 'source-over'
+        function pickRandom(items) {
+          return items[Math.floor(Math.random() * items.length)]
+        }
+        function randomBetween(lowest, highest) {
+          return lowest + Math.random() * (highest - lowest)
+        }
+        function mount(root, options) {
+          const canvasElement = root.querySelector('[data-confetti-canvas]')
+          const buttonElement = root.querySelector('[data-celebrate-button]')
+          const labelElement = root.querySelector('[data-button-label]')
+          const statusElement = root.querySelector('[data-status]')
+          const resetButton = root.querySelector('[data-reset-button]')
+          const staticScatterElement = root.querySelector('[data-static-scatter]')
+          const drawingContext = canvasElement.getContext('2d')
+          const isReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          const idleLabel = buttonElement.dataset.idleLabel ?? 'Publish'
+          const workingLabel = buttonElement.dataset.workingLabel ?? 'Publishing'
+          const doneLabel = buttonElement.dataset.doneLabel ?? 'Published'
+          let pieces = []
+          let shockRings = []
+          let frameId = 0
+          let lastFrameTime = 0
+          let canvasWidth = 0
+          let canvasHeight = 0
+          let pointerX = null
+          let workingTimerId = 0
+          let encoreCount = 0
+          function resizeCanvas() {
+            const pixelRatio = Math.min(window.devicePixelRatio || 1, 2)
+            canvasWidth = root.clientWidth
+            canvasHeight = root.clientHeight
+            canvasElement.width = Math.round(canvasWidth * pixelRatio)
+            canvasElement.height = Math.round(canvasHeight * pixelRatio)
+            drawingContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0)
+          }
+          function readButtonCenter() {
+            const rootBox = root.getBoundingClientRect()
+            const buttonBox = buttonElement.getBoundingClientRect()
+            return {
+              x: buttonBox.left - rootBox.left + buttonBox.width / 2,
+              y: buttonBox.top - rootBox.top + buttonBox.height / 2,
+              halfWidth: buttonBox.width / 2,
+            }
+          }
+          function createPiece(x, y, angleRadians, speed) {
+            const [frontColor, backColor] = pickRandom(CONFETTI_PALETTE)
+            const isGlint = Math.random() < 0.07
+            return {
+              x,
+              y,
+              velocityX: Math.cos(angleRadians) * speed,
+              velocityY: Math.sin(angleRadians) * speed,
+              rotation: Math.random() * Math.PI * 2,
+              spin: randomBetween(-0.22, 0.22),
+              flipPhase: Math.random() * Math.PI * 2,
+              flipSpeed: randomBetween(0.08, 0.26),
+              wobblePhase: Math.random() * Math.PI * 2,
+              size: randomBetween(5, 10),
+              shape: isGlint ? 'star' : pickRandom(CONFETTI_SHAPES),
+              frontColor: isGlint ? GLINT_COLOR : frontColor,
+              backColor: isGlint ? GLINT_COLOR : backColor,
+              restingSince: 0,
+              isGlint,
+            }
+          }
+          // Three throws: a fan straight out of the button, then two corner cannons that cross over it.
+          function throwBurst(scale) {
+            const buttonCenter = readButtonCenter()
+            const totalPieces = Math.round(options.pieceCount * scale)
+            const aimOffset = pointerX === null ? 0 : ((pointerX - canvasWidth / 2) / canvasWidth) * 0.5
+            const fanCount = Math.round(totalPieces * 0.46)
+            for (let pieceIndex = 0; pieceIndex < fanCount; pieceIndex++) {
+              const angleRadians = -Math.PI / 2 + aimOffset + randomBetween(-1.05, 1.05)
+              const originX = buttonCenter.x + randomBetween(-buttonCenter.halfWidth, buttonCenter.halfWidth) * 0.8
+              pieces.push(
+                createPiece(
+                  originX,
+                  buttonCenter.y,
+                  angleRadians,
+                  randomBetween(7, 19) * Math.min(1.25, canvasHeight / 420),
+                ),
+              )
+            }
+            const cannonCount = Math.round((totalPieces - fanCount) / 2)
+            const cannonSpeedScale = Math.min(1.3, Math.max(0.75, canvasWidth / 520))
+            for (let pieceIndex = 0; pieceIndex < cannonCount; pieceIndex++) {
+              const leftAngle = -Math.PI / 2 + 0.62 + aimOffset + randomBetween(-0.32, 0.32)
+              const rightAngle = -Math.PI / 2 - 0.62 + aimOffset + randomBetween(-0.32, 0.32)
+              pieces.push(
+                createPiece(
+                  randomBetween(-6, 10),
+                  canvasHeight + 6,
+                  leftAngle,
+                  randomBetween(12, 22) * cannonSpeedScale,
+                ),
+              )
+              pieces.push(
+                createPiece(
+                  canvasWidth - randomBetween(-6, 10),
+                  canvasHeight + 6,
+                  rightAngle,
+                  randomBetween(12, 22) * cannonSpeedScale,
+                ),
+              )
+            }
+            shockRings.push({ x: buttonCenter.x, y: buttonCenter.y, startedAt: performance.now() })
+            // A late shower from the top edge keeps the sky full after the first wave falls.
+            window.setTimeout(() => {
+              const showerCount = Math.round(totalPieces * 0.28)
+              for (let pieceIndex = 0; pieceIndex < showerCount; pieceIndex++) {
+                pieces.push(
+                  createPiece(
+                    randomBetween(0, canvasWidth),
+                    randomBetween(-60, -8),
+                    Math.PI / 2 + randomBetween(-0.4, 0.4),
+                    randomBetween(0.5, 3),
+                  ),
+                )
+              }
+              requestFrame()
+            }, 260)
+            requestFrame()
+          }
+          function drawStar(size) {
+            drawingContext.beginPath()
+            for (let pointIndex = 0; pointIndex < 8; pointIndex++) {
+              const radius = pointIndex % 2 === 0 ? size : size * 0.38
+              const angleRadians = (pointIndex / 8) * Math.PI * 2
+              drawingContext.lineTo(Math.cos(angleRadians) * radius, Math.sin(angleRadians) * radius)
+            }
+            drawingContext.closePath()
+            drawingContext.fill()
+          }
+          function drawPiece(piece, opacity) {
+            const flip = Math.cos(piece.flipPhase)
+            drawingContext.save()
+            drawingContext.globalAlpha = opacity
+            drawingContext.translate(piece.x, piece.y)
+            drawingContext.rotate(piece.rotation)
+            if (piece.isGlint) {
+              drawingContext.globalCompositeOperation = GLINT_BLEND
+              drawingContext.fillStyle = piece.frontColor
+              drawStar(piece.size * (0.6 + Math.abs(flip) * 0.6))
+              drawingContext.restore()
+              return
+            }
+            drawingContext.scale(1, Math.max(0.08, Math.abs(flip)))
+            drawingContext.fillStyle = flip >= 0 ? piece.frontColor : piece.backColor
+            drawingContext.strokeStyle = drawingContext.fillStyle
+            const size = piece.size
+            if (piece.shape === 'strip') drawingContext.fillRect(-size * 0.3, -size, size * 0.6, size * 2)
+            else if (piece.shape === 'square') drawingContext.fillRect(-size / 2, -size / 2, size, size)
+            else if (piece.shape === 'dot') {
+              drawingContext.beginPath()
+              drawingContext.arc(0, 0, size * 0.45, 0, Math.PI * 2)
+              drawingContext.fill()
+            } else if (piece.shape === 'triangle') {
+              drawingContext.beginPath()
+              drawingContext.moveTo(0, -size * 0.6)
+              drawingContext.lineTo(size * 0.55, size * 0.45)
+              drawingContext.lineTo(-size * 0.55, size * 0.45)
+              drawingContext.fill()
+            } else if (piece.shape === 'star') drawStar(size * 0.7)
+            else {
+              // Curled streamer: a short sine curve whose phase rolls as it falls.
+              drawingContext.lineWidth = 2.2
+              drawingContext.lineCap = 'round'
+              drawingContext.beginPath()
+              for (let stepIndex = 0; stepIndex <= 10; stepIndex++) {
+                const along = (stepIndex / 10 - 0.5) * size * 3
+                drawingContext.lineTo(along, Math.sin(stepIndex * 0.9 + piece.wobblePhase) * size * 0.35)
+              }
+              drawingContext.stroke()
+            }
+            drawingContext.restore()
+          }
+          function drawShockRings(now) {
+            shockRings = shockRings.filter((ring) => now - ring.startedAt < SHOCK_RING_MS)
+            for (const ring of shockRings) {
+              const progress = (now - ring.startedAt) / SHOCK_RING_MS
+              const eased = 1 - Math.pow(1 - progress, 3)
+              drawingContext.save()
+              drawingContext.globalAlpha = (1 - progress) * 0.55
+              drawingContext.strokeStyle = '#a78bfa'
+              drawingContext.lineWidth = 6 * (1 - progress) + 1
+              drawingContext.beginPath()
+              drawingContext.ellipse(
+                ring.x,
+                ring.y,
+                40 + eased * Math.max(canvasWidth, 300) * 0.6,
+                20 + eased * 140,
+                0,
+                0,
+                Math.PI * 2,
+              )
+              drawingContext.stroke()
+              drawingContext.restore()
+            }
+          }
+          function stepFrame(now) {
+            frameId = 0
+            const frameScale = lastFrameTime ? Math.min(2.5, (now - lastFrameTime) / 16.67) : 1
+            lastFrameTime = now
+            drawingContext.clearRect(0, 0, canvasWidth, canvasHeight)
+            drawShockRings(now)
+            const floorY = canvasHeight - 4
+            const survivors = []
+            for (const piece of pieces) {
+              if (piece.restingSince) {
+                const restedMs = now - piece.restingSince
+                if (restedMs > FLOOR_FADE_MS) continue
+                drawPiece(piece, 1 - restedMs / FLOOR_FADE_MS)
+                survivors.push(piece)
+                continue
+              }
+              const dragFactor = Math.pow(AIR_DRAG, frameScale)
+              piece.velocityX *= dragFactor
+              piece.velocityY =
+                piece.velocityY * dragFactor + GRAVITY_PER_FRAME * frameScale * (piece.shape === 'ribbon' ? 0.55 : 1)
+              // Flat pieces flutter: terminal velocity is low and they drift sideways as they flip.
+              if (piece.velocityY > 3.2) piece.velocityY = 3.2 + (piece.velocityY - 3.2) * 0.82
+              piece.wobblePhase += 0.12 * frameScale
+              piece.flipPhase += piece.flipSpeed * frameScale
+              piece.rotation += piece.spin * frameScale
+              piece.x += (piece.velocityX + Math.sin(piece.wobblePhase) * 0.9) * frameScale
+              piece.y += piece.velocityY * frameScale
+              if (piece.x < -40 || piece.x > canvasWidth + 40) continue
+              if (piece.y >= floorY && piece.velocityY > 0) {
+                if (piece.isGlint) continue
+                piece.y = floorY - Math.random() * 3
+                piece.flipPhase = Math.random() < 0.5 ? 0 : Math.PI
+                piece.restingSince = now
+              }
+              drawPiece(piece, 1)
+              survivors.push(piece)
+            }
+            pieces = survivors
+            if (pieces.length > 0 || shockRings.length > 0) requestFrame()
+            else lastFrameTime = 0
+          }
+          function requestFrame() {
+            if (!frameId) frameId = requestAnimationFrame(stepFrame)
+          }
+          function setButtonState(state) {
+            root.dataset.state = state
+            buttonElement.setAttribute('aria-busy', state === 'working' ? 'true' : 'false')
+            labelElement.textContent = state === 'idle' ? idleLabel : state === 'working' ? workingLabel : doneLabel
+            resetButton.hidden = state !== 'done'
+          }
+          function celebrate(scale) {
+            options.onCelebrate?.()
+            statusElement.textContent = scale > 1 ? 'Encore! Your site is live.' : 'Your site is live.'
+            if (isReducedMotion()) {
+              staticScatterElement.hidden = false
+              return
+            }
+            buttonElement.animate(
+              [
+                { transform: 'scale(1)' },
+                { transform: 'scale(0.9, 1.08)' },
+                { transform: 'scale(1.08, 0.94)' },
+                { transform: 'scale(1)' },
+              ],
+              { duration: 520, easing: 'cubic-bezier(.3,1.6,.5,1)' },
+            )
+            throwBurst(scale)
+          }
+          function handleButtonClick() {
+            const state = root.dataset.state
+            if (state === 'working') return
+            if (state === 'done') {
+              encoreCount += 1
+              celebrate(1 + Math.min(encoreCount, 3) * 0.5)
+              return
+            }
+            setButtonState('working')
+            statusElement.textContent = 'Publishing your site'
+            workingTimerId = window.setTimeout(
+              () => {
+                setButtonState('done')
+                celebrate(1)
+              },
+              isReducedMotion() ? 0 : options.workingDurationMs,
+            )
+          }
+          function handleReset() {
+            window.clearTimeout(workingTimerId)
+            encoreCount = 0
+            staticScatterElement.hidden = true
+            statusElement.textContent = ''
+            setButtonState('idle')
+            buttonElement.focus()
+          }
+          function handlePointerMove(pointerEvent) {
+            const rootBox = root.getBoundingClientRect()
+            pointerX = pointerEvent.clientX - rootBox.left
+            const buttonBox = buttonElement.getBoundingClientRect()
+            const relativeX = (pointerEvent.clientX - buttonBox.left) / buttonBox.width
+            const relativeY = (pointerEvent.clientY - buttonBox.top) / buttonBox.height
+            buttonElement.style.setProperty('--glow-x', `${Math.round(relativeX * 100)}%`)
+            buttonElement.style.setProperty('--glow-y', `${Math.round(relativeY * 100)}%`)
+            if (isReducedMotion()) return
+            const pullX = Math.max(
+              -1,
+              Math.min(1, (pointerEvent.clientX - (buttonBox.left + buttonBox.width / 2)) / 160),
+            )
+            const pullY = Math.max(
+              -1,
+              Math.min(1, (pointerEvent.clientY - (buttonBox.top + buttonBox.height / 2)) / 120),
+            )
+            buttonElement.style.setProperty('--pull-x', `${(pullX * 6).toFixed(2)}px`)
+            buttonElement.style.setProperty('--pull-y', `${(pullY * 4).toFixed(2)}px`)
+          }
+          function handlePointerLeave() {
+            pointerX = null
+            buttonElement.style.setProperty('--pull-x', '0px')
+            buttonElement.style.setProperty('--pull-y', '0px')
+            buttonElement.style.setProperty('--glow-x', '50%')
+            buttonElement.style.setProperty('--glow-y', '50%')
+          }
+          const resizeObserver = 'ResizeObserver' in window ? new ResizeObserver(resizeCanvas) : null
+          resizeObserver?.observe(root)
+          resizeCanvas()
+          buttonElement.addEventListener('click', handleButtonClick)
+          resetButton.addEventListener('click', handleReset)
+          root.addEventListener('pointermove', handlePointerMove)
+          root.addEventListener('pointerleave', handlePointerLeave)
+          setButtonState('idle')
+          return () => {
+            if (frameId) cancelAnimationFrame(frameId)
+            window.clearTimeout(workingTimerId)
+            resizeObserver?.disconnect()
+            buttonElement.removeEventListener('click', handleButtonClick)
+            resetButton.removeEventListener('click', handleReset)
+            root.removeEventListener('pointermove', handlePointerMove)
+            root.removeEventListener('pointerleave', handlePointerLeave)
+          }
+        }
+        const DEFAULT_OPTIONS = { pieceCount: 560, workingDurationMs: 900 }
+        const STATIC_SCATTER = [
+          { left: '8%', top: '14%', rotate: 24, color: 'bg-rose-500' },
+          { left: '22%', top: '6%', rotate: -40, color: 'bg-amber-400' },
+          { left: '38%', top: '18%', rotate: 70, color: 'bg-emerald-500' },
+          { left: '58%', top: '8%', rotate: -12, color: 'bg-sky-500' },
+          { left: '74%', top: '16%', rotate: 48, color: 'bg-violet-500' },
+          { left: '88%', top: '6%', rotate: -64, color: 'bg-pink-500' },
+          { left: '14%', top: '34%', rotate: 12, color: 'bg-indigo-500' },
+          { left: '84%', top: '32%', rotate: -28, color: 'bg-yellow-400' },
+        ]
+
+        mount(document.querySelector('[data-tessera-root]'), DEFAULT_OPTIONS)
+      })()
+    </script>
+  </body>
+</html>
