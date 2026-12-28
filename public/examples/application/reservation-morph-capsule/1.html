@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en" class="font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reservation Morph Capsule</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-xl bg-white p-4 sm:p-6">
+    <section data-tessera-root class="relative grid min-h-[340px] w-full place-items-center overflow-hidden rounded-3xl bg-[radial-gradient(circle_at_50%_0%,#fff1e6,#ffffff_60%)] ring-1 ring-gray-200 p-4" aria-label="Table reservation">
+      <div data-capsule data-step="closed" class="relative isolate w-max max-w-full overflow-hidden rounded-[28px] bg-white ring-1 ring-gray-200 shadow-[0_18px_50px_-20px_rgba(120,60,20,0.35)] data-[step=closed]:rounded-full data-[step=summary]:rounded-full">
+        <span data-capsule-glow class="pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-300 bg-[radial-gradient(160px_circle_at_var(--glow-x,50%)_var(--glow-y,50%),rgba(251,146,60,0.18),transparent)]" aria-hidden="true"></span>
+        <div data-step-panel="closed">
+          <button type="button" data-open-button class="flex h-12 items-center gap-2 rounded-full pr-5 pl-4 text-sm font-semibold text-gray-900 focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:outline-none"><span class="grid size-7 place-items-center rounded-full bg-orange-500 text-white" aria-hidden="true"><svg class="size-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 2v4.5a2 2 0 0 0 4 0V2M7 6.5V14M12 2c-1.2 1.4-1.5 3-1.5 5H12V14" /></svg></span>Reserve a table</button>
+        </div>
+        <div data-step-panel="guests" hidden class="w-[min(300px,calc(100vw-5rem))] p-3">
+          <div class="flex items-center justify-between gap-3"><button type="button" data-back-button class="grid size-8 place-items-center rounded-full text-gray-500 hover:bg-gray-100 hover:text-gray-900 focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:outline-none" aria-label="Back"><svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m10 3.5-4.5 4.5 4.5 4.5" /></svg></button><p class="text-sm font-semibold text-gray-900">How many guests?</p><span class="w-8 text-right font-mono text-[11px] tabular-nums text-gray-400">1/3</span></div>
+          <div class="my-5 flex items-center justify-center gap-6">
+            <button type="button" data-guest-minus class="grid size-11 place-items-center rounded-full border border-gray-200 text-gray-700 hover:bg-gray-50 disabled:opacity-40 focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:outline-none" aria-label="Fewer guests"><svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3.5 8h9" /></svg></button>
+            <p class="w-16 text-center" aria-live="polite"><span data-guest-count class="block text-4xl font-semibold tabular-nums text-gray-900">2</span><span class="text-xs text-gray-500">guests</span></p>
+            <button type="button" data-guest-plus class="grid size-11 place-items-center rounded-full border border-gray-200 text-gray-700 hover:bg-gray-50 disabled:opacity-40 focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:outline-none" aria-label="More guests"><svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3.5v9M3.5 8h9" /></svg></button>
+          </div>
+          <button type="button" data-next-button class="h-10 rounded-full bg-gray-900 text-white hover:bg-gray-700 px-5 text-sm font-semibold focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white focus-visible:outline-none w-full">Pick a day</button>
+        </div>
+        <div data-step-panel="day" hidden class="w-[min(320px,calc(100vw-5rem))] p-3">
+          <div class="flex items-center justify-between gap-3"><button type="button" data-back-button class="grid size-8 place-items-center rounded-full text-gray-500 hover:bg-gray-100 hover:text-gray-900 focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:outline-none" aria-label="Back"><svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m10 3.5-4.5 4.5 4.5 4.5" /></svg></button><p class="text-sm font-semibold text-gray-900">Which day?</p><span class="w-8 text-right font-mono text-[11px] tabular-nums text-gray-400">2/3</span></div>
+          <div class="mt-3 grid grid-cols-3 gap-1.5" role="group" aria-label="Day">
+            <button type="button" data-day-button data-day="Mon 28" aria-pressed="false" class="rounded-2xl border px-3 py-2 text-left transition-colors border-gray-200 hover:border-gray-400 aria-pressed:border-orange-500 aria-pressed:bg-orange-50 focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:outline-none"><span class="block text-sm font-semibold text-gray-900">Today</span><span class="block text-xs text-gray-500">Mon 28</span></button><button type="button" data-day-button data-day="Tue 29" aria-pressed="true" class="rounded-2xl border px-3 py-2 text-left transition-colors border-gray-200 hover:border-gray-400 aria-pressed:border-orange-500 aria-pressed:bg-orange-50 focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:outline-none"><span class="block text-sm font-semibold text-gray-900">Tomorrow</span><span class="block text-xs text-gray-500">Tue 29</span></button><button type="button" data-day-button data-day="Dec 30" aria-pressed="false" class="rounded-2xl border px-3 py-2 text-left transition-colors border-gray-200 hover:border-gray-400 aria-pressed:border-orange-500 aria-pressed:bg-orange-50 focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:outline-none"><span class="block text-sm font-semibold text-gray-900">Wed</span><span class="block text-xs text-gray-500">Dec 30</span></button><button type="button" data-day-button data-day="Dec 31" aria-pressed="false" class="rounded-2xl border px-3 py-2 text-left transition-colors border-gray-200 hover:border-gray-400 aria-pressed:border-orange-500 aria-pressed:bg-orange-50 focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:outline-none"><span class="block text-sm font-semibold text-gray-900">Thu</span><span class="block text-xs text-gray-500">Dec 31</span></button><button type="button" data-day-button data-day="Jan 1" aria-pressed="false" class="rounded-2xl border px-3 py-2 text-left transition-colors border-gray-200 hover:border-gray-400 aria-pressed:border-orange-500 aria-pressed:bg-orange-50 focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:outline-none"><span class="block text-sm font-semibold text-gray-900">Fri</span><span class="block text-xs text-gray-500">Jan 1</span></button>
+          </div>
+          <button type="button" data-next-button class="h-10 rounded-full bg-gray-900 text-white hover:bg-gray-700 px-5 text-sm font-semibold focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white focus-visible:outline-none mt-3 w-full">Pick a time</button>
+        </div>
+        <div data-step-panel="time" hidden class="w-[min(320px,calc(100vw-5rem))] p-3">
+          <div class="flex items-center justify-between gap-3"><button type="button" data-back-button class="grid size-8 place-items-center rounded-full text-gray-500 hover:bg-gray-100 hover:text-gray-900 focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:outline-none" aria-label="Back"><svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m10 3.5-4.5 4.5 4.5 4.5" /></svg></button><p class="text-sm font-semibold text-gray-900">What time?</p><span class="w-8 text-right font-mono text-[11px] tabular-nums text-gray-400">3/3</span></div>
+          <div class="mt-3 grid grid-cols-4 gap-1.5" role="group" aria-label="Time">
+            <button type="button" data-time-button data-time="5:30 PM" disabled aria-pressed="false" class="h-10 rounded-xl border text-sm font-medium tabular-nums border-gray-200 text-gray-800 hover:border-gray-400 aria-pressed:border-orange-500 aria-pressed:bg-orange-500 aria-pressed:text-white disabled:border-dashed disabled:text-gray-300 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:outline-none">5:30</button><button type="button" data-time-button data-time="6:00 PM"  aria-pressed="false" class="h-10 rounded-xl border text-sm font-medium tabular-nums border-gray-200 text-gray-800 hover:border-gray-400 aria-pressed:border-orange-500 aria-pressed:bg-orange-500 aria-pressed:text-white disabled:border-dashed disabled:text-gray-300 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:outline-none">6:00</button><button type="button" data-time-button data-time="6:30 PM"  aria-pressed="false" class="h-10 rounded-xl border text-sm font-medium tabular-nums border-gray-200 text-gray-800 hover:border-gray-400 aria-pressed:border-orange-500 aria-pressed:bg-orange-500 aria-pressed:text-white disabled:border-dashed disabled:text-gray-300 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:outline-none">6:30</button><button type="button" data-time-button data-time="7:00 PM" disabled aria-pressed="false" class="h-10 rounded-xl border text-sm font-medium tabular-nums border-gray-200 text-gray-800 hover:border-gray-400 aria-pressed:border-orange-500 aria-pressed:bg-orange-500 aria-pressed:text-white disabled:border-dashed disabled:text-gray-300 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:outline-none">7:00</button><button type="button" data-time-button data-time="7:30 PM"  aria-pressed="true" class="h-10 rounded-xl border text-sm font-medium tabular-nums border-gray-200 text-gray-800 hover:border-gray-400 aria-pressed:border-orange-500 aria-pressed:bg-orange-500 aria-pressed:text-white disabled:border-dashed disabled:text-gray-300 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:outline-none">7:30</button><button type="button" data-time-button data-time="8:00 PM"  aria-pressed="false" class="h-10 rounded-xl border text-sm font-medium tabular-nums border-gray-200 text-gray-800 hover:border-gray-400 aria-pressed:border-orange-500 aria-pressed:bg-orange-500 aria-pressed:text-white disabled:border-dashed disabled:text-gray-300 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:outline-none">8:00</button><button type="button" data-time-button data-time="8:30 PM"  aria-pressed="false" class="h-10 rounded-xl border text-sm font-medium tabular-nums border-gray-200 text-gray-800 hover:border-gray-400 aria-pressed:border-orange-500 aria-pressed:bg-orange-500 aria-pressed:text-white disabled:border-dashed disabled:text-gray-300 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:outline-none">8:30</button><button type="button" data-time-button data-time="9:00 PM" disabled aria-pressed="false" class="h-10 rounded-xl border text-sm font-medium tabular-nums border-gray-200 text-gray-800 hover:border-gray-400 aria-pressed:border-orange-500 aria-pressed:bg-orange-500 aria-pressed:text-white disabled:border-dashed disabled:text-gray-300 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:outline-none">9:00</button>
+          </div>
+          <button type="button" data-next-button class="h-10 rounded-full bg-gray-900 text-white hover:bg-gray-700 px-5 text-sm font-semibold focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white focus-visible:outline-none mt-3 w-full">Book it</button>
+        </div>
+        <div data-step-panel="ticket" hidden class="w-[min(300px,calc(100vw-5rem))]">
+          <div class="px-4 pt-4 pb-3">
+            <p class="flex items-center gap-1.5 text-xs font-semibold text-emerald-700"><span class="grid size-4 place-items-center rounded-full bg-emerald-500 text-white"><svg class="size-2.5" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 6.3 2.2 2.2 4.8-5" /></svg></span>Table held</p>
+            <p data-ticket-restaurant class="mt-2 text-lg font-semibold tracking-tight text-gray-900">Lumen Kitchen</p>
+            <dl class="mt-2 grid grid-cols-3 gap-2 text-xs">
+              <div><dt class="text-gray-400">Day</dt><dd data-ticket-day class="mt-0.5 font-semibold text-gray-900">Tue 29</dd></div>
+              <div><dt class="text-gray-400">Time</dt><dd data-ticket-time class="mt-0.5 font-semibold tabular-nums text-gray-900">7:30 PM</dd></div>
+              <div><dt class="text-gray-400">Guests</dt><dd data-ticket-guests class="mt-0.5 font-semibold tabular-nums text-gray-900">2</dd></div>
+            </dl>
+          </div>
+          <div class="relative h-4" aria-hidden="true"><span class="absolute top-1/2 -left-2 size-4 -translate-y-1/2 rounded-full bg-[#fff6ef] ring-1 ring-gray-200"></span><span class="absolute inset-x-3 top-1/2 border-t-2 border-dashed border-gray-200"></span><span class="absolute top-1/2 -right-2 size-4 -translate-y-1/2 rounded-full bg-[#fff6ef] ring-1 ring-gray-200"></span></div>
+          <div data-ticket-stub class="flex items-center justify-between gap-3 px-4 pt-2 pb-4">
+            <p class="font-mono text-xs text-gray-500">Code <span data-ticket-code class="font-semibold tracking-widest text-gray-900">K7-24</span></p>
+            <button type="button" data-done-button class="h-10 rounded-full bg-gray-900 text-white hover:bg-gray-700 px-5 text-sm font-semibold focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white focus-visible:outline-none h-9 px-4">Done</button>
+          </div>
+        </div>
+        <div data-step-panel="summary" hidden>
+          <button type="button" data-reopen-button class="flex h-12 items-center gap-2 rounded-full pr-5 pl-2 text-sm font-semibold text-gray-900 focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:outline-none"><span class="grid size-8 place-items-center rounded-full bg-emerald-500 text-white" aria-hidden="true"><svg class="size-4" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 6.3 2.2 2.2 4.8-5" /></svg></span><span data-summary-label>Tue 29 · 7:30 PM · 2</span></button>
+        </div>
+      </div>
+      <p data-live-region class="sr-only" aria-live="polite"></p>
+    </section>
+
+    <script>
+      ;(function () {
+        "use strict";
+        const STEP_ORDER = ['closed', 'guests', 'day', 'time', 'ticket', 'summary'];
+        const MORPH_DURATION_MS = 520;
+        const CODE_LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+        const DEMO_STEP_MS = 950;
+        function mount(root, options) {
+            const capsuleElement = root.querySelector('[data-capsule]');
+            const glowElement = root.querySelector('[data-capsule-glow]');
+            const stepPanels = Array.from(root.querySelectorAll('[data-step-panel]'));
+            const guestCountDisplay = root.querySelector('[data-guest-count]');
+            const guestMinusButton = root.querySelector('[data-guest-minus]');
+            const guestPlusButton = root.querySelector('[data-guest-plus]');
+            const dayButtons = Array.from(root.querySelectorAll('[data-day-button]'));
+            const timeButtons = Array.from(root.querySelectorAll('[data-time-button]'));
+            const liveRegion = root.querySelector('[data-live-region]');
+            const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let activeStep = 'closed';
+            let guestCount = 2;
+            let selectedDay = dayButtons.find((dayButton) => dayButton.getAttribute('aria-pressed') === 'true')?.dataset.day || 'Tomorrow';
+            let selectedTime = timeButtons.find((timeButton) => timeButton.getAttribute('aria-pressed') === 'true')?.dataset.time || '7:30 PM';
+            let morphAnimation = null;
+            let hasUserInteracted = false;
+            let demoTimerId = 0;
+            root.querySelector('[data-ticket-restaurant]').textContent = options.restaurantName;
+            function refreshGuests() {
+                guestCountDisplay.textContent = String(guestCount);
+                guestMinusButton.disabled = guestCount <= 1;
+                guestPlusButton.disabled = guestCount >= options.maxGuests;
+            }
+            function fillTicket() {
+                const codeLetter = CODE_LETTERS[Math.floor(Math.random() * CODE_LETTERS.length)];
+                root.querySelector('[data-ticket-day]').textContent = selectedDay;
+                root.querySelector('[data-ticket-time]').textContent = selectedTime;
+                root.querySelector('[data-ticket-guests]').textContent = String(guestCount);
+                root.querySelector('[data-ticket-code]').textContent = `${codeLetter}${Math.floor(Math.random() * 9) + 1}-${String(Math.floor(Math.random() * 90) + 10)}`;
+                root.querySelector('[data-summary-label]').textContent = `${selectedDay} · ${selectedTime} · ${guestCount}`;
+            }
+            // Swap the visible panel, then spring the capsule from its old size to the new one.
+            function goToStep(nextStep, shouldMoveFocus = true) {
+                const startRect = capsuleElement.getBoundingClientRect();
+                const startRadius = getComputedStyle(capsuleElement).borderRadius;
+                const previousPanel = stepPanels.find((stepPanel) => stepPanel.dataset.stepPanel === activeStep);
+                activeStep = nextStep;
+                capsuleElement.dataset.step = nextStep;
+                stepPanels.forEach((stepPanel) => { stepPanel.hidden = stepPanel.dataset.stepPanel !== nextStep; });
+                const nextPanel = stepPanels.find((stepPanel) => stepPanel.dataset.stepPanel === nextStep);
+                const endRect = capsuleElement.getBoundingClientRect();
+                const endRadius = getComputedStyle(capsuleElement).borderRadius;
+                if (!isReducedMotion && previousPanel !== nextPanel) {
+                    morphAnimation?.cancel();
+                    morphAnimation = capsuleElement.animate([
+                        { width: `${startRect.width}px`, height: `${startRect.height}px`, borderRadius: startRadius },
+                        { width: `${endRect.width}px`, height: `${endRect.height}px`, borderRadius: endRadius },
+                    ], { duration: MORPH_DURATION_MS, easing: 'linear(0, 0.18 6%, 0.6 16%, 0.95 28%, 1.07 38%, 1.04 50%, 0.995 66%, 1)' });
+                    nextPanel?.animate([
+                        { opacity: 0, transform: 'translateY(6px) scale(0.98)', filter: 'blur(4px)' },
+                        { opacity: 1, transform: 'translateY(0) scale(1)', filter: 'blur(0)' },
+                    ], { duration: 340, delay: 90, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
+                }
+                const focusTarget = nextPanel?.querySelector('button:not([disabled]):not([data-back-button])');
+                if (shouldMoveFocus)
+                    focusTarget?.focus({ preventScroll: true });
+            }
+            function stepBack() {
+                const stepIndex = STEP_ORDER.indexOf(activeStep);
+                if (activeStep === 'guests')
+                    goToStep('closed');
+                else if (stepIndex > 1 && stepIndex <= 3)
+                    goToStep(STEP_ORDER[stepIndex - 1]);
+            }
+            function stepForward() {
+                if (activeStep === 'guests')
+                    goToStep('day');
+                else if (activeStep === 'day')
+                    goToStep('time');
+                else if (activeStep === 'time') {
+                    fillTicket();
+                    goToStep('ticket');
+                    liveRegion.textContent = `Booked ${selectedDay} at ${selectedTime} for ${guestCount}`;
+                }
+            }
+            const handleRootClick = (clickEvent) => {
+                if (clickEvent.isTrusted)
+                    hasUserInteracted = true;
+                const clickedElement = clickEvent.target;
+                if (clickedElement.closest('[data-open-button]') || clickedElement.closest('[data-reopen-button]'))
+                    goToStep('guests');
+                else if (clickedElement.closest('[data-back-button]'))
+                    stepBack();
+                else if (clickedElement.closest('[data-next-button]'))
+                    stepForward();
+                else if (clickedElement.closest('[data-done-button]'))
+                    goToStep('summary');
+                else if (clickedElement.closest('[data-guest-minus]')) {
+                    guestCount = Math.max(1, guestCount - 1);
+                    refreshGuests();
+                }
+                else if (clickedElement.closest('[data-guest-plus]')) {
+                    guestCount = Math.min(options.maxGuests, guestCount + 1);
+                    refreshGuests();
+                }
+                else {
+                    const dayButton = clickedElement.closest('[data-day-button]');
+                    const timeButton = clickedElement.closest('[data-time-button]');
+                    if (dayButton) {
+                        selectedDay = dayButton.dataset.day || selectedDay;
+                        dayButtons.forEach((otherButton) => otherButton.setAttribute('aria-pressed', String(otherButton === dayButton)));
+                    }
+                    if (timeButton && !timeButton.disabled) {
+                        selectedTime = timeButton.dataset.time || selectedTime;
+                        timeButtons.forEach((otherButton) => otherButton.setAttribute('aria-pressed', String(otherButton === timeButton)));
+                    }
+                }
+            };
+            const handleKeyDown = (keyEvent) => {
+                hasUserInteracted = true;
+                if (keyEvent.key !== 'Escape')
+                    return;
+                if (activeStep === 'guests' || activeStep === 'day' || activeStep === 'time')
+                    goToStep('closed');
+                else if (activeStep === 'ticket')
+                    goToStep('summary');
+            };
+            const handlePointerMove = (pointerEvent) => {
+                const capsuleRect = capsuleElement.getBoundingClientRect();
+                glowElement.style.setProperty('--glow-x', `${pointerEvent.clientX - capsuleRect.left}px`);
+                glowElement.style.setProperty('--glow-y', `${pointerEvent.clientY - capsuleRect.top}px`);
+                glowElement.style.opacity = '1';
+            };
+            const handlePointerLeave = () => { glowElement.style.opacity = '0'; };
+            root.addEventListener('click', handleRootClick);
+            root.addEventListener('keydown', handleKeyDown);
+            root.addEventListener('pointermove', handlePointerMove);
+            root.addEventListener('pointerleave', handlePointerLeave);
+            refreshGuests();
+            // Walk through the booking once, the first time the card is seen, and stop on the ticket.
+            const demoSteps = [
+                () => goToStep('guests', false),
+                () => {
+                    guestCount = 3;
+                    refreshGuests();
+                },
+                () => goToStep('day', false),
+                () => goToStep('time', false),
+                () => {
+                    fillTicket();
+                    goToStep('ticket', false);
+                },
+            ];
+            function runDemoStep(stepIndex) {
+                if (hasUserInteracted || stepIndex >= demoSteps.length)
+                    return;
+                demoSteps[stepIndex]();
+                demoTimerId = window.setTimeout(() => runDemoStep(stepIndex + 1), DEMO_STEP_MS);
+            }
+            const demoObserver = options.autoDemo && !isReducedMotion && 'IntersectionObserver' in window
+                ? new IntersectionObserver((entryList) => {
+                    if (!entryList[entryList.length - 1].isIntersecting)
+                        return;
+                    demoObserver?.disconnect();
+                    demoTimerId = window.setTimeout(() => runDemoStep(0), 700);
+                }, { threshold: 0.6 })
+                : null;
+            demoObserver?.observe(root);
+            // With Reduce Motion there is no walkthrough; open on the time step so the choices are visible.
+            if (options.autoDemo && isReducedMotion)
+                goToStep('time', false);
+            return () => {
+                window.clearTimeout(demoTimerId);
+                demoObserver?.disconnect();
+                morphAnimation?.cancel();
+                root.removeEventListener('click', handleRootClick);
+                root.removeEventListener('keydown', handleKeyDown);
+                root.removeEventListener('pointermove', handlePointerMove);
+                root.removeEventListener('pointerleave', handlePointerLeave);
+            };
+        }
+
+        mount(document.querySelector('[data-tessera-root]'), { restaurantName: "Lumen Kitchen", maxGuests: 8, autoDemo: true })
+      })()
+    </script>
+  </body>
+</html>
