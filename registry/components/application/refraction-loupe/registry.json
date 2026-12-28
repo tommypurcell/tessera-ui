@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "name": "application-refraction-loupe",
+  "title": "Refraction Loupe",
+  "description": "A big glass lens over a photo, drawn by a WebGL shader: strong magnification in the middle that bends back at the rim, chromatic fringes at the edge, an inner shadow, a specular glint and a cast shadow. It springs after the pointer and stretches as it moves; wheel, pinch, buttons or keys zoom it, a slider sizes it, and it drifts slowly when left alone.",
+  "category": "application/media",
+  "section": "media",
+  "tier": "pro",
+  "frameworks": ["html", "react"],
+  "styling": "tailwind",
+  "tags": ["magnifier", "loupe", "lens", "zoom", "image", "photo", "webgl", "shader", "refraction", "glass"],
+  "useWhen": [
+    "A product, map, artwork or photo has fine detail people want to inspect without leaving the page or opening a lightbox.",
+    "You want inspection to feel physical: a large glass lens that follows the hand, not a flat zoomed box beside the image.",
+    "Keyboard and touch users need the same detail: arrow keys move the lens, plus and minus zoom, pinch works on phones."
+  ],
+  "avoidWhen": [
+    "People need the full image large or a set of images to browse; use `application-image-gallery-lightbox`.",
+    "You are comparing two versions of an image; use `application-comparison-slider`.",
+    "The image host does not send CORS headers: the shader cannot read the pixels (it falls back to canvas 2D only when the image is readable)."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The stage keeps a 4:3 ratio at every width and the lens diameter is a share of the stage width (30 to 70 percent, capped to the stage height), so it stays big on a 320 px phone; the caption and zoom controls wrap under the title on narrow cards.",
+  "accessibility": [
+    "The stage is a focusable image with a label that explains the controls; arrow keys move the lens (Shift for bigger steps) and plus or minus change zoom.",
+    "Zoom buttons are native buttons that disable at the limits, the zoom level is an output announced politely, and the size slider is a labelled native range.",
+    "Under prefers-reduced-motion the lens stops drifting and moves straight to its target without spring or stretch."
+  ],
+  "compatibleWith": ["application-image-gallery-lightbox", "application-comparison-slider", "application-image-cropper"],
+  "variants": [
+    {
+      "id": "refraction-loupe-1",
+      "title": "Glass loupe over a lake photo",
+      "description": "A white card with a mountain lake photo, a large refracting lens resting over the rowing boat, and zoom and size controls below.",
+      "source": {
+        "html": "../../../../public/examples/application/refraction-loupe/1.html",
+        "tsx": "tsx/RefractionLoupeVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": ["resting", "drifting", "following-pointer", "zoomed", "focus-visible"],
+      "accessibility": ["The zoom level is shown as text, not only through the lens."]
+    },
+    {
+      "id": "refraction-loupe-1-dark",
+      "title": "Glass loupe over a lake photo (Dark)",
+      "description": "The same loupe on a gray-900 card with a cool blue rim tint, a deeper cast shadow and translucent dark controls.",
+      "source": {
+        "html": "../../../../public/examples/application/refraction-loupe/1-dark.html",
+        "tsx": "tsx/RefractionLoupeVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": ["resting", "drifting", "following-pointer", "zoomed", "focus-visible"],
+      "accessibility": ["Control text uses gray-200 on translucent white to keep AA contrast on gray-900."]
+    }
+  ]
+}

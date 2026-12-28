@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "name": "application-drift-moodboard",
+  "title": "Drift Moodboard",
+  "description": "An endless moodboard: photo, palette and note cards repeat across a plane that never runs out. Drag to throw it with momentum, scroll or use arrow keys to pan, and it drifts when left alone. Cards sit on three depth layers that move at different speeds and shift with the pointer; click a photo and it grows from its card to fill the frame with a caption.",
+  "category": "application/media",
+  "section": "media",
+  "tier": "pro",
+  "frameworks": ["html", "react"],
+  "styling": "tailwind",
+  "tags": ["moodboard", "infinite canvas", "pan", "drag", "momentum", "gallery", "inspiration", "parallax", "lightbox"],
+  "useWhen": [
+    "Showing a body of visual work or inspiration as a place to wander: studio portfolios, brand directions, trip boards, collections.",
+    "You want a gallery that feels endless and tactile, where people throw the board around and open what catches their eye.",
+    "Mixing photos with small non-photo pins (palettes, notes) in one board."
+  ],
+  "avoidWhen": [
+    "People need to find a specific item or see everything in order; use a grid or `application-image-gallery-lightbox`.",
+    "There are only three to six images; repeats become obvious, so use `application-parallax-cover-flow`.",
+    "The page is mostly read on low-power devices where a constantly drifting layer is unwelcome; set `driftSpeed` to 0."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The board builds as many 150 by 178 px cells as it needs to cover the viewport plus one row and column, and rebuilds on resize, so a 320 px phone and a wide card both stay full with no seams; the viewport is a fixed 420 px tall and takes touch pans directly.",
+  "accessibility": [
+    "The canvas is a focusable region with a label explaining drag, scroll and arrow-key panning; photo cards are buttons and focusing one pans it into view (repeats are hidden from assistive tech and the tab order).",
+    "The expanded photo is a modal dialog with a Close button that takes focus, Escape closes it and focus returns to the card.",
+    "Under prefers-reduced-motion the board does not drift, throw or shift with the pointer, and photos open and close without the grow animation."
+  ],
+  "compatibleWith": ["application-image-gallery-lightbox", "application-parallax-cover-flow", "application-photo-wake-trail"],
+  "variants": [
+    {
+      "id": "drift-moodboard-1",
+      "title": "Late light moodboard",
+      "description": "A warm stone dotted canvas with white-framed landscape photos, a dusk palette and a note card, a title chip and a drag hint.",
+      "source": {
+        "html": "../../../../public/examples/application/drift-moodboard/1.html",
+        "tsx": "tsx/DriftMoodboardVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": ["drifting", "dragging", "throwing", "expanded", "focus-visible"],
+      "accessibility": ["Photo cards show their title on hover and focus as well as in their accessible name."]
+    },
+    {
+      "id": "drift-moodboard-1-dark",
+      "title": "Late light moodboard (Dark)",
+      "description": "The same board on a gray-950 dotted canvas with gray-800 frames, a dark vignette and deep card shadows.",
+      "source": {
+        "html": "../../../../public/examples/application/drift-moodboard/1-dark.html",
+        "tsx": "tsx/DriftMoodboardVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": ["drifting", "dragging", "throwing", "expanded", "focus-visible"],
+      "accessibility": ["Chip text uses white and gray-400 on a translucent gray-900 pane."]
+    }
+  ]
+}

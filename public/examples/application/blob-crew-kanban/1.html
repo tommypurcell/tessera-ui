@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en" class="font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blob Crew Kanban</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-3xl bg-white p-4 sm:p-6">
+    <section data-tessera-root class="relative isolate w-full overflow-hidden rounded-3xl bg-white ring-1 ring-gray-200 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_40px_-12px_rgba(0,0,0,0.12)] p-3 sm:p-4" aria-label="Agent release board">
+      <div class="flex items-start justify-between gap-3 px-1">
+        <div class="min-w-0">
+          <h2 class="text-base font-semibold tracking-tight text-gray-900">Release garden</h2>
+          <p class="mt-0.5 truncate text-xs text-gray-500">Small agents, steady progress</p>
+        </div>
+        <div class="flex shrink-0 items-center gap-1.5 rounded-full bg-gray-100 text-gray-900 py-1 pr-3 pl-2 text-sm font-semibold tabular-nums" aria-label="Team clock">
+          <span data-clock-sun class="text-amber-500" aria-hidden="true"><svg class="size-4" viewBox="0 0 20 20" fill="currentColor"><circle cx="10" cy="10" r="4" /><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6 16 16M4 16l1.4-1.4M14.6 5.4 16 4" /></g></svg></span>
+          <span data-clock-moon hidden class="text-indigo-500" aria-hidden="true"><svg class="size-4" viewBox="0 0 20 20" fill="currentColor"><path d="M15.8 12.6A6.6 6.6 0 0 1 7.4 4.2a6.6 6.6 0 1 0 8.4 8.4Z" /></svg></span>
+          <span data-clock-label>07:50</span>
+        </div>
+      </div>
+      <div class="mt-3 flex items-center gap-2 px-1">
+        <ul data-crew-list class="flex items-center -space-x-1" aria-label="Agent crew"></ul>
+        <p class="text-xs text-gray-500"><span data-busy-count class="font-semibold tabular-nums text-gray-900">0</span> of 5 agents busy</p>
+      </div>
+      <div data-board class="relative mt-3 grid grid-cols-2 gap-2 lg:grid-cols-4">
+    
+          <section class="flex min-w-0 flex-col rounded-2xl bg-gray-50 ring-1 ring-gray-200/70 p-2" aria-labelledby="blob-crew-todo-heading">
+            <div class="flex h-7 items-center justify-between gap-1 px-1">
+              <h3 id="blob-crew-todo-heading" class="flex min-w-0 items-center gap-1.5 text-[13px] font-semibold text-gray-900"><span class="size-2 shrink-0 rounded-full bg-gray-400" aria-hidden="true"></span><span class="truncate">Todo</span><span data-column-count="todo" class="font-normal tabular-nums text-gray-400">0</span></h3>
+            </div>
+            <ol data-column-list="todo" class="mt-1.5 flex min-h-[64px] flex-col gap-1.5" aria-label="Todo cards"></ol>
+          </section>
+    
+          <section class="flex min-w-0 flex-col rounded-2xl bg-gray-50 ring-1 ring-gray-200/70 p-2" aria-labelledby="blob-crew-working-heading">
+            <div class="flex h-7 items-center justify-between gap-1 px-1">
+              <h3 id="blob-crew-working-heading" class="flex min-w-0 items-center gap-1.5 text-[13px] font-semibold text-gray-900"><span class="size-2 shrink-0 rounded-full bg-violet-500" aria-hidden="true"></span><span class="truncate">Working</span><span data-column-count="working" class="font-normal tabular-nums text-gray-400">0</span></h3>
+            </div>
+            <ol data-column-list="working" class="mt-1.5 flex min-h-[64px] flex-col gap-1.5" aria-label="Working cards"></ol>
+          </section>
+    
+          <section class="flex min-w-0 flex-col rounded-2xl bg-gray-50 ring-1 ring-gray-200/70 p-2" aria-labelledby="blob-crew-ready-heading">
+            <div class="flex h-7 items-center justify-between gap-1 px-1">
+              <h3 id="blob-crew-ready-heading" class="flex min-w-0 items-center gap-1.5 text-[13px] font-semibold text-gray-900"><span class="size-2 shrink-0 rounded-full bg-amber-400" aria-hidden="true"></span><span class="truncate">Ready</span><span data-column-count="ready" class="font-normal tabular-nums text-gray-400">0</span></h3>
+            </div>
+            <ol data-column-list="ready" class="mt-1.5 flex min-h-[64px] flex-col gap-1.5" aria-label="Ready cards"></ol>
+              <button type="button" data-approve-button disabled class="mt-1.5 h-7 w-full rounded-lg bg-gray-900 text-white hover:bg-gray-700 disabled:bg-gray-200 disabled:text-gray-400 focus-visible:ring-offset-white px-2.5 text-xs font-semibold tabular-nums focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:outline-none">Approve <span data-approve-count>0</span></button>
+          </section>
+    
+          <section class="flex min-w-0 flex-col rounded-2xl bg-gray-50 ring-1 ring-gray-200/70 p-2" aria-labelledby="blob-crew-shipped-heading">
+            <div class="flex h-7 items-center justify-between gap-1 px-1">
+              <h3 id="blob-crew-shipped-heading" class="flex min-w-0 items-center gap-1.5 text-[13px] font-semibold text-gray-900"><span class="size-2 shrink-0 rounded-full bg-emerald-500" aria-hidden="true"></span><span class="truncate">Shipped</span><span data-column-count="shipped" class="font-normal tabular-nums text-gray-400">0</span></h3>
+            </div>
+            <ol data-column-list="shipped" class="mt-1.5 flex min-h-[64px] flex-col gap-1.5" aria-label="Shipped cards"></ol>
+          </section>
+        <div data-carry-layer class="pointer-events-none absolute inset-0 z-20" aria-hidden="true"></div>
+      </div>
+      <p data-live-region class="sr-only" aria-live="polite"></p>
+      <ul data-card-template hidden>
+        <li data-card data-column="todo" class="group/card relative list-none rounded-xl border border-gray-200 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.05)] data-[column=working]:border-violet-200 data-[column=ready]:border-gray-200 data-[column=shipped]:border-emerald-300 data-[column=shipped]:bg-emerald-50/70 p-2 pr-2.5 transition-[translate,box-shadow] duration-200 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+          <div class="flex items-center justify-between gap-1 text-[10px] leading-4">
+            <span data-card-number class="tabular-nums text-gray-400">#400</span>
+            <span class="flex min-w-0 items-center gap-1 text-gray-500"><span data-card-tag-dot class="size-1.5 shrink-0 rounded-full"></span><span data-card-tag class="truncate">Feature</span></span>
+          </div>
+          <p data-card-title class="truncate text-[13px] leading-5 font-semibold text-gray-900">Card</p>
+          <div data-status="todo" class="flex items-center gap-1 text-[11px] leading-4 text-gray-500"><svg class="size-3 shrink-0" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2 2"><circle cx="6" cy="6" r="4.5" /></svg><span class="truncate">Next in line</span></div>
+          <div data-status="working" hidden>
+            <p data-card-step class="truncate text-[11px] leading-4 text-gray-500">Reading the code</p>
+            <div class="mt-1 mr-5 h-1 overflow-hidden rounded-full bg-gray-100"><div data-card-progress class="h-full w-0 rounded-full transition-[width] duration-700 ease-out motion-reduce:transition-none"></div></div>
+          </div>
+          <div data-status="ready" hidden class="flex items-center justify-between gap-1 text-[11px] leading-4"><span class="flex min-w-0 items-center gap-1 text-gray-600"><svg class="size-3 shrink-0 text-emerald-500" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 6.3 2.2 2.2 4.8-5" /></svg><span class="truncate">Tests pass</span></span><span class="shrink-0 tabular-nums"><span data-card-added class="text-emerald-600">+0</span> <span data-card-removed class="text-rose-500">-0</span></span></div>
+          <div data-status="shipped" hidden class="flex items-center gap-1 text-[11px] leading-4 text-emerald-700"><span class="grid size-3.5 shrink-0 place-items-center rounded-full bg-emerald-500 text-white"><svg class="size-2.5" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 6.3 2.2 2.2 4.8-5" /></svg></span><span data-card-shipped-at class="truncate">Shipped</span></div>
+          <span data-card-agent hidden class="absolute right-1.5 bottom-1.5 size-5"></span>
+        </li>
+      </ul>
+    </section>
+
+    <script>
+      ;(function () {
+        "use strict";
+        const CREW_AGENTS = [
+            { name: 'Pip', colorFrom: '#c4b5fd', colorTo: '#7c3aed' },
+            { name: 'Mochi', colorFrom: '#fdba74', colorTo: '#ea580c' },
+            { name: 'Kiwi', colorFrom: '#67e8f9', colorTo: '#0284c7' },
+            { name: 'Juno', colorFrom: '#f9a8d4', colorTo: '#db2777' },
+            { name: 'Taro', colorFrom: '#fde047', colorTo: '#d97706' },
+        ];
+        const TAG_COLOR_MAP = { Bug: '#f43f5e', Feature: '#6366f1', Speed: '#f59e0b', Design: '#ec4899', Safety: '#10b981' };
+        const CARD_IDEAS = [
+            ['Refine empty screens', 'Bug'], ['Add workspace roles', 'Feature'], ['Warm the preview cache', 'Speed'], ['Polish keyboard paths', 'Design'],
+            ['Check permission edges', 'Safety'], ['Add saved collections', 'Feature'], ['Trim the image payload', 'Speed'], ['Resolve calendar drift', 'Bug'],
+            ['Simplify first steps', 'Design'], ['Verify rate limits', 'Safety'], ['Connect team schedules', 'Feature'], ['Pack upload previews', 'Speed'],
+            ['Keep a recovery window', 'Feature'], ['Guard repeated actions', 'Bug'], ['Refresh invitation copy', 'Design'], ['Record approval history', 'Safety'],
+        ];
+        const WORK_STEPS = ['Reading the code', 'Writing the change', 'Running the tests'];
+        const VISIBLE_LIMIT_MAP = { todo: 3, working: 3, ready: 3, shipped: 3 };
+        // Narrow cards keep fewer cards per column so the whole board fits a phone screen.
+        const COMPACT_LIMIT_MAP = { todo: 2, working: 2, ready: 1, shipped: 1 };
+        const COMPACT_WIDTH = 420;
+        const BLOB_SHAPES = ['58% 42% 47% 53% / 52% 46% 54% 48%', '44% 56% 60% 40% / 45% 58% 42% 55%', '52% 48% 40% 60% / 60% 42% 58% 40%'];
+        const IDLE_AUTO_APPROVE_MS = 4500;
+        const MINUTES_PER_TICK = 10;
+        function formatClock(totalMinutes) {
+            const dayMinutes = ((totalMinutes % 1440) + 1440) % 1440;
+            return `${String(Math.floor(dayMinutes / 60)).padStart(2, '0')}:${String(dayMinutes % 60).padStart(2, '0')}`;
+        }
+        function buildBlobElement(agent, sizeClass, isAnimated) {
+            const blobElement = document.createElement('span');
+            blobElement.className = `relative block ${sizeClass} shadow-[inset_-2px_-3px_6px_rgba(0,0,0,0.18),inset_2px_2px_5px_rgba(255,255,255,0.55),0_4px_10px_-2px_rgba(0,0,0,0.25)]`;
+            blobElement.style.background = `radial-gradient(circle at 32% 28%, ${agent.colorFrom}, ${agent.colorTo} 78%)`;
+            blobElement.style.borderRadius = BLOB_SHAPES[0];
+            const eyesElement = document.createElement('span');
+            eyesElement.dataset.blobEyes = '';
+            eyesElement.className = 'absolute inset-x-0 top-[36%] flex justify-center gap-[18%] transition-transform duration-200 ease-out';
+            for (let eyeIndex = 0; eyeIndex < 2; eyeIndex++) {
+                const eyeElement = document.createElement('span');
+                eyeElement.className = 'block h-[26%] w-[16%] min-h-1 min-w-[3px] rounded-full bg-gray-950/85';
+                eyeElement.style.aspectRatio = '0.62';
+                eyesElement.append(eyeElement);
+            }
+            blobElement.append(eyesElement);
+            if (isAnimated && typeof blobElement.animate === 'function') {
+                blobElement.animate(BLOB_SHAPES.map((shape) => ({ borderRadius: shape })), { duration: 2600 + Math.random() * 1200, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' });
+            }
+            return blobElement;
+        }
+        function mount(root, options) {
+            const limitMap = root.clientWidth < COMPACT_WIDTH ? COMPACT_LIMIT_MAP : VISIBLE_LIMIT_MAP;
+            const boardElement = root.querySelector('[data-board]');
+            const carryLayer = root.querySelector('[data-carry-layer]');
+            const cardTemplate = root.querySelector('[data-card-template] [data-card]');
+            const crewList = root.querySelector('[data-crew-list]');
+            const busyCountDisplay = root.querySelector('[data-busy-count]');
+            const approveButton = root.querySelector('[data-approve-button]');
+            const approveCountDisplay = root.querySelector('[data-approve-count]');
+            const clockLabel = root.querySelector('[data-clock-label]');
+            const clockSunElement = root.querySelector('[data-clock-sun]');
+            const clockMoonElement = root.querySelector('[data-clock-moon]');
+            const liveRegion = root.querySelector('[data-live-region]');
+            const columnListMap = {};
+            const columnCountMap = {};
+            for (const columnId of ['todo', 'working', 'ready', 'shipped']) {
+                columnListMap[columnId] = root.querySelector(`[data-column-list="${columnId}"]`);
+                columnCountMap[columnId] = root.querySelector(`[data-column-count="${columnId}"]`);
+            }
+            const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const cards = [];
+            let shippedTotal = 18;
+            let nextCardNumber = 401;
+            let ideaIndex = 0;
+            let clockMinutes = 7 * 60 + 50;
+            let isCarrying = false;
+            let isVisible = true;
+            let isDestroyed = false;
+            let tickTimerId = 0;
+            let lastInteractionTime = 0;
+            const crewAgents = CREW_AGENTS.map((agentData) => {
+                const avatarElement = document.createElement('li');
+                avatarElement.className = 'relative grid size-7 place-items-center rounded-full ring-2 ring-transparent transition-[box-shadow,opacity] duration-300 data-[busy=true]:opacity-40';
+                avatarElement.title = agentData.name;
+                avatarElement.append(buildBlobElement(agentData, 'size-6', !isReducedMotion));
+                const nameElement = document.createElement('span');
+                nameElement.className = 'sr-only';
+                nameElement.textContent = agentData.name;
+                avatarElement.append(nameElement);
+                crewList.append(avatarElement);
+                return { ...agentData, busyCardNumber: 0, avatarElement };
+            });
+            function announce(message) {
+                liveRegion.textContent = message;
+            }
+            function cardsIn(columnId) {
+                return cards.filter((boardCard) => boardCard.column === columnId);
+            }
+            function renderCardStatus(boardCard) {
+                const cardElement = boardCard.element;
+                cardElement.dataset.column = boardCard.column;
+                cardElement.querySelectorAll('[data-status]').forEach((statusElement) => {
+                    statusElement.hidden = statusElement.dataset.status !== boardCard.column;
+                });
+                const progressElement = cardElement.querySelector('[data-card-progress]');
+                const agentSlot = cardElement.querySelector('[data-card-agent]');
+                const stepDisplay = cardElement.querySelector('[data-card-step]');
+                const agent = crewAgents[boardCard.agentIndex];
+                progressElement.style.width = `${Math.min(100, boardCard.progress)}%`;
+                if (agent)
+                    progressElement.style.background = `linear-gradient(90deg, ${agent.colorFrom}, ${agent.colorTo})`;
+                stepDisplay.textContent = WORK_STEPS[Math.min(2, Math.floor(boardCard.progress / 34))];
+                const isWorking = boardCard.column === 'working' && Boolean(agent);
+                agentSlot.hidden = !isWorking;
+                if (isWorking && !agentSlot.firstChild && agent)
+                    agentSlot.append(buildBlobElement(agent, 'size-5', !isReducedMotion));
+                if (!isWorking)
+                    agentSlot.replaceChildren();
+            }
+            function createCard(column, progress = 0, agentIndex = -1) {
+                const [title, tag] = CARD_IDEAS[ideaIndex % CARD_IDEAS.length];
+                ideaIndex += 1;
+                const element = cardTemplate.cloneNode(true);
+                const boardCard = { cardNumber: nextCardNumber, title, tag, column, progress, agentIndex, element };
+                nextCardNumber += 1;
+                element.querySelector('[data-card-number]').textContent = `#${boardCard.cardNumber}`;
+                element.querySelector('[data-card-title]').textContent = title;
+                element.querySelector('[data-card-tag]').textContent = tag;
+                element.querySelector('[data-card-tag-dot]').style.background = TAG_COLOR_MAP[tag];
+                element.querySelector('[data-card-added]').textContent = `+${20 + Math.floor(Math.random() * 160)}`;
+                element.querySelector('[data-card-removed]').textContent = `-${2 + Math.floor(Math.random() * 40)}`;
+                element.querySelector('[data-card-shipped-at]').textContent = `Shipped ${formatClock(clockMinutes - 20 * cards.length)}`;
+                if (agentIndex >= 0)
+                    crewAgents[agentIndex].busyCardNumber = boardCard.cardNumber;
+                cards.push(boardCard);
+                renderCardStatus(boardCard);
+                columnListMap[column].append(element);
+                return boardCard;
+            }
+            function refreshCounts() {
+                columnCountMap.todo.textContent = String(cardsIn('todo').length);
+                columnCountMap.working.textContent = String(cardsIn('working').length);
+                columnCountMap.ready.textContent = String(cardsIn('ready').length);
+                columnCountMap.shipped.textContent = String(shippedTotal);
+                const readyCount = cardsIn('ready').length;
+                approveCountDisplay.textContent = String(readyCount);
+                approveButton.disabled = readyCount === 0 || isCarrying;
+                const busyCount = crewAgents.filter((agent) => agent.busyCardNumber > 0).length;
+                busyCountDisplay.textContent = String(busyCount);
+                crewAgents.forEach((agent) => { agent.avatarElement.dataset.busy = String(agent.busyCardNumber > 0); });
+            }
+            function captureCardRects() {
+                const rectMap = new Map();
+                cards.forEach(({ element }) => { if (element.isConnected)
+                    rectMap.set(element, element.getBoundingClientRect()); });
+                return rectMap;
+            }
+            function playFlip(beforeRects) {
+                if (isReducedMotion)
+                    return;
+                beforeRects.forEach((beforeRect, cardElement) => {
+                    if (!cardElement.isConnected || cardElement.parentElement === carryLayer)
+                        return;
+                    const afterRect = cardElement.getBoundingClientRect();
+                    const deltaX = beforeRect.left - afterRect.left;
+                    const deltaY = beforeRect.top - afterRect.top;
+                    if (Math.abs(deltaX) < 1 && Math.abs(deltaY) < 1)
+                        return;
+                    cardElement.animate([{ transform: `translate(${deltaX}px, ${deltaY}px)` }, { transform: 'translate(0, 0)' }], { duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)' });
+                });
+            }
+            function trimColumn(columnId) {
+                const columnCards = cardsIn(columnId);
+                while (columnCards.length > limitMap[columnId]) {
+                    const oldestCard = columnCards.pop();
+                    cards.splice(cards.indexOf(oldestCard), 1);
+                    oldestCard.element.remove();
+                }
+            }
+            async function carryCard(boardCard, destination, agent) {
+                const destinationList = columnListMap[destination];
+                if (isReducedMotion) {
+                    boardCard.column = destination;
+                    destinationList.prepend(boardCard.element);
+                    renderCardStatus(boardCard);
+                    return;
+                }
+                const boardRect = boardElement.getBoundingClientRect();
+                const startRect = boardCard.element.getBoundingClientRect();
+                const beforeRects = captureCardRects();
+                const placeholder = document.createElement('li');
+                placeholder.className = 'list-none rounded-xl';
+                placeholder.style.height = `${startRect.height}px`;
+                destinationList.prepend(placeholder);
+                const cardElement = boardCard.element;
+                carryLayer.append(cardElement);
+                Object.assign(cardElement.style, { position: 'absolute', left: `${startRect.left - boardRect.left}px`, top: `${startRect.top - boardRect.top}px`, width: `${startRect.width}px`, margin: '0' });
+                playFlip(beforeRects);
+                const endRect = placeholder.getBoundingClientRect();
+                const deltaX = endRect.left - startRect.left;
+                const deltaY = endRect.top - startRect.top;
+                let flyingBlob = null;
+                if (agent) {
+                    const avatarRect = agent.avatarElement.getBoundingClientRect();
+                    flyingBlob = buildBlobElement(agent, 'size-8', true);
+                    flyingBlob.style.position = 'absolute';
+                    flyingBlob.style.left = `${startRect.right - boardRect.left - 26}px`;
+                    flyingBlob.style.top = `${startRect.bottom - boardRect.top - 22}px`;
+                    carryLayer.append(flyingBlob);
+                    const fromX = avatarRect.left - (startRect.right - 26);
+                    const fromY = avatarRect.top - (startRect.bottom - 22);
+                    await flyingBlob.animate([
+                        { transform: `translate(${fromX}px, ${fromY}px) scale(0.7)` },
+                        { transform: `translate(${fromX * 0.5}px, ${fromY * 0.5 - 30}px) scale(1.05, 0.95)`, offset: 0.55 },
+                        { transform: 'translate(0, 0) scale(1.25, 0.75)', offset: 0.85 },
+                        { transform: 'translate(0, 0) scale(1)' },
+                    ], { duration: 520, easing: 'cubic-bezier(.4,0,.2,1)' }).finished;
+                }
+                const lift = Math.min(60, 24 + Math.abs(deltaX) * 0.12);
+                const carryFrames = [
+                    { transform: 'translate(0, 0) rotate(0deg) scale(1)', boxShadow: '0 1px 2px rgba(0,0,0,0.08)' },
+                    { transform: `translate(0, -8px) rotate(-3deg) scale(1.05)`, boxShadow: '0 18px 30px -12px rgba(0,0,0,0.35)', offset: 0.18 },
+                    { transform: `translate(${deltaX * 0.5}px, ${deltaY * 0.5 - lift}px) rotate(${deltaX > 0 ? 4 : -4}deg) scale(1.06)`, boxShadow: '0 24px 40px -14px rgba(0,0,0,0.35)', offset: 0.55 },
+                    { transform: `translate(${deltaX}px, ${deltaY}px) rotate(0deg) scale(1)`, boxShadow: '0 1px 2px rgba(0,0,0,0.08)' },
+                ];
+                const carryOptions = { duration: 1000, easing: 'cubic-bezier(.45,0,.25,1)', fill: 'forwards' };
+                const cardAnimation = cardElement.animate(carryFrames, carryOptions);
+                const blobAnimation = flyingBlob?.animate([
+                    { transform: 'translate(0, 0) scale(1)' },
+                    { transform: 'translate(0, -8px) scale(0.92, 1.1)', offset: 0.18 },
+                    { transform: `translate(${deltaX * 0.5}px, ${deltaY * 0.5 - lift - 6}px) scale(1.08, 0.94)`, offset: 0.55 },
+                    { transform: `translate(${deltaX}px, ${deltaY}px) scale(1.3, 0.72)`, offset: 0.92 },
+                    { transform: `translate(${deltaX}px, ${deltaY}px) scale(1)` },
+                ], carryOptions);
+                await cardAnimation.finished;
+                if (blobAnimation)
+                    await blobAnimation.finished;
+                cardAnimation.cancel();
+                cardElement.removeAttribute('style');
+                placeholder.replaceWith(cardElement);
+                boardCard.column = destination;
+                renderCardStatus(boardCard);
+                if (flyingBlob) {
+                    const blobToRemove = flyingBlob;
+                    blobToRemove.animate([{ opacity: 1, transform: `translate(${deltaX}px, ${deltaY}px) scale(1)` }, { opacity: 0, transform: `translate(${deltaX + 6}px, ${deltaY + 4}px) scale(0.5)` }], { duration: 260, fill: 'forwards' }).finished.then(() => blobToRemove.remove());
+                }
+            }
+            async function startNextCard() {
+                const idleAgentIndex = crewAgents.findIndex((agent) => agent.busyCardNumber === 0);
+                const nextCard = cardsIn('todo')[0];
+                if (idleAgentIndex < 0 || !nextCard || cardsIn('working').length >= limitMap.working)
+                    return false;
+                const agent = crewAgents[idleAgentIndex];
+                agent.busyCardNumber = nextCard.cardNumber;
+                nextCard.agentIndex = idleAgentIndex;
+                nextCard.progress = 4;
+                refreshCounts();
+                await carryCard(nextCard, 'working', agent);
+                announce(`${agent.name} started ${nextCard.title}`);
+                return true;
+            }
+            async function finishCard(boardCard) {
+                const agent = crewAgents[boardCard.agentIndex];
+                await carryCard(boardCard, 'ready', agent);
+                if (agent)
+                    agent.busyCardNumber = 0;
+                boardCard.agentIndex = -1;
+                renderCardStatus(boardCard);
+                announce(`${boardCard.title} is ready for approval`);
+            }
+            async function approveReadyCards() {
+                const readyCards = cardsIn('ready');
+                if (readyCards.length === 0)
+                    return;
+                isCarrying = true;
+                refreshCounts();
+                for (const readyCard of readyCards.slice().reverse()) {
+                    readyCard.element.querySelector('[data-card-shipped-at]').textContent = `Shipped ${formatClock(clockMinutes)}`;
+                    await carryCard(readyCard, 'shipped', null);
+                    // Keep the newest card first in the shared list so trimming drops the oldest.
+                    cards.splice(cards.indexOf(readyCard), 1);
+                    cards.unshift(readyCard);
+                    shippedTotal += 1;
+                    const beforeRects = captureCardRects();
+                    trimColumn('shipped');
+                    playFlip(beforeRects);
+                    refreshCounts();
+                }
+                announce(`Shipped ${readyCards.length} card${readyCards.length === 1 ? '' : 's'}`);
+                isCarrying = false;
+                refreshCounts();
+            }
+            function refreshClock() {
+                clockLabel.textContent = formatClock(clockMinutes);
+                const hour = Math.floor((((clockMinutes % 1440) + 1440) % 1440) / 60);
+                const isNight = hour >= 19 || hour < 6;
+                clockSunElement.hidden = isNight;
+                clockMoonElement.hidden = !isNight;
+            }
+            async function runFactoryStep() {
+                if (isDestroyed)
+                    return;
+                clockMinutes += MINUTES_PER_TICK;
+                refreshClock();
+                if (!isCarrying) {
+                    isCarrying = true;
+                    refreshCounts();
+                    const finishedCard = cardsIn('working').find((boardCard) => boardCard.progress >= 100);
+                    if (finishedCard && cardsIn('ready').length < limitMap.ready) {
+                        await finishCard(finishedCard);
+                    }
+                    else {
+                        cardsIn('working').forEach((boardCard) => {
+                            boardCard.progress = Math.min(100, boardCard.progress + 14 + Math.random() * 22);
+                            renderCardStatus(boardCard);
+                        });
+                        const didStart = Math.random() < 0.7 ? await startNextCard() : false;
+                        if (!didStart && cardsIn('todo').length < limitMap.todo) {
+                            const beforeRects = captureCardRects();
+                            const newCard = createCard('todo');
+                            playFlip(beforeRects);
+                            if (!isReducedMotion)
+                                newCard.element.animate([{ opacity: 0, transform: 'translateY(10px) scale(0.96)' }, { opacity: 1, transform: 'none' }], { duration: 360, easing: 'ease-out' });
+                        }
+                    }
+                    isCarrying = false;
+                    refreshCounts();
+                    const isIdle = performance.now() - lastInteractionTime > IDLE_AUTO_APPROVE_MS;
+                    if (options.autoApprove && isIdle && cardsIn('ready').length >= limitMap.ready)
+                        await approveReadyCards();
+                }
+                scheduleNextStep();
+            }
+            function scheduleNextStep() {
+                window.clearTimeout(tickTimerId);
+                tickTimerId = 0;
+                if (isDestroyed || !isVisible || document.hidden)
+                    return;
+                tickTimerId = window.setTimeout(runFactoryStep, options.tickMs);
+            }
+            const handleApproveClick = () => {
+                lastInteractionTime = performance.now();
+                if (!isCarrying)
+                    approveReadyCards();
+            };
+            const handlePointerMove = (pointerEvent) => {
+                root.querySelectorAll('[data-blob-eyes]').forEach((eyesElement) => {
+                    const eyesRect = eyesElement.getBoundingClientRect();
+                    const deltaX = pointerEvent.clientX - (eyesRect.left + eyesRect.width / 2);
+                    const deltaY = pointerEvent.clientY - (eyesRect.top + eyesRect.height / 2);
+                    const distance = Math.max(1, Math.hypot(deltaX, deltaY));
+                    const reach = Math.min(1, distance / 120) * 2.2;
+                    eyesElement.style.transform = `translate(${(deltaX / distance) * reach}px, ${(deltaY / distance) * reach}px)`;
+                });
+            };
+            const handlePointerLeave = () => {
+                root.querySelectorAll('[data-blob-eyes]').forEach((eyesElement) => { eyesElement.style.transform = ''; });
+            };
+            const handleVisibilityChange = () => scheduleNextStep();
+            createCard('shipped');
+            createCard('shipped');
+            createCard('ready');
+            createCard('working', 62, 0);
+            createCard('working', 22, 1);
+            createCard('todo');
+            createCard('todo');
+            createCard('todo');
+            ['todo', 'shipped'].forEach((columnId) => {
+                while (cardsIn(columnId).length > limitMap[columnId]) {
+                    const extraCard = columnId === 'todo' ? cardsIn(columnId)[cardsIn(columnId).length - 1] : cardsIn(columnId)[0];
+                    cards.splice(cards.indexOf(extraCard), 1);
+                    extraCard.element.remove();
+                }
+            });
+            refreshClock();
+            refreshCounts();
+            approveButton.addEventListener('click', handleApproveClick);
+            root.addEventListener('pointermove', handlePointerMove);
+            root.addEventListener('pointerleave', handlePointerLeave);
+            document.addEventListener('visibilitychange', handleVisibilityChange);
+            const visibilityObserver = 'IntersectionObserver' in window
+                ? new IntersectionObserver((entryList) => {
+                    isVisible = entryList[entryList.length - 1].isIntersecting;
+                    scheduleNextStep();
+                })
+                : null;
+            visibilityObserver?.observe(root);
+            scheduleNextStep();
+            return () => {
+                isDestroyed = true;
+                window.clearTimeout(tickTimerId);
+                visibilityObserver?.disconnect();
+                approveButton.removeEventListener('click', handleApproveClick);
+                root.removeEventListener('pointermove', handlePointerMove);
+                root.removeEventListener('pointerleave', handlePointerLeave);
+                document.removeEventListener('visibilitychange', handleVisibilityChange);
+                cards.forEach(({ element }) => element.remove());
+                crewList.replaceChildren();
+                carryLayer.replaceChildren();
+            };
+        }
+
+        mount(document.querySelector('[data-tessera-root]'), { tickMs: 1300, autoApprove: true })
+      })()
+    </script>
+  </body>
+</html>

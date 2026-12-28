@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "name": "application-feedback-bloom-button",
+  "title": "Feedback Bloom Button",
+  "description": "One shape that blooms from a floating Feedback pill into a small form with five faces and a note, then into a thank-you with a drawn check, then folds back into the pill. The shell springs between sizes and corner radii while the content cross-fades with a blur.",
+  "category": "application/forms",
+  "section": "forms-and-flows",
+  "tier": "pro",
+  "frameworks": ["html", "react"],
+  "styling": "tailwind",
+  "tags": ["feedback", "form", "morph", "rating", "survey", "floating button", "spring", "widget"],
+  "useWhen": [
+    "Collecting quick in-product feedback on a new feature without leaving the page or opening a modal.",
+    "A floating corner widget that must stay small until asked, then hold a rating and an optional note.",
+    "You want the button, form and thank-you to read as one object, so users see where the form came from and where it went."
+  ],
+  "avoidWhen": [
+    "You need a long survey with several questions; use `application-survey-progress-header` with a full form.",
+    "The rating is the whole interaction and lives inline in a page; use `application-rating-input-emoji` or `application-nps-rating-scale`.",
+    "Feedback is about one AI answer; use `application-response-feedback` beside the message."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The shell is anchored to the bottom-right corner of its container; the open form is 320 px wide or the container width minus 32 px, whichever is smaller, so it never overflows on phones, and its height follows its content.",
+  "accessibility": [
+    "Native radio inputs inside a fieldset with a legend give the five faces arrow-key navigation and labels; the chosen word is announced politely.",
+    "The open form is a labelled dialog region; Esc or the close button folds it back and returns focus to the pill.",
+    "Sending without a rating shows an alert message and moves focus to the faces; a polite status region announces open and sent.",
+    "Under prefers-reduced-motion the views swap without the spring, blur or shake."
+  ],
+  "compatibleWith": ["application-rating-input-emoji", "application-nps-rating-scale", "application-response-feedback"],
+  "variants": [
+    {
+      "id": "feedback-bloom-button-1",
+      "title": "Feedback pill that blooms into a form",
+      "description": "An editor window on white with an indigo Feedback pill in the corner that springs open into a white form card.",
+      "source": {
+        "html": "../../../../public/examples/application/feedback-bloom-button/1.html",
+        "tsx": "tsx/FeedbackBloomButtonVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": ["closed", "open", "invalid", "sending", "thanks", "hover", "focus-visible"],
+      "accessibility": ["The selected face changes shape, lift and color, not color alone."]
+    },
+    {
+      "id": "feedback-bloom-button-1-dark",
+      "title": "Feedback pill that blooms into a form (Dark)",
+      "description": "The same widget on gray-900 with a gray-800 shell, an indigo glow instead of a drop shadow and an indigo Send button.",
+      "source": {
+        "html": "../../../../public/examples/application/feedback-bloom-button/1-dark.html",
+        "tsx": "tsx/FeedbackBloomButtonVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": ["closed", "open", "invalid", "sending", "thanks", "hover", "focus-visible"],
+      "accessibility": ["Gray-400 secondary text on gray-800 keeps AA contrast."]
+    }
+  ]
+}

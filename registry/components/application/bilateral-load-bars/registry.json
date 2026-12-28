@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "name": "application-bilateral-load-bars",
+  "title": "Bilateral Load Bars",
+  "description": "A live left-versus-right effort chart: muscle groups sit in a center column grouped by body region with mirrored heat bars growing out to each side, the bars breathe through a walking or running step cycle (the right side half a step behind the left), foot markers light on stance, a balance meter tracks the left/right split, and moving the pointer across the panel scrubs through the step.",
+  "category": "application/charts",
+  "section": "charts",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "bilateral",
+    "mirrored bars",
+    "butterfly chart",
+    "symmetry",
+    "muscles",
+    "gait",
+    "fitness",
+    "heat",
+    "live data"
+  ],
+  "useWhen": [
+    "A fitness, running or rehab product compares the left and right side of the body, muscle by muscle, over a movement.",
+    "Any two-sided comparison across many rows (before/after, two teams, two variants) where a mirrored layout is easier to read than paired bars.",
+    "You want a data panel that feels alive, with values that pulse through a cycle and can be scrubbed."
+  ],
+  "avoidWhen": [
+    "You compare one value per row between two items without a time cycle; use `application-stat-comparison-bars`.",
+    "You need exact numbers for clinical reporting; the bars show relative effort and the demo curves are illustrative.",
+    "More than about twelve rows; the panel grows tall and the labels crowd."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "Each row is a three-column grid with a fixed 92 to 108 px label column and two flexible bar tracks, so the mirror stays centered from 340 px up; region headings and the balance row span the full width.",
+  "accessibility": [
+    "Each muscle row is focusable and carries a label with its name and current left and right percentages; the drawing never relies on color alone because bar length carries the value.",
+    "Walk and Run are a radiogroup of buttons; the foot markers and step percent are supporting visuals.",
+    "Under Reduce Motion the bars hold one frame of the cycle and change only when scrubbed or when the gait changes; the loop also pauses off screen."
+  ],
+  "compatibleWith": [
+    "application-motion-phase-scrubber",
+    "application-stat-comparison-bars",
+    "application-body-metrics-card"
+  ],
+  "integration": {
+    "note": "Feed your own values by replacing readActivation with live sensor data per muscle and side. Activation curves are in MUSCLE_CURVES. `leftBias` adds an asymmetry and `isPointerScrubEnabled` turns off scrubbing."
+  },
+  "variants": [
+    {
+      "id": "bilateral-load-bars-1",
+      "title": "Muscle effort by side",
+      "description": "A white panel with gray tracks and orange-300 to orange-500 bars that flare yellow at peak effort, gray region headings and a small balance meter.",
+      "source": {
+        "html": "../../../../public/examples/application/bilateral-load-bars/1.html",
+        "tsx": "tsx/BilateralLoadBarsVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "walk",
+        "run",
+        "scrubbing",
+        "row-focus",
+        "reduced-motion"
+      ],
+      "accessibility": [
+        "Gray-800 labels and gray-500 captions meet WCAG AA on white."
+      ]
+    },
+    {
+      "id": "bilateral-load-bars-1-dark",
+      "title": "Muscle effort by side (Dark)",
+      "description": "A gray-900 panel with gray-800 tracks and bars that start from a deep ember and flare to orange and yellow, so low effort recedes in the dark.",
+      "source": {
+        "html": "../../../../public/examples/application/bilateral-load-bars/1-dark.html",
+        "tsx": "tsx/BilateralLoadBarsVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "walk",
+        "run",
+        "scrubbing",
+        "row-focus",
+        "reduced-motion"
+      ],
+      "accessibility": [
+        "Gray-200 labels and gray-400 captions meet WCAG AA on gray-900."
+      ]
+    }
+  ]
+}

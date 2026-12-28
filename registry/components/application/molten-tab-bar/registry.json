@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "name": "application-molten-tab-bar",
+  "title": "Molten Tab Bar",
+  "description": "A tab bar whose selection is molten glass: a gooey SVG blob springs to the chosen tab, stretches and necks with speed, sheds droplets that roll back and merge, jiggles as it lands and keeps a breathing bead on its trailing end. Icons fill as it passes, the active label slides in, and the blob reaches toward the pointer.",
+  "category": "application/navigation",
+  "section": "navigation",
+  "tier": "pro",
+  "frameworks": ["html", "react"],
+  "styling": "tailwind",
+  "tags": ["tabs", "tab-bar", "navigation", "liquid", "goo", "metaball", "spring", "mobile", "svg"],
+  "useWhen": [
+    "A mobile-style bottom bar or segmented app navigation where the selection change should feel physical and playful.",
+    "Four or five top-level destinations with icons, where showing only the active label saves room.",
+    "A brand that leans on motion and wants a signature navigation detail rather than a flat highlight."
+  ],
+  "avoidWhen": [
+    "Dense desktop tabs with long labels or more than five items; use `application-tabs`.",
+    "You need a calm, standard fixed bottom bar with every label visible; use `application-tab-bar-mobile`.",
+    "You want a frosted floating top navigation rather than a tab selection; use `application-liquid-glass-nav`."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The bar spans its container; the active tab grows to about twice the width of the others, the SVG blob layer resizes with the bar through a ResizeObserver and re-measures tab centers every frame, so it tracks correctly from 320 px up.",
+  "accessibility": [
+    "A real tablist with tab and tabpanel roles, aria-selected, aria-controls and roving tabindex; arrow keys, Home and End move the selection.",
+    "The blob, droplets and glow are aria-hidden decoration; the unread badge has its own label.",
+    "Under prefers-reduced-motion the blob moves without springs, droplets or breathing, and panels swap without sliding."
+  ],
+  "compatibleWith": ["application-tab-bar-mobile", "application-tabs", "application-liquid-glass-nav"],
+  "variants": [
+    {
+      "id": "molten-tab-bar-1",
+      "title": "Molten tab bar",
+      "description": "An app card on white with a soft gray track and a glossy violet molten blob on the active tab, with a violet glow underneath.",
+      "source": {
+        "html": "../../../../public/examples/application/molten-tab-bar/1.html",
+        "tsx": "tsx/MoltenTabBarVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": ["resting", "moving", "pointer-near", "focus-visible"],
+      "accessibility": ["Inactive icons use gray-500 on gray-100 for contrast; the active label is white on violet-600."]
+    },
+    {
+      "id": "molten-tab-bar-1-dark",
+      "title": "Molten tab bar (Dark)",
+      "description": "The same card on gray-900 with an inset near-black track and a brighter violet blob that casts a stronger glow.",
+      "source": {
+        "html": "../../../../public/examples/application/molten-tab-bar/1-dark.html",
+        "tsx": "tsx/MoltenTabBarVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": ["resting", "moving", "pointer-near", "focus-visible"],
+      "accessibility": ["Focus rings offset against gray-950 so they stay visible on the dark track."]
+    }
+  ]
+}

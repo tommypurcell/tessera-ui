@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "name": "application-mech-keyboard-typer",
+  "title": "Mech Keyboard Typer",
+  "description": "A mechanical keyboard of 3D keycaps under a real text field: each cap has a sculpted top and a skirt, dips when pressed, and a ripple of RGB underglow spreads across the plate from the key you hit, whether you type on your own keyboard, tap the caps or let the idle demo type. The board scales to its container and stays legible at phone width.",
+  "category": "application/buttons",
+  "section": "actions",
+  "tier": "pro",
+  "frameworks": ["html", "react"],
+  "styling": "tailwind",
+  "tags": ["keyboard", "keycap", "mechanical", "typing", "rgb", "underglow", "input", "delight"],
+  "useWhen": [
+    "A landing or product page for a typing, writing, dev or keyboard product wants a tactile hero that reacts to real typing.",
+    "An on-screen keyboard is part of the experience (kiosk, demo, game) and pressing keys should feel physical.",
+    "You want a playful way to show that a text field is live: every keystroke lights up the board."
+  ],
+  "avoidWhen": [
+    "You only need to show a shortcut like ⌘K in text; use `building-blocks-keycaps`.",
+    "You need a list of shortcuts for a help panel; use `application-keyboard-shortcut-cheatsheet`.",
+    "A real form needs typing on phones; the native keyboard already covers it, so a second keyboard only takes space."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The key unit is computed from the board width (up to 48 px), so the four-row board fills the card from 300 px up with legends never below 9 px; key centers are re-measured on resize so the ripple stays centered on the pressed key.",
+  "accessibility": [
+    "A labelled native text input receives typing; on-screen caps are native buttons with labels (Space, Delete, Return), reachable by Tab and activated with Enter or Space.",
+    "The caps keep focus on the input when tapped with a pointer, so the caret never jumps away.",
+    "A polite status line announces when the demo stops and what was sent on Return.",
+    "Under prefers-reduced-motion the demo does not type, caps do not dip, and a still glow pattern is shown instead of ripples."
+  ],
+  "compatibleWith": ["building-blocks-keycaps", "application-keyboard-shortcut-cheatsheet", "application-confetti-storm-button"],
+  "variants": [
+    {
+      "id": "mech-keyboard-typer-1",
+      "title": "Mechanical keyboard with RGB ripples",
+      "description": "Cream sculpted caps on a light gray plate under a message field, with pastel rainbow underglow rippling from each key.",
+      "source": {
+        "html": "../../../../public/examples/application/mech-keyboard-typer/1.html",
+        "tsx": "tsx/MechKeyboardTyperVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": ["demo-typing", "idle", "pressed", "hover", "focus-visible"],
+      "accessibility": ["Legends are stone-600 on near-white caps for AA contrast."]
+    },
+    {
+      "id": "mech-keyboard-typer-1-dark",
+      "title": "Mechanical keyboard with RGB ripples (Dark)",
+      "description": "Charcoal caps on a black plate where the underglow is saturated and legends pick up the light of the passing ripple.",
+      "source": {
+        "html": "../../../../public/examples/application/mech-keyboard-typer/1-dark.html",
+        "tsx": "tsx/MechKeyboardTyperVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": ["demo-typing", "idle", "pressed", "hover", "focus-visible"],
+      "accessibility": ["Gray-200 legends on gray-600 caps keep AA contrast."]
+    }
+  ]
+}

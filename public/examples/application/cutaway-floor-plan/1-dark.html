@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en" class="dark bg-gray-950 font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cutaway Floor Plan (dark)</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-xl bg-gray-950 p-6">
+    <section data-tessera-root class="w-full overflow-hidden rounded-2xl border p-4 sm:p-6 border-gray-800 bg-gradient-to-b from-[#12131a] to-[#0b0c10]" aria-label="Apartment floor plan">
+      <div class="flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <p class="text-[11px] font-medium tracking-wide uppercase text-gray-400">Unit 4B · 74 m²</p>
+          <h3 data-room-title class="mt-0.5 truncate text-base font-semibold tracking-tight text-white">Tap a room</h3>
+          <p data-room-detail class="truncate text-xs text-gray-400" aria-live="polite">Lights follow the time of day</p>
+        </div>
+        <div role="radiogroup" aria-label="Lighting" class="flex shrink-0 rounded-full p-0.5 text-[11px] font-medium bg-gray-900 ring-1 ring-white/10">
+          <button type="button" role="radio" aria-checked="false" data-mode-button="day" class="rounded-full px-2.5 py-1 focus-visible:outline-none focus-visible:ring-2 aria-checked:shadow-sm text-gray-400 aria-checked:bg-amber-300/15 aria-checked:text-amber-200 focus-visible:ring-violet-400">Day</button>
+          <button type="button" role="radio" aria-checked="true" data-mode-button="evening" class="rounded-full px-2.5 py-1 focus-visible:outline-none focus-visible:ring-2 aria-checked:shadow-sm text-gray-400 aria-checked:bg-indigo-400/20 aria-checked:text-indigo-200 focus-visible:ring-violet-400">Evening</button>
+        </div>
+      </div>
+      <div data-plan-stage class="relative mt-3">
+        <svg data-plan-svg class="block h-auto w-full overflow-visible" viewBox="-112 -34 268 190" role="img" aria-label="Isometric cutaway of the apartment with five rooms"></svg>
+      </div>
+      <div data-room-list class="mt-3 flex flex-wrap gap-1.5" aria-label="Room lights">
+        <button type="button" data-room-button="living" aria-pressed="false" class="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium focus-visible:outline-none focus-visible:ring-2 border-white/10 bg-white/5 text-gray-300 hover:border-white/20 aria-pressed:border-amber-300/40 aria-pressed:bg-amber-300/10 aria-pressed:text-amber-100 focus-visible:ring-violet-400"><span data-room-dot class="size-1.5 rounded-full bg-gray-600" aria-hidden="true"></span>Living<span class="sr-only">, 28 m², lights</span></button>
+        <button type="button" data-room-button="kitchen" aria-pressed="false" class="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium focus-visible:outline-none focus-visible:ring-2 border-white/10 bg-white/5 text-gray-300 hover:border-white/20 aria-pressed:border-amber-300/40 aria-pressed:bg-amber-300/10 aria-pressed:text-amber-100 focus-visible:ring-violet-400"><span data-room-dot class="size-1.5 rounded-full bg-gray-600" aria-hidden="true"></span>Kitchen<span class="sr-only">, 12 m², lights</span></button>
+        <button type="button" data-room-button="bedroom" aria-pressed="false" class="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium focus-visible:outline-none focus-visible:ring-2 border-white/10 bg-white/5 text-gray-300 hover:border-white/20 aria-pressed:border-amber-300/40 aria-pressed:bg-amber-300/10 aria-pressed:text-amber-100 focus-visible:ring-violet-400"><span data-room-dot class="size-1.5 rounded-full bg-gray-600" aria-hidden="true"></span>Bedroom<span class="sr-only">, 16 m², lights</span></button>
+        <button type="button" data-room-button="bath" aria-pressed="false" class="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium focus-visible:outline-none focus-visible:ring-2 border-white/10 bg-white/5 text-gray-300 hover:border-white/20 aria-pressed:border-amber-300/40 aria-pressed:bg-amber-300/10 aria-pressed:text-amber-100 focus-visible:ring-violet-400"><span data-room-dot class="size-1.5 rounded-full bg-gray-600" aria-hidden="true"></span>Bath<span class="sr-only">, 8 m², lights</span></button>
+        <button type="button" data-room-button="studio" aria-pressed="false" class="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium focus-visible:outline-none focus-visible:ring-2 border-white/10 bg-white/5 text-gray-300 hover:border-white/20 aria-pressed:border-amber-300/40 aria-pressed:bg-amber-300/10 aria-pressed:text-amber-100 focus-visible:ring-violet-400"><span data-room-dot class="size-1.5 rounded-full bg-gray-600" aria-hidden="true"></span>Studio<span class="sr-only">, 10 m², lights</span></button>
+      </div>
+    </section>
+
+    <script>
+      ;(function () {
+        "use strict";
+        const PLAN_SCALE = 17;
+        const PLAN_ROOMS = [
+            { id: 'living', name: 'Living', area: '28 m²', x: 0, y: 0, width: 6, depth: 4, floor: '#e8d5b9', lamp: [1.2, 0.8], furniture: [
+                    { x: 0.4, y: 0.5, width: 0.9, depth: 2.6, height: 0.45, color: '#8aa1b1' },
+                    { x: 2.1, y: 1.2, width: 1.6, depth: 1.4, height: 0.02, color: '#c9b79c' },
+                    { x: 2.4, y: 1.5, width: 1.0, depth: 0.8, height: 0.25, color: '#6b5444' },
+                    { x: 5.4, y: 1.0, width: 0.35, depth: 2.0, height: 0.5, color: '#3b3f46' },
+                    { x: 4.6, y: 3.2, width: 0.5, depth: 0.5, height: 0.9, color: '#5d8a5b' },
+                ] },
+            { id: 'kitchen', name: 'Kitchen', area: '12 m²', x: 6, y: 0, width: 4, depth: 3, floor: '#dde3e6', lamp: [8, 1.5], furniture: [
+                    { x: 6.1, y: 0.1, width: 3.8, depth: 0.6, height: 0.75, color: '#f4f1ea' },
+                    { x: 9.3, y: 0.7, width: 0.6, depth: 1.6, height: 0.75, color: '#f4f1ea' },
+                    { x: 7.2, y: 1.6, width: 1.4, depth: 0.7, height: 0.75, color: '#7a6455' },
+                ] },
+            { id: 'bedroom', name: 'Bedroom', area: '16 m²', x: 6, y: 3, width: 4, depth: 4, floor: '#e6d2b5', lamp: [9.2, 3.6], furniture: [
+                    { x: 7.4, y: 3.3, width: 2.2, depth: 2.6, height: 0.4, color: '#f3efe8' },
+                    { x: 7.4, y: 3.3, width: 2.2, depth: 0.5, height: 0.7, color: '#b88f6a' },
+                    { x: 6.3, y: 3.3, width: 0.6, depth: 0.6, height: 0.45, color: '#8a6b52' },
+                    { x: 6.2, y: 6.2, width: 1.6, depth: 0.6, height: 1.0, color: '#d7c9b4' },
+                ] },
+            { id: 'bath', name: 'Bath', area: '8 m²', x: 3, y: 4, width: 3, depth: 3, floor: '#d6e2e8', lamp: [4.5, 5.5], furniture: [
+                    { x: 3.2, y: 4.2, width: 1.7, depth: 0.8, height: 0.5, color: '#fbfbfb' },
+                    { x: 5.1, y: 5.6, width: 0.7, depth: 0.5, height: 0.8, color: '#fbfbfb' },
+                ] },
+            { id: 'studio', name: 'Studio', area: '10 m²', x: 0, y: 4, width: 3, depth: 3, floor: '#e2dacb', lamp: [0.8, 4.8], furniture: [
+                    { x: 0.2, y: 4.3, width: 0.7, depth: 1.8, height: 0.72, color: '#c2a27f' },
+                    { x: 1.2, y: 5.0, width: 0.5, depth: 0.5, height: 0.45, color: '#3b3f46' },
+                    { x: 2.3, y: 6.2, width: 0.5, depth: 0.5, height: 1.1, color: '#4f7f4d' },
+                ] },
+        ];
+        const PLAN_OUTER_WALLS = [
+            { x: 0, y: -0.15, width: 10, depth: 0.15, height: 1.5, color: '#f1eee9' },
+            { x: -0.15, y: -0.15, width: 0.15, depth: 7.15, height: 1.5, color: '#f1eee9' },
+        ];
+        const PLAN_PARTITIONS = [
+            { x: 5.95, y: 0, width: 0.1, depth: 2.2, height: 0.9, color: '#f4f2ee' },
+            { x: 6.6, y: 2.95, width: 3.4, depth: 0.1, height: 0.9, color: '#f4f2ee' },
+            { x: 0, y: 3.95, width: 1.8, depth: 0.1, height: 0.9, color: '#f4f2ee' },
+            { x: 3.6, y: 3.95, width: 2.4, depth: 0.1, height: 0.9, color: '#f4f2ee' },
+            { x: 2.95, y: 4, width: 0.1, depth: 3, height: 0.9, color: '#f4f2ee' },
+            { x: 5.95, y: 4.9, width: 0.1, depth: 2.1, height: 0.9, color: '#f4f2ee' },
+            { x: 0, y: 6.9, width: 10, depth: 0.1, height: 0.22, color: '#f4f2ee' },
+            { x: 9.9, y: 0, width: 0.1, depth: 7, height: 0.22, color: '#f4f2ee' },
+        ];
+        const PLAN_WINDOWS = [
+            { x: 1.2, y: 0, length: 2.2, axis: 'x' },
+            { x: 7, y: 0, length: 1.8, axis: 'x' },
+            { x: 0, y: 1.2, length: 1.8, axis: 'y' },
+            { x: 0, y: 4.8, length: 1.4, axis: 'y' },
+        ];
+        const SVG_NAMESPACE = 'http://www.w3.org/2000/svg';
+        function projectPoint(gridX, gridY, height) {
+            return [(gridX - gridY) * 0.866 * PLAN_SCALE, (gridX + gridY) * 0.5 * PLAN_SCALE - height * PLAN_SCALE];
+        }
+        function formatPoints(pointList) {
+            return pointList.map((point) => `${point[0].toFixed(1)},${point[1].toFixed(1)}`).join(' ');
+        }
+        function shadeHex(hexColor, amount) {
+            const value = parseInt(hexColor.slice(1), 16);
+            const channels = [(value >> 16) & 255, (value >> 8) & 255, value & 255].map((channel) => Math.round(Math.min(255, Math.max(0, channel * amount))));
+            return `rgb(${channels.join(', ')})`;
+        }
+        function createSvgElement(tagName, attributeMap) {
+            const svgElement = document.createElementNS(SVG_NAMESPACE, tagName);
+            for (const [attributeName, attributeValue] of Object.entries(attributeMap))
+                svgElement.setAttribute(attributeName, attributeValue);
+            return svgElement;
+        }
+        function buildBox(box, brightness) {
+            const groupElement = createSvgElement('g', {});
+            const topFace = [projectPoint(box.x, box.y, box.height), projectPoint(box.x + box.width, box.y, box.height), projectPoint(box.x + box.width, box.y + box.depth, box.height), projectPoint(box.x, box.y + box.depth, box.height)];
+            const leftFace = [projectPoint(box.x, box.y + box.depth, box.height), projectPoint(box.x + box.width, box.y + box.depth, box.height), projectPoint(box.x + box.width, box.y + box.depth, 0), projectPoint(box.x, box.y + box.depth, 0)];
+            const rightFace = [projectPoint(box.x + box.width, box.y, box.height), projectPoint(box.x + box.width, box.y + box.depth, box.height), projectPoint(box.x + box.width, box.y + box.depth, 0), projectPoint(box.x + box.width, box.y, 0)];
+            groupElement.append(createSvgElement('polygon', { points: formatPoints(leftFace), fill: shadeHex(box.color, 0.82 * brightness) }), createSvgElement('polygon', { points: formatPoints(rightFace), fill: shadeHex(box.color, 0.68 * brightness) }), createSvgElement('polygon', { points: formatPoints(topFace), fill: shadeHex(box.color, 1.0 * brightness) }));
+            return groupElement;
+        }
+        function mount(root, options) {
+            const svgElement = root.querySelector('[data-plan-svg]');
+            const roomTitle = root.querySelector('[data-room-title]');
+            const roomDetail = root.querySelector('[data-room-detail]');
+            const modeButtons = Array.from(root.querySelectorAll('[data-mode-button]'));
+            const roomButtons = Array.from(root.querySelectorAll('[data-room-button]'));
+            const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+            const isDarkTheme = options.theme === 'dark';
+            const initialMode = options.initialMode === 'auto' ? (isDarkTheme ? 'evening' : 'day') : options.initialMode;
+            let lightingMode = initialMode;
+            let hoveredRoomId = null;
+            const lightsOnMap = { living: true, kitchen: true, bedroom: false, bath: false, studio: true };
+            const roomGroupMap = {};
+            function renderPlan() {
+                const isEvening = lightingMode === 'evening';
+                const ambient = isEvening ? 0.55 : 1;
+                svgElement.replaceChildren();
+                const definitions = createSvgElement('defs', {});
+                const glowGradient = createSvgElement('radialGradient', { id: `plan-lamp-glow-${options.theme}` });
+                glowGradient.append(createSvgElement('stop', { offset: '0', 'stop-color': '#ffd28a', 'stop-opacity': '0.85' }), createSvgElement('stop', { offset: '0.5', 'stop-color': '#ffb85c', 'stop-opacity': '0.28' }), createSvgElement('stop', { offset: '1', 'stop-color': '#ffb85c', 'stop-opacity': '0' }));
+                const shadowFilter = createSvgElement('filter', { id: `plan-soft-${options.theme}`, x: '-20%', y: '-20%', width: '140%', height: '140%' });
+                shadowFilter.append(createSvgElement('feGaussianBlur', { stdDeviation: '6' }));
+                definitions.append(glowGradient, shadowFilter);
+                svgElement.append(definitions);
+                const plateShadow = [projectPoint(0, 0, -0.4), projectPoint(10, 0, -0.4), projectPoint(10, 7, -0.4), projectPoint(0, 7, -0.4)];
+                svgElement.append(createSvgElement('polygon', { points: formatPoints(plateShadow), fill: '#000', opacity: isDarkTheme ? '0.6' : '0.18', filter: `url(#plan-soft-${options.theme})`, transform: 'translate(0 10)' }));
+                svgElement.append(buildBox({ x: -0.15, y: -0.15, width: 10.15, depth: 7.15, height: 0.0, color: '#000000' }, 1));
+                const slabColor = isDarkTheme ? '#2a2b33' : '#d9d4cc';
+                svgElement.append(buildBox({ x: -0.15, y: -0.15, width: 10.25, depth: 7.25, height: 0.0001, color: slabColor }, 1));
+                const slabSide = [projectPoint(-0.15, 7.1, 0), projectPoint(10.1, 7.1, 0), projectPoint(10.1, 7.1, -0.35), projectPoint(-0.15, 7.1, -0.35)];
+                const slabEnd = [projectPoint(10.1, -0.15, 0), projectPoint(10.1, 7.1, 0), projectPoint(10.1, 7.1, -0.35), projectPoint(10.1, -0.15, -0.35)];
+                svgElement.append(createSvgElement('polygon', { points: formatPoints(slabSide), fill: shadeHex(slabColor, 0.8) }), createSvgElement('polygon', { points: formatPoints(slabEnd), fill: shadeHex(slabColor, 0.65) }));
+                for (const outerWall of PLAN_OUTER_WALLS)
+                    svgElement.append(buildBox(outerWall, ambient * (isDarkTheme ? 0.75 : 1)));
+                for (const windowOpening of PLAN_WINDOWS) {
+                    const windowPoints = windowOpening.axis === 'x'
+                        ? [projectPoint(windowOpening.x, 0, 1.2), projectPoint(windowOpening.x + windowOpening.length, 0, 1.2), projectPoint(windowOpening.x + windowOpening.length, 0, 0.4), projectPoint(windowOpening.x, 0, 0.4)]
+                        : [projectPoint(0, windowOpening.y, 1.2), projectPoint(0, windowOpening.y + windowOpening.length, 1.2), projectPoint(0, windowOpening.y + windowOpening.length, 0.4), projectPoint(0, windowOpening.y, 0.4)];
+                    svgElement.append(createSvgElement('polygon', { points: formatPoints(windowPoints), fill: isEvening ? '#27306b' : '#bfe0f5', stroke: isEvening ? '#3d4790' : '#ffffff', 'stroke-width': '1' }));
+                }
+                const labelLayer = createSvgElement('g', { class: 'pointer-events-none' });
+                const sortedRooms = [...PLAN_ROOMS].sort((firstRoom, secondRoom) => firstRoom.x + firstRoom.y - (secondRoom.x + secondRoom.y));
+                for (const room of sortedRooms) {
+                    const isLit = isEvening && lightsOnMap[room.id];
+                    const roomGroup = createSvgElement('g', { 'data-room-group': room.id, class: 'cursor-pointer', style: `transition: transform ${reducedMotionQuery.matches ? 0 : 260}ms cubic-bezier(.3,1.4,.6,1)` });
+                    const floorPoints = [projectPoint(room.x, room.y, 0), projectPoint(room.x + room.width, room.y, 0), projectPoint(room.x + room.width, room.y + room.depth, 0), projectPoint(room.x, room.y + room.depth, 0)];
+                    const floorBrightness = isEvening ? (isLit ? 0.9 : 0.5) : 1;
+                    roomGroup.append(createSvgElement('polygon', { points: formatPoints(floorPoints), fill: shadeHex(room.floor, floorBrightness) }));
+                    if (!isEvening) {
+                        for (const windowOpening of PLAN_WINDOWS) {
+                            const isInRoom = windowOpening.axis === 'x' ? room.y === 0 && windowOpening.x >= room.x && windowOpening.x < room.x + room.width : room.x === 0 && windowOpening.y >= room.y && windowOpening.y < room.y + room.depth;
+                            if (!isInRoom)
+                                continue;
+                            const patchPoints = windowOpening.axis === 'x'
+                                ? [projectPoint(windowOpening.x + 0.5, 0, 0), projectPoint(windowOpening.x + windowOpening.length + 0.5, 0, 0), projectPoint(windowOpening.x + windowOpening.length + 1.2, Math.min(room.depth, 2), 0), projectPoint(windowOpening.x + 1.2, Math.min(room.depth, 2), 0)]
+                                : [projectPoint(0, windowOpening.y + 0.4, 0), projectPoint(0, windowOpening.y + windowOpening.length + 0.4, 0), projectPoint(Math.min(room.width, 1.8), windowOpening.y + windowOpening.length + 1, 0), projectPoint(Math.min(room.width, 1.8), windowOpening.y + 1, 0)];
+                            roomGroup.append(createSvgElement('polygon', { points: formatPoints(patchPoints), fill: '#fff8e6', opacity: '0.55' }));
+                        }
+                    }
+                    const sortedFurniture = [...room.furniture].sort((firstBox, secondBox) => firstBox.x + firstBox.y - (secondBox.x + secondBox.y));
+                    for (const furnitureBox of sortedFurniture)
+                        roomGroup.append(buildBox(furnitureBox, isEvening ? (isLit ? 0.85 : 0.5) : 1));
+                    if (isLit) {
+                        const lampPoint = projectPoint(room.lamp[0], room.lamp[1], 0);
+                        roomGroup.append(createSvgElement('ellipse', { cx: lampPoint[0].toFixed(1), cy: lampPoint[1].toFixed(1), rx: (room.width * PLAN_SCALE * 0.9).toFixed(1), ry: (room.depth * PLAN_SCALE * 0.5).toFixed(1), fill: `url(#plan-lamp-glow-${options.theme})`, style: 'mix-blend-mode: screen' }));
+                        const bulbPoint = projectPoint(room.lamp[0], room.lamp[1], 1.1);
+                        roomGroup.append(createSvgElement('circle', { cx: bulbPoint[0].toFixed(1), cy: bulbPoint[1].toFixed(1), r: '2.2', fill: '#fff1c9' }));
+                    }
+                    const labelPoint = projectPoint(room.x + room.width / 2, room.y + room.depth / 2, 1.6);
+                    const labelGroup = createSvgElement('g', { 'data-room-label': room.id, opacity: '0', style: `transition: opacity 180ms` });
+                    const labelWidth = room.name.length * 5.6 + 14;
+                    labelGroup.append(createSvgElement('rect', { x: (labelPoint[0] - labelWidth / 2).toFixed(1), y: (labelPoint[1] - 9).toFixed(1), width: labelWidth.toFixed(1), height: '15', rx: '7.5', fill: isDarkTheme ? '#ffffff' : '#111827' }));
+                    const labelText = createSvgElement('text', { x: labelPoint[0].toFixed(1), y: (labelPoint[1] + 1.6).toFixed(1), 'text-anchor': 'middle', 'font-size': '8.5', 'font-weight': '600', fill: isDarkTheme ? '#111827' : '#ffffff' });
+                    labelText.textContent = room.name;
+                    labelGroup.append(labelText);
+                    labelLayer.append(labelGroup);
+                    roomGroupMap[room.id] = roomGroup;
+                    svgElement.append(roomGroup);
+                }
+                for (const partition of PLAN_PARTITIONS)
+                    svgElement.append(buildBox(partition, ambient * (isDarkTheme ? 0.8 : 1)));
+                svgElement.append(labelLayer);
+                paintHighlight();
+            }
+            function paintHighlight() {
+                for (const room of PLAN_ROOMS) {
+                    const roomGroup = roomGroupMap[room.id];
+                    if (!roomGroup)
+                        continue;
+                    const isHovered = room.id === hoveredRoomId;
+                    roomGroup.style.transform = isHovered ? 'translateY(-7px)' : '';
+                    const labelGroup = svgElement.querySelector(`[data-room-label="${room.id}"]`);
+                    labelGroup?.setAttribute('opacity', isHovered ? '1' : '0');
+                    labelGroup?.setAttribute('transform', isHovered ? 'translate(0 -7)' : '');
+                }
+                roomButtons.forEach((roomButton) => {
+                    const roomId = roomButton.dataset.roomButton ?? '';
+                    const isOn = lightsOnMap[roomId];
+                    roomButton.setAttribute('aria-pressed', String(isOn));
+                    const dotElement = roomButton.querySelector('[data-room-dot]');
+                    if (dotElement)
+                        dotElement.style.backgroundColor = isOn ? '#f59e0b' : '';
+                });
+                const hoveredRoom = PLAN_ROOMS.find((room) => room.id === hoveredRoomId);
+                if (hoveredRoom) {
+                    roomTitle.textContent = `${hoveredRoom.name} · ${hoveredRoom.area}`;
+                    roomDetail.textContent = `Lights ${lightsOnMap[hoveredRoom.id] ? 'on' : 'off'} · tap to switch`;
+                }
+                modeButtons.forEach((modeButton) => modeButton.setAttribute('aria-checked', String(modeButton.dataset.modeButton === lightingMode)));
+            }
+            function toggleRoomLights(roomId) {
+                lightsOnMap[roomId] = !lightsOnMap[roomId];
+                if (lightingMode === 'day' && lightsOnMap[roomId])
+                    lightingMode = 'evening';
+                hoveredRoomId = roomId;
+                renderPlan();
+            }
+            function findRoomFromEvent(pointerEvent) {
+                const roomGroup = pointerEvent.target.closest('[data-room-group]');
+                return roomGroup ? roomGroup.getAttribute('data-room-group') : null;
+            }
+            const handleSvgPointerMove = (pointerEvent) => {
+                const roomId = findRoomFromEvent(pointerEvent);
+                if (roomId !== hoveredRoomId) {
+                    hoveredRoomId = roomId;
+                    paintHighlight();
+                }
+            };
+            const handleSvgPointerLeave = () => {
+                hoveredRoomId = null;
+                paintHighlight();
+            };
+            const handleSvgClick = (clickEvent) => {
+                const roomId = findRoomFromEvent(clickEvent);
+                if (roomId)
+                    toggleRoomLights(roomId);
+            };
+            const buttonCleanupList = roomButtons.map((roomButton) => {
+                const roomId = roomButton.dataset.roomButton ?? '';
+                const handleFocus = () => {
+                    hoveredRoomId = roomId;
+                    paintHighlight();
+                };
+                const handleBlur = () => {
+                    hoveredRoomId = null;
+                    paintHighlight();
+                };
+                const handleClick = () => {
+                    toggleRoomLights(roomId);
+                };
+                roomButton.addEventListener('mouseenter', handleFocus);
+                roomButton.addEventListener('focus', handleFocus);
+                roomButton.addEventListener('mouseleave', handleBlur);
+                roomButton.addEventListener('blur', handleBlur);
+                roomButton.addEventListener('click', handleClick);
+                return () => {
+                    roomButton.removeEventListener('mouseenter', handleFocus);
+                    roomButton.removeEventListener('focus', handleFocus);
+                    roomButton.removeEventListener('mouseleave', handleBlur);
+                    roomButton.removeEventListener('blur', handleBlur);
+                    roomButton.removeEventListener('click', handleClick);
+                };
+            });
+            const modeCleanupList = modeButtons.map((modeButton) => {
+                const handleModeClick = () => {
+                    lightingMode = modeButton.dataset.modeButton === 'evening' ? 'evening' : 'day';
+                    renderPlan();
+                };
+                modeButton.addEventListener('click', handleModeClick);
+                return () => modeButton.removeEventListener('click', handleModeClick);
+            });
+            svgElement.addEventListener('pointermove', handleSvgPointerMove);
+            svgElement.addEventListener('pointerleave', handleSvgPointerLeave);
+            svgElement.addEventListener('click', handleSvgClick);
+            renderPlan();
+            return () => {
+                svgElement.removeEventListener('pointermove', handleSvgPointerMove);
+                svgElement.removeEventListener('pointerleave', handleSvgPointerLeave);
+                svgElement.removeEventListener('click', handleSvgClick);
+                buttonCleanupList.forEach((cleanup) => cleanup());
+                modeCleanupList.forEach((cleanup) => cleanup());
+            };
+        }
+
+        mount(document.querySelector('[data-tessera-root]'), {initialMode: "auto", theme: "dark"})
+      })()
+    </script>
+  </body>
+</html>

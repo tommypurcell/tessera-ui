@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="en" class="font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Orbit Date Reel</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-xl bg-white p-6">
+    <section
+      data-tessera-root=""
+      aria-label="Schedule send"
+      class="relative w-full overflow-hidden rounded-3xl border p-5 border-gray-200 bg-white"
+    >
+      <div
+        class="pointer-events-none absolute inset-x-0 top-0 h-32 bg-[radial-gradient(100%_100%_at_0%_0%,rgba(14,165,233,0.10),transparent_70%)]"
+        aria-hidden="true"
+      ></div>
+      <div class="relative">
+        <p class="text-xs font-medium text-gray-500">Send later</p>
+        <p data-summary="true" class="mt-0.5 text-xl font-semibold tracking-tight text-gray-900">Tomorrow at 9:00 AM</p>
+        <p data-full-date="true" class="text-xs text-gray-500"> </p>
+      </div>
+      <div data-reel-area="true" class="relative mt-4 flex h-[216px] touch-none select-none">
+        <div
+          class="pointer-events-none absolute inset-x-0 top-0 z-10 h-16 bg-gradient-to-b from-white to-transparent"
+          aria-hidden="true"
+        ></div>
+        <div
+          class="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-16 bg-gradient-to-t from-white to-transparent"
+          aria-hidden="true"
+        ></div>
+        <div
+          data-band="true"
+          class="pointer-events-none absolute inset-x-0 top-1/2 h-[46px] -translate-y-1/2 rounded-xl bg-[radial-gradient(60%_140%_at_var(--glint-x,30%)_0%,rgba(255,255,255,0.7),transparent_60%)] bg-sky-50/80 ring-1 ring-sky-200/80 ring-inset shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_6px_20px_-10px_rgba(14,165,233,0.45)]"
+          aria-hidden="true"
+        ></div>
+        <div
+          data-reel="day"
+          data-item-class="absolute inset-x-0 top-1/2 flex h-10 items-center whitespace-nowrap tabular-nums font-medium [backface-visibility:hidden] data-[centered=true]:font-semibold justify-end pr-3 text-right origin-right text-[15px] sm:pr-4 sm:text-lg text-gray-400 data-[centered=true]:text-gray-900"
+          role="spinbutton"
+          tabindex="0"
+          aria-label="Day"
+          class="relative h-full min-w-0 cursor-grab rounded-xl outline-none [perspective:520px] active:cursor-grabbing focus-visible:ring-2 flex-[2.7] sm:flex-[2.3] focus-visible:ring-sky-500"
+        >
+          <span
+            data-notch="true"
+            class="pointer-events-none absolute top-1/2 left-1/2 -mt-[23px] h-0.5 w-4 -translate-x-1/2 rounded-full opacity-0 bg-sky-500"
+            aria-hidden="true"
+          ></span>
+          <div
+            data-reel-track="true"
+            class="absolute inset-0 [transform-style:preserve-3d] [transform:translateZ(-108px)]"
+          ></div>
+        </div>
+        <div
+          data-reel="hour"
+          data-item-class="absolute inset-x-0 top-1/2 flex h-10 items-center whitespace-nowrap tabular-nums font-medium [backface-visibility:hidden] data-[centered=true]:font-semibold justify-center origin-center text-base sm:text-lg text-gray-400 data-[centered=true]:text-gray-900"
+          role="spinbutton"
+          tabindex="0"
+          aria-label="Hour"
+          class="relative h-full min-w-0 cursor-grab rounded-xl outline-none [perspective:520px] active:cursor-grabbing focus-visible:ring-2 flex-1 focus-visible:ring-sky-500"
+        >
+          <span
+            data-notch="true"
+            class="pointer-events-none absolute top-1/2 left-1/2 -mt-[23px] h-0.5 w-4 -translate-x-1/2 rounded-full opacity-0 bg-sky-500"
+            aria-hidden="true"
+          ></span>
+          <div
+            data-reel-track="true"
+            class="absolute inset-0 [transform-style:preserve-3d] [transform:translateZ(-108px)]"
+          ></div>
+        </div>
+        <div
+          data-reel="minute"
+          data-item-class="absolute inset-x-0 top-1/2 flex h-10 items-center whitespace-nowrap tabular-nums font-medium [backface-visibility:hidden] data-[centered=true]:font-semibold justify-center origin-center text-base sm:text-lg text-gray-400 data-[centered=true]:text-gray-900"
+          role="spinbutton"
+          tabindex="0"
+          aria-label="Minute"
+          class="relative h-full min-w-0 cursor-grab rounded-xl outline-none [perspective:520px] active:cursor-grabbing focus-visible:ring-2 flex-1 focus-visible:ring-sky-500"
+        >
+          <span
+            data-notch="true"
+            class="pointer-events-none absolute top-1/2 left-1/2 -mt-[23px] h-0.5 w-4 -translate-x-1/2 rounded-full opacity-0 bg-sky-500"
+            aria-hidden="true"
+          ></span>
+          <div
+            data-reel-track="true"
+            class="absolute inset-0 [transform-style:preserve-3d] [transform:translateZ(-108px)]"
+          ></div>
+        </div>
+        <div
+          data-reel="period"
+          data-item-class="absolute inset-x-0 top-1/2 flex h-10 items-center whitespace-nowrap tabular-nums font-medium [backface-visibility:hidden] data-[centered=true]:font-semibold justify-center origin-center text-base sm:text-lg text-gray-400 data-[centered=true]:text-gray-900"
+          role="spinbutton"
+          tabindex="0"
+          aria-label="AM or PM"
+          class="relative h-full min-w-0 cursor-grab rounded-xl outline-none [perspective:520px] active:cursor-grabbing focus-visible:ring-2 flex-1 focus-visible:ring-sky-500"
+        >
+          <span
+            data-notch="true"
+            class="pointer-events-none absolute top-1/2 left-1/2 -mt-[23px] h-0.5 w-4 -translate-x-1/2 rounded-full opacity-0 bg-sky-500"
+            aria-hidden="true"
+          ></span>
+          <div
+            data-reel-track="true"
+            class="absolute inset-0 [transform-style:preserve-3d] [transform:translateZ(-108px)]"
+          ></div>
+        </div>
+      </div>
+      <p data-warning="true" hidden="" class="mt-2 text-center text-xs font-medium text-amber-700">
+        That time has already passed. Pick a later one.
+      </p>
+      <div class="mt-4 flex flex-wrap items-center gap-2 border-t pt-4 border-gray-100">
+        <button
+          type="button"
+          data-chip="evening"
+          aria-pressed="false"
+          class="rounded-full px-3 py-1.5 text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 bg-gray-100 text-gray-700 hover:bg-gray-200 aria-pressed:bg-sky-100 aria-pressed:text-sky-800 aria-pressed:ring-1 aria-pressed:ring-sky-300 focus-visible:ring-sky-500"
+        >
+          This evening</button
+        ><button
+          type="button"
+          data-chip="tomorrow"
+          aria-pressed="false"
+          class="rounded-full px-3 py-1.5 text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 bg-gray-100 text-gray-700 hover:bg-gray-200 aria-pressed:bg-sky-100 aria-pressed:text-sky-800 aria-pressed:ring-1 aria-pressed:ring-sky-300 focus-visible:ring-sky-500"
+        >
+          Tomorrow</button
+        ><button
+          type="button"
+          data-chip="monday"
+          aria-pressed="false"
+          class="rounded-full px-3 py-1.5 text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 bg-gray-100 text-gray-700 hover:bg-gray-200 aria-pressed:bg-sky-100 aria-pressed:text-sky-800 aria-pressed:ring-1 aria-pressed:ring-sky-300 focus-visible:ring-sky-500"
+        >
+          Next Monday</button
+        ><button
+          type="button"
+          data-schedule="true"
+          class="ml-auto rounded-full px-4 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 bg-sky-600 text-white shadow-[0_8px_20px_-8px_rgba(2,132,199,0.7)] hover:bg-sky-700 focus-visible:ring-sky-500 focus-visible:ring-offset-white"
+        >
+          Schedule
+        </button>
+      </div>
+      <p
+        data-status="true"
+        role="status"
+        aria-live="polite"
+        class="mt-2 min-h-4 text-xs font-medium text-emerald-700"
+      ></p>
+    </section>
+    <script>
+      ;(function () {
+        'use strict'
+        const ROW_HEIGHT = 40
+        const STEP_DEGREES = 21
+        const VISIBLE_HALF_SPAN = 4.2
+        const SNAP_STIFFNESS = 0.09
+        const SNAP_DAMPING = 0.76
+        const MAGNIFY_AMOUNT = 0.16
+        const WEEKDAY_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+        const WEEKDAY_LONG = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+        const MONTH_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+        const MONTH_LONG = [
+          'January',
+          'February',
+          'March',
+          'April',
+          'May',
+          'June',
+          'July',
+          'August',
+          'September',
+          'October',
+          'November',
+          'December',
+        ]
+        function clampNumber(value, lowest, highest) {
+          return Math.min(highest, Math.max(lowest, value))
+        }
+        function wrapIndex(index, count) {
+          return ((index % count) + count) % count
+        }
+        function readCylinderRadius() {
+          return ROW_HEIGHT / 2 / Math.tan(((STEP_DEGREES / 2) * Math.PI) / 180)
+        }
+        function mount(root, options) {
+          const reelAreaElement = root.querySelector('[data-reel-area]')
+          const summaryDisplay = root.querySelector('[data-summary]')
+          const fullDateDisplay = root.querySelector('[data-full-date]')
+          const warningDisplay = root.querySelector('[data-warning]')
+          const statusDisplay = root.querySelector('[data-status]')
+          const scheduleButton = root.querySelector('[data-schedule]')
+          const chipButtons = Array.from(root.querySelectorAll('[data-chip]'))
+          const bandElement = root.querySelector('[data-band]')
+          const isReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          const radius = readCylinderRadius()
+          const minuteStep = clampNumber(Math.round(options.minuteStep), 1, 30)
+          const minuteCount = Math.floor(60 / minuteStep)
+          const startOfToday = new Date()
+          startOfToday.setHours(0, 0, 0, 0)
+          function readDayDate(dayIndex) {
+            const dayDate = new Date(startOfToday)
+            dayDate.setDate(startOfToday.getDate() + dayIndex)
+            return dayDate
+          }
+          const dayLabels = Array.from({ length: Math.max(7, options.dayCount) }, (_, dayIndex) => {
+            if (dayIndex === 0) return 'Today'
+            if (dayIndex === 1) return 'Tomorrow'
+            const dayDate = readDayDate(dayIndex)
+            return `${WEEKDAY_SHORT[dayDate.getDay()]}, ${MONTH_SHORT[dayDate.getMonth()]} ${dayDate.getDate()}`
+          })
+          const labelSets = {
+            day: dayLabels,
+            hour: Array.from({ length: 12 }, (_, hourIndex) => String(hourIndex + 1)),
+            minute: Array.from({ length: minuteCount }, (_, minuteIndex) =>
+              String(minuteIndex * minuteStep).padStart(2, '0'),
+            ),
+            period: ['AM', 'PM'],
+          }
+          const columns = Array.from(root.querySelectorAll('[data-reel]')).map((columnElement) => {
+            const name = columnElement.dataset.reel
+            const trackElement = columnElement.querySelector('[data-reel-track]')
+            const labels = labelSets[name]
+            trackElement.textContent = ''
+            trackElement.style.transform = `translateZ(${(-radius).toFixed(1)}px)`
+            const itemElements = labels.map((label) => {
+              const itemElement = document.createElement('span')
+              itemElement.className = columnElement.dataset.itemClass ?? ''
+              itemElement.textContent = label
+              itemElement.setAttribute('aria-hidden', 'true')
+              trackElement.appendChild(itemElement)
+              return itemElement
+            })
+            return {
+              name,
+              element: columnElement,
+              trackElement,
+              itemElements,
+              labels,
+              isLooping: name === 'hour' || name === 'minute',
+              position: 0,
+              velocity: 0,
+              targetIndex: 0,
+              lastCenteredIndex: -1,
+              pageStep:
+                name === 'day'
+                  ? 7
+                  : name === 'hour'
+                    ? 3
+                    : name === 'minute'
+                      ? Math.max(1, Math.round(15 / minuteStep))
+                      : 1,
+              isDragging: false,
+              dragStartY: 0,
+              dragStartPosition: 0,
+              lastDragY: 0,
+              lastDragTime: 0,
+              wheelTimerId: 0,
+              delayUntil: 0,
+            }
+          })
+          const columnByName = Object.fromEntries(columns.map((column) => [column.name, column]))
+          let frameId = 0
+          let lastFrameTime = 0
+          let isVisible = true
+          function readCenteredIndex(column) {
+            const roundedIndex = Math.round(column.position)
+            return column.isLooping
+              ? wrapIndex(roundedIndex, column.labels.length)
+              : clampNumber(roundedIndex, 0, column.labels.length - 1)
+          }
+          function renderColumn(column) {
+            const itemCount = column.labels.length
+            for (let itemIndex = 0; itemIndex < itemCount; itemIndex++) {
+              let offset = itemIndex - column.position
+              if (column.isLooping)
+                offset = ((((offset + itemCount / 2) % itemCount) + itemCount) % itemCount) - itemCount / 2
+              const itemElement = column.itemElements[itemIndex]
+              if (Math.abs(offset) > VISIBLE_HALF_SPAN) {
+                itemElement.style.visibility = 'hidden'
+                continue
+              }
+              const closeness = Math.max(0, 1 - Math.abs(offset))
+              const scale = 1 + MAGNIFY_AMOUNT * closeness
+              itemElement.style.visibility = 'visible'
+              itemElement.style.transform = `translateY(-50%) rotateX(${(-offset * STEP_DEGREES).toFixed(2)}deg) translateZ(${radius.toFixed(1)}px) scale(${scale.toFixed(3)})`
+              itemElement.style.opacity = (
+                0.22 +
+                0.78 * Math.cos((Math.min(Math.abs(offset), 4) / 4) * (Math.PI / 2)) ** 1.6
+              ).toFixed(3)
+              itemElement.dataset.centered = closeness > 0.5 ? 'true' : 'false'
+            }
+            const centeredIndex = readCenteredIndex(column)
+            if (centeredIndex !== column.lastCenteredIndex) {
+              const isFirstRender = column.lastCenteredIndex === -1
+              column.lastCenteredIndex = centeredIndex
+              column.element.setAttribute('aria-valuenow', String(centeredIndex))
+              column.element.setAttribute('aria-valuetext', column.labels[centeredIndex])
+              if (!isFirstRender) pulseBand(column)
+              refreshSummary()
+            }
+          }
+          function pulseBand(column) {
+            if (isReducedMotion()) return
+            const notchElement = column.element.querySelector('[data-notch]')
+            notchElement?.animate(
+              [
+                { opacity: 0.9, transform: 'scaleX(1)' },
+                { opacity: 0, transform: 'scaleX(2.4)' },
+              ],
+              { duration: 260, easing: 'ease-out' },
+            )
+          }
+          function readSelectedDate() {
+            const dayDate = readDayDate(readCenteredIndex(columnByName.day))
+            const hourIndex = readCenteredIndex(columnByName.hour)
+            const isAfternoon = readCenteredIndex(columnByName.period) === 1
+            const hour24 = ((hourIndex + 1) % 12) + (isAfternoon ? 12 : 0)
+            dayDate.setHours(hour24, readCenteredIndex(columnByName.minute) * minuteStep, 0, 0)
+            return dayDate
+          }
+          function describeTime(selectedDate) {
+            const hour12 = selectedDate.getHours() % 12 === 0 ? 12 : selectedDate.getHours() % 12
+            return `${hour12}:${String(selectedDate.getMinutes()).padStart(2, '0')} ${selectedDate.getHours() < 12 ? 'AM' : 'PM'}`
+          }
+          function refreshSummary() {
+            if (columns.some((column) => column.lastCenteredIndex === -1)) return
+            const selectedDate = readSelectedDate()
+            const dayIndex = readCenteredIndex(columnByName.day)
+            const dayPhrase =
+              dayIndex === 0 ? 'Today' : dayIndex === 1 ? 'Tomorrow' : WEEKDAY_LONG[selectedDate.getDay()]
+            summaryDisplay.textContent = `${dayPhrase} at ${describeTime(selectedDate)}`
+            fullDateDisplay.textContent = `${WEEKDAY_LONG[selectedDate.getDay()]}, ${MONTH_LONG[selectedDate.getMonth()]} ${selectedDate.getDate()}, ${selectedDate.getFullYear()}`
+            const isPast = selectedDate.getTime() < Date.now()
+            warningDisplay.hidden = !isPast
+            scheduleButton.disabled = isPast
+            statusDisplay.textContent = ''
+            const selectedTime = selectedDate.getTime()
+            chipButtons.forEach((chipButton) => {
+              const chipDate = readChipDate(chipButton.dataset.chip)
+              chipButton.setAttribute('aria-pressed', chipDate.getTime() === selectedTime ? 'true' : 'false')
+            })
+          }
+          function readChipDate(chipName) {
+            const now = new Date()
+            if (chipName === 'evening') {
+              const eveningDate = new Date(startOfToday)
+              eveningDate.setHours(19, 0, 0, 0)
+              if (eveningDate.getTime() < now.getTime()) eveningDate.setDate(eveningDate.getDate() + 1)
+              return eveningDate
+            }
+            if (chipName === 'tomorrow') {
+              const tomorrowDate = new Date(startOfToday)
+              tomorrowDate.setDate(tomorrowDate.getDate() + 1)
+              tomorrowDate.setHours(9, 0, 0, 0)
+              return tomorrowDate
+            }
+            const mondayDate = new Date(startOfToday)
+            const daysUntilMonday = (8 - mondayDate.getDay()) % 7 || 7
+            mondayDate.setDate(mondayDate.getDate() + daysUntilMonday)
+            mondayDate.setHours(8, 30, 0, 0)
+            return mondayDate
+          }
+          // Spin a reel to an index along the shortest way round (looping reels) or straight (bounded reels).
+          function spinColumnTo(column, nextIndex, delayMs, extraTurns) {
+            const itemCount = column.labels.length
+            if (column.isLooping) {
+              const currentIndex = Math.round(column.position)
+              let difference = wrapIndex(nextIndex - currentIndex, itemCount)
+              if (difference > itemCount / 2) difference -= itemCount
+              column.targetIndex = currentIndex + difference + extraTurns * itemCount
+            } else column.targetIndex = clampNumber(nextIndex, 0, itemCount - 1)
+            column.delayUntil = performance.now() + delayMs
+            if (isReducedMotion()) {
+              column.position = column.targetIndex
+              column.velocity = 0
+              renderColumn(column)
+              return
+            }
+            requestFrame()
+          }
+          function applyDate(targetDate, isSpinning) {
+            const dayIndex = Math.round((new Date(targetDate).setHours(0, 0, 0, 0) - startOfToday.getTime()) / 86400000)
+            const hour24 = targetDate.getHours()
+            spinColumnTo(columnByName.day, dayIndex, 0, 0)
+            spinColumnTo(
+              columnByName.hour,
+              (hour24 % 12 === 0 ? 12 : hour24 % 12) - 1,
+              isSpinning ? 70 : 0,
+              isSpinning ? 1 : 0,
+            )
+            spinColumnTo(
+              columnByName.minute,
+              Math.round(targetDate.getMinutes() / minuteStep) % minuteCount,
+              isSpinning ? 140 : 0,
+              isSpinning ? 1 : 0,
+            )
+            spinColumnTo(columnByName.period, hour24 < 12 ? 0 : 1, isSpinning ? 210 : 0, 0)
+          }
+          function stepFrame(now) {
+            frameId = 0
+            const frameScale = lastFrameTime ? Math.min(2.5, (now - lastFrameTime) / 16.67) : 1
+            lastFrameTime = now
+            let isAnyMoving = false
+            for (const column of columns) {
+              if (column.isDragging) {
+                isAnyMoving = true
+                renderColumn(column)
+                continue
+              }
+              if (now < column.delayUntil) {
+                isAnyMoving = true
+                continue
+              }
+              const distance = column.targetIndex - column.position
+              if (Math.abs(distance) < 0.0008 && Math.abs(column.velocity) < 0.0008) {
+                if (column.position !== column.targetIndex) {
+                  column.position = column.targetIndex
+                  if (column.isLooping) {
+                    column.position = wrapIndex(column.position, column.labels.length)
+                    column.targetIndex = column.position
+                  }
+                  renderColumn(column)
+                }
+                column.velocity = 0
+                continue
+              }
+              column.velocity =
+                (column.velocity + distance * SNAP_STIFFNESS * frameScale) * Math.pow(SNAP_DAMPING, frameScale)
+              column.position += column.velocity * frameScale
+              renderColumn(column)
+              isAnyMoving = true
+            }
+            if (isAnyMoving && isVisible) requestFrame()
+            else lastFrameTime = 0
+          }
+          function requestFrame() {
+            if (!frameId) frameId = requestAnimationFrame(stepFrame)
+          }
+          function findColumn(eventTarget) {
+            const columnElement = eventTarget?.closest('[data-reel]')
+            return columns.find((column) => column.element === columnElement) ?? null
+          }
+          function handlePointerDown(pointerEvent) {
+            const column = findColumn(pointerEvent.target)
+            if (!column || pointerEvent.button !== 0) return
+            column.isDragging = true
+            column.dragStartY = column.lastDragY = pointerEvent.clientY
+            column.dragStartPosition = column.position
+            column.lastDragTime = performance.now()
+            column.velocity = 0
+            try {
+              column.element.setPointerCapture(pointerEvent.pointerId)
+            } catch {
+              // Synthetic or already-released pointers cannot be captured; dragging still works without capture.
+            }
+            column.element.focus({ preventScroll: true })
+            requestFrame()
+          }
+          function handlePointerMove(pointerEvent) {
+            const areaBox = reelAreaElement.getBoundingClientRect()
+            bandElement.style.setProperty(
+              '--glint-x',
+              `${(((pointerEvent.clientX - areaBox.left) / areaBox.width) * 100).toFixed(1)}%`,
+            )
+            const column = findColumn(pointerEvent.target)
+            if (!column || !column.isDragging) return
+            const now = performance.now()
+            let nextPosition = column.dragStartPosition - (pointerEvent.clientY - column.dragStartY) / ROW_HEIGHT
+            if (!column.isLooping) {
+              const lastIndex = column.labels.length - 1
+              if (nextPosition < 0) nextPosition *= 0.35
+              if (nextPosition > lastIndex) nextPosition = lastIndex + (nextPosition - lastIndex) * 0.35
+            }
+            column.velocity =
+              ((column.lastDragY - pointerEvent.clientY) / ROW_HEIGHT) *
+              (16.67 / Math.max(1, now - column.lastDragTime))
+            column.position = nextPosition
+            column.lastDragY = pointerEvent.clientY
+            column.lastDragTime = now
+            requestFrame()
+          }
+          function handlePointerUp(pointerEvent) {
+            const column = columns.find((candidateColumn) => candidateColumn.isDragging)
+            if (!column) return
+            column.isDragging = false
+            if (column.element.hasPointerCapture(pointerEvent.pointerId))
+              column.element.releasePointerCapture(pointerEvent.pointerId)
+            const dragTravel = Math.abs(pointerEvent.clientY - column.dragStartY)
+            if (dragTravel < 4) {
+              // A tap on a row above or below the band moves that row into the band.
+              const columnBox = column.element.getBoundingClientRect()
+              const rowOffset = Math.round(
+                (pointerEvent.clientY - (columnBox.top + columnBox.height / 2)) / (ROW_HEIGHT * 0.95),
+              )
+              column.targetIndex = Math.round(column.position) + clampNumber(rowOffset, -3, 3)
+            } else column.targetIndex = Math.round(column.position + column.velocity * 9)
+            if (!column.isLooping) column.targetIndex = clampNumber(column.targetIndex, 0, column.labels.length - 1)
+            if (isReducedMotion()) {
+              column.position = column.targetIndex
+              column.velocity = 0
+              renderColumn(column)
+            }
+            requestFrame()
+          }
+          function handleWheel(wheelEvent) {
+            const column = findColumn(wheelEvent.target)
+            if (!column) return
+            wheelEvent.preventDefault()
+            const deltaRows = (wheelEvent.deltaMode === 1 ? wheelEvent.deltaY * 16 : wheelEvent.deltaY) / ROW_HEIGHT
+            column.position += deltaRows * 0.6
+            if (!column.isLooping) column.position = clampNumber(column.position, -0.4, column.labels.length - 0.6)
+            column.targetIndex = column.position
+            column.velocity = 0
+            renderColumn(column)
+            window.clearTimeout(column.wheelTimerId)
+            column.wheelTimerId = window.setTimeout(() => {
+              column.targetIndex = Math.round(column.position)
+              if (!column.isLooping) column.targetIndex = clampNumber(column.targetIndex, 0, column.labels.length - 1)
+              requestFrame()
+            }, 110)
+          }
+          function handleKeyDown(keyEvent) {
+            const column = findColumn(keyEvent.target)
+            if (!column) return
+            const currentIndex = Math.round(column.targetIndex)
+            const keySteps = { ArrowUp: -1, ArrowDown: 1, PageUp: -column.pageStep, PageDown: column.pageStep }
+            let nextIndex
+            if (keyEvent.key in keySteps) nextIndex = currentIndex + keySteps[keyEvent.key]
+            else if (keyEvent.key === 'Home')
+              nextIndex = column.isLooping ? currentIndex - wrapIndex(currentIndex, column.labels.length) : 0
+            else if (keyEvent.key === 'End')
+              nextIndex = column.isLooping
+                ? currentIndex - wrapIndex(currentIndex, column.labels.length) + column.labels.length - 1
+                : column.labels.length - 1
+            else return
+            keyEvent.preventDefault()
+            column.targetIndex = column.isLooping ? nextIndex : clampNumber(nextIndex, 0, column.labels.length - 1)
+            if (isReducedMotion()) {
+              column.position = column.targetIndex
+              renderColumn(column)
+              return
+            }
+            requestFrame()
+          }
+          function handleChipClick(clickEvent) {
+            const chipButton = clickEvent.currentTarget
+            applyDate(readChipDate(chipButton.dataset.chip), true)
+          }
+          function handleScheduleClick() {
+            const selectedDate = readSelectedDate()
+            options.onSchedule?.(selectedDate)
+            statusDisplay.textContent = `Scheduled for ${summaryDisplay.textContent}.`
+          }
+          const visibilityObserver =
+            'IntersectionObserver' in window
+              ? new IntersectionObserver(([visibilityEntry]) => {
+                  isVisible = visibilityEntry.isIntersecting
+                  if (isVisible) requestFrame()
+                })
+              : null
+          visibilityObserver?.observe(root)
+          reelAreaElement.addEventListener('pointerdown', handlePointerDown)
+          reelAreaElement.addEventListener('pointermove', handlePointerMove)
+          reelAreaElement.addEventListener('pointerup', handlePointerUp)
+          reelAreaElement.addEventListener('pointercancel', handlePointerUp)
+          reelAreaElement.addEventListener('wheel', handleWheel, { passive: false })
+          reelAreaElement.addEventListener('keydown', handleKeyDown)
+          chipButtons.forEach((chipButton) => chipButton.addEventListener('click', handleChipClick))
+          scheduleButton.addEventListener('click', handleScheduleClick)
+          // Start on tomorrow at 9:00 AM; reels roll in from a few rows away unless motion is reduced.
+          const initialDate = readChipDate('tomorrow')
+          for (const column of columns) {
+            column.element.setAttribute('aria-valuemin', '0')
+            column.element.setAttribute('aria-valuemax', String(column.labels.length - 1))
+          }
+          applyDate(initialDate, false)
+          for (const [columnIndex, column] of columns.entries()) {
+            if (!isReducedMotion())
+              column.position =
+                column.targetIndex + (column.isLooping ? -4 - columnIndex : column.targetIndex > 2 ? -2 : 2)
+            renderColumn(column)
+          }
+          requestFrame()
+          root.dataset.reelReady = 'true'
+          return () => {
+            if (frameId) cancelAnimationFrame(frameId)
+            visibilityObserver?.disconnect()
+            columns.forEach((column) => window.clearTimeout(column.wheelTimerId))
+            reelAreaElement.removeEventListener('pointerdown', handlePointerDown)
+            reelAreaElement.removeEventListener('pointermove', handlePointerMove)
+            reelAreaElement.removeEventListener('pointerup', handlePointerUp)
+            reelAreaElement.removeEventListener('pointercancel', handlePointerUp)
+            reelAreaElement.removeEventListener('wheel', handleWheel)
+            reelAreaElement.removeEventListener('keydown', handleKeyDown)
+            chipButtons.forEach((chipButton) => chipButton.removeEventListener('click', handleChipClick))
+            scheduleButton.removeEventListener('click', handleScheduleClick)
+          }
+        }
+        const DEFAULT_OPTIONS = { dayCount: 60, minuteStep: 5 }
+        const REEL_COLUMNS = [
+          {
+            name: 'day',
+            label: 'Day',
+            width: 'flex-[2.7] sm:flex-[2.3]',
+            align: 'justify-end pr-3 text-right origin-right text-[15px] sm:pr-4 sm:text-lg',
+          },
+          { name: 'hour', label: 'Hour', width: 'flex-1', align: 'justify-center origin-center text-base sm:text-lg' },
+          {
+            name: 'minute',
+            label: 'Minute',
+            width: 'flex-1',
+            align: 'justify-center origin-center text-base sm:text-lg',
+          },
+          {
+            name: 'period',
+            label: 'AM or PM',
+            width: 'flex-1',
+            align: 'justify-center origin-center text-base sm:text-lg',
+          },
+        ]
+
+        mount(document.querySelector('[data-tessera-root]'), DEFAULT_OPTIONS)
+      })()
+    </script>
+  </body>
+</html>

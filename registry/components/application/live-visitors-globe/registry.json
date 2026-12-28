@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "name": "application-live-visitors-globe",
+  "title": "Live Visitors Globe",
+  "description": "A realtime visitors card built around a dotted 3D globe on canvas: lit land dots with a graticule, rim light and atmosphere glow, auto-rotation you can grab and fling with inertia, arrivals that arc from their city to your HQ as a travelling comet with ping rings, city tooltips, a live count that rolls digit by digit, top pages that reorder with a FLIP slide and a sliding activity feed.",
+  "category": "application/charts",
+  "section": "charts",
+  "tier": "pro",
+  "frameworks": ["html", "react"],
+  "styling": "tailwind",
+  "tags": ["analytics", "realtime", "visitors", "globe", "map", "canvas", "live", "dashboard", "geo"],
+  "useWhen": [
+    "A realtime analytics or launch-day dashboard where the hero tile should show where people are arriving from right now.",
+    "You want one card that pairs a live count, top pages and recent signups with a geographic picture people can grab and spin.",
+    "A marketing or status page wants proof of live usage that looks alive even before anyone interacts."
+  ],
+  "avoidWhen": [
+    "You need exact country breakdowns or a compact tile; use `application-visitors-map`, which lists regions with counts.",
+    "The data is historical, not live; a static map or a chart from the charts section reads better than moving arcs.",
+    "You need a full traffic funnel rather than live arrivals; use `application-funnel-chart`."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The globe canvas resizes with its stage through a ResizeObserver and keeps a 0.39 radius ratio, so it stays round from 300 px up; below 640 px the top pages and activity feed stack under the globe, and from sm up they sit side by side.",
+  "accessibility": [
+    "The globe stage is focusable with a descriptive label; arrow keys turn it, and the canvas itself is aria-hidden.",
+    "The live count is a polite status region with a full aria-label, and the activity feed is a polite live list.",
+    "A pause button stops arrivals, spin and the ping animation; under prefers-reduced-motion the globe holds still with routes drawn frozen and rows update without sliding."
+  ],
+  "compatibleWith": ["application-visitors-map", "application-analytics-dashboard", "application-funnel-chart"],
+  "variants": [
+    {
+      "id": "live-visitors-globe-1",
+      "title": "Live visitors globe",
+      "description": "A white card with an indigo dotted globe on a pale lavender sphere, cyan arrival arcs into a rose HQ pin, top pages and a live feed.",
+      "source": {
+        "html": "../../../../public/examples/application/live-visitors-globe/1.html",
+        "tsx": "tsx/LiveVisitorsGlobeVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": ["live", "paused", "dragging", "hover-city", "focus-visible"],
+      "accessibility": ["Paused and live states are shown with text in the badge, not only by the dot."]
+    },
+    {
+      "id": "live-visitors-globe-1-dark",
+      "title": "Live visitors globe (Dark)",
+      "description": "The same card on gray-900 with a midnight sphere, soft indigo atmosphere and additive cyan arcs that glow.",
+      "source": {
+        "html": "../../../../public/examples/application/live-visitors-globe/1-dark.html",
+        "tsx": "tsx/LiveVisitorsGlobeVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": ["live", "paused", "dragging", "hover-city", "focus-visible"],
+      "accessibility": ["Muted labels use gray-400 on gray-900 to keep AA contrast."]
+    }
+  ]
+}

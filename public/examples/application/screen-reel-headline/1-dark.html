@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en" class="font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Screen Reel Headline (Dark)</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+    <style>
+      .reel-stage { perspective: 760px; touch-action: pan-y; }
+      .reel-word { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 800; letter-spacing: -0.05em; line-height: 1; white-space: nowrap; pointer-events: none; }
+      .reel-half { display: flex; flex: none; will-change: transform; }
+      .reel-letter { display: inline-block; will-change: transform, filter, opacity; }
+      .reel-gap { flex: none; }
+      .reel-cylinder { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
+      .reel-column { position: absolute; overflow: hidden; backface-visibility: hidden; -webkit-mask-image: linear-gradient(transparent, #000 16%, #000 84%, transparent); mask-image: linear-gradient(transparent, #000 16%, #000 84%, transparent); }
+      .reel-track { display: flex; flex-direction: column; gap: 6px; padding: 0 2px; will-change: transform; filter: url(#reel-motion-blur); }
+      .reel-shade { position: absolute; inset: 0; pointer-events: none; }
+      .reel-screen { position: relative; flex: none; overflow: hidden; border-radius: 9px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
+      .reel-screen-hero { position: relative; display: block; margin: 9% 7% 8%; border-radius: 6px; }
+      .reel-screen-orb { position: absolute; right: 12%; bottom: 14%; width: 30%; aspect-ratio: 1; border-radius: 999px; opacity: .9; }
+      .reel-screen-line { display: block; height: 3px; margin: 0 0 5px 8%; border-radius: 9px; background: currentColor; opacity: .28; }
+      .reel-screen-button { position: absolute; left: 8%; right: 8%; bottom: 7%; height: 9%; border-radius: 999px; }
+      @media (prefers-reduced-motion: reduce) { .reel-track { filter: none; } }
+    </style>
+  </head>
+  <body class="mx-auto max-w-xl bg-gray-950 p-4 sm:p-6">
+    <section data-tessera-root class="relative w-full overflow-hidden rounded-3xl border border-white/10 bg-gray-950 text-white" data-shade="3,7,18" aria-labelledby="screen-reel-title">
+      <svg class="absolute size-0" aria-hidden="true" focusable="false"><filter id="reel-motion-blur" x="-10%" y="-20%" width="120%" height="140%"><feGaussianBlur data-reel-blur stdDeviation="0 0" /></filter></svg>
+      <header class="relative z-10 flex items-start justify-between gap-3 px-5 pt-5">
+        <div class="min-w-0">
+          <p class="text-xs font-medium text-violet-300">Pattern library</p>
+          <h2 id="screen-reel-title" class="mt-0.5 text-sm font-medium text-white">Real screens from <span data-reel-word-text>Travel</span> apps</h2>
+        </div>
+        <button type="button" data-pause-button aria-pressed="false" class="inline-flex h-7 shrink-0 items-center rounded-md border border-white/15 bg-white/5 px-2.5 text-xs font-medium text-gray-200 hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-950 focus-visible:outline-none"><span data-pause-label>Pause</span></button>
+      </header>
+      <div class="reel-stage relative mt-1 h-60 sm:h-72" data-reel-stage aria-hidden="true">
+        <div class="absolute inset-x-0 top-1/2 h-40 -translate-y-1/2 bg-[radial-gradient(closest-side,rgba(139,92,246,.28),transparent)]"></div>
+        <div class="absolute bottom-3 left-1/2 h-6 w-40 -translate-x-1/2 rounded-full bg-violet-500/35 blur-2xl"></div>
+        <div class="reel-word text-white" data-reel-word>
+          <span class="reel-half justify-end" data-reel-left></span>
+          <span class="reel-gap" data-reel-gap></span>
+          <span class="reel-half justify-start" data-reel-right></span>
+        </div>
+        <div class="reel-cylinder" data-reel-cylinder></div>
+      </div>
+      <div class="relative z-10 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-t border-white/10 px-5 py-3">
+        <div class="inline-flex flex-wrap rounded-lg bg-white/5 p-0.5" role="group" aria-label="Category">
+          <button type="button" data-category-button="0" aria-pressed="true" class="rounded-md px-2.5 py-1 text-xs font-medium text-gray-400 hover:text-gray-200 aria-pressed:bg-white/15 aria-pressed:text-white focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-950 focus-visible:outline-none">Travel</button>
+          <button type="button" data-category-button="1" aria-pressed="false" class="rounded-md px-2.5 py-1 text-xs font-medium text-gray-400 hover:text-gray-200 aria-pressed:bg-white/15 aria-pressed:text-white focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-950 focus-visible:outline-none">Finance</button>
+          <button type="button" data-category-button="2" aria-pressed="false" class="rounded-md px-2.5 py-1 text-xs font-medium text-gray-400 hover:text-gray-200 aria-pressed:bg-white/15 aria-pressed:text-white focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-950 focus-visible:outline-none">Fitness</button>
+          <button type="button" data-category-button="3" aria-pressed="false" class="rounded-md px-2.5 py-1 text-xs font-medium text-gray-400 hover:text-gray-200 aria-pressed:bg-white/15 aria-pressed:text-white focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-950 focus-visible:outline-none">Music</button>
+        </div>
+        <p class="text-xs text-gray-400"><span class="font-medium tabular-nums text-white" data-reel-flow-count>1,240</span> flows</p>
+      </div>
+    </section>
+
+    <script>
+      ;(function () {
+        'use strict'
+        "use strict";
+        const REEL_COLUMN_ANGLES = [-30, 0, 30];
+        const REEL_SCREENS_PER_COLUMN = 5;
+        function buildScreenCard(palette, screenIndex) {
+            const [surfaceColor, heroStartColor, heroEndColor, accentColor] = palette;
+            const screenElement = document.createElement('div');
+            screenElement.className = 'reel-screen';
+            screenElement.style.background = surfaceColor;
+            const surfaceNumber = parseInt(surfaceColor.slice(1), 16);
+            const surfaceBrightness = ((surfaceNumber >> 16) & 255) * 0.299 + ((surfaceNumber >> 8) & 255) * 0.587 + (surfaceNumber & 255) * 0.114;
+            screenElement.style.color = surfaceBrightness > 140 ? '#0f172a' : '#f8fafc';
+            const layoutIndex = screenIndex % 3;
+            const heroElement = document.createElement('div');
+            heroElement.className = 'reel-screen-hero';
+            heroElement.style.background = 'linear-gradient(150deg,' + heroStartColor + ',' + heroEndColor + ')';
+            heroElement.style.height = layoutIndex === 0 ? '46%' : layoutIndex === 1 ? '30%' : '58%';
+            if (layoutIndex !== 1) {
+                const orbElement = document.createElement('span');
+                orbElement.className = 'reel-screen-orb';
+                orbElement.style.background = accentColor;
+                heroElement.appendChild(orbElement);
+            }
+            screenElement.appendChild(heroElement);
+            const lineWidths = layoutIndex === 1 ? [82, 64, 70, 48] : [70, 52, 38];
+            for (const lineWidth of lineWidths) {
+                const lineElement = document.createElement('span');
+                lineElement.className = 'reel-screen-line';
+                lineElement.style.width = lineWidth + '%';
+                screenElement.appendChild(lineElement);
+            }
+            const buttonElement = document.createElement('span');
+            buttonElement.className = 'reel-screen-button';
+            buttonElement.style.background = accentColor;
+            screenElement.appendChild(buttonElement);
+            return screenElement;
+        }
+        function mount(root, options) {
+            const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const stageElement = root.querySelector('[data-reel-stage]');
+            const wordElement = root.querySelector('[data-reel-word]');
+            const leftHalfElement = root.querySelector('[data-reel-left]');
+            const rightHalfElement = root.querySelector('[data-reel-right]');
+            const gapElement = root.querySelector('[data-reel-gap]');
+            const cylinderElement = root.querySelector('[data-reel-cylinder]');
+            const blurElement = root.querySelector('[data-reel-blur]');
+            const wordTextDisplay = root.querySelector('[data-reel-word-text]');
+            const flowCountDisplay = root.querySelector('[data-reel-flow-count]');
+            const pauseButton = root.querySelector('[data-pause-button]');
+            const pauseLabel = root.querySelector('[data-pause-label]');
+            const categoryButtons = [...root.querySelectorAll('[data-category-button]')];
+            const shadeColor = root.dataset.shade || '0,0,0';
+            const columns = [];
+            let activeCategoryIndex = 0;
+            let isPaused = isReducedMotion;
+            let isVisible = true;
+            let isSwapping = false;
+            let frameId = 0;
+            let lastFrameTime = 0;
+            let nextSwapTime = performance.now() + options.holdMs;
+            let reelSpeedPx = 0;
+            let stageWidth = 0;
+            let stageHeight = 0;
+            let columnWidth = 0;
+            let cylinderRadius = 0;
+            const pointerTarget = { x: 0, y: 0, isInside: false };
+            const pointerEased = { x: 0, y: 0, parting: 0 };
+            const BASE_SPEED_PX = 26;
+            function fillColumnScreens(reelColumn, columnIndex) {
+                const palettes = options.categories[activeCategoryIndex].palettes;
+                reelColumn.trackElement.replaceChildren();
+                for (let copyIndex = 0; copyIndex < 2; copyIndex += 1) {
+                    for (let screenIndex = 0; screenIndex < REEL_SCREENS_PER_COLUMN; screenIndex += 1) {
+                        const paletteIndex = (screenIndex * 2 + columnIndex * 3) % palettes.length;
+                        reelColumn.trackElement.appendChild(buildScreenCard(palettes[paletteIndex], screenIndex + columnIndex));
+                    }
+                }
+            }
+            function buildColumns() {
+                REEL_COLUMN_ANGLES.forEach((angleDegrees, columnIndex) => {
+                    const columnElement = document.createElement('div');
+                    columnElement.className = 'reel-column';
+                    const trackElement = document.createElement('div');
+                    trackElement.className = 'reel-track';
+                    const shadeElement = document.createElement('div');
+                    shadeElement.className = 'reel-shade';
+                    columnElement.append(trackElement, shadeElement);
+                    cylinderElement.appendChild(columnElement);
+                    const reelColumn = { columnElement, trackElement, shadeElement, angleDegrees, offsetPx: columnIndex * 37, speedFactor: columnIndex === 1 ? 1 : 0.82 + columnIndex * 0.06, loopHeightPx: 0 };
+                    columns.push(reelColumn);
+                    fillColumnScreens(reelColumn, columnIndex);
+                });
+            }
+            function splitWordIntoLetters(word) {
+                const splitIndex = Math.ceil(word.length / 2);
+                const fillHalf = (halfElement, halfText) => {
+                    halfElement.replaceChildren(...[...halfText].map((characterText) => {
+                        const letterElement = document.createElement('span');
+                        letterElement.className = 'reel-letter';
+                        letterElement.textContent = characterText;
+                        return letterElement;
+                    }));
+                };
+                fillHalf(leftHalfElement, word.slice(0, splitIndex));
+                fillHalf(rightHalfElement, word.slice(splitIndex));
+            }
+            function fitWordSize() {
+                const reelWidth = Math.min(220, Math.max(112, stageWidth * 0.4));
+                gapElement.style.width = reelWidth + 14 + 'px';
+                wordElement.style.fontSize = '100px';
+                const widestHalf = Math.max(leftHalfElement.scrollWidth, rightHalfElement.scrollWidth, 1);
+                const availableHalf = (stageWidth - reelWidth - 14) / 2 - 16;
+                const fittedSize = Math.max(28, Math.min(128, stageHeight * 0.5, (100 * availableHalf) / widestHalf));
+                wordElement.style.fontSize = fittedSize + 'px';
+            }
+            function layoutCylinder() {
+                const stageBox = stageElement.getBoundingClientRect();
+                stageWidth = stageBox.width;
+                stageHeight = stageBox.height;
+                const reelWidth = Math.min(220, Math.max(112, stageWidth * 0.4));
+                // three faces 30 degrees apart: the outer edges sit at 45 degrees, so the visible width is 2 * R * sin(45deg)
+                cylinderRadius = reelWidth / (2 * Math.sin(Math.PI / 4));
+                columnWidth = 2 * cylinderRadius * Math.tan(Math.PI / 12) + 1;
+                const screenHeight = columnWidth * 2.05;
+                columns.forEach((reelColumn) => {
+                    reelColumn.columnElement.style.width = columnWidth + 'px';
+                    reelColumn.columnElement.style.height = stageHeight + 'px';
+                    reelColumn.columnElement.style.left = -columnWidth / 2 + 'px';
+                    reelColumn.columnElement.style.top = -stageHeight / 2 + 'px';
+                    reelColumn.columnElement.style.transform = 'rotateY(' + reelColumn.angleDegrees + 'deg) translateZ(' + cylinderRadius + 'px)';
+                    reelColumn.trackElement.querySelectorAll('.reel-screen').forEach((screenElement) => {
+                        screenElement.style.height = screenHeight + 'px';
+                    });
+                    reelColumn.loopHeightPx = (screenHeight + 6) * REEL_SCREENS_PER_COLUMN;
+                });
+                fitWordSize();
+            }
+            function renderReel() {
+                const tiltY = pointerEased.x * 16;
+                const tiltX = -pointerEased.y * 7;
+                const lightAngleDegrees = pointerEased.x * 40;
+                cylinderElement.style.transform = 'translateZ(' + -cylinderRadius + 'px) rotateX(' + tiltX + 'deg) rotateY(' + tiltY + 'deg)';
+                columns.forEach((reelColumn) => {
+                    const wrappedOffset = reelColumn.loopHeightPx ? reelColumn.offsetPx % reelColumn.loopHeightPx : 0;
+                    reelColumn.trackElement.style.transform = 'translate3d(0,' + -wrappedOffset + 'px,0)';
+                    // each face gets a shade from its angle to the viewer and a soft highlight from a light that follows the pointer
+                    const facingRadians = ((reelColumn.angleDegrees + tiltY) * Math.PI) / 180;
+                    const lightRadians = ((reelColumn.angleDegrees + tiltY - lightAngleDegrees) * Math.PI) / 180;
+                    const shadeAmount = Math.abs(Math.sin(facingRadians)) * 0.6;
+                    const highlightAmount = Math.pow(Math.max(0, Math.cos(lightRadians)), 10) * 0.42;
+                    const leadingShade = (facingRadians < 0 ? shadeAmount * 1.25 : shadeAmount * 0.6).toFixed(3);
+                    const trailingShade = (facingRadians < 0 ? shadeAmount * 0.6 : shadeAmount * 1.25).toFixed(3);
+                    reelColumn.shadeElement.style.background = 'linear-gradient(90deg, rgba(' + shadeColor + ',' + leadingShade + '), rgba(255,255,255,' + highlightAmount.toFixed(3) + ') 50%, rgba(' + shadeColor + ',' + trailingShade + '))';
+                });
+                if (blurElement)
+                    blurElement.setAttribute('stdDeviation', '0 ' + Math.min(10, Math.max(0, (reelSpeedPx - 80) / 70)).toFixed(2));
+                const partingPx = pointerEased.parting * 12;
+                leftHalfElement.style.transform = 'translateX(' + (-partingPx + pointerEased.x * 6) + 'px) skewX(' + pointerEased.x * -4 + 'deg)';
+                rightHalfElement.style.transform = 'translateX(' + (partingPx + pointerEased.x * 6) + 'px) skewX(' + pointerEased.x * -4 + 'deg)';
+            }
+            function refreshCategoryDisplays() {
+                const activeCategory = options.categories[activeCategoryIndex];
+                if (wordTextDisplay)
+                    wordTextDisplay.textContent = activeCategory.word;
+                if (flowCountDisplay)
+                    flowCountDisplay.textContent = activeCategory.flowCount;
+                categoryButtons.forEach((categoryButton) => categoryButton.setAttribute('aria-pressed', String(Number(categoryButton.dataset.categoryButton) === activeCategoryIndex)));
+            }
+            function animateLetters(isOutgoing) {
+                const gapBox = gapElement.getBoundingClientRect();
+                const gapCenterX = gapBox.left + gapBox.width / 2;
+                const letterElements = [...wordElement.querySelectorAll('.reel-letter')];
+                let longestMs = 0;
+                letterElements.forEach((letterElement) => {
+                    const letterBox = letterElement.getBoundingClientRect();
+                    const towardCenterPx = gapCenterX - (letterBox.left + letterBox.width / 2);
+                    const distanceRank = Math.abs(towardCenterPx) / Math.max(1, stageWidth / 2);
+                    const delayMs = isOutgoing ? distanceRank * 120 : distanceRank * 160;
+                    const durationMs = isOutgoing ? 380 : 640;
+                    longestMs = Math.max(longestMs, delayMs + durationMs);
+                    const hiddenFrame = { transform: 'translateX(' + towardCenterPx + 'px) scaleX(0.3)', filter: 'blur(8px)', opacity: 0 };
+                    const shownFrame = { transform: 'translateX(0) scaleX(1)', filter: 'blur(0px)', opacity: 1 };
+                    letterElement.animate(isOutgoing ? [shownFrame, hiddenFrame] : [hiddenFrame, shownFrame], {
+                        duration: durationMs,
+                        delay: delayMs,
+                        easing: isOutgoing ? 'cubic-bezier(.55,0,.9,.4)' : 'cubic-bezier(.16,1,.3,1)',
+                        fill: 'both',
+                    });
+                });
+                return longestMs;
+            }
+            function showCategory(categoryIndex, isAnimated) {
+                if (categoryIndex === activeCategoryIndex && !isAnimated)
+                    return;
+                if (!isAnimated) {
+                    activeCategoryIndex = categoryIndex;
+                    splitWordIntoLetters(options.categories[categoryIndex].word);
+                    columns.forEach(fillColumnScreens);
+                    layoutCylinder();
+                    refreshCategoryDisplays();
+                    renderReel();
+                    return;
+                }
+                if (isSwapping)
+                    return;
+                isSwapping = true;
+                reelSpeedPx = 1100;
+                const outgoingMs = animateLetters(true);
+                window.setTimeout(() => {
+                    activeCategoryIndex = categoryIndex;
+                    splitWordIntoLetters(options.categories[categoryIndex].word);
+                    columns.forEach(fillColumnScreens);
+                    layoutCylinder();
+                    refreshCategoryDisplays();
+                    const incomingMs = animateLetters(false);
+                    window.setTimeout(() => { isSwapping = false; }, incomingMs);
+                }, outgoingMs * 0.85);
+            }
+            function runFrame(now) {
+                frameId = requestAnimationFrame(runFrame);
+                const deltaSeconds = Math.min(0.05, (now - (lastFrameTime || now)) / 1000);
+                lastFrameTime = now;
+                if (!isPaused && now >= nextSwapTime && !isSwapping) {
+                    showCategory((activeCategoryIndex + 1) % options.categories.length, true);
+                    nextSwapTime = now + options.holdMs + 900;
+                }
+                const isPointerOnReel = pointerTarget.isInside && Math.abs(pointerTarget.x) < 0.35;
+                const restingSpeed = isPaused ? 0 : isPointerOnReel ? BASE_SPEED_PX * 0.3 : BASE_SPEED_PX;
+                reelSpeedPx += (restingSpeed - reelSpeedPx) * Math.min(1, deltaSeconds * 2.6);
+                columns.forEach((reelColumn) => { reelColumn.offsetPx += reelSpeedPx * reelColumn.speedFactor * deltaSeconds; });
+                const easing = Math.min(1, deltaSeconds * 6);
+                pointerEased.x += ((pointerTarget.isInside ? pointerTarget.x : Math.sin(now / 2400) * 0.25) - pointerEased.x) * easing;
+                pointerEased.y += ((pointerTarget.isInside ? pointerTarget.y : Math.cos(now / 3100) * 0.2) - pointerEased.y) * easing;
+                const partingTarget = pointerTarget.isInside ? Math.max(0, 1 - Math.abs(pointerTarget.x) * 1.6) : 0;
+                pointerEased.parting += (partingTarget - pointerEased.parting) * easing;
+                renderReel();
+            }
+            function refreshLoop() {
+                cancelAnimationFrame(frameId);
+                lastFrameTime = 0;
+                if ((!isReducedMotion || !isPaused) && isVisible && !document.hidden) {
+                    nextSwapTime = Math.max(nextSwapTime, performance.now() + 800);
+                    frameId = requestAnimationFrame(runFrame);
+                }
+            }
+            function refreshPauseButton() {
+                pauseButton.setAttribute('aria-pressed', String(isPaused));
+                pauseLabel.textContent = isPaused ? 'Play' : 'Pause';
+            }
+            function handlePauseClick() {
+                isPaused = !isPaused;
+                nextSwapTime = performance.now() + options.holdMs;
+                refreshPauseButton();
+                refreshLoop();
+            }
+            function handleCategoryClick(clickEvent) {
+                const categoryButton = clickEvent.currentTarget;
+                const categoryIndex = Number(categoryButton.dataset.categoryButton);
+                if (categoryIndex === activeCategoryIndex)
+                    return;
+                showCategory(categoryIndex, !isPaused && !isReducedMotion);
+                nextSwapTime = performance.now() + options.holdMs * 1.6;
+            }
+            function handlePointerMove(pointerEvent) {
+                const stageBox = stageElement.getBoundingClientRect();
+                pointerTarget.x = ((pointerEvent.clientX - stageBox.left) / stageBox.width) * 2 - 1;
+                pointerTarget.y = ((pointerEvent.clientY - stageBox.top) / stageBox.height) * 2 - 1;
+                pointerTarget.isInside = true;
+            }
+            function handlePointerLeave() {
+                pointerTarget.isInside = false;
+            }
+            function handleResize() {
+                layoutCylinder();
+                renderReel();
+            }
+            buildColumns();
+            splitWordIntoLetters(options.categories[0].word);
+            refreshCategoryDisplays();
+            layoutCylinder();
+            renderReel();
+            if (document.fonts)
+                document.fonts.ready.then(handleResize);
+            const resizeObserver = 'ResizeObserver' in window ? new ResizeObserver(handleResize) : null;
+            resizeObserver?.observe(stageElement);
+            const visibilityObserver = 'IntersectionObserver' in window
+                ? new IntersectionObserver((entryList) => {
+                    isVisible = entryList.some((observedEntry) => observedEntry.isIntersecting);
+                    refreshLoop();
+                })
+                : null;
+            visibilityObserver?.observe(root);
+            document.addEventListener('visibilitychange', refreshLoop);
+            pauseButton.addEventListener('click', handlePauseClick);
+            categoryButtons.forEach((categoryButton) => categoryButton.addEventListener('click', handleCategoryClick));
+            root.addEventListener('pointermove', handlePointerMove);
+            root.addEventListener('pointerleave', handlePointerLeave);
+            refreshPauseButton();
+            refreshLoop();
+            return () => {
+                cancelAnimationFrame(frameId);
+                resizeObserver?.disconnect();
+                visibilityObserver?.disconnect();
+                document.removeEventListener('visibilitychange', refreshLoop);
+                pauseButton.removeEventListener('click', handlePauseClick);
+                categoryButtons.forEach((categoryButton) => categoryButton.removeEventListener('click', handleCategoryClick));
+                root.removeEventListener('pointermove', handlePointerMove);
+                root.removeEventListener('pointerleave', handlePointerLeave);
+                cylinderElement.replaceChildren();
+            };
+        }
+
+        mount(document.querySelector('[data-tessera-root]'), {"categories":[{"word":"Travel","flowCount":"1,240","palettes":[["#f0f9ff","#38bdf8","#0ea5e9","#f59e0b"],["#fff7ed","#fb923c","#f43f5e","#0f172a"],["#ecfeff","#22d3ee","#14b8a6","#0f766e"],["#0f172a","#0ea5e9","#6366f1","#facc15"],["#fefce8","#fde047","#f97316","#0369a1"]]},{"word":"Finance","flowCount":"860","palettes":[["#ecfdf5","#34d399","#059669","#111827"],["#111827","#10b981","#0d9488","#a3e635"],["#eef2ff","#818cf8","#4f46e5","#22c55e"],["#f8fafc","#0f172a","#334155","#10b981"],["#f0fdf4","#bef264","#22c55e","#1e3a8a"]]},{"word":"Fitness","flowCount":"1,015","palettes":[["#fff7ed","#f97316","#ef4444","#111827"],["#18181b","#f43f5e","#f97316","#a3e635"],["#f7fee7","#a3e635","#22c55e","#f97316"],["#fff1f2","#fb7185","#e11d48","#0f172a"],["#0c0a09","#facc15","#f97316","#38bdf8"]]},{"word":"Music","flowCount":"1,380","palettes":[["#faf5ff","#c084fc","#7c3aed","#f472b6"],["#1e1b4b","#8b5cf6","#ec4899","#22d3ee"],["#fdf2f8","#f472b6","#db2777","#7c3aed"],["#0f0f12","#22d3ee","#a855f7","#f43f5e"],["#eef2ff","#6366f1","#a855f7","#facc15"]]}],"holdMs":2600})
+      })()
+    </script>
+  </body>
+</html>

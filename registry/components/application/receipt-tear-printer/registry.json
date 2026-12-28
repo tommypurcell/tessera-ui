@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "name": "application-receipt-tear-printer",
+  "title": "Receipt Tear Printer",
+  "description": "A kitchen printer that feeds a paper receipt line by line out of its slot with a blinking amber light; the hanging receipt sways toward the pointer, and pulling it down (or pressing Tear) rips it off so it tumbles away, the order flips to On its way and the next ticket starts printing.",
+  "category": "application/commerce",
+  "section": "commerce",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "receipt",
+    "printer",
+    "order",
+    "tear",
+    "drag",
+    "restaurant",
+    "pos",
+    "ticket",
+    "skeuomorphic"
+  ],
+  "useWhen": [
+    "A restaurant, cafe or point-of-sale product wants an order confirmation that feels physical: the ticket prints, then is sent.",
+    "A checkout success or order-sent moment on a landing page, where the motion itself tells the story of an order going to the kitchen.",
+    "You need a playful drag interaction with a clear end state and a keyboard button that does the same thing."
+  ],
+  "avoidWhen": [
+    "You need a plain itemized receipt document with tax lines to read or print; use `application-receipt-preview`.",
+    "A kitchen display with timers and bump buttons for many tickets at once; use `application-kitchen-ticket`.",
+    "The order total is the main thing people must check; the moving paper makes small numbers harder to read while it sways."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The printer sits on the right at 156 px wide below sm and 208 px from sm up, with the order title column beside it, so both fit a 340 px card without overlap. Receipt text steps down to 8.5 px mono below sm and item names are kept short.",
+  "accessibility": [
+    "The paper is decorative and aria-hidden; the order title, item count and a polite live status (Printing, Pull to tear, On its way) are real text.",
+    "A real Tear receipt button does what the drag does, so keyboard and switch users get the same result; it is disabled while printing.",
+    "Under Reduce Motion the receipt appears fully printed, does not sway, and tearing removes it at once; the loop pauses while off screen."
+  ],
+  "compatibleWith": [
+    "application-receipt-preview",
+    "application-kitchen-ticket",
+    "application-order-status-tracker"
+  ],
+  "integration": {
+    "note": "Orders live in RECEIPT_ORDERS at the top of the script; the first one is also in the markup so the page renders without script. Set `isAutoCycleEnabled` to false so a receipt only tears when the user pulls it or presses the button."
+  },
+  "variants": [
+    {
+      "id": "receipt-tear-printer-1",
+      "title": "Kitchen printer with a tear-off receipt",
+      "description": "A warm paper-white backdrop, a white printer with a dark slot and a cream receipt with mono item lines, a dashed rule, total and barcode.",
+      "source": {
+        "html": "../../../../public/examples/application/receipt-tear-printer/1.html",
+        "tsx": "tsx/ReceiptTearPrinterVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "printing",
+        "ready",
+        "dragging",
+        "torn",
+        "reduced-motion"
+      ],
+      "accessibility": [
+        "Gray-900 title and gray-500 summary meet WCAG AA on the warm backdrop."
+      ]
+    },
+    {
+      "id": "receipt-tear-printer-1-dark",
+      "title": "Kitchen printer with a tear-off receipt (Dark)",
+      "description": "A charcoal backdrop with a graphite printer and a slightly dimmed receipt so the paper glows without glaring; the shadow under the printer deepens instead of inverting.",
+      "source": {
+        "html": "../../../../public/examples/application/receipt-tear-printer/1-dark.html",
+        "tsx": "tsx/ReceiptTearPrinterVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "printing",
+        "ready",
+        "dragging",
+        "torn",
+        "reduced-motion"
+      ],
+      "accessibility": [
+        "White title and gray-400 summary meet WCAG AA on charcoal."
+      ]
+    }
+  ]
+}

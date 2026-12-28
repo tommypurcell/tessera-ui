@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en" class="font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Receipt Tear Printer</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-xl bg-white p-6">
+    <section data-tessera-root class="relative isolate h-[23rem] w-full overflow-hidden rounded-2xl border border-gray-200 bg-[radial-gradient(120%_90%_at_70%_0%,#fbfaf7_0%,#efece6_60%,#e6e2da_100%)]" aria-label="Receipt printer">
+      <div class="absolute top-0 right-3 w-[9.75rem] sm:right-10 sm:w-52">
+        <div class="relative z-20 rounded-b-2xl border-x border-b px-3 pt-2 pb-3 border-white bg-gradient-to-b from-white to-[#f4f2ee] shadow-[0_14px_24px_-14px_rgba(60,45,20,0.45)]">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-medium text-gray-500">Kitchen printer</span>
+            <span data-printer-led class="size-1.5 rounded-full bg-emerald-500 shadow-[0_0_6px_rgba(16,185,129,0.9)]" aria-hidden="true"></span>
+          </div>
+          <div class="mt-2 h-1.5 rounded-full bg-gray-800 shadow-[inset_0_1px_2px_rgba(0,0,0,0.6)]" aria-hidden="true"></div>
+        </div>
+        <div data-paper-window class="absolute inset-x-3 top-[3.1rem] z-10 h-[20rem] overflow-hidden" aria-hidden="true">
+          <div data-paper class="relative mx-auto w-full origin-top cursor-grab touch-none select-none will-change-transform">
+            <div class="relative px-2.5 pt-4 pb-5 font-mono text-[8.5px] sm:px-3.5 sm:text-[9.5px] leading-[1.55] bg-[#fffefb] text-gray-800 shadow-[0_10px_18px_-10px_rgba(60,45,20,0.5)] [clip-path:polygon(0_0,100%_0,100%_calc(100%-6px),95%_100%,90%_calc(100%-6px),85%_100%,80%_calc(100%-6px),75%_100%,70%_calc(100%-6px),65%_100%,60%_calc(100%-6px),55%_100%,50%_calc(100%-6px),45%_100%,40%_calc(100%-6px),35%_100%,30%_calc(100%-6px),25%_100%,20%_calc(100%-6px),15%_100%,10%_calc(100%-6px),5%_100%,0_calc(100%-6px))]">
+              <div class="pointer-events-none absolute inset-x-0 top-0 h-6 bg-gradient-to-b from-black/15 to-transparent"></div>
+              <p data-receipt-venue class="text-center font-sans text-[11px] font-semibold tracking-tight">Night Kitchen</p>
+              <p data-receipt-meta class="text-center text-[8.5px] opacity-60">Order 214 · Table 2</p>
+              <ul data-receipt-lines class="mt-2.5 space-y-px">
+                <li class="flex justify-between gap-2"><span>1 Shoyu ramen</span><span>16.00</span></li>
+                <li class="flex justify-between gap-2"><span>2 Karaage bao</span><span>15.00</span></li>
+                <li class="flex justify-between gap-2"><span>1 Barley tea</span><span>4.00</span></li>
+                <li class="flex justify-between gap-2"><span>1 Pickles</span><span>8.50</span></li>
+              </ul>
+              <div class="my-2 border-t border-dashed border-current opacity-40"></div>
+              <p class="flex justify-between font-sans text-[11px] font-semibold"><span>Total</span><span data-receipt-total>43.50</span></p>
+              <div class="mt-2.5 h-7 bg-[repeating-linear-gradient(90deg,currentColor_0_1px,transparent_1px_3px,currentColor_3px_5px,transparent_5px_6px,currentColor_6px_7px,transparent_7px_10px)] opacity-85"></div>
+              <p class="mt-1 text-center text-[8px] tracking-[0.3em] opacity-60">2140 0921 4350</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="absolute top-6 left-4 max-w-[6.5rem] sm:top-10 sm:left-8 sm:max-w-[12rem]">
+        <h3 data-order-title class="text-xl font-semibold tracking-tight text-gray-900 sm:text-2xl">Table 2</h3>
+        <p data-order-summary class="mt-0.5 text-xs text-gray-500">5 items, 43.50</p>
+        <p data-order-status class="mt-3 inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-medium bg-gray-900/5 text-gray-600" aria-live="polite">Pull to tear</p>
+        <button type="button" data-tear-button class="mt-3 block rounded-full px-3.5 py-1.5 text-xs font-medium transition-opacity disabled:pointer-events-none disabled:opacity-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 bg-gray-900 text-white hover:bg-gray-700 focus-visible:ring-gray-900 focus-visible:ring-offset-[#efece6]">Tear receipt</button>
+      </div>
+    </section>
+
+    <script>
+      ;(function () {
+        "use strict";
+        const RECEIPT_ORDERS = [
+            { title: 'Table 2', meta: 'Order 214 · Table 2', lines: [['1 Shoyu ramen', '16.00'], ['2 Karaage bao', '15.00'], ['1 Barley tea', '4.00'], ['1 Pickles', '8.50']], total: '43.50' },
+            { title: 'To go', meta: 'Order 215 · Pickup', lines: [['2 Gyoza', '12.00'], ['1 Curry rice', '17.50'], ['1 Yuzu soda', '5.00'], ['1 Mochi', '6.00']], total: '40.50' },
+            { title: 'Table 9', meta: 'Order 216 · Table 9', lines: [['1 Miso ramen', '15.00'], ['1 Edamame', '6.00'], ['2 Matcha', '9.00']], total: '30.00' },
+        ];
+        const RECEIPT_TEAR_DISTANCE = 64;
+        const RECEIPT_AUTO_TEAR_DELAY_MS = 3800;
+        const RECEIPT_NEXT_ORDER_DELAY_MS = 1500;
+        function mount(root, options) {
+            const paperElement = root.querySelector('[data-paper]');
+            const ledElement = root.querySelector('[data-printer-led]');
+            const tearButton = root.querySelector('[data-tear-button]');
+            const statusElement = root.querySelector('[data-order-status]');
+            const titleElement = root.querySelector('[data-order-title]');
+            const summaryElement = root.querySelector('[data-order-summary]');
+            const venueMetaElement = root.querySelector('[data-receipt-meta]');
+            const linesElement = root.querySelector('[data-receipt-lines]');
+            const totalElement = root.querySelector('[data-receipt-total]');
+            const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+            let orderIndex = 0;
+            let phase = 'printing';
+            let feedOffset = 0;
+            let feedTarget = 0;
+            let nextFeedTime = 0;
+            let pullDistance = 0;
+            let pullSideways = 0;
+            let fallY = 0;
+            let fallVelocity = 0;
+            let fallRotation = 0;
+            let fallSpin = 0;
+            let fallOpacity = 1;
+            let swayAngle = 0;
+            let swayTarget = 0;
+            let readySince = 0;
+            let goneSince = 0;
+            let dragStartY = 0;
+            let dragStartX = 0;
+            let isVisible = true;
+            let frameId = 0;
+            function getPaperHeight() {
+                return paperElement.offsetHeight;
+            }
+            function setStatus(statusText) {
+                if (statusElement.textContent !== statusText)
+                    statusElement.textContent = statusText;
+            }
+            function loadOrder(nextOrderIndex) {
+                const order = RECEIPT_ORDERS[nextOrderIndex];
+                titleElement.textContent = order.title;
+                summaryElement.textContent = `${order.lines.reduce((count, line) => count + Number(line[0].split(' ')[0]), 0)} items, ${order.total}`;
+                venueMetaElement.textContent = order.meta;
+                totalElement.textContent = order.total;
+                linesElement.replaceChildren(...order.lines.map(([itemText, priceText]) => {
+                    const lineElement = document.createElement('li');
+                    lineElement.className = 'flex justify-between gap-2';
+                    const itemElement = document.createElement('span');
+                    itemElement.textContent = itemText;
+                    const priceElement = document.createElement('span');
+                    priceElement.textContent = priceText;
+                    lineElement.append(itemElement, priceElement);
+                    return lineElement;
+                }));
+            }
+            function startPrinting(now) {
+                phase = 'printing';
+                fallY = 0;
+                fallVelocity = 0;
+                fallRotation = 0;
+                fallOpacity = 1;
+                pullDistance = 0;
+                feedOffset = reducedMotionQuery.matches ? 0 : -getPaperHeight();
+                feedTarget = feedOffset;
+                nextFeedTime = now + 300;
+                tearButton.disabled = true;
+                setStatus('Printing');
+            }
+            function tearReceipt(releaseVelocity) {
+                if (phase !== 'ready' && phase !== 'dragging')
+                    return;
+                phase = 'falling';
+                fallY = pullDistance * 0.6;
+                fallVelocity = Math.max(3, releaseVelocity);
+                fallSpin = (pullSideways >= 0 ? 1 : -1) * (0.6 + Math.random() * 0.8);
+                tearButton.disabled = true;
+                setStatus('On its way');
+                if (reducedMotionQuery.matches) {
+                    phase = 'gone';
+                    goneSince = performance.now();
+                }
+                requestFrame();
+            }
+            function paintPaper(now) {
+                let translateY = feedOffset;
+                let rotation = swayAngle;
+                let scaleY = 1;
+                let opacity = 1;
+                if (phase === 'dragging' || phase === 'ready') {
+                    translateY = pullDistance * 0.6;
+                    scaleY = 1 + pullDistance * 0.0007;
+                    rotation = swayAngle + pullSideways * 0.04;
+                }
+                else if (phase === 'falling' || phase === 'gone') {
+                    translateY = fallY;
+                    rotation = fallRotation;
+                    opacity = phase === 'gone' ? 0 : fallOpacity;
+                }
+                paperElement.style.transform = `translateY(${translateY.toFixed(1)}px) rotate(${rotation.toFixed(2)}deg) scaleY(${scaleY.toFixed(4)})`;
+                paperElement.style.opacity = opacity.toFixed(3);
+                const isBlinking = phase === 'printing' && Math.floor(now / 180) % 2 === 0;
+                ledElement.style.opacity = phase === 'printing' ? (isBlinking ? '1' : '0.35') : '1';
+                ledElement.style.backgroundColor = phase === 'printing' ? '#f59e0b' : '#10b981';
+                ledElement.style.boxShadow = phase === 'printing' ? '0 0 6px rgba(245,158,11,0.9)' : '0 0 6px rgba(16,185,129,0.9)';
+            }
+            function runFrame(now) {
+                frameId = 0;
+                const isReduced = reducedMotionQuery.matches;
+                if (phase === 'printing') {
+                    if (isReduced) {
+                        feedOffset = 0;
+                    }
+                    else {
+                        if (now >= nextFeedTime) {
+                            feedTarget = Math.min(0, feedTarget + 15);
+                            nextFeedTime = now + 40 + Math.random() * 45;
+                        }
+                        feedOffset += (feedTarget - feedOffset) * 0.35;
+                    }
+                    if (feedOffset > -0.5) {
+                        feedOffset = 0;
+                        phase = 'ready';
+                        readySince = now;
+                        tearButton.disabled = false;
+                        setStatus('Pull to tear');
+                    }
+                }
+                else if (phase === 'ready') {
+                    pullDistance += (0 - pullDistance) * 0.2;
+                    pullSideways += (0 - pullSideways) * 0.2;
+                    if (options.isAutoCycleEnabled && now - readySince > RECEIPT_AUTO_TEAR_DELAY_MS) {
+                        pullSideways = 30;
+                        tearReceipt(4);
+                    }
+                }
+                else if (phase === 'falling') {
+                    fallVelocity += 0.9;
+                    fallY += fallVelocity;
+                    fallRotation += fallSpin;
+                    fallOpacity = Math.max(0, fallOpacity - 0.03);
+                    if (fallY > 420 || fallOpacity <= 0) {
+                        phase = 'gone';
+                        goneSince = now;
+                    }
+                }
+                else if (phase === 'gone' && now - goneSince > RECEIPT_NEXT_ORDER_DELAY_MS) {
+                    orderIndex = (orderIndex + 1) % RECEIPT_ORDERS.length;
+                    loadOrder(orderIndex);
+                    startPrinting(now);
+                }
+                swayAngle += (swayTarget + (isReduced ? 0 : Math.sin(now / 900) * 0.6) - swayAngle) * 0.08;
+                if (isReduced)
+                    swayAngle = 0;
+                paintPaper(now);
+                if (isVisible)
+                    frameId = requestAnimationFrame(runFrame);
+            }
+            function requestFrame() {
+                if (!frameId && isVisible)
+                    frameId = requestAnimationFrame(runFrame);
+            }
+            const handleRootPointerMove = (pointerEvent) => {
+                const paperBounds = paperElement.getBoundingClientRect();
+                swayTarget = Math.max(-1, Math.min(1, (pointerEvent.clientX - (paperBounds.left + paperBounds.width / 2)) / 220)) * 3;
+                if (phase === 'dragging') {
+                    pullDistance = Math.max(0, pointerEvent.clientY - dragStartY);
+                    pullSideways = pointerEvent.clientX - dragStartX;
+                    if (pullDistance > RECEIPT_TEAR_DISTANCE)
+                        tearReceipt(pullDistance * 0.08);
+                }
+            };
+            const handleRootPointerLeave = () => {
+                swayTarget = 0;
+            };
+            const handlePaperPointerDown = (pointerEvent) => {
+                if (phase !== 'ready')
+                    return;
+                phase = 'dragging';
+                dragStartY = pointerEvent.clientY;
+                dragStartX = pointerEvent.clientX;
+                paperElement.setPointerCapture(pointerEvent.pointerId);
+                paperElement.style.cursor = 'grabbing';
+            };
+            const handlePaperPointerUp = () => {
+                paperElement.style.cursor = '';
+                if (phase === 'dragging') {
+                    phase = 'ready';
+                    readySince = performance.now();
+                }
+            };
+            const handleTearClick = () => {
+                pullSideways = 24;
+                tearReceipt(5);
+            };
+            root.addEventListener('pointermove', handleRootPointerMove);
+            root.addEventListener('pointerleave', handleRootPointerLeave);
+            paperElement.addEventListener('pointerdown', handlePaperPointerDown);
+            paperElement.addEventListener('pointerup', handlePaperPointerUp);
+            paperElement.addEventListener('pointercancel', handlePaperPointerUp);
+            tearButton.addEventListener('click', handleTearClick);
+            const visibilityObserver = new IntersectionObserver((entryList) => {
+                isVisible = entryList[entryList.length - 1].isIntersecting;
+                if (isVisible)
+                    requestFrame();
+            });
+            visibilityObserver.observe(root);
+            loadOrder(0);
+            phase = 'ready';
+            readySince = performance.now();
+            tearButton.disabled = false;
+            setStatus('Pull to tear');
+            paintPaper(performance.now());
+            requestFrame();
+            return () => {
+                cancelAnimationFrame(frameId);
+                visibilityObserver.disconnect();
+                root.removeEventListener('pointermove', handleRootPointerMove);
+                root.removeEventListener('pointerleave', handleRootPointerLeave);
+                paperElement.removeEventListener('pointerdown', handlePaperPointerDown);
+                paperElement.removeEventListener('pointerup', handlePaperPointerUp);
+                paperElement.removeEventListener('pointercancel', handlePaperPointerUp);
+                tearButton.removeEventListener('click', handleTearClick);
+            };
+        }
+
+        mount(document.querySelector('[data-tessera-root]'), {isAutoCycleEnabled: true, theme: "light"})
+      })()
+    </script>
+  </body>
+</html>

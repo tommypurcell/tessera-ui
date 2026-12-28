@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "name": "application-live-race-standings",
+  "title": "Live Race Standings",
+  "description": "A race-style live leaderboard: scores tick in, rows overtake each other with a FLIP slide, a position arrow flashes on every change, your row stays highlighted with the gap to the next place, and a track under the list shows every racer as a dot by score. Hovering a row or a dot links the two, a countdown runs in the header, Reduce Motion swaps rows without sliding and updates pause off screen.",
+  "category": "application/data-display",
+  "section": "data-display",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "leaderboard",
+    "live",
+    "ranking",
+    "race",
+    "standings",
+    "flip",
+    "competition",
+    "track",
+    "gamification"
+  ],
+  "useWhen": [
+    "A live competition (sales contest, step challenge, fundraiser, quiz) where positions change while people watch.",
+    "The viewer has a row of their own that must stay easy to find, with the gap to the next place.",
+    "You want the distribution as well as the order, shown as dots on a track."
+  ],
+  "avoidWhen": [
+    "Static all-time rankings with avatars and medals; use `application-leaderboard-list` or `application-leaderboard-podium`.",
+    "Sports tables with many stat columns; use `application-sports-standings-table`.",
+    "More than about twelve rows; the overtakes get hard to follow."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "Rows keep a fixed height with truncated names and a fixed score column, the track spans the card width with the YOU label below its dot, and the header clock never wraps.",
+  "accessibility": [
+    "Standings are an ordered list with position numbers in text; arrows are decorative and changes for your row are announced politely.",
+    "Hovering a row or a dot links the two without needing either; nothing depends on hover.",
+    "Under Reduce Motion rows reorder without sliding, and updates pause off screen."
+  ],
+  "compatibleWith": [
+    "application-leaderboard-list",
+    "application-leaderboard-podium",
+    "application-live-counter-tile"
+  ],
+  "variants": [
+    {
+      "id": "live-race-standings-1",
+      "title": "Step challenge standings",
+      "description": "Eight racers on a white card with a violet You row, a countdown chip and a track of colored dots underneath.",
+      "source": {
+        "html": "../../../../public/examples/application/live-race-standings/1.html",
+        "tsx": "tsx/LiveRaceStandingsVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "live",
+        "overtake",
+        "leading",
+        "linked"
+      ],
+      "accessibility": [
+        "Standings are an ordered list with position numbers in text; arrows are decorative and changes for your row are announced politely."
+      ]
+    },
+    {
+      "id": "live-race-standings-1-dark",
+      "title": "Step challenge standings (Dark)",
+      "description": "Gray-900 card with a glowing violet You row, muted rows and a faint track, built for dark dashboards.",
+      "source": {
+        "html": "../../../../public/examples/application/live-race-standings/1-dark.html",
+        "tsx": "tsx/LiveRaceStandingsVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "live",
+        "overtake",
+        "leading",
+        "linked"
+      ],
+      "accessibility": [
+        "Hovering a row or a dot links the two without needing either; nothing depends on hover."
+      ]
+    }
+  ]
+}

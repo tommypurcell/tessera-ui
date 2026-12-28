@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "name": "application-parallax-cover-flow",
+  "title": "Parallax Cover Flow",
+  "description": "A 3D cover-flow rail with parallax: each photo slides inside its frame as the cover turns and sways with the pointer, the rail tilts toward the cursor, and covers stand on a floor with grounded shadows and a faded reflection. Drag or throw it with momentum and a spring snap, use arrows, keys or a horizontal wheel, or click a cover; the caption crossfades.",
+  "category": "application/media",
+  "section": "media",
+  "tier": "pro",
+  "frameworks": ["html", "react"],
+  "styling": "tailwind",
+  "tags": ["carousel", "cover flow", "3d", "parallax", "gallery", "albums", "playlists", "drag", "momentum"],
+  "useWhen": [
+    "Browsing a short set of visual items where the artwork is the point: albums, playlists, collections, book covers, event posters.",
+    "You want a showpiece carousel that feels physical: throw it, watch it snap, see depth through the inner image parallax.",
+    "One item at a time should be in focus with its title, while neighbours stay visible for context."
+  ],
+  "avoidWhen": [
+    "Items are text-heavy cards or need to be compared side by side; use `application-carousel` or a grid.",
+    "You want a playful circular layout with a lifted top tile; use `application-arc-wheel-carousel`.",
+    "There are dozens of items to scan quickly; a cover flow shows about five at once, so use a scrolling grid or `application-image-gallery-lightbox`."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "Cover size is 44 percent of the stage width, clamped between 132 and 232 px, and spacing, stage height and floor scale from it, so the rail keeps the same proportions from a 320 px phone to a wide card; vertical page scrolling still works over the stage (touch-pan-y).",
+  "accessibility": [
+    "The rail is a labelled carousel of native buttons; only the front cover is in the tab order (roving tabindex) and Arrow Left and Right, Home and End move between covers.",
+    "Previous and next buttons disable at the ends, the counter shows the position, and the caption is a polite live region.",
+    "Under prefers-reduced-motion covers jump straight to place, auto-advance and pointer sway are off, and the caption stops fading."
+  ],
+  "compatibleWith": ["application-arc-wheel-carousel", "application-image-gallery-lightbox", "application-carousel"],
+  "variants": [
+    {
+      "id": "parallax-cover-flow-1",
+      "title": "Playlist cover flow",
+      "description": "Seven landscape playlist covers on a white card, the waterfall cover in front with its reflection on a soft floor.",
+      "source": {
+        "html": "../../../../public/examples/application/parallax-cover-flow/1.html",
+        "tsx": "tsx/ParallaxCoverFlowVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": ["resting", "dragging", "snapping", "auto-advancing", "pointer-tilt", "focus-visible"],
+      "accessibility": ["The active cover is marked with aria-current, not only by its position."]
+    },
+    {
+      "id": "parallax-cover-flow-1-dark",
+      "title": "Playlist cover flow (Dark)",
+      "description": "The same rail on a gray-900 card with an indigo glow behind the covers, a darker floor and deeper shadows.",
+      "source": {
+        "html": "../../../../public/examples/application/parallax-cover-flow/1-dark.html",
+        "tsx": "tsx/ParallaxCoverFlowVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": ["resting", "dragging", "snapping", "auto-advancing", "pointer-tilt", "focus-visible"],
+      "accessibility": ["Caption text uses gray-50 and gray-400 on gray-900 for AA contrast."]
+    }
+  ]
+}

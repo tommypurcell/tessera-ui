@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en" class="dark bg-gray-950 font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Schematic Capability Grid (dark)</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-4xl bg-gray-950 p-4 sm:p-6">
+    <section data-tessera-root class="relative w-full rounded-3xl bg-gray-900 ring-1 ring-white/10 p-4 sm:p-6" style="--schematic-ink: #a1a1aa; --schematic-faint: #2e2e31; --schematic-accent: #2dd4bf" aria-labelledby="schematic-grid-heading">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p class="font-mono text-[11px] tracking-wide uppercase text-teal-300">Vision kit · 8 modules</p>
+          <h2 id="schematic-grid-heading" class="mt-1 text-xl font-semibold tracking-tight text-balance text-white sm:text-2xl">See, track and map with one kit</h2>
+        </div>
+        <div class="flex items-center gap-0.5 rounded-full bg-white/[0.06] p-0.5" role="group" aria-label="Filter modules">
+          <button type="button" data-filter-button data-filter="all" aria-pressed="true" class="h-7 rounded-full px-3 font-mono text-[11px] tracking-wide uppercase text-gray-400 hover:text-white aria-pressed:bg-white aria-pressed:text-gray-900 focus-visible:ring-offset-gray-900 focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 focus-visible:outline-none">All</button>
+          <button type="button" data-filter-button data-filter="see" aria-pressed="false" class="h-7 rounded-full px-3 font-mono text-[11px] tracking-wide uppercase text-gray-400 hover:text-white aria-pressed:bg-white aria-pressed:text-gray-900 focus-visible:ring-offset-gray-900 focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 focus-visible:outline-none">See</button>
+          <button type="button" data-filter-button data-filter="track" aria-pressed="false" class="h-7 rounded-full px-3 font-mono text-[11px] tracking-wide uppercase text-gray-400 hover:text-white aria-pressed:bg-white aria-pressed:text-gray-900 focus-visible:ring-offset-gray-900 focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 focus-visible:outline-none">Track</button>
+          <button type="button" data-filter-button data-filter="map" aria-pressed="false" class="h-7 rounded-full px-3 font-mono text-[11px] tracking-wide uppercase text-gray-400 hover:text-white aria-pressed:bg-white aria-pressed:text-gray-900 focus-visible:ring-offset-gray-900 focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 focus-visible:outline-none">Map</button>
+        </div>
+      </div>
+      <ul data-tile-grid class="mt-4 grid grid-cols-4 gap-1.5 sm:gap-3">
+        <li data-tile data-scene="segment" data-group="see" class="group/tile relative flex flex-col rounded-2xl bg-white/[0.03] ring-1 ring-white/[0.07] p-1.5 sm:p-2.5 transition-[opacity,filter,box-shadow] duration-300 data-[dimmed=true]:opacity-35 data-[dimmed=true]:grayscale data-[active=true]:ring-teal-400/40 motion-reduce:transition-none">
+          <span class="hidden font-mono text-[10px] tabular-nums sm:inline text-gray-600">01</span>
+          <canvas data-tile-canvas width="64" height="44" class="aspect-[64/44] sm:mt-1 w-full rounded-lg bg-black/30 ring-1 ring-white/[0.05] [image-rendering:pixelated]" aria-hidden="true"></canvas>
+          <h3 class="mt-1.5 text-[10px] font-semibold sm:mt-2 sm:text-[13px] text-white">Segment</h3>
+          <p class="hidden font-mono text-[10px] leading-tight sm:block text-gray-400">cut out any object</p>
+        </li>
+        <li data-tile data-scene="ground" data-group="see" class="group/tile relative flex flex-col rounded-2xl bg-white/[0.03] ring-1 ring-white/[0.07] p-1.5 sm:p-2.5 transition-[opacity,filter,box-shadow] duration-300 data-[dimmed=true]:opacity-35 data-[dimmed=true]:grayscale data-[active=true]:ring-teal-400/40 motion-reduce:transition-none">
+          <span class="hidden font-mono text-[10px] tabular-nums sm:inline text-gray-600">02</span>
+          <canvas data-tile-canvas width="64" height="44" class="aspect-[64/44] sm:mt-1 w-full rounded-lg bg-black/30 ring-1 ring-white/[0.05] [image-rendering:pixelated]" aria-hidden="true"></canvas>
+          <h3 class="mt-1.5 text-[10px] font-semibold sm:mt-2 sm:text-[13px] text-white">Ground</h3>
+          <p class="hidden font-mono text-[10px] leading-tight sm:block text-gray-400">find things by words</p>
+        </li>
+        <li data-tile data-scene="depth" data-group="see" class="group/tile relative flex flex-col rounded-2xl bg-white/[0.03] ring-1 ring-white/[0.07] p-1.5 sm:p-2.5 transition-[opacity,filter,box-shadow] duration-300 data-[dimmed=true]:opacity-35 data-[dimmed=true]:grayscale data-[active=true]:ring-teal-400/40 motion-reduce:transition-none">
+          <span class="hidden font-mono text-[10px] tabular-nums sm:inline text-gray-600">03</span>
+          <canvas data-tile-canvas width="64" height="44" class="aspect-[64/44] sm:mt-1 w-full rounded-lg bg-black/30 ring-1 ring-white/[0.05] [image-rendering:pixelated]" aria-hidden="true"></canvas>
+          <h3 class="mt-1.5 text-[10px] font-semibold sm:mt-2 sm:text-[13px] text-white">Depth</h3>
+          <p class="hidden font-mono text-[10px] leading-tight sm:block text-gray-400">distance from one photo</p>
+        </li>
+        <li data-tile data-scene="track" data-group="track" class="group/tile relative flex flex-col rounded-2xl bg-white/[0.03] ring-1 ring-white/[0.07] p-1.5 sm:p-2.5 transition-[opacity,filter,box-shadow] duration-300 data-[dimmed=true]:opacity-35 data-[dimmed=true]:grayscale data-[active=true]:ring-teal-400/40 motion-reduce:transition-none">
+          <span class="hidden font-mono text-[10px] tabular-nums sm:inline text-gray-600">04</span>
+          <canvas data-tile-canvas width="64" height="44" class="aspect-[64/44] sm:mt-1 w-full rounded-lg bg-black/30 ring-1 ring-white/[0.05] [image-rendering:pixelated]" aria-hidden="true"></canvas>
+          <h3 class="mt-1.5 text-[10px] font-semibold sm:mt-2 sm:text-[13px] text-white">Track</h3>
+          <p class="hidden font-mono text-[10px] leading-tight sm:block text-gray-400">follow points over time</p>
+        </li>
+        <li data-tile data-scene="pose" data-group="track" class="group/tile relative flex flex-col rounded-2xl bg-white/[0.03] ring-1 ring-white/[0.07] p-1.5 sm:p-2.5 transition-[opacity,filter,box-shadow] duration-300 data-[dimmed=true]:opacity-35 data-[dimmed=true]:grayscale data-[active=true]:ring-teal-400/40 motion-reduce:transition-none">
+          <span class="hidden font-mono text-[10px] tabular-nums sm:inline text-gray-600">05</span>
+          <canvas data-tile-canvas width="64" height="44" class="aspect-[64/44] sm:mt-1 w-full rounded-lg bg-black/30 ring-1 ring-white/[0.05] [image-rendering:pixelated]" aria-hidden="true"></canvas>
+          <h3 class="mt-1.5 text-[10px] font-semibold sm:mt-2 sm:text-[13px] text-white">Pose</h3>
+          <p class="hidden font-mono text-[10px] leading-tight sm:block text-gray-400">six-axis object pose</p>
+        </li>
+        <li data-tile data-scene="match" data-group="track" class="group/tile relative flex flex-col rounded-2xl bg-white/[0.03] ring-1 ring-white/[0.07] p-1.5 sm:p-2.5 transition-[opacity,filter,box-shadow] duration-300 data-[dimmed=true]:opacity-35 data-[dimmed=true]:grayscale data-[active=true]:ring-teal-400/40 motion-reduce:transition-none">
+          <span class="hidden font-mono text-[10px] tabular-nums sm:inline text-gray-600">06</span>
+          <canvas data-tile-canvas width="64" height="44" class="aspect-[64/44] sm:mt-1 w-full rounded-lg bg-black/30 ring-1 ring-white/[0.05] [image-rendering:pixelated]" aria-hidden="true"></canvas>
+          <h3 class="mt-1.5 text-[10px] font-semibold sm:mt-2 sm:text-[13px] text-white">Match</h3>
+          <p class="hidden font-mono text-[10px] leading-tight sm:block text-gray-400">one point, two views</p>
+        </li>
+        <li data-tile data-scene="cloud" data-group="map" class="group/tile relative flex flex-col rounded-2xl bg-white/[0.03] ring-1 ring-white/[0.07] p-1.5 sm:p-2.5 transition-[opacity,filter,box-shadow] duration-300 data-[dimmed=true]:opacity-35 data-[dimmed=true]:grayscale data-[active=true]:ring-teal-400/40 motion-reduce:transition-none">
+          <span class="hidden font-mono text-[10px] tabular-nums sm:inline text-gray-600">07</span>
+          <canvas data-tile-canvas width="64" height="44" class="aspect-[64/44] sm:mt-1 w-full rounded-lg bg-black/30 ring-1 ring-white/[0.05] [image-rendering:pixelated]" aria-hidden="true"></canvas>
+          <h3 class="mt-1.5 text-[10px] font-semibold sm:mt-2 sm:text-[13px] text-white">Cloud</h3>
+          <p class="hidden font-mono text-[10px] leading-tight sm:block text-gray-400">3D from a few photos</p>
+        </li>
+        <li data-tile data-scene="map" data-group="map" class="group/tile relative flex flex-col rounded-2xl bg-white/[0.03] ring-1 ring-white/[0.07] p-1.5 sm:p-2.5 transition-[opacity,filter,box-shadow] duration-300 data-[dimmed=true]:opacity-35 data-[dimmed=true]:grayscale data-[active=true]:ring-teal-400/40 motion-reduce:transition-none">
+          <span class="hidden font-mono text-[10px] tabular-nums sm:inline text-gray-600">08</span>
+          <canvas data-tile-canvas width="64" height="44" class="aspect-[64/44] sm:mt-1 w-full rounded-lg bg-black/30 ring-1 ring-white/[0.05] [image-rendering:pixelated]" aria-hidden="true"></canvas>
+          <h3 class="mt-1.5 text-[10px] font-semibold sm:mt-2 sm:text-[13px] text-white">Map</h3>
+          <p class="hidden font-mono text-[10px] leading-tight sm:block text-gray-400">build the room as you go</p>
+        </li>
+      </ul>
+    </section>
+
+    <script>
+      ;(function () {
+        "use strict";
+        const CANVAS_WIDTH = 64;
+        const CANVAS_HEIGHT = 44;
+        const STILL_PHASE = 0.42;
+        // Seeded points so every frame draws the same cloud and landmarks.
+        function createSeededRandom(seed) {
+            let state = seed;
+            return () => {
+                state = (state * 1664525 + 1013904223) % 4294967296;
+                return state / 4294967296;
+            };
+        }
+        const seededRandom = createSeededRandom(7);
+        const CLOUD_POINTS = Array.from({ length: 120 }, () => {
+            const angle = seededRandom() * Math.PI * 2;
+            const height = seededRandom() * 2 - 1;
+            const radius = 0.55 + 0.45 * Math.sqrt(1 - height * height) * (0.7 + seededRandom() * 0.3);
+            return [Math.cos(angle) * radius, height * 0.9, Math.sin(angle) * radius];
+        });
+        const LANDMARK_POINTS = Array.from({ length: 22 }, () => [4 + Math.floor(seededRandom() * 56), 4 + Math.floor(seededRandom() * 36)]);
+        const MATCH_POINTS = Array.from({ length: 7 }, () => [3 + Math.floor(seededRandom() * 22), 8 + Math.floor(seededRandom() * 28)]);
+        const MAP_WALLS = [[6, 6, 52, 1], [6, 6, 1, 32], [57, 6, 1, 32], [6, 37, 52, 1], [24, 6, 1, 14], [40, 24, 1, 14], [24, 26, 10, 1]];
+        function plot(context, color, x, y, width = 1, height = 1) {
+            context.fillStyle = color;
+            context.fillRect(Math.round(x), Math.round(y), width, height);
+        }
+        function strokeRect(context, color, x, y, width, height) {
+            plot(context, color, x, y, width, 1);
+            plot(context, color, x, y + height - 1, width, 1);
+            plot(context, color, x, y, 1, height);
+            plot(context, color, x + width - 1, y, 1, height);
+        }
+        function drawLine(context, color, fromX, fromY, toX, toY) {
+            const steps = Math.max(Math.abs(toX - fromX), Math.abs(toY - fromY), 1);
+            for (let stepIndex = 0; stepIndex <= steps; stepIndex++) {
+                plot(context, color, fromX + ((toX - fromX) * stepIndex) / steps, fromY + ((toY - fromY) * stepIndex) / steps);
+            }
+        }
+        function drawCircle(context, color, centerX, centerY, radius, isFilled) {
+            for (let offsetY = -radius; offsetY <= radius; offsetY++) {
+                for (let offsetX = -radius; offsetX <= radius; offsetX++) {
+                    const distance = Math.hypot(offsetX, offsetY);
+                    if (isFilled ? distance <= radius + 0.2 : Math.abs(distance - radius) < 0.6)
+                        plot(context, color, centerX + offsetX, centerY + offsetY);
+                }
+            }
+        }
+        // Three desk objects used by the segment and ground scenes: a mug, a box and a ball.
+        function drawDeskObjects(context, palette, highlightIndex, isFilledHighlight) {
+            const objectColors = [0, 1, 2].map((objectIndex) => (objectIndex === highlightIndex ? palette.accent : palette.ink));
+            if (isFilledHighlight && highlightIndex === 0)
+                plot(context, palette.accent, 9, 20, 10, 14);
+            strokeRect(context, objectColors[0], 9, 20, 10, 14);
+            strokeRect(context, objectColors[0], 19, 23, 4, 6);
+            if (isFilledHighlight && highlightIndex === 1)
+                plot(context, palette.accent, 27, 22, 13, 12);
+            strokeRect(context, objectColors[1], 27, 22, 13, 12);
+            drawLine(context, objectColors[1], 27, 22, 31, 18);
+            drawLine(context, objectColors[1], 40, 22, 44, 18);
+            drawLine(context, objectColors[1], 31, 18, 44, 18);
+            drawCircle(context, objectColors[2], 52, 28, 6, isFilledHighlight && highlightIndex === 2);
+            if (!(isFilledHighlight && highlightIndex === 2))
+                drawCircle(context, objectColors[2], 52, 28, 6, false);
+            plot(context, palette.faint, 4, 35, 56, 1);
+        }
+        function drawScene(context, scene, phase, palette) {
+            context.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
+            const wave = (offset) => 0.5 - 0.5 * Math.cos((phase + offset) * Math.PI * 2);
+            if (scene === 'segment') {
+                const highlightIndex = Math.floor(phase * 3) % 3;
+                drawDeskObjects(context, palette, highlightIndex, true);
+                const boxes = [[7, 18, 18, 18], [25, 16, 21, 20], [44, 20, 16, 16]];
+                const [boxX, boxY, boxWidth, boxHeight] = boxes[highlightIndex];
+                strokeRect(context, palette.accent, boxX, boxY, boxWidth, boxHeight);
+                plot(context, palette.accent, boxX, boxY - 4, 9, 3);
+            }
+            else if (scene === 'ground') {
+                // A query bar types in, then a box hunts across the desk and locks onto the ball.
+                strokeRect(context, palette.ink, 4, 3, 56, 8);
+                plot(context, palette.accent, 6, 5, 2, 4);
+                const typedLength = Math.min(1, phase * 2.4) * 30;
+                for (let letterIndex = 0; letterIndex < typedLength; letterIndex += 4)
+                    plot(context, palette.ink, 10 + letterIndex, 6, 3, 2);
+                drawDeskObjects(context, palette, phase > 0.62 ? 2 : -1, false);
+                const huntProgress = Math.min(1, Math.max(0, (phase - 0.3) / 0.32));
+                const huntX = 8 + huntProgress * 36 + Math.sin(huntProgress * 9) * 4 * (1 - huntProgress);
+                const isLocked = phase > 0.62;
+                const bracketColor = isLocked ? palette.accent : palette.ink;
+                const bracketSize = isLocked ? 16 : 14;
+                const bracketX = isLocked ? 44 : huntX;
+                const bracketY = isLocked ? 20 : 20;
+                for (const [cornerX, cornerY, directionX, directionY] of [[0, 0, 1, 1], [1, 0, -1, 1], [0, 1, 1, -1], [1, 1, -1, -1]]) {
+                    const originX = bracketX + cornerX * (bracketSize - 1);
+                    const originY = bracketY + cornerY * (bracketSize - 1);
+                    plot(context, bracketColor, directionX > 0 ? originX : originX - 3, originY, 4, 1);
+                    plot(context, bracketColor, originX, directionY > 0 ? originY : originY - 3, 1, 4);
+                }
+            }
+            else if (scene === 'depth') {
+                const heights = [10, 18, 26];
+                heights.forEach((barHeight, barIndex) => {
+                    const pulse = Math.round(wave(barIndex * 0.18) * 4);
+                    const height = barHeight + pulse;
+                    const isNearest = barIndex === 2;
+                    const barX = 8 + barIndex * 18;
+                    if (isNearest)
+                        plot(context, palette.accent, barX, 38 - height, 12, height);
+                    else {
+                        strokeRect(context, palette.ink, barX, 38 - height, 12, height);
+                        for (let hatchY = 40 - height; hatchY < 37; hatchY += 3)
+                            plot(context, palette.faint, barX + 2, hatchY, 8, 1);
+                    }
+                });
+                plot(context, palette.ink, 4, 38, 56, 1);
+                plot(context, palette.accent, 44, 4, 14, 4);
+                strokeRect(context, palette.faint, 4, 4, 38, 4);
+                plot(context, palette.ink, 4, 4, Math.round(38 * wave(0)), 4);
+            }
+            else if (scene === 'track') {
+                LANDMARK_POINTS.forEach(([pointX, pointY]) => plot(context, palette.faint, pointX, pointY));
+                const pathPoint = (pathPhase) => [6 + pathPhase * 50, 30 - Math.sin(pathPhase * Math.PI * 1.6) * 12 - pathPhase * 6];
+                for (let trailIndex = 0; trailIndex < 40; trailIndex++) {
+                    const trailPhase = phase - trailIndex * 0.012;
+                    if (trailPhase < 0)
+                        break;
+                    const [trailX, trailY] = pathPoint(trailPhase);
+                    plot(context, trailIndex < 26 ? palette.accent : palette.ink, trailX, trailY);
+                }
+                const [headX, headY] = pathPoint(phase);
+                LANDMARK_POINTS.forEach(([pointX, pointY]) => {
+                    if (Math.hypot(pointX - headX, pointY - headY) < 13)
+                        drawLine(context, palette.faint, headX, headY, pointX, pointY);
+                });
+                LANDMARK_POINTS.forEach(([pointX, pointY]) => { if (Math.hypot(pointX - headX, pointY - headY) < 13)
+                    plot(context, palette.ink, pointX, pointY); });
+                drawCircle(context, palette.accent, headX, headY, 2, true);
+            }
+            else if (scene === 'pose') {
+                const angle = phase * Math.PI * 2;
+                const tilt = 0.5;
+                const project = ([pointX, pointY, pointZ]) => {
+                    const rotatedX = pointX * Math.cos(angle) - pointZ * Math.sin(angle);
+                    const rotatedZ = pointX * Math.sin(angle) + pointZ * Math.cos(angle);
+                    const tiltedY = pointY * Math.cos(tilt) - rotatedZ * Math.sin(tilt);
+                    return [32 + rotatedX * 11, 24 + tiltedY * 11];
+                };
+                const corners = [-1, 1].flatMap((cornerX) => [-1, 1].flatMap((cornerY) => [-1, 1].map((cornerZ) => [cornerX, cornerY, cornerZ])));
+                corners.forEach((cornerA, indexA) => corners.forEach((cornerB, indexB) => {
+                    const differingAxes = cornerA.filter((value, axisIndex) => value !== cornerB[axisIndex]).length;
+                    if (indexA < indexB && differingAxes === 1) {
+                        const [fromX, fromY] = project(cornerA);
+                        const [toX, toY] = project(cornerB);
+                        drawLine(context, palette.ink, fromX, fromY, toX, toY);
+                    }
+                }));
+                const [originX, originY] = project([0, 0, 0]);
+                const [axisX, axisY] = project([1.7, 0, 0]);
+                const [upX, upY] = project([0, -1.7, 0]);
+                drawLine(context, palette.accent, originX, originY, axisX, axisY);
+                drawLine(context, palette.accent, originX, originY, upX, upY);
+                drawCircle(context, palette.accent, originX, originY, 1, true);
+            }
+            else if (scene === 'match') {
+                strokeRect(context, palette.ink, 2, 6, 27, 32);
+                strokeRect(context, palette.ink, 35, 6, 27, 32);
+                const revealedCount = Math.floor(phase * (MATCH_POINTS.length + 2));
+                MATCH_POINTS.forEach(([pointX, pointY], matchIndex) => {
+                    const shiftedX = pointX + 33 + Math.round(Math.sin(matchIndex) * 2);
+                    const shiftedY = pointY + Math.round(Math.cos(matchIndex * 1.7) * 2);
+                    const isRevealed = matchIndex < revealedCount;
+                    plot(context, isRevealed ? palette.accent : palette.ink, pointX, pointY, 2, 2);
+                    plot(context, isRevealed ? palette.accent : palette.ink, shiftedX, shiftedY, 2, 2);
+                    if (isRevealed)
+                        drawLine(context, palette.accent, pointX + 1, pointY + 1, shiftedX, shiftedY + 1);
+                });
+            }
+            else if (scene === 'cloud') {
+                const angle = phase * Math.PI * 2;
+                const projected = CLOUD_POINTS.map(([pointX, pointY, pointZ]) => {
+                    const rotatedX = pointX * Math.cos(angle) - pointZ * Math.sin(angle);
+                    const rotatedZ = pointX * Math.sin(angle) + pointZ * Math.cos(angle);
+                    return [32 + rotatedX * 17, 23 + pointY * 15, rotatedZ];
+                }).sort((pointA, pointB) => pointA[2] - pointB[2]);
+                projected.forEach(([pointX, pointY, depth]) => plot(context, depth > 0.35 ? palette.accent : depth > -0.3 ? palette.ink : palette.faint, pointX, pointY));
+                plot(context, palette.faint, 12, 40, 40, 1);
+            }
+            else {
+                // map: a robot sweeps a vision cone and fills occupancy cells as it sees them.
+                const robotX = 14 + wave(0) * 34;
+                const robotY = 30 - Math.sin(phase * Math.PI * 2) * 8;
+                const heading = phase * Math.PI * 4;
+                for (let cellY = 6; cellY < 38; cellY += 4) {
+                    for (let cellX = 6; cellX < 58; cellX += 4) {
+                        const seenAngle = Math.atan2(cellY - robotY, cellX - robotX);
+                        const angleGap = Math.abs(((seenAngle - heading + Math.PI * 3) % (Math.PI * 2)) - Math.PI);
+                        const isLit = angleGap < 0.55 && Math.hypot(cellX - robotX, cellY - robotY) < 22;
+                        plot(context, isLit ? palette.accent : palette.faint, cellX + 1, cellY + 1, 2, 2);
+                    }
+                }
+                MAP_WALLS.forEach(([wallX, wallY, wallWidth, wallHeight]) => plot(context, palette.ink, wallX, wallY, wallWidth, wallHeight));
+                drawCircle(context, palette.accent, robotX, robotY, 2, true);
+                plot(context, palette.ink, robotX + Math.cos(heading) * 4, robotY + Math.sin(heading) * 4, 1, 1);
+            }
+        }
+        function mount(root, options) {
+            const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const filterButtons = Array.from(root.querySelectorAll('[data-filter-button]'));
+            const tiles = Array.from(root.querySelectorAll('[data-tile]')).flatMap((tileElement) => {
+                const canvasElement = tileElement.querySelector('[data-tile-canvas]');
+                const context = canvasElement?.getContext('2d');
+                if (!context)
+                    return [];
+                return [{ tileElement, context, scene: tileElement.dataset.scene || 'segment', group: tileElement.dataset.group || 'see', scrubPhase: null }];
+            });
+            let elapsedSeconds = STILL_PHASE * options.loopSeconds;
+            let lastFrameTime = 0;
+            let lastDrawTime = 0;
+            let frameId = 0;
+            let isVisible = true;
+            function readPalette() {
+                const computedStyle = getComputedStyle(root);
+                return {
+                    ink: computedStyle.getPropertyValue('--schematic-ink').trim() || '#71717a',
+                    faint: computedStyle.getPropertyValue('--schematic-faint').trim() || '#e4e4e7',
+                    accent: computedStyle.getPropertyValue('--schematic-accent').trim() || '#0d9488',
+                };
+            }
+            let palette = readPalette();
+            function drawAllTiles() {
+                tiles.forEach((schematicTile, tileIndex) => {
+                    const loopPhase = (elapsedSeconds / options.loopSeconds + tileIndex * 0.13) % 1;
+                    drawScene(schematicTile.context, schematicTile.scene, schematicTile.scrubPhase ?? (isReducedMotion ? STILL_PHASE + tileIndex * 0.07 : loopPhase), palette);
+                });
+            }
+            function isLoopAllowed() {
+                return !isReducedMotion && isVisible && !document.hidden;
+            }
+            function runFrame(frameTime) {
+                frameId = 0;
+                if (!isLoopAllowed()) {
+                    lastFrameTime = 0;
+                    return;
+                }
+                if (lastFrameTime)
+                    elapsedSeconds += Math.min(frameTime - lastFrameTime, 100) / 1000;
+                lastFrameTime = frameTime;
+                if (frameTime - lastDrawTime >= options.frameIntervalMs) {
+                    lastDrawTime = frameTime;
+                    drawAllTiles();
+                }
+                frameId = requestAnimationFrame(runFrame);
+            }
+            function refreshLoop() {
+                if (!isLoopAllowed() && frameId) {
+                    cancelAnimationFrame(frameId);
+                    frameId = 0;
+                }
+                if (!frameId && isLoopAllowed())
+                    frameId = requestAnimationFrame(runFrame);
+            }
+            function applyFilter(filterValue) {
+                filterButtons.forEach((filterButton) => filterButton.setAttribute('aria-pressed', String(filterButton.dataset.filter === filterValue)));
+                tiles.forEach(({ tileElement, group }) => {
+                    const isMatch = filterValue === 'all' || group === filterValue;
+                    tileElement.dataset.dimmed = String(!isMatch);
+                    tileElement.dataset.active = String(isMatch && filterValue !== 'all');
+                });
+            }
+            const filterHandlers = filterButtons.map((filterButton) => {
+                const handleFilterClick = () => applyFilter(filterButton.dataset.filter || 'all');
+                filterButton.addEventListener('click', handleFilterClick);
+                return handleFilterClick;
+            });
+            // The tile under the pointer scrubs its own loop: left edge is the start, right edge the end.
+            const handlePointerMove = (pointerEvent) => {
+                tiles.forEach((schematicTile) => {
+                    const tileRect = schematicTile.tileElement.getBoundingClientRect();
+                    const isInside = pointerEvent.clientX >= tileRect.left && pointerEvent.clientX <= tileRect.right && pointerEvent.clientY >= tileRect.top && pointerEvent.clientY <= tileRect.bottom;
+                    schematicTile.scrubPhase = isInside ? Math.min(0.999, Math.max(0, (pointerEvent.clientX - tileRect.left) / tileRect.width)) : null;
+                });
+                if (!frameId)
+                    drawAllTiles();
+            };
+            const handlePointerLeave = () => {
+                tiles.forEach((schematicTile) => { schematicTile.scrubPhase = null; });
+                if (!frameId)
+                    drawAllTiles();
+            };
+            const handleVisibilityChange = () => {
+                lastFrameTime = 0;
+                refreshLoop();
+            };
+            const colorSchemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+            const handleSchemeChange = () => {
+                palette = readPalette();
+                drawAllTiles();
+            };
+            root.addEventListener('pointermove', handlePointerMove);
+            root.addEventListener('pointerleave', handlePointerLeave);
+            document.addEventListener('visibilitychange', handleVisibilityChange);
+            colorSchemeQuery.addEventListener('change', handleSchemeChange);
+            const visibilityObserver = 'IntersectionObserver' in window
+                ? new IntersectionObserver((entryList) => {
+                    isVisible = entryList[entryList.length - 1].isIntersecting;
+                    lastFrameTime = 0;
+                    refreshLoop();
+                })
+                : null;
+            visibilityObserver?.observe(root);
+            applyFilter('all');
+            drawAllTiles();
+            refreshLoop();
+            return () => {
+                if (frameId)
+                    cancelAnimationFrame(frameId);
+                visibilityObserver?.disconnect();
+                root.removeEventListener('pointermove', handlePointerMove);
+                root.removeEventListener('pointerleave', handlePointerLeave);
+                document.removeEventListener('visibilitychange', handleVisibilityChange);
+                colorSchemeQuery.removeEventListener('change', handleSchemeChange);
+                filterButtons.forEach((filterButton, buttonIndex) => filterButton.removeEventListener('click', filterHandlers[buttonIndex]));
+            };
+        }
+
+        mount(document.querySelector('[data-tessera-root]'), { loopSeconds: 4.8, frameIntervalMs: 40 })
+      })()
+    </script>
+  </body>
+</html>

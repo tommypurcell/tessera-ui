@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en" class="dark bg-gray-950 font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Porthole Flight Tracker (dark)</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-xl bg-gray-950 p-6">
+    <section data-tessera-root class="relative isolate w-full overflow-hidden rounded-2xl border border-gray-800 bg-gradient-to-br from-[#1c1c21] via-[#141417] to-[#0c0c0e] px-3 py-7 sm:px-8 sm:py-9" aria-label="Flight progress">
+      <div class="flex items-center justify-center gap-2.5 sm:gap-6">
+        <div class="relative shrink-0 rounded-[4.75rem] p-2.5 bg-gradient-to-br from-[#3a3a42] via-[#2a2a30] to-[#1a1a1e] shadow-[0_18px_30px_-14px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.08)] sm:p-3.5">
+          <div data-window class="relative h-40 w-[5.5rem] overflow-hidden rounded-[2.75rem] shadow-[inset_0_6px_14px_rgba(0,0,0,0.45),inset_0_0_0_2px_rgba(0,0,0,0.12)] sm:h-56 sm:w-36 sm:rounded-[4.5rem]">
+            <canvas data-sky-canvas class="absolute inset-0 size-full" aria-hidden="true"></canvas>
+            <div class="pointer-events-none absolute inset-0 rounded-[inherit] bg-[linear-gradient(135deg,rgba(255,255,255,0.28)_0%,rgba(255,255,255,0)_38%,rgba(255,255,255,0)_70%,rgba(255,255,255,0.12)_100%)]" aria-hidden="true"></div>
+            <div data-shade class="absolute inset-x-0 top-0 h-[18%] bg-gradient-to-b from-[#34343b] to-[#26262b] shadow-[0_3px_6px_rgba(0,0,0,0.25)]">
+              <span data-shade-handle role="slider" tabindex="0" aria-label="Window shade" aria-valuemin="0" aria-valuemax="100" aria-valuenow="18" aria-valuetext="Shade 18 percent down" class="absolute inset-x-0 bottom-0 flex h-6 cursor-ns-resize touch-none items-end justify-center pb-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-violet-400"><span class="h-1 w-7 rounded-full bg-gray-500/80"></span></span>
+            </div>
+          </div>
+        </div>
+        <div class="min-w-0 flex-1 rounded-2xl p-3.5 text-white sm:w-48 sm:flex-none sm:p-4 bg-black ring-1 ring-white/10 shadow-[0_18px_30px_-14px_rgba(0,0,0,0.95)] sm:w-48">
+          <div class="flex items-start justify-between">
+            <div><p class="text-sm font-semibold tracking-tight">LIS</p><p class="text-[10px] text-gray-400">Lisbon</p></div>
+            <div class="text-right"><p class="text-sm font-semibold tracking-tight">HND</p><p class="text-[10px] text-gray-400">Tokyo</p></div>
+          </div>
+          <div data-route class="relative mt-2 h-16">
+            <svg class="absolute inset-0 size-full overflow-visible" viewBox="0 0 160 64" preserveAspectRatio="none" aria-hidden="true">
+              <path data-route-path d="M4 58 Q 80 -14 156 58" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1.5" stroke-dasharray="2 4" />
+              <path data-route-flown d="M4 58 Q 80 -14 156 58" fill="none" stroke="url(#porthole-route-glow-dark)" stroke-width="2" stroke-linecap="round" pathLength="100" stroke-dasharray="32 100" />
+              <defs>
+                <linearGradient id="porthole-route-glow-dark" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#a78bfa" />
+                  <stop offset="1" stop-color="#f9a8d4" />
+                </linearGradient>
+              </defs>
+            </svg>
+            <button type="button" data-plane role="slider" aria-label="Flight progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="32" aria-valuetext="32 percent, 9 hours 52 minutes until landing" class="absolute top-0 left-0 grid size-6 -translate-x-1/2 -translate-y-1/2 cursor-grab touch-none place-items-center rounded-full bg-white text-gray-950 shadow-[0_0_0_4px_rgba(167,139,250,0.25),0_4px_10px_rgba(0,0,0,0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black">
+              <svg data-plane-icon class="size-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5Z" /></svg>
+            </button>
+          </div>
+          <p class="mt-2 flex items-baseline gap-1.5"><span data-time-left class="text-2xl font-semibold tracking-tight tabular-nums">9h 52m</span><span class="text-[10px] text-gray-500">to go</span></p>
+          <p data-phase-label class="mt-0.5 truncate text-[11px] font-medium text-amber-300" aria-live="polite">Sunset ahead</p>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      ;(function () {
+        "use strict";
+        const SKY_KEYFRAMES = [
+            { progress: 0, skyTop: [62, 128, 214], skyBottom: [196, 228, 255], cloudLight: [255, 255, 255], cloudShadow: [168, 186, 212], sunColor: [255, 250, 230], sunHeight: 0.18, starAmount: 0, label: 'Clear afternoon', labelColor: '#7dd3fc' },
+            { progress: 0.3, skyTop: [64, 58, 140], skyBottom: [255, 196, 150], cloudLight: [255, 214, 196], cloudShadow: [130, 104, 150], sunColor: [255, 170, 90], sunHeight: 0.6, starAmount: 0.1, label: 'Sunset ahead', labelColor: '#fcd34d' },
+            { progress: 0.52, skyTop: [6, 9, 28], skyBottom: [30, 38, 88], cloudLight: [70, 80, 130], cloudShadow: [18, 22, 52], sunColor: [230, 232, 255], sunHeight: 0.22, starAmount: 1, label: 'Night over Siberia', labelColor: '#a5b4fc' },
+            { progress: 0.78, skyTop: [44, 58, 124], skyBottom: [250, 186, 170], cloudLight: [255, 226, 232], cloudShadow: [140, 128, 178], sunColor: [255, 214, 170], sunHeight: 0.62, starAmount: 0.15, label: 'First light', labelColor: '#f9a8d4' },
+            { progress: 1, skyTop: [70, 140, 220], skyBottom: [210, 234, 255], cloudLight: [255, 255, 255], cloudShadow: [176, 192, 214], sunColor: [255, 250, 230], sunHeight: 0.3, starAmount: 0, label: 'Descending', labelColor: '#7dd3fc' },
+        ];
+        function createSkyRandom(seed) {
+            let state = seed >>> 0;
+            return () => {
+                state = (state * 1664525 + 1013904223) >>> 0;
+                return state / 4294967296;
+            };
+        }
+        function blendColor(from, to, amount) {
+            return [from[0] + (to[0] - from[0]) * amount, from[1] + (to[1] - from[1]) * amount, from[2] + (to[2] - from[2]) * amount];
+        }
+        function formatColor(color, alpha = 1) {
+            return `rgba(${Math.round(color[0])}, ${Math.round(color[1])}, ${Math.round(color[2])}, ${alpha})`;
+        }
+        function formatDuration(totalMinutes) {
+            const roundedMinutes = Math.max(0, Math.round(totalMinutes));
+            return `${Math.floor(roundedMinutes / 60)}h ${String(roundedMinutes % 60).padStart(2, '0')}m`;
+        }
+        function mount(root, options) {
+            const windowElement = root.querySelector('[data-window]');
+            const canvasElement = root.querySelector('[data-sky-canvas]');
+            const shadeElement = root.querySelector('[data-shade]');
+            const shadeHandle = root.querySelector('[data-shade-handle]');
+            const routeElement = root.querySelector('[data-route]');
+            const routePath = root.querySelector('[data-route-path]');
+            const flownPath = root.querySelector('[data-route-flown]');
+            const planeButton = root.querySelector('[data-plane]');
+            const planeIcon = root.querySelector('[data-plane-icon]');
+            const timeLeftElement = root.querySelector('[data-time-left]');
+            const phaseLabelElement = root.querySelector('[data-phase-label]');
+            const context = canvasElement.getContext('2d');
+            const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+            const routeLength = routePath.getTotalLength();
+            const tintCanvas = document.createElement('canvas');
+            const tintContext = tintCanvas.getContext('2d');
+            let flightProgress = 0.32;
+            let shadePercent = 18;
+            let windowWidth = 0;
+            let windowHeight = 0;
+            let pixelRatio = 1;
+            let cloudLayers = [];
+            let starList = [];
+            let parallaxX = 0;
+            let parallaxY = 0;
+            let parallaxTargetX = 0;
+            let parallaxTargetY = 0;
+            let lastInteractionTime = -99999;
+            let draggingTarget = null;
+            let isVisible = true;
+            let frameId = 0;
+            let lastFrameTime = performance.now();
+            let lastLabel = '';
+            function buildCloudLayer(seed, layerWidth, layerHeight, puffCount, puffSize) {
+                const layerCanvas = document.createElement('canvas');
+                layerCanvas.width = Math.round(layerWidth * 2 * pixelRatio);
+                layerCanvas.height = Math.round(layerHeight * pixelRatio);
+                const layerContext = layerCanvas.getContext('2d');
+                layerContext.scale(pixelRatio, pixelRatio);
+                const random = createSkyRandom(seed);
+                for (let puffIndex = 0; puffIndex < puffCount; puffIndex += 1) {
+                    const puffX = random() * layerWidth;
+                    const puffY = layerHeight * (0.35 + random() * 0.6);
+                    const puffRadius = puffSize * (0.6 + random() * 0.8);
+                    for (const wrapOffset of [0, layerWidth]) {
+                        const puffGradient = layerContext.createRadialGradient(puffX + wrapOffset, puffY, 0, puffX + wrapOffset, puffY, puffRadius);
+                        puffGradient.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
+                        puffGradient.addColorStop(0.55, 'rgba(255, 255, 255, 0.7)');
+                        puffGradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
+                        layerContext.fillStyle = puffGradient;
+                        layerContext.fillRect(puffX + wrapOffset - puffRadius, puffY - puffRadius, puffRadius * 2, puffRadius * 2);
+                    }
+                }
+                layerContext.fillStyle = 'rgba(255, 255, 255, 0.92)';
+                layerContext.fillRect(0, layerHeight * 0.82, layerWidth * 2, layerHeight * 0.18);
+                return layerCanvas;
+            }
+            function resizeSky() {
+                windowWidth = Math.max(1, windowElement.clientWidth);
+                windowHeight = Math.max(1, windowElement.clientHeight);
+                pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+                canvasElement.width = Math.round(windowWidth * pixelRatio);
+                canvasElement.height = Math.round(windowHeight * pixelRatio);
+                tintCanvas.width = canvasElement.width;
+                tintCanvas.height = canvasElement.height;
+                const layerWidth = windowWidth * 1.6;
+                cloudLayers = [
+                    { canvas: buildCloudLayer(11, layerWidth, windowHeight * 0.32, 26, windowWidth * 0.16), speed: 4, baseY: windowHeight * 0.5, parallax: 4 },
+                    { canvas: buildCloudLayer(23, layerWidth, windowHeight * 0.36, 22, windowWidth * 0.24), speed: 9, baseY: windowHeight * 0.6, parallax: 9 },
+                    { canvas: buildCloudLayer(37, layerWidth, windowHeight * 0.4, 16, windowWidth * 0.36), speed: 18, baseY: windowHeight * 0.7, parallax: 16 },
+                ];
+                const random = createSkyRandom(5);
+                starList = Array.from({ length: 40 }, () => ({ x: random(), y: random() * 0.55, size: random() < 0.15 ? 1.4 : 0.8, twinkle: random() * 6.28 }));
+            }
+            function sampleSky(progress) {
+                let keyframeIndex = 0;
+                while (keyframeIndex < SKY_KEYFRAMES.length - 2 && progress > SKY_KEYFRAMES[keyframeIndex + 1].progress)
+                    keyframeIndex += 1;
+                const fromFrame = SKY_KEYFRAMES[keyframeIndex];
+                const toFrame = SKY_KEYFRAMES[keyframeIndex + 1];
+                const localAmount = Math.min(1, Math.max(0, (progress - fromFrame.progress) / (toFrame.progress - fromFrame.progress)));
+                const easedAmount = localAmount * localAmount * (3 - 2 * localAmount);
+                return {
+                    skyTop: blendColor(fromFrame.skyTop, toFrame.skyTop, easedAmount),
+                    skyBottom: blendColor(fromFrame.skyBottom, toFrame.skyBottom, easedAmount),
+                    cloudLight: blendColor(fromFrame.cloudLight, toFrame.cloudLight, easedAmount),
+                    cloudShadow: blendColor(fromFrame.cloudShadow, toFrame.cloudShadow, easedAmount),
+                    sunColor: blendColor(fromFrame.sunColor, toFrame.sunColor, easedAmount),
+                    sunHeight: fromFrame.sunHeight + (toFrame.sunHeight - fromFrame.sunHeight) * easedAmount,
+                    starAmount: fromFrame.starAmount + (toFrame.starAmount - fromFrame.starAmount) * easedAmount,
+                    label: (localAmount < 0.5 ? fromFrame : toFrame).label,
+                    labelColor: (localAmount < 0.5 ? fromFrame : toFrame).labelColor,
+                };
+            }
+            function paintSky(seconds) {
+                const sky = sampleSky(flightProgress);
+                context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+                const skyGradient = context.createLinearGradient(0, 0, 0, windowHeight);
+                skyGradient.addColorStop(0, formatColor(sky.skyTop));
+                skyGradient.addColorStop(0.62, formatColor(sky.skyBottom));
+                skyGradient.addColorStop(1, formatColor(sky.skyBottom));
+                context.fillStyle = skyGradient;
+                context.fillRect(0, 0, windowWidth, windowHeight);
+                if (sky.starAmount > 0.02) {
+                    for (const star of starList) {
+                        const twinkle = 0.6 + 0.4 * Math.sin(seconds * 2 + star.twinkle);
+                        context.fillStyle = `rgba(235, 238, 255, ${(sky.starAmount * twinkle).toFixed(3)})`;
+                        context.fillRect(star.x * windowWidth + parallaxX * 0.3, star.y * windowHeight + parallaxY * 0.3, star.size, star.size);
+                    }
+                }
+                const sunX = windowWidth * 0.62 + parallaxX * 0.5;
+                const sunY = windowHeight * (0.1 + sky.sunHeight * 0.55) + parallaxY * 0.5;
+                const isMoon = sky.starAmount > 0.6;
+                const glowRadius = isMoon ? windowWidth * 0.35 : windowWidth * 0.75;
+                const sunGlow = context.createRadialGradient(sunX, sunY, 0, sunX, sunY, glowRadius);
+                sunGlow.addColorStop(0, formatColor(sky.sunColor, isMoon ? 0.35 : 0.85));
+                sunGlow.addColorStop(0.25, formatColor(sky.sunColor, isMoon ? 0.12 : 0.35));
+                sunGlow.addColorStop(1, formatColor(sky.sunColor, 0));
+                context.fillStyle = sunGlow;
+                context.fillRect(0, 0, windowWidth, windowHeight);
+                context.fillStyle = formatColor(sky.sunColor, 1);
+                context.beginPath();
+                context.arc(sunX, sunY, isMoon ? 5 : 7, 0, Math.PI * 2);
+                context.fill();
+                tintContext.setTransform(1, 0, 0, 1, 0, 0);
+                tintContext.globalCompositeOperation = 'source-over';
+                tintContext.clearRect(0, 0, tintCanvas.width, tintCanvas.height);
+                tintContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+                for (const cloudLayer of cloudLayers) {
+                    const layerWidth = cloudLayer.canvas.width / pixelRatio / 2;
+                    const layerHeight = cloudLayer.canvas.height / pixelRatio;
+                    const driftOffset = ((seconds * cloudLayer.speed + parallaxX * cloudLayer.parallax * 0.2) % layerWidth + layerWidth) % layerWidth;
+                    tintContext.drawImage(cloudLayer.canvas, -driftOffset - windowWidth * 0.3, cloudLayer.baseY + parallaxY * cloudLayer.parallax * 0.15, layerWidth * 2, layerHeight);
+                }
+                tintContext.globalCompositeOperation = 'source-atop';
+                const cloudGradient = tintContext.createLinearGradient(0, windowHeight * 0.45, 0, windowHeight);
+                cloudGradient.addColorStop(0, formatColor(sky.cloudLight));
+                cloudGradient.addColorStop(0.5, formatColor(blendColor(sky.cloudLight, sky.cloudShadow, 0.45)));
+                cloudGradient.addColorStop(1, formatColor(sky.cloudShadow));
+                tintContext.fillStyle = cloudGradient;
+                tintContext.fillRect(0, 0, windowWidth, windowHeight);
+                context.setTransform(1, 0, 0, 1, 0, 0);
+                context.drawImage(tintCanvas, 0, 0);
+                if (sky.label !== lastLabel) {
+                    phaseLabelElement.textContent = sky.label;
+                    phaseLabelElement.style.color = sky.labelColor;
+                    lastLabel = sky.label;
+                }
+            }
+            function paintRoute() {
+                const routeBounds = routeElement.getBoundingClientRect();
+                const routePoint = routePath.getPointAtLength(routeLength * flightProgress);
+                const aheadPoint = routePath.getPointAtLength(Math.min(routeLength, routeLength * flightProgress + 1));
+                const behindPoint = routePath.getPointAtLength(Math.max(0, routeLength * flightProgress - 1));
+                const scaleX = routeBounds.width / 160;
+                const scaleY = routeBounds.height / 64;
+                const headingDegrees = (Math.atan2((aheadPoint.y - behindPoint.y) * scaleY, (aheadPoint.x - behindPoint.x) * scaleX) * 180) / Math.PI + 90;
+                planeButton.style.left = `${(routePoint.x * scaleX).toFixed(1)}px`;
+                planeButton.style.top = `${(routePoint.y * scaleY).toFixed(1)}px`;
+                planeIcon.style.transform = `rotate(${headingDegrees.toFixed(1)}deg)`;
+                flownPath.setAttribute('stroke-dasharray', `${(flightProgress * 100).toFixed(2)} 100`);
+                const minutesLeft = options.flightMinutes * (1 - flightProgress);
+                const timeText = formatDuration(minutesLeft);
+                if (timeLeftElement.textContent !== timeText)
+                    timeLeftElement.textContent = timeText;
+                const percent = Math.round(flightProgress * 100);
+                planeButton.setAttribute('aria-valuenow', String(percent));
+                planeButton.setAttribute('aria-valuetext', `${percent} percent, ${Math.floor(minutesLeft / 60)} hours ${Math.round(minutesLeft % 60)} minutes until landing`);
+            }
+            function paintShade() {
+                shadeElement.style.height = `${shadePercent}%`;
+                shadeHandle.setAttribute('aria-valuenow', String(Math.round(shadePercent)));
+                shadeHandle.setAttribute('aria-valuetext', `Shade ${Math.round(shadePercent)} percent down`);
+            }
+            function runFrame(frameTime) {
+                frameId = 0;
+                const deltaSeconds = Math.min(0.05, (frameTime - lastFrameTime) / 1000);
+                lastFrameTime = frameTime;
+                const isReduced = reducedMotionQuery.matches;
+                if (options.isAutoFlyEnabled && !isReduced && draggingTarget === null && frameTime - lastInteractionTime > 5000) {
+                    flightProgress = (flightProgress + deltaSeconds / 48) % 1;
+                }
+                parallaxX += (parallaxTargetX - parallaxX) * 0.08;
+                parallaxY += (parallaxTargetY - parallaxY) * 0.08;
+                paintSky(isReduced ? 0 : frameTime / 1000);
+                paintRoute();
+                if (isVisible && !isReduced)
+                    frameId = requestAnimationFrame(runFrame);
+            }
+            function requestPaint() {
+                if (!frameId && isVisible)
+                    frameId = requestAnimationFrame(runFrame);
+            }
+            function setProgressFromPointer(clientX) {
+                const routeBounds = routeElement.getBoundingClientRect();
+                flightProgress = Math.min(0.999, Math.max(0, (clientX - routeBounds.left) / routeBounds.width));
+                lastInteractionTime = performance.now();
+                requestPaint();
+            }
+            function setShadeFromPointer(clientY) {
+                const windowBounds = windowElement.getBoundingClientRect();
+                shadePercent = Math.min(92, Math.max(6, ((clientY - windowBounds.top) / windowBounds.height) * 100));
+                paintShade();
+            }
+            const handleRootPointerMove = (pointerEvent) => {
+                const windowBounds = windowElement.getBoundingClientRect();
+                parallaxTargetX = Math.max(-1, Math.min(1, (pointerEvent.clientX - (windowBounds.left + windowBounds.width / 2)) / 200)) * -10;
+                parallaxTargetY = Math.max(-1, Math.min(1, (pointerEvent.clientY - (windowBounds.top + windowBounds.height / 2)) / 200)) * -8;
+                if (draggingTarget === 'plane')
+                    setProgressFromPointer(pointerEvent.clientX);
+                if (draggingTarget === 'shade')
+                    setShadeFromPointer(pointerEvent.clientY);
+                requestPaint();
+            };
+            const handleRootPointerLeave = () => {
+                parallaxTargetX = 0;
+                parallaxTargetY = 0;
+                requestPaint();
+            };
+            const handlePlanePointerDown = (pointerEvent) => {
+                draggingTarget = 'plane';
+                planeButton.setPointerCapture(pointerEvent.pointerId);
+            };
+            const handleShadePointerDown = (pointerEvent) => {
+                draggingTarget = 'shade';
+                shadeHandle.setPointerCapture(pointerEvent.pointerId);
+            };
+            const handlePointerUp = () => {
+                if (draggingTarget === 'plane')
+                    lastInteractionTime = performance.now();
+                draggingTarget = null;
+            };
+            const handlePlaneKeyDown = (keyEvent) => {
+                const stepMap = { ArrowRight: 0.02, ArrowUp: 0.02, ArrowLeft: -0.02, ArrowDown: -0.02, PageUp: 0.1, PageDown: -0.1 };
+                if (keyEvent.key in stepMap)
+                    flightProgress = Math.min(0.999, Math.max(0, flightProgress + stepMap[keyEvent.key]));
+                else if (keyEvent.key === 'Home')
+                    flightProgress = 0;
+                else if (keyEvent.key === 'End')
+                    flightProgress = 0.999;
+                else
+                    return;
+                keyEvent.preventDefault();
+                lastInteractionTime = performance.now();
+                requestPaint();
+            };
+            const handleShadeKeyDown = (keyEvent) => {
+                const stepMap = { ArrowDown: 8, ArrowRight: 8, ArrowUp: -8, ArrowLeft: -8 };
+                if (keyEvent.key in stepMap)
+                    shadePercent = Math.min(92, Math.max(6, shadePercent + stepMap[keyEvent.key]));
+                else if (keyEvent.key === 'Home')
+                    shadePercent = 6;
+                else if (keyEvent.key === 'End')
+                    shadePercent = 92;
+                else
+                    return;
+                keyEvent.preventDefault();
+                paintShade();
+            };
+            resizeSky();
+            paintShade();
+            const resizeObserver = new ResizeObserver(() => {
+                resizeSky();
+                requestPaint();
+            });
+            resizeObserver.observe(windowElement);
+            const visibilityObserver = new IntersectionObserver((entryList) => {
+                isVisible = entryList[entryList.length - 1].isIntersecting;
+                if (isVisible)
+                    requestPaint();
+            });
+            visibilityObserver.observe(root);
+            root.addEventListener('pointermove', handleRootPointerMove);
+            root.addEventListener('pointerleave', handleRootPointerLeave);
+            planeButton.addEventListener('pointerdown', handlePlanePointerDown);
+            planeButton.addEventListener('keydown', handlePlaneKeyDown);
+            shadeHandle.addEventListener('pointerdown', handleShadePointerDown);
+            shadeHandle.addEventListener('keydown', handleShadeKeyDown);
+            root.addEventListener('pointerup', handlePointerUp);
+            root.addEventListener('pointercancel', handlePointerUp);
+            reducedMotionQuery.addEventListener('change', requestPaint);
+            requestPaint();
+            return () => {
+                cancelAnimationFrame(frameId);
+                resizeObserver.disconnect();
+                visibilityObserver.disconnect();
+                root.removeEventListener('pointermove', handleRootPointerMove);
+                root.removeEventListener('pointerleave', handleRootPointerLeave);
+                planeButton.removeEventListener('pointerdown', handlePlanePointerDown);
+                planeButton.removeEventListener('keydown', handlePlaneKeyDown);
+                shadeHandle.removeEventListener('pointerdown', handleShadePointerDown);
+                shadeHandle.removeEventListener('keydown', handleShadeKeyDown);
+                root.removeEventListener('pointerup', handlePointerUp);
+                root.removeEventListener('pointercancel', handlePointerUp);
+                reducedMotionQuery.removeEventListener('change', requestPaint);
+            };
+        }
+
+        mount(document.querySelector('[data-tessera-root]'), {isAutoFlyEnabled: true, flightMinutes: 870, theme: "dark"})
+      })()
+    </script>
+  </body>
+</html>

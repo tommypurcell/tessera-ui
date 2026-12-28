@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "name": "application-coin-collect-counter",
+  "title": "Coin Collect Counter",
+  "description": "A daily-reward card where claiming today bursts spinning coins out of the tile; they arc into the balance pill one by one, the odometer digits roll up and the pill bumps on every hit. Claimed days get a check, the week-end chest glows, tiles tilt toward the pointer and Reduce Motion counts up without the flight.",
+  "category": "application/feedback",
+  "section": "feedback",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "rewards",
+    "coins",
+    "counter",
+    "odometer",
+    "daily",
+    "streak",
+    "gamification",
+    "burst",
+    "claim"
+  ],
+  "useWhen": [
+    "Daily rewards, check-in streaks or loyalty points where claiming should feel like a payout.",
+    "A balance that should visibly receive what was earned, coin by coin, instead of changing silently.",
+    "Mobile-style gamification in a web app, with a chest or bonus day to look forward to."
+  ],
+  "avoidWhen": [
+    "Showing real money balances; playful coins undermine trust there.",
+    "Achievements that need a title and description; use `application-achievement-toast`.",
+    "Many claims happen at once; the burst is built for one claim at a time."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "Day tiles sit in a four-column grid at every width with the chest spanning two columns, the balance pill stays top right and coins fly between real measured positions.",
+  "accessibility": [
+    "Today is a real button with a full label (\"Claim day 4 reward, 60 coins\") that becomes disabled once claimed.",
+    "The balance pill is a status region with the number in text for screen readers; the odometer columns are hidden.",
+    "Under Reduce Motion the balance updates without the flight and tiles do not tilt."
+  ],
+  "compatibleWith": [
+    "application-xp-progress-bar",
+    "application-achievement-toast",
+    "application-leaderboard-podium"
+  ],
+  "variants": [
+    {
+      "id": "coin-collect-counter-1",
+      "title": "Daily rewards card",
+      "description": "Seven reward days on a white card: three claimed, today glowing amber with a sweeping shine, two locked days and a chest.",
+      "source": {
+        "html": "../../../../public/examples/application/coin-collect-counter/1.html",
+        "tsx": "tsx/CoinCollectCounterVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "claimable",
+        "claiming",
+        "claimed",
+        "locked"
+      ],
+      "accessibility": [
+        "Today is a real button with a full label (\"Claim day 4 reward, 60 coins\") that becomes disabled once claimed."
+      ]
+    },
+    {
+      "id": "coin-collect-counter-1-dark",
+      "title": "Daily rewards card (Dark)",
+      "description": "Gray-900 card with faint amber claimed tiles, a glowing gold today tile and a translucent balance pill.",
+      "source": {
+        "html": "../../../../public/examples/application/coin-collect-counter/1-dark.html",
+        "tsx": "tsx/CoinCollectCounterVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "claimable",
+        "claiming",
+        "claimed",
+        "locked"
+      ],
+      "accessibility": [
+        "The balance pill is a status region with the number in text for screen readers; the odometer columns are hidden."
+      ]
+    }
+  ]
+}

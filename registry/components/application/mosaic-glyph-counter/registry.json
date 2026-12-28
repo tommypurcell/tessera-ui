@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "name": "application-mosaic-glyph-counter",
+  "title": "Mosaic Glyph Counter",
+  "description": "Big stat numbers cut out of a live wall of tiny app screens: the columns drift up and down inside the glyphs while the number counts up, a flashlight under the pointer shows the wall behind, and the stats cycle with a color sweep each.",
+  "category": "application/stats",
+  "section": "marketing",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "stats",
+    "counter",
+    "count up",
+    "number",
+    "mask",
+    "canvas",
+    "mosaic",
+    "landing",
+    "metrics",
+    "social proof"
+  ],
+  "useWhen": [
+    "A landing page proof section that should land one big number at a time (apps, screens, customers) with more presence than a row of stat tiles.",
+    "The product is a collection of many small things and the number itself should look made of them.",
+    "You want a stat that counts up when it scrolls into view and still reads instantly with motion turned off."
+  ],
+  "avoidWhen": [
+    "You need several metrics visible side by side for comparison; use `application-stat-highlight-band` or `application-comparison-stat-pair`.",
+    "Live operational numbers in an app dashboard; use `application-live-counter-tile` or `application-stat-tile`.",
+    "The value is long (more than about seven characters); the glyphs get too thin to show the tile wall."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The canvas follows its container with a ResizeObserver and redraws at device pixel ratio; the number is sized from its final value to 86 percent of the width so it never grows while counting, and tiles scale from 13 to 26 px with the stage, which is 160 px tall on phones and 208 px from sm.",
+  "accessibility": [
+    "The stage is role=\"img\" with the final value and label as its name (\"5,200+ apps\"); the canvas itself is aria-hidden.",
+    "Stat buttons are native buttons with aria-pressed; Pause stops the drift and the rotation, and under prefers-reduced-motion the number appears at its final value on a still wall."
+  ],
+  "compatibleWith": [
+    "application-stat-highlight-band",
+    "application-screen-reel-headline",
+    "application-icon-swarm-numeral",
+    "marketing-logo-clouds"
+  ],
+  "variants": [
+    {
+      "id": "mosaic-glyph-counter-1",
+      "title": "Three library stats",
+      "description": "5,200+ apps, 480K screens and 36 design tools on a white card, each number filled with a scrolling rainbow of screen tiles.",
+      "source": {
+        "html": "../../../../public/examples/application/mosaic-glyph-counter/1.html",
+        "tsx": "tsx/MosaicGlyphCounterVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "counting",
+        "cycling",
+        "paused",
+        "pointer-spotlight",
+        "reduced-motion"
+      ],
+      "accessibility": [
+        "A thin dark edge around each glyph keeps the number readable on white even where tiles are pale."
+      ]
+    },
+    {
+      "id": "mosaic-glyph-counter-1-dark",
+      "title": "Three library stats (Dark)",
+      "description": "The same stats on gray-950: a brighter ghost wall, a violet glow under the glyphs and a light edge on each character.",
+      "source": {
+        "html": "../../../../public/examples/application/mosaic-glyph-counter/1-dark.html",
+        "tsx": "tsx/MosaicGlyphCounterVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "counting",
+        "cycling",
+        "paused",
+        "pointer-spotlight",
+        "reduced-motion"
+      ],
+      "accessibility": [
+        "The glow and light edge are tuned for gray-950 so the glyphs lift off the dark wall."
+      ]
+    }
+  ]
+}

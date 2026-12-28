@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="en" class="font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ink Trail Canvas</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-xl bg-white p-6">
+    <div data-tessera-root="" class="relative w-full overflow-hidden rounded-3xl border border-gray-200 bg-white">
+      <div
+        class="flex items-center gap-1 border-b px-2 py-2 sm:gap-1.5 sm:px-3 border-gray-100 bg-gray-50/80"
+        role="toolbar"
+        aria-label="Whiteboard tools"
+      >
+        <div class="flex items-center gap-0.5 rounded-lg p-0.5 bg-gray-100">
+          <button
+            type="button"
+            data-tool="pen"
+            aria-pressed="true"
+            aria-label="Pen"
+            class="grid size-8 place-items-center rounded-md focus-visible:outline-none focus-visible:ring-2 text-gray-500 hover:text-gray-900 aria-pressed:bg-white aria-pressed:text-gray-900 aria-pressed:shadow-sm focus-visible:ring-indigo-500"
+          >
+            <svg
+              viewBox="0 0 20 20"
+              class="size-4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m12.5 4.5 3 3L7 16H4v-3Z"></path>
+              <path d="m11 6 3 3"></path>
+            </svg></button
+          ><button
+            type="button"
+            data-tool="laser"
+            aria-pressed="false"
+            aria-label="Laser pointer"
+            class="grid size-8 place-items-center rounded-md focus-visible:outline-none focus-visible:ring-2 text-gray-500 hover:text-gray-900 aria-pressed:bg-white aria-pressed:text-gray-900 aria-pressed:shadow-sm focus-visible:ring-indigo-500"
+          >
+            <svg
+              viewBox="0 0 20 20"
+              class="size-4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <circle cx="10" cy="10" r="2.2" fill="currentColor"></circle>
+              <path d="M10 3v2M10 15v2M3 10h2M15 10h2M5 5l1.4 1.4M13.6 13.6 15 15M5 15l1.4-1.4M13.6 6.4 15 5"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="flex items-center gap-1 px-1">
+          <button
+            type="button"
+            data-color-index="0"
+            aria-pressed="true"
+            aria-label="Ink color"
+            class="size-5 rounded-full ring-offset-2 aria-pressed:ring-2 focus-visible:outline-none focus-visible:ring-2 bg-gray-800 ring-gray-400 ring-offset-gray-50 focus-visible:ring-indigo-500"
+          ></button
+          ><button
+            type="button"
+            data-color-index="1"
+            aria-pressed="false"
+            aria-label="Blue color"
+            class="size-5 rounded-full ring-offset-2 aria-pressed:ring-2 focus-visible:outline-none focus-visible:ring-2 bg-blue-600 ring-gray-400 ring-offset-gray-50 focus-visible:ring-indigo-500"
+          ></button
+          ><button
+            type="button"
+            data-color-index="2"
+            aria-pressed="false"
+            aria-label="Coral color"
+            class="size-5 rounded-full ring-offset-2 aria-pressed:ring-2 focus-visible:outline-none focus-visible:ring-2 bg-rose-500 ring-gray-400 ring-offset-gray-50 focus-visible:ring-indigo-500"
+          ></button>
+        </div>
+        <button
+          type="button"
+          data-snap-toggle="true"
+          aria-pressed="true"
+          aria-label="Shape snap"
+          class="flex h-8 items-center gap-1.5 rounded-lg px-2 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 text-gray-500 hover:text-gray-900 aria-pressed:bg-white aria-pressed:text-gray-900 aria-pressed:shadow-sm focus-visible:ring-indigo-500"
+        >
+          <svg
+            viewBox="0 0 20 20"
+            class="size-4"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M4 15 10 4l6 11Z"></path></svg
+          ><span class="hidden sm:inline">Snap</span>
+        </button>
+        <div class="ml-auto flex items-center gap-0.5">
+          <button
+            type="button"
+            data-undo="true"
+            aria-label="Undo"
+            class="grid size-8 place-items-center rounded-md focus-visible:outline-none focus-visible:ring-2 text-gray-500 hover:bg-gray-100 hover:text-gray-900 focus-visible:ring-indigo-500"
+          >
+            <svg
+              viewBox="0 0 20 20"
+              class="size-4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M7.5 5 4 8.5 7.5 12"></path>
+              <path d="M4.5 8.5H12a4 4 0 0 1 0 8H9"></path>
+            </svg></button
+          ><button
+            type="button"
+            data-clear="true"
+            aria-label="Clear board"
+            class="grid size-8 place-items-center rounded-md focus-visible:outline-none focus-visible:ring-2 text-gray-500 hover:bg-gray-100 hover:text-gray-900 focus-visible:ring-indigo-500"
+          >
+            <svg
+              viewBox="0 0 20 20"
+              class="size-4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4.5 6h11M8 6V4.5h4V6M6 6l.7 9.5h6.6L14 6"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div
+        data-board="true"
+        data-tool="pen"
+        class="relative h-72 touch-none select-none data-[tool=laser]:cursor-none data-[tool=pen]:cursor-crosshair bg-[#fdfcf9]"
+        role="img"
+        aria-label="Drawing board. Draw with the pointer; shapes snap when Snap is on."
+      >
+        <canvas data-ink-canvas="true" class="absolute inset-0 size-full" aria-hidden="true"></canvas>
+        <p
+          data-hint="true"
+          class="pointer-events-none absolute right-3 bottom-3 rounded-full px-2.5 py-1 text-[11px] font-medium bg-white/90 text-gray-500 ring-1 ring-gray-200"
+        >
+          Demo · draw to take over
+        </p>
+      </div>
+      <p data-status="true" role="status" aria-live="polite" class="sr-only"></p>
+    </div>
+    <script>
+      ;(function () {
+        'use strict'
+        const INK_COLORS = ['#1f2937', '#2563eb', '#f43f5e']
+        const LASER_COLOR = '#ef4444'
+        const GRID_COLOR = 'rgba(15,23,42,0.13)'
+        const LASER_LIFETIME_MS = 900
+        const MORPH_DURATION_MS = 420
+        const SHAPE_POINT_COUNT = 64
+        const BASE_PEN_WIDTH = 3.2
+        function distanceBetween(first, second) {
+          return Math.hypot(first.x - second.x, first.y - second.y)
+        }
+        function resamplePath(points, sampleCount, isClosed) {
+          const path = isClosed ? [...points, points[0]] : points
+          const segmentLengths = path.slice(1).map((point, pointIndex) => distanceBetween(point, path[pointIndex]))
+          const totalLength = segmentLengths.reduce((total, segmentLength) => total + segmentLength, 0) || 1
+          const sampled = []
+          for (let sampleIndex = 0; sampleIndex < sampleCount; sampleIndex++) {
+            let distanceLeft = (sampleIndex / (isClosed ? sampleCount : sampleCount - 1)) * totalLength
+            let segmentIndex = 0
+            while (segmentIndex < segmentLengths.length - 1 && distanceLeft > segmentLengths[segmentIndex]) {
+              distanceLeft -= segmentLengths[segmentIndex]
+              segmentIndex++
+            }
+            const along = segmentLengths[segmentIndex] ? Math.min(1, distanceLeft / segmentLengths[segmentIndex]) : 0
+            const start = path[segmentIndex]
+            const end = path[segmentIndex + 1] ?? start
+            sampled.push({ x: start.x + (end.x - start.x) * along, y: start.y + (end.y - start.y) * along })
+          }
+          return sampled
+        }
+        // Ramer-Douglas-Peucker: keeps the corners of a rough polygon.
+        function simplifyPath(points, tolerance) {
+          if (points.length < 3) return points
+          const first = points[0]
+          const last = points[points.length - 1]
+          let farthestIndex = 0
+          let farthestDistance = 0
+          const chordLength = distanceBetween(first, last) || 1
+          points.forEach((point, pointIndex) => {
+            const distance =
+              Math.abs(
+                (last.y - first.y) * point.x - (last.x - first.x) * point.y + last.x * first.y - last.y * first.x,
+              ) / chordLength
+            if (distance > farthestDistance) {
+              farthestDistance = distance
+              farthestIndex = pointIndex
+            }
+          })
+          if (farthestDistance <= tolerance) return [first, last]
+          const left = simplifyPath(points.slice(0, farthestIndex + 1), tolerance)
+          const right = simplifyPath(points.slice(farthestIndex), tolerance)
+          return [...left.slice(0, -1), ...right]
+        }
+        // Turns a rough pen stroke into a clean shape when it is close enough to one.
+        function recognizeShape(rawPoints) {
+          if (rawPoints.length < 6) return null
+          const pathLength = rawPoints
+            .slice(1)
+            .reduce((total, point, pointIndex) => total + distanceBetween(point, rawPoints[pointIndex]), 0)
+          if (pathLength < 40) return null
+          const first = rawPoints[0]
+          const last = rawPoints[rawPoints.length - 1]
+          const chord = distanceBetween(first, last)
+          if (chord > pathLength * 0.9) return { label: 'line', points: [first, last], isClosed: false }
+          if (chord > pathLength * 0.22) return null
+          const centerX = rawPoints.reduce((total, point) => total + point.x, 0) / rawPoints.length
+          const centerY = rawPoints.reduce((total, point) => total + point.y, 0) / rawPoints.length
+          const meanRadius =
+            rawPoints.reduce((total, point) => total + Math.hypot(point.x - centerX, point.y - centerY), 0) /
+            rawPoints.length
+          // Circularity 4πA/P²: about 1 for a circle, 0.79 for a square, 0.6 for a triangle.
+          const area =
+            Math.abs(
+              rawPoints.reduce((total, point, pointIndex) => {
+                const nextPoint = rawPoints[(pointIndex + 1) % rawPoints.length]
+                return total + point.x * nextPoint.y - nextPoint.x * point.y
+              }, 0),
+            ) / 2
+          const circularity = (4 * Math.PI * area) / (pathLength * pathLength)
+          if (circularity > 0.84) {
+            const startAngle = Math.atan2(first.y - centerY, first.x - centerX)
+            const turnDirection =
+              Math.sign(
+                (rawPoints[3].x - centerX) * (first.y - centerY) - (rawPoints[3].y - centerY) * (first.x - centerX),
+              ) || 1
+            const circlePoints = Array.from({ length: 48 }, (_, pointIndex) => {
+              const angle = startAngle - turnDirection * (pointIndex / 48) * Math.PI * 2
+              return { x: centerX + Math.cos(angle) * meanRadius, y: centerY + Math.sin(angle) * meanRadius }
+            })
+            return { label: 'circle', points: circlePoints, isClosed: true }
+          }
+          if (circularity > 0.69) {
+            const minX = Math.min(...rawPoints.map((point) => point.x))
+            const maxX = Math.max(...rawPoints.map((point) => point.x))
+            const minY = Math.min(...rawPoints.map((point) => point.y))
+            const maxY = Math.max(...rawPoints.map((point) => point.y))
+            return {
+              label: 'box',
+              points: [
+                { x: minX, y: minY },
+                { x: maxX, y: minY },
+                { x: maxX, y: maxY },
+                { x: minX, y: maxY },
+              ],
+              isClosed: true,
+            }
+          }
+          if (circularity > 0.4) {
+            let corners = simplifyPath([...rawPoints, first], meanRadius * 0.3).slice(0, -1)
+            if (corners.length !== 3) {
+              // Fall back to the three points that span the largest triangle.
+              const cornerA = rawPoints.reduce(
+                (farthest, point) =>
+                  distanceBetween(point, first) > distanceBetween(farthest, first) ? point : farthest,
+                first,
+              )
+              const cornerB = rawPoints.reduce(
+                (farthest, point) =>
+                  distanceBetween(point, cornerA) > distanceBetween(farthest, cornerA) ? point : farthest,
+                first,
+              )
+              const cornerC = rawPoints.reduce((best, point) => {
+                const pointArea = Math.abs(
+                  (cornerB.x - cornerA.x) * (point.y - cornerA.y) - (point.x - cornerA.x) * (cornerB.y - cornerA.y),
+                )
+                const bestArea = Math.abs(
+                  (cornerB.x - cornerA.x) * (best.y - cornerA.y) - (best.x - cornerA.x) * (cornerB.y - cornerA.y),
+                )
+                return pointArea > bestArea ? point : best
+              }, first)
+              corners = [cornerA, cornerB, cornerC]
+            }
+            return { label: 'triangle', points: corners, isClosed: true }
+          }
+          return null
+        }
+        function buildDemoSteps(width, height) {
+          const wobble = (amount) => (Math.random() - 0.5) * amount
+          const size = Math.min(width, height)
+          const circle = Array.from({ length: 46 }, (_, pointIndex) => {
+            const angle = -Math.PI / 2 + (pointIndex / 44) * Math.PI * 2.05
+            return {
+              x: width * 0.2 + Math.cos(angle) * size * 0.16 + wobble(2.5),
+              y: height * 0.38 + Math.sin(angle) * size * 0.16 + wobble(2.5),
+            }
+          })
+          const arrow = Array.from({ length: 30 }, (_, pointIndex) => {
+            const progress = pointIndex / 29
+            return {
+              x: width * (0.37 + progress * 0.2),
+              y: height * (0.47 - Math.sin(progress * Math.PI) * 0.16) + wobble(2),
+            }
+          })
+          const arrowEnd = arrow[arrow.length - 1]
+          const arrowHead = [
+            { x: arrowEnd.x - 4, y: arrowEnd.y - 15 },
+            { x: arrowEnd.x + 2, y: arrowEnd.y + 1 },
+            { x: arrowEnd.x - 14, y: arrowEnd.y + 6 },
+          ]
+          const triangleCorners = [
+            { x: width * 0.8, y: height * 0.38 - size * 0.18 },
+            { x: width * 0.8 + size * 0.17, y: height * 0.38 + size * 0.14 },
+            { x: width * 0.8 - size * 0.17, y: height * 0.38 + size * 0.14 },
+          ]
+          const triangle = resamplePath(triangleCorners, 36, true).map((point) => ({
+            x: point.x + wobble(6),
+            y: point.y + wobble(6),
+          }))
+          triangle.push({ ...triangle[0] })
+          const underline = Array.from({ length: 26 }, (_, pointIndex) => ({
+            x: width * (0.14 + (pointIndex / 25) * 0.72),
+            y: height * 0.82 + Math.sin(pointIndex * 0.9) * 2,
+          }))
+          const laser = Array.from({ length: 40 }, (_, pointIndex) => {
+            const angle = (pointIndex / 39) * Math.PI * 3
+            return { x: width * (0.5 + Math.cos(angle) * 0.18), y: height * (0.68 + Math.sin(angle * 1.4) * 0.07) }
+          })
+          return [
+            { tool: 'pen', colorIndex: 0, points: circle },
+            { tool: 'pen', colorIndex: 1, points: arrow },
+            { tool: 'pen', colorIndex: 1, points: arrowHead },
+            { tool: 'pen', colorIndex: 2, points: triangle },
+            { tool: 'pen', colorIndex: 0, points: underline },
+            { tool: 'laser', colorIndex: 0, points: laser },
+          ]
+        }
+        function mount(root, options) {
+          const boardElement = root.querySelector('[data-board]')
+          const canvasElement = root.querySelector('[data-ink-canvas]')
+          const toolButtons = Array.from(root.querySelectorAll('[data-tool]'))
+          const colorButtons = Array.from(root.querySelectorAll('[data-color-index]'))
+          const snapToggle = root.querySelector('[data-snap-toggle]')
+          const undoButton = root.querySelector('[data-undo]')
+          const clearButton = root.querySelector('[data-clear]')
+          const statusElement = root.querySelector('[data-status]')
+          const hintElement = root.querySelector('[data-hint]')
+          const drawingContext = canvasElement.getContext('2d')
+          const isReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          let strokes = []
+          let activeStroke = null
+          let activeRawPoints = []
+          let laserPoints = []
+          let tool = 'pen'
+          let colorIndex = 0
+          let isSnapOn = options.isSnapOn
+          let canvasWidth = 0
+          let canvasHeight = 0
+          let frameId = 0
+          let isVisible = true
+          let isDemoRunning = options.isDemoOn
+          let demoSteps = []
+          let demoStepIndex = 0
+          let demoPointIndex = 0
+          let demoTimerId = 0
+          let activePointerId = -1
+          function resizeCanvas() {
+            const previousWidth = canvasWidth
+            const previousHeight = canvasHeight
+            const pixelRatio = Math.min(window.devicePixelRatio || 1, 2)
+            canvasWidth = boardElement.clientWidth
+            canvasHeight = boardElement.clientHeight
+            canvasElement.width = Math.round(canvasWidth * pixelRatio)
+            canvasElement.height = Math.round(canvasHeight * pixelRatio)
+            drawingContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0)
+            if (previousWidth && previousHeight && (previousWidth !== canvasWidth || previousHeight !== canvasHeight)) {
+              const scaleX = canvasWidth / previousWidth
+              const scaleY = canvasHeight / previousHeight
+              for (const stroke of strokes)
+                stroke.points = stroke.points.map((point) => ({ ...point, x: point.x * scaleX, y: point.y * scaleY }))
+            }
+            drawScene(performance.now())
+          }
+          function drawGrid() {
+            drawingContext.fillStyle = GRID_COLOR
+            for (let gridX = 12; gridX < canvasWidth; gridX += 18) {
+              for (let gridY = 12; gridY < canvasHeight; gridY += 18) drawingContext.fillRect(gridX, gridY, 1.2, 1.2)
+            }
+          }
+          function drawStroke(stroke, now) {
+            let points = stroke.points
+            if (stroke.morphFrom && stroke.morphStartedAt !== undefined) {
+              const progress = Math.min(1, (now - stroke.morphStartedAt) / MORPH_DURATION_MS)
+              const eased = 1 - Math.pow(1 - progress, 3) + Math.sin(progress * Math.PI) * 0.06
+              points = stroke.points.map((point, pointIndex) => {
+                const fromPoint = stroke.morphFrom[pointIndex]
+                return {
+                  x: fromPoint.x + (point.x - fromPoint.x) * eased,
+                  y: fromPoint.y + (point.y - fromPoint.y) * eased,
+                  width: fromPoint.width + (point.width - fromPoint.width) * eased,
+                }
+              })
+              if (progress >= 1) {
+                stroke.morphFrom = undefined
+                stroke.morphStartedAt = undefined
+              }
+            }
+            drawingContext.strokeStyle = stroke.color
+            drawingContext.lineCap = 'round'
+            drawingContext.lineJoin = 'round'
+            if (points.length === 1) {
+              drawingContext.fillStyle = stroke.color
+              drawingContext.beginPath()
+              drawingContext.arc(points[0].x, points[0].y, points[0].width / 2, 0, Math.PI * 2)
+              drawingContext.fill()
+              return
+            }
+            // Midpoint quadratic smoothing, with the width changing per segment.
+            for (let pointIndex = 1; pointIndex < points.length; pointIndex++) {
+              const previous = points[pointIndex - 1]
+              const current = points[pointIndex]
+              const before = points[pointIndex - 2] ?? previous
+              const startX = (before.x + previous.x) / 2
+              const startY = (before.y + previous.y) / 2
+              const endX = (previous.x + current.x) / 2
+              const endY = (previous.y + current.y) / 2
+              drawingContext.lineWidth = (previous.width + current.width) / 2
+              drawingContext.beginPath()
+              drawingContext.moveTo(startX, startY)
+              drawingContext.quadraticCurveTo(previous.x, previous.y, endX, endY)
+              drawingContext.stroke()
+            }
+            const lastPoint = points[points.length - 1]
+            const secondLast = points[points.length - 2]
+            drawingContext.lineWidth = lastPoint.width
+            drawingContext.beginPath()
+            drawingContext.moveTo((secondLast.x + lastPoint.x) / 2, (secondLast.y + lastPoint.y) / 2)
+            drawingContext.lineTo(lastPoint.x, lastPoint.y)
+            drawingContext.stroke()
+          }
+          function drawLaser(now) {
+            laserPoints = laserPoints.filter((laserPoint) => now - laserPoint.time < LASER_LIFETIME_MS)
+            if (laserPoints.length < 2) return
+            drawingContext.save()
+            drawingContext.lineCap = 'round'
+            drawingContext.shadowColor = LASER_COLOR
+            drawingContext.shadowBlur = 14
+            for (let pointIndex = 1; pointIndex < laserPoints.length; pointIndex++) {
+              const age = (now - laserPoints[pointIndex].time) / LASER_LIFETIME_MS
+              drawingContext.strokeStyle = LASER_COLOR
+              drawingContext.globalAlpha = Math.max(0, 1 - age)
+              drawingContext.lineWidth = 4 * (1 - age) + 1
+              drawingContext.beginPath()
+              drawingContext.moveTo(laserPoints[pointIndex - 1].x, laserPoints[pointIndex - 1].y)
+              drawingContext.lineTo(laserPoints[pointIndex].x, laserPoints[pointIndex].y)
+              drawingContext.stroke()
+            }
+            const head = laserPoints[laserPoints.length - 1]
+            drawingContext.globalAlpha = Math.max(0, 1 - (now - head.time) / LASER_LIFETIME_MS)
+            drawingContext.fillStyle = '#ffffff'
+            drawingContext.beginPath()
+            drawingContext.arc(head.x, head.y, 2.6, 0, Math.PI * 2)
+            drawingContext.fill()
+            drawingContext.restore()
+          }
+          function drawScene(now) {
+            drawingContext.clearRect(0, 0, canvasWidth, canvasHeight)
+            drawGrid()
+            for (const stroke of strokes) drawStroke(stroke, now)
+            if (activeStroke) drawStroke(activeStroke, now)
+            drawLaser(now)
+          }
+          function stepFrame(now) {
+            frameId = 0
+            drawScene(now)
+            const isMorphing = strokes.some((stroke) => stroke.morphFrom)
+            if (isVisible && (isMorphing || laserPoints.length > 0 || activeStroke)) requestFrame()
+          }
+          function requestFrame() {
+            if (isReducedMotion()) {
+              drawScene(performance.now())
+              return
+            }
+            if (!frameId && isVisible) frameId = requestAnimationFrame(stepFrame)
+          }
+          function readWidth(point, previous, pressure) {
+            if (pressure > 0 && pressure !== 0.5) return BASE_PEN_WIDTH * (0.5 + pressure * 1.3)
+            if (!previous) return BASE_PEN_WIDTH
+            // No real pressure: faster strokes get thinner, like a felt pen.
+            const speed = distanceBetween(point, previous) / Math.max(1, point.time - previous.time)
+            return Math.max(1.4, Math.min(5.2, BASE_PEN_WIDTH * 1.5 - speed * 1.4))
+          }
+          function startStroke(x, y, pressure) {
+            const now = performance.now()
+            activeRawPoints = [{ x, y, time: now }]
+            activeStroke = {
+              points: [{ x, y, width: readWidth(activeRawPoints[0], undefined, pressure) }],
+              color: INK_COLORS[colorIndex],
+              kind: 'freehand',
+              label: 'stroke',
+            }
+            requestFrame()
+          }
+          function extendStroke(x, y, pressure) {
+            if (!activeStroke) return
+            const now = performance.now()
+            const previous = activeRawPoints[activeRawPoints.length - 1]
+            if (distanceBetween(previous, { x, y }) < 1.5) return
+            const rawPoint = { x, y, time: now }
+            activeRawPoints.push(rawPoint)
+            const targetWidth = readWidth(rawPoint, previous, pressure)
+            const previousWidth = activeStroke.points[activeStroke.points.length - 1].width
+            activeStroke.points.push({ x, y, width: previousWidth + (targetWidth - previousWidth) * 0.35 })
+            requestFrame()
+          }
+          function finishStroke() {
+            if (!activeStroke) return
+            const finishedStroke = activeStroke
+            activeStroke = null
+            const recognized = isSnapOn ? recognizeShape(activeRawPoints) : null
+            if (recognized) {
+              const shapePoints = resamplePath(recognized.points, SHAPE_POINT_COUNT, recognized.isClosed)
+              const roughPoints = resamplePath(finishedStroke.points, SHAPE_POINT_COUNT, false)
+              const averageWidth =
+                finishedStroke.points.reduce((total, point) => total + point.width, 0) / finishedStroke.points.length
+              const cleanPoints = shapePoints.map((point) => ({ ...point, width: Math.max(2.4, averageWidth) }))
+              if (recognized.isClosed) cleanPoints.push({ ...cleanPoints[0] })
+              const roughWithWidths = roughPoints.map((point, pointIndex) => ({
+                ...point,
+                width:
+                  finishedStroke.points[
+                    Math.min(
+                      finishedStroke.points.length - 1,
+                      Math.round((pointIndex / SHAPE_POINT_COUNT) * finishedStroke.points.length),
+                    )
+                  ].width,
+              }))
+              if (recognized.isClosed) roughWithWidths.push({ ...roughWithWidths[roughWithWidths.length - 1] })
+              strokes.push({
+                points: cleanPoints,
+                color: finishedStroke.color,
+                kind: 'shape',
+                label: recognized.label,
+                morphFrom: isReducedMotion() ? undefined : roughWithWidths,
+                morphStartedAt: performance.now(),
+              })
+              statusElement.textContent = `Snapped to a ${recognized.label}`
+            } else {
+              strokes.push(finishedStroke)
+            }
+            activeRawPoints = []
+            requestFrame()
+          }
+          function addLaserPoint(x, y) {
+            laserPoints.push({ x, y, time: performance.now() })
+            if (laserPoints.length > 80) laserPoints.shift()
+            requestFrame()
+          }
+          function readBoardPoint(pointerEvent) {
+            const boardBox = boardElement.getBoundingClientRect()
+            return { x: pointerEvent.clientX - boardBox.left, y: pointerEvent.clientY - boardBox.top }
+          }
+          function stopDemo() {
+            if (!isDemoRunning) return
+            isDemoRunning = false
+            window.clearTimeout(demoTimerId)
+            strokes = []
+            activeStroke = null
+            activeRawPoints = []
+            laserPoints = []
+            hintElement.hidden = true
+            statusElement.textContent = 'Your board. Draw away.'
+            requestFrame()
+          }
+          function runDemoStep() {
+            if (!isDemoRunning) return
+            if (!isVisible) {
+              demoTimerId = window.setTimeout(runDemoStep, 400)
+              return
+            }
+            if (demoStepIndex >= demoSteps.length) {
+              demoTimerId = window.setTimeout(() => {
+                strokes = []
+                demoStepIndex = 0
+                demoPointIndex = 0
+                demoSteps = buildDemoSteps(canvasWidth, canvasHeight)
+                requestFrame()
+                runDemoStep()
+              }, 2200)
+              return
+            }
+            const step = demoSteps[demoStepIndex]
+            const point = step.points[demoPointIndex]
+            if (step.tool === 'laser') addLaserPoint(point.x, point.y)
+            else {
+              colorIndex = step.colorIndex
+              if (demoPointIndex === 0) startStroke(point.x, point.y, 0)
+              else extendStroke(point.x, point.y, 0)
+            }
+            demoPointIndex++
+            if (demoPointIndex >= step.points.length) {
+              if (step.tool === 'pen') finishStroke()
+              demoPointIndex = 0
+              demoStepIndex++
+              demoTimerId = window.setTimeout(runDemoStep, 380)
+            } else {
+              demoTimerId = window.setTimeout(runDemoStep, 22)
+            }
+          }
+          function showStillDoodle() {
+            // Reduce Motion: a finished sketch with snapped shapes, drawn once.
+            const stillSteps = buildDemoSteps(canvasWidth, canvasHeight).filter((step) => step.tool === 'pen')
+            for (const step of stillSteps) {
+              colorIndex = step.colorIndex
+              startStroke(step.points[0].x, step.points[0].y, 0)
+              step.points.slice(1).forEach((point, pointIndex) => {
+                activeRawPoints.push({ x: point.x, y: point.y, time: pointIndex * 16 })
+                activeStroke.points.push({ x: point.x, y: point.y, width: BASE_PEN_WIDTH })
+              })
+              finishStroke()
+            }
+            colorIndex = 0
+            drawScene(performance.now())
+          }
+          function handlePointerDown(pointerEvent) {
+            stopDemo()
+            activePointerId = pointerEvent.pointerId
+            boardElement.setPointerCapture(pointerEvent.pointerId)
+            const point = readBoardPoint(pointerEvent)
+            if (tool === 'pen') startStroke(point.x, point.y, pointerEvent.pressure)
+            else addLaserPoint(point.x, point.y)
+          }
+          function handlePointerMove(pointerEvent) {
+            const point = readBoardPoint(pointerEvent)
+            if (tool === 'laser' && !isDemoRunning) {
+              addLaserPoint(point.x, point.y)
+              return
+            }
+            if (pointerEvent.pointerId !== activePointerId) return
+            const coalescedEvents =
+              typeof pointerEvent.getCoalescedEvents === 'function' ? pointerEvent.getCoalescedEvents() : [pointerEvent]
+            for (const coalescedEvent of coalescedEvents.length ? coalescedEvents : [pointerEvent]) {
+              const coalescedPoint = readBoardPoint(coalescedEvent)
+              extendStroke(coalescedPoint.x, coalescedPoint.y, coalescedEvent.pressure)
+            }
+          }
+          function handlePointerUp(pointerEvent) {
+            if (pointerEvent.pointerId !== activePointerId) return
+            activePointerId = -1
+            if (tool === 'pen') finishStroke()
+          }
+          function selectTool(nextTool) {
+            tool = nextTool
+            toolButtons.forEach((toolButton) =>
+              toolButton.setAttribute('aria-pressed', String(toolButton.dataset.tool === nextTool)),
+            )
+            boardElement.dataset.tool = nextTool
+            statusElement.textContent =
+              nextTool === 'pen' ? 'Pen selected' : 'Laser pointer selected. Move over the board.'
+          }
+          function selectColor(nextColorIndex) {
+            colorIndex = nextColorIndex
+            colorButtons.forEach((colorButton) =>
+              colorButton.setAttribute(
+                'aria-pressed',
+                String(Number(colorButton.dataset.colorIndex) === nextColorIndex),
+              ),
+            )
+          }
+          function handleToolClick(clickEvent) {
+            stopDemo()
+            selectTool(clickEvent.currentTarget.dataset.tool)
+          }
+          function handleColorClick(clickEvent) {
+            stopDemo()
+            selectColor(Number(clickEvent.currentTarget.dataset.colorIndex))
+            selectTool('pen')
+          }
+          function handleSnapToggle() {
+            isSnapOn = !isSnapOn
+            snapToggle.setAttribute('aria-pressed', String(isSnapOn))
+            statusElement.textContent = isSnapOn ? 'Shape snapping on' : 'Shape snapping off'
+          }
+          function handleUndo() {
+            stopDemo()
+            const removedStroke = strokes.pop()
+            statusElement.textContent = removedStroke ? 'Undid the last stroke' : 'Nothing to undo'
+            requestFrame()
+          }
+          function handleClear() {
+            stopDemo()
+            strokes = []
+            statusElement.textContent = 'Board cleared'
+            requestFrame()
+          }
+          function handleKeyDown(keyEvent) {
+            if ((keyEvent.metaKey || keyEvent.ctrlKey) && keyEvent.key.toLowerCase() === 'z') {
+              keyEvent.preventDefault()
+              handleUndo()
+            }
+          }
+          boardElement.addEventListener('pointerdown', handlePointerDown)
+          boardElement.addEventListener('pointermove', handlePointerMove)
+          boardElement.addEventListener('pointerup', handlePointerUp)
+          boardElement.addEventListener('pointercancel', handlePointerUp)
+          toolButtons.forEach((toolButton) => toolButton.addEventListener('click', handleToolClick))
+          colorButtons.forEach((colorButton) => colorButton.addEventListener('click', handleColorClick))
+          snapToggle.addEventListener('click', handleSnapToggle)
+          undoButton.addEventListener('click', handleUndo)
+          clearButton.addEventListener('click', handleClear)
+          root.addEventListener('keydown', handleKeyDown)
+          const resizeObserver = 'ResizeObserver' in window ? new ResizeObserver(resizeCanvas) : null
+          resizeObserver?.observe(boardElement)
+          const visibilityObserver =
+            'IntersectionObserver' in window
+              ? new IntersectionObserver(([visibilityEntry]) => {
+                  isVisible = visibilityEntry.isIntersecting
+                  if (isVisible) requestFrame()
+                })
+              : null
+          visibilityObserver?.observe(root)
+          resizeCanvas()
+          if (isReducedMotion() || !options.isDemoOn) {
+            isDemoRunning = false
+            if (isReducedMotion() && options.isDemoOn) showStillDoodle()
+            else hintElement.hidden = true
+          } else {
+            demoSteps = buildDemoSteps(canvasWidth, canvasHeight)
+            demoTimerId = window.setTimeout(runDemoStep, 500)
+          }
+          return () => {
+            if (frameId) cancelAnimationFrame(frameId)
+            window.clearTimeout(demoTimerId)
+            resizeObserver?.disconnect()
+            visibilityObserver?.disconnect()
+            boardElement.removeEventListener('pointerdown', handlePointerDown)
+            boardElement.removeEventListener('pointermove', handlePointerMove)
+            boardElement.removeEventListener('pointerup', handlePointerUp)
+            boardElement.removeEventListener('pointercancel', handlePointerUp)
+            toolButtons.forEach((toolButton) => toolButton.removeEventListener('click', handleToolClick))
+            colorButtons.forEach((colorButton) => colorButton.removeEventListener('click', handleColorClick))
+            snapToggle.removeEventListener('click', handleSnapToggle)
+            undoButton.removeEventListener('click', handleUndo)
+            clearButton.removeEventListener('click', handleClear)
+            root.removeEventListener('keydown', handleKeyDown)
+          }
+        }
+        const DEFAULT_OPTIONS = { isSnapOn: true, isDemoOn: true }
+        const COLOR_SWATCHES = [
+          { index: 0, label: 'Ink', className: 'bg-gray-800' },
+          { index: 1, label: 'Blue', className: 'bg-blue-600' },
+          { index: 2, label: 'Coral', className: 'bg-rose-500' },
+        ]
+
+        mount(document.querySelector('[data-tessera-root]'), DEFAULT_OPTIONS)
+      })()
+    </script>
+  </body>
+</html>

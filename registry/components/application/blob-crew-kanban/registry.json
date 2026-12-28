@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "name": "application-blob-crew-kanban",
+  "title": "Blob Crew Kanban",
+  "description": "An agent kanban (Todo, Working, Ready, Shipped) where small jelly agents pick up cards and carry them between columns, fill a progress bar while they work, and wait for your Approve before shipping. Eyes follow the pointer, a time-lapse clock runs in the header, moves are instant under Reduce Motion and the loop pauses off screen.",
+  "category": "application/developer-tools",
+  "section": "ai-and-agents",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "kanban",
+    "agents",
+    "board",
+    "software factory",
+    "workflow",
+    "approval",
+    "animated",
+    "characters",
+    "tasks"
+  ],
+  "useWhen": [
+    "Showing a team of coding agents working through a backlog, where the hand-off between Todo, Working, Ready and Shipped should feel alive.",
+    "A product page or dashboard hero for an agent platform that needs to show work moving without a video.",
+    "A human approval step sits between agent work and shipping, and you want an obvious Approve control."
+  ],
+  "avoidWhen": [
+    "People drag cards themselves between many columns; use `application-kanban-column`.",
+    "You need a plain list of agent jobs with branches and PR chips; use `application-agent-tasks-board`.",
+    "The board holds dozens of cards per column; the carry animation reads best with three or four."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "Columns sit in a two by two grid below 1024 px and in one row of four from lg; cards truncate long titles, the crew row and clock stay on one line and the carry animation measures real positions at every width.",
+  "accessibility": [
+    "Columns are labelled sections with ordered lists; a polite live region announces when an agent starts a card, when it is ready and what shipped.",
+    "Approve is a real button that is disabled when nothing is ready, and blobs are decorative and hidden from assistive tech.",
+    "Under Reduce Motion cards jump between columns with no carry, no jelly shapes and no lift."
+  ],
+  "compatibleWith": [
+    "application-agent-tasks-board",
+    "application-agent-swarm",
+    "application-agent-timeline"
+  ],
+  "variants": [
+    {
+      "id": "blob-crew-kanban-1",
+      "title": "Agent factory board",
+      "description": "Four columns on a white card with a time-lapse clock, five jelly agents in the crew row and a blob carrying a card from Todo to Working.",
+      "source": {
+        "html": "../../../../public/examples/application/blob-crew-kanban/1.html",
+        "tsx": "tsx/BlobCrewKanbanVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "idle",
+        "working",
+        "ready",
+        "approving",
+        "shipped"
+      ],
+      "accessibility": [
+        "Columns are labelled sections with ordered lists; a polite live region announces when an agent starts a card, when it is ready and what shipped."
+      ]
+    },
+    {
+      "id": "blob-crew-kanban-1-dark",
+      "title": "Agent factory board (Dark)",
+      "description": "The same board on a gray-900 card with low-contrast columns, violet working borders and emerald shipped cards tuned for dark.",
+      "source": {
+        "html": "../../../../public/examples/application/blob-crew-kanban/1-dark.html",
+        "tsx": "tsx/BlobCrewKanbanVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "idle",
+        "working",
+        "ready",
+        "approving",
+        "shipped"
+      ],
+      "accessibility": [
+        "Approve is a real button that is disabled when nothing is ready, and blobs are decorative and hidden from assistive tech."
+      ]
+    }
+  ]
+}

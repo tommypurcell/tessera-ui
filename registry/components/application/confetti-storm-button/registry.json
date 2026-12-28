@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "name": "application-confetti-storm-button",
+  "title": "Confetti Storm Button",
+  "description": "A publish button that works for a beat, turns green with a drawn check and fires a huge canvas confetti storm: a fan out of the button, two corner cannons that cross over it and a late shower from the top, with pieces that flip, curl and land on the card floor. Clicking again throws a bigger encore.",
+  "category": "application/buttons",
+  "section": "actions",
+  "tier": "pro",
+  "frameworks": ["html", "react"],
+  "styling": "tailwind",
+  "tags": ["button", "confetti", "celebrate", "success", "publish", "canvas", "particles", "physics", "delight"],
+  "useWhen": [
+    "A rare, earned success moment deserves a real celebration: first publish, launch day, a closed deal, finishing onboarding.",
+    "The action has a short working state and a clear done state, and you want both shown on the button itself.",
+    "You want the payoff to scale with repeat clicks for playful products (each click while done throws a larger encore)."
+  ],
+  "avoidWhen": [
+    "The action happens many times a day (saving, sending a message); a quiet confirmation like `application-form-success-panel` fits better.",
+    "The action is destructive or needs a second check; use `application-hold-to-confirm-button`.",
+    "You only need a plain loading button with no payoff; use `application-buttons`."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The canvas covers the whole card and resizes with it through a ResizeObserver, so the storm fills any width; cannon speed and fan height scale with the card size, and the stat row and button stay centered from 320 px up.",
+  "accessibility": [
+    "A native button with aria-busy while working; a polite live region announces when the site is live and on each encore.",
+    "The canvas and decorative pieces are aria-hidden, and a Reset button returns focus to the main button.",
+    "Under prefers-reduced-motion no pieces fly: a still scatter appears, the sheen and spinner stop, and the label changes at once."
+  ],
+  "compatibleWith": ["application-form-success-panel", "application-buttons", "application-hold-to-confirm-button"],
+  "variants": [
+    {
+      "id": "confetti-storm-button-1",
+      "title": "Publish button with a confetti storm",
+      "description": "A deploy summary card on white with a violet publish button that turns emerald and fills the card with confetti.",
+      "source": {
+        "html": "../../../../public/examples/application/confetti-storm-button/1.html",
+        "tsx": "tsx/ConfettiStormButtonVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": ["idle", "working", "done", "encore", "hover", "focus-visible"],
+      "accessibility": ["State is carried by the label text and icon, not by color alone."]
+    },
+    {
+      "id": "confetti-storm-button-1-dark",
+      "title": "Publish button with a confetti storm (Dark)",
+      "description": "The same card on gray-900 with a violet wash, lighter text and glowing additive glints among the confetti.",
+      "source": {
+        "html": "../../../../public/examples/application/confetti-storm-button/1-dark.html",
+        "tsx": "tsx/ConfettiStormButtonVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": ["idle", "working", "done", "encore", "hover", "focus-visible"],
+      "accessibility": ["Muted text uses gray-400 on gray-900 to keep AA contrast."]
+    }
+  ]
+}

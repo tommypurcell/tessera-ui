@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en" class="font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Render Pass Wipe</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-2xl bg-white p-6">
+    <section data-tessera-root class="w-full overflow-hidden rounded-2xl border p-2.5 sm:p-3 border-gray-200 bg-white shadow-[0_20px_40px_-28px_rgba(15,23,42,0.45)]" aria-label="Render pass comparison">
+      <div data-stage class="relative aspect-[4/3] w-full touch-none overflow-hidden rounded-xl bg-[#0b1416] sm:aspect-[16/10]">
+        <canvas data-surf-canvas class="absolute inset-0 size-full" aria-hidden="true"></canvas>
+        <span class="pointer-events-none absolute top-2.5 left-2.5 rounded-md bg-black/55 px-2 py-1 font-mono text-[10px] font-medium tracking-wide text-white/90 backdrop-blur-sm">BEAUTY</span>
+        <span data-pass-badge class="pointer-events-none absolute top-2.5 right-2.5 rounded-md bg-white/80 px-2 py-1 font-mono text-[10px] font-medium tracking-wide text-gray-900 backdrop-blur-sm">CLAY</span>
+        <div data-wipe-line class="pointer-events-none absolute inset-y-0 w-px bg-white/90 shadow-[0_0_12px_rgba(255,255,255,0.6)]" style="left: 55%"></div>
+        <button type="button" data-wipe-handle role="slider" aria-label="Wipe between Beauty and the selected pass" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55" aria-valuetext="55 percent Beauty" class="absolute top-1/2 grid size-9 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize touch-none place-items-center rounded-full bg-white text-gray-900 shadow-[0_4px_14px_rgba(0,0,0,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black" style="left: 55%">
+          <svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4" /></svg>
+        </button>
+      </div>
+      <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 px-0.5">
+        <fieldset class="min-w-0">
+          <legend class="sr-only">Compare Beauty with</legend>
+          <div class="flex rounded-lg p-0.5 bg-gray-100">
+            <label class="cursor-pointer"><input type="radio" name="render-pass" value="clay" class="peer sr-only" checked /><span class="block rounded-md px-2.5 py-1 text-xs font-medium peer-focus-visible:ring-2 text-gray-600 peer-checked:bg-white peer-checked:text-gray-900 peer-checked:shadow-sm peer-focus-visible:ring-violet-600">Clay</span></label>
+            <label class="cursor-pointer"><input type="radio" name="render-pass" value="normals" class="peer sr-only" /><span class="block rounded-md px-2.5 py-1 text-xs font-medium peer-focus-visible:ring-2 text-gray-600 peer-checked:bg-white peer-checked:text-gray-900 peer-checked:shadow-sm peer-focus-visible:ring-violet-600">Normals</span></label>
+            <label class="cursor-pointer"><input type="radio" name="render-pass" value="foam" class="peer sr-only" /><span class="block rounded-md px-2.5 py-1 text-xs font-medium peer-focus-visible:ring-2 text-gray-600 peer-checked:bg-white peer-checked:text-gray-900 peer-checked:shadow-sm peer-focus-visible:ring-violet-600">Foam</span></label>
+          </div>
+        </fieldset>
+        <p class="font-mono text-[10px] text-gray-500">Same frame · 0 px offset</p>
+      </div>
+    </section>
+
+    <script>
+      ;(function () {
+        "use strict";
+        const SURF_PASS_INDEX = { clay: 1, normals: 2, foam: 3 };
+        const SURF_PASS_LABEL = { clay: 'CLAY', normals: 'NORMALS', foam: 'FOAM' };
+        const SURF_VERTEX_SHADER = `
+        attribute vec2 aPosition;
+        void main() { gl_Position = vec4(aPosition, 0.0, 1.0); }
+        `;
+        const SURF_FRAGMENT_SHADER = `
+        precision highp float;
+        uniform vec2 uResolution;
+        uniform float uTime;
+        uniform float uWipe;
+        uniform float uPass;
+        uniform vec3 uSplash;
+        uniform vec2 uLean;
+
+        float hashValue(vec2 point) {
+          point = fract(point * vec2(123.34, 456.21));
+          point += dot(point, point + 45.32);
+          return fract(point.x * point.y);
+        }
+        float valueNoise(vec2 point) {
+          vec2 cell = floor(point);
+          vec2 local = fract(point);
+          vec2 blend = local * local * (3.0 - 2.0 * local);
+          float a = hashValue(cell);
+          float b = hashValue(cell + vec2(1.0, 0.0));
+          float c = hashValue(cell + vec2(0.0, 1.0));
+          float d = hashValue(cell + vec2(1.0, 1.0));
+          return mix(mix(a, b, blend.x), mix(c, d, blend.x), blend.y);
+        }
+        float fractalNoise(vec2 point) {
+          float total = 0.0;
+          float amplitude = 0.5;
+          for (int octave = 0; octave < 5; octave++) {
+            total += amplitude * valueNoise(point);
+            point = point * 2.03 + vec2(1.7, 9.2);
+            amplitude *= 0.5;
+          }
+          return total;
+        }
+        float rockField(vec2 point) {
+          float shape = fractalNoise(point * 1.35 + vec2(3.1, 1.7));
+          float ridge = point.x * 0.22 - point.y * 0.1;
+          return shape + ridge * 0.35;
+        }
+        float waterHeight(vec2 point) {
+          vec2 flow = vec2(-uTime * 0.22, uTime * 0.13);
+          return fractalNoise(point * 2.6 + flow) * 0.65 + fractalNoise(point * 6.5 - flow * 2.2) * 0.35;
+        }
+        float rockMask(float field) { return smoothstep(0.66, 0.7, field); }
+        float sceneHeight(vec2 point) {
+          float field = rockField(point);
+          float mask = rockMask(field);
+          float rock = 0.5 + (field - 0.66) * 2.4 + fractalNoise(point * 14.0) * 0.12;
+          return mix(waterHeight(point) * 0.22, rock, mask);
+        }
+        float foamAmount(vec2 point) {
+          float field = rockField(point);
+          float mask = rockMask(field);
+          float edge = 1.0 - smoothstep(0.0, 0.14, 0.68 - field);
+          float churn = fractalNoise(point * 7.5 + vec2(uTime * 0.7, -uTime * 0.45));
+          float crest = smoothstep(0.62, 0.8, waterHeight(point));
+          float foam = edge * smoothstep(0.32, 0.62, churn) * 1.4 + crest * 0.75;
+          float splashDistance = length(point - uSplash.xy);
+          float ring = exp(-pow((splashDistance - (1.0 - uSplash.z) * 0.45) * 16.0, 2.0)) * uSplash.z;
+          foam += ring * smoothstep(0.3, 0.6, churn + 0.3);
+          return clamp(foam, 0.0, 1.0) * (1.0 - mask);
+        }
+
+        void main() {
+          vec2 uv = gl_FragCoord.xy / uResolution;
+          float aspect = uResolution.x / uResolution.y;
+          vec2 point = vec2(uv.x * aspect, uv.y) * 2.2 + uLean;
+          float epsilon = 0.004;
+          float height = sceneHeight(point);
+          float heightX = sceneHeight(point + vec2(epsilon, 0.0));
+          float heightY = sceneHeight(point + vec2(0.0, epsilon));
+          vec3 normal = normalize(vec3(height - heightX, height - heightY, epsilon * 2.2));
+          float field = rockField(point);
+          float mask = rockMask(field);
+          float foam = foamAmount(point);
+          vec3 lightDirection = normalize(vec3(-0.45, 0.55, 0.7));
+          float diffuse = clamp(dot(normal, lightDirection), 0.0, 1.0);
+          vec3 halfVector = normalize(lightDirection + vec3(0.0, 0.0, 1.0));
+          float specular = pow(clamp(dot(normal, halfVector), 0.0, 1.0), 60.0);
+
+          float passIndex = uv.x < uWipe ? 0.0 : uPass;
+          vec3 color;
+          if (passIndex < 0.5) {
+            float depth = clamp((0.68 - field) * 3.0, 0.0, 1.0);
+            vec3 water = mix(vec3(0.1, 0.42, 0.44), vec3(0.02, 0.14, 0.2), depth);
+            water *= 0.55 + diffuse * 0.7;
+            water += specular * vec3(0.8, 0.9, 0.95) * 0.6;
+            vec3 rock = vec3(0.07, 0.075, 0.085) * (0.35 + diffuse * 1.1);
+            float sparkle = step(0.86, valueNoise(point * 90.0)) * pow(diffuse, 3.0);
+            rock += sparkle * 0.55 + specular * 0.25;
+            color = mix(water, rock, mask);
+            color = mix(color, vec3(0.92, 0.96, 0.97) * (0.75 + diffuse * 0.35), foam);
+          } else if (passIndex < 1.5) {
+            float clay = 0.2 + diffuse * 0.72 + foam * 0.08;
+            color = vec3(clay * 0.98, clay * 0.97, clay * 0.95);
+          } else if (passIndex < 2.5) {
+            color = normal * 0.5 + 0.5;
+          } else {
+            color = mix(vec3(0.05, 0.06, 0.08), vec3(1.0), foam) + vec3(0.12, 0.1, 0.32) * mask;
+          }
+          float vignette = 1.0 - 0.35 * pow(length(uv - 0.5) * 1.3, 2.0);
+          gl_FragColor = vec4(pow(color * vignette, vec3(0.9)), 1.0);
+        }
+        `;
+        function compileSurfShader(gl, shaderType, source) {
+            const shader = gl.createShader(shaderType);
+            gl.shaderSource(shader, source);
+            gl.compileShader(shader);
+            if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS))
+                throw new Error(gl.getShaderInfoLog(shader) ?? 'Shader failed to compile');
+            return shader;
+        }
+        function mount(root, options) {
+            const stageElement = root.querySelector('[data-stage]');
+            const canvasElement = root.querySelector('[data-surf-canvas]');
+            const wipeLine = root.querySelector('[data-wipe-line]');
+            const wipeHandle = root.querySelector('[data-wipe-handle]');
+            const passBadge = root.querySelector('[data-pass-badge]');
+            const passInputs = Array.from(root.querySelectorAll('input[type="radio"]'));
+            const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+            const gl = canvasElement.getContext('webgl', { antialias: false, preserveDrawingBuffer: false });
+            let wipeFraction = Math.min(0.95, Math.max(0.05, options.initialWipe));
+            let passName = 'clay';
+            let splashX = 0;
+            let splashY = 0;
+            let splashLife = 0;
+            let leanX = 0;
+            let leanY = 0;
+            let leanTargetX = 0;
+            let leanTargetY = 0;
+            let isDragging = false;
+            let isVisible = true;
+            let frameId = 0;
+            let lastSplashTime = 0;
+            const startTime = performance.now();
+            function paintWipeControls() {
+                const percent = Math.round(wipeFraction * 100);
+                wipeLine.style.left = `${percent}%`;
+                wipeHandle.style.left = `${percent}%`;
+                wipeHandle.setAttribute('aria-valuenow', String(percent));
+                wipeHandle.setAttribute('aria-valuetext', `${percent} percent Beauty`);
+                passBadge.textContent = SURF_PASS_LABEL[passName];
+            }
+            if (!gl) {
+                stageElement.style.background = 'linear-gradient(135deg,#0f3b40,#0b1416 60%,#1c1f24)';
+                paintWipeControls();
+                return () => undefined;
+            }
+            const webgl = gl;
+            const program = webgl.createProgram();
+            webgl.attachShader(program, compileSurfShader(webgl, webgl.VERTEX_SHADER, SURF_VERTEX_SHADER));
+            webgl.attachShader(program, compileSurfShader(webgl, webgl.FRAGMENT_SHADER, SURF_FRAGMENT_SHADER));
+            webgl.linkProgram(program);
+            webgl.useProgram(program);
+            const vertexBuffer = webgl.createBuffer();
+            webgl.bindBuffer(webgl.ARRAY_BUFFER, vertexBuffer);
+            webgl.bufferData(webgl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), webgl.STATIC_DRAW);
+            const positionLocation = webgl.getAttribLocation(program, 'aPosition');
+            webgl.enableVertexAttribArray(positionLocation);
+            webgl.vertexAttribPointer(positionLocation, 2, webgl.FLOAT, false, 0, 0);
+            const resolutionLocation = webgl.getUniformLocation(program, 'uResolution');
+            const timeLocation = webgl.getUniformLocation(program, 'uTime');
+            const wipeLocation = webgl.getUniformLocation(program, 'uWipe');
+            const passLocation = webgl.getUniformLocation(program, 'uPass');
+            const splashLocation = webgl.getUniformLocation(program, 'uSplash');
+            const leanLocation = webgl.getUniformLocation(program, 'uLean');
+            function resizeCanvas() {
+                const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+                canvasElement.width = Math.max(1, Math.round(stageElement.clientWidth * pixelRatio));
+                canvasElement.height = Math.max(1, Math.round(stageElement.clientHeight * pixelRatio));
+                webgl.viewport(0, 0, canvasElement.width, canvasElement.height);
+            }
+            function paintFrame(frameTime) {
+                const isAnimated = options.isSurfAnimated && !reducedMotionQuery.matches;
+                const seconds = isAnimated ? (frameTime - startTime) / 1000 : 3.5;
+                leanX += (leanTargetX - leanX) * 0.06;
+                leanY += (leanTargetY - leanY) * 0.06;
+                splashLife = Math.max(0, splashLife - 0.012);
+                webgl.uniform2f(resolutionLocation, canvasElement.width, canvasElement.height);
+                webgl.uniform1f(timeLocation, seconds);
+                webgl.uniform1f(wipeLocation, wipeFraction);
+                webgl.uniform1f(passLocation, SURF_PASS_INDEX[passName]);
+                webgl.uniform3f(splashLocation, splashX, splashY, splashLife);
+                webgl.uniform2f(leanLocation, leanX, leanY);
+                webgl.drawArrays(webgl.TRIANGLES, 0, 6);
+            }
+            function runFrame(frameTime) {
+                frameId = 0;
+                paintFrame(frameTime);
+                const isAnimated = options.isSurfAnimated && !reducedMotionQuery.matches;
+                if (isVisible && (isAnimated || splashLife > 0 || Math.abs(leanTargetX - leanX) > 0.001))
+                    frameId = requestAnimationFrame(runFrame);
+            }
+            function requestPaint() {
+                if (!frameId && isVisible)
+                    frameId = requestAnimationFrame(runFrame);
+            }
+            function setWipeFromPointer(clientX) {
+                const stageBounds = stageElement.getBoundingClientRect();
+                wipeFraction = Math.min(0.98, Math.max(0.02, (clientX - stageBounds.left) / stageBounds.width));
+                paintWipeControls();
+                requestPaint();
+            }
+            const handleStagePointerDown = (pointerEvent) => {
+                isDragging = true;
+                stageElement.setPointerCapture(pointerEvent.pointerId);
+                setWipeFromPointer(pointerEvent.clientX);
+            };
+            const handleStagePointerMove = (pointerEvent) => {
+                const stageBounds = stageElement.getBoundingClientRect();
+                const relativeX = (pointerEvent.clientX - stageBounds.left) / stageBounds.width;
+                const relativeY = 1 - (pointerEvent.clientY - stageBounds.top) / stageBounds.height;
+                leanTargetX = (relativeX - 0.5) * -0.12;
+                leanTargetY = (relativeY - 0.5) * -0.12;
+                if (isDragging) {
+                    setWipeFromPointer(pointerEvent.clientX);
+                    return;
+                }
+                const now = performance.now();
+                if (now - lastSplashTime > 700 && !reducedMotionQuery.matches) {
+                    lastSplashTime = now;
+                    const aspect = stageBounds.width / stageBounds.height;
+                    splashX = relativeX * aspect * 2.2 + leanX;
+                    splashY = relativeY * 2.2 + leanY;
+                    splashLife = 1;
+                }
+                requestPaint();
+            };
+            const handleStagePointerEnd = () => {
+                isDragging = false;
+            };
+            const handleStagePointerLeave = () => {
+                leanTargetX = 0;
+                leanTargetY = 0;
+                requestPaint();
+            };
+            const handleHandleKeyDown = (keyEvent) => {
+                const stepMap = { ArrowRight: 0.05, ArrowUp: 0.05, ArrowLeft: -0.05, ArrowDown: -0.05 };
+                if (keyEvent.key in stepMap)
+                    wipeFraction = Math.min(0.98, Math.max(0.02, wipeFraction + stepMap[keyEvent.key]));
+                else if (keyEvent.key === 'Home')
+                    wipeFraction = 0.02;
+                else if (keyEvent.key === 'End')
+                    wipeFraction = 0.98;
+                else
+                    return;
+                keyEvent.preventDefault();
+                paintWipeControls();
+                requestPaint();
+            };
+            const handlePassChange = (changeEvent) => {
+                passName = changeEvent.target.value;
+                paintWipeControls();
+                requestPaint();
+            };
+            resizeCanvas();
+            paintWipeControls();
+            const resizeObserver = new ResizeObserver(() => {
+                resizeCanvas();
+                requestPaint();
+            });
+            resizeObserver.observe(stageElement);
+            const visibilityObserver = new IntersectionObserver((entryList) => {
+                isVisible = entryList[entryList.length - 1].isIntersecting;
+                if (isVisible)
+                    requestPaint();
+            });
+            visibilityObserver.observe(root);
+            stageElement.addEventListener('pointerdown', handleStagePointerDown);
+            stageElement.addEventListener('pointermove', handleStagePointerMove);
+            stageElement.addEventListener('pointerup', handleStagePointerEnd);
+            stageElement.addEventListener('pointercancel', handleStagePointerEnd);
+            stageElement.addEventListener('pointerleave', handleStagePointerLeave);
+            wipeHandle.addEventListener('keydown', handleHandleKeyDown);
+            passInputs.forEach((passInput) => passInput.addEventListener('change', handlePassChange));
+            reducedMotionQuery.addEventListener('change', requestPaint);
+            requestPaint();
+            return () => {
+                cancelAnimationFrame(frameId);
+                resizeObserver.disconnect();
+                visibilityObserver.disconnect();
+                stageElement.removeEventListener('pointerdown', handleStagePointerDown);
+                stageElement.removeEventListener('pointermove', handleStagePointerMove);
+                stageElement.removeEventListener('pointerup', handleStagePointerEnd);
+                stageElement.removeEventListener('pointercancel', handleStagePointerEnd);
+                stageElement.removeEventListener('pointerleave', handleStagePointerLeave);
+                wipeHandle.removeEventListener('keydown', handleHandleKeyDown);
+                passInputs.forEach((passInput) => passInput.removeEventListener('change', handlePassChange));
+                reducedMotionQuery.removeEventListener('change', requestPaint);
+                webgl.getExtension('WEBGL_lose_context')?.loseContext();
+            };
+        }
+
+        mount(document.querySelector('[data-tessera-root]'), {initialWipe: 0.55, isSurfAnimated: true, theme: "light"})
+      })()
+    </script>
+  </body>
+</html>

@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "name": "application-slice-to-delete-list",
+  "title": "Slice To Delete List",
+  "description": "A deletable list where you slash across a row to remove it: a blade trail follows the drag, the row splits along your cut into two halves that tumble away with gravity, the rest close the gap and an Undo toast brings it back. Every row also has a Delete button that plays the same cut, Reduce Motion swaps the flight for a fade.",
+  "category": "application/data-display",
+  "section": "tables-and-lists",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "delete",
+    "list",
+    "gesture",
+    "swipe",
+    "physics",
+    "undo",
+    "files",
+    "playful",
+    "cleanup"
+  ],
+  "useWhen": [
+    "A clean-up or triage list (downloads, drafts, notifications) where deleting should feel satisfying and quick.",
+    "Touch-first screens where a slash gesture across the row is natural, with a button fallback for everyone else.",
+    "You want an Undo safety net for destructive actions without a confirm dialog."
+  ],
+  "avoidWhen": [
+    "Deleting is serious or permanent (accounts, payments); use a confirm dialog.",
+    "Rows need several actions like archive and pin; use `application-swipe-action-row`.",
+    "The list is a dense data table; the effect is built for a handful of rows."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "Rows fill the card width at every size with truncated names; the gesture measures each row, so it works the same at 320 px and on desktop, and the Undo bar sits in its own reserved slot.",
+  "accessibility": [
+    "Every row has a real Delete button that plays the same cut, so the gesture is never required.",
+    "The Undo bar is a status region with a focusable Undo button, and focus moves to the next row after a delete.",
+    "Under Reduce Motion rows are removed without the flying halves."
+  ],
+  "compatibleWith": [
+    "application-swipe-action-row",
+    "application-undo-refresh-pill",
+    "application-toast-action-undo"
+  ],
+  "variants": [
+    {
+      "id": "slice-to-delete-list-1",
+      "title": "Download clean-up list",
+      "description": "Five file rows on a light gray card with colored type badges, a knife button per row and a slash hint at the bottom.",
+      "source": {
+        "html": "../../../../public/examples/application/slice-to-delete-list/1.html",
+        "tsx": "tsx/SliceToDeleteListVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "idle",
+        "dragging",
+        "sliced",
+        "undo-available",
+        "empty"
+      ],
+      "accessibility": [
+        "Every row has a real Delete button that plays the same cut, so the gesture is never required."
+      ]
+    },
+    {
+      "id": "slice-to-delete-list-1-dark",
+      "title": "Download clean-up list (Dark)",
+      "description": "Gray-950 card with gray-900 rows; the blade trail glows ice blue and the Undo bar turns white.",
+      "source": {
+        "html": "../../../../public/examples/application/slice-to-delete-list/1-dark.html",
+        "tsx": "tsx/SliceToDeleteListVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "idle",
+        "dragging",
+        "sliced",
+        "undo-available",
+        "empty"
+      ],
+      "accessibility": [
+        "The Undo bar is a status region with a focusable Undo button, and focus moves to the next row after a delete."
+      ]
+    }
+  ]
+}

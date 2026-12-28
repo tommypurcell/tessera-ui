@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "name": "application-swarm-distribution-chart",
+  "title": "Swarm Distribution Chart",
+  "description": "A canvas beeswarm where every account is one dot, packed without overlap along a log axis: switching the metric or the grouping lets the dots fly and settle into their new places with a small physics pass. Hover shows the nearest dot, dragging across the chart brushes a range and totals it, Escape or Clear drops the brush. Dots settle instantly under Reduce Motion and the simulation sleeps when still.",
+  "category": "application/charts",
+  "section": "charts",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "beeswarm",
+    "chart",
+    "distribution",
+    "dots",
+    "brush",
+    "canvas",
+    "log scale",
+    "segments",
+    "analytics"
+  ],
+  "useWhen": [
+    "Showing every record of a distribution at once (accounts by revenue, orders by value, users by tenure) instead of a histogram.",
+    "Comparing segments on the same axis by splitting the swarm into rows.",
+    "People should brush a range to count and total what falls inside it."
+  ],
+  "avoidWhen": [
+    "Thousands of points; use a histogram or density plot.",
+    "Values over time; use a line or area chart.",
+    "Exact values must be read off each point; use a table."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The chart height is 230 px on phones and 260 px from sm, dot size scales with width and the swarm is repacked whenever the canvas resizes, so dots never overlap.",
+  "accessibility": [
+    "Metric and grouping are toggle buttons, and the summary line is a polite live region that reads the count and total.",
+    "The canvas is focusable with a label describing the brush, and Escape clears the selection.",
+    "Under Reduce Motion dots jump straight to their new places."
+  ],
+  "compatibleWith": [
+    "application-stat-tile",
+    "application-data-grid"
+  ],
+  "variants": [
+    {
+      "id": "swarm-distribution-chart-1",
+      "title": "Accounts beeswarm",
+      "description": "260 accounts as sky, violet and amber dots on a log revenue axis, with metric and grouping switches above.",
+      "source": {
+        "html": "../../../../public/examples/application/swarm-distribution-chart/1.html",
+        "tsx": "tsx/SwarmDistributionChartVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "all",
+        "grouped",
+        "hover",
+        "brushed"
+      ],
+      "accessibility": [
+        "Metric and grouping are toggle buttons, and the summary line is a polite live region that reads the count and total."
+      ]
+    },
+    {
+      "id": "swarm-distribution-chart-1-dark",
+      "title": "Accounts beeswarm (Dark)",
+      "description": "Gray-900 card with faint grid lines and the same bright segment colors.",
+      "source": {
+        "html": "../../../../public/examples/application/swarm-distribution-chart/1-dark.html",
+        "tsx": "tsx/SwarmDistributionChartVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "all",
+        "grouped",
+        "hover",
+        "brushed"
+      ],
+      "accessibility": [
+        "The canvas is focusable with a label describing the brush, and Escape clears the selection."
+      ]
+    }
+  ]
+}

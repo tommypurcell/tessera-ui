@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en" class="font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dot Matrix Status</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-xl bg-white p-6">
+    <section
+      data-tessera-root=""
+      data-run="running"
+      aria-label="Deploy status"
+      class="group/matrix relative w-full overflow-hidden rounded-3xl border p-5 sm:p-6 border-gray-200 bg-white"
+    >
+      <div
+        class="pointer-events-none absolute inset-x-0 top-0 h-48 bg-[radial-gradient(70%_100%_at_30%_0%,rgba(139,92,246,0.10),transparent_70%)]"
+        aria-hidden="true"
+      ></div>
+      <div class="relative flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <p class="text-sm font-semibold text-gray-900">atlas-web → production</p>
+          <p class="truncate font-mono text-xs text-gray-500">main · 8f3c2a1 · Fix pricing copy</p>
+        </div>
+        <span
+          class="inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold bg-violet-50 text-violet-700 ring-1 ring-violet-600/20 ring-inset group-data-[run=done]/matrix:bg-emerald-50 group-data-[run=done]/matrix:text-emerald-700 group-data-[run=done]/matrix:ring-emerald-600/20 group-data-[run=failed]/matrix:bg-rose-50 group-data-[run=failed]/matrix:text-rose-700 group-data-[run=failed]/matrix:ring-rose-600/20"
+          ><span class="group-data-[run=done]/matrix:hidden group-data-[run=failed]/matrix:hidden">Running</span
+          ><span class="hidden group-data-[run=done]/matrix:inline">Deployed</span
+          ><span class="hidden group-data-[run=failed]/matrix:inline">Failed</span
+          ><span
+            data-percent="true"
+            class="tabular-nums opacity-70 group-data-[run=done]/matrix:hidden group-data-[run=failed]/matrix:hidden"
+            >0%</span
+          ></span
+        >
+      </div>
+      <div class="relative mt-5 flex flex-col items-center gap-5 sm:flex-row sm:items-center">
+        <canvas data-main-matrix="true" class="size-36 shrink-0 sm:size-40" aria-hidden="true"></canvas>
+        <ol class="grid w-full grid-cols-4 gap-2 sm:grid-cols-2 sm:gap-3">
+          <li
+            data-step="true"
+            data-label="Install"
+            data-state="waiting"
+            class="group/step flex flex-col items-center gap-1.5 rounded-2xl p-2 sm:flex-row sm:gap-3 bg-gray-50 ring-1 ring-gray-200/70 ring-inset group-data-[state=running]/step:bg-violet-50/60 group-data-[state=running]/step:ring-violet-200"
+          >
+            <canvas data-step-matrix="true" class="size-11 shrink-0" aria-hidden="true"></canvas
+            ><span class="min-w-0 text-center sm:text-left"
+              ><span class="block truncate text-xs font-medium text-gray-900">Install</span
+              ><span data-step-time="true" class="block font-mono text-[11px] tabular-nums text-gray-500">—</span></span
+            >
+          </li>
+          <li
+            data-step="true"
+            data-label="Test"
+            data-state="waiting"
+            class="group/step flex flex-col items-center gap-1.5 rounded-2xl p-2 sm:flex-row sm:gap-3 bg-gray-50 ring-1 ring-gray-200/70 ring-inset group-data-[state=running]/step:bg-violet-50/60 group-data-[state=running]/step:ring-violet-200"
+          >
+            <canvas data-step-matrix="true" class="size-11 shrink-0" aria-hidden="true"></canvas
+            ><span class="min-w-0 text-center sm:text-left"
+              ><span class="block truncate text-xs font-medium text-gray-900">Test</span
+              ><span data-step-time="true" class="block font-mono text-[11px] tabular-nums text-gray-500">—</span></span
+            >
+          </li>
+          <li
+            data-step="true"
+            data-label="Bundle"
+            data-state="waiting"
+            class="group/step flex flex-col items-center gap-1.5 rounded-2xl p-2 sm:flex-row sm:gap-3 bg-gray-50 ring-1 ring-gray-200/70 ring-inset group-data-[state=running]/step:bg-violet-50/60 group-data-[state=running]/step:ring-violet-200"
+          >
+            <canvas data-step-matrix="true" class="size-11 shrink-0" aria-hidden="true"></canvas
+            ><span class="min-w-0 text-center sm:text-left"
+              ><span class="block truncate text-xs font-medium text-gray-900">Bundle</span
+              ><span data-step-time="true" class="block font-mono text-[11px] tabular-nums text-gray-500">—</span></span
+            >
+          </li>
+          <li
+            data-step="true"
+            data-label="Ship"
+            data-state="waiting"
+            class="group/step flex flex-col items-center gap-1.5 rounded-2xl p-2 sm:flex-row sm:gap-3 bg-gray-50 ring-1 ring-gray-200/70 ring-inset group-data-[state=running]/step:bg-violet-50/60 group-data-[state=running]/step:ring-violet-200"
+          >
+            <canvas data-step-matrix="true" class="size-11 shrink-0" aria-hidden="true"></canvas
+            ><span class="min-w-0 text-center sm:text-left"
+              ><span class="block truncate text-xs font-medium text-gray-900">Ship</span
+              ><span data-step-time="true" class="block font-mono text-[11px] tabular-nums text-gray-500">—</span></span
+            >
+          </li>
+        </ol>
+      </div>
+      <p data-status="true" role="status" aria-live="polite" class="sr-only">Deploy started.</p>
+      <div class="relative mt-5 flex flex-wrap items-center gap-2 border-t pt-4 border-gray-100">
+        <button
+          type="button"
+          data-succeed="true"
+          class="h-8 rounded-full px-3 text-xs font-semibold focus-visible:ring-2 focus-visible:outline-none bg-gray-900 text-white hover:bg-gray-800 focus-visible:ring-violet-500"
+        >
+          Succeed</button
+        ><button
+          type="button"
+          data-fail="true"
+          class="h-8 rounded-full px-3 text-xs font-semibold focus-visible:ring-2 focus-visible:outline-none text-rose-600 ring-1 ring-rose-200 ring-inset hover:bg-rose-50 focus-visible:ring-rose-500"
+        >
+          Fail</button
+        ><button
+          type="button"
+          data-restart="true"
+          class="ml-auto h-8 rounded-full px-3 text-xs font-semibold focus-visible:ring-2 focus-visible:outline-none text-gray-600 hover:bg-gray-100 focus-visible:ring-gray-400"
+        >
+          Restart
+        </button>
+      </div>
+    </section>
+    <script>
+      ;(function () {
+        'use strict'
+        const STEP_PATTERNS = ['spiral', 'rain', 'ripple', 'snake']
+        const MINI_GRID_SIZE = 7
+        const MAIN_GRID_SIZE = 13
+        const RESOLVE_MS = 620
+        const IDLE_COLOR = '#ececf0'
+        const ACTIVE_COLOR = '#7c3aed'
+        const SUCCESS_COLOR = '#059669'
+        const FAIL_COLOR = '#e11d48'
+        const GLOW_BLEND = 'source-over'
+        const GLOW_STRENGTH = 0.1
+        // Order in which dots light up for each pattern, as a rank per dot (0 = first).
+        function buildFillRank(gridSize, pattern) {
+          const dotCount = gridSize * gridSize
+          const orderedIndexes = []
+          if (pattern === 'spiral') {
+            let top = 0
+            let bottom = gridSize - 1
+            let left = 0
+            let right = gridSize - 1
+            while (top <= bottom && left <= right) {
+              for (let column = left; column <= right; column++) orderedIndexes.push(top * gridSize + column)
+              for (let row = top + 1; row <= bottom; row++) orderedIndexes.push(row * gridSize + right)
+              if (top < bottom)
+                for (let column = right - 1; column >= left; column--) orderedIndexes.push(bottom * gridSize + column)
+              if (left < right) for (let row = bottom - 1; row > top; row--) orderedIndexes.push(row * gridSize + left)
+              top++
+              bottom--
+              left++
+              right--
+            }
+          } else if (pattern === 'rain') {
+            for (let row = gridSize - 1; row >= 0; row--)
+              for (let column = 0; column < gridSize; column++) orderedIndexes.push(row * gridSize + column)
+          } else if (pattern === 'ripple') {
+            const center = (gridSize - 1) / 2
+            const indexes = Array.from({ length: dotCount }, (_, dotIndex) => dotIndex)
+            indexes.sort((firstIndex, secondIndex) => {
+              const distanceOf = (dotIndex) =>
+                Math.hypot((dotIndex % gridSize) - center, Math.floor(dotIndex / gridSize) - center)
+              return distanceOf(firstIndex) - distanceOf(secondIndex)
+            })
+            orderedIndexes.push(...indexes)
+          } else {
+            for (let row = 0; row < gridSize; row++) {
+              for (let step = 0; step < gridSize; step++)
+                orderedIndexes.push(row * gridSize + (row % 2 === 0 ? step : gridSize - 1 - step))
+            }
+          }
+          const fillRank = new Array(dotCount).fill(0)
+          orderedIndexes.forEach((dotIndex, rankIndex) => {
+            fillRank[dotIndex] = rankIndex
+          })
+          return fillRank
+        }
+        function distanceToSegment(pointX, pointY, startX, startY, endX, endY) {
+          const segmentX = endX - startX
+          const segmentY = endY - startY
+          const along = Math.max(
+            0,
+            Math.min(
+              1,
+              ((pointX - startX) * segmentX + (pointY - startY) * segmentY) /
+                (segmentX * segmentX + segmentY * segmentY),
+            ),
+          )
+          return Math.hypot(pointX - (startX + segmentX * along), pointY - (startY + segmentY * along))
+        }
+        // Glyphs drawn in dots: a dot is part of the glyph when its center is close to the glyph's strokes.
+        function buildGlyphMask(gridSize, segments) {
+          const threshold = 0.72 / gridSize
+          return Array.from({ length: gridSize * gridSize }, (_, dotIndex) => {
+            const pointX = ((dotIndex % gridSize) + 0.5) / gridSize
+            const pointY = (Math.floor(dotIndex / gridSize) + 0.5) / gridSize
+            return segments.some(
+              ([startX, startY, endX, endY]) =>
+                distanceToSegment(pointX, pointY, startX, startY, endX, endY) < threshold,
+            )
+          })
+        }
+        const CHECK_SEGMENTS = [
+          [0.2, 0.53, 0.42, 0.74],
+          [0.42, 0.74, 0.8, 0.28],
+        ]
+        const CROSS_SEGMENTS = [
+          [0.25, 0.25, 0.75, 0.75],
+          [0.75, 0.25, 0.25, 0.75],
+        ]
+        // Idle brightness of one dot for a pattern at a time, from 0 to 1.
+        function readPatternLevel(pattern, gridSize, dotIndex, fillRank, timeSeconds) {
+          const column = dotIndex % gridSize
+          const row = Math.floor(dotIndex / gridSize)
+          const dotCount = gridSize * gridSize
+          if (pattern === 'spiral') {
+            const head = (timeSeconds * dotCount * 0.55) % dotCount
+            const behind = (head - fillRank[dotIndex] + dotCount) % dotCount
+            return behind < 9 ? 1 - behind / 9 : 0
+          }
+          if (pattern === 'rain') {
+            const dropRow = ((timeSeconds * 7 + column * 2.3 + Math.sin(column * 12.9) * 3) % (gridSize + 4)) - 2
+            const distance = dropRow - row
+            return distance >= 0 && distance < 3 ? 1 - distance / 3 : 0
+          }
+          if (pattern === 'ripple') {
+            const center = (gridSize - 1) / 2
+            const distance = Math.hypot(column - center, row - center)
+            return Math.max(0, Math.sin(distance * 1.25 - timeSeconds * 5.5)) ** 3
+          }
+          const head = (timeSeconds * 16) % dotCount
+          const behind = (head - fillRank[dotIndex] + dotCount) % dotCount
+          return behind < 6 ? 1 - behind / 6 : 0
+        }
+        function mount(root, options) {
+          const mainCanvas = root.querySelector('[data-main-matrix]')
+          const stepCanvases = Array.from(root.querySelectorAll('[data-step-matrix]'))
+          const stepTimeDisplays = Array.from(root.querySelectorAll('[data-step-time]'))
+          const stepItems = Array.from(root.querySelectorAll('[data-step]'))
+          const statusDisplay = root.querySelector('[data-status]')
+          const percentDisplay = root.querySelector('[data-percent]')
+          const succeedButton = root.querySelector('[data-succeed]')
+          const failButton = root.querySelector('[data-fail]')
+          const restartButton = root.querySelector('[data-restart]')
+          const isReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          function createMatrix(canvasElement, gridSize, pattern) {
+            return {
+              canvasElement,
+              drawingContext: canvasElement.getContext('2d'),
+              gridSize,
+              pattern,
+              fillRank: buildFillRank(gridSize, pattern),
+              checkMask: buildGlyphMask(gridSize, CHECK_SEGMENTS),
+              crossMask: buildGlyphMask(gridSize, CROSS_SEGMENTS),
+              state: 'waiting',
+              progress: 0,
+              resolvedAt: 0,
+              cssSize: 0,
+            }
+          }
+          const mainMatrix = createMatrix(mainCanvas, MAIN_GRID_SIZE, 'ripple')
+          // The big matrix ripples while it waits but fills ring by ring from the outside, so progress reads at a glance.
+          mainMatrix.fillRank = buildFillRank(MAIN_GRID_SIZE, 'spiral')
+          const stepMatrices = stepCanvases.map((canvasElement, stepIndex) =>
+            createMatrix(canvasElement, MINI_GRID_SIZE, STEP_PATTERNS[stepIndex % STEP_PATTERNS.length]),
+          )
+          const allMatrices = [mainMatrix, ...stepMatrices]
+          let activeStepIndex = 0
+          let stepStartedAt = 0
+          let runState = 'running'
+          let isAutoPlaying = options.isAutoPlaying
+          let replayTimerId = 0
+          let frameId = 0
+          let isVisible = true
+          let pointerCell = null
+          function sizeCanvases() {
+            const pixelRatio = Math.min(window.devicePixelRatio || 1, 2)
+            for (const matrix of allMatrices) {
+              matrix.cssSize = matrix.canvasElement.clientWidth
+              matrix.canvasElement.width = Math.round(matrix.cssSize * pixelRatio)
+              matrix.canvasElement.height = Math.round(matrix.cssSize * pixelRatio)
+              matrix.drawingContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0)
+            }
+          }
+          function drawMatrix(matrix, now, frozenTimeSeconds) {
+            const { drawingContext, gridSize, cssSize } = matrix
+            const cellSize = cssSize / gridSize
+            const baseRadius = cellSize * 0.32
+            const timeSeconds = frozenTimeSeconds ?? now / 1000
+            const resolveProgress = matrix.resolvedAt ? Math.min(1, (now - matrix.resolvedAt) / RESOLVE_MS) : 1
+            const glyphMask = matrix.state === 'failed' ? matrix.crossMask : matrix.checkMask
+            const resolvedColor = matrix.state === 'failed' ? FAIL_COLOR : SUCCESS_COLOR
+            const isResolved = matrix.state === 'done' || matrix.state === 'failed'
+            const dotCount = gridSize * gridSize
+            drawingContext.clearRect(0, 0, cssSize, cssSize)
+            for (let dotIndex = 0; dotIndex < dotCount; dotIndex++) {
+              const centerX = ((dotIndex % gridSize) + 0.5) * cellSize
+              const centerY = (Math.floor(dotIndex / gridSize) + 0.5) * cellSize
+              let level = 0
+              let color = ACTIVE_COLOR
+              if (isResolved) {
+                // Bloom: glyph dots pop bright then settle; the rest fade out in their fill order.
+                const isGlyphDot = glyphMask[dotIndex]
+                const rankDelay = matrix.fillRank[dotIndex] / dotCount
+                const localProgress = Math.max(0, Math.min(1, resolveProgress * 1.6 - rankDelay * 0.6))
+                level = isGlyphDot
+                  ? 0.85 + 0.15 * Math.sin(localProgress * Math.PI) + (1 - localProgress) * 0.4
+                  : (1 - localProgress) * 0.7
+                color = isGlyphDot ? resolvedColor : ACTIVE_COLOR
+              } else if (matrix.state === 'running') {
+                const isFilled = matrix.fillRank[dotIndex] < matrix.progress * dotCount
+                const patternLevel = readPatternLevel(matrix.pattern, gridSize, dotIndex, matrix.fillRank, timeSeconds)
+                level = isFilled ? 0.72 + patternLevel * 0.28 : patternLevel * 0.9
+              } else {
+                level = readPatternLevel(matrix.pattern, gridSize, dotIndex, matrix.fillRank, timeSeconds * 0.6) * 0.22
+              }
+              if (pointerCell && matrix === mainMatrix) {
+                const pointerDistance = Math.hypot(centerX - pointerCell.x, centerY - pointerCell.y) / cellSize
+                level = Math.max(level, Math.max(0, 1 - pointerDistance / 2.6) * 0.75)
+              }
+              drawingContext.globalCompositeOperation = 'source-over'
+              drawingContext.globalAlpha = 1
+              drawingContext.fillStyle = IDLE_COLOR
+              drawingContext.beginPath()
+              drawingContext.arc(centerX, centerY, baseRadius, 0, Math.PI * 2)
+              drawingContext.fill()
+              if (level <= 0.02) continue
+              drawingContext.globalCompositeOperation = GLOW_BLEND
+              drawingContext.fillStyle = color
+              if (GLOW_STRENGTH > 0) {
+                drawingContext.globalAlpha = Math.min(1, level) * GLOW_STRENGTH
+                drawingContext.beginPath()
+                drawingContext.arc(centerX, centerY, baseRadius * 1.9, 0, Math.PI * 2)
+                drawingContext.fill()
+              }
+              drawingContext.globalAlpha = Math.min(1, level)
+              drawingContext.beginPath()
+              drawingContext.arc(centerX, centerY, baseRadius * (0.9 + Math.min(1, level) * 0.25), 0, Math.PI * 2)
+              drawingContext.fill()
+            }
+            drawingContext.globalCompositeOperation = 'source-over'
+            drawingContext.globalAlpha = 1
+          }
+          function readOverallProgress() {
+            const finishedSteps = stepMatrices.filter((matrix) => matrix.state === 'done').length
+            const runningProgress =
+              stepMatrices[activeStepIndex]?.state === 'running' ? stepMatrices[activeStepIndex].progress : 0
+            return Math.min(1, (finishedSteps + runningProgress) / stepMatrices.length)
+          }
+          function refreshText() {
+            const overallProgress = readOverallProgress()
+            percentDisplay.textContent = `${Math.round(overallProgress * 100)}%`
+            root.dataset.run = runState
+            stepItems.forEach((stepItem, stepIndex) => {
+              stepItem.dataset.state = stepMatrices[stepIndex].state
+            })
+          }
+          function announce(message) {
+            statusDisplay.textContent = message
+          }
+          function resolveMatrix(matrix, state, now) {
+            matrix.state = state
+            matrix.progress = state === 'done' ? 1 : matrix.progress
+            matrix.resolvedAt = isReducedMotion() ? 0 : now
+          }
+          function finishRun(isSuccess, now) {
+            runState = isSuccess ? 'done' : 'failed'
+            mainMatrix.state = 'running'
+            resolveMatrix(mainMatrix, isSuccess ? 'done' : 'failed', now)
+            announce(
+              isSuccess
+                ? 'Deployed. All four steps passed.'
+                : `Failed at ${stepItems[activeStepIndex]?.dataset.label ?? 'a step'}.`,
+            )
+            options.onFinish?.(isSuccess)
+            refreshText()
+            if (isAutoPlaying && !isReducedMotion()) replayTimerId = window.setTimeout(() => restartRun(), 3200)
+          }
+          function advanceRun(now) {
+            if (runState !== 'running') return
+            const activeMatrix = stepMatrices[activeStepIndex]
+            if (!activeMatrix) return
+            if (activeMatrix.state === 'waiting') {
+              activeMatrix.state = 'running'
+              stepStartedAt = now
+            }
+            activeMatrix.progress = Math.min(1, (now - stepStartedAt) / options.stepDurationMs)
+            stepTimeDisplays[activeStepIndex].textContent = `${((now - stepStartedAt) / 1000).toFixed(1)}s`
+            if (activeMatrix.progress >= 1) {
+              resolveMatrix(activeMatrix, 'done', now)
+              activeStepIndex += 1
+              stepStartedAt = now
+              if (activeStepIndex >= stepMatrices.length) finishRun(true, now)
+              else announce(`${stepItems[activeStepIndex - 1].dataset.label} passed.`)
+            }
+            mainMatrix.state = runState === 'running' ? 'running' : mainMatrix.state
+            mainMatrix.progress = readOverallProgress()
+            refreshText()
+          }
+          function stepFrame(now) {
+            frameId = 0
+            advanceRun(now)
+            for (const matrix of allMatrices) drawMatrix(matrix, now, null)
+            const latestResolveAt = Math.max(...allMatrices.map((matrix) => matrix.resolvedAt))
+            const isSettled = runState !== 'running' && now - latestResolveAt > RESOLVE_MS * 2 && !pointerCell
+            if (isVisible && !isSettled) frameId = requestAnimationFrame(stepFrame)
+          }
+          function startLoop() {
+            if (isReducedMotion()) {
+              drawStill()
+              return
+            }
+            if (!frameId && isVisible) frameId = requestAnimationFrame(stepFrame)
+          }
+          // A still frame for Reduce Motion: patterns frozen at a readable moment, glyphs fully resolved.
+          function drawStill() {
+            for (const matrix of allMatrices) drawMatrix(matrix, performance.now(), 0.42)
+          }
+          function restartRun() {
+            window.clearTimeout(replayTimerId)
+            runState = 'running'
+            activeStepIndex = 0
+            stepStartedAt = performance.now()
+            for (const matrix of allMatrices) {
+              matrix.state = 'waiting'
+              matrix.progress = 0
+              matrix.resolvedAt = 0
+            }
+            mainMatrix.state = 'running'
+            stepTimeDisplays.forEach((timeDisplay) => {
+              timeDisplay.textContent = '—'
+            })
+            announce('Deploy started.')
+            if (isReducedMotion()) placeStillScene()
+            refreshText()
+            startLoop()
+          }
+          // Under Reduce Motion the run is shown as a still scene: two steps passed, the third two-thirds full.
+          function placeStillScene() {
+            stepMatrices.forEach((matrix, stepIndex) => {
+              matrix.state = stepIndex < 2 ? 'done' : stepIndex === 2 ? 'running' : 'waiting'
+              matrix.progress = stepIndex < 2 ? 1 : stepIndex === 2 ? 0.64 : 0
+              matrix.resolvedAt = 0
+            })
+            activeStepIndex = 2
+            stepTimeDisplays.forEach((timeDisplay, stepIndex) => {
+              timeDisplay.textContent =
+                stepIndex === 0 ? '2.4s' : stepIndex === 1 ? '3.1s' : stepIndex === 2 ? '1.6s' : '—'
+            })
+            mainMatrix.state = 'running'
+            mainMatrix.progress = readOverallProgress()
+          }
+          function handleSucceed() {
+            isAutoPlaying = false
+            window.clearTimeout(replayTimerId)
+            if (runState !== 'running') return
+            const now = performance.now()
+            for (let stepIndex = activeStepIndex; stepIndex < stepMatrices.length; stepIndex++) {
+              resolveMatrix(stepMatrices[stepIndex], 'done', now + (stepIndex - activeStepIndex) * 140)
+              stepTimeDisplays[stepIndex].textContent =
+                stepTimeDisplays[stepIndex].textContent === '—' ? '0.8s' : stepTimeDisplays[stepIndex].textContent
+            }
+            activeStepIndex = stepMatrices.length - 1
+            finishRun(true, now)
+            if (isReducedMotion()) drawStill()
+          }
+          function handleFail() {
+            isAutoPlaying = false
+            window.clearTimeout(replayTimerId)
+            if (runState !== 'running') return
+            const now = performance.now()
+            const failingMatrix = stepMatrices[activeStepIndex]
+            if (failingMatrix.state === 'waiting') failingMatrix.state = 'running'
+            resolveMatrix(failingMatrix, 'failed', now)
+            finishRun(false, now)
+            if (isReducedMotion()) drawStill()
+          }
+          function handleRestart() {
+            isAutoPlaying = false
+            restartRun()
+          }
+          function handlePointerMove(pointerEvent) {
+            const canvasBox = mainCanvas.getBoundingClientRect()
+            const pointerX = pointerEvent.clientX - canvasBox.left
+            const pointerY = pointerEvent.clientY - canvasBox.top
+            const margin = canvasBox.width * 0.15
+            const isNear =
+              pointerX > -margin &&
+              pointerY > -margin &&
+              pointerX < canvasBox.width + margin &&
+              pointerY < canvasBox.height + margin
+            pointerCell = isNear && !isReducedMotion() ? { x: pointerX, y: pointerY } : null
+            if (pointerCell) startLoop()
+          }
+          function handlePointerLeave() {
+            pointerCell = null
+            startLoop()
+          }
+          succeedButton.addEventListener('click', handleSucceed)
+          failButton.addEventListener('click', handleFail)
+          restartButton.addEventListener('click', handleRestart)
+          root.addEventListener('pointermove', handlePointerMove)
+          root.addEventListener('pointerleave', handlePointerLeave)
+          const resizeObserver =
+            'ResizeObserver' in window
+              ? new ResizeObserver(() => {
+                  sizeCanvases()
+                  if (isReducedMotion()) drawStill()
+                })
+              : null
+          resizeObserver?.observe(root)
+          const visibilityObserver =
+            'IntersectionObserver' in window
+              ? new IntersectionObserver(([visibilityEntry]) => {
+                  isVisible = visibilityEntry.isIntersecting
+                  if (isVisible) startLoop()
+                  else if (frameId) {
+                    cancelAnimationFrame(frameId)
+                    frameId = 0
+                  }
+                })
+              : null
+          visibilityObserver?.observe(root)
+          sizeCanvases()
+          restartRun()
+          return () => {
+            if (frameId) cancelAnimationFrame(frameId)
+            window.clearTimeout(replayTimerId)
+            resizeObserver?.disconnect()
+            visibilityObserver?.disconnect()
+            succeedButton.removeEventListener('click', handleSucceed)
+            failButton.removeEventListener('click', handleFail)
+            restartButton.removeEventListener('click', handleRestart)
+            root.removeEventListener('pointermove', handlePointerMove)
+            root.removeEventListener('pointerleave', handlePointerLeave)
+          }
+        }
+        const DEFAULT_OPTIONS = { stepDurationMs: 2200, isAutoPlaying: true }
+        const PIPELINE_STEPS = ['Install', 'Test', 'Bundle', 'Ship']
+
+        mount(document.querySelector('[data-tessera-root]'), DEFAULT_OPTIONS)
+      })()
+    </script>
+  </body>
+</html>

@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en" class="font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Motion Phase Scrubber</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-xl bg-white p-6">
+    <section data-tessera-root class="w-full overflow-hidden rounded-2xl border border-gray-200 bg-white" aria-label="Motion phase explorer">
+      <div class="flex items-center justify-between gap-2 px-4 pt-4">
+        <div class="flex min-w-0 items-center gap-2">
+          <h3 class="truncate text-lg font-bold tracking-tight text-gray-900">Squat jump</h3>
+          <span class="hidden rounded-full border px-2 py-0.5 text-[10px] font-medium sm:inline border-gray-300 text-gray-600">Verified</span>
+        </div>
+        <div role="radiogroup" aria-label="Layer" class="flex shrink-0 rounded-lg p-0.5 text-[11px] font-medium bg-gray-100">
+          <button type="button" role="radio" aria-checked="false" data-layer-button="outline" class="rounded-md px-2 py-1 focus-visible:outline-none focus-visible:ring-2 text-gray-500 aria-checked:bg-gray-900 aria-checked:text-white focus-visible:ring-violet-600">Skin</button>
+          <button type="button" role="radio" aria-checked="true" data-layer-button="muscle" class="rounded-md px-2 py-1 focus-visible:outline-none focus-visible:ring-2 text-gray-500 aria-checked:bg-gray-900 aria-checked:text-white focus-visible:ring-violet-600">Muscle</button>
+          <button type="button" role="radio" aria-checked="false" data-layer-button="skeleton" class="rounded-md px-2 py-1 focus-visible:outline-none focus-visible:ring-2 text-gray-500 aria-checked:bg-gray-900 aria-checked:text-white focus-visible:ring-violet-600">Bones</button>
+        </div>
+      </div>
+      <div class="relative mt-1 px-2">
+        <svg data-figure-svg class="block h-auto w-full" viewBox="0 0 300 215" aria-hidden="true">
+          <defs>
+            <radialGradient id="motion-floor-glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#e9e7ff" /><stop offset="1" stop-color="#e9e7ff" stop-opacity="0" /></radialGradient>
+          </defs>
+          <ellipse cx="150" cy="196" rx="120" ry="16" fill="url(#motion-floor-glow)" />
+          <line x1="20" y1="196" x2="280" y2="196" stroke-width="0.8" stroke-dasharray="2 4" class="stroke-gray-300" />
+          <ellipse data-floor-shadow cx="150" cy="197" rx="26" ry="3.5" fill="black" opacity="0.12" />
+          <g data-body-layer>
+            <g data-limb-layer>
+              <line data-limb="far-arm-upper" x1="0" y1="0" x2="0" y2="0" stroke-linecap="round" />
+              <line data-limb="far-arm-lower" x1="0" y1="0" x2="0" y2="0" stroke-linecap="round" />
+              <line data-limb="far-leg-upper" x1="0" y1="0" x2="0" y2="0" stroke-linecap="round" />
+              <line data-limb="far-leg-lower" x1="0" y1="0" x2="0" y2="0" stroke-linecap="round" />
+              <line data-limb="far-foot" x1="0" y1="0" x2="0" y2="0" stroke-linecap="round" />
+              <line data-limb="torso" x1="0" y1="0" x2="0" y2="0" stroke-linecap="round" />
+              <line data-limb="glute" x1="0" y1="0" x2="0" y2="0" stroke-linecap="round" />
+              <line data-limb="near-leg-upper" x1="0" y1="0" x2="0" y2="0" stroke-linecap="round" />
+              <line data-limb="near-leg-lower" x1="0" y1="0" x2="0" y2="0" stroke-linecap="round" />
+              <line data-limb="near-foot" x1="0" y1="0" x2="0" y2="0" stroke-linecap="round" />
+              <line data-limb="near-arm-upper" x1="0" y1="0" x2="0" y2="0" stroke-linecap="round" />
+              <line data-limb="near-arm-lower" x1="0" y1="0" x2="0" y2="0" stroke-linecap="round" />
+              <circle data-head r="9.5" cx="0" cy="0" />
+            </g>
+            <g data-skeleton-layer stroke-linecap="round" class="stroke-gray-800 fill-white" stroke-width="2">
+              <line data-bone="far-arm-upper" x1="0" y1="0" x2="0" y2="0" />
+              <line data-bone="far-arm-lower" x1="0" y1="0" x2="0" y2="0" />
+              <line data-bone="far-leg-upper" x1="0" y1="0" x2="0" y2="0" />
+              <line data-bone="far-leg-lower" x1="0" y1="0" x2="0" y2="0" />
+              <line data-bone="far-foot" x1="0" y1="0" x2="0" y2="0" />
+              <line data-bone="torso" x1="0" y1="0" x2="0" y2="0" />
+              <line data-bone="near-leg-upper" x1="0" y1="0" x2="0" y2="0" />
+              <line data-bone="near-leg-lower" x1="0" y1="0" x2="0" y2="0" />
+              <line data-bone="near-foot" x1="0" y1="0" x2="0" y2="0" />
+              <line data-bone="near-arm-upper" x1="0" y1="0" x2="0" y2="0" />
+              <line data-bone="near-arm-lower" x1="0" y1="0" x2="0" y2="0" />
+              <circle data-joint="hip" r="2.6" cx="0" cy="0" />
+              <circle data-joint="knee" r="2.6" cx="0" cy="0" />
+              <circle data-joint="ankle" r="2.6" cx="0" cy="0" />
+              <circle data-joint="shoulder" r="2.6" cx="0" cy="0" />
+              <circle data-joint="elbow" r="2.6" cx="0" cy="0" />
+              <circle data-joint="wrist" r="2.6" cx="0" cy="0" />
+              <circle data-joint="far-knee" r="2.6" cx="0" cy="0" />
+              <circle data-joint="far-elbow" r="2.6" cx="0" cy="0" />
+              <circle data-skull r="7.5" cx="0" cy="0" fill="none" />
+            </g>
+          </g>
+          <g data-callout-layer>
+            <g data-callout="quads">
+              <line data-callout-line x1="0" y1="0" x2="0" y2="0" stroke-width="0.8" class="stroke-gray-400" />
+              <circle data-callout-dot r="2.2" cx="0" cy="0" class="fill-gray-900" />
+              <rect x="8" y="40" width="82" height="24" rx="5" class="fill-white stroke-gray-200" stroke-width="0.8" />
+              <text x="15" y="51" font-size="8.5" font-weight="600" class="fill-gray-900">Front thigh</text>
+              <rect x="15" y="56" width="68" height="2.4" rx="1.2" class="fill-gray-100" />
+              <rect data-callout-bar x="15" y="56" width="20" height="2.4" rx="1.2" fill="#f0592b" />
+            </g>
+            <g data-callout="glutes">
+              <line data-callout-line x1="0" y1="0" x2="0" y2="0" stroke-width="0.8" class="stroke-gray-400" />
+              <circle data-callout-dot r="2.2" cx="0" cy="0" class="fill-gray-900" />
+              <rect x="8" y="92" width="82" height="24" rx="5" class="fill-white stroke-gray-200" stroke-width="0.8" />
+              <text x="15" y="103" font-size="8.5" font-weight="600" class="fill-gray-900">Glutes</text>
+              <rect x="15" y="108" width="68" height="2.4" rx="1.2" class="fill-gray-100" />
+              <rect data-callout-bar x="15" y="108" width="20" height="2.4" rx="1.2" fill="#f0592b" />
+            </g>
+            <g data-callout="calves">
+              <line data-callout-line x1="0" y1="0" x2="0" y2="0" stroke-width="0.8" class="stroke-gray-400" />
+              <circle data-callout-dot r="2.2" cx="0" cy="0" class="fill-gray-900" />
+              <rect x="210" y="150" width="82" height="24" rx="5" class="fill-white stroke-gray-200" stroke-width="0.8" />
+              <text x="217" y="161" font-size="8.5" font-weight="600" class="fill-gray-900">Calves</text>
+              <rect x="217" y="166" width="68" height="2.4" rx="1.2" class="fill-gray-100" />
+              <rect data-callout-bar x="217" y="166" width="20" height="2.4" rx="1.2" fill="#f0592b" />
+            </g>
+          </g>
+        </svg>
+      </div>
+      <p data-phase-note class="min-h-[2.5rem] px-4 text-xs leading-relaxed text-gray-600" aria-live="polite"><span class="font-semibold text-gray-900">Take-off.</span> Hips, knees and ankles extend together; thighs and calves fire hardest.</p>
+      <div class="flex items-center gap-2 border-t px-3 py-3 border-gray-100">
+        <button type="button" data-play-button aria-label="Pause" class="grid size-8 shrink-0 place-items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 bg-gray-900 text-white focus-visible:ring-violet-600 focus-visible:ring-offset-white"><svg data-pause-icon class="size-3.5" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 3h3v10H4zm5 0h3v10H9z" /></svg><svg data-play-icon class="hidden size-3.5" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.5 2.5v11L13 8z" /></svg></button>
+        <div data-timeline role="slider" tabindex="0" aria-label="Movement time" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40" aria-valuetext="40 percent, Take-off" class="relative flex h-8 min-w-0 flex-1 cursor-pointer touch-none gap-0.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600">
+              <span data-phase-segment="0" class="relative flex items-center justify-center truncate rounded-md px-1 text-[9px] font-medium sm:text-[10px] transition-colors bg-gray-100 text-gray-500" style="flex: 30 1 0%">Run-up</span>
+              <span data-phase-segment="1" class="relative flex items-center justify-center truncate rounded-md px-1 text-[9px] font-medium sm:text-[10px] transition-colors bg-gray-100 text-gray-500" style="flex: 16 1 0%">Take-off</span>
+              <span data-phase-segment="2" class="relative flex items-center justify-center truncate rounded-md px-1 text-[9px] font-medium sm:text-[10px] transition-colors bg-gray-100 text-gray-500" style="flex: 28 1 0%">Flight</span>
+              <span data-phase-segment="3" class="relative flex items-center justify-center truncate rounded-md px-1 text-[9px] font-medium sm:text-[10px] transition-colors bg-gray-100 text-gray-500" style="flex: 26 1 0%">Landing</span>
+          <span data-playhead class="pointer-events-none absolute inset-y-[-3px] w-0.5 rounded-full bg-[#f0592b]" style="left: 40%"></span>
+        </div>
+        <div role="radiogroup" aria-label="Speed" class="hidden shrink-0 rounded-md p-0.5 text-[10px] font-medium sm:flex bg-gray-100">
+          <button type="button" role="radio" aria-checked="true" data-speed-button="1" class="rounded px-1.5 py-1 focus-visible:outline-none focus-visible:ring-2 text-gray-500 aria-checked:bg-gray-900 aria-checked:text-white focus-visible:ring-violet-600">1×</button>
+          <button type="button" role="radio" aria-checked="false" data-speed-button="0.5" class="rounded px-1.5 py-1 focus-visible:outline-none focus-visible:ring-2 text-gray-500 aria-checked:bg-gray-900 aria-checked:text-white focus-visible:ring-violet-600">½</button>
+          <button type="button" role="radio" aria-checked="false" data-speed-button="0.25" class="rounded px-1.5 py-1 focus-visible:outline-none focus-visible:ring-2 text-gray-500 aria-checked:bg-gray-900 aria-checked:text-white focus-visible:ring-violet-600">¼</button>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      ;(function () {
+        "use strict";
+        const MOTION_POSES = [
+            { time: 0, torso: 4, thigh: 2, shin: -2, upperArm: 8, foreArm: 22, lift: 0, quads: 0.12, glutes: 0.1, calves: 0.1, core: 0.15 },
+            { time: 0.26, torso: 42, thigh: 78, shin: -52, upperArm: -55, foreArm: -30, lift: 0, quads: 0.62, glutes: 0.72, calves: 0.25, core: 0.4 },
+            { time: 0.4, torso: 8, thigh: 4, shin: -8, upperArm: 165, foreArm: 175, lift: 4, quads: 1, glutes: 0.9, calves: 1, core: 0.5 },
+            { time: 0.56, torso: 18, thigh: 70, shin: -40, upperArm: 80, foreArm: 110, lift: 58, quads: 0.18, glutes: 0.15, calves: 0.12, core: 0.6 },
+            { time: 0.74, torso: 22, thigh: 38, shin: -28, upperArm: 45, foreArm: 70, lift: 0, quads: 0.9, glutes: 0.6, calves: 0.75, core: 0.5 },
+            { time: 0.88, torso: 44, thigh: 82, shin: -55, upperArm: 30, foreArm: 70, lift: 0, quads: 0.82, glutes: 0.8, calves: 0.35, core: 0.45 },
+            { time: 1, torso: 4, thigh: 2, shin: -2, upperArm: 8, foreArm: 22, lift: 0, quads: 0.12, glutes: 0.1, calves: 0.1, core: 0.15 },
+        ];
+        const MOTION_PHASES = [
+            { name: 'Run-up', start: 0, end: 0.3, note: 'Arms swing back and the hips sink; glutes and thighs load like springs.' },
+            { name: 'Take-off', start: 0.3, end: 0.46, note: 'Hips, knees and ankles extend together; thighs and calves fire hardest.' },
+            { name: 'Flight', start: 0.46, end: 0.74, note: 'Knees tuck and the core holds the body steady while the legs rest.' },
+            { name: 'Landing', start: 0.74, end: 1, note: 'Soft contact through the balls of the feet, then hips and knees bend to absorb.' },
+        ];
+        const MOTION_GROUND_Y = 196;
+        const MOTION_HIP_X = 150;
+        const MOTION_CYCLE_SECONDS = 3.2;
+        function interpolatePose(cycleTime) {
+            let poseIndex = 0;
+            while (poseIndex < MOTION_POSES.length - 2 && cycleTime > MOTION_POSES[poseIndex + 1].time)
+                poseIndex += 1;
+            const fromPose = MOTION_POSES[poseIndex];
+            const toPose = MOTION_POSES[poseIndex + 1];
+            const linearAmount = Math.min(1, Math.max(0, (cycleTime - fromPose.time) / (toPose.time - fromPose.time)));
+            const easedAmount = linearAmount * linearAmount * (3 - 2 * linearAmount);
+            const blendValue = (key) => fromPose[key] + (toPose[key] - fromPose[key]) * easedAmount;
+            return { time: cycleTime, torso: blendValue('torso'), thigh: blendValue('thigh'), shin: blendValue('shin'), upperArm: blendValue('upperArm'), foreArm: blendValue('foreArm'), lift: blendValue('lift'), quads: blendValue('quads'), glutes: blendValue('glutes'), calves: blendValue('calves'), core: blendValue('core') };
+        }
+        function offsetPoint(origin, angleDegrees, length) {
+            const angleRadians = (angleDegrees * Math.PI) / 180;
+            return [origin[0] + Math.sin(angleRadians) * length, origin[1] + Math.cos(angleRadians) * length];
+        }
+        function heatColor(activation, theme) {
+            const restColor = theme === 'dark' ? [96, 84, 92] : [233, 214, 207];
+            const warmColor = [240, 89, 43];
+            const hotColor = [255, 196, 61];
+            const firstAmount = Math.min(1, activation * 1.6);
+            const secondAmount = Math.max(0, activation - 0.75) * 4;
+            const mixed = restColor.map((channel, channelIndex) => channel + (warmColor[channelIndex] - channel) * firstAmount);
+            return `rgb(${mixed.map((channel, channelIndex) => Math.round(channel + (hotColor[channelIndex] - channel) * Math.min(1, secondAmount))).join(', ')})`;
+        }
+        function mount(root, options) {
+            const limbMap = new Map(Array.from(root.querySelectorAll('[data-limb]')).map((limbElement) => [limbElement.dataset.limb ?? '', limbElement]));
+            const boneMap = new Map(Array.from(root.querySelectorAll('[data-bone]')).map((boneElement) => [boneElement.dataset.bone ?? '', boneElement]));
+            const jointMap = new Map(Array.from(root.querySelectorAll('[data-joint]')).map((jointElement) => [jointElement.dataset.joint ?? '', jointElement]));
+            const headElement = root.querySelector('[data-head]');
+            const skullElement = root.querySelector('[data-skull]');
+            const limbLayer = root.querySelector('[data-limb-layer]');
+            const skeletonLayer = root.querySelector('[data-skeleton-layer]');
+            const floorShadow = root.querySelector('[data-floor-shadow]');
+            const calloutGroups = Array.from(root.querySelectorAll('[data-callout]'));
+            const phaseSegments = Array.from(root.querySelectorAll('[data-phase-segment]'));
+            const timelineElement = root.querySelector('[data-timeline]');
+            const playheadElement = root.querySelector('[data-playhead]');
+            const phaseNote = root.querySelector('[data-phase-note]');
+            const playButton = root.querySelector('[data-play-button]');
+            const pauseIcon = root.querySelector('[data-pause-icon]');
+            const playIcon = root.querySelector('[data-play-icon]');
+            const layerButtons = Array.from(root.querySelectorAll('[data-layer-button]'));
+            const speedButtons = Array.from(root.querySelectorAll('[data-speed-button]'));
+            const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+            const isDarkTheme = options.theme === 'dark';
+            let cycleTime = 0.4;
+            let isPlaying = options.isAutoPlayEnabled && !reducedMotionQuery.matches;
+            let playbackSpeed = 1;
+            let layerName = 'muscle';
+            let isScrubbing = false;
+            let hoverLean = 0;
+            let isVisible = true;
+            let frameId = 0;
+            let lastFrameTime = performance.now();
+            let lastPhaseIndex = -1;
+            function setLine(lineElement, fromPoint, toPoint) {
+                if (!lineElement)
+                    return;
+                lineElement.setAttribute('x1', fromPoint[0].toFixed(1));
+                lineElement.setAttribute('y1', fromPoint[1].toFixed(1));
+                lineElement.setAttribute('x2', toPoint[0].toFixed(1));
+                lineElement.setAttribute('y2', toPoint[1].toFixed(1));
+            }
+            function setPoint(circleElement, point) {
+                if (!circleElement)
+                    return;
+                circleElement.setAttribute('cx', point[0].toFixed(1));
+                circleElement.setAttribute('cy', point[1].toFixed(1));
+            }
+            function paintFigure() {
+                const pose = interpolatePose(cycleTime);
+                const legReach = Math.cos((pose.thigh * Math.PI) / 180) * 40 + Math.cos((pose.shin * Math.PI) / 180) * 40;
+                const hip = [MOTION_HIP_X + hoverLean * 4, MOTION_GROUND_Y - 5 - legReach - pose.lift];
+                const torsoAngle = 180 - pose.torso - hoverLean * 3;
+                const shoulder = offsetPoint(hip, torsoAngle, 46);
+                const head = offsetPoint(shoulder, torsoAngle, 15);
+                const knee = offsetPoint(hip, pose.thigh, 40);
+                const ankle = offsetPoint(knee, pose.shin, 40);
+                const toe = offsetPoint(ankle, 90 - Math.max(0, pose.lift > 2 ? 30 : 0), 13);
+                const farKnee = offsetPoint(hip, pose.thigh + 8, 40);
+                const farAnkle = offsetPoint(farKnee, pose.shin + 6, 40);
+                const farToe = offsetPoint(farAnkle, 90, 12);
+                const elbow = offsetPoint(shoulder, pose.upperArm, 30);
+                const wrist = offsetPoint(elbow, pose.foreArm, 27);
+                const farElbow = offsetPoint(shoulder, pose.upperArm - 14, 30);
+                const farWrist = offsetPoint(farElbow, pose.foreArm - 14, 27);
+                const pointMap = {
+                    'far-arm-upper': [shoulder, farElbow], 'far-arm-lower': [farElbow, farWrist], 'far-leg-upper': [hip, farKnee], 'far-leg-lower': [farKnee, farAnkle], 'far-foot': [farAnkle, farToe],
+                    torso: [hip, shoulder], glute: [offsetPoint(hip, torsoAngle + 140, 6), offsetPoint(hip, torsoAngle + 150, 2)], 'near-leg-upper': [hip, knee], 'near-leg-lower': [knee, ankle], 'near-foot': [ankle, toe], 'near-arm-upper': [shoulder, elbow], 'near-arm-lower': [elbow, wrist],
+                };
+                const widthMap = { 'far-arm-upper': 8, 'far-arm-lower': 6.5, 'far-leg-upper': 13, 'far-leg-lower': 9.5, 'far-foot': 5, torso: 20, glute: 16, 'near-leg-upper': 13.5, 'near-leg-lower': 10, 'near-foot': 5.5, 'near-arm-upper': 8.5, 'near-arm-lower': 7 };
+                const activationMap = { 'far-leg-upper': pose.quads, 'near-leg-upper': pose.quads, 'far-leg-lower': pose.calves, 'near-leg-lower': pose.calves, glute: pose.glutes, torso: pose.core, 'far-arm-upper': 0.15, 'near-arm-upper': 0.2, 'far-arm-lower': 0.1, 'near-arm-lower': 0.12, 'far-foot': 0.05, 'near-foot': 0.05 };
+                for (const [limbName, segmentPoints] of Object.entries(pointMap)) {
+                    const limbElement = limbMap.get(limbName);
+                    setLine(limbElement, segmentPoints[0], segmentPoints[1]);
+                    setLine(boneMap.get(limbName), segmentPoints[0], segmentPoints[1]);
+                    if (!limbElement)
+                        continue;
+                    const isFar = limbName.startsWith('far');
+                    limbElement.setAttribute('stroke-width', String(widthMap[limbName]));
+                    if (layerName === 'muscle') {
+                        limbElement.setAttribute('stroke', heatColor(activationMap[limbName], options.theme));
+                        limbElement.style.opacity = isFar ? '0.7' : '1';
+                    }
+                    else if (layerName === 'outline') {
+                        limbElement.setAttribute('stroke', isDarkTheme ? (isFar ? '#4b4b55' : '#6b6b76') : isFar ? '#d8d2cc' : '#ece6df');
+                        limbElement.style.opacity = '1';
+                    }
+                    else {
+                        limbElement.setAttribute('stroke', isDarkTheme ? '#2a2a31' : '#f1f0ee');
+                        limbElement.style.opacity = '0.9';
+                    }
+                }
+                setPoint(headElement, head);
+                setPoint(skullElement, head);
+                headElement.setAttribute('fill', layerName === 'skeleton' ? (isDarkTheme ? '#2a2a31' : '#f1f0ee') : layerName === 'muscle' ? heatColor(0.08, options.theme) : isDarkTheme ? '#6b6b76' : '#ece6df');
+                skeletonLayer.style.opacity = layerName === 'skeleton' ? '1' : '0';
+                limbLayer.style.opacity = '1';
+                const jointPointMap = { hip, knee, ankle, shoulder, elbow, wrist, 'far-knee': farKnee, 'far-elbow': farElbow };
+                for (const [jointName, jointPoint] of Object.entries(jointPointMap))
+                    setPoint(jointMap.get(jointName), jointPoint);
+                floorShadow.setAttribute('rx', (26 - pose.lift * 0.22).toFixed(1));
+                floorShadow.setAttribute('cx', hip[0].toFixed(1));
+                const calloutTargets = {
+                    quads: { point: [(hip[0] + knee[0]) / 2, (hip[1] + knee[1]) / 2], activation: pose.quads },
+                    glutes: { point: offsetPoint(hip, torsoAngle + 145, 5), activation: pose.glutes },
+                    calves: { point: [(knee[0] + ankle[0]) / 2, (knee[1] + ankle[1]) / 2], activation: pose.calves },
+                };
+                for (const calloutGroup of calloutGroups) {
+                    const target = calloutTargets[calloutGroup.dataset.callout ?? ''];
+                    const labelBox = calloutGroup.querySelector('rect');
+                    const labelX = Number(labelBox.getAttribute('x'));
+                    const labelY = Number(labelBox.getAttribute('y'));
+                    const anchor = labelX < 150 ? [labelX + 82, labelY + 12] : [labelX, labelY + 12];
+                    setLine(calloutGroup.querySelector('[data-callout-line]') ?? undefined, anchor, target.point);
+                    setPoint(calloutGroup.querySelector('[data-callout-dot]') ?? undefined, target.point);
+                    calloutGroup.querySelector('[data-callout-bar]')?.setAttribute('width', (4 + target.activation * 64).toFixed(1));
+                }
+                playheadElement.style.left = `${(cycleTime * 100).toFixed(2)}%`;
+                const phaseIndex = MOTION_PHASES.findIndex((phase) => cycleTime >= phase.start && cycleTime < phase.end);
+                const activePhaseIndex = phaseIndex === -1 ? MOTION_PHASES.length - 1 : phaseIndex;
+                timelineElement.setAttribute('aria-valuenow', String(Math.round(cycleTime * 100)));
+                timelineElement.setAttribute('aria-valuetext', `${Math.round(cycleTime * 100)} percent, ${MOTION_PHASES[activePhaseIndex].name}`);
+                if (activePhaseIndex !== lastPhaseIndex) {
+                    lastPhaseIndex = activePhaseIndex;
+                    phaseSegments.forEach((segmentElement, segmentIndex) => {
+                        const isActive = segmentIndex === activePhaseIndex;
+                        segmentElement.style.backgroundColor = isActive ? (isDarkTheme ? 'rgba(240, 89, 43, 0.28)' : 'rgba(240, 89, 43, 0.18)') : '';
+                        segmentElement.style.color = isActive ? (isDarkTheme ? '#ffd0bf' : '#9a3412') : '';
+                    });
+                    const activePhase = MOTION_PHASES[activePhaseIndex];
+                    const nameElement = document.createElement('span');
+                    nameElement.className = phaseNote.firstElementChild?.className ?? '';
+                    nameElement.textContent = `${activePhase.name}.`;
+                    phaseNote.replaceChildren(nameElement, ` ${activePhase.note}`);
+                }
+            }
+            function paintControls() {
+                playButton.setAttribute('aria-label', isPlaying ? 'Pause' : 'Play');
+                pauseIcon.classList.toggle('hidden', !isPlaying);
+                playIcon.classList.toggle('hidden', isPlaying);
+                layerButtons.forEach((layerButton) => layerButton.setAttribute('aria-checked', String(layerButton.dataset.layerButton === layerName)));
+                speedButtons.forEach((speedButton) => speedButton.setAttribute('aria-checked', String(Number(speedButton.dataset.speedButton) === playbackSpeed)));
+            }
+            function runFrame(frameTime) {
+                frameId = 0;
+                const deltaSeconds = Math.min(0.05, (frameTime - lastFrameTime) / 1000);
+                lastFrameTime = frameTime;
+                if (isPlaying && !isScrubbing)
+                    cycleTime = (cycleTime + (deltaSeconds * playbackSpeed) / MOTION_CYCLE_SECONDS) % 1;
+                paintFigure();
+                if (isVisible && isPlaying)
+                    frameId = requestAnimationFrame(runFrame);
+            }
+            function requestFrame() {
+                if (!frameId && isVisible) {
+                    lastFrameTime = performance.now();
+                    frameId = requestAnimationFrame(runFrame);
+                }
+            }
+            function setTimeFromPointer(clientX) {
+                const timelineBounds = timelineElement.getBoundingClientRect();
+                cycleTime = Math.min(0.999, Math.max(0, (clientX - timelineBounds.left) / timelineBounds.width));
+                requestFrame();
+            }
+            const handleTimelinePointerDown = (pointerEvent) => {
+                isScrubbing = true;
+                timelineElement.setPointerCapture(pointerEvent.pointerId);
+                setTimeFromPointer(pointerEvent.clientX);
+            };
+            const handleTimelinePointerMove = (pointerEvent) => {
+                if (isScrubbing)
+                    setTimeFromPointer(pointerEvent.clientX);
+            };
+            const handleTimelinePointerUp = () => {
+                isScrubbing = false;
+            };
+            const handleTimelineKeyDown = (keyEvent) => {
+                const stepMap = { ArrowRight: 0.02, ArrowUp: 0.02, ArrowLeft: -0.02, ArrowDown: -0.02 };
+                if (keyEvent.key in stepMap)
+                    cycleTime = Math.min(0.999, Math.max(0, cycleTime + stepMap[keyEvent.key]));
+                else if (keyEvent.key === 'Home')
+                    cycleTime = 0;
+                else if (keyEvent.key === 'End')
+                    cycleTime = 0.999;
+                else if (keyEvent.key === 'PageUp' || keyEvent.key === 'PageDown') {
+                    const direction = keyEvent.key === 'PageUp' ? 1 : -1;
+                    const currentIndex = MOTION_PHASES.findIndex((phase) => cycleTime >= phase.start && cycleTime < phase.end);
+                    cycleTime = MOTION_PHASES[(currentIndex + direction + MOTION_PHASES.length) % MOTION_PHASES.length].start + 0.01;
+                }
+                else
+                    return;
+                keyEvent.preventDefault();
+                isPlaying = false;
+                paintControls();
+                requestFrame();
+            };
+            const handleRootPointerMove = (pointerEvent) => {
+                const rootBounds = root.getBoundingClientRect();
+                hoverLean = ((pointerEvent.clientX - rootBounds.left) / rootBounds.width - 0.5) * 2;
+                if (!isPlaying)
+                    requestFrame();
+            };
+            const handleRootPointerLeave = () => {
+                hoverLean = 0;
+                if (!isPlaying)
+                    requestFrame();
+            };
+            const handlePlayClick = () => {
+                isPlaying = !isPlaying;
+                paintControls();
+                requestFrame();
+            };
+            const buttonCleanupList = [...layerButtons, ...speedButtons].map((optionButton) => {
+                const handleOptionClick = () => {
+                    if (optionButton.dataset.layerButton)
+                        layerName = optionButton.dataset.layerButton;
+                    if (optionButton.dataset.speedButton)
+                        playbackSpeed = Number(optionButton.dataset.speedButton);
+                    paintControls();
+                    requestFrame();
+                };
+                optionButton.addEventListener('click', handleOptionClick);
+                return () => optionButton.removeEventListener('click', handleOptionClick);
+            });
+            const visibilityObserver = new IntersectionObserver((entryList) => {
+                isVisible = entryList[entryList.length - 1].isIntersecting;
+                if (isVisible)
+                    requestFrame();
+            });
+            visibilityObserver.observe(root);
+            timelineElement.addEventListener('pointerdown', handleTimelinePointerDown);
+            timelineElement.addEventListener('pointermove', handleTimelinePointerMove);
+            timelineElement.addEventListener('pointerup', handleTimelinePointerUp);
+            timelineElement.addEventListener('pointercancel', handleTimelinePointerUp);
+            timelineElement.addEventListener('keydown', handleTimelineKeyDown);
+            root.addEventListener('pointermove', handleRootPointerMove);
+            root.addEventListener('pointerleave', handleRootPointerLeave);
+            playButton.addEventListener('click', handlePlayClick);
+            paintControls();
+            paintFigure();
+            requestFrame();
+            return () => {
+                cancelAnimationFrame(frameId);
+                visibilityObserver.disconnect();
+                timelineElement.removeEventListener('pointerdown', handleTimelinePointerDown);
+                timelineElement.removeEventListener('pointermove', handleTimelinePointerMove);
+                timelineElement.removeEventListener('pointerup', handleTimelinePointerUp);
+                timelineElement.removeEventListener('pointercancel', handleTimelinePointerUp);
+                timelineElement.removeEventListener('keydown', handleTimelineKeyDown);
+                root.removeEventListener('pointermove', handleRootPointerMove);
+                root.removeEventListener('pointerleave', handleRootPointerLeave);
+                playButton.removeEventListener('click', handlePlayClick);
+                buttonCleanupList.forEach((cleanup) => cleanup());
+            };
+        }
+
+        mount(document.querySelector('[data-tessera-root]'), {isAutoPlayEnabled: true, theme: "light"})
+      })()
+    </script>
+  </body>
+</html>
