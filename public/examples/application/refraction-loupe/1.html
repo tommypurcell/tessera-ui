@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="en" class="font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Refraction Loupe</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-xl bg-white p-6">
+    <link
+      data-tessera-root=""
+      rel="preload"
+      as="image"
+      href="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1600&amp;q=80&amp;auto=format&amp;fit=crop"
+      crossorigin=""
+    />
+    <figure
+      class="group/loupe w-full overflow-hidden rounded-3xl border p-2 border-gray-200 bg-white shadow-[0_20px_50px_-30px_rgba(15,23,42,0.35)]"
+    >
+      <div
+        data-loupe-stage="true"
+        tabindex="0"
+        role="img"
+        aria-label="A wooden rowing boat on a turquoise mountain lake below pine forest and grey peaks. Magnifier: move the pointer or use arrow keys to move the lens, plus and minus to zoom."
+        class="relative aspect-[4/3] cursor-none touch-none overflow-hidden rounded-[20px] outline-none select-none focus-visible:ring-2 focus-visible:ring-offset-2 bg-gray-100 focus-visible:ring-sky-500 focus-visible:ring-offset-white"
+      >
+        <img
+          data-loupe-photo="true"
+          src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1600&amp;q=80&amp;auto=format&amp;fit=crop"
+          alt=""
+          crossorigin="anonymous"
+          draggable="false"
+          class="absolute inset-0 size-full object-cover"
+        /><canvas
+          data-loupe-canvas="true"
+          class="absolute inset-0 size-full opacity-0 transition-opacity duration-500 group-data-[loupe-ready=true]/loupe:opacity-100"
+          aria-hidden="true"
+        ></canvas
+        ><span
+          class="pointer-events-none absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium backdrop-blur-md bg-white/70 text-gray-800 ring-1 ring-white/60"
+          aria-hidden="true"
+          ><svg
+            viewBox="0 0 16 16"
+            class="size-3.5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+          >
+            <circle cx="7" cy="7" r="4.5"></circle>
+            <path d="m10.5 10.5 3 3"></path></svg
+          >Loupe</span
+        >
+      </div>
+      <figcaption class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 px-3 pt-3 pb-2">
+        <div class="min-w-0">
+          <p class="truncate text-sm font-medium text-gray-900">Lago di Braies, Dolomites</p>
+          <p class="truncate text-xs text-gray-500">6:12 am · 35 mm · f/8</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <label class="flex items-center gap-2 text-xs text-gray-500"
+            ><span class="sr-only sm:not-sr-only">Lens</span
+            ><input
+              data-lens-size="true"
+              type="range"
+              min="30"
+              max="70"
+              aria-label="Lens size"
+              class="h-1 w-16 cursor-pointer appearance-auto accent-sky-600"
+              value="52"
+          /></label>
+          <div
+            class="inline-flex items-center rounded-full p-0.5 bg-gray-100 ring-1 ring-gray-200 ring-inset"
+            role="group"
+            aria-label="Zoom"
+          >
+            <button
+              type="button"
+              data-zoom-out="true"
+              aria-label="Zoom out"
+              class="grid size-7 place-items-center rounded-full disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 text-gray-700 hover:bg-white hover:shadow-sm focus-visible:ring-sky-500"
+            >
+              <svg
+                viewBox="0 0 16 16"
+                class="size-3.5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              >
+                <path d="M3.5 8h9"></path>
+              </svg></button
+            ><output
+              data-zoom-display="true"
+              aria-live="polite"
+              class="w-10 text-center text-xs font-semibold tabular-nums text-gray-900"
+              >2.6×</output
+            ><button
+              type="button"
+              data-zoom-in="true"
+              aria-label="Zoom in"
+              class="grid size-7 place-items-center rounded-full disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 text-gray-700 hover:bg-white hover:shadow-sm focus-visible:ring-sky-500"
+            >
+              <svg
+                viewBox="0 0 16 16"
+                class="size-3.5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              >
+                <path d="M3.5 8h9M8 3.5v9"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </figcaption>
+    </figure>
+    <script>
+      ;(function () {
+        'use strict'
+        const MIN_ZOOM = 1.5
+        const MAX_ZOOM = 5
+        const ZOOM_STEP = 0.4
+        const SPRING_STIFFNESS = 0.14
+        const SPRING_DAMPING = 0.72
+        const IDLE_AFTER_MS = 2200
+        const KEYBOARD_STEP = 26
+        const RIM_TINT = [1.0, 1.0, 1.0]
+        const SHADOW_STRENGTH = 0.34
+        const VERTEX_SHADER = `
+attribute vec2 a_position;
+void main() { gl_Position = vec4(a_position, 0.0, 1.0); }
+`
+        // All lengths are device pixels with a top-left origin.
+        const FRAGMENT_SHADER = `
+precision highp float;
+uniform sampler2D u_image;
+uniform vec2 u_resolution;
+uniform vec2 u_imageSize;
+uniform vec2 u_center;
+uniform float u_radius;
+uniform float u_zoom;
+uniform float u_stretch;
+uniform vec2 u_stretchDirection;
+uniform vec3 u_rimTint;
+uniform float u_shadowStrength;
+uniform float u_pixelRatio;
+
+vec2 coverUv(vec2 point) {
+  float coverScale = max(u_resolution.x / u_imageSize.x, u_resolution.y / u_imageSize.y);
+  return (point - u_resolution * 0.5) / (u_imageSize * coverScale) + 0.5;
+}
+
+vec3 samplePhoto(vec2 point) {
+  return texture2D(u_image, clamp(coverUv(point), 0.001, 0.999)).rgb;
+}
+
+void main() {
+  vec2 point = vec2(gl_FragCoord.x, u_resolution.y - gl_FragCoord.y);
+  vec2 offset = point - u_center;
+  // Squash the lens along its travel so it reads as liquid glass when it moves fast.
+  float along = dot(offset, u_stretchDirection);
+  vec2 across = offset - along * u_stretchDirection;
+  vec2 shapedOffset = along / (1.0 + u_stretch) * u_stretchDirection + across * (1.0 + u_stretch * 0.45);
+  float distanceRatio = length(shapedOffset) / u_radius;
+
+  vec3 outside = samplePhoto(point);
+  float shadowDistance = length(point - u_center - vec2(0.0, 14.0 * u_pixelRatio)) / u_radius;
+  outside *= 1.0 - u_shadowStrength * smoothstep(1.32, 0.92, shadowDistance);
+
+  // Magnified in the middle, bending back to 1x at the rim like a thick glass ball.
+  float edge = pow(clamp(distanceRatio, 0.0, 1.0), 5.0);
+  float magnification = mix(1.0 / u_zoom, 1.06, edge * 0.92);
+  float aberration = 0.045 * pow(clamp(distanceRatio, 0.0, 1.0), 3.0);
+  vec3 inside;
+  inside.r = samplePhoto(u_center + offset * magnification * (1.0 + aberration)).r;
+  inside.g = samplePhoto(u_center + offset * magnification).g;
+  inside.b = samplePhoto(u_center + offset * magnification * (1.0 - aberration)).b;
+
+  vec2 unitOffset = shapedOffset / u_radius;
+  inside *= 1.0 - 0.38 * smoothstep(0.78, 1.0, distanceRatio) * (0.6 + 0.4 * clamp(unitOffset.y + 0.4, 0.0, 1.0));
+  inside += u_rimTint * 0.14 * pow(distanceRatio, 7.0);
+  float rimLine = smoothstep(0.935, 0.975, distanceRatio) * (1.0 - smoothstep(0.975, 1.0, distanceRatio));
+  inside += u_rimTint * rimLine * 0.55;
+  vec2 glintOffset = (unitOffset - vec2(-0.36, -0.44)) * vec2(1.0, 1.9);
+  inside += vec3(1.0) * 0.62 * exp(-dot(glintOffset, glintOffset) * 16.0);
+  vec2 lowGlintOffset = (unitOffset - vec2(0.42, 0.5)) * vec2(1.6, 3.2);
+  inside += u_rimTint * 0.22 * exp(-dot(lowGlintOffset, lowGlintOffset) * 10.0);
+
+  float edgeSoftness = 1.4 / u_radius;
+  float lensMask = 1.0 - smoothstep(1.0 - edgeSoftness, 1.0, distanceRatio);
+  gl_FragColor = vec4(mix(outside, inside, lensMask), 1.0);
+}
+`
+        function clampNumber(value, lowest, highest) {
+          return Math.min(highest, Math.max(lowest, value))
+        }
+        function compileShader(glContext, shaderType, shaderSource) {
+          const shader = glContext.createShader(shaderType)
+          glContext.shaderSource(shader, shaderSource)
+          glContext.compileShader(shader)
+          if (!glContext.getShaderParameter(shader, glContext.COMPILE_STATUS)) {
+            const shaderLog = glContext.getShaderInfoLog(shader)
+            glContext.deleteShader(shader)
+            throw new Error(`Loupe shader failed: ${shaderLog}`)
+          }
+          return shader
+        }
+        function createWebGlRenderer(canvasElement, photoElement) {
+          const glContext = canvasElement.getContext('webgl', { antialias: false, premultipliedAlpha: false })
+          if (!glContext) return null
+          let shaderProgram
+          try {
+            shaderProgram = glContext.createProgram()
+            glContext.attachShader(shaderProgram, compileShader(glContext, glContext.VERTEX_SHADER, VERTEX_SHADER))
+            glContext.attachShader(shaderProgram, compileShader(glContext, glContext.FRAGMENT_SHADER, FRAGMENT_SHADER))
+            glContext.linkProgram(shaderProgram)
+            if (!glContext.getProgramParameter(shaderProgram, glContext.LINK_STATUS)) return null
+          } catch {
+            return null
+          }
+          glContext.useProgram(shaderProgram)
+          const positionBuffer = glContext.createBuffer()
+          glContext.bindBuffer(glContext.ARRAY_BUFFER, positionBuffer)
+          glContext.bufferData(
+            glContext.ARRAY_BUFFER,
+            new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]),
+            glContext.STATIC_DRAW,
+          )
+          const positionLocation = glContext.getAttribLocation(shaderProgram, 'a_position')
+          glContext.enableVertexAttribArray(positionLocation)
+          glContext.vertexAttribPointer(positionLocation, 2, glContext.FLOAT, false, 0, 0)
+          const photoTexture = glContext.createTexture()
+          glContext.bindTexture(glContext.TEXTURE_2D, photoTexture)
+          glContext.texParameteri(glContext.TEXTURE_2D, glContext.TEXTURE_WRAP_S, glContext.CLAMP_TO_EDGE)
+          glContext.texParameteri(glContext.TEXTURE_2D, glContext.TEXTURE_WRAP_T, glContext.CLAMP_TO_EDGE)
+          glContext.texParameteri(glContext.TEXTURE_2D, glContext.TEXTURE_MIN_FILTER, glContext.LINEAR)
+          glContext.texParameteri(glContext.TEXTURE_2D, glContext.TEXTURE_MAG_FILTER, glContext.LINEAR)
+          try {
+            glContext.texImage2D(
+              glContext.TEXTURE_2D,
+              0,
+              glContext.RGB,
+              glContext.RGB,
+              glContext.UNSIGNED_BYTE,
+              photoElement,
+            )
+          } catch {
+            return null
+          }
+          const uniformLocation = (uniformName) => glContext.getUniformLocation(shaderProgram, uniformName)
+          const resolutionLocation = uniformLocation('u_resolution')
+          const centerLocation = uniformLocation('u_center')
+          const radiusLocation = uniformLocation('u_radius')
+          const zoomLocation = uniformLocation('u_zoom')
+          const stretchLocation = uniformLocation('u_stretch')
+          const stretchDirectionLocation = uniformLocation('u_stretchDirection')
+          const pixelRatioLocation = uniformLocation('u_pixelRatio')
+          glContext.uniform2f(uniformLocation('u_imageSize'), photoElement.naturalWidth, photoElement.naturalHeight)
+          glContext.uniform3f(uniformLocation('u_rimTint'), RIM_TINT[0], RIM_TINT[1], RIM_TINT[2])
+          glContext.uniform1f(uniformLocation('u_shadowStrength'), SHADOW_STRENGTH)
+          return {
+            resizeSurface(pixelWidth, pixelHeight) {
+              glContext.viewport(0, 0, pixelWidth, pixelHeight)
+              glContext.uniform2f(resolutionLocation, pixelWidth, pixelHeight)
+            },
+            drawFrame(frameState) {
+              const ratio = frameState.pixelRatio
+              glContext.uniform2f(centerLocation, frameState.centerX * ratio, frameState.centerY * ratio)
+              glContext.uniform1f(radiusLocation, frameState.radius * ratio)
+              glContext.uniform1f(zoomLocation, frameState.zoom)
+              glContext.uniform1f(stretchLocation, frameState.stretch)
+              glContext.uniform2f(
+                stretchDirectionLocation,
+                Math.cos(frameState.stretchAngle),
+                Math.sin(frameState.stretchAngle),
+              )
+              glContext.uniform1f(pixelRatioLocation, ratio)
+              glContext.drawArrays(glContext.TRIANGLES, 0, 6)
+            },
+            destroy() {
+              glContext.deleteTexture(photoTexture)
+              glContext.deleteBuffer(positionBuffer)
+              glContext.deleteProgram(shaderProgram)
+            },
+          }
+        }
+        // Same look without WebGL: a clipped, scaled copy of the photo with a drawn rim and glint.
+        function createCanvasRenderer(canvasElement, photoElement) {
+          const drawingContext = canvasElement.getContext('2d')
+          if (!drawingContext) return null
+          let surfaceWidth = 1
+          let surfaceHeight = 1
+          function drawCover(scale, focusX, focusY) {
+            const coverScale =
+              Math.max(surfaceWidth / photoElement.naturalWidth, surfaceHeight / photoElement.naturalHeight) * scale
+            const drawWidth = photoElement.naturalWidth * coverScale
+            const drawHeight = photoElement.naturalHeight * coverScale
+            const baseLeft = (surfaceWidth - drawWidth / scale) / 2
+            const baseTop = (surfaceHeight - drawHeight / scale) / 2
+            drawingContext.drawImage(
+              photoElement,
+              focusX - (focusX - baseLeft) * scale,
+              focusY - (focusY - baseTop) * scale,
+              drawWidth,
+              drawHeight,
+            )
+          }
+          return {
+            resizeSurface(pixelWidth, pixelHeight) {
+              surfaceWidth = pixelWidth
+              surfaceHeight = pixelHeight
+            },
+            drawFrame(frameState) {
+              const ratio = frameState.pixelRatio
+              const centerX = frameState.centerX * ratio
+              const centerY = frameState.centerY * ratio
+              const radius = frameState.radius * ratio
+              drawingContext.clearRect(0, 0, surfaceWidth, surfaceHeight)
+              drawCover(1, centerX, centerY)
+              drawingContext.save()
+              drawingContext.shadowColor = `rgba(0,0,0,${SHADOW_STRENGTH})`
+              drawingContext.shadowBlur = 28 * ratio
+              drawingContext.shadowOffsetY = 12 * ratio
+              drawingContext.beginPath()
+              drawingContext.arc(centerX, centerY, radius, 0, Math.PI * 2)
+              drawingContext.fillStyle = '#000'
+              drawingContext.fill()
+              drawingContext.restore()
+              drawingContext.save()
+              drawingContext.beginPath()
+              drawingContext.arc(centerX, centerY, radius, 0, Math.PI * 2)
+              drawingContext.clip()
+              drawCover(frameState.zoom, centerX, centerY)
+              const rimShade = drawingContext.createRadialGradient(
+                centerX,
+                centerY,
+                radius * 0.7,
+                centerX,
+                centerY,
+                radius,
+              )
+              rimShade.addColorStop(0, 'rgba(0,0,0,0)')
+              rimShade.addColorStop(1, 'rgba(0,0,0,0.35)')
+              drawingContext.fillStyle = rimShade
+              drawingContext.fillRect(centerX - radius, centerY - radius, radius * 2, radius * 2)
+              const glint = drawingContext.createRadialGradient(
+                centerX - radius * 0.36,
+                centerY - radius * 0.44,
+                0,
+                centerX - radius * 0.36,
+                centerY - radius * 0.44,
+                radius * 0.4,
+              )
+              glint.addColorStop(0, 'rgba(255,255,255,0.6)')
+              glint.addColorStop(1, 'rgba(255,255,255,0)')
+              drawingContext.fillStyle = glint
+              drawingContext.fillRect(centerX - radius, centerY - radius, radius * 2, radius * 2)
+              drawingContext.restore()
+              drawingContext.strokeStyle = 'rgba(255,255,255,0.55)'
+              drawingContext.lineWidth = 1.5 * ratio
+              drawingContext.beginPath()
+              drawingContext.arc(centerX, centerY, radius - ratio, 0, Math.PI * 2)
+              drawingContext.stroke()
+            },
+            destroy() {},
+          }
+        }
+        function mount(root, options) {
+          const stageElement = root.querySelector('[data-loupe-stage]')
+          const canvasElement = root.querySelector('[data-loupe-canvas]')
+          const photoElement = root.querySelector('[data-loupe-photo]')
+          const zoomDisplay = root.querySelector('[data-zoom-display]')
+          const zoomOutButton = root.querySelector('[data-zoom-out]')
+          const zoomInButton = root.querySelector('[data-zoom-in]')
+          const sizeInput = root.querySelector('[data-lens-size]')
+          const isReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          let renderer = null
+          let stageWidth = 1
+          let stageHeight = 1
+          let pixelRatio = 1
+          let zoom = clampNumber(options.initialZoom, MIN_ZOOM, MAX_ZOOM)
+          let lensWidthRatio = clampNumber(options.lensWidthRatio, 0.3, 0.7)
+          let positionX = 0
+          let positionY = 0
+          let velocityX = 0
+          let velocityY = 0
+          let targetX = 0
+          let targetY = 0
+          let hasPlacedLens = false
+          let lastInputTime = -Infinity
+          let idleStartTime = 0
+          let frameId = 0
+          let isVisible = true
+          let isDestroyed = false
+          const activePointers = new Map()
+          let pinchStartDistance = 0
+          let pinchStartZoom = zoom
+          function readLensRadius() {
+            return clampNumber(stageWidth * lensWidthRatio * 0.5, 56, Math.min(stageWidth, stageHeight) * 0.48)
+          }
+          function readRestingPoint() {
+            return { x: stageWidth * 0.43, y: stageHeight * 0.64 }
+          }
+          function updateZoomDisplay() {
+            zoomDisplay.textContent = `${zoom.toFixed(1)}×`
+            zoomOutButton.disabled = zoom <= MIN_ZOOM + 0.001
+            zoomInButton.disabled = zoom >= MAX_ZOOM - 0.001
+          }
+          function setZoom(nextZoom) {
+            zoom = clampNumber(nextZoom, MIN_ZOOM, MAX_ZOOM)
+            updateZoomDisplay()
+            requestFrame()
+          }
+          function resizeStage() {
+            pixelRatio = Math.min(window.devicePixelRatio || 1, 2)
+            stageWidth = Math.max(1, stageElement.clientWidth)
+            stageHeight = Math.max(1, stageElement.clientHeight)
+            canvasElement.width = Math.round(stageWidth * pixelRatio)
+            canvasElement.height = Math.round(stageHeight * pixelRatio)
+            renderer?.resizeSurface(canvasElement.width, canvasElement.height)
+            if (!hasPlacedLens) {
+              const restingPoint = readRestingPoint()
+              positionX = targetX = restingPoint.x
+              positionY = targetY = restingPoint.y
+              hasPlacedLens = true
+            }
+            requestFrame()
+          }
+          function clampTarget() {
+            targetX = clampNumber(targetX, 0, stageWidth)
+            targetY = clampNumber(targetY, 0, stageHeight)
+          }
+          function stepFrame(now) {
+            frameId = 0
+            if (!renderer || isDestroyed) return
+            const isIdle = now - lastInputTime > IDLE_AFTER_MS
+            const isStill = isReducedMotion()
+            if (isIdle && !isStill) {
+              if (!idleStartTime) idleStartTime = now
+              const idleSeconds = (now - idleStartTime) / 1000
+              const restingPoint = readRestingPoint()
+              // A slow Lissajous drift that starts from the resting point.
+              targetX = restingPoint.x + Math.sin(idleSeconds * 0.42) * stageWidth * 0.22
+              targetY =
+                restingPoint.y +
+                Math.sin(idleSeconds * 0.61 + 0.2) * stageHeight * 0.16 -
+                Math.sin(0.2) * stageHeight * 0.16
+            }
+            if (isStill) {
+              positionX = targetX
+              positionY = targetY
+              velocityX = 0
+              velocityY = 0
+            } else {
+              velocityX = (velocityX + (targetX - positionX) * SPRING_STIFFNESS) * SPRING_DAMPING
+              velocityY = (velocityY + (targetY - positionY) * SPRING_STIFFNESS) * SPRING_DAMPING
+              positionX += velocityX
+              positionY += velocityY
+            }
+            const speed = Math.hypot(velocityX, velocityY)
+            renderer.drawFrame({
+              centerX: positionX,
+              centerY: positionY,
+              radius: readLensRadius(),
+              zoom,
+              stretch: Math.min(speed / 60, 0.16),
+              stretchAngle: Math.atan2(velocityY, velocityX),
+              pixelRatio,
+            })
+            const isSettled = speed < 0.02 && Math.abs(targetX - positionX) < 0.1 && Math.abs(targetY - positionY) < 0.1
+            const isDrifting = isIdle && !isStill
+            if (isVisible && (!isSettled || isDrifting || now - lastInputTime <= IDLE_AFTER_MS)) requestFrame()
+          }
+          function requestFrame() {
+            if (!frameId && renderer && !isDestroyed) frameId = requestAnimationFrame(stepFrame)
+          }
+          function markInput() {
+            lastInputTime = performance.now()
+            idleStartTime = 0
+          }
+          function readStagePoint(pointerEvent) {
+            const stageBox = stageElement.getBoundingClientRect()
+            return { x: pointerEvent.clientX - stageBox.left, y: pointerEvent.clientY - stageBox.top }
+          }
+          function handlePointerMove(pointerEvent) {
+            const stagePoint = readStagePoint(pointerEvent)
+            if (activePointers.has(pointerEvent.pointerId)) activePointers.set(pointerEvent.pointerId, stagePoint)
+            if (activePointers.size === 2) {
+              const [firstPoint, secondPoint] = Array.from(activePointers.values())
+              const pinchDistance = Math.hypot(firstPoint.x - secondPoint.x, firstPoint.y - secondPoint.y)
+              if (pinchStartDistance > 0) setZoom(pinchStartZoom * (pinchDistance / pinchStartDistance))
+              targetX = (firstPoint.x + secondPoint.x) / 2
+              targetY = (firstPoint.y + secondPoint.y) / 2
+            } else {
+              targetX = stagePoint.x
+              targetY = stagePoint.y
+            }
+            clampTarget()
+            markInput()
+            requestFrame()
+          }
+          function handlePointerDown(pointerEvent) {
+            activePointers.set(pointerEvent.pointerId, readStagePoint(pointerEvent))
+            if (activePointers.size === 2) {
+              const [firstPoint, secondPoint] = Array.from(activePointers.values())
+              pinchStartDistance = Math.hypot(firstPoint.x - secondPoint.x, firstPoint.y - secondPoint.y)
+              pinchStartZoom = zoom
+            }
+            handlePointerMove(pointerEvent)
+          }
+          function handlePointerEnd(pointerEvent) {
+            activePointers.delete(pointerEvent.pointerId)
+            if (activePointers.size < 2) pinchStartDistance = 0
+          }
+          function handleWheel(wheelEvent) {
+            wheelEvent.preventDefault()
+            setZoom(zoom * Math.exp(-wheelEvent.deltaY * 0.0022))
+            markInput()
+          }
+          function handleKeyDown(keyEvent) {
+            const movementMap = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }
+            const movement = movementMap[keyEvent.key]
+            if (movement) {
+              keyEvent.preventDefault()
+              const stepSize = keyEvent.shiftKey ? KEYBOARD_STEP * 3 : KEYBOARD_STEP
+              targetX += movement[0] * stepSize
+              targetY += movement[1] * stepSize
+              clampTarget()
+            } else if (keyEvent.key === '+' || keyEvent.key === '=') setZoom(zoom + ZOOM_STEP)
+            else if (keyEvent.key === '-' || keyEvent.key === '_') setZoom(zoom - ZOOM_STEP)
+            else return
+            markInput()
+            requestFrame()
+          }
+          function handleSizeInput() {
+            lensWidthRatio = clampNumber(Number(sizeInput.value) / 100, 0.3, 0.7)
+            markInput()
+            requestFrame()
+          }
+          const handleZoomOut = () => {
+            setZoom(zoom - ZOOM_STEP)
+            markInput()
+          }
+          const handleZoomIn = () => {
+            setZoom(zoom + ZOOM_STEP)
+            markInput()
+          }
+          function startRenderer() {
+            if (renderer || isDestroyed || !photoElement.naturalWidth) return
+            renderer =
+              createWebGlRenderer(canvasElement, photoElement) ?? createCanvasRenderer(canvasElement, photoElement)
+            if (!renderer) return
+            root.dataset.loupeReady = 'true'
+            resizeStage()
+          }
+          const resizeObserver = 'ResizeObserver' in window ? new ResizeObserver(resizeStage) : null
+          resizeObserver?.observe(stageElement)
+          const visibilityObserver =
+            'IntersectionObserver' in window
+              ? new IntersectionObserver(([visibilityEntry]) => {
+                  isVisible = visibilityEntry.isIntersecting
+                  if (isVisible) requestFrame()
+                })
+              : null
+          visibilityObserver?.observe(root)
+          stageElement.addEventListener('pointermove', handlePointerMove)
+          stageElement.addEventListener('pointerdown', handlePointerDown)
+          stageElement.addEventListener('pointerup', handlePointerEnd)
+          stageElement.addEventListener('pointercancel', handlePointerEnd)
+          stageElement.addEventListener('pointerleave', handlePointerEnd)
+          stageElement.addEventListener('wheel', handleWheel, { passive: false })
+          stageElement.addEventListener('keydown', handleKeyDown)
+          zoomOutButton.addEventListener('click', handleZoomOut)
+          zoomInButton.addEventListener('click', handleZoomIn)
+          sizeInput.addEventListener('input', handleSizeInput)
+          sizeInput.value = String(Math.round(lensWidthRatio * 100))
+          updateZoomDisplay()
+          if (photoElement.complete && photoElement.naturalWidth) startRenderer()
+          else photoElement.addEventListener('load', startRenderer)
+          return () => {
+            isDestroyed = true
+            if (frameId) cancelAnimationFrame(frameId)
+            resizeObserver?.disconnect()
+            visibilityObserver?.disconnect()
+            stageElement.removeEventListener('pointermove', handlePointerMove)
+            stageElement.removeEventListener('pointerdown', handlePointerDown)
+            stageElement.removeEventListener('pointerup', handlePointerEnd)
+            stageElement.removeEventListener('pointercancel', handlePointerEnd)
+            stageElement.removeEventListener('pointerleave', handlePointerEnd)
+            stageElement.removeEventListener('wheel', handleWheel)
+            stageElement.removeEventListener('keydown', handleKeyDown)
+            zoomOutButton.removeEventListener('click', handleZoomOut)
+            zoomInButton.removeEventListener('click', handleZoomIn)
+            sizeInput.removeEventListener('input', handleSizeInput)
+            photoElement.removeEventListener('load', startRenderer)
+            renderer?.destroy()
+          }
+        }
+        const DEFAULT_OPTIONS = { initialZoom: 2.6, lensWidthRatio: 0.52 }
+
+        mount(document.querySelector('[data-tessera-root]'), DEFAULT_OPTIONS)
+      })()
+    </script>
+  </body>
+</html>
