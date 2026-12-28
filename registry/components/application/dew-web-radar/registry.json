@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "name": "application-dew-web-radar",
+  "title": "Dew Web Radar",
+  "description": "A radar chart drawn as a physical orb web: spokes are the axes, grid rings are silk threads on a spring simulation, each data polygon is a brighter beaded thread, and brushing the pointer across the web plucks it so the dew glints.",
+  "category": "application/charts",
+  "section": "charts",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "radar",
+    "spider",
+    "web",
+    "physics",
+    "canvas",
+    "dew",
+    "comparison",
+    "chart",
+    "interactive"
+  ],
+  "useWhen": [
+    "A product page or report compares two options across five to eight criteria and you want the chart itself to be a memorable, touchable hero.",
+    "A landing page needs a data visual that shows polish (physics, light) while still carrying real numbers a reader can compare.",
+    "You want a legend that doubles as series toggles and a screen-reader table beside a decorative canvas."
+  ],
+  "avoidWhen": [
+    "You need exact value reading, many series or many axes; use the plain `application-radar-chart`, which is static and easier to scan.",
+    "The chart sits in a dense dashboard grid with many other canvases; the constant gentle motion and glints compete with neighbours.",
+    "The data changes every second (live metrics); the web re-weaves on toggle, not on a data stream."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The canvas keeps a 33 to 29 aspect and caps at 26 rem, centered; labels and web radius scale from the card width, so at 340 px nothing overflows and the legend buttons wrap under the chart.",
+  "accessibility": [
+    "Each plan is a native toggle button with aria-pressed that also acts as the legend, and its average score is read out in an aria-live line.",
+    "Every value is in a visually hidden table (axis by plan, scores out of 100) so the canvas can stay aria-hidden.",
+    "Under prefers-reduced-motion the web is drawn still: no breeze, no plucking, no spring weave, and the polygons appear fully woven."
+  ],
+  "compatibleWith": [
+    "application-radar-chart",
+    "application-gauge-chart",
+    "application-donut-chart"
+  ],
+  "variants": [
+    {
+      "id": "dew-web-radar-1",
+      "title": "Plan fit web",
+      "description": "A white card with a pale dawn wash: a six-axis orb web with two beaded data threads (Meadow and Orchard), series toggle buttons as legend, and an average-score line.",
+      "source": {
+        "html": "../../../../public/examples/application/dew-web-radar/1.html",
+        "tsx": "tsx/DewWebRadarVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "default",
+        "hover",
+        "pluck",
+        "series-on",
+        "series-off",
+        "focus-visible"
+      ],
+      "accessibility": [
+        "Series are named in the buttons and table, never by color alone."
+      ]
+    },
+    {
+      "id": "dew-web-radar-1-dark",
+      "title": "Plan fit web (Dark)",
+      "description": "The same web on a near-black forest card; dew glows additively, threads are silver and the two data threads (emerald and amber) carry a neon glow.",
+      "source": {
+        "html": "../../../../public/examples/application/dew-web-radar/1-dark.html",
+        "tsx": "tsx/DewWebRadarVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "default",
+        "hover",
+        "pluck",
+        "series-on",
+        "series-off",
+        "focus-visible"
+      ],
+      "accessibility": [
+        "Toggle buttons keep AA contrast on gray-900; selected state is shown with a brighter border, not color only."
+      ]
+    }
+  ]
+}

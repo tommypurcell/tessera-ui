@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "name": "application-droplet-glass-card",
+  "title": "Droplet Glass Card",
+  "description": "A promo card behind a pane of condensation: WebGL fog, tiny beads and metaball droplets that grow, merge and slide. The headline, copy and button sit crisp above the glass while the pointer wipes clear streaks (droplets pile up and merge at their edges); a Wipe the glass button does the same for keyboard users, and the fog slowly returns.",
+  "category": "application/motion",
+  "section": "motion-and-effects",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "glass",
+    "condensation",
+    "droplets",
+    "metaballs",
+    "webgl",
+    "fog",
+    "promo",
+    "card",
+    "wipe"
+  ],
+  "useWhen": [
+    "A promo, drink, skincare or travel card should feel tactile and invite the visitor to uncover the offer with the pointer.",
+    "A hero or feature tile needs a memorable hover interaction with the copy always readable and a wipeable pane of condensation around it.",
+    "You want a reusable reveal effect with a real call-to-action button and a keyboard alternative."
+  ],
+  "avoidWhen": [
+    "The message must be fully legible at once for every visitor (legal text, pricing tables, forms); the glass and drops add visual noise behind the copy.",
+    "The card is one of many in a long grid; every instance runs its own shader, so use `application-glitter-foil-sticker` or a static card for repeated tiles.",
+    "You need a reveal on scroll rather than pointer; `application-fluted-glass-reveal` is the scroll-driven neighbour."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The glass is a fixed 18 rem tall stage at the card width and renders at device pixel ratio up to 2; the wipe brush and droplet sizes scale from a 330 px reference. The footer row wraps so the Wipe the glass button never causes sideways scrolling at 340 px.",
+  "accessibility": [
+    "The headline, copy and call-to-action are real DOM text, painted by the shader but always present for screen readers; the call-to-action is a native button that stays focusable with a visible focus ring.",
+    "A native Wipe the glass button runs the full sweep for keyboard and touch users and announces the result in an aria-live polite region; the canvas is aria-hidden.",
+    "Under prefers-reduced-motion nothing animates: droplets stay still, a wipe clears the glass at once and it re-fogs after five seconds. Without WebGL the plain content shows on a gradient."
+  ],
+  "compatibleWith": [
+    "application-fluted-glass-reveal",
+    "application-liquid-glass-nav",
+    "application-kinetic-type-hero"
+  ],
+  "variants": [
+    {
+      "id": "droplet-glass-card-1",
+      "title": "Droplet glass promo",
+      "description": "A white card whose top is a green promo behind fogged glass with beads and droplets; the headline, copy and button stay crisp on top of the glass, with a hint line and a Wipe the glass button below.",
+      "source": {
+        "html": "../../../../public/examples/application/droplet-glass-card/1.html",
+        "tsx": "tsx/DropletGlassCardVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "fogged",
+        "wiped",
+        "sweeping",
+        "hover",
+        "focus-visible"
+      ],
+      "accessibility": [
+        "The offer is stated in real text and a real button; the glass is decoration behind them."
+      ]
+    },
+    {
+      "id": "droplet-glass-card-1-dark",
+      "title": "Droplet glass promo (Dark)",
+      "description": "The same card in deep teal and slate with a lime call-to-action; droplets catch cool highlights on a near-black card.",
+      "source": {
+        "html": "../../../../public/examples/application/droplet-glass-card/1-dark.html",
+        "tsx": "tsx/DropletGlassCardVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "fogged",
+        "wiped",
+        "sweeping",
+        "hover",
+        "focus-visible"
+      ],
+      "accessibility": [
+        "Text and button colours are tuned for AA contrast against the unwiped backdrop in both themes."
+      ]
+    }
+  ]
+}

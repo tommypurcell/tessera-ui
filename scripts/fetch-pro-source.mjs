@@ -23,8 +23,20 @@ const proRepository = process.env.NEXT_PUBLIC_PRO_REPO || 'tommypurcell-mobile-a
 const accessToken = process.env.PRO_REPO_TOKEN
 const deployKeyBase64 = process.env.PRO_REPO_DEPLOY_KEY
 
+// A piece folder (registry/<kind>/<slug>) whose registry.json is not in this checkout belongs to
+// another branch (for example a SwiftUI piece from an unmerged PR). Copying only its source would
+// leave a folder the registry builders cannot read, so skip it.
+function isOrphanPieceFolder(sourceDirectory, targetDirectory) {
+  const relativeParts = path.relative(path.join(projectRoot, 'registry'), targetDirectory).split(path.sep)
+  const isPieceFolder = relativeParts.length === 2 && relativeParts[0] === 'ios'
+  return isPieceFolder && !fs.existsSync(path.join(targetDirectory, 'registry.json'))
+}
+
 function copyMissingFiles(sourceDirectory, targetDirectory) {
   let copiedCount = 0
+  if (isOrphanPieceFolder(sourceDirectory, targetDirectory)) {
+    return copiedCount
+  }
   for (const directoryEntry of fs.readdirSync(sourceDirectory, { withFileTypes: true })) {
     const sourcePath = path.join(sourceDirectory, directoryEntry.name)
     const targetPath = path.join(targetDirectory, directoryEntry.name)

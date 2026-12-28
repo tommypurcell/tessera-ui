@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "name": "application-fluted-glass-reveal",
+  "title": "Fluted Glass Reveal",
+  "description": "A scene seen through reeded glass: a WebGL shader bends the picture into vertical ribs with chromatic edges and rib highlights, and a soft round window clears the glass wherever the pointer or arrow keys move it. Rib count, bend and frost are live controls.",
+  "category": "application/motion",
+  "section": "motion-and-effects",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "glass",
+    "fluted",
+    "reeded",
+    "refraction",
+    "shader",
+    "webgl",
+    "hover",
+    "reveal",
+    "texture"
+  ],
+  "useWhen": [
+    "A hero, cover or promo card should feel like it sits behind architectural ribbed glass, with the message coming into focus only where the visitor looks.",
+    "You want a showcase for a texture or material effect where people can tune ribs, bend and frost live, for example a design tool or theme picker.",
+    "A teaser should hide part of an image until the pointer clears it, without any image assets: the scene is drawn in code and recolored by theme."
+  ],
+  "avoidWhen": [
+    "The image must be readable at a glance, such as a product photo or chart; the ribs deliberately scramble it.",
+    "You only need a frosted panel over content; `application-frosted-scroll-shelf` or a plain backdrop blur is lighter.",
+    "The page must work on devices without WebGL at full quality; the 2D fallback keeps the ribs but loses the chromatic bend and clear window."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The glass stage keeps a 4:3 aspect at any width and redraws its scene and texture at device pixel ratio up to 2 through a ResizeObserver. The two sliders shrink with min-w-0 next to a fixed Frost button, so the controls fit at 340 px without scrolling sideways.",
+  "accessibility": [
+    "The stage is a focusable role=img with a text description; arrow keys move the clear window, so the effect is not pointer-only.",
+    "Ribs and Bend are native range inputs with visible labels, and Frost is a toggle button with aria-pressed.",
+    "Under prefers-reduced-motion the window stops drifting and the ribs stop shimmering; changes apply instantly."
+  ],
+  "compatibleWith": [
+    "application-caustic-light-field",
+    "application-glitter-foil-sticker",
+    "application-frosted-scroll-shelf"
+  ],
+  "variants": [
+    {
+      "id": "fluted-glass-reveal-1",
+      "title": "Reeded glass card",
+      "description": "A sunset scene with a cream sun and violet hills behind the ribs on a white card, with sliders for ribs and bend and a Frost toggle.",
+      "source": {
+        "html": "../../../../public/examples/application/fluted-glass-reveal/1.html",
+        "tsx": "tsx/FlutedGlassRevealVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "idle drift",
+        "hover",
+        "focus-visible",
+        "frosted"
+      ],
+      "accessibility": [
+        "The headline in the scene is decorative; the stage label carries the same words."
+      ]
+    },
+    {
+      "id": "fluted-glass-reveal-1-dark",
+      "title": "Reeded glass card (Dark)",
+      "description": "A night scene in plum and magenta behind the ribs on a gray-900 card, with a pale pink moon and violet-400 controls.",
+      "source": {
+        "html": "../../../../public/examples/application/fluted-glass-reveal/1-dark.html",
+        "tsx": "tsx/FlutedGlassRevealVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "idle drift",
+        "hover",
+        "focus-visible",
+        "frosted"
+      ],
+      "accessibility": [
+        "Slider labels and values keep AA contrast on gray-900."
+      ]
+    }
+  ]
+}

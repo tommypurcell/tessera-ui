@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="en" class="dark bg-gray-950 font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flip Book Reader (dark)</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-xl bg-gray-950 p-6">
+    <section data-tessera-root class="w-full overflow-hidden rounded-2xl border border-stone-800 bg-[radial-gradient(100%_80%_at_50%_40%,#2a2150_0%,#0e0d14_75%)] text-left " aria-label="Flip book reader">
+      <header class="flex items-center justify-between gap-3 px-4 pt-3.5">
+        <p class="truncate text-sm font-semibold text-stone-100">Resource shelf</p>
+        <p data-indicator class="font-mono text-xs tabular-nums text-stone-400">Cover</p>
+      </header>
+      <div data-stage tabindex="0" role="group" aria-roledescription="book" aria-label="Resource book. Press the right or left arrow key to turn pages." class="relative mt-1 cursor-pointer touch-pan-y select-none overflow-hidden outline-none [perspective:1900px] focus-visible:ring-2 focus-visible:ring-inset ring-violet-300">
+        <div data-book class="absolute left-1/2 top-1/2 -ml-[262px] -mt-[166px] h-[332px] w-[524px] [transform-style:preserve-3d]" style="--hue:210;--ticker:8640;--score:82;--bar-1:55;--bar-2:80;--bar-3:40;--bar-4:92;--bar-5:63;--bar-6:48;--bar-7:75">
+          <div class="absolute inset-x-6 -bottom-3 h-8 rounded-[50%] bg-violet-500/30 blur-xl [transform:translateZ(-14px)]" aria-hidden="true"></div>
+          <div class="absolute left-[262px] top-0 h-[332px] w-[262px] rounded-r-lg bg-[#150f33] shadow-[1px_0_0_#3b3748,2px_0_0_#26232f,3px_0_0_#3b3748] [transform:translateZ(-1px)]" aria-hidden="true"></div>
+          <div data-leaves class="absolute inset-0 [transform-style:preserve-3d]"></div>
+        </div>
+      </div>
+      <div class="flex items-center justify-between gap-2 px-3 pb-3.5 pt-1">
+        <button type="button" data-previous aria-label="Previous page" class="flex size-9 items-center justify-center rounded-full border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-35 border-stone-700 bg-stone-900/70 text-stone-300 hover:border-stone-500 hover:text-white focus-visible:outline-violet-300"><svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+        <div class="flex items-center gap-0.5" role="group" aria-label="Choose a spread"><button type="button" data-dot aria-label="Go to the cover" aria-current="false" class="group flex size-6 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-violet-300"><span class="block h-1.5 w-1.5 rounded-full transition-all bg-stone-600 group-data-[is-current=true]:w-5 group-data-[is-current=true]:bg-violet-300"></span></button><button type="button" data-dot aria-label="Go to spread 1" aria-current="false" class="group flex size-6 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-violet-300"><span class="block h-1.5 w-1.5 rounded-full transition-all bg-stone-600 group-data-[is-current=true]:w-5 group-data-[is-current=true]:bg-violet-300"></span></button><button type="button" data-dot aria-label="Go to spread 2" aria-current="false" class="group flex size-6 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-violet-300"><span class="block h-1.5 w-1.5 rounded-full transition-all bg-stone-600 group-data-[is-current=true]:w-5 group-data-[is-current=true]:bg-violet-300"></span></button><button type="button" data-dot aria-label="Go to spread 3" aria-current="false" class="group flex size-6 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-violet-300"><span class="block h-1.5 w-1.5 rounded-full transition-all bg-stone-600 group-data-[is-current=true]:w-5 group-data-[is-current=true]:bg-violet-300"></span></button><button type="button" data-dot aria-label="Go to spread 4" aria-current="false" class="group flex size-6 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-violet-300"><span class="block h-1.5 w-1.5 rounded-full transition-all bg-stone-600 group-data-[is-current=true]:w-5 group-data-[is-current=true]:bg-violet-300"></span></button></div>
+        <button type="button" data-next aria-label="Next page" class="flex size-9 items-center justify-center rounded-full border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-35 border-stone-700 bg-stone-900/70 text-stone-300 hover:border-stone-500 hover:text-white focus-visible:outline-violet-300"><svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+      </div>
+      <div data-sources hidden>
+            <div data-page data-leaf="0" data-side="front" class="relative size-full overflow-hidden rounded-r-lg bg-[linear-gradient(135deg,#3a2a78,#150f33)]">
+          <div class="absolute inset-0 bg-[repeating-linear-gradient(45deg,rgba(255,255,255,0.035)_0_2px,transparent_2px_5px)]"></div>
+          <div class="absolute inset-y-0 left-3 w-px bg-black/35"></div><div class="absolute inset-y-0 left-[15px] w-px bg-white/10"></div>
+          <div class="absolute inset-x-6 inset-y-5 left-8 rounded border border-violet-200/40"></div>
+          <div class="absolute inset-0 left-8 flex flex-col items-center justify-center px-6 text-center">
+            <div class="grid size-16 place-items-center rounded-full bg-gradient-to-br from-violet-100 to-violet-400 shadow-lg"><svg class="size-8 text-violet-950" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8v17M16 8C13 6 9 6 5 7v17c4-1 8-1 11 1 3-2 7-2 11-1V7c-4-1-8-1-11 1Z"/></svg></div>
+            <p class="mt-6 font-serif text-[27px] font-semibold leading-tight text-violet-100">The Resource Shelf</p>
+            <p class="mt-2 font-mono text-[9px] uppercase tracking-[0.25em] text-violet-200/70">Four tools worth keeping</p>
+          </div>
+          <div class="absolute bottom-0 right-9 h-12 w-4 bg-rose-600 [clip-path:polygon(0_0,100%_0,100%_100%,50%_78%,0_100%)]"></div>
+        </div>
+        <div data-page data-leaf="0" data-side="back" class="relative size-full overflow-hidden rounded-l-lg bg-[#2a1f5e]">
+          <div class="absolute bottom-2 left-[10px] right-0 top-2"><div class="relative flex size-full flex-col overflow-hidden px-6 pb-4 pt-6 bg-[#1d1b25]">
+            <div class="absolute inset-y-0 right-0 w-9 bg-gradient-to-l from-black/20 to-transparent"></div>
+            <p class="font-mono text-[10px] uppercase tracking-widest text-stone-500">No. 01 · Color</p>
+            <h3 class="mt-3 font-serif text-[36px] font-semibold leading-none tracking-tight text-stone-100">Paletta</h3>
+            <p class="mt-3 flex items-center gap-1.5 text-sm font-semibold text-amber-300"><svg class="size-3" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 .8l1.5 3.3 3.6.4-2.7 2.4.8 3.5L6 8.6 2.8 10.4l.8-3.5L.9 4.5l3.6-.4z"/></svg>18.4k<span class="text-[10px] font-normal text-stone-500">stars on GitHub</span></p>
+            <p class="mt-5 text-[13px] leading-relaxed text-stone-300">Builds a whole palette from one color and keeps every pair above AA contrast while you drag.</p>
+            <div class="mt-auto flex items-end justify-between border-t pt-2 font-mono text-[9px] border-stone-700 text-stone-500"><span>github.com/example/paletta</span><span>2</span></div>
+          </div></div>
+        </div>
+        <div data-page data-leaf="1" data-side="front" class="relative size-full overflow-hidden px-6 pb-4 pt-6 bg-[#1d1b25]">
+          <div class="absolute inset-y-0 left-0 w-9 bg-gradient-to-r from-black/20 to-transparent"></div>
+          <p class="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-stone-500"><span class="size-1.5 animate-pulse rounded-full bg-emerald-500"></span>Live preview</p>
+          <p class="mt-1 text-sm font-semibold text-stone-100">Palette from one color</p>
+          <div class="mt-3 rounded-xl border p-4 shadow-sm border-stone-700 bg-[#292633]"><div class="grid grid-cols-4 gap-2"><span class="h-11 rounded-md bg-[hsl(calc(var(--hue)_+_0)_72%_66%)]"></span><span class="h-11 rounded-md bg-[hsl(calc(var(--hue)_+_26)_72%_66%)]"></span><span class="h-11 rounded-md bg-[hsl(calc(var(--hue)_+_52)_72%_66%)]"></span><span class="h-11 rounded-md bg-[hsl(calc(var(--hue)_+_78)_72%_66%)]"></span><span class="h-11 rounded-md bg-[hsl(calc(var(--hue)_+_104)_72%_54%)]"></span><span class="h-11 rounded-md bg-[hsl(calc(var(--hue)_+_130)_72%_54%)]"></span><span class="h-11 rounded-md bg-[hsl(calc(var(--hue)_+_156)_72%_54%)]"></span><span class="h-11 rounded-md bg-[hsl(calc(var(--hue)_+_182)_72%_54%)]"></span><span class="h-11 rounded-md bg-[hsl(calc(var(--hue)_+_208)_72%_40%)]"></span><span class="h-11 rounded-md bg-[hsl(calc(var(--hue)_+_234)_72%_40%)]"></span><span class="h-11 rounded-md bg-[hsl(calc(var(--hue)_+_260)_72%_40%)]"></span><span class="h-11 rounded-md bg-[hsl(calc(var(--hue)_+_286)_72%_40%)]"></span></div><div class="mt-3 flex items-center justify-between font-mono text-[10px] text-stone-500"><span>12 tones</span><span class="rounded bg-emerald-500/15 px-1.5 py-0.5 font-semibold text-emerald-600">AA 4.8 : 1</span></div></div>
+          <p class="absolute bottom-4 right-6 font-mono text-[9px] text-stone-500">3</p>
+        </div>
+        <div data-page data-leaf="1" data-side="back" class="relative size-full">
+          <div class="relative flex size-full flex-col overflow-hidden px-6 pb-4 pt-6 bg-[#1d1b25]">
+            <div class="absolute inset-y-0 right-0 w-9 bg-gradient-to-l from-black/20 to-transparent"></div>
+            <p class="font-mono text-[10px] uppercase tracking-widest text-stone-500">No. 02 · Charts</p>
+            <h3 class="mt-3 font-serif text-[36px] font-semibold leading-none tracking-tight text-stone-100">Barrel</h3>
+            <p class="mt-3 flex items-center gap-1.5 text-sm font-semibold text-amber-300"><svg class="size-3" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 .8l1.5 3.3 3.6.4-2.7 2.4.8 3.5L6 8.6 2.8 10.4l.8-3.5L.9 4.5l3.6-.4z"/></svg>9.7k<span class="text-[10px] font-normal text-stone-500">stars on GitHub</span></p>
+            <p class="mt-5 text-[13px] leading-relaxed text-stone-300">Bars, lines and a legend in about 3 kB. Paste the markup, feed it numbers.</p>
+            <div class="mt-auto flex items-end justify-between border-t pt-2 font-mono text-[9px] border-stone-700 text-stone-500"><span>github.com/example/barrel</span><span>4</span></div>
+          </div>
+        </div>
+        <div data-page data-leaf="2" data-side="front" class="relative size-full overflow-hidden px-6 pb-4 pt-6 bg-[#1d1b25]">
+          <div class="absolute inset-y-0 left-0 w-9 bg-gradient-to-r from-black/20 to-transparent"></div>
+          <p class="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-stone-500"><span class="size-1.5 animate-pulse rounded-full bg-emerald-500"></span>Live preview</p>
+          <p class="mt-1 text-sm font-semibold text-stone-100">Installs, live</p>
+          <div class="mt-3 rounded-xl border p-4 shadow-sm border-stone-700 bg-[#292633]"><div class="flex h-32 items-end gap-2 border-b pb-px border-stone-700"><span class="w-full rounded-t bg-gradient-to-t from-indigo-500 to-sky-400 h-[calc(var(--bar-1)*1%)]"></span><span class="w-full rounded-t bg-gradient-to-t from-indigo-500 to-sky-400 h-[calc(var(--bar-2)*1%)]"></span><span class="w-full rounded-t bg-gradient-to-t from-indigo-500 to-sky-400 h-[calc(var(--bar-3)*1%)]"></span><span class="w-full rounded-t bg-gradient-to-t from-indigo-500 to-sky-400 h-[calc(var(--bar-4)*1%)]"></span><span class="w-full rounded-t bg-gradient-to-t from-indigo-500 to-sky-400 h-[calc(var(--bar-5)*1%)]"></span><span class="w-full rounded-t bg-gradient-to-t from-indigo-500 to-sky-400 h-[calc(var(--bar-6)*1%)]"></span><span class="w-full rounded-t bg-gradient-to-t from-indigo-500 to-sky-400 h-[calc(var(--bar-7)*1%)]"></span></div><div class="mt-2 flex justify-between font-mono text-[10px] text-stone-500"><span>Mon</span><span>weekly installs</span><span>Sun</span></div></div>
+          <p class="absolute bottom-4 right-6 font-mono text-[9px] text-stone-500">5</p>
+        </div>
+        <div data-page data-leaf="2" data-side="back" class="relative size-full">
+          <div class="relative flex size-full flex-col overflow-hidden px-6 pb-4 pt-6 bg-[#1d1b25]">
+            <div class="absolute inset-y-0 right-0 w-9 bg-gradient-to-l from-black/20 to-transparent"></div>
+            <p class="font-mono text-[10px] uppercase tracking-widest text-stone-500">No. 03 · Numbers</p>
+            <h3 class="mt-3 font-serif text-[36px] font-semibold leading-none tracking-tight text-stone-100">Tickr</h3>
+            <p class="mt-3 flex items-center gap-1.5 text-sm font-semibold text-amber-300"><svg class="size-3" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 .8l1.5 3.3 3.6.4-2.7 2.4.8 3.5L6 8.6 2.8 10.4l.8-3.5L.9 4.5l3.6-.4z"/></svg>31.2k<span class="text-[10px] font-normal text-stone-500">stars on GitHub</span></p>
+            <p class="mt-5 text-[13px] leading-relaxed text-stone-300">A counter that rolls its digits like an odometer, with no layout shift.</p>
+            <div class="mt-auto flex items-end justify-between border-t pt-2 font-mono text-[9px] border-stone-700 text-stone-500"><span>github.com/example/tickr</span><span>6</span></div>
+          </div>
+        </div>
+        <div data-page data-leaf="3" data-side="front" class="relative size-full overflow-hidden px-6 pb-4 pt-6 bg-[#1d1b25]">
+          <div class="absolute inset-y-0 left-0 w-9 bg-gradient-to-r from-black/20 to-transparent"></div>
+          <p class="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-stone-500"><span class="size-1.5 animate-pulse rounded-full bg-emerald-500"></span>Live preview</p>
+          <p class="mt-1 text-sm font-semibold text-stone-100">Odometer counter</p>
+          <div class="mt-3 rounded-xl border p-4 shadow-sm border-stone-700 bg-[#292633]"><p class="font-mono text-[11px] uppercase tracking-widest text-stone-500">renders this week</p><p aria-hidden="true" class="mt-1 font-mono text-[52px] font-semibold leading-none tabular-nums text-stone-100 [counter-reset:ticker_var(--ticker)] after:content-[counter(ticker)]"></p><div class="mt-3 flex h-10 items-end gap-1"><span class="w-full rounded-sm bg-indigo-400/70 h-[calc(var(--bar-3)*0.3%)]"></span><span class="w-full rounded-sm bg-indigo-400/70 h-[calc(var(--bar-5)*0.3%)]"></span><span class="w-full rounded-sm bg-indigo-400/70 h-[calc(var(--bar-2)*0.3%)]"></span><span class="w-full rounded-sm bg-indigo-400/70 h-[calc(var(--bar-6)*0.3%)]"></span><span class="w-full rounded-sm bg-indigo-400/70 h-[calc(var(--bar-4)*0.3%)]"></span><span class="w-full rounded-sm bg-indigo-400/70 h-[calc(var(--bar-1)*0.3%)]"></span><span class="w-full rounded-sm bg-indigo-400/70 h-[calc(var(--bar-7)*0.3%)]"></span></div><p class="mt-2 inline-block rounded bg-emerald-500/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-600">+12% vs last week</p></div>
+          <p class="absolute bottom-4 right-6 font-mono text-[9px] text-stone-500">7</p>
+        </div>
+        <div data-page data-leaf="3" data-side="back" class="relative size-full">
+          <div class="relative flex size-full flex-col overflow-hidden px-6 pb-4 pt-6 bg-[#1d1b25]">
+            <div class="absolute inset-y-0 right-0 w-9 bg-gradient-to-l from-black/20 to-transparent"></div>
+            <p class="font-mono text-[10px] uppercase tracking-widest text-stone-500">No. 04 · Health</p>
+            <h3 class="mt-3 font-serif text-[36px] font-semibold leading-none tracking-tight text-stone-100">Gauge</h3>
+            <p class="mt-3 flex items-center gap-1.5 text-sm font-semibold text-amber-300"><svg class="size-3" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 .8l1.5 3.3 3.6.4-2.7 2.4.8 3.5L6 8.6 2.8 10.4l.8-3.5L.9 4.5l3.6-.4z"/></svg>6.3k<span class="text-[10px] font-normal text-stone-500">stars on GitHub</span></p>
+            <p class="mt-5 text-[13px] leading-relaxed text-stone-300">Score rings and meters for audits, uptime and quotas, with a plain text fallback.</p>
+            <div class="mt-auto flex items-end justify-between border-t pt-2 font-mono text-[9px] border-stone-700 text-stone-500"><span>github.com/example/gauge</span><span>8</span></div>
+          </div>
+        </div>
+        <div data-page data-leaf="4" data-side="front" class="relative size-full overflow-hidden px-6 pb-4 pt-6 bg-[#1d1b25]">
+          <div class="absolute inset-y-0 left-0 w-9 bg-gradient-to-r from-black/20 to-transparent"></div>
+          <p class="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-stone-500"><span class="size-1.5 animate-pulse rounded-full bg-emerald-500"></span>Live preview</p>
+          <p class="mt-1 text-sm font-semibold text-stone-100">Audit score ring</p>
+          <div class="mt-3 rounded-xl border p-4 shadow-sm border-stone-700 bg-[#292633]"><div class="flex justify-center"><div class="grid size-28 place-items-center rounded-full bg-[conic-gradient(#10b981_calc(var(--score)*1%),#3b3748_0)]"><div class="grid size-[88px] place-items-center rounded-full border-stone-700"><p aria-hidden="true" class="font-mono text-3xl font-semibold tabular-nums text-stone-100 [counter-reset:score_var(--score)] after:content-[counter(score)]"></p></div></div></div><div class="mt-3 space-y-1.5"><div class="flex items-center gap-2 font-mono text-[10px] text-stone-500"><span class="w-12">speed</span><span class="h-1.5 flex-1 overflow-hidden rounded-full bg-stone-700"><span class="block h-full rounded-full bg-emerald-500 w-[calc(var(--bar-2)*1%)]"></span></span></div><div class="flex items-center gap-2 font-mono text-[10px] text-stone-500"><span class="w-12">a11y</span><span class="h-1.5 flex-1 overflow-hidden rounded-full bg-stone-700"><span class="block h-full rounded-full bg-emerald-500 w-[calc(var(--bar-5)*1%)]"></span></span></div><div class="flex items-center gap-2 font-mono text-[10px] text-stone-500"><span class="w-12">seo</span><span class="h-1.5 flex-1 overflow-hidden rounded-full bg-stone-700"><span class="block h-full rounded-full bg-emerald-500 w-[calc(var(--bar-3)*1%)]"></span></span></div></div></div>
+          <p class="absolute bottom-4 right-6 font-mono text-[9px] text-stone-500">9</p>
+        </div>
+      </div>
+      <p data-live class="sr-only" aria-live="polite"></p>
+    </section>
+
+    <script>
+      ;(function () {
+        "use strict";
+        const SPREAD_BOX_WIDTH = 262;
+        const PAGE_WIDTH = 252;
+        const PAGE_HEIGHT = 316;
+        const PAGE_TOP = 8;
+        const BOOK_HEIGHT = 332;
+        const LEAF_COUNT = 5;
+        const TURNABLE_LEAF_COUNT = 4;
+        const NARROW_WIDTH_LIMIT = 470;
+        const SPRING_STIFFNESS = 64;
+        const SPRING_DAMPING = 15;
+        const VIEW_STIFFNESS = 52;
+        const VIEW_DAMPING = 13;
+        const MAX_CURL_RADIANS = 0.24;
+        const PEEK_CURL_RADIANS = 0.08;
+        const SEAM_OVERLAP_PIXELS = 0.7;
+        const CORNER_ZONE_PIXELS = 96;
+        const CORNER_ZONE_TOP_RATIO = 0.6;
+        const DRAG_THRESHOLD_PIXELS = 5;
+        const SWIPE_DISTANCE_PIXELS = 40;
+        const FLICK_SPEED = 1.3;
+        const AUTO_OPEN_DELAY_MS = 900;
+        const DEMO_TICK_MS = 90;
+        const LIGHT_DIRECTION_X = -0.45;
+        const LIGHT_DIRECTION_Z = 0.89;
+        const HIGHLIGHT_ANGLE_RADIANS = -0.233;
+        function clampNumber(value, minimum, maximum) {
+            return Math.max(minimum, Math.min(maximum, value));
+        }
+        function createLayer(styleText) {
+            const layerElement = document.createElement('div');
+            layerElement.style.cssText = 'position:absolute;pointer-events:none;' + styleText;
+            return layerElement;
+        }
+        function mount(root, options) {
+            const stageElement = root.querySelector('[data-stage]');
+            const bookElement = root.querySelector('[data-book]');
+            const leavesElement = root.querySelector('[data-leaves]');
+            const sourceElements = Array.from(root.querySelectorAll('[data-page]'));
+            const previousButton = root.querySelector('[data-previous]');
+            const nextButton = root.querySelector('[data-next]');
+            const dotButtons = Array.from(root.querySelectorAll('[data-dot]'));
+            const indicatorDisplay = root.querySelector('[data-indicator]');
+            const liveRegion = root.querySelector('[data-live]');
+            const segmentCount = clampNumber(Math.round(options.curlSegmentCount), 3, 10);
+            const isReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let openCount = 0;
+            let viewSide = 'right';
+            let isNarrow = false;
+            let stageWidth = 0;
+            let bookScale = 1;
+            let viewPosition = -1;
+            let viewVelocity = 0;
+            let tiltX = 0;
+            let tiltY = 0;
+            let targetTiltX = 0;
+            let targetTiltY = 0;
+            let isPointerDown = false;
+            let hasDragMoved = false;
+            let isUserDriven = false;
+            let isVisible = true;
+            let isFirstOpenDone = false;
+            let dragLeafIndex = -1;
+            let dragDirection = 0;
+            let dragStartX = 0;
+            let dragStartY = 0;
+            let dragLastProgress = 0;
+            let dragLastTime = 0;
+            let dragProgressSpeed = 0;
+            let hoverLeafIndex = -1;
+            let frameId = 0;
+            let demoTimerId = 0;
+            let autoOpenTimerId = 0;
+            let idlePeekTimerId = 0;
+            let lastFrameTime = performance.now();
+            const leafStateList = [];
+            function findSource(leafIndex, sideName) {
+                return sourceElements.find((sourceElement) => sourceElement.dataset.leaf === String(leafIndex) && sourceElement.dataset.side === sideName) || null;
+            }
+            function createFace(sourceElement, boxWidth, boxHeight, sliceLeft, sliceWidth, isBack) {
+                const faceElement = createLayer('left:0;top:0;width:' + sliceWidth + 'px;height:' + boxHeight + 'px;overflow:hidden;backface-visibility:hidden;pointer-events:none;' + (isBack ? 'transform:rotateY(180deg);' : ''));
+                if (sourceElement) {
+                    const cloneWrapper = createLayer('left:' + -sliceLeft + 'px;top:0;width:' + boxWidth + 'px;height:' + boxHeight + 'px;');
+                    const cloneElement = sourceElement.cloneNode(true);
+                    cloneElement.removeAttribute('data-page');
+                    cloneElement.removeAttribute('data-leaf');
+                    cloneElement.removeAttribute('data-side');
+                    cloneWrapper.appendChild(cloneElement);
+                    faceElement.appendChild(cloneWrapper);
+                }
+                return faceElement;
+            }
+            function addShadingLayers(faceElement) {
+                const shadeElement = createLayer('inset:0;background:#000;opacity:0;');
+                const glintElement = createLayer('inset:0;background:linear-gradient(100deg,transparent 12%,rgba(255,255,255,0.85) 50%,transparent 88%);mix-blend-mode:soft-light;opacity:0;');
+                faceElement.appendChild(shadeElement);
+                faceElement.appendChild(glintElement);
+                return { shadeElement, glintElement };
+            }
+            function buildLeaf(leafIndex) {
+                const isRigid = leafIndex === 0;
+                const geometry = isRigid
+                    ? { boxWidth: SPREAD_BOX_WIDTH, boxHeight: BOOK_HEIGHT, boxTop: 0, isRigid }
+                    : { boxWidth: PAGE_WIDTH, boxHeight: PAGE_HEIGHT, boxTop: PAGE_TOP, isRigid };
+                const frontSource = findSource(leafIndex, 'front');
+                const backSource = findSource(leafIndex, 'back');
+                const leafElement = createLayer('left:' + SPREAD_BOX_WIDTH + 'px;top:' + geometry.boxTop + 'px;width:0;height:' + geometry.boxHeight + 'px;transform-style:preserve-3d;transform-origin:0 50%;');
+                const flatFrontElement = createFace(frontSource, geometry.boxWidth, geometry.boxHeight, 0, geometry.boxWidth, false);
+                const flatBackElement = createFace(backSource, geometry.boxWidth, geometry.boxHeight, 0, geometry.boxWidth, true);
+                const flatFrontShading = addShadingLayers(flatFrontElement);
+                const flatBackShading = addShadingLayers(flatBackElement);
+                const castFrontElement = createLayer('inset:0;background:linear-gradient(to right,rgba(0,0,0,0.5) 0%,rgba(0,0,0,0.18) 45%,transparent 85%);opacity:0;');
+                const castBackElement = createLayer('inset:0;background:linear-gradient(to left,rgba(0,0,0,0.5) 0%,rgba(0,0,0,0.18) 45%,transparent 85%);opacity:0;');
+                flatFrontElement.appendChild(castFrontElement);
+                flatBackElement.appendChild(castBackElement);
+                leafElement.appendChild(flatFrontElement);
+                leafElement.appendChild(flatBackElement);
+                const segmentElements = [];
+                const segmentShadeElements = [];
+                const segmentGlintElements = [];
+                let chainRoot = null;
+                if (!isRigid && backSource) {
+                    const segmentWidth = geometry.boxWidth / segmentCount;
+                    let parentElement = leafElement;
+                    for (let segmentIndex = 0; segmentIndex < segmentCount; segmentIndex++) {
+                        const segmentElement = createLayer('left:' + (segmentIndex === 0 ? 0 : segmentWidth) + 'px;top:0;width:' + (segmentWidth + SEAM_OVERLAP_PIXELS) + 'px;height:' + geometry.boxHeight + 'px;transform-style:preserve-3d;transform-origin:0 50%;');
+                        const frontFace = createFace(frontSource, geometry.boxWidth, geometry.boxHeight, segmentIndex * segmentWidth, segmentWidth + SEAM_OVERLAP_PIXELS, false);
+                        const backFace = createFace(backSource, geometry.boxWidth, geometry.boxHeight, geometry.boxWidth - (segmentIndex + 1) * segmentWidth, segmentWidth + SEAM_OVERLAP_PIXELS, true);
+                        const frontShading = addShadingLayers(frontFace);
+                        const backShading = addShadingLayers(backFace);
+                        segmentElement.appendChild(frontFace);
+                        segmentElement.appendChild(backFace);
+                        parentElement.appendChild(segmentElement);
+                        segmentElements.push(segmentElement);
+                        segmentShadeElements.push(frontShading.shadeElement, backShading.shadeElement);
+                        segmentGlintElements.push(frontShading.glintElement, backShading.glintElement);
+                        if (segmentIndex === 0)
+                            chainRoot = segmentElement;
+                        parentElement = segmentElement;
+                    }
+                }
+                if (chainRoot)
+                    chainRoot.style.display = 'none';
+                leavesElement.appendChild(leafElement);
+                const leafState = {
+                    leafElement, geometry, chainRoot, segmentElements, segmentShadeElements, segmentGlintElements,
+                    flatFrontElement, flatBackElement,
+                    flatShadeElements: [flatFrontShading.shadeElement, flatBackShading.shadeElement],
+                    flatGlintElements: [flatFrontShading.glintElement, flatBackShading.glintElement],
+                    castFrontElement, castBackElement, progress: 0, velocity: 0, peek: 0, peekTarget: 0, isSegmented: false,
+                };
+                return leafState;
+            }
+            function getLeafTarget(leafIndex) {
+                return leafIndex < openCount ? 1 : 0;
+            }
+            function isLeafBeingDragged(leafIndex) {
+                return isPointerDown && hasDragMoved && dragLeafIndex === leafIndex;
+            }
+            function layoutBook() {
+                stageWidth = Math.max(1, stageElement.clientWidth);
+                isNarrow = stageWidth < NARROW_WIDTH_LIMIT;
+                bookScale = isNarrow ? Math.min(1.04, (stageWidth - 8) / SPREAD_BOX_WIDTH) : Math.min(1.08, (stageWidth - 24) / (SPREAD_BOX_WIDTH * 2));
+                stageElement.style.height = Math.round(BOOK_HEIGHT * bookScale + 30) + 'px';
+            }
+            function getViewTarget() {
+                if (openCount === 0)
+                    return -1;
+                if (!isNarrow)
+                    return 0;
+                return viewSide === 'left' ? 1 : -1;
+            }
+            function getPageNumberText() {
+                if (openCount === 0)
+                    return 'Cover';
+                if (isNarrow)
+                    return 'Page ' + ((openCount - 1) * 2 + (viewSide === 'right' ? 2 : 1)) + ' of ' + TURNABLE_LEAF_COUNT * 2;
+                return 'Spread ' + openCount + ' of ' + TURNABLE_LEAF_COUNT;
+            }
+            function readPageText(leafIndex, sideName) {
+                const sourceElement = findSource(leafIndex, sideName);
+                if (!sourceElement)
+                    return '';
+                const textWalker = document.createTreeWalker(sourceElement, NodeFilter.SHOW_TEXT);
+                const textParts = [];
+                while (textWalker.nextNode())
+                    textParts.push(textWalker.currentNode.textContent || '');
+                return textParts.join(' ').replace(/\s+/g, ' ').trim();
+            }
+            function refreshInterface() {
+                indicatorDisplay.textContent = getPageNumberText();
+                previousButton.disabled = openCount === 0;
+                nextButton.disabled = openCount === TURNABLE_LEAF_COUNT && (!isNarrow || viewSide === 'right');
+                dotButtons.forEach((dotButton, dotIndex) => {
+                    const isCurrent = dotIndex === openCount;
+                    dotButton.setAttribute('aria-current', isCurrent ? 'true' : 'false');
+                    dotButton.dataset.isCurrent = String(isCurrent);
+                });
+                if (openCount === 0) {
+                    liveRegion.textContent = 'Closed book: ' + readPageText(0, 'front') + '. Turn the page to open it.';
+                }
+                else {
+                    const leftText = readPageText(openCount - 1, 'back');
+                    const rightText = readPageText(openCount, 'front');
+                    const visibleText = isNarrow ? (viewSide === 'left' ? leftText : rightText) : leftText + ' ' + rightText;
+                    liveRegion.textContent = getPageNumberText() + '. ' + visibleText;
+                }
+                leafStateList.forEach((leafState, leafIndex) => {
+                    leafState.peekTarget = leafIndex === hoverLeafIndex ? 1 : 0;
+                });
+            }
+            function goToState(nextOpenCount, nextSide, isFromUser) {
+                if (isFromUser) {
+                    isUserDriven = true;
+                    window.clearTimeout(autoOpenTimerId);
+                }
+                openCount = clampNumber(nextOpenCount, 0, TURNABLE_LEAF_COUNT);
+                viewSide = openCount === 0 ? 'right' : nextSide;
+                refreshInterface();
+                requestFrame();
+            }
+            function stepForward(isFromUser) {
+                if (openCount === 0)
+                    goToState(1, 'left', isFromUser);
+                else if (isNarrow && viewSide === 'left')
+                    goToState(openCount, 'right', isFromUser);
+                else if (openCount < TURNABLE_LEAF_COUNT)
+                    goToState(openCount + 1, 'left', isFromUser);
+            }
+            function stepBackward(isFromUser) {
+                if (openCount === 0)
+                    return;
+                if (isNarrow && viewSide === 'right')
+                    goToState(openCount, 'left', isFromUser);
+                else
+                    goToState(openCount - 1, 'right', isFromUser);
+            }
+            function toDesignPoint(clientX, clientY) {
+                const stageBox = stageElement.getBoundingClientRect();
+                const panPixels = viewPosition * SPREAD_BOX_WIDTH * bookScale * 0.5;
+                return {
+                    designX: (clientX - (stageBox.left + stageBox.width / 2) - panPixels) / bookScale + SPREAD_BOX_WIDTH,
+                    designY: (clientY - (stageBox.top + stageBox.height / 2)) / bookScale + BOOK_HEIGHT / 2,
+                };
+            }
+            // Which page corner is under the pointer, and which leaf and direction it would turn.
+            function findCornerZone(designX, designY) {
+                const isLowerPart = designY > BOOK_HEIGHT * CORNER_ZONE_TOP_RATIO;
+                if (openCount < TURNABLE_LEAF_COUNT && isLowerPart && designX > SPREAD_BOX_WIDTH * 2 - CORNER_ZONE_PIXELS - 8 && designX < SPREAD_BOX_WIDTH * 2 + 20) {
+                    if (!isNarrow || openCount === 0 || viewSide === 'right')
+                        return { leafIndex: openCount, direction: 1 };
+                }
+                if (openCount >= 1 && isLowerPart && designX < CORNER_ZONE_PIXELS + 8 && designX > -20) {
+                    if (!isNarrow || viewSide === 'left')
+                        return { leafIndex: openCount - 1, direction: -1 };
+                }
+                return null;
+            }
+            function stepLeafPhysics(leafState, leafIndex, deltaSeconds) {
+                const peekDifference = leafState.peekTarget - leafState.peek;
+                leafState.peek += peekDifference * Math.min(1, deltaSeconds * 12);
+                if (isLeafBeingDragged(leafIndex))
+                    return;
+                const target = getLeafTarget(leafIndex);
+                const acceleration = (target - leafState.progress) * SPRING_STIFFNESS - leafState.velocity * SPRING_DAMPING;
+                leafState.velocity += acceleration * deltaSeconds;
+                leafState.progress = clampNumber(leafState.progress + leafState.velocity * deltaSeconds, 0, 1);
+                if (leafState.progress === 0 || leafState.progress === 1)
+                    leafState.velocity = 0;
+                if (Math.abs(target - leafState.progress) < 0.0006 && Math.abs(leafState.velocity) < 0.01) {
+                    leafState.progress = target;
+                    leafState.velocity = 0;
+                }
+            }
+            function setSegmentMode(leafState, isSegmented) {
+                if (leafState.isSegmented === isSegmented)
+                    return;
+                leafState.isSegmented = isSegmented;
+                const hasChain = leafState.chainRoot !== null;
+                const flatDisplay = isSegmented && hasChain ? 'none' : 'block';
+                leafState.flatFrontElement.style.display = flatDisplay;
+                leafState.flatBackElement.style.display = flatDisplay;
+                if (leafState.chainRoot)
+                    leafState.chainRoot.style.display = isSegmented ? 'block' : 'none';
+            }
+            function applyShading(shadeElements, glintElements, faceAngle, turnWindow) {
+                const isFrontVisible = Math.cos(faceAngle) >= 0;
+                const visibleAngle = isFrontVisible ? faceAngle : faceAngle + Math.PI;
+                const brightness = Math.max(0, Math.sin(visibleAngle) * LIGHT_DIRECTION_X + Math.cos(visibleAngle) * LIGHT_DIRECTION_Z);
+                const darkness = clampNumber(1 - brightness / LIGHT_DIRECTION_Z, 0, 1) * 0.38;
+                const glintOffset = (visibleAngle - HIGHLIGHT_ANGLE_RADIANS) / 0.2;
+                const glintAmount = Math.exp(-glintOffset * glintOffset) * 0.6 * turnWindow;
+                for (let layerIndex = 0; layerIndex < shadeElements.length; layerIndex++) {
+                    shadeElements[layerIndex].style.opacity = darkness.toFixed(3);
+                    glintElements[layerIndex].style.opacity = glintAmount.toFixed(3);
+                }
+            }
+            function renderLeaves() {
+                const castFrontAmounts = new Array(LEAF_COUNT).fill(0);
+                const castBackAmounts = new Array(LEAF_COUNT).fill(0);
+                leafStateList.forEach((leafState, leafIndex) => {
+                    const effectiveProgress = leafState.progress;
+                    const turnAmount = Math.sin(Math.PI * effectiveProgress);
+                    const isMoving = leafState.progress > 0.0005 && leafState.progress < 0.9995 || leafState.peek > 0.01 || isLeafBeingDragged(leafIndex);
+                    const leafAngle = -Math.PI * effectiveProgress;
+                    const depthOffset = effectiveProgress > 0.5 ? leafIndex * 0.7 : (LEAF_COUNT - leafIndex) * 0.7;
+                    leafState.leafElement.style.transform = 'translateZ(' + depthOffset.toFixed(2) + 'px) rotateY(' + leafAngle.toFixed(4) + 'rad)';
+                    if (leafState.geometry.isRigid) {
+                        applyShading(leafState.flatShadeElements, leafState.flatGlintElements, leafAngle, clampNumber(turnAmount * 3, 0, 1));
+                    }
+                    else {
+                        setSegmentMode(leafState, isMoving);
+                        if (isMoving) {
+                            const curlLimit = (Math.PI * effectiveProgress * 0.92) / (segmentCount - 1);
+                            const curlRadians = Math.min(MAX_CURL_RADIANS * Math.pow(turnAmount, 0.85), curlLimit) + PEEK_CURL_RADIANS * leafState.peek * (2 * effectiveProgress - 1);
+                            leafState.segmentElements.forEach((segmentElement, segmentIndex) => {
+                                if (segmentIndex > 0)
+                                    segmentElement.style.transform = 'rotateY(' + curlRadians.toFixed(4) + 'rad)';
+                                const segmentAngle = leafAngle + segmentIndex * curlRadians;
+                                const shadeIndex = segmentIndex * 2;
+                                const turnWindow = clampNumber(turnAmount * 3, 0, 1);
+                                applyShading(leafState.segmentShadeElements.slice(shadeIndex, shadeIndex + 2), leafState.segmentGlintElements.slice(shadeIndex, shadeIndex + 2), segmentAngle, turnWindow);
+                            });
+                        }
+                    }
+                    if (isMoving) {
+                        castFrontAmounts[leafIndex + 1] = Math.max(castFrontAmounts[leafIndex + 1] || 0, turnAmount * 0.9 * (1 - effectiveProgress * 0.6));
+                        castBackAmounts[leafIndex - 1] = Math.max(castBackAmounts[leafIndex - 1] || 0, turnAmount * 0.7 * Math.sqrt(effectiveProgress));
+                    }
+                });
+                leafStateList.forEach((leafState, leafIndex) => {
+                    leafState.castFrontElement.style.opacity = (castFrontAmounts[leafIndex] || 0).toFixed(3);
+                    leafState.castBackElement.style.opacity = (castBackAmounts[leafIndex] || 0).toFixed(3);
+                });
+            }
+            function renderBook(timeSeconds) {
+                const isStill = isReducedMotion();
+                const bobPixels = isStill ? 0 : Math.sin(timeSeconds * 0.9) * 2.5;
+                const idleSwayDegrees = isStill ? 0 : Math.sin(timeSeconds * 0.5) * (openCount === 0 ? 3.5 : 1.2);
+                const panPixels = viewPosition * SPREAD_BOX_WIDTH * bookScale * 0.5;
+                const rotateXDegrees = 9 + tiltX * 5;
+                const rotateYDegrees = tiltY * 7 + idleSwayDegrees;
+                bookElement.style.transform = 'translate3d(' + panPixels.toFixed(2) + 'px,' + bobPixels.toFixed(2) + 'px,0) rotateX(' + rotateXDegrees.toFixed(2) + 'deg) rotateY(' + rotateYDegrees.toFixed(2) + 'deg) scale(' + bookScale.toFixed(4) + ')';
+                renderLeaves();
+            }
+            function stepFrame(deltaSeconds) {
+                tiltX += (targetTiltX - tiltX) * Math.min(1, deltaSeconds * 6);
+                tiltY += (targetTiltY - tiltY) * Math.min(1, deltaSeconds * 6);
+                leafStateList.forEach((leafState, leafIndex) => stepLeafPhysics(leafState, leafIndex, deltaSeconds));
+                if (isNarrow) {
+                    const viewAcceleration = (getViewTarget() - viewPosition) * VIEW_STIFFNESS - viewVelocity * VIEW_DAMPING;
+                    viewVelocity += viewAcceleration * deltaSeconds;
+                    viewPosition += viewVelocity * deltaSeconds;
+                    if (Math.abs(getViewTarget() - viewPosition) < 0.001 && Math.abs(viewVelocity) < 0.01) {
+                        viewPosition = getViewTarget();
+                        viewVelocity = 0;
+                    }
+                }
+                else {
+                    viewPosition = -(1 - leafStateList[0].progress);
+                    viewVelocity = 0;
+                }
+            }
+            function runFrame(frameTime) {
+                frameId = 0;
+                const deltaSeconds = Math.min(0.05, (frameTime - lastFrameTime) / 1000);
+                lastFrameTime = frameTime;
+                stepFrame(deltaSeconds);
+                renderBook(frameTime / 1000);
+                if (isVisible && !isReducedMotion())
+                    frameId = requestAnimationFrame(runFrame);
+            }
+            function snapToTargets() {
+                leafStateList.forEach((leafState, leafIndex) => {
+                    leafState.progress = getLeafTarget(leafIndex);
+                    leafState.velocity = 0;
+                    leafState.peek = 0;
+                });
+                viewPosition = isNarrow ? getViewTarget() : openCount === 0 ? -1 : 0;
+                viewVelocity = 0;
+            }
+            function requestFrame() {
+                if (isReducedMotion()) {
+                    snapToTargets();
+                    renderBook(0);
+                    return;
+                }
+                if (!frameId && isVisible) {
+                    lastFrameTime = performance.now();
+                    frameId = requestAnimationFrame(runFrame);
+                }
+            }
+            function updateDemoValues() {
+                const timeSeconds = performance.now() / 1000;
+                bookElement.style.setProperty('--hue', String(Math.round((timeSeconds * 22) % 360)));
+                for (let barIndex = 1; barIndex <= 7; barIndex++) {
+                    const barHeight = 24 + 64 * (0.5 + 0.5 * Math.sin(timeSeconds * 1.3 + barIndex * 0.95));
+                    bookElement.style.setProperty('--bar-' + barIndex, barHeight.toFixed(1));
+                }
+                bookElement.style.setProperty('--ticker', String(8640 + Math.floor(timeSeconds * 17) % 4000));
+                bookElement.style.setProperty('--score', String(Math.round(64 + 28 * (0.5 + 0.5 * Math.sin(timeSeconds * 0.6)))));
+            }
+            function scheduleDemoTimer() {
+                window.clearInterval(demoTimerId);
+                if (isVisible && !isReducedMotion())
+                    demoTimerId = window.setInterval(updateDemoValues, DEMO_TICK_MS);
+            }
+            function scheduleAutoOpen() {
+                window.clearTimeout(autoOpenTimerId);
+                if (!options.isAutoOpening || isFirstOpenDone || isUserDriven || !isVisible)
+                    return;
+                autoOpenTimerId = window.setTimeout(() => {
+                    isFirstOpenDone = true;
+                    if (openCount === 0 && !isUserDriven)
+                        goToState(1, 'left', false);
+                }, AUTO_OPEN_DELAY_MS);
+            }
+            function scheduleIdlePeek() {
+                window.clearTimeout(idlePeekTimerId);
+                idlePeekTimerId = window.setTimeout(() => {
+                    if (openCount === 0 && !isUserDriven && !options.isAutoOpening && isVisible && !isReducedMotion() && hoverLeafIndex < 0) {
+                        leafStateList[0].peekTarget = 1;
+                        window.setTimeout(() => { if (hoverLeafIndex < 0)
+                            leafStateList[0].peekTarget = 0; }, 700);
+                    }
+                    scheduleIdlePeek();
+                }, 4200);
+            }
+            const handlePointerDown = (pointerEvent) => {
+                const { designX, designY } = toDesignPoint(pointerEvent.clientX, pointerEvent.clientY);
+                const cornerZone = findCornerZone(designX, designY);
+                isPointerDown = true;
+                hasDragMoved = false;
+                dragStartX = pointerEvent.clientX;
+                dragStartY = pointerEvent.clientY;
+                dragLeafIndex = cornerZone ? cornerZone.leafIndex : -1;
+                dragDirection = cornerZone ? cornerZone.direction : 0;
+                dragLastProgress = dragDirection === 1 ? 0 : 1;
+                dragLastTime = performance.now();
+                dragProgressSpeed = 0;
+            };
+            const handlePointerMove = (pointerEvent) => {
+                const stageBox = stageElement.getBoundingClientRect();
+                targetTiltY = clampNumber(((pointerEvent.clientX - stageBox.left) / stageBox.width - 0.5) * 2, -1, 1);
+                targetTiltX = clampNumber(((pointerEvent.clientY - stageBox.top) / stageBox.height - 0.5) * 2, -1, 1);
+                if (isPointerDown) {
+                    const deltaX = pointerEvent.clientX - dragStartX;
+                    if (!hasDragMoved && Math.hypot(deltaX, pointerEvent.clientY - dragStartY) > DRAG_THRESHOLD_PIXELS) {
+                        hasDragMoved = true;
+                        stageElement.setPointerCapture(pointerEvent.pointerId);
+                        isUserDriven = true;
+                        window.clearTimeout(autoOpenTimerId);
+                    }
+                    if (hasDragMoved && dragLeafIndex >= 0) {
+                        const dragRange = SPREAD_BOX_WIDTH * bookScale * 1.5;
+                        const nextProgress = dragDirection === 1 ? clampNumber(-deltaX / dragRange, 0, 1) : clampNumber(1 - deltaX / dragRange, 0, 1);
+                        const leafState = leafStateList[dragLeafIndex];
+                        const now = performance.now();
+                        const elapsedSeconds = Math.max(0.008, (now - dragLastTime) / 1000);
+                        dragProgressSpeed = dragProgressSpeed * 0.6 + ((nextProgress - dragLastProgress) / elapsedSeconds) * 0.4;
+                        dragLastProgress = nextProgress;
+                        dragLastTime = now;
+                        leafState.progress = nextProgress;
+                        leafState.velocity = 0;
+                    }
+                }
+                else {
+                    const { designX, designY } = toDesignPoint(pointerEvent.clientX, pointerEvent.clientY);
+                    const cornerZone = findCornerZone(designX, designY);
+                    hoverLeafIndex = cornerZone ? cornerZone.leafIndex : -1;
+                    stageElement.style.cursor = cornerZone ? 'grab' : 'pointer';
+                    leafStateList.forEach((leafState, leafIndex) => {
+                        leafState.peekTarget = leafIndex === hoverLeafIndex ? 1 : 0;
+                    });
+                }
+                requestFrame();
+            };
+            const handlePointerUp = (pointerEvent) => {
+                if (!isPointerDown)
+                    return;
+                isPointerDown = false;
+                if (stageElement.hasPointerCapture(pointerEvent.pointerId))
+                    stageElement.releasePointerCapture(pointerEvent.pointerId);
+                const deltaX = pointerEvent.clientX - dragStartX;
+                if (hasDragMoved && dragLeafIndex >= 0) {
+                    const leafState = leafStateList[dragLeafIndex];
+                    const isForwardDrag = dragDirection === 1;
+                    const isFlick = isForwardDrag ? dragProgressSpeed > FLICK_SPEED : dragProgressSpeed < -FLICK_SPEED;
+                    const isCommitted = isForwardDrag ? leafState.progress > 0.35 || isFlick : leafState.progress < 0.65 || isFlick;
+                    leafState.velocity = dragProgressSpeed * 0.4;
+                    hasDragMoved = false;
+                    if (isCommitted) {
+                        if (isForwardDrag)
+                            goToState(openCount + 1, 'left', true);
+                        else
+                            goToState(openCount - 1, 'right', true);
+                    }
+                    else {
+                        refreshInterface();
+                        requestFrame();
+                    }
+                    return;
+                }
+                hasDragMoved = false;
+                if (Math.abs(deltaX) > SWIPE_DISTANCE_PIXELS) {
+                    if (deltaX < 0)
+                        stepForward(true);
+                    else
+                        stepBackward(true);
+                    return;
+                }
+                const { designX } = toDesignPoint(pointerEvent.clientX, pointerEvent.clientY);
+                const isRightSide = isNarrow ? pointerEvent.clientX > stageElement.getBoundingClientRect().left + stageWidth / 2 : designX >= SPREAD_BOX_WIDTH;
+                if (openCount === 0 || isRightSide)
+                    stepForward(true);
+                else
+                    stepBackward(true);
+            };
+            const handlePointerCancel = () => {
+                isPointerDown = false;
+                hasDragMoved = false;
+                refreshInterface();
+                requestFrame();
+            };
+            const handlePointerLeave = () => {
+                targetTiltX = 0;
+                targetTiltY = 0;
+                hoverLeafIndex = -1;
+                leafStateList.forEach((leafState) => {
+                    leafState.peekTarget = 0;
+                });
+                stageElement.style.cursor = 'pointer';
+                requestFrame();
+            };
+            const handleKeyDown = (keyEvent) => {
+                if (keyEvent.key === 'ArrowRight' || keyEvent.key === 'PageDown' || keyEvent.key === 'Enter' || keyEvent.key === ' ')
+                    stepForward(true);
+                else if (keyEvent.key === 'ArrowLeft' || keyEvent.key === 'PageUp')
+                    stepBackward(true);
+                else if (keyEvent.key === 'Home')
+                    goToState(1, 'left', true);
+                else if (keyEvent.key === 'End')
+                    goToState(TURNABLE_LEAF_COUNT, 'right', true);
+                else if (keyEvent.key === 'Escape')
+                    goToState(0, 'right', true);
+                else
+                    return;
+                keyEvent.preventDefault();
+            };
+            const handlePreviousClick = () => stepBackward(true);
+            const handleNextClick = () => stepForward(true);
+            const handleDotClick = (clickEvent) => {
+                const dotButton = clickEvent.currentTarget;
+                goToState(dotButtons.indexOf(dotButton), 'left', true);
+            };
+            const handleMotionChange = () => {
+                scheduleDemoTimer();
+                updateDemoValues();
+                requestFrame();
+            };
+            const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+            const resizeObserver = new ResizeObserver(() => {
+                const wasNarrow = isNarrow;
+                layoutBook();
+                if (wasNarrow !== isNarrow) {
+                    viewPosition = getViewTarget();
+                    refreshInterface();
+                }
+                requestFrame();
+                if (isReducedMotion())
+                    renderBook(0);
+            });
+            const visibilityObserver = 'IntersectionObserver' in window
+                ? new IntersectionObserver((entryList) => {
+                    isVisible = entryList[entryList.length - 1].isIntersecting;
+                    if (isVisible)
+                        requestFrame();
+                    scheduleDemoTimer();
+                    scheduleAutoOpen();
+                })
+                : null;
+            for (let leafIndex = 0; leafIndex < LEAF_COUNT; leafIndex++)
+                leafStateList.push(buildLeaf(leafIndex));
+            layoutBook();
+            updateDemoValues();
+            // Reduced motion shows the first spread open and still; otherwise the cover swings open by itself.
+            if (isReducedMotion()) {
+                openCount = 1;
+                viewSide = 'left';
+            }
+            snapToTargets();
+            refreshInterface();
+            renderBook(0);
+            stageElement.addEventListener('pointerdown', handlePointerDown);
+            stageElement.addEventListener('pointermove', handlePointerMove);
+            stageElement.addEventListener('pointerup', handlePointerUp);
+            stageElement.addEventListener('pointercancel', handlePointerCancel);
+            stageElement.addEventListener('pointerleave', handlePointerLeave);
+            stageElement.addEventListener('keydown', handleKeyDown);
+            previousButton.addEventListener('click', handlePreviousClick);
+            nextButton.addEventListener('click', handleNextClick);
+            dotButtons.forEach((dotButton) => dotButton.addEventListener('click', handleDotClick));
+            motionQuery.addEventListener('change', handleMotionChange);
+            resizeObserver.observe(stageElement);
+            visibilityObserver === null || visibilityObserver === void 0 ? void 0 : visibilityObserver.observe(root);
+            scheduleDemoTimer();
+            scheduleAutoOpen();
+            scheduleIdlePeek();
+            requestFrame();
+            return () => {
+                cancelAnimationFrame(frameId);
+                window.clearInterval(demoTimerId);
+                window.clearTimeout(autoOpenTimerId);
+                window.clearTimeout(idlePeekTimerId);
+                resizeObserver.disconnect();
+                visibilityObserver === null || visibilityObserver === void 0 ? void 0 : visibilityObserver.disconnect();
+                motionQuery.removeEventListener('change', handleMotionChange);
+                stageElement.removeEventListener('pointerdown', handlePointerDown);
+                stageElement.removeEventListener('pointermove', handlePointerMove);
+                stageElement.removeEventListener('pointerup', handlePointerUp);
+                stageElement.removeEventListener('pointercancel', handlePointerCancel);
+                stageElement.removeEventListener('pointerleave', handlePointerLeave);
+                stageElement.removeEventListener('keydown', handleKeyDown);
+                previousButton.removeEventListener('click', handlePreviousClick);
+                nextButton.removeEventListener('click', handleNextClick);
+                dotButtons.forEach((dotButton) => dotButton.removeEventListener('click', handleDotClick));
+                leavesElement.replaceChildren();
+            };
+        }
+
+        mount(document.querySelector('[data-tessera-root]'), { isAutoOpening: true, curlSegmentCount: 7 })
+      })()
+    </script>
+  </body>
+</html>
