@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "name": "application-nebula-volume-viewer",
+  "title": "Nebula Volume Viewer",
+  "description": "A WebGL 2 raymarched cloud volume of three dust pillars in haze, inside a labelled wireframe box: drag or use arrow keys to rotate, hover to tilt, and change density with a slider.",
+  "category": "application/motion",
+  "section": "motion-and-effects",
+  "tier": "pro",
+  "frameworks": ["html", "react"],
+  "styling": "tailwind",
+  "tags": ["webgl", "shader", "raymarching", "volume", "3d", "nebula", "space", "viewer", "drag to rotate"],
+  "useWhen": [
+    "A science, space, simulation or graphics product wants a hero or feature visual that is real 3D and invites the visitor to turn it.",
+    "You are showing off a rendering or data-volume capability and want a viewer frame with axes, angle readout and controls.",
+    "A dark landing section needs a glowing centrepiece, or a light editorial page wants the same volume drawn like ink on paper."
+  ],
+  "avoidWhen": [
+    "You need to show a user's own medical or scientific volume data; this draws a procedural cloud, so use a real volume viewer library.",
+    "The page targets old devices or must work without WebGL 2; it falls back to a short message, not an image.",
+    "Several of these would sit on one page; each runs its own GPU raymarch."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The 290 px stage fills the card width; the volume renders at 0.75 of CSS pixels and the wireframe overlay at device pixels, both resized with a ResizeObserver. Below 640 px the density slider takes its own row and the buttons sit on the next row, right aligned.",
+  "accessibility": [
+    "The stage is a focusable role=img with a label that describes the scene and says how to rotate; arrow keys rotate it.",
+    "Density is a native range input with a live output; Auto-rotate is a toggle button with aria-pressed; Reset restores the starting angle.",
+    "Under prefers-reduced-motion it does not auto-rotate or drift and only redraws when you drag, press a key or change density; the loop pauses off screen."
+  ],
+  "compatibleWith": ["application-shader-spinners", "application-edge-crawler", "marketing-mosaic-object-hero"],
+  "variants": [
+    {
+      "id": "nebula-volume-viewer-1",
+      "title": "Ink on paper",
+      "description": "On a warm paper stage the pillars render as brown dust with burnt-orange rims in soft blue haze, framed by a graphite wireframe box.",
+      "source": { "html": "../../../../public/examples/application/nebula-volume-viewer/1.html", "tsx": "tsx/NebulaVolumeViewerVariant1.tsx" },
+      "appearance": "light",
+      "states": ["auto-rotate", "dragging", "hover-tilt", "paused", "reduced-motion", "no-webgl"],
+      "accessibility": ["Stone-500 and darker text on white keeps AA contrast."]
+    },
+    {
+      "id": "nebula-volume-viewer-1-dark",
+      "title": "Deep field (Dark)",
+      "description": "On a black starfield the pillar rims glow hot orange against blue haze, with a pale wireframe box and an orange-300 toggle.",
+      "source": { "html": "../../../../public/examples/application/nebula-volume-viewer/1-dark.html", "tsx": "tsx/NebulaVolumeViewerVariant1Dark.tsx" },
+      "appearance": "dark",
+      "states": ["auto-rotate", "dragging", "hover-tilt", "paused", "reduced-motion", "no-webgl"],
+      "accessibility": ["Gray-400 and lighter text on gray-900 keeps AA contrast."]
+    }
+  ]
+}

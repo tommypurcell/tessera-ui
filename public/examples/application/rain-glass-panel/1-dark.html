@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en" class="dark bg-gray-950 font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rain Glass Panel (dark)</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-xl bg-gray-950 p-6">
+    <section data-tessera-root class="relative isolate h-[420px] w-full touch-pan-y overflow-hidden rounded-2xl bg-slate-950" aria-labelledby="rain-glass-title">
+      <canvas data-rain-canvas class="absolute inset-0 size-full" aria-hidden="true"></canvas>
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black/60 to-transparent" aria-hidden="true"></div>
+      <p class="pointer-events-none absolute top-4 left-4 rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-medium text-slate-100 ring-1 ring-white/15 backdrop-blur-sm">Wipe the glass</p>
+      <div class="absolute inset-x-3 bottom-3 rounded-2xl bg-slate-900/55 p-4 shadow-lg ring-1 ring-white/10 backdrop-blur-xl sm:inset-x-4 sm:bottom-4">
+        <div class="flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <h2 id="rain-glass-title" class="text-sm font-semibold text-white">Harbor District</h2>
+            <p class="mt-0.5 text-xs text-slate-300">Light rain until 11 pm</p>
+          </div>
+          <p class="text-4xl leading-none font-light text-white tabular-nums">14°</p>
+        </div>
+        <ul class="mt-4 grid grid-cols-4 gap-2 text-center" aria-label="Next hours">
+          <li class="rounded-xl bg-white/10 py-2"><p class="text-[11px] text-slate-300">Now</p><p class="mt-1 text-sm font-medium text-white tabular-nums">14°</p><p class="text-[11px] text-cyan-300 tabular-nums">80%</p></li>
+          <li class="rounded-xl bg-white/5 py-2"><p class="text-[11px] text-slate-300">9 pm</p><p class="mt-1 text-sm font-medium text-white tabular-nums">13°</p><p class="text-[11px] text-cyan-300 tabular-nums">70%</p></li>
+          <li class="rounded-xl bg-white/5 py-2"><p class="text-[11px] text-slate-300">10 pm</p><p class="mt-1 text-sm font-medium text-white tabular-nums">12°</p><p class="text-[11px] text-cyan-300 tabular-nums">55%</p></li>
+          <li class="rounded-xl bg-white/5 py-2"><p class="text-[11px] text-slate-300">11 pm</p><p class="mt-1 text-sm font-medium text-white tabular-nums">12°</p><p class="text-[11px] text-cyan-300 tabular-nums">20%</p></li>
+        </ul>
+      </div>
+    </section>
+    <script>
+      ;(function () {
+        "use strict";
+        const RAIN_WIPE_RADIUS = 24;
+        const RAIN_STATIC_DROP_COUNT = 110;
+        function mount(root, options) {
+            const canvasElement = root.querySelector('[data-rain-canvas]');
+            const drawingContext = canvasElement.getContext('2d');
+            if (!drawingContext)
+                return () => { };
+            const context = drawingContext;
+            const palette = options.palette;
+            const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+            const sharpScene = document.createElement('canvas');
+            const blurredScene = document.createElement('canvas');
+            const tinyScene = document.createElement('canvas');
+            const clearMask = document.createElement('canvas');
+            const clearLayer = document.createElement('canvas');
+            const sharpContext = sharpScene.getContext('2d');
+            const blurredContext = blurredScene.getContext('2d');
+            const tinyContext = tinyScene.getContext('2d');
+            const maskContext = clearMask.getContext('2d');
+            const layerContext = clearLayer.getContext('2d');
+            let canvasWidth = 0;
+            let canvasHeight = 0;
+            let pixelRatio = 1;
+            let drops = [];
+            let lastPointer = null;
+            let frameId = 0;
+            let isVisible = true;
+            let lastFrameTime = 0;
+            let nextRunnerAt = 0;
+            function readRandom(minimum, maximum) {
+                return minimum + Math.random() * (maximum - minimum);
+            }
+            function paintScene() {
+                const width = sharpScene.width;
+                const height = sharpScene.height;
+                const skyGradient = sharpContext.createLinearGradient(0, 0, 0, height);
+                skyGradient.addColorStop(0, palette.skyTop);
+                skyGradient.addColorStop(1, palette.skyBottom);
+                sharpContext.fillStyle = skyGradient;
+                sharpContext.fillRect(0, 0, width, height);
+                // Out-of-focus lights behind the glass: deterministic so redraws match.
+                for (let lightIndex = 0; lightIndex < 64; lightIndex++) {
+                    const seedX = Math.sin(lightIndex * 12.9898) * 43758.5453;
+                    const seedY = Math.sin(lightIndex * 78.233) * 24634.6345;
+                    const seedSize = Math.sin(lightIndex * 39.425) * 11234.123;
+                    const sizeFraction = seedSize - Math.floor(seedSize);
+                    const lightX = (seedX - Math.floor(seedX)) * width;
+                    const lightY = height * 0.18 + (seedY - Math.floor(seedY)) * height * 0.72;
+                    const lightRadius = (5 + sizeFraction * 22) * pixelRatio;
+                    sharpContext.fillStyle = palette.lightColors[lightIndex % palette.lightColors.length];
+                    sharpContext.strokeStyle = palette.lightColors[lightIndex % palette.lightColors.length];
+                    sharpContext.globalAlpha = 0.25 + sizeFraction * 0.35;
+                    sharpContext.beginPath();
+                    sharpContext.arc(lightX, lightY, lightRadius, 0, Math.PI * 2);
+                    sharpContext.fill();
+                    sharpContext.globalAlpha = 0.5 + sizeFraction * 0.4;
+                    sharpContext.lineWidth = 1.2 * pixelRatio;
+                    sharpContext.stroke();
+                }
+                // Two soft streaks, like traffic far below.
+                for (let streakIndex = 0; streakIndex < 2; streakIndex++) {
+                    const streakY = height * (0.78 + streakIndex * 0.08);
+                    const streakGradient = sharpContext.createLinearGradient(0, streakY, width, streakY);
+                    streakGradient.addColorStop(0, 'rgba(0,0,0,0)');
+                    streakGradient.addColorStop(0.5, palette.lightColors[streakIndex]);
+                    streakGradient.addColorStop(1, 'rgba(0,0,0,0)');
+                    sharpContext.globalAlpha = 0.5;
+                    sharpContext.fillStyle = streakGradient;
+                    sharpContext.fillRect(0, streakY - 2 * pixelRatio, width, 4 * pixelRatio);
+                }
+                sharpContext.globalAlpha = 1;
+                const hasCanvasFilter = typeof blurredContext.filter === 'string';
+                if (hasCanvasFilter) {
+                    blurredContext.filter = `blur(${Math.round(16 * pixelRatio)}px)`;
+                    blurredContext.drawImage(sharpScene, 0, 0);
+                    blurredContext.filter = 'none';
+                }
+                else {
+                    // Fallback blur: shrink in halves, then scale back up with smoothing.
+                    tinyScene.width = Math.max(1, Math.round(width / 8));
+                    tinyScene.height = Math.max(1, Math.round(height / 8));
+                    tinyContext.imageSmoothingEnabled = true;
+                    tinyContext.imageSmoothingQuality = 'high';
+                    tinyContext.drawImage(sharpScene, 0, 0, tinyScene.width, tinyScene.height);
+                    blurredContext.imageSmoothingEnabled = true;
+                    blurredContext.imageSmoothingQuality = 'high';
+                    blurredContext.drawImage(tinyScene, 0, 0, width, height);
+                }
+                blurredContext.fillStyle = palette.fog;
+                blurredContext.fillRect(0, 0, width, height);
+            }
+            function createStaticDrop() {
+                return { x: readRandom(0, canvasWidth), y: readRandom(0, canvasHeight), radius: readRandom(0.8, 2.8), velocityY: 0, stickUntil: 0, wobblePhase: 0, isRunning: false };
+            }
+            function resizeCanvas() {
+                const bounds = canvasElement.getBoundingClientRect();
+                pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+                canvasWidth = Math.max(1, bounds.width);
+                canvasHeight = Math.max(1, bounds.height);
+                for (const layerCanvas of [canvasElement, sharpScene, blurredScene, clearMask, clearLayer]) {
+                    layerCanvas.width = Math.round(canvasWidth * pixelRatio);
+                    layerCanvas.height = Math.round(canvasHeight * pixelRatio);
+                }
+                context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+                maskContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+                paintScene();
+                drops = Array.from({ length: RAIN_STATIC_DROP_COUNT }, createStaticDrop);
+                // Start with one wiped stroke so the effect reads before anyone touches it.
+                for (let seedStep = 0; seedStep <= 20; seedStep++)
+                    wipeAt(canvasWidth * (0.46 + seedStep * 0.022), canvasHeight * (0.2 + Math.sin(seedStep / 3) * 0.06), RAIN_WIPE_RADIUS * 1.1);
+            }
+            function wipeAt(x, y, radius) {
+                const wipeGradient = maskContext.createRadialGradient(x, y, 0, x, y, radius);
+                wipeGradient.addColorStop(0, 'rgba(0,0,0,1)');
+                wipeGradient.addColorStop(0.6, 'rgba(0,0,0,0.9)');
+                wipeGradient.addColorStop(1, 'rgba(0,0,0,0)');
+                maskContext.fillStyle = wipeGradient;
+                maskContext.beginPath();
+                maskContext.arc(x, y, radius, 0, Math.PI * 2);
+                maskContext.fill();
+            }
+            function refogMask(elapsedSeconds) {
+                maskContext.save();
+                maskContext.globalCompositeOperation = 'destination-out';
+                maskContext.fillStyle = `rgba(0,0,0,${Math.min(1, elapsedSeconds / options.refogSeconds * 2.2).toFixed(4)})`;
+                maskContext.fillRect(0, 0, canvasWidth, canvasHeight);
+                maskContext.restore();
+            }
+            function drawDrop(drop) {
+                const stretch = drop.isRunning ? 1.25 : 1;
+                const radiusX = drop.radius;
+                const radiusY = drop.radius * stretch;
+                context.save();
+                context.beginPath();
+                context.ellipse(drop.x, drop.y, radiusX, radiusY, 0, 0, Math.PI * 2);
+                context.clip();
+                // A drop is a tiny lens: it shows the scene behind it upside down and shrunk.
+                const sourceSize = drop.radius * 7 * pixelRatio;
+                context.translate(drop.x, drop.y);
+                context.scale(1, -1);
+                context.drawImage(sharpScene, drop.x * pixelRatio - sourceSize / 2, drop.y * pixelRatio - sourceSize / 2, sourceSize, sourceSize, -radiusX * 1.1, -radiusY * 1.1, radiusX * 2.2, radiusY * 2.2);
+                context.restore();
+                context.beginPath();
+                context.ellipse(drop.x, drop.y + radiusY * 0.12, radiusX, radiusY * 0.92, 0, 0.15 * Math.PI, 0.85 * Math.PI);
+                context.strokeStyle = palette.dropRim;
+                context.lineWidth = Math.max(0.6, drop.radius * 0.28);
+                context.stroke();
+                context.fillStyle = palette.dropHighlight;
+                context.beginPath();
+                context.ellipse(drop.x - radiusX * 0.32, drop.y - radiusY * 0.38, radiusX * 0.22, radiusY * 0.16, -0.5, 0, Math.PI * 2);
+                context.fill();
+            }
+            function updateDrops(elapsedSeconds, now) {
+                if (now > nextRunnerAt && drops.filter((drop) => drop.isRunning).length < options.runningDropLimit) {
+                    nextRunnerAt = now + readRandom(500, 1500);
+                    drops.push({ x: readRandom(8, canvasWidth - 8), y: readRandom(-10, canvasHeight * 0.4), radius: readRandom(3.2, 5.6), velocityY: 0, stickUntil: now + readRandom(100, 600), wobblePhase: readRandom(0, 6), isRunning: true });
+                }
+                for (let dropIndex = drops.length - 1; dropIndex >= 0; dropIndex--) {
+                    const drop = drops[dropIndex];
+                    if (!drop.isRunning)
+                        continue;
+                    if (now < drop.stickUntil)
+                        continue;
+                    drop.velocityY = Math.min(drop.velocityY + 260 * elapsedSeconds, 60 + drop.radius * 22);
+                    if (Math.random() < elapsedSeconds * 0.9) {
+                        drop.stickUntil = now + readRandom(80, 420);
+                        drop.velocityY *= 0.2;
+                    }
+                    const previousY = drop.y;
+                    drop.y += drop.velocityY * elapsedSeconds;
+                    drop.wobblePhase += elapsedSeconds * 6;
+                    drop.x += Math.sin(drop.wobblePhase) * 0.25;
+                    for (let trailY = previousY; trailY < drop.y; trailY += 2)
+                        wipeAt(drop.x, trailY, drop.radius * 1.15);
+                    if (Math.random() < elapsedSeconds * 3)
+                        drops.push({ x: drop.x + readRandom(-1, 1), y: previousY, radius: drop.radius * readRandom(0.22, 0.4), velocityY: 0, stickUntil: 0, wobblePhase: 0, isRunning: false });
+                    for (let otherIndex = drops.length - 1; otherIndex >= 0; otherIndex--) {
+                        const otherDrop = drops[otherIndex];
+                        if (otherDrop === drop || otherDrop.isRunning)
+                            continue;
+                        if (Math.hypot(otherDrop.x - drop.x, otherDrop.y - drop.y) < drop.radius + otherDrop.radius) {
+                            drop.radius = Math.min(7, Math.hypot(drop.radius, otherDrop.radius * 0.5));
+                            drops.splice(otherIndex, 1);
+                            if (otherIndex < dropIndex)
+                                dropIndex--;
+                        }
+                    }
+                    if (drop.y - drop.radius > canvasHeight)
+                        drops.splice(dropIndex, 1);
+                }
+                const staticDropCount = drops.filter((drop) => !drop.isRunning).length;
+                if (staticDropCount > RAIN_STATIC_DROP_COUNT * 1.6)
+                    drops.splice(drops.findIndex((drop) => !drop.isRunning), 1);
+                if (Math.random() < elapsedSeconds * 6 && staticDropCount < RAIN_STATIC_DROP_COUNT * 1.4)
+                    drops.push(createStaticDrop());
+            }
+            function drawFrame() {
+                context.save();
+                context.setTransform(1, 0, 0, 1, 0, 0);
+                context.drawImage(blurredScene, 0, 0);
+                layerContext.globalCompositeOperation = 'source-over';
+                layerContext.clearRect(0, 0, clearLayer.width, clearLayer.height);
+                layerContext.drawImage(sharpScene, 0, 0);
+                layerContext.globalCompositeOperation = 'destination-in';
+                layerContext.drawImage(clearMask, 0, 0);
+                context.drawImage(clearLayer, 0, 0);
+                context.restore();
+                for (const drop of drops)
+                    drawDrop(drop);
+            }
+            function stepFrame(now) {
+                frameId = 0;
+                const elapsedSeconds = lastFrameTime ? Math.min(0.05, (now - lastFrameTime) / 1000) : 0.016;
+                lastFrameTime = now;
+                refogMask(elapsedSeconds);
+                updateDrops(elapsedSeconds, now);
+                drawFrame();
+                requestFrame();
+            }
+            function requestFrame() {
+                if (frameId || !isVisible)
+                    return;
+                if (reducedMotionQuery.matches) {
+                    drawFrame();
+                    return;
+                }
+                frameId = requestAnimationFrame(stepFrame);
+            }
+            function handlePointerMove(pointerEvent) {
+                const bounds = canvasElement.getBoundingClientRect();
+                const pointerX = pointerEvent.clientX - bounds.left;
+                const pointerY = pointerEvent.clientY - bounds.top;
+                const startPoint = lastPointer ?? { x: pointerX, y: pointerY };
+                const distance = Math.hypot(pointerX - startPoint.x, pointerY - startPoint.y);
+                const stepCount = Math.max(1, Math.ceil(distance / 6));
+                for (let stepIndex = 1; stepIndex <= stepCount; stepIndex++) {
+                    const wipeX = startPoint.x + ((pointerX - startPoint.x) * stepIndex) / stepCount;
+                    const wipeY = startPoint.y + ((pointerY - startPoint.y) * stepIndex) / stepCount;
+                    wipeAt(wipeX, wipeY, RAIN_WIPE_RADIUS);
+                    drops = drops.filter((drop) => drop.isRunning || Math.hypot(drop.x - wipeX, drop.y - wipeY) > RAIN_WIPE_RADIUS * 0.8);
+                }
+                lastPointer = { x: pointerX, y: pointerY };
+                requestFrame();
+            }
+            function handlePointerLeave() {
+                lastPointer = null;
+            }
+            function handleReducedMotionChange() {
+                if (frameId) {
+                    cancelAnimationFrame(frameId);
+                    frameId = 0;
+                }
+                lastFrameTime = 0;
+                requestFrame();
+            }
+            resizeCanvas();
+            const resizeObserver = 'ResizeObserver' in window ? new ResizeObserver(() => { resizeCanvas(); drawFrame(); }) : null;
+            resizeObserver?.observe(canvasElement);
+            const visibilityObserver = 'IntersectionObserver' in window
+                ? new IntersectionObserver(([visibilityEntry]) => {
+                    isVisible = visibilityEntry.isIntersecting;
+                    lastFrameTime = 0;
+                    if (!isVisible && frameId) {
+                        cancelAnimationFrame(frameId);
+                        frameId = 0;
+                    }
+                    else
+                        requestFrame();
+                })
+                : null;
+            visibilityObserver?.observe(root);
+            root.addEventListener('pointermove', handlePointerMove);
+            root.addEventListener('pointerleave', handlePointerLeave);
+            reducedMotionQuery.addEventListener('change', handleReducedMotionChange);
+            requestFrame();
+            return () => {
+                if (frameId)
+                    cancelAnimationFrame(frameId);
+                resizeObserver?.disconnect();
+                visibilityObserver?.disconnect();
+                root.removeEventListener('pointermove', handlePointerMove);
+                root.removeEventListener('pointerleave', handlePointerLeave);
+                reducedMotionQuery.removeEventListener('change', handleReducedMotionChange);
+            };
+        }
+
+        mount(document.querySelector('[data-tessera-root]'), {"runningDropLimit":6,"refogSeconds":6,"palette":{"skyTop":"#05070f","skyBottom":"#141a2e","lightColors":["#f59e0b","#ec4899","#22d3ee","#fde68a","#a78bfa"],"fog":"rgba(148,163,184,0.10)","dropRim":"rgba(255,255,255,0.16)","dropHighlight":"rgba(255,255,255,0.7)"}})
+      })()
+    </script>
+  </body>
+</html>

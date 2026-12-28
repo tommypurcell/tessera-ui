@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en" class="font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trail Delivery Tracker</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-xl bg-white p-6">
+    <section data-tessera-root class="w-full overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm" aria-labelledby="trail-tracker-title">
+      <div data-trail-scene class="relative h-[250px] overflow-hidden bg-emerald-100">
+        <canvas data-trail-canvas class="absolute inset-0 size-full" aria-hidden="true"></canvas>
+        <div class="pointer-events-none absolute inset-x-0 top-0 h-20 backdrop-blur-[3px] [mask-image:linear-gradient(to_bottom,black,transparent)]" aria-hidden="true"></div>
+        <div class="pointer-events-none absolute inset-x-0 bottom-0 h-16 backdrop-blur-[2px] [mask-image:linear-gradient(to_top,black,transparent)]" aria-hidden="true"></div>
+        <div data-distance-chip class="pointer-events-none absolute top-0 left-0 will-change-transform" aria-hidden="true">
+          <div class="flex items-center gap-1 rounded-full bg-white/95 py-0.5 pr-2 pl-1 text-[11px] font-semibold whitespace-nowrap text-gray-900 shadow-md ring-1 ring-black/5 tabular-nums">
+            <span class="grid size-4 place-items-center rounded-full bg-rose-500 text-white">
+              <svg class="size-2.5" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.5a4.5 4.5 0 0 0-4.5 4.5c0 3.2 4.5 8.5 4.5 8.5s4.5-5.3 4.5-8.5A4.5 4.5 0 0 0 8 1.5Zm0 6.2a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4Z" /></svg>
+            </span>
+            <span data-distance-display>620 m</span>
+          </div>
+          <div class="mx-auto h-2 w-px bg-white/90"></div>
+        </div>
+        <span class="absolute top-3 left-3 rounded-full bg-black/35 px-2 py-0.5 text-[11px] font-medium text-white backdrop-blur">Live</span>
+      </div>
+      <div class="p-4">
+        <div class="flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <p class="text-xs text-gray-500">Order #4821 · 3 items</p>
+            <h2 id="trail-tracker-title" class="mt-0.5 text-sm font-semibold text-gray-900">Your parcel is on the trail</h2>
+          </div>
+          <div class="shrink-0 text-right">
+            <p class="text-xs text-gray-500">Arrives in</p>
+            <p data-eta-display class="text-lg leading-tight font-semibold whitespace-nowrap text-gray-900 tabular-nums">8 min</p>
+          </div>
+        </div>
+        <div class="mt-3 h-1.5 overflow-hidden rounded-full bg-gray-100">
+          <div data-progress-bar class="h-full origin-left rounded-full bg-gradient-to-r from-emerald-500 to-lime-400 will-change-transform" style="transform: scaleX(0.3)"></div>
+        </div>
+        <ol class="mt-3 grid grid-cols-3 gap-2 text-[11px] font-medium" aria-label="Delivery steps">
+          <li data-step data-state="done" class="group flex items-center gap-1.5 text-gray-400 data-[state=current]:text-gray-900 data-[state=done]:text-emerald-700">
+            <span class="size-2 shrink-0 rounded-full bg-gray-300 group-data-[state=current]:bg-emerald-500 group-data-[state=current]:ring-4 group-data-[state=current]:ring-emerald-500/20 group-data-[state=done]:bg-emerald-600"></span>Packed
+          </li>
+          <li data-step data-state="current" aria-current="step" class="group flex items-center gap-1.5 text-gray-400 data-[state=current]:text-gray-900 data-[state=done]:text-emerald-700">
+            <span class="size-2 shrink-0 rounded-full bg-gray-300 group-data-[state=current]:bg-emerald-500 group-data-[state=current]:ring-4 group-data-[state=current]:ring-emerald-500/20 group-data-[state=done]:bg-emerald-600"></span>On the way
+          </li>
+          <li data-step data-state="upcoming" class="group flex items-center gap-1.5 text-gray-400 data-[state=current]:text-gray-900 data-[state=done]:text-emerald-700">
+            <span class="size-2 shrink-0 rounded-full bg-gray-300 group-data-[state=current]:bg-emerald-500 group-data-[state=current]:ring-4 group-data-[state=current]:ring-emerald-500/20 group-data-[state=done]:bg-emerald-600"></span>At your door
+          </li>
+        </ol>
+        <div class="mt-3 flex items-center justify-between gap-3 border-t border-gray-100 pt-3">
+          <p data-status-display class="min-w-0 truncate text-xs text-gray-500">On the way, 620 m away</p>
+          <span data-status-announcer class="sr-only" role="status" aria-live="polite"></span>
+          <button type="button" data-replay-button class="shrink-0 rounded-md border border-gray-200 px-2 py-1 text-xs font-medium text-gray-700 hover:bg-gray-50 focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white focus-visible:outline-none">Replay</button>
+        </div>
+      </div>
+    </section>
+    <script>
+      ;(function () {
+        "use strict";
+        const TRAIL_CAMERA_GAP = 2.6;
+        const TRAIL_VIEW_DISTANCE = 15;
+        const TRAIL_VAN_START_DEPTH = 3;
+        const TRAIL_DOOR_DEPTH = 40;
+        const TRAIL_VAN_END_DEPTH = TRAIL_DOOR_DEPTH - 1.6;
+        const TRAIL_STEP_LABELS = ['Packed', 'On the way', 'At your door'];
+        function mount(root, options) {
+            const canvasElement = root.querySelector('[data-trail-canvas]');
+            const sceneElement = root.querySelector('[data-trail-scene]');
+            const distanceChip = root.querySelector('[data-distance-chip]');
+            const distanceDisplay = root.querySelector('[data-distance-display]');
+            const etaDisplay = root.querySelector('[data-eta-display]');
+            const statusDisplay = root.querySelector('[data-status-display]');
+            const statusAnnouncer = root.querySelector('[data-status-announcer]');
+            const progressBar = root.querySelector('[data-progress-bar]');
+            const stepElements = Array.from(root.querySelectorAll('[data-step]'));
+            const replayButton = root.querySelector('[data-replay-button]');
+            const drawingContext = canvasElement.getContext('2d');
+            if (!drawingContext)
+                return () => { };
+            const context = drawingContext;
+            const palette = options.palette;
+            const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+            let canvasWidth = 0;
+            let canvasHeight = 0;
+            let horizonY = 0;
+            let focalLength = 0;
+            let cameraSway = 0;
+            let targetSway = 0;
+            let cameraDepth = 0;
+            let cameraLateral = 0;
+            let tripStartedAt = performance.now();
+            let arrivedAt = 0;
+            let frameId = 0;
+            let isVisible = true;
+            let lastAnnouncedStatus = '';
+            const trees = [];
+            for (let treeIndex = 0; treeIndex < 130; treeIndex++) {
+                const seed = Math.sin(treeIndex * 91.7) * 43758.5453;
+                const random = seed - Math.floor(seed);
+                const seedSecond = Math.sin(treeIndex * 17.3 + 4) * 24634.6345;
+                const randomSecond = seedSecond - Math.floor(seedSecond);
+                const side = treeIndex % 2 === 0 ? -1 : 1;
+                const depth = random * (TRAIL_DOOR_DEPTH + 6);
+                if (Math.abs(depth - TRAIL_DOOR_DEPTH) < 1.4)
+                    continue;
+                trees.push({ lateral: readTrailCenter(depth) + side * (1.7 + randomSecond * 3.6), depth, size: 0.8 + randomSecond * 0.7, tint: random });
+            }
+            trees.sort((firstTree, secondTree) => secondTree.depth - firstTree.depth);
+            function readTrailCenter(depth) {
+                return Math.sin(depth * 0.5 + 0.4) * 1.7 + Math.sin(depth * 0.21) * 0.8;
+            }
+            // depth is a world distance along the trail; the camera chases the van.
+            function projectPoint(lateral, depth, height) {
+                const relativeDepth = Math.max(0.2, depth - cameraDepth);
+                const relativeLateral = lateral - cameraLateral - cameraSway;
+                return {
+                    x: canvasWidth / 2 + (relativeLateral * focalLength) / relativeDepth,
+                    y: horizonY + ((1.2 - height) * focalLength) / relativeDepth,
+                    scale: focalLength / relativeDepth,
+                };
+            }
+            function resizeCanvas() {
+                const bounds = canvasElement.getBoundingClientRect();
+                const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+                canvasWidth = Math.max(1, bounds.width);
+                canvasHeight = Math.max(1, bounds.height);
+                canvasElement.width = Math.round(canvasWidth * pixelRatio);
+                canvasElement.height = Math.round(canvasHeight * pixelRatio);
+                context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+                horizonY = canvasHeight * 0.3;
+                focalLength = (canvasHeight - horizonY) * 1.05;
+            }
+            function drawGround() {
+                const skyGradient = context.createLinearGradient(0, 0, 0, horizonY + 20);
+                skyGradient.addColorStop(0, palette.skyTop);
+                skyGradient.addColorStop(1, palette.skyBottom);
+                context.fillStyle = skyGradient;
+                context.fillRect(0, 0, canvasWidth, horizonY + 20);
+                const groundGradient = context.createLinearGradient(0, horizonY, 0, canvasHeight);
+                groundGradient.addColorStop(0, palette.groundFar);
+                groundGradient.addColorStop(1, palette.groundNear);
+                context.fillStyle = groundGradient;
+                context.fillRect(0, horizonY, canvasWidth, canvasHeight - horizonY);
+            }
+            function drawTrail() {
+                const leftEdge = [];
+                const rightEdge = [];
+                for (let depth = cameraDepth + 0.5; depth <= Math.min(TRAIL_DOOR_DEPTH, cameraDepth + TRAIL_VIEW_DISTANCE); depth += 0.12) {
+                    const centerLateral = readTrailCenter(depth);
+                    leftEdge.push(projectPoint(centerLateral - 0.75, depth, 0));
+                    rightEdge.push(projectPoint(centerLateral + 0.75, depth, 0));
+                }
+                const trailGradient = context.createLinearGradient(0, horizonY, 0, canvasHeight);
+                trailGradient.addColorStop(0, palette.trailFar);
+                trailGradient.addColorStop(1, palette.trailNear);
+                context.beginPath();
+                leftEdge.forEach((edgePoint, edgeIndex) => (edgeIndex === 0 ? context.moveTo(edgePoint.x, edgePoint.y) : context.lineTo(edgePoint.x, edgePoint.y)));
+                for (let edgeIndex = rightEdge.length - 1; edgeIndex >= 0; edgeIndex--)
+                    context.lineTo(rightEdge[edgeIndex].x, rightEdge[edgeIndex].y);
+                context.closePath();
+                context.fillStyle = trailGradient;
+                context.fill();
+                context.strokeStyle = palette.trailEdge;
+                context.lineWidth = 1.5;
+                context.stroke();
+                // Wheel ruts give the trail its direction.
+                for (const rutOffset of [-0.32, 0.32]) {
+                    context.beginPath();
+                    const rutStartDepth = cameraDepth + 0.5;
+                    for (let depth = rutStartDepth; depth <= Math.min(TRAIL_DOOR_DEPTH, cameraDepth + TRAIL_VIEW_DISTANCE); depth += 0.2) {
+                        const rutPoint = projectPoint(readTrailCenter(depth) + rutOffset, depth, 0);
+                        if (depth === rutStartDepth)
+                            context.moveTo(rutPoint.x, rutPoint.y);
+                        else
+                            context.lineTo(rutPoint.x, rutPoint.y);
+                    }
+                    context.strokeStyle = palette.trailEdge;
+                    context.globalAlpha = 0.45;
+                    context.lineWidth = 1;
+                    context.stroke();
+                    context.globalAlpha = 1;
+                }
+            }
+            function drawTree(tree) {
+                const base = projectPoint(tree.lateral, tree.depth, 0);
+                if (base.x < -base.scale * 2 || base.x > canvasWidth + base.scale * 2)
+                    return;
+                const trunkHeight = 1.1 * tree.size * base.scale;
+                const trunkWidth = 0.16 * tree.size * base.scale;
+                const fogAmount = Math.min(1, (tree.depth - cameraDepth) / TRAIL_VIEW_DISTANCE);
+                context.globalAlpha = 1 - fogAmount * 0.55;
+                context.fillStyle = palette.trunk;
+                context.fillRect(base.x - trunkWidth / 2, base.y - trunkHeight, trunkWidth, trunkHeight);
+                const canopyRadius = 0.6 * tree.size * base.scale;
+                context.fillStyle = tree.tint > 0.5 ? palette.canopyDark : palette.canopyLight;
+                context.beginPath();
+                context.arc(base.x, base.y - trunkHeight - canopyRadius * 0.3, canopyRadius, 0, Math.PI * 2);
+                context.arc(base.x - canopyRadius * 0.6, base.y - trunkHeight + canopyRadius * 0.25, canopyRadius * 0.7, 0, Math.PI * 2);
+                context.arc(base.x + canopyRadius * 0.6, base.y - trunkHeight + canopyRadius * 0.2, canopyRadius * 0.72, 0, Math.PI * 2);
+                context.fill();
+                context.globalAlpha = 1;
+            }
+            function drawDestination(isArrived, timeSeconds) {
+                const depth = TRAIL_DOOR_DEPTH;
+                if (depth - cameraDepth > TRAIL_VIEW_DISTANCE + 2)
+                    return;
+                const base = projectPoint(readTrailCenter(depth), depth, 0);
+                const stumpWidth = 1.9 * base.scale;
+                const stumpHeight = 1.7 * base.scale;
+                context.fillStyle = palette.trunk;
+                context.beginPath();
+                context.ellipse(base.x, base.y - stumpHeight, stumpWidth / 2, stumpWidth * 0.12, 0, 0, Math.PI * 2);
+                context.rect(base.x - stumpWidth / 2, base.y - stumpHeight, stumpWidth, stumpHeight);
+                context.fill();
+                context.fillStyle = palette.canopyDark;
+                context.beginPath();
+                context.arc(base.x, base.y - stumpHeight - stumpWidth * 0.2, stumpWidth * 0.6, Math.PI, 0);
+                context.fill();
+                const doorWidth = stumpWidth * 0.34;
+                const doorHeight = stumpHeight * 0.55;
+                if (isArrived || palette.isNight) {
+                    const glowRadius = doorWidth * (isArrived ? 2.2 + Math.sin(timeSeconds * 3) * 0.2 : 1.5);
+                    const glow = context.createRadialGradient(base.x, base.y - doorHeight / 2, 0, base.x, base.y - doorHeight / 2, glowRadius);
+                    glow.addColorStop(0, palette.doorGlow);
+                    glow.addColorStop(1, 'rgba(0,0,0,0)');
+                    context.fillStyle = glow;
+                    context.fillRect(base.x - glowRadius, base.y - doorHeight / 2 - glowRadius, glowRadius * 2, glowRadius * 2);
+                }
+                context.fillStyle = palette.door;
+                context.beginPath();
+                context.moveTo(base.x - doorWidth / 2, base.y);
+                context.lineTo(base.x - doorWidth / 2, base.y - doorHeight + doorWidth / 2);
+                context.arc(base.x, base.y - doorHeight + doorWidth / 2, doorWidth / 2, Math.PI, 0);
+                context.lineTo(base.x + doorWidth / 2, base.y);
+                context.closePath();
+                context.fill();
+            }
+            function drawVan(depth, timeSeconds, isMoving) {
+                const lookAheadDepth = depth + 0.4;
+                const position = projectPoint(readTrailCenter(depth), depth, 0);
+                const ahead = projectPoint(readTrailCenter(lookAheadDepth), lookAheadDepth, 0);
+                const heading = Math.atan2(ahead.x - position.x, 40) * 0.6;
+                const bob = isMoving ? Math.sin(timeSeconds * 18) * 0.012 * position.scale : 0;
+                const bodyWidth = 0.62 * position.scale;
+                const bodyHeight = 0.5 * position.scale;
+                context.save();
+                context.translate(position.x, position.y - bob);
+                context.rotate(heading * 0.3);
+                if (palette.isNight) {
+                    const beam = context.createLinearGradient(0, -bodyHeight * 0.4, 0, -bodyHeight * 2.2);
+                    beam.addColorStop(0, 'rgba(254,240,138,0.32)');
+                    beam.addColorStop(1, 'rgba(254,240,138,0)');
+                    context.fillStyle = beam;
+                    context.beginPath();
+                    context.moveTo(-bodyWidth * 0.35, -bodyHeight * 0.4);
+                    context.lineTo(-bodyWidth * 0.9 + heading * bodyWidth * 2, -bodyHeight * 2.2);
+                    context.lineTo(bodyWidth * 0.9 + heading * bodyWidth * 2, -bodyHeight * 2.2);
+                    context.lineTo(bodyWidth * 0.35, -bodyHeight * 0.4);
+                    context.fill();
+                }
+                context.fillStyle = 'rgba(0,0,0,0.28)';
+                context.beginPath();
+                context.ellipse(0, 0, bodyWidth * 0.62, bodyHeight * 0.14, 0, 0, Math.PI * 2);
+                context.fill();
+                context.fillStyle = '#1f1f1f';
+                context.fillRect(-bodyWidth * 0.46, -bodyHeight * 0.22, bodyWidth * 0.18, bodyHeight * 0.24);
+                context.fillRect(bodyWidth * 0.28, -bodyHeight * 0.22, bodyWidth * 0.18, bodyHeight * 0.24);
+                context.fillStyle = palette.vanBody;
+                context.beginPath();
+                context.roundRect(-bodyWidth / 2, -bodyHeight * 1.05, bodyWidth, bodyHeight * 0.95, bodyWidth * 0.14);
+                context.fill();
+                context.fillStyle = palette.vanStripe;
+                context.fillRect(-bodyWidth / 2, -bodyHeight * 0.48, bodyWidth, bodyHeight * 0.38);
+                context.fillStyle = palette.vanRoof;
+                context.fillRect(-bodyWidth * 0.4, -bodyHeight * 1.16, bodyWidth * 0.8, bodyHeight * 0.1);
+                context.fillStyle = 'rgba(255,255,255,0.85)';
+                context.beginPath();
+                context.roundRect(-bodyWidth * 0.36, -bodyHeight * 0.92, bodyWidth * 0.72, bodyHeight * 0.3, bodyWidth * 0.05);
+                context.fill();
+                context.fillStyle = palette.isNight ? '#fde047' : '#fca5a5';
+                context.fillRect(-bodyWidth * 0.44, -bodyHeight * 0.42, bodyWidth * 0.1, bodyHeight * 0.1);
+                context.fillRect(bodyWidth * 0.34, -bodyHeight * 0.42, bodyWidth * 0.1, bodyHeight * 0.1);
+                context.restore();
+                return { x: position.x, y: position.y - bodyHeight * 1.3 };
+            }
+            function formatDistance(meters) {
+                if (meters >= 1000)
+                    return `${(meters / 1000).toFixed(1)} km`;
+                return `${Math.max(0, Math.round(meters / 10) * 10)} m`;
+            }
+            function updateStatus(progress) {
+                const remainingMeters = (1 - progress) * options.routeMeters;
+                const isArrived = progress >= 1;
+                const minutesLeft = Math.max(1, Math.ceil((1 - progress) * 12));
+                if (distanceDisplay)
+                    distanceDisplay.textContent = isArrived ? 'Here' : formatDistance(remainingMeters);
+                if (etaDisplay)
+                    etaDisplay.textContent = isArrived ? 'Delivered' : `${minutesLeft} min`;
+                const stepIndex = isArrived ? 2 : progress > 0.04 ? 1 : 0;
+                stepElements.forEach((stepElement, elementIndex) => {
+                    stepElement.setAttribute('data-state', elementIndex < stepIndex ? 'done' : elementIndex === stepIndex ? 'current' : 'upcoming');
+                    if (elementIndex === stepIndex)
+                        stepElement.setAttribute('aria-current', 'step');
+                    else
+                        stepElement.removeAttribute('aria-current');
+                });
+                if (progressBar)
+                    progressBar.style.transform = `scaleX(${Math.min(1, 0.08 + progress * 0.92).toFixed(4)})`;
+                const statusText = isArrived ? 'Delivered to your door' : `${TRAIL_STEP_LABELS[stepIndex]}, ${formatDistance(remainingMeters)} away`;
+                const announcedStatus = isArrived ? 'arrived' : TRAIL_STEP_LABELS[stepIndex];
+                if (statusDisplay)
+                    statusDisplay.textContent = statusText;
+                if (statusAnnouncer && announcedStatus !== lastAnnouncedStatus) {
+                    statusAnnouncer.textContent = isArrived ? 'Delivered to your door' : TRAIL_STEP_LABELS[stepIndex];
+                    lastAnnouncedStatus = announcedStatus;
+                }
+            }
+            function readProgress(now) {
+                if (reducedMotionQuery.matches)
+                    return 0.62;
+                return Math.min(1, (now - tripStartedAt) / (options.tripSeconds * 1000));
+            }
+            function drawScene(now) {
+                const timeSeconds = now / 1000;
+                const progress = readProgress(now);
+                const isArrived = progress >= 1;
+                if (isArrived && !arrivedAt)
+                    arrivedAt = now;
+                cameraSway += (targetSway - cameraSway) * 0.06;
+                const easedProgress = progress < 0.85 ? progress : 0.85 + (1 - Math.pow(1 - (progress - 0.85) / 0.15, 2)) * 0.15;
+                const vanDepth = TRAIL_VAN_START_DEPTH + (TRAIL_VAN_END_DEPTH - TRAIL_VAN_START_DEPTH) * easedProgress;
+                cameraDepth = vanDepth - TRAIL_CAMERA_GAP;
+                cameraLateral = readTrailCenter(vanDepth + 0.6) * 0.85;
+                drawGround();
+                drawTrail();
+                let chipAnchor = { x: 0, y: 0 };
+                let hasDrawnVan = false;
+                let hasDrawnDoor = false;
+                for (const tree of trees) {
+                    const relativeDepth = tree.depth - cameraDepth;
+                    if (relativeDepth > TRAIL_VIEW_DISTANCE || relativeDepth < 0.5)
+                        continue;
+                    if (!hasDrawnDoor && tree.depth < TRAIL_DOOR_DEPTH) {
+                        drawDestination(isArrived, timeSeconds);
+                        hasDrawnDoor = true;
+                    }
+                    if (!hasDrawnVan && tree.depth < vanDepth) {
+                        chipAnchor = drawVan(vanDepth, timeSeconds, !isArrived && !reducedMotionQuery.matches);
+                        hasDrawnVan = true;
+                    }
+                    drawTree(tree);
+                }
+                if (!hasDrawnDoor)
+                    drawDestination(isArrived, timeSeconds);
+                if (!hasDrawnVan)
+                    chipAnchor = drawVan(vanDepth, timeSeconds, !isArrived);
+                if (palette.isNight) {
+                    for (let fireflyIndex = 0; fireflyIndex < 14; fireflyIndex++) {
+                        const fireflyX = ((Math.sin(fireflyIndex * 12.9) * 0.5 + 0.5) * canvasWidth + Math.sin(timeSeconds * 0.6 + fireflyIndex) * 14) % canvasWidth;
+                        const fireflyY = horizonY + 10 + (Math.cos(fireflyIndex * 7.1) * 0.5 + 0.5) * (canvasHeight - horizonY - 30) + Math.cos(timeSeconds * 0.8 + fireflyIndex) * 8;
+                        context.fillStyle = `rgba(217,249,157,${(0.35 + 0.55 * (0.5 + 0.5 * Math.sin(timeSeconds * 2.2 + fireflyIndex * 1.7))).toFixed(3)})`;
+                        context.beginPath();
+                        context.arc(fireflyX, fireflyY, 1.4, 0, Math.PI * 2);
+                        context.fill();
+                    }
+                }
+                if (distanceChip)
+                    distanceChip.style.transform = `translate(${chipAnchor.x.toFixed(1)}px, ${chipAnchor.y.toFixed(1)}px) translate(-50%, -100%)`;
+                updateStatus(progress);
+                return isArrived;
+            }
+            function stepFrame(now) {
+                frameId = 0;
+                drawScene(now);
+                if (arrivedAt && now - arrivedAt > 3600) {
+                    tripStartedAt = now;
+                    arrivedAt = 0;
+                }
+                requestFrame();
+            }
+            function requestFrame() {
+                if (frameId || !isVisible)
+                    return;
+                if (reducedMotionQuery.matches) {
+                    drawScene(performance.now());
+                    return;
+                }
+                frameId = requestAnimationFrame(stepFrame);
+            }
+            function handlePointerMove(pointerEvent) {
+                const bounds = sceneElement.getBoundingClientRect();
+                targetSway = (((pointerEvent.clientX - bounds.left) / bounds.width) * 2 - 1) * 0.8;
+                requestFrame();
+            }
+            function handlePointerLeave() {
+                targetSway = 0;
+                requestFrame();
+            }
+            function handleReplayClick() {
+                tripStartedAt = performance.now();
+                arrivedAt = 0;
+                requestFrame();
+            }
+            function handleReducedMotionChange() {
+                if (frameId) {
+                    cancelAnimationFrame(frameId);
+                    frameId = 0;
+                }
+                requestFrame();
+            }
+            resizeCanvas();
+            const resizeObserver = 'ResizeObserver' in window ? new ResizeObserver(() => { resizeCanvas(); drawScene(performance.now()); }) : null;
+            resizeObserver?.observe(canvasElement);
+            const visibilityObserver = 'IntersectionObserver' in window
+                ? new IntersectionObserver(([visibilityEntry]) => {
+                    isVisible = visibilityEntry.isIntersecting;
+                    if (!isVisible && frameId) {
+                        cancelAnimationFrame(frameId);
+                        frameId = 0;
+                    }
+                    else
+                        requestFrame();
+                })
+                : null;
+            visibilityObserver?.observe(root);
+            sceneElement.addEventListener('pointermove', handlePointerMove);
+            sceneElement.addEventListener('pointerleave', handlePointerLeave);
+            replayButton?.addEventListener('click', handleReplayClick);
+            reducedMotionQuery.addEventListener('change', handleReducedMotionChange);
+            tripStartedAt = performance.now() - options.tripSeconds * 1000 * 0.18;
+            requestFrame();
+            return () => {
+                if (frameId)
+                    cancelAnimationFrame(frameId);
+                resizeObserver?.disconnect();
+                visibilityObserver?.disconnect();
+                sceneElement.removeEventListener('pointermove', handlePointerMove);
+                sceneElement.removeEventListener('pointerleave', handlePointerLeave);
+                replayButton?.removeEventListener('click', handleReplayClick);
+                reducedMotionQuery.removeEventListener('change', handleReducedMotionChange);
+            };
+        }
+
+        mount(document.querySelector('[data-tessera-root]'), {"routeMeters":760,"tripSeconds":16,"palette":{"skyTop":"#bfe3c8","skyBottom":"#e8f3d6","groundNear":"#3f7d4a","groundFar":"#b7d6a2","trailNear":"#c9a27a","trailFar":"#e5d3b5","trailEdge":"#8a6a48","trunk":"#6b4a32","canopyDark":"#2f6b3e","canopyLight":"#5c9a4f","vanBody":"#fff7ed","vanStripe":"#f43f5e","vanRoof":"#9a3412","door":"#b91c1c","doorGlow":"rgba(253,224,71,0.55)","isNight":false}})
+      })()
+    </script>
+  </body>
+</html>

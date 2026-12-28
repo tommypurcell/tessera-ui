@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "name": "application-live-vitals-monitor",
+  "title": "Live Vitals Monitor",
+  "description": "A bedside-style patient monitor where ECG, pleth and respiration traces sweep and erase ahead of the cursor, all driven by one heartbeat, so the heart-rate number, heart icon and cardiac-cycle ring pulse with the waves.",
+  "category": "application/data-display",
+  "section": "industry",
+  "tier": "pro",
+  "frameworks": ["html", "react"],
+  "styling": "tailwind",
+  "tags": ["health", "medical", "patient monitor", "ecg", "vitals", "waveform", "realtime", "canvas", "telemetry"],
+  "useWhen": [
+    "A telehealth, remote patient monitoring, clinical training or medical device dashboard needs live waveforms next to the numbers.",
+    "You stream heart, oxygen and breathing signals and want the classic sweep-and-erase monitor look people recognise from a ward.",
+    "A wearables or fitness product wants a 'live' detail view where the numbers visibly pulse with each beat."
+  ],
+  "avoidWhen": [
+    "Clinicians make care decisions from it; this demo synthesises its signals, so wire it to your validated device feed and alarm logic first.",
+    "You only need a row of static readings with normal ranges; use `application-vitals-stat-row`.",
+    "You need history over hours; use a line or area chart, the sweep shows only the last few seconds."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "Traces fill all width left of a fixed 92 px numbers column, so the sweep covers about 3 to 9 seconds depending on width; the canvas buffer is rebuilt and pre-filled on resize. The header keeps the cycle ring on the right and truncates the patient name; the bottom stats stay three columns at 320 px.",
+  "accessibility": [
+    "The canvas is aria-hidden; every reading is text in description lists (HR, SpO2, RR with alarm limits, plus NIBP, Temp and EtCO2) under a labelled section.",
+    "Numbers update in place without a live region, so screen readers are not flooded once per heartbeat.",
+    "Under prefers-reduced-motion the traces show one still full sweep and the heart icon does not pulse; the loop pauses off screen."
+  ],
+  "compatibleWith": ["application-vitals-stat-row", "application-heart-rate-zone-bar", "application-body-metrics-card"],
+  "variants": [
+    {
+      "id": "live-vitals-monitor-1",
+      "title": "Chart paper monitor",
+      "description": "Emerald ECG, sky pleth and amber respiration traces on a faint rose chart-paper grid inside a white card.",
+      "source": { "html": "../../../../public/examples/application/live-vitals-monitor/1.html", "tsx": "tsx/LiveVitalsMonitorVariant1.tsx" },
+      "appearance": "light",
+      "states": ["sweeping", "inspecting", "reduced-motion"],
+      "accessibility": ["Trace label colors are the 700 shades, which pass AA on white."]
+    },
+    {
+      "id": "live-vitals-monitor-1-dark",
+      "title": "Ward monitor (Dark)",
+      "description": "Glowing green, cyan and yellow traces on a black screen with a faint grid, like a bedside monitor, inside a gray-950 card.",
+      "source": { "html": "../../../../public/examples/application/live-vitals-monitor/1-dark.html", "tsx": "tsx/LiveVitalsMonitorVariant1Dark.tsx" },
+      "appearance": "dark",
+      "states": ["sweeping", "inspecting", "reduced-motion"],
+      "accessibility": ["Green-400, sky-400 and yellow-400 numbers on black pass AA."]
+    }
+  ]
+}

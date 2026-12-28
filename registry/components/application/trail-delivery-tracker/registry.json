@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "name": "application-trail-delivery-tracker",
+  "title": "Trail Delivery Tracker",
+  "description": "An order tracker with a live scene: a small van drives a winding forest trail toward a door, a distance chip rides above it counting down, and the ETA, progress bar and steps below update with it.",
+  "category": "application/data-display",
+  "section": "commerce",
+  "tier": "pro",
+  "frameworks": ["html", "react"],
+  "styling": "tailwind",
+  "tags": ["order tracking", "delivery", "shipment", "eta", "progress", "canvas", "map alternative", "status", "live"],
+  "useWhen": [
+    "A delivery, food or parcel app wants the last-mile tracking screen to feel alive and friendly instead of a plain stepper or a map.",
+    "You can report progress and remaining distance but have no live map or GPS tiles to show.",
+    "A brand with an illustrated or playful voice wants a signature 'on its way' moment for the order confirmation page or the app."
+  ],
+  "avoidWhen": [
+    "Customers need the real street position of the driver; use a map with a live marker.",
+    "You only need the four classic shipment stages with dates; use `application-order-status-tracker`.",
+    "The order list shows many shipments at once; one canvas scene per row is too heavy, use a compact status badge."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The 250 px scene canvas fills the card width at any size and redraws on resize; the camera chases the van so it stays in frame. The info area keeps order, title and ETA on one row; step labels wrap to two lines under 360 px and the status line truncates.",
+  "accessibility": [
+    "The scene and distance chip are aria-hidden; the same facts are in text: ETA, a three-item ordered list with aria-current on the current step, and a status line.",
+    "A visually hidden polite live region announces only step changes (On the way, Delivered), not every metre.",
+    "Under prefers-reduced-motion the van stops at a still mid-route frame; the loop pauses off screen. Replay is a real button with a focus ring."
+  ],
+  "compatibleWith": ["application-order-status-tracker", "application-delivery-slot-picker", "application-claim-status-tracker"],
+  "variants": [
+    {
+      "id": "trail-delivery-tracker-1",
+      "title": "Day trail tracker",
+      "description": "A cream and coral van on a sandy trail through a sunny green forest, with an emerald progress bar and steps on a white card.",
+      "source": { "html": "../../../../public/examples/application/trail-delivery-tracker/1.html", "tsx": "tsx/TrailDeliveryTrackerVariant1.tsx" },
+      "appearance": "light",
+      "states": ["packed", "on-the-way", "arrived", "reduced-motion"],
+      "accessibility": ["Step state is shown by dot style and text color, and exposed with aria-current, not color alone."]
+    },
+    {
+      "id": "trail-delivery-tracker-1-dark",
+      "title": "Night trail tracker (Dark)",
+      "description": "The same drive at night: headlights sweep the trail, fireflies float, and the door glows amber on arrival, on a gray-900 card.",
+      "source": { "html": "../../../../public/examples/application/trail-delivery-tracker/1-dark.html", "tsx": "tsx/TrailDeliveryTrackerVariant1Dark.tsx" },
+      "appearance": "dark",
+      "states": ["packed", "on-the-way", "arrived", "reduced-motion"],
+      "accessibility": ["Emerald-300 and white text on gray-900 keep AA contrast."]
+    }
+  ]
+}
