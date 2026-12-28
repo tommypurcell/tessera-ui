@@ -206,9 +206,6 @@
           let pointerX = null
           let workingTimerId = 0
           let encoreCount = 0
-          let isVisible = true
-          let ambientPieces = []
-          let pointerY = null
           function resizeCanvas() {
             const pixelRatio = Math.min(window.devicePixelRatio || 1, 2)
             canvasWidth = root.clientWidth
@@ -358,49 +355,6 @@
             }
             drawingContext.restore()
           }
-          // A few pieces float up behind the button while idle, so the card already hints at the party.
-          function seedAmbientPieces() {
-            ambientPieces = []
-            const ambientCount = Math.round(Math.min(34, Math.max(18, canvasWidth / 16)))
-            for (let pieceIndex = 0; pieceIndex < ambientCount; pieceIndex++) {
-              const piece = createPiece(
-                randomBetween(0, canvasWidth),
-                randomBetween(0, canvasHeight),
-                -Math.PI / 2,
-                randomBetween(0.15, 0.45),
-              )
-              piece.size *= 0.8
-              ambientPieces.push(piece)
-            }
-          }
-          function stepAmbientPieces(frameScale) {
-            const ambientOpacity = root.dataset.state === 'idle' ? 0.5 : 0.18
-            for (const piece of ambientPieces) {
-              piece.wobblePhase += 0.03 * frameScale
-              piece.flipPhase += piece.flipSpeed * 0.35 * frameScale
-              piece.rotation += piece.spin * 0.25 * frameScale
-              let pushX = 0
-              let pushY = 0
-              if (pointerX !== null && pointerY !== null) {
-                const distanceX = piece.x - pointerX
-                const distanceY = piece.y - pointerY
-                const distance = Math.hypot(distanceX, distanceY) || 1
-                if (distance < 90) {
-                  pushX = (distanceX / distance) * (90 - distance) * 0.04
-                  pushY = (distanceY / distance) * (90 - distance) * 0.04
-                }
-              }
-              piece.x += (Math.sin(piece.wobblePhase) * 0.35 + pushX) * frameScale
-              piece.y += (piece.velocityY + pushY) * frameScale
-              if (piece.y < -16) {
-                piece.y = canvasHeight + 12
-                piece.x = randomBetween(0, canvasWidth)
-              }
-              if (piece.x < -16) piece.x = canvasWidth + 12
-              if (piece.x > canvasWidth + 16) piece.x = -12
-              drawPiece(piece, ambientOpacity)
-            }
-          }
           function drawShockRings(now) {
             shockRings = shockRings.filter((ring) => now - ring.startedAt < SHOCK_RING_MS)
             for (const ring of shockRings) {
@@ -429,7 +383,6 @@
             const frameScale = lastFrameTime ? Math.min(2.5, (now - lastFrameTime) / 16.67) : 1
             lastFrameTime = now
             drawingContext.clearRect(0, 0, canvasWidth, canvasHeight)
-            stepAmbientPieces(isReducedMotion() ? 0 : frameScale)
             drawShockRings(now)
             const floorY = canvasHeight - 4
             const survivors = []
@@ -463,8 +416,7 @@
               survivors.push(piece)
             }
             pieces = survivors
-            const isAmbientRunning = isVisible && !isReducedMotion() && ambientPieces.length > 0
-            if (pieces.length > 0 || shockRings.length > 0 || isAmbientRunning) requestFrame()
+            if (pieces.length > 0 || shockRings.length > 0) requestFrame()
             else lastFrameTime = 0
           }
           function requestFrame() {
@@ -523,7 +475,6 @@
           function handlePointerMove(pointerEvent) {
             const rootBox = root.getBoundingClientRect()
             pointerX = pointerEvent.clientX - rootBox.left
-            pointerY = pointerEvent.clientY - rootBox.top
             const buttonBox = buttonElement.getBoundingClientRect()
             const relativeX = (pointerEvent.clientX - buttonBox.left) / buttonBox.width
             const relativeY = (pointerEvent.clientY - buttonBox.top) / buttonBox.height
@@ -543,7 +494,6 @@
           }
           function handlePointerLeave() {
             pointerX = null
-            pointerY = null
             buttonElement.style.setProperty('--pull-x', '0px')
             buttonElement.style.setProperty('--pull-y', '0px')
             buttonElement.style.setProperty('--glow-x', '50%')
@@ -553,21 +503,10 @@
             'ResizeObserver' in window
               ? new ResizeObserver(() => {
                   resizeCanvas()
-                  seedAmbientPieces()
                 })
               : null
           resizeObserver?.observe(root)
           resizeCanvas()
-          seedAmbientPieces()
-          const visibilityObserver =
-            'IntersectionObserver' in window
-              ? new IntersectionObserver(([visibilityEntry]) => {
-                  isVisible = visibilityEntry.isIntersecting
-                  if (isVisible) requestFrame()
-                })
-              : null
-          visibilityObserver?.observe(root)
-          requestFrame()
           buttonElement.addEventListener('click', handleButtonClick)
           resetButton.addEventListener('click', handleReset)
           root.addEventListener('pointermove', handlePointerMove)
@@ -577,7 +516,6 @@
             if (frameId) cancelAnimationFrame(frameId)
             window.clearTimeout(workingTimerId)
             resizeObserver?.disconnect()
-            visibilityObserver?.disconnect()
             buttonElement.removeEventListener('click', handleButtonClick)
             resetButton.removeEventListener('click', handleReset)
             root.removeEventListener('pointermove', handlePointerMove)
