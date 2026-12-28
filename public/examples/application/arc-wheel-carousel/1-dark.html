@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en" class="dark bg-gray-950 font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Arc Wheel Carousel (dark)</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-2xl bg-gray-950 p-4 sm:p-6">
+    <section data-tessera-root class="w-full overflow-hidden rounded-3xl border border-gray-800 bg-gray-950" aria-label="Collection wheel" aria-roledescription="carousel">
+      <ol data-arc-items hidden>
+          <li data-title="Quicksilver" data-note="Liquid metal folds, cool light" class="bg-[radial-gradient(circle_at_30%_25%,#ffffff_0%,#cbd5e1_22%,#475569_48%,#e2e8f0_70%,#1e293b_100%)]"></li>
+          <li data-title="Loose silk" data-note="Ribbons of warm color in motion" class="bg-[conic-gradient(from_210deg_at_60%_40%,#f97316,#db2777,#7c3aed,#f97316)]"></li>
+          <li data-title="Tidepool" data-note="Deep teal glass with a bright crest" class="bg-[radial-gradient(circle_at_70%_30%,#a7f3d0_0%,#14b8a6_30%,#0f766e_60%,#042f2e_100%)]"></li>
+          <li data-title="Ember" data-note="A slow burn of orange and red" class="bg-[radial-gradient(circle_at_50%_80%,#fde68a_0%,#f97316_35%,#b91c1c_70%,#450a0a_100%)]"></li>
+          <li data-title="Orchid" data-note="Soft petals of violet and pink" class="bg-[conic-gradient(from_90deg_at_40%_60%,#f0abfc,#a855f7,#6366f1,#f0abfc)]"></li>
+          <li data-title="Halo ring" data-note="A bright ring around a dark core" class="bg-[radial-gradient(circle,#0f172a_0%,#0f172a_30%,#38bdf8_38%,#a78bfa_46%,#0f172a_60%)]"></li>
+          <li data-title="Aurora" data-note="Northern greens over midnight" class="bg-[linear-gradient(160deg,#0b1026_10%,#22c55e_45%,#a3e635_60%,#0b1026_95%)]"></li>
+          <li data-title="Graphite" data-note="Brushed dark metal, one highlight" class="bg-[linear-gradient(120deg,#111827_0%,#4b5563_40%,#f3f4f6_50%,#4b5563_60%,#111827_100%)]"></li>
+          <li data-title="Solar" data-note="Gold light pouring through haze" class="bg-[radial-gradient(circle_at_40%_35%,#fffbeb_0%,#fcd34d_25%,#d97706_60%,#78350f_100%)]"></li>
+          <li data-title="Blue hour" data-note="Indigo dusk with a cold glow" class="bg-[linear-gradient(200deg,#1e3a8a_0%,#6366f1_45%,#c7d2fe_75%,#eef2ff_100%)]"></li>
+      </ol>
+      <div data-arc-stage tabindex="0" class="relative h-64 cursor-grab touch-pan-y overflow-hidden select-none active:cursor-grabbing bg-[radial-gradient(ellipse_at_50%_120%,#1e1b4b_0%,#0e0e0f_60%)] focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-inset focus-visible:outline-none" aria-label="Turn the wheel with the left and right arrow keys"></div>
+      <div class="flex items-center gap-3 px-4 pt-1 pb-4">
+        <button type="button" data-arc-previous class="inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-white/15 text-gray-200 hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:outline-none" aria-label="Previous tile"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m12 5-5 5 5 5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="min-w-0 flex-1 text-center" aria-live="polite">
+          <p data-arc-title class="truncate text-base font-semibold tracking-tight transition-opacity duration-300 motion-reduce:transition-none text-white">Tidepool</p>
+          <p data-arc-note class="truncate text-xs transition-opacity duration-300 motion-reduce:transition-none text-gray-400">Deep teal glass with a bright crest</p>
+          <div data-arc-dots class="mt-2 flex justify-center gap-1" aria-hidden="true" data-dot-on="bg-white" data-dot-off="bg-white/15"></div>
+        </div>
+        <button type="button" data-arc-next class="inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-white/15 text-gray-200 hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:outline-none" aria-label="Next tile"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m8 5 5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </section>
+
+    <script>
+      ;(function () {
+        "use strict";
+        function wrapIndexOffset(indexOffset, tileCount) {
+            return ((indexOffset % tileCount) + tileCount * 1.5) % tileCount - tileCount / 2;
+        }
+        function mount(root, options) {
+            const stageElement = root.querySelector('[data-arc-stage]');
+            const titleDisplay = root.querySelector('[data-arc-title]');
+            const noteDisplay = root.querySelector('[data-arc-note]');
+            const dotsElement = root.querySelector('[data-arc-dots]');
+            const previousButton = root.querySelector('[data-arc-previous]');
+            const nextButton = root.querySelector('[data-arc-next]');
+            const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const dotOnClass = dotsElement.dataset.dotOn || 'bg-gray-900';
+            const dotOffClass = dotsElement.dataset.dotOff || 'bg-gray-200';
+            const tiles = Array.from(root.querySelectorAll('[data-arc-items] li')).map((itemElement, tileIndex) => {
+                const tileElement = document.createElement('div');
+                tileElement.className = `absolute top-0 left-0 size-24 cursor-pointer overflow-hidden rounded-[1.6rem] shadow-[0_18px_40px_-14px_rgba(15,23,42,0.55)] ring-1 ring-white/20 will-change-transform sm:size-28 ${itemElement.className}`;
+                tileElement.dataset.tileIndex = String(tileIndex);
+                const sheenElement = document.createElement('span');
+                sheenElement.className = 'pointer-events-none absolute inset-0 bg-[linear-gradient(105deg,transparent_30%,rgba(255,255,255,0.75)_48%,transparent_62%)] opacity-0 mix-blend-soft-light';
+                const glossElement = document.createElement('span');
+                glossElement.className = 'pointer-events-none absolute inset-x-2 top-1.5 h-1/3 rounded-t-[1.3rem] bg-gradient-to-b from-white/45 to-transparent';
+                tileElement.append(glossElement, sheenElement);
+                stageElement.appendChild(tileElement);
+                return { tileElement, sheenElement, title: itemElement.dataset.title || '', note: itemElement.dataset.note || '' };
+            });
+            const tileCount = tiles.length;
+            const dotElements = tiles.map(() => {
+                const dotElement = document.createElement('span');
+                dotElement.className = `h-1.5 w-1.5 rounded-full transition-all duration-300 ${dotOffClass}`;
+                dotsElement.appendChild(dotElement);
+                return dotElement;
+            });
+            let wheelPosition = ((options.initialIndex % tileCount) + tileCount) % tileCount;
+            let wheelVelocity = 0;
+            let snapTarget = wheelPosition;
+            let activeIndex = -1;
+            let isDragging = false;
+            let hasDragged = false;
+            let dragLastX = 0;
+            let dragLastTime = 0;
+            let frameId = 0;
+            let lastFrameTime = 0;
+            let isVisible = true;
+            let pointerRatioX = 0.5;
+            let sheenOffset = 0.5;
+            let elapsedSeconds = 0;
+            function readGeometry() {
+                const stageWidth = stageElement.clientWidth;
+                const stageHeight = stageElement.clientHeight;
+                const wheelRadius = Math.max(stageWidth * 0.62, 230);
+                return { stageWidth, stageHeight, wheelRadius, centerX: stageWidth / 2, centerY: stageHeight * 0.5 + wheelRadius };
+            }
+            function placeTiles() {
+                const { wheelRadius, centerX, centerY } = readGeometry();
+                const spacingRadians = (options.tileSpacingDegrees * Math.PI) / 180;
+                tiles.forEach(({ tileElement, sheenElement }, tileIndex) => {
+                    const indexOffset = wrapIndexOffset(tileIndex - wheelPosition, tileCount);
+                    const tileAngle = indexOffset * spacingRadians;
+                    const closeness = Math.exp(-indexOffset * indexOffset * 1.4);
+                    const hoverLift = Math.exp(-Math.pow((Math.sin(tileAngle) * wheelRadius) / Math.max(1, centerX) - (pointerRatioX - 0.5) * 2, 2) * 4) * 0.08;
+                    const tileScale = 0.78 + closeness * 0.5 + hoverLift;
+                    const tileX = centerX + Math.sin(tileAngle) * wheelRadius;
+                    const floatOffset = isReducedMotion ? 0 : Math.sin(elapsedSeconds * 1.7 + tileIndex) * (1.5 + closeness * 3);
+                    const tileY = centerY - Math.cos(tileAngle) * wheelRadius - closeness * 26 + floatOffset;
+                    const tileSize = tileElement.offsetWidth;
+                    tileElement.style.transform = `translate3d(${(tileX - tileSize / 2).toFixed(1)}px, ${(tileY - tileSize / 2).toFixed(1)}px, 0) rotate(${((tileAngle * 180) / Math.PI).toFixed(2)}deg) scale(${tileScale.toFixed(3)})`;
+                    tileElement.style.zIndex = String(100 - Math.round(Math.abs(indexOffset) * 10));
+                    tileElement.style.opacity = Math.abs(tileAngle) > 1.35 ? '0' : (0.6 + closeness * 0.4).toFixed(3);
+                    tileElement.style.filter = closeness > 0.6 ? '' : `saturate(${(0.55 + closeness * 0.6).toFixed(2)})`;
+                    sheenElement.style.opacity = (closeness * 0.9).toFixed(3);
+                    sheenElement.style.transform = `translateX(${((sheenOffset - 0.5) * 120).toFixed(1)}%)`;
+                });
+                const nearestIndex = ((Math.round(wheelPosition) % tileCount) + tileCount) % tileCount;
+                if (nearestIndex !== activeIndex)
+                    showCaption(nearestIndex);
+            }
+            function showCaption(nextIndex) {
+                activeIndex = nextIndex;
+                const activeTile = tiles[nextIndex];
+                titleDisplay.textContent = activeTile.title;
+                noteDisplay.textContent = activeTile.note;
+                if (!isReducedMotion) {
+                    titleDisplay.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'ease-out' });
+                    noteDisplay.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: 'ease-out' });
+                }
+                dotElements.forEach((dotElement, dotIndex) => {
+                    const isActive = dotIndex === nextIndex;
+                    dotElement.className = `h-1.5 rounded-full transition-all duration-300 ${isActive ? `w-4 ${dotOnClass}` : `w-1.5 ${dotOffClass}`}`;
+                });
+                root.dataset.activeIndex = String(nextIndex);
+            }
+            function turnTo(targetPosition) {
+                snapTarget = targetPosition;
+                if (isReducedMotion) {
+                    wheelPosition = targetPosition;
+                    wheelVelocity = 0;
+                    placeTiles();
+                    return;
+                }
+                requestFrame();
+            }
+            function runFrame(frameTime) {
+                frameId = 0;
+                if (!isVisible || document.hidden) {
+                    lastFrameTime = 0;
+                    return;
+                }
+                const deltaSeconds = lastFrameTime ? Math.min(frameTime - lastFrameTime, 50) / 1000 : 0.016;
+                lastFrameTime = frameTime;
+                elapsedSeconds += deltaSeconds;
+                if (!isDragging) {
+                    if (snapTarget === null) {
+                        wheelPosition += wheelVelocity * deltaSeconds;
+                        wheelVelocity *= Math.exp(-deltaSeconds * 3.2);
+                        if (Math.abs(wheelVelocity) < 1.2)
+                            snapTarget = Math.round(wheelPosition);
+                    }
+                    else {
+                        wheelVelocity += ((snapTarget - wheelPosition) * 120 - wheelVelocity * 16) * deltaSeconds;
+                        wheelPosition += wheelVelocity * deltaSeconds;
+                    }
+                }
+                sheenOffset += (pointerRatioX - sheenOffset) * (1 - Math.exp(-deltaSeconds * 6));
+                placeTiles();
+                const isMoving = isDragging || Math.abs(wheelVelocity) > 0.002 || (snapTarget !== null && Math.abs(snapTarget - wheelPosition) > 0.001) || Math.abs(pointerRatioX - sheenOffset) > 0.002;
+                if (!isMoving && snapTarget !== null && wheelPosition !== snapTarget) {
+                    wheelPosition = snapTarget;
+                    placeTiles();
+                }
+                // Keep a gentle float going; the loop stops off screen and never runs under Reduce Motion.
+                if (isMoving || !isReducedMotion)
+                    frameId = requestAnimationFrame(runFrame);
+            }
+            function requestFrame() {
+                if (!frameId && isVisible)
+                    frameId = requestAnimationFrame(runFrame);
+            }
+            const handlePointerDown = (pointerEvent) => {
+                isDragging = true;
+                hasDragged = false;
+                dragLastX = pointerEvent.clientX;
+                dragLastTime = pointerEvent.timeStamp;
+                wheelVelocity = 0;
+                snapTarget = null;
+                stageElement.setPointerCapture(pointerEvent.pointerId);
+                requestFrame();
+            };
+            const handlePointerMove = (pointerEvent) => {
+                const stageBounds = stageElement.getBoundingClientRect();
+                pointerRatioX = Math.max(0, Math.min(1, (pointerEvent.clientX - stageBounds.left) / Math.max(1, stageBounds.width)));
+                if (isDragging) {
+                    const { wheelRadius } = readGeometry();
+                    const spacingRadians = (options.tileSpacingDegrees * Math.PI) / 180;
+                    const deltaX = pointerEvent.clientX - dragLastX;
+                    const deltaTime = Math.max(1, pointerEvent.timeStamp - dragLastTime);
+                    const positionChange = -deltaX / (wheelRadius * spacingRadians);
+                    if (Math.abs(pointerEvent.clientX - dragLastX) > 0)
+                        hasDragged = hasDragged || Math.abs(deltaX) > 2;
+                    wheelPosition += positionChange;
+                    wheelVelocity = (positionChange / deltaTime) * 1000;
+                    dragLastX = pointerEvent.clientX;
+                    dragLastTime = pointerEvent.timeStamp;
+                }
+                if (isReducedMotion) {
+                    sheenOffset = pointerRatioX;
+                    placeTiles();
+                }
+                else
+                    requestFrame();
+            };
+            const handlePointerUp = (pointerEvent) => {
+                if (!isDragging)
+                    return;
+                isDragging = false;
+                if (stageElement.hasPointerCapture(pointerEvent.pointerId))
+                    stageElement.releasePointerCapture(pointerEvent.pointerId);
+                if (!hasDragged) {
+                    const tappedTile = document.elementFromPoint(pointerEvent.clientX, pointerEvent.clientY)?.closest('[data-tile-index]');
+                    if (tappedTile && stageElement.contains(tappedTile)) {
+                        const tappedIndex = Number(tappedTile.dataset.tileIndex);
+                        turnTo(Math.round(wheelPosition) + wrapIndexOffset(tappedIndex - Math.round(wheelPosition), tileCount));
+                        return;
+                    }
+                    turnTo(Math.round(wheelPosition));
+                    return;
+                }
+                if (isReducedMotion)
+                    turnTo(Math.round(wheelPosition + wheelVelocity * 0.25));
+                else {
+                    snapTarget = null;
+                    requestFrame();
+                }
+            };
+            const handlePointerLeave = () => {
+                pointerRatioX = 0.5;
+                requestFrame();
+            };
+            const handleKeydown = (keyEvent) => {
+                if (keyEvent.key === 'ArrowRight') {
+                    keyEvent.preventDefault();
+                    turnTo(Math.round(snapTarget ?? wheelPosition) + 1);
+                }
+                else if (keyEvent.key === 'ArrowLeft') {
+                    keyEvent.preventDefault();
+                    turnTo(Math.round(snapTarget ?? wheelPosition) - 1);
+                }
+            };
+            const handlePreviousClick = () => turnTo(Math.round(snapTarget ?? wheelPosition) - 1);
+            const handleNextClick = () => turnTo(Math.round(snapTarget ?? wheelPosition) + 1);
+            stageElement.addEventListener('pointerdown', handlePointerDown);
+            stageElement.addEventListener('pointermove', handlePointerMove);
+            stageElement.addEventListener('pointerup', handlePointerUp);
+            stageElement.addEventListener('pointercancel', handlePointerUp);
+            stageElement.addEventListener('pointerleave', handlePointerLeave);
+            stageElement.addEventListener('keydown', handleKeydown);
+            previousButton.addEventListener('click', handlePreviousClick);
+            nextButton.addEventListener('click', handleNextClick);
+            const resizeObserver = 'ResizeObserver' in window ? new ResizeObserver(() => placeTiles()) : null;
+            resizeObserver?.observe(stageElement);
+            const visibilityObserver = 'IntersectionObserver' in window
+                ? new IntersectionObserver((entryList) => {
+                    isVisible = entryList[entryList.length - 1].isIntersecting;
+                    lastFrameTime = 0;
+                    requestFrame();
+                })
+                : null;
+            visibilityObserver?.observe(root);
+            placeTiles();
+            requestFrame();
+            return () => {
+                cancelAnimationFrame(frameId);
+                resizeObserver?.disconnect();
+                visibilityObserver?.disconnect();
+                stageElement.removeEventListener('pointerdown', handlePointerDown);
+                stageElement.removeEventListener('pointermove', handlePointerMove);
+                stageElement.removeEventListener('pointerup', handlePointerUp);
+                stageElement.removeEventListener('pointercancel', handlePointerUp);
+                stageElement.removeEventListener('pointerleave', handlePointerLeave);
+                stageElement.removeEventListener('keydown', handleKeydown);
+                previousButton.removeEventListener('click', handlePreviousClick);
+                nextButton.removeEventListener('click', handleNextClick);
+                tiles.forEach(({ tileElement }) => tileElement.remove());
+                dotsElement.replaceChildren();
+            };
+        }
+
+        mount(document.querySelector('[data-tessera-root]'), { initialIndex: 2, tileSpacingDegrees: 22 })
+      })()
+    </script>
+  </body>
+</html>

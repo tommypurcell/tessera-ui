@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "name": "application-clip-reveal-showcase",
+  "title": "Clip Reveal Showcase",
+  "description": "A self-contained scroll stage for a product collection: scrolling first opens a small framed window into a full-bleed product strip with an animated clip-path, then the same scroll walks sideways through the products, with step buttons, a progress rail and products that tilt toward the pointer.",
+  "category": "application/scroll",
+  "section": "motion-and-effects",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "scroll",
+    "clip-path",
+    "reveal",
+    "showcase",
+    "product",
+    "sticky",
+    "horizontal-scroll",
+    "jewelry",
+    "sequence"
+  ],
+  "useWhen": [
+    "A premium product page wants one scroll gesture to unveil a collection and then step through its pieces.",
+    "You need the scroll effect inside a card or section, not hijacking the whole page, with buttons as an alternative to scrolling.",
+    "There are two to five hero products, each with a name, a line of detail and a price."
+  ],
+  "avoidWhen": [
+    "You need to scrub a rendered image sequence or video; use `application-scroll-mosaic-sequence`.",
+    "The collection is large or needs filtering; a grid or carousel is faster to browse.",
+    "The surrounding page already uses scroll-driven effects nearby; nested scroll areas stack up."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The stage is a 384 px tall inner scroller at every width; the window opens from the same percentage insets on phones and desktops, panels are full width, and the scroll length is a multiple of the stage height recomputed on resize.",
+  "accessibility": [
+    "The scroller is focusable with a label, so arrow keys, Page Down and Space scroll it; Previous and Next buttons jump between the intro and each product.",
+    "The step label is aria-live polite and reads Intro or n of 3; products are plain headings and text that stay in the reading order.",
+    "Under Reduce Motion the step buttons jump instantly instead of smooth scrolling and the rings stop easing toward the pointer."
+  ],
+  "compatibleWith": [
+    "application-scroll-mosaic-sequence",
+    "application-card-tunnel-gallery",
+    "marketing-product-gallery-cards"
+  ],
+  "variants": [
+    {
+      "id": "clip-reveal-showcase-1",
+      "title": "Collection behind a clip window",
+      "description": "A cream stage with a serif title; the window opens onto a white-to-stone strip of rose gold, silver and titanium rings.",
+      "source": {
+        "html": "../../../../public/examples/application/clip-reveal-showcase/1.html",
+        "tsx": "tsx/ClipRevealShowcaseVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "intro-slit",
+        "revealing",
+        "walking",
+        "last-product",
+        "pointer-tilt",
+        "reduced-motion"
+      ],
+      "accessibility": [
+        "Titles are stone-900 on cream and white, product notes stay above AA, and the scroller shows a stone-900 inset focus ring."
+      ]
+    },
+    {
+      "id": "clip-reveal-showcase-1-dark",
+      "title": "Collection behind a clip window (Dark)",
+      "description": "A near-black stage with stone-white type; the window opens onto a warm dark strip and an amber progress rail.",
+      "source": {
+        "html": "../../../../public/examples/application/clip-reveal-showcase/1-dark.html",
+        "tsx": "tsx/ClipRevealShowcaseVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "intro-slit",
+        "revealing",
+        "walking",
+        "last-product",
+        "pointer-tilt",
+        "reduced-motion"
+      ],
+      "accessibility": [
+        "Text is stone-100 on near-black; the focus ring and progress use amber-300 for contrast."
+      ]
+    }
+  ]
+}

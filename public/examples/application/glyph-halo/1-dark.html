@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en" class="dark bg-gray-950 font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Glyph Halo (dark)</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-md bg-gray-950 p-4 sm:p-6">
+    <section data-tessera-root class="w-full overflow-hidden rounded-3xl border border-gray-800 bg-gray-950" data-glyph-ink="#c7d2fe" data-glyph-head="#ffffff" data-glow-colors="#f97316,#ec4899,#8b5cf6,#0ea5e9" data-glow-strength="0.8" aria-label="Assistant status">
+      <div data-halo-stage class="relative mx-auto aspect-square w-full max-w-[19rem]">
+        <canvas data-halo-canvas class="absolute inset-0 size-full" aria-hidden="true"></canvas>
+        <div class="absolute inset-0 flex items-center justify-center">
+          <div data-halo-core class="flex size-16 items-center justify-center rounded-full bg-gray-900 shadow-[0_0_40px_-4px_rgba(139,92,246,0.7)] ring-1 ring-white/15 transition-transform duration-500 motion-reduce:transition-none">
+            <svg class="size-7 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5c.4 3.9 1.6 6.4 3.4 8 1.7 1.5 4 2.3 6.1 2.5-2.1.2-4.4 1-6.1 2.5-1.8 1.6-3 4.1-3.4 8-.4-3.9-1.6-6.4-3.4-8-1.7-1.5-4-2.3-6.1-2.5 2.1-.2 4.4-1 6.1-2.5 1.8-1.6 3-4.1 3.4-8Z"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-white/10 px-4 py-3.5">
+        <p class="text-center text-sm font-medium text-white">Atlas</p>
+        <p data-halo-status class="mt-0.5 text-center text-xs text-gray-400" aria-live="polite">Thinking: reading 12 sources</p>
+        <fieldset class="mt-3">
+          <legend class="sr-only">Assistant state</legend>
+          <div class="grid grid-cols-3 gap-1 rounded-full bg-white/5 p-1 ring-1 ring-white/10">
+            <label class="cursor-pointer"><input type="radio" name="glyph-halo-state" value="idle" class="peer sr-only" /><span class="block rounded-full py-1.5 text-center text-xs font-medium text-gray-400 transition peer-checked:bg-white/15 peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-violet-400">Idle</span></label>
+            <label class="cursor-pointer"><input type="radio" name="glyph-halo-state" value="thinking" class="peer sr-only" checked /><span class="block rounded-full py-1.5 text-center text-xs font-medium text-gray-400 transition peer-checked:bg-white/15 peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-violet-400">Thinking</span></label>
+            <label class="cursor-pointer"><input type="radio" name="glyph-halo-state" value="speaking" class="peer sr-only" /><span class="block rounded-full py-1.5 text-center text-xs font-medium text-gray-400 transition peer-checked:bg-white/15 peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-violet-400">Speaking</span></label>
+          </div>
+        </fieldset>
+      </div>
+    </section>
+
+    <script>
+      ;(function () {
+        "use strict";
+        const GLYPH_CELL_SIZE = 10;
+        const GLYPH_STATE_LOOKS = {
+            idle: { ringRadius: 0.35, ringWidth: 0.022, rainSpeed: 4, glowAmount: 0.35, spinSpeed: 0.12 },
+            thinking: { ringRadius: 0.34, ringWidth: 0.05, rainSpeed: 15, glowAmount: 1, spinSpeed: 0.6 },
+            speaking: { ringRadius: 0.36, ringWidth: 0.036, rainSpeed: 9, glowAmount: 0.8, spinSpeed: 0.3 },
+        };
+        const GLYPH_STATUS_TEXT = {
+            idle: 'Idle: ready when you are',
+            thinking: 'Thinking: reading 12 sources',
+            speaking: 'Speaking: answering out loud',
+        };
+        function hashCell(columnIndex, rowIndex) {
+            const value = Math.sin(columnIndex * 127.1 + rowIndex * 311.7) * 43758.5453;
+            return value - Math.floor(value);
+        }
+        function convertHexToRgbText(hexColor, alpha) {
+            const hexNumber = parseInt(hexColor.replace('#', ''), 16);
+            return `rgba(${hexNumber >> 16}, ${(hexNumber >> 8) & 255}, ${hexNumber & 255}, ${alpha})`;
+        }
+        function mount(root, options) {
+            const stageElement = root.querySelector('[data-halo-stage]');
+            const canvasElement = root.querySelector('[data-halo-canvas]');
+            const coreElement = root.querySelector('[data-halo-core]');
+            const statusDisplay = root.querySelector('[data-halo-status]');
+            const stateInputs = Array.from(root.querySelectorAll('input[type="radio"]'));
+            const context = canvasElement.getContext('2d');
+            const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const glyphInk = root.dataset.glyphInk || '#312e81';
+            const glyphHead = root.dataset.glyphHead || '#4f46e5';
+            const glowColors = (root.dataset.glowColors || '#fb923c,#f472b6,#818cf8,#38bdf8').split(',').map((colorText) => colorText.trim());
+            const glowStrength = Number(root.dataset.glowStrength || '0.6');
+            const isDarkSurface = (root.dataset.glyphHead || '').toLowerCase() === '#ffffff';
+            const radioGroupName = `glyph-halo-state-${Math.random().toString(36).slice(2, 8)}`;
+            let activeState = options.initialState;
+            const currentLook = { ...GLYPH_STATE_LOOKS[activeState] };
+            let columns = [];
+            let stageSize = 0;
+            let rowCount = 0;
+            let frameId = 0;
+            let lastFrameTime = 0;
+            let elapsedSeconds = 3;
+            let isVisible = true;
+            let pointerAngle = -Math.PI / 4;
+            let pointerTargetAngle = -Math.PI / 4;
+            let pointerPull = 0;
+            let pointerTargetPull = 0;
+            function buildColumns() {
+                const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+                stageSize = stageElement.clientWidth;
+                canvasElement.width = Math.max(1, Math.round(stageSize * pixelRatio));
+                canvasElement.height = Math.max(1, Math.round(stageSize * pixelRatio));
+                context?.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+                const columnCount = Math.ceil(stageSize / GLYPH_CELL_SIZE);
+                rowCount = Math.ceil(stageSize / GLYPH_CELL_SIZE);
+                columns = Array.from({ length: columnCount }, (_, columnIndex) => ({
+                    headRow: hashCell(columnIndex, 1) * rowCount * 1.5,
+                    speed: 0.6 + hashCell(columnIndex, 2) * 0.8,
+                    trailLength: 6 + Math.floor(hashCell(columnIndex, 3) * 10),
+                }));
+            }
+            function easeLookTowardState(deltaSeconds) {
+                const targetLook = GLYPH_STATE_LOOKS[activeState];
+                const easing = 1 - Math.exp(-deltaSeconds * 3.5);
+                currentLook.ringRadius += (targetLook.ringRadius - currentLook.ringRadius) * easing;
+                currentLook.ringWidth += (targetLook.ringWidth - currentLook.ringWidth) * easing;
+                currentLook.rainSpeed += (targetLook.rainSpeed - currentLook.rainSpeed) * easing;
+                currentLook.glowAmount += (targetLook.glowAmount - currentLook.glowAmount) * easing;
+                currentLook.spinSpeed += (targetLook.spinSpeed - currentLook.spinSpeed) * easing;
+            }
+            const glowCanvas = document.createElement('canvas');
+            const glowContext = glowCanvas.getContext('2d');
+            // A soft donut of light: alpha from a radial gradient, color from a conic gradient that turns
+            // with time and leans its brightest color toward the pointer. Built off screen, then laid on top.
+            function drawGlow(centerPoint, ringRadiusPixels, ringWidthPixels) {
+                if (!context || !glowContext)
+                    return;
+                if (glowCanvas.width !== canvasElement.width) {
+                    glowCanvas.width = canvasElement.width;
+                    glowCanvas.height = canvasElement.height;
+                }
+                const pixelRatio = canvasElement.width / Math.max(1, stageSize);
+                glowContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+                glowContext.globalCompositeOperation = 'source-over';
+                glowContext.clearRect(0, 0, stageSize, stageSize);
+                const spread = Math.min(ringWidthPixels * 2.4 + 14, stageSize / 2 - ringRadiusPixels - 2);
+                const innerRadius = Math.max(0, ringRadiusPixels - spread);
+                const outerRadius = ringRadiusPixels + spread;
+                const ringGradient = glowContext.createRadialGradient(centerPoint, centerPoint, innerRadius, centerPoint, centerPoint, outerRadius);
+                const peakAlpha = Math.min(1, glowStrength * currentLook.glowAmount * (0.75 + pointerPull * 0.25));
+                ringGradient.addColorStop(0, 'rgba(0, 0, 0, 0)');
+                ringGradient.addColorStop(0.5, `rgba(0, 0, 0, ${peakAlpha})`);
+                ringGradient.addColorStop(1, 'rgba(0, 0, 0, 0)');
+                glowContext.fillStyle = ringGradient;
+                glowContext.fillRect(0, 0, stageSize, stageSize);
+                glowContext.globalCompositeOperation = 'source-in';
+                const startAngle = elapsedSeconds * currentLook.spinSpeed + pointerAngle * pointerPull * 0.5;
+                if (typeof glowContext.createConicGradient === 'function') {
+                    const colorGradient = glowContext.createConicGradient(startAngle, centerPoint, centerPoint);
+                    glowColors.forEach((glowColor, colorIndex) => colorGradient.addColorStop(colorIndex / glowColors.length, glowColor));
+                    colorGradient.addColorStop(1, glowColors[0]);
+                    glowContext.fillStyle = colorGradient;
+                }
+                else {
+                    glowContext.fillStyle = glowColors[0];
+                }
+                glowContext.fillRect(0, 0, stageSize, stageSize);
+                context.save();
+                context.globalCompositeOperation = isDarkSurface ? 'lighter' : 'source-over';
+                context.globalAlpha = isDarkSurface ? 0.85 : 0.8;
+                context.drawImage(glowCanvas, 0, 0, stageSize, stageSize);
+                context.restore();
+            }
+            function drawHalo() {
+                if (!context || stageSize === 0)
+                    return;
+                const centerPoint = stageSize / 2;
+                const speakingPulse = activeState === 'speaking' ? (Math.sin(elapsedSeconds * 9) * 0.5 + Math.sin(elapsedSeconds * 13.7) * 0.5) * 0.025 : 0;
+                const ringRadiusPixels = (currentLook.ringRadius + speakingPulse) * stageSize;
+                const ringWidthPixels = currentLook.ringWidth * stageSize;
+                context.clearRect(0, 0, stageSize, stageSize);
+                drawGlow(centerPoint, ringRadiusPixels, ringWidthPixels);
+                context.font = `500 ${GLYPH_CELL_SIZE - 1}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+                context.textAlign = 'center';
+                context.textBaseline = 'middle';
+                const glyphCount = options.glyphSet.length;
+                const flickerStep = Math.floor(elapsedSeconds * 8);
+                columns.forEach(({ headRow, trailLength }, columnIndex) => {
+                    const cellX = columnIndex * GLYPH_CELL_SIZE + GLYPH_CELL_SIZE / 2;
+                    // Drops repeat down each column every dropSpacing rows, so the ring is always populated.
+                    const dropSpacing = trailLength * 1.7;
+                    for (let rowIndex = 0; rowIndex < rowCount; rowIndex += 1) {
+                        const cellY = rowIndex * GLYPH_CELL_SIZE + GLYPH_CELL_SIZE / 2;
+                        const offsetX = cellX - centerPoint;
+                        const offsetY = cellY - centerPoint;
+                        const distanceFromRing = Math.hypot(offsetX, offsetY) - ringRadiusPixels;
+                        const ringMask = Math.exp(-(distanceFromRing * distanceFromRing) / (2 * ringWidthPixels * ringWidthPixels));
+                        if (ringMask < 0.04)
+                            continue;
+                        const rowsBehindHead = ((headRow - rowIndex) % dropSpacing + dropSpacing) % dropSpacing;
+                        if (rowsBehindHead > trailLength)
+                            continue;
+                        const cellAngle = Math.atan2(offsetY, offsetX);
+                        const pointerBoost = 1 + pointerPull * 0.7 * Math.max(0, Math.cos(cellAngle - pointerAngle));
+                        const trailFade = 1 - rowsBehindHead / trailLength;
+                        const cellAlpha = Math.min(1, ringMask * trailFade * pointerBoost);
+                        if (cellAlpha < 0.05)
+                            continue;
+                        const isHead = rowsBehindHead < 1;
+                        const glyphIndex = Math.floor(hashCell(columnIndex, rowIndex + (isHead ? flickerStep : Math.floor(flickerStep / 6))) * glyphCount);
+                        context.fillStyle = isHead ? glyphHead : glyphInk;
+                        context.globalAlpha = isHead ? Math.min(1, cellAlpha * 1.3) : cellAlpha * 0.85;
+                        context.fillText(options.glyphSet.charAt(glyphIndex), cellX, cellY);
+                    }
+                });
+                context.globalAlpha = 1;
+            }
+            function advanceRain(deltaSeconds) {
+                columns.forEach((columnItem, columnIndex) => {
+                    columnItem.headRow += deltaSeconds * currentLook.rainSpeed * columnItem.speed;
+                    if (columnItem.headRow > 100000)
+                        columnItem.headRow = hashCell(columnIndex, 4) * rowCount;
+                });
+            }
+            function runFrame(frameTime) {
+                frameId = 0;
+                if (!isVisible || document.hidden) {
+                    lastFrameTime = 0;
+                    return;
+                }
+                const deltaSeconds = lastFrameTime ? Math.min(frameTime - lastFrameTime, 100) / 1000 : 0.016;
+                lastFrameTime = frameTime;
+                elapsedSeconds += deltaSeconds;
+                easeLookTowardState(deltaSeconds);
+                advanceRain(deltaSeconds);
+                const angleDifference = Math.atan2(Math.sin(pointerTargetAngle - pointerAngle), Math.cos(pointerTargetAngle - pointerAngle));
+                pointerAngle += angleDifference * (1 - Math.exp(-deltaSeconds * 6));
+                pointerPull += (pointerTargetPull - pointerPull) * (1 - Math.exp(-deltaSeconds * 4));
+                drawHalo();
+                frameId = requestAnimationFrame(runFrame);
+            }
+            function requestFrame() {
+                if (isReducedMotion) {
+                    Object.assign(currentLook, GLYPH_STATE_LOOKS[activeState]);
+                    drawHalo();
+                    return;
+                }
+                if (!frameId && isVisible)
+                    frameId = requestAnimationFrame(runFrame);
+            }
+            function applyState(nextState) {
+                activeState = nextState;
+                root.dataset.state = nextState;
+                statusDisplay.textContent = GLYPH_STATUS_TEXT[nextState];
+                coreElement.style.transform = nextState === 'thinking' ? 'scale(0.92)' : nextState === 'speaking' ? 'scale(1.06)' : 'scale(1)';
+                stateInputs.forEach((stateInput) => { stateInput.checked = stateInput.value === nextState; });
+                requestFrame();
+            }
+            const handleStateChange = (changeEvent) => {
+                const changedInput = changeEvent.target;
+                if (changedInput.checked)
+                    applyState(changedInput.value);
+            };
+            const handlePointerMove = (pointerEvent) => {
+                const stageBounds = stageElement.getBoundingClientRect();
+                const offsetX = pointerEvent.clientX - (stageBounds.left + stageBounds.width / 2);
+                const offsetY = pointerEvent.clientY - (stageBounds.top + stageBounds.height / 2);
+                pointerTargetAngle = Math.atan2(offsetY, offsetX);
+                pointerTargetPull = 1;
+                if (isReducedMotion) {
+                    pointerAngle = pointerTargetAngle;
+                    pointerPull = 1;
+                }
+                requestFrame();
+            };
+            const handlePointerLeave = () => {
+                pointerTargetPull = 0;
+                requestFrame();
+            };
+            stateInputs.forEach((stateInput) => {
+                stateInput.name = radioGroupName;
+                stateInput.addEventListener('change', handleStateChange);
+            });
+            root.addEventListener('pointermove', handlePointerMove);
+            root.addEventListener('pointerleave', handlePointerLeave);
+            const resizeObserver = 'ResizeObserver' in window ? new ResizeObserver(() => { buildColumns(); drawHalo(); }) : null;
+            resizeObserver?.observe(stageElement);
+            const visibilityObserver = 'IntersectionObserver' in window
+                ? new IntersectionObserver((entryList) => {
+                    isVisible = entryList[entryList.length - 1].isIntersecting;
+                    lastFrameTime = 0;
+                    requestFrame();
+                })
+                : null;
+            visibilityObserver?.observe(root);
+            buildColumns();
+            // Settle the rain so the first frame already shows a full ring.
+            advanceRain(1.2);
+            applyState(activeState);
+            return () => {
+                cancelAnimationFrame(frameId);
+                resizeObserver?.disconnect();
+                visibilityObserver?.disconnect();
+                stateInputs.forEach((stateInput) => stateInput.removeEventListener('change', handleStateChange));
+                root.removeEventListener('pointermove', handlePointerMove);
+                root.removeEventListener('pointerleave', handlePointerLeave);
+            };
+        }
+
+        mount(document.querySelector('[data-tessera-root]'), { initialState: 'thinking', glyphSet: '0123456789+-*/=<>#%{}' })
+      })()
+    </script>
+  </body>
+</html>

@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en" class="font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bend Ribbon Marquee</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-3xl bg-white p-4 sm:p-6">
+    <section data-tessera-root class="relative w-full overflow-hidden rounded-3xl border border-gray-200 bg-white" data-ribbon-front="#2563eb" data-ribbon-front-ink="#ffffff" data-ribbon-back="#fde68a" data-ribbon-back-ink="#1e3a8a" aria-label="Announcements">
+      <div data-ribbon-stage class="relative h-64 overflow-hidden sm:h-72 bg-[radial-gradient(circle_at_50%_40%,#eff6ff_0%,#ffffff_70%)]">
+        <svg data-ribbon-layer="back" class="pointer-events-none absolute inset-0 size-full overflow-visible [filter:drop-shadow(0_10px_14px_rgba(15,23,42,0.18))]" aria-hidden="true">
+          <path id="bend-ribbon-back-path" data-ribbon-path="back" d="M0 0" fill="none" stroke-width="46" stroke-linecap="butt" />
+          <text class="text-[19px] font-black tracking-[0.06em] uppercase" dominant-baseline="central"><textPath href="#bend-ribbon-back-path" data-ribbon-text-path="back"></textPath></text>
+        </svg>
+        <div data-ribbon-badge class="pointer-events-none absolute top-1/2 left-1/2 flex size-32 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[radial-gradient(circle_at_35%_30%,#fef3c7_0%,#fbbf24_45%,#d97706_100%)] text-amber-950 shadow-[0_18px_40px_-12px_rgba(217,119,6,0.55)] sm:size-36">
+          <svg data-badge-ring class="absolute inset-0 size-full" viewBox="0 0 100 100" aria-hidden="true">
+            <path id="bend-ribbon-badge-circle" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0" fill="none" />
+            <text class="fill-current text-[9.5px] font-bold tracking-[0.2em] uppercase"><textPath href="#bend-ribbon-badge-circle">Fresh batch · Every Friday · Fresh ·</textPath></text>
+          </svg>
+          <span class="text-center text-lg leading-none font-black tracking-tight uppercase">New<br />drop</span>
+        </div>
+        <svg data-ribbon-layer="front" class="pointer-events-none absolute inset-0 size-full overflow-visible [filter:drop-shadow(0_12px_16px_rgba(15,23,42,0.22))]" aria-hidden="true">
+          <path id="bend-ribbon-front-path" data-ribbon-path="front" d="M0 0" fill="none" stroke-width="50" stroke-linecap="butt" />
+          <text class="text-[20px] font-black tracking-[0.06em] uppercase" dominant-baseline="central"><textPath href="#bend-ribbon-front-path" data-ribbon-text-path="front"></textPath></text>
+        </svg>
+      </div>
+      <div class="flex items-center gap-3 border-t border-gray-100 px-4 py-3 text-gray-500">
+        <p class="min-w-0 flex-1 truncate text-xs"><span class="font-medium text-gray-900">This week:</span> <span data-ribbon-announcement>Free shipping over $40 and two new flavors.</span></p>
+        <button type="button" data-ribbon-pause class="inline-flex h-8 items-center rounded-full border border-gray-200 bg-white px-3 text-xs font-medium text-gray-700 hover:bg-gray-50 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none" aria-pressed="false"><span data-ribbon-pause-label>Pause</span></button>
+      </div>
+      <ul class="sr-only" data-ribbon-messages>
+        <li data-ribbon-message="front">Free shipping over $40</li>
+        <li data-ribbon-message="front">Two new flavors every Friday</li>
+        <li data-ribbon-message="front">Baked in small batches</li>
+        <li data-ribbon-message="back">Share the tin</li>
+        <li data-ribbon-message="back">Made with real butter</li>
+        <li data-ribbon-message="back">Recyclable tins</li>
+      </ul>
+    </section>
+
+    <script>
+      ;(function () {
+        "use strict";
+        const RIBBON_SEPARATOR = '  ✦  ';
+        function mount(root, options) {
+            const stageElement = root.querySelector('[data-ribbon-stage]');
+            const badgeElement = root.querySelector('[data-ribbon-badge]');
+            const badgeRing = root.querySelector('[data-badge-ring]');
+            const pauseButton = root.querySelector('[data-ribbon-pause]');
+            const pauseLabel = root.querySelector('[data-ribbon-pause-label]');
+            const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const idSuffix = Math.random().toString(36).slice(2, 8);
+            root.querySelectorAll('svg [id]').forEach((definitionElement) => {
+                const originalId = definitionElement.id;
+                definitionElement.id = `${originalId}-${idSuffix}`;
+                root.querySelectorAll(`[href="#${originalId}"]`).forEach((referencingElement) => referencingElement.setAttribute('href', `#${originalId}-${idSuffix}`));
+            });
+            const layers = ['back', 'front'].map((layerName, layerIndex) => {
+                const pathElement = root.querySelector(`[data-ribbon-path="${layerName}"]`);
+                const textPathElement = root.querySelector(`[data-ribbon-text-path="${layerName}"]`);
+                const textElement = textPathElement.parentElement;
+                const messages = Array.from(root.querySelectorAll(`[data-ribbon-message="${layerName}"]`)).map((messageItem) => messageItem.textContent || '');
+                pathElement.setAttribute('stroke', root.dataset[layerName === 'front' ? 'ribbonFront' : 'ribbonBack'] || '#2563eb');
+                textElement.setAttribute('fill', root.dataset[layerName === 'front' ? 'ribbonFrontInk' : 'ribbonBackInk'] || '#ffffff');
+                return { name: layerName, pathElement, textPathElement, textElement, unitText: messages.join(RIBBON_SEPARATOR) + RIBBON_SEPARATOR, unitLength: 0, direction: layerIndex === 0 ? -1 : 1, offset: layerIndex * 90 };
+            });
+            let stageWidth = 0;
+            let stageHeight = 0;
+            let pointerX = 0;
+            let pointerY = 0;
+            let pointerPresence = 0;
+            let pointerPresenceTarget = 0;
+            let elapsedSeconds = 0;
+            let badgeAngle = 0;
+            let isPaused = isReducedMotion;
+            let isVisible = true;
+            let frameId = 0;
+            let lastFrameTime = 0;
+            function fillRibbonText() {
+                layers.forEach((layerItem) => {
+                    layerItem.textPathElement.textContent = layerItem.unitText;
+                    const measuredLength = layerItem.textElement.getComputedTextLength();
+                    layerItem.unitLength = measuredLength > 0 ? measuredLength : layerItem.unitText.length * 12;
+                    const repeatCount = Math.ceil((stageWidth * 1.8) / layerItem.unitLength) + 2;
+                    layerItem.textPathElement.textContent = layerItem.unitText.repeat(repeatCount);
+                });
+            }
+            function measureStage() {
+                stageWidth = stageElement.clientWidth;
+                stageHeight = stageElement.clientHeight;
+                fillRibbonText();
+            }
+            // Pull a control point toward the pointer, more when the pointer is close to it horizontally.
+            function bendTowardPointer(controlPoint) {
+                const proximity = Math.exp(-Math.pow((controlPoint.x - pointerX) / (stageWidth * 0.45), 2));
+                const pull = 0.45 * options.bendStrength * pointerPresence * proximity;
+                return { x: controlPoint.x + (pointerX - controlPoint.x) * pull * 0.3, y: controlPoint.y + (pointerY - controlPoint.y) * pull };
+            }
+            function buildRibbonPath(layerName) {
+                const swayAmount = isReducedMotion ? 0 : Math.sin(elapsedSeconds * 0.8 + (layerName === 'front' ? 0 : 2)) * stageHeight * 0.06;
+                const isFront = layerName === 'front';
+                const startPoint = { x: -60, y: stageHeight * (isFront ? 0.92 : 0.12) };
+                const endPoint = { x: stageWidth + 60, y: stageHeight * (isFront ? 0.4 : 0.6) };
+                const firstControl = bendTowardPointer({ x: stageWidth * 0.32, y: stageHeight * (isFront ? 1.08 : -0.1) + swayAmount });
+                const secondControl = bendTowardPointer({ x: stageWidth * 0.68, y: stageHeight * (isFront ? 0.3 : 0.75) - swayAmount });
+                return `M${startPoint.x} ${startPoint.y.toFixed(1)} C${firstControl.x.toFixed(1)} ${firstControl.y.toFixed(1)} ${secondControl.x.toFixed(1)} ${secondControl.y.toFixed(1)} ${endPoint.x} ${endPoint.y.toFixed(1)}`;
+            }
+            function drawRibbons() {
+                layers.forEach(({ name, pathElement, textPathElement, unitLength, offset, direction }) => {
+                    pathElement.setAttribute('d', buildRibbonPath(name));
+                    const loopedOffset = unitLength > 0 ? ((offset % unitLength) + unitLength) % unitLength : 0;
+                    const startOffset = direction > 0 ? -loopedOffset : loopedOffset - unitLength;
+                    textPathElement.setAttribute('startOffset', startOffset.toFixed(1));
+                });
+                badgeRing.style.rotate = `${badgeAngle.toFixed(1)}deg`;
+                const badgeTiltX = pointerPresence * ((pointerX / Math.max(1, stageWidth)) - 0.5) * 16;
+                const badgeTiltY = pointerPresence * ((pointerY / Math.max(1, stageHeight)) - 0.5) * 10;
+                badgeElement.style.rotate = `${badgeTiltX.toFixed(2)}deg`;
+                badgeElement.style.scale = String((1 + pointerPresence * 0.04 + (isReducedMotion ? 0 : Math.sin(elapsedSeconds * 2) * 0.012)).toFixed(3));
+                badgeElement.style.translate = `calc(-50% + ${(badgeTiltX * 0.6).toFixed(1)}px) calc(-50% + ${(badgeTiltY * 0.6).toFixed(1)}px)`;
+            }
+            function runFrame(frameTime) {
+                frameId = 0;
+                if (!isVisible || document.hidden) {
+                    lastFrameTime = 0;
+                    return;
+                }
+                const deltaSeconds = lastFrameTime ? Math.min(frameTime - lastFrameTime, 50) / 1000 : 0.016;
+                lastFrameTime = frameTime;
+                pointerPresence += (pointerPresenceTarget - pointerPresence) * (1 - Math.exp(-deltaSeconds * 5));
+                if (!isPaused) {
+                    elapsedSeconds += deltaSeconds;
+                    const speedBoost = 1 + pointerPresence * 1.1;
+                    layers.forEach((layerItem) => { layerItem.offset += options.scrollSpeed * speedBoost * deltaSeconds; });
+                    badgeAngle = (badgeAngle + deltaSeconds * 24) % 360;
+                }
+                drawRibbons();
+                const isSettling = Math.abs(pointerPresenceTarget - pointerPresence) > 0.002;
+                if (!isPaused || isSettling)
+                    frameId = requestAnimationFrame(runFrame);
+            }
+            function requestFrame() {
+                if (!frameId && isVisible)
+                    frameId = requestAnimationFrame(runFrame);
+            }
+            function refreshPauseButton() {
+                pauseButton.setAttribute('aria-pressed', String(isPaused));
+                pauseLabel.textContent = isPaused ? 'Play' : 'Pause';
+            }
+            const handlePointerMove = (pointerEvent) => {
+                const stageBounds = stageElement.getBoundingClientRect();
+                pointerX = pointerEvent.clientX - stageBounds.left;
+                pointerY = Math.max(-40, Math.min(stageBounds.height + 40, pointerEvent.clientY - stageBounds.top));
+                pointerPresenceTarget = 1;
+                requestFrame();
+            };
+            const handlePointerLeave = () => {
+                pointerPresenceTarget = 0;
+                requestFrame();
+            };
+            const handlePauseClick = () => {
+                isPaused = !isPaused;
+                lastFrameTime = 0;
+                refreshPauseButton();
+                requestFrame();
+            };
+            stageElement.addEventListener('pointermove', handlePointerMove);
+            stageElement.addEventListener('pointerleave', handlePointerLeave);
+            pauseButton.addEventListener('click', handlePauseClick);
+            const resizeObserver = 'ResizeObserver' in window ? new ResizeObserver(() => { measureStage(); drawRibbons(); }) : null;
+            resizeObserver?.observe(stageElement);
+            const visibilityObserver = 'IntersectionObserver' in window
+                ? new IntersectionObserver((entryList) => {
+                    isVisible = entryList[entryList.length - 1].isIntersecting;
+                    lastFrameTime = 0;
+                    requestFrame();
+                })
+                : null;
+            visibilityObserver?.observe(root);
+            measureStage();
+            drawRibbons();
+            refreshPauseButton();
+            requestFrame();
+            // Web fonts can arrive after the first measure; re-measure once they are ready.
+            document.fonts?.ready.then(() => {
+                measureStage();
+                drawRibbons();
+            });
+            return () => {
+                cancelAnimationFrame(frameId);
+                resizeObserver?.disconnect();
+                visibilityObserver?.disconnect();
+                stageElement.removeEventListener('pointermove', handlePointerMove);
+                stageElement.removeEventListener('pointerleave', handlePointerLeave);
+                pauseButton.removeEventListener('click', handlePauseClick);
+            };
+        }
+
+        mount(document.querySelector('[data-tessera-root]'), { scrollSpeed: 50, bendStrength: 1 })
+      })()
+    </script>
+  </body>
+</html>
