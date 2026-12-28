@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "name": "application-particle-flow-funnel",
+  "title": "Particle Flow Funnel",
+  "description": "A conversion funnel drawn as one smooth tapered band where particles stream from left to right and, at each step, the share that drops off peels out of the bottom and falls away down a leak sized by the loss. Segment buttons (All, Mobile, Desktop) morph the band, and hovering or focusing a step lights it and gives its count and drop.",
+  "category": "application/charts",
+  "section": "charts",
+  "tier": "pro",
+  "frameworks": ["html", "react"],
+  "styling": "tailwind",
+  "tags": ["funnel", "conversion", "chart", "drop-off", "particles", "analytics", "checkout", "segments"],
+  "useWhen": [
+    "Showing a linear conversion path (visit to paid, signup to activation) where the size of each drop matters more than exact bars.",
+    "A hero metric card on an analytics page that should feel alive, with a device or channel split people will toggle.",
+    "Explaining where people leave, by pointing at a step to read its count and drop rate."
+  ],
+  "avoidWhen": [
+    "You need a plain, printable funnel with exact stage bars; use the free `application-funnel-chart`.",
+    "Paths branch or merge between steps; use `application-trace-sankey`.",
+    "There are more than six or seven steps; the band gets too thin to read at phone width."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The band, leaks and particles are drawn from the measured chart width, so the funnel fills any card from 300 px up; step labels shrink to 10 px below 640 px and the segment switch wraps under the headline on narrow cards.",
+  "accessibility": [
+    "Each step is a button with a full label (count and conversion from the step before); focus or hover updates a polite headline with its drop.",
+    "The segment switch is a group of aria-pressed buttons, and the drawn band, leaks and particles are aria-hidden.",
+    "Under prefers-reduced-motion particles freeze into a still sprinkle and segment changes apply at once."
+  ],
+  "compatibleWith": ["application-funnel-chart", "application-trace-sankey", "application-analytics-dashboard"],
+  "variants": [
+    {
+      "id": "particle-flow-funnel-1",
+      "title": "Checkout funnel with streaming particles",
+      "description": "A white card with an indigo-to-fuchsia band over five steps, rose leaks at each drop and an All / Mobile / Desktop switch.",
+      "source": {
+        "html": "../../../../public/examples/application/particle-flow-funnel/1.html",
+        "tsx": "tsx/ParticleFlowFunnelVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": ["default", "step-focus", "segment-morph", "focus-visible"],
+      "accessibility": ["Conversion rates are printed under each step, not shown by width alone."]
+    },
+    {
+      "id": "particle-flow-funnel-1-dark",
+      "title": "Checkout funnel with streaming particles (Dark)",
+      "description": "The same funnel on gray-900 with a lighter lavender band and softer rose leaks.",
+      "source": {
+        "html": "../../../../public/examples/application/particle-flow-funnel/1-dark.html",
+        "tsx": "tsx/ParticleFlowFunnelVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": ["default", "step-focus", "segment-morph", "focus-visible"],
+      "accessibility": ["Rates use indigo-300 on gray-900 for contrast."]
+    }
+  ]
+}
