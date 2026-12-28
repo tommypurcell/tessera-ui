@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en" class="font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Icon Swarm Numeral (Dark)</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+    <style>
+      .swarm-stage { touch-action: pan-y; --swarm-tile-size: 28px; }
+      .swarm-tile { position: absolute; left: 0; top: 0; display: grid; place-items: center; width: var(--swarm-tile-size); height: var(--swarm-tile-size); border-radius: calc(var(--swarm-tile-size) * 0.28); background: var(--swarm-tile-surface); box-shadow: 0 0 0 1px var(--swarm-tile-ring), 0 calc(2px + var(--swarm-lift, 0) * 10px) calc(4px + var(--swarm-lift, 0) * 18px) var(--swarm-tile-shadow); will-change: transform; pointer-events: none; }
+      .swarm-tile svg { width: 56%; height: 56%; }
+      .swarm-ghost { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; transition: opacity .5s; }
+    </style>
+  </head>
+  <body class="mx-auto max-w-xl bg-gray-950 p-4 sm:p-6">
+    <section data-tessera-root class="w-full overflow-hidden rounded-3xl border border-white/10 bg-gray-950" data-ghost="rgba(167,139,250,0.09)" aria-labelledby="icon-swarm-title">
+      <header class="flex items-start justify-between gap-3 px-5 pt-5">
+        <div class="min-w-0">
+          <p class="text-xs font-medium text-violet-300">Integrations</p>
+          <h2 id="icon-swarm-title" class="mt-0.5 text-sm font-medium text-white">Works with <span data-swarm-count>32</span> tools you already use</h2>
+        </div>
+        <div class="inline-flex shrink-0 rounded-lg bg-white/5 p-0.5" role="group" aria-label="Layout">
+          <button type="button" data-formation-button="numeral" aria-pressed="true" class="rounded-md px-2 py-1 text-xs font-medium text-gray-400 hover:text-gray-200 aria-pressed:bg-white/15 aria-pressed:text-white focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-950 focus-visible:outline-none">Count</button>
+          <button type="button" data-formation-button="grid" aria-pressed="false" class="rounded-md px-2 py-1 text-xs font-medium text-gray-400 hover:text-gray-200 aria-pressed:bg-white/15 aria-pressed:text-white focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-950 focus-visible:outline-none">Grid</button>
+        </div>
+      </header>
+      <div class="swarm-stage relative mx-4 mt-3 h-64 overflow-hidden rounded-2xl bg-[radial-gradient(circle,rgba(167,139,250,.18)_1px,transparent_1.5px),radial-gradient(ellipse_at_50%_45%,rgba(124,58,237,.22),transparent_65%)] bg-size-[14px_14px,100%_100%] [--swarm-tile-surface:#16161d] [--swarm-tile-ring:rgba(255,255,255,.1)] [--swarm-tile-shadow:rgba(0,0,0,.6)] sm:h-72" data-swarm-stage aria-hidden="true"><canvas class="swarm-ghost" data-swarm-ghost></canvas></div>
+      <ul class="sr-only" data-swarm-list aria-label="Supported tools"></ul>
+      <div class="flex items-center justify-between gap-3 border-t border-white/10 px-5 py-3 mt-4">
+        <p class="flex min-w-0 items-center gap-2 text-xs text-gray-400"><span class="size-2 shrink-0 rounded-full opacity-0 transition-opacity" data-swarm-dot aria-hidden="true"></span><span class="truncate font-medium text-white" data-swarm-readout>Point at a tile for its name</span></p>
+        <a href="#" class="shrink-0 rounded-md text-xs font-medium text-violet-300 hover:text-violet-200 focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-gray-950 focus-visible:ring-offset-2 focus-visible:outline-none">All integrations</a>
+      </div>
+    </section>
+
+    <script>
+      ;(function () {
+        'use strict'
+        "use strict";
+        const SWARM_ICON_PATHS = {
+            pen: 'M4 20l4-1 11-11-3-3L5 16l-1 4zM14 6l3 3',
+            code: 'M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14',
+            terminal: 'M4 6l5 5-5 5M12 18h8',
+            globe: 'M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',
+            chat: 'M5 5h14v10H10l-5 4V5z',
+            mail: 'M3 6h18v12H3zM3 7l9 6 9-6',
+            calendar: 'M4 6h16v14H4zM4 10h16M9 3v5M15 3v5',
+            doc: 'M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6',
+            grid: 'M4 4h16v16H4zM4 10h16M4 15h16M10 4v16',
+            database: 'M5 6c0-1.7 3.1-3 7-3s7 1.3 7 3-3.1 3-7 3-7-1.3-7-3zM5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3',
+            cloud: 'M7 18a4 4 0 01-.5-8 6 6 0 0111.4 1.5A3.5 3.5 0 0117.5 18z',
+            chart: 'M4 20V10M10 20V4M16 20v-7M21 20H3',
+            card: 'M3 6h18v12H3zM3 10h18M7 15h4',
+            video: 'M4 6h11v12H4zM15 10l5-3v10l-5-3',
+            music: 'M9 18V5l11-2v13M9 18a3 3 0 11-6 0 3 3 0 016 0zM20 16a3 3 0 11-6 0 3 3 0 016 0z',
+            pin: 'M12 21s-6-6.5-6-11a6 6 0 0112 0c0 4.5-6 11-6 11zM12 12.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z',
+            camera: 'M4 8h4l2-3h4l2 3h4v11H4zM12 16a3 3 0 100-6 3 3 0 000 6z',
+            note: 'M5 4h14v12l-4 4H5zM15 20v-4h4',
+            check: 'M4 4h16v16H4zM8 12l3 3 5-6',
+            form: 'M4 5h16M4 10h10M4 15h16M4 20h7',
+            hook: 'M9 7a3 3 0 106 0 3 3 0 00-6 0zM12 10l-4 7M6 17a2 2 0 104 0 2 2 0 00-4 0zM12 10l4 7M14 17a2 2 0 104 0 2 2 0 00-4 0z',
+            branch: 'M6 3v12M6 15a3 3 0 100 6 3 3 0 000-6zM18 9a3 3 0 100-6 3 3 0 000 6zM18 9c0 5-12 3-12 6',
+            rocket: 'M12 3c4 2 6 6 6 10l-3 3H9l-3-3c0-4 2-8 6-10zM12 9.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM9 16l-2 5 5-2M15 16l2 5-5-2',
+            search: 'M11 4a7 7 0 100 14 7 7 0 000-14zM20 20l-4-4',
+            translate: 'M4 6h9M8.5 4v2c0 4-2 7-5 8M6 9c1.5 3 4 5 7 6M13 20l4-9 4 9M14.5 17h5',
+            spark: 'M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z',
+            board: 'M3 4h18v12H3zM8 20l4-4 4 4M7 12l3-3 3 2 4-4',
+            slides: 'M4 4h16v11H4zM12 15v5M8 20h8M8 9h8',
+            people: 'M9 11a3 3 0 100-6 3 3 0 000 6zM3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5a3 3 0 010 6M18 14c1.8.8 3 2.6 3 6',
+            lifebuoy: 'M12 3a9 9 0 100 18 9 9 0 000-18zM12 8a4 4 0 100 8 4 4 0 000-8zM5.6 5.6l3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6',
+            lock: 'M6 11h12v9H6zM8 11V8a4 4 0 018 0v3',
+            pulse: 'M3 12h4l2-6 4 12 2-6h6',
+        };
+        function sampleNumeralPoints(numeralText, stageWidth, stageHeight, pointCount, fontFamily) {
+            const sampleCanvas = document.createElement('canvas');
+            sampleCanvas.width = Math.max(1, Math.floor(stageWidth));
+            sampleCanvas.height = Math.max(1, Math.floor(stageHeight));
+            const sampleContext = sampleCanvas.getContext('2d', { willReadFrequently: true });
+            if (!sampleContext)
+                return { points: [], tileSize: 28, fontSize: 0 };
+            let fontSize = stageHeight * 1.05;
+            sampleContext.font = '600 ' + fontSize + 'px ' + fontFamily;
+            const measuredWidth = sampleContext.measureText(numeralText).width;
+            if (measuredWidth > stageWidth * 0.9)
+                fontSize *= (stageWidth * 0.9) / measuredWidth;
+            sampleContext.font = '600 ' + fontSize + 'px ' + fontFamily;
+            sampleContext.textAlign = 'center';
+            sampleContext.textBaseline = 'middle';
+            sampleContext.fillStyle = '#000';
+            sampleContext.fillText(numeralText, stageWidth / 2, stageHeight / 2 + fontSize * 0.04);
+            const pixelData = sampleContext.getImageData(0, 0, sampleCanvas.width, sampleCanvas.height).data;
+            const isFilled = (pixelX, pixelY) => pixelX >= 0 && pixelY >= 0 && pixelX < sampleCanvas.width && pixelY < sampleCanvas.height && pixelData[(Math.floor(pixelY) * sampleCanvas.width + Math.floor(pixelX)) * 4 + 3] > 128;
+            const filledPoints = [];
+            const stepPx = 3;
+            for (let pixelY = 0; pixelY < sampleCanvas.height; pixelY += stepPx) {
+                for (let pixelX = 0; pixelX < sampleCanvas.width; pixelX += stepPx) {
+                    if (isFilled(pixelX, pixelY))
+                        filledPoints.push({ x: pixelX, y: pixelY });
+                }
+            }
+            const filledArea = filledPoints.length * stepPx * stepPx;
+            // a semibold glyph has strokes about 0.14 of the font size; area divided by stroke width is roughly the stroke length
+            const strokeWidthEstimate = fontSize * 0.14;
+            const strokeLength = filledArea / strokeWidthEstimate;
+            const tileSize = Math.max(20, Math.min(46, (strokeLength / pointCount) * 1.02));
+            // keep only points near the stroke centers, so tiles trace each glyph in a single line
+            const erosionRadius = strokeWidthEstimate * 0.34;
+            const insetPoints = filledPoints.filter(({ x, y }) => [0, 1, 2, 3, 4, 5, 6, 7].every((directionIndex) => {
+                const directionAngle = (directionIndex / 8) * Math.PI * 2;
+                return isFilled(x + Math.cos(directionAngle) * erosionRadius, y + Math.sin(directionAngle) * erosionRadius);
+            }));
+            const candidatePoints = insetPoints.length >= pointCount ? insetPoints : filledPoints;
+            // farthest-point sampling spreads the tiles evenly along the glyphs
+            const chosenPoints = [];
+            const nearestDistances = candidatePoints.map(() => Infinity);
+            let nextIndex = candidatePoints.reduce((bestIndex, candidatePoint, candidateIndex) => (candidatePoint.y + candidatePoint.x * 0.2 < candidatePoints[bestIndex].y + candidatePoints[bestIndex].x * 0.2 ? candidateIndex : bestIndex), 0);
+            while (chosenPoints.length < pointCount && candidatePoints.length > 0) {
+                const chosenPoint = candidatePoints[nextIndex];
+                chosenPoints.push(chosenPoint);
+                let farthestIndex = 0;
+                let farthestDistance = -1;
+                candidatePoints.forEach((candidatePoint, candidateIndex) => {
+                    const distanceSquared = (candidatePoint.x - chosenPoint.x) ** 2 + (candidatePoint.y - chosenPoint.y) ** 2;
+                    if (distanceSquared < nearestDistances[candidateIndex])
+                        nearestDistances[candidateIndex] = distanceSquared;
+                    if (nearestDistances[candidateIndex] > farthestDistance) {
+                        farthestDistance = nearestDistances[candidateIndex];
+                        farthestIndex = candidateIndex;
+                    }
+                });
+                nextIndex = farthestIndex;
+            }
+            return { points: chosenPoints, tileSize, fontSize };
+        }
+        function mount(root, options) {
+            const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const stageElement = root.querySelector('[data-swarm-stage]');
+            const toolListElement = root.querySelector('[data-swarm-list]');
+            const readoutDisplay = root.querySelector('[data-swarm-readout]');
+            const readoutDotElement = root.querySelector('[data-swarm-dot]');
+            const countDisplay = root.querySelector('[data-swarm-count]');
+            const ghostElement = root.querySelector('[data-swarm-ghost]');
+            const ghostColor = root.dataset.ghost || 'rgba(124,58,237,0.07)';
+            const formationButtons = [...root.querySelectorAll('[data-formation-button]')];
+            const fontFamily = getComputedStyle(root).fontFamily || 'sans-serif';
+            const restingReadout = readoutDisplay.textContent || '';
+            let tiles = [];
+            let stageWidth = 0;
+            let stageHeight = 0;
+            let tileSize = 28;
+            let formationName = 'numeral';
+            let hasEntered = false;
+            let isVisible = true;
+            let frameId = 0;
+            let lastFrameTime = 0;
+            let nextRippleTime = performance.now() + options.holdMs;
+            let rippleStartTime = -1;
+            let hoveredTile = null;
+            const pointer = { x: -9999, y: -9999, isInside: false };
+            function buildTiles() {
+                stageElement.querySelectorAll('.swarm-tile').forEach((tileElement) => tileElement.remove());
+                toolListElement.replaceChildren();
+                tiles = options.tools.map((tool, toolIndex) => {
+                    const tileElement = document.createElement('span');
+                    tileElement.className = 'swarm-tile';
+                    tileElement.style.color = tool.color;
+                    tileElement.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (SWARM_ICON_PATHS[tool.icon] || SWARM_ICON_PATHS.spark) + '"/></svg>';
+                    stageElement.appendChild(tileElement);
+                    const listItem = document.createElement('li');
+                    listItem.textContent = tool.name;
+                    toolListElement.appendChild(listItem);
+                    return { tileElement, tool, x: 0, y: 0, velocityX: 0, velocityY: 0, targetX: 0, targetY: 0, lift: 0, phase: toolIndex * 1.7, pulse: 0 };
+                });
+                if (countDisplay)
+                    countDisplay.textContent = String(options.tools.length);
+            }
+            function assignFormation(isInstant) {
+                const stageBox = stageElement.getBoundingClientRect();
+                stageWidth = stageBox.width;
+                stageHeight = stageBox.height;
+                let targetPoints = [];
+                if (formationName === 'numeral') {
+                    const sampledLayout = sampleNumeralPoints(options.numeralText, stageWidth, stageHeight, tiles.length, fontFamily);
+                    targetPoints = sampledLayout.points;
+                    tileSize = sampledLayout.tileSize;
+                    const ghostContext = ghostElement?.getContext('2d');
+                    if (ghostElement && ghostContext) {
+                        const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+                        ghostElement.width = Math.round(stageWidth * pixelRatio);
+                        ghostElement.height = Math.round(stageHeight * pixelRatio);
+                        ghostContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+                        ghostContext.font = '600 ' + sampledLayout.fontSize + 'px ' + fontFamily;
+                        ghostContext.textAlign = 'center';
+                        ghostContext.textBaseline = 'middle';
+                        ghostContext.fillStyle = ghostColor;
+                        ghostContext.fillText(options.numeralText, stageWidth / 2, stageHeight / 2 + sampledLayout.fontSize * 0.04);
+                    }
+                    // order tiles left to right so neighbours in the list stay neighbours on screen
+                    targetPoints = [...targetPoints].sort((firstPoint, secondPoint) => firstPoint.x - secondPoint.x || firstPoint.y - secondPoint.y);
+                }
+                if (targetPoints.length < tiles.length) {
+                    tileSize = Math.max(22, Math.min(40, Math.sqrt((stageWidth * stageHeight) / tiles.length) * 0.62));
+                    const cellSize = tileSize * 1.32;
+                    const columnCount = Math.max(1, Math.min(tiles.length, Math.floor((stageWidth - 8) / cellSize)));
+                    const rowCount = Math.ceil(tiles.length / columnCount);
+                    const gridTop = (stageHeight - rowCount * cellSize) / 2 + cellSize / 2;
+                    targetPoints = tiles.map((unusedTile, tileIndex) => {
+                        const rowIndex = Math.floor(tileIndex / columnCount);
+                        const itemsInRow = Math.min(columnCount, tiles.length - rowIndex * columnCount);
+                        const rowLeft = (stageWidth - itemsInRow * cellSize) / 2 + cellSize / 2;
+                        return { x: rowLeft + (tileIndex % columnCount) * cellSize, y: gridTop + rowIndex * cellSize };
+                    });
+                }
+                stageElement.style.setProperty('--swarm-tile-size', tileSize + 'px');
+                if (ghostElement)
+                    ghostElement.style.opacity = formationName === 'numeral' ? '1' : '0';
+                tiles.forEach((swarmTile, tileIndex) => {
+                    swarmTile.targetX = targetPoints[tileIndex].x;
+                    swarmTile.targetY = targetPoints[tileIndex].y;
+                    if (isInstant) {
+                        swarmTile.x = swarmTile.targetX;
+                        swarmTile.y = swarmTile.targetY;
+                        swarmTile.velocityX = 0;
+                        swarmTile.velocityY = 0;
+                    }
+                });
+                formationButtons.forEach((formationButton) => formationButton.setAttribute('aria-pressed', String(formationButton.dataset.formationButton === formationName)));
+            }
+            function scatterTiles() {
+                tiles.forEach((swarmTile, tileIndex) => {
+                    const scatterAngle = (tileIndex / tiles.length) * Math.PI * 2 + Math.random() * 0.6;
+                    const scatterRadius = Math.max(stageWidth, stageHeight) * (0.55 + Math.random() * 0.35);
+                    swarmTile.x = stageWidth / 2 + Math.cos(scatterAngle) * scatterRadius;
+                    swarmTile.y = stageHeight / 2 + Math.sin(scatterAngle) * scatterRadius;
+                    swarmTile.velocityX = 0;
+                    swarmTile.velocityY = 0;
+                });
+            }
+            function renderTiles(now) {
+                tiles.forEach((swarmTile) => {
+                    const bobY = isReducedMotion ? 0 : Math.sin(now / 900 + swarmTile.phase) * 1.4;
+                    const tiltDegrees = Math.max(-18, Math.min(18, swarmTile.velocityX * 1.6));
+                    const tileScale = 1 + swarmTile.lift * 0.22 + swarmTile.pulse * 0.18;
+                    swarmTile.tileElement.style.transform = 'translate3d(' + (swarmTile.x - tileSize / 2).toFixed(2) + 'px,' + (swarmTile.y - tileSize / 2 + bobY - swarmTile.lift * 4).toFixed(2) + 'px,0) rotate(' + tiltDegrees.toFixed(2) + 'deg) scale(' + tileScale.toFixed(3) + ')';
+                    swarmTile.tileElement.style.zIndex = String(Math.round(swarmTile.lift * 10) + 1);
+                    swarmTile.tileElement.style.setProperty('--swarm-lift', swarmTile.lift.toFixed(3));
+                });
+            }
+            function refreshReadout() {
+                if (hoveredTile) {
+                    readoutDisplay.textContent = hoveredTile.tool.name;
+                    readoutDotElement.style.background = hoveredTile.tool.color;
+                    readoutDotElement.style.opacity = '1';
+                }
+                else {
+                    readoutDisplay.textContent = restingReadout;
+                    readoutDotElement.style.opacity = '0';
+                }
+            }
+            function findNearestTile() {
+                if (!pointer.isInside)
+                    return null;
+                let nearestTile = null;
+                let nearestDistance = tileSize * 0.9;
+                for (const swarmTile of tiles) {
+                    const tileDistance = Math.hypot(swarmTile.x - pointer.x, swarmTile.y - pointer.y);
+                    if (tileDistance < nearestDistance) {
+                        nearestDistance = tileDistance;
+                        nearestTile = swarmTile;
+                    }
+                }
+                return nearestTile;
+            }
+            function stepTiles(now, deltaSeconds) {
+                const frameScale = deltaSeconds * 60;
+                const repelRadius = Math.max(44, tileSize * 1.7);
+                if (now >= nextRippleTime) {
+                    rippleStartTime = now;
+                    nextRippleTime = now + options.holdMs;
+                }
+                const rippleFront = rippleStartTime < 0 ? -1 : ((now - rippleStartTime) / 900) * (stageWidth + 120) - 60;
+                tiles.forEach((swarmTile) => {
+                    let forceX = (swarmTile.targetX - swarmTile.x) * 0.06;
+                    let forceY = (swarmTile.targetY - swarmTile.y) * 0.06;
+                    let liftTarget = 0;
+                    if (pointer.isInside) {
+                        const awayX = swarmTile.x - pointer.x;
+                        const awayY = swarmTile.y - pointer.y;
+                        const pointerDistance = Math.hypot(awayX, awayY) || 1;
+                        if (pointerDistance < repelRadius) {
+                            const pushStrength = 1 - pointerDistance / repelRadius;
+                            forceX += (awayX / pointerDistance) * pushStrength * 1.5;
+                            forceY += (awayY / pointerDistance) * pushStrength * 1.5;
+                            liftTarget = pushStrength;
+                        }
+                    }
+                    if (swarmTile === hoveredTile)
+                        liftTarget = 1;
+                    swarmTile.velocityX = (swarmTile.velocityX + forceX * frameScale) * Math.pow(0.82, frameScale);
+                    swarmTile.velocityY = (swarmTile.velocityY + forceY * frameScale) * Math.pow(0.82, frameScale);
+                    swarmTile.x += swarmTile.velocityX * frameScale;
+                    swarmTile.y += swarmTile.velocityY * frameScale;
+                    swarmTile.lift += (liftTarget - swarmTile.lift) * Math.min(1, deltaSeconds * 10);
+                    const rippleDistance = rippleFront < 0 ? 999 : Math.abs(swarmTile.targetX - rippleFront);
+                    const pulseTarget = rippleDistance < 40 ? 1 - rippleDistance / 40 : 0;
+                    swarmTile.pulse += (pulseTarget - swarmTile.pulse) * Math.min(1, deltaSeconds * 14);
+                });
+            }
+            function runFrame(now) {
+                frameId = requestAnimationFrame(runFrame);
+                const deltaSeconds = Math.min(0.05, (now - (lastFrameTime || now)) / 1000);
+                lastFrameTime = now;
+                const nextHoveredTile = findNearestTile();
+                if (nextHoveredTile !== hoveredTile) {
+                    hoveredTile = nextHoveredTile;
+                    refreshReadout();
+                }
+                stepTiles(now, deltaSeconds);
+                renderTiles(now);
+            }
+            function refreshLoop() {
+                cancelAnimationFrame(frameId);
+                lastFrameTime = 0;
+                if (!isReducedMotion && isVisible && !document.hidden)
+                    frameId = requestAnimationFrame(runFrame);
+            }
+            function handleFormationClick(clickEvent) {
+                const formationButton = clickEvent.currentTarget;
+                formationName = formationButton.dataset.formationButton || 'numeral';
+                assignFormation(isReducedMotion);
+                if (isReducedMotion)
+                    renderTiles(performance.now());
+                else
+                    tiles.forEach((swarmTile, tileIndex) => {
+                        swarmTile.velocityX += Math.cos(tileIndex) * 6;
+                        swarmTile.velocityY += Math.sin(tileIndex * 1.3) * 6;
+                    });
+            }
+            function handlePointerMove(pointerEvent) {
+                const stageBox = stageElement.getBoundingClientRect();
+                pointer.x = pointerEvent.clientX - stageBox.left;
+                pointer.y = pointerEvent.clientY - stageBox.top;
+                pointer.isInside = pointer.y > -20 && pointer.y < stageBox.height + 20;
+                if (isReducedMotion) {
+                    hoveredTile = findNearestTile();
+                    refreshReadout();
+                }
+            }
+            function handlePointerLeave() {
+                pointer.isInside = false;
+                pointer.x = -9999;
+                pointer.y = -9999;
+                if (isReducedMotion) {
+                    hoveredTile = null;
+                    refreshReadout();
+                }
+            }
+            function handleStageClick() {
+                const clickedTile = findNearestTile();
+                if (!clickedTile)
+                    return;
+                clickedTile.pulse = 1.6;
+                clickedTile.velocityY -= 5;
+            }
+            function handleResize() {
+                assignFormation(true);
+                renderTiles(performance.now());
+            }
+            buildTiles();
+            assignFormation(true);
+            if (!isReducedMotion)
+                scatterTiles();
+            renderTiles(performance.now());
+            if (document.fonts)
+                document.fonts.ready.then(() => assignFormation(isReducedMotion || !hasEntered));
+            const resizeObserver = 'ResizeObserver' in window ? new ResizeObserver(() => { if (hasEntered || isReducedMotion)
+                handleResize(); }) : null;
+            resizeObserver?.observe(stageElement);
+            const visibilityObserver = 'IntersectionObserver' in window
+                ? new IntersectionObserver((entryList) => {
+                    isVisible = entryList.some((observedEntry) => observedEntry.isIntersecting);
+                    if (isVisible)
+                        hasEntered = true;
+                    refreshLoop();
+                })
+                : null;
+            if (visibilityObserver)
+                visibilityObserver.observe(root);
+            else
+                hasEntered = true;
+            document.addEventListener('visibilitychange', refreshLoop);
+            formationButtons.forEach((formationButton) => formationButton.addEventListener('click', handleFormationClick));
+            root.addEventListener('pointermove', handlePointerMove);
+            root.addEventListener('pointerleave', handlePointerLeave);
+            stageElement.addEventListener('click', handleStageClick);
+            refreshReadout();
+            refreshLoop();
+            return () => {
+                cancelAnimationFrame(frameId);
+                resizeObserver?.disconnect();
+                visibilityObserver?.disconnect();
+                document.removeEventListener('visibilitychange', refreshLoop);
+                formationButtons.forEach((formationButton) => formationButton.removeEventListener('click', handleFormationClick));
+                root.removeEventListener('pointermove', handlePointerMove);
+                root.removeEventListener('pointerleave', handlePointerLeave);
+                stageElement.removeEventListener('click', handleStageClick);
+                tiles.forEach((swarmTile) => swarmTile.tileElement.remove());
+            };
+        }
+
+        mount(document.querySelector('[data-tessera-root]'), {"tools":[{"name":"Design canvas","icon":"pen","color":"#ec4899"},{"name":"Code editor","icon":"code","color":"#3b82f6"},{"name":"Terminal","icon":"terminal","color":"#10b981"},{"name":"Browser","icon":"globe","color":"#0ea5e9"},{"name":"Team chat","icon":"chat","color":"#8b5cf6"},{"name":"Mail","icon":"mail","color":"#f43f5e"},{"name":"Calendar","icon":"calendar","color":"#f97316"},{"name":"Docs","icon":"doc","color":"#6366f1"},{"name":"Spreadsheets","icon":"grid","color":"#22c55e"},{"name":"Database","icon":"database","color":"#14b8a6"},{"name":"Cloud storage","icon":"cloud","color":"#38bdf8"},{"name":"Analytics","icon":"chart","color":"#a855f7"},{"name":"Payments","icon":"card","color":"#f59e0b"},{"name":"Video calls","icon":"video","color":"#ef4444"},{"name":"Audio","icon":"music","color":"#d946ef"},{"name":"Maps","icon":"pin","color":"#16a34a"},{"name":"Camera roll","icon":"camera","color":"#64748b"},{"name":"Notes","icon":"note","color":"#eab308"},{"name":"Tasks","icon":"check","color":"#06b6d4"},{"name":"Forms","icon":"form","color":"#7c3aed"},{"name":"Webhooks","icon":"hook","color":"#e11d48"},{"name":"Version control","icon":"branch","color":"#ea580c"},{"name":"Deploys","icon":"rocket","color":"#2563eb"},{"name":"Search","icon":"search","color":"#0891b2"},{"name":"Translation","icon":"translate","color":"#059669"},{"name":"AI assistant","icon":"spark","color":"#9333ea"},{"name":"Whiteboard","icon":"board","color":"#db2777"},{"name":"Slides","icon":"slides","color":"#f97316"},{"name":"Contacts","icon":"people","color":"#4f46e5"},{"name":"Help desk","icon":"lifebuoy","color":"#dc2626"},{"name":"Sign-in","icon":"lock","color":"#0d9488"},{"name":"Monitoring","icon":"pulse","color":"#65a30d"}],"numeralText":"32","holdMs":3800})
+      })()
+    </script>
+  </body>
+</html>
