@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "name": "application-shape-shift-loader",
+  "title": "Shape Shift Loader",
+  "description": "Glossy loaders made of one shape that springs between forms (circle, squircle, triangle, star, blob, flower), all sampled to the same 72 points so every morph is smooth, then settles into a disc that draws a check or a cross. One shape drives a large hero, a list-row badge and an inline button icon in sync, with determinate progress.",
+  "category": "application/feedback",
+  "section": "feedback",
+  "tier": "pro",
+  "frameworks": ["html", "react"],
+  "styling": "tailwind",
+  "tags": ["loader", "spinner", "morph", "progress", "success", "error", "svg", "spring"],
+  "useWhen": [
+    "A job takes several seconds (export, render, upload) and the wait deserves a branded, playful indicator with real progress.",
+    "The same job is shown in several places at once (a card, a list row, a button) and they should move together.",
+    "The end state matters: success and failure should resolve inside the loader instead of swapping to a separate icon."
+  ],
+  "avoidWhen": [
+    "The wait is under a second or happens in many rows at once; use `application-loaders` or a skeleton.",
+    "You want tiny shader-drawn spinners in a grid of styles; use `application-shader-spinners`.",
+    "The product is very sober (finance back office); a morphing star will feel out of place."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The hero stays a 128 px shape centered in the card at every width; the bottom bar shows the list row and the action buttons side by side from 640 px and stacks them below that, so nothing overflows at 320 px.",
+  "accessibility": [
+    "A labelled progressbar exposes aria-valuenow, and a polite status announces progress every quarter plus success or failure.",
+    "All loader shapes are aria-hidden decoration; state is carried by the title text and the drawn check or cross.",
+    "Fail, Restart and Finish are native buttons with visible focus rings.",
+    "Under prefers-reduced-motion the shape stays still (a star while working, a disc when done) and the shake is skipped."
+  ],
+  "compatibleWith": ["application-loaders", "application-shader-spinners", "application-spinning-top-loader"],
+  "variants": [
+    {
+      "id": "shape-shift-loader-1",
+      "title": "Video export with a shape-shifting loader",
+      "description": "A white export card whose violet glossy shape morphs and spins over a soft shadow, with progress, a caption-upload row and controls.",
+      "source": {
+        "html": "../../../../public/examples/application/shape-shift-loader/1.html",
+        "tsx": "tsx/ShapeShiftLoaderVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": ["working", "success", "error", "hover", "focus-visible"],
+      "accessibility": ["Success and error use a check and a cross plus text, not color alone."]
+    },
+    {
+      "id": "shape-shift-loader-1-dark",
+      "title": "Video export with a shape-shifting loader (Dark)",
+      "description": "The same card on gray-900 with a lighter lavender gradient, a violet glow for the shadow and a white primary button.",
+      "source": {
+        "html": "../../../../public/examples/application/shape-shift-loader/1-dark.html",
+        "tsx": "tsx/ShapeShiftLoaderVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": ["working", "success", "error", "hover", "focus-visible"],
+      "accessibility": ["Gray-400 metadata on gray-900 keeps AA contrast."]
+    }
+  ]
+}
