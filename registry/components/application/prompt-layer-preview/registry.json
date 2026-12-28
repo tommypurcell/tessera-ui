@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "name": "application-prompt-layer-preview",
+  "title": "Prompt Layer Preview",
+  "description": "A prompt builder that shows what each detail adds: toggling a detail chip writes its phrase into the prompt with a highlight and layers it into a live canvas street scene (pastel houses, a mountain, wet reflections, low sun, birds) while a meter counts scene detail. The pointer pans the camera, details fill in on their own the first time it comes into view, Reduce Motion shows the full scene still and drawing stops off screen.",
+  "category": "application/developer-tools",
+  "section": "ai-and-agents",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "prompt",
+    "ai",
+    "preview",
+    "chips",
+    "canvas",
+    "scene",
+    "diff",
+    "generation",
+    "builder"
+  ],
+  "useWhen": [
+    "Teaching users what a better prompt does: each added detail shows up in the result right away.",
+    "A prompt builder for image, video or 3D generation where details are offered as toggles.",
+    "A landing page that shows the difference between a vague and a specific prompt without a video."
+  ],
+  "avoidWhen": [
+    "A free-form prompt box with model settings; use `application-prompt-studio`.",
+    "Comparing two finished outputs side by side; use `application-comparison-slider`.",
+    "The real preview comes from a server and takes seconds; this preview is instant by design."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The preview keeps a 16:9 ratio at every width, the prompt text wraps with added phrases tinted, and the detail chips wrap onto as many lines as needed.",
+  "accessibility": [
+    "Detail chips are toggle buttons with aria-pressed, and each change is announced (\"Wet road added\").",
+    "The canvas is decorative; the prompt paragraph holds the meaning, with added phrases marked by color and a check icon on the chip.",
+    "Under Reduce Motion the full scene shows still and layers switch without fading."
+  ],
+  "compatibleWith": [
+    "application-prompt-studio",
+    "application-prompt-morph-field",
+    "application-comparison-slider"
+  ],
+  "variants": [
+    {
+      "id": "prompt-layer-preview-1",
+      "title": "Street scene prompt builder",
+      "description": "A live street scene above a prompt; five chips add pastel houses, a mountain, a wet road, low sun and birds, one by one.",
+      "source": {
+        "html": "../../../../public/examples/application/prompt-layer-preview/1.html",
+        "tsx": "tsx/PromptLayerPreviewVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "base",
+        "adding-detail",
+        "full-detail",
+        "still"
+      ],
+      "accessibility": [
+        "Detail chips are toggle buttons with aria-pressed, and each change is announced (\"Wet road added\")."
+      ]
+    },
+    {
+      "id": "prompt-layer-preview-1-dark",
+      "title": "Street scene prompt builder (Dark)",
+      "description": "Gray-900 card with the same scene, emerald-tinted added phrases and dark chips.",
+      "source": {
+        "html": "../../../../public/examples/application/prompt-layer-preview/1-dark.html",
+        "tsx": "tsx/PromptLayerPreviewVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "base",
+        "adding-detail",
+        "full-detail",
+        "still"
+      ],
+      "accessibility": [
+        "The canvas is decorative; the prompt paragraph holds the meaning, with added phrases marked by color and a check icon on the chip."
+      ]
+    }
+  ]
+}

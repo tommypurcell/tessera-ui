@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en" class="dark bg-gray-950 font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prompt Layer Preview (dark)</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-xl bg-gray-950 p-4 sm:p-6">
+    <section data-tessera-root class="w-full overflow-hidden rounded-3xl bg-gray-900 ring-1 ring-white/10 p-2.5 sm:p-3" aria-labelledby="prompt-layer-heading">
+      <div class="relative aspect-video w-full overflow-hidden rounded-2xl bg-gray-800">
+        <canvas data-scene-canvas class="absolute inset-0 size-full" aria-hidden="true"></canvas>
+        <p class="absolute top-2.5 left-2.5 flex items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur"><span class="size-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>Preview</p>
+        <div class="absolute top-2.5 right-2.5 flex items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur" aria-label="Scene detail">
+          <span class="flex gap-0.5" aria-hidden="true"><span data-detail-pip class="h-2.5 w-1 rounded-full bg-white/25 transition-colors duration-300 data-[on=true]:bg-emerald-400"></span><span data-detail-pip class="h-2.5 w-1 rounded-full bg-white/25 transition-colors duration-300 data-[on=true]:bg-emerald-400"></span><span data-detail-pip class="h-2.5 w-1 rounded-full bg-white/25 transition-colors duration-300 data-[on=true]:bg-emerald-400"></span><span data-detail-pip class="h-2.5 w-1 rounded-full bg-white/25 transition-colors duration-300 data-[on=true]:bg-emerald-400"></span><span data-detail-pip class="h-2.5 w-1 rounded-full bg-white/25 transition-colors duration-300 data-[on=true]:bg-emerald-400"></span></span>
+          <span><span data-detail-count>0</span>/5 detail</span>
+        </div>
+      </div>
+      <div class="px-1.5 pt-3 pb-1.5 sm:px-2">
+        <h2 id="prompt-layer-heading" class="text-xs font-medium tracking-wide uppercase text-gray-500">Prompt</h2>
+        <p data-prompt-text class="mt-1.5 text-sm leading-relaxed text-pretty text-gray-200">A skater rolls down a hill street<span data-phrase="houses" hidden class="rounded-sm transition-colors duration-700 data-[fresh=true]:bg-emerald-400/20 text-emerald-200"> between pastel row houses</span><span data-phrase="mountain" hidden class="rounded-sm transition-colors duration-700 data-[fresh=true]:bg-emerald-400/20 text-emerald-200">, a flat-topped mountain behind the roofs</span><span data-phrase="wet" hidden class="rounded-sm transition-colors duration-700 data-[fresh=true]:bg-emerald-400/20 text-emerald-200">, the asphalt still wet from rain</span><span data-phrase="sun" hidden class="rounded-sm transition-colors duration-700 data-[fresh=true]:bg-emerald-400/20 text-emerald-200"> at golden hour, low sun glinting in every puddle</span><span data-phrase="birds" hidden class="rounded-sm transition-colors duration-700 data-[fresh=true]:bg-emerald-400/20 text-emerald-200">, pigeons lifting off the curb</span>.</p>
+        <div class="mt-3 flex flex-wrap gap-1.5" role="group" aria-label="Scene details">
+          <button type="button" data-detail-chip data-detail="houses" aria-pressed="false" class="inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors border-white/10 bg-white/[0.03] text-gray-300 hover:border-white/20 aria-pressed:border-emerald-400/60 aria-pressed:bg-emerald-400/10 aria-pressed:text-emerald-200 focus-visible:ring-offset-gray-900 focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 focus-visible:outline-none"><svg class="size-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path data-chip-plus d="M6 2.5v7M2.5 6h7" /></svg>Pastel houses</button>
+          <button type="button" data-detail-chip data-detail="mountain" aria-pressed="false" class="inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors border-white/10 bg-white/[0.03] text-gray-300 hover:border-white/20 aria-pressed:border-emerald-400/60 aria-pressed:bg-emerald-400/10 aria-pressed:text-emerald-200 focus-visible:ring-offset-gray-900 focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 focus-visible:outline-none"><svg class="size-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path data-chip-plus d="M6 2.5v7M2.5 6h7" /></svg>Mountain</button>
+          <button type="button" data-detail-chip data-detail="wet" aria-pressed="false" class="inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors border-white/10 bg-white/[0.03] text-gray-300 hover:border-white/20 aria-pressed:border-emerald-400/60 aria-pressed:bg-emerald-400/10 aria-pressed:text-emerald-200 focus-visible:ring-offset-gray-900 focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 focus-visible:outline-none"><svg class="size-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path data-chip-plus d="M6 2.5v7M2.5 6h7" /></svg>Wet road</button>
+          <button type="button" data-detail-chip data-detail="sun" aria-pressed="false" class="inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors border-white/10 bg-white/[0.03] text-gray-300 hover:border-white/20 aria-pressed:border-emerald-400/60 aria-pressed:bg-emerald-400/10 aria-pressed:text-emerald-200 focus-visible:ring-offset-gray-900 focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 focus-visible:outline-none"><svg class="size-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path data-chip-plus d="M6 2.5v7M2.5 6h7" /></svg>Low sun</button>
+          <button type="button" data-detail-chip data-detail="birds" aria-pressed="false" class="inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors border-white/10 bg-white/[0.03] text-gray-300 hover:border-white/20 aria-pressed:border-emerald-400/60 aria-pressed:bg-emerald-400/10 aria-pressed:text-emerald-200 focus-visible:ring-offset-gray-900 focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 focus-visible:outline-none"><svg class="size-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path data-chip-plus d="M6 2.5v7M2.5 6h7" /></svg>Birds</button>
+        </div>
+      </div>
+      <p data-live-region class="sr-only" aria-live="polite"></p>
+    </section>
+
+    <script>
+      ;(function () {
+        "use strict";
+        const DETAIL_ORDER = ['houses', 'mountain', 'wet', 'sun', 'birds'];
+        const PASTEL_COLORS = ['#f4a6b7', '#ffd07a', '#9fd8cb', '#b9a7f0', '#ff9f80', '#a8d5ff', '#c6e6a0', '#f7c6e0'];
+        const HOUSE_SLICES = 11;
+        const BIRD_COUNT = 9;
+        const DEMO_STEP_MS = 1100;
+        const MAX_CANVAS_PIXEL_RATIO = 2;
+        function mixLayer(fromValue, toValue, amount) {
+            return fromValue + (toValue - fromValue) * amount;
+        }
+        function mount(root, options) {
+            const canvasElement = root.querySelector('[data-scene-canvas]');
+            const context = canvasElement.getContext('2d');
+            const chipButtons = Array.from(root.querySelectorAll('[data-detail-chip]'));
+            const detailPips = Array.from(root.querySelectorAll('[data-detail-pip]'));
+            const detailCountDisplay = root.querySelector('[data-detail-count]');
+            const liveRegion = root.querySelector('[data-live-region]');
+            const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const layers = { houses: false, mountain: false, wet: false, sun: false, birds: false };
+            // Each layer fades in rather than popping, 0 to 1.
+            const layerAmounts = { houses: 0, mountain: 0, wet: 0, sun: 0, birds: 0 };
+            let canvasWidth = 1;
+            let canvasHeight = 1;
+            let elapsedSeconds = 2;
+            let panTarget = 0;
+            let panCurrent = 0;
+            let frameId = 0;
+            let lastFrameTime = 0;
+            let lastDrawTime = 0;
+            let isVisible = true;
+            let hasUserInteracted = false;
+            let demoTimerId = 0;
+            function resizeCanvas() {
+                const pixelRatio = Math.min(window.devicePixelRatio || 1, MAX_CANVAS_PIXEL_RATIO);
+                canvasWidth = Math.max(1, canvasElement.clientWidth);
+                canvasHeight = Math.max(1, canvasElement.clientHeight);
+                canvasElement.width = Math.round(canvasWidth * pixelRatio);
+                canvasElement.height = Math.round(canvasHeight * pixelRatio);
+                context?.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+                drawScene();
+            }
+            function drawScene() {
+                if (!context)
+                    return;
+                const width = canvasWidth;
+                const height = canvasHeight;
+                const sunAmount = layerAmounts.sun;
+                const wetAmount = layerAmounts.wet;
+                const housesAmount = layerAmounts.houses;
+                const horizonY = height * 0.42;
+                const vanishingX = width / 2 - panCurrent * width * 0.12;
+                const groundY = (depthScale) => horizonY + (height - horizonY) * depthScale;
+                const roadEdgeX = (side, depthScale) => vanishingX + (width / 2 + side * width * 0.24 - vanishingX) * depthScale;
+                const houseEdgeX = (side, depthScale) => vanishingX + (width / 2 + side * width * 0.31 - vanishingX) * depthScale;
+                const skyGradient = context.createLinearGradient(0, 0, 0, horizonY);
+                skyGradient.addColorStop(0, `rgb(${mixLayer(196, 104, sunAmount)}, ${mixLayer(205, 150, sunAmount)}, ${mixLayer(214, 214, sunAmount)})`);
+                skyGradient.addColorStop(1, `rgb(${mixLayer(222, 255, sunAmount)}, ${mixLayer(226, 196, sunAmount)}, ${mixLayer(230, 150, sunAmount)})`);
+                context.fillStyle = skyGradient;
+                context.fillRect(0, 0, width, horizonY + 2);
+                if (sunAmount > 0) {
+                    const sunGlow = context.createRadialGradient(vanishingX + width * 0.08, horizonY - height * 0.04, 0, vanishingX + width * 0.08, horizonY - height * 0.04, width * 0.4);
+                    sunGlow.addColorStop(0, `rgba(255, 236, 180, ${0.95 * sunAmount})`);
+                    sunGlow.addColorStop(0.15, `rgba(255, 200, 120, ${0.55 * sunAmount})`);
+                    sunGlow.addColorStop(1, 'rgba(255, 170, 100, 0)');
+                    context.fillStyle = sunGlow;
+                    context.fillRect(0, 0, width, height);
+                }
+                if (layerAmounts.mountain > 0) {
+                    const mountainShift = -panCurrent * width * 0.04;
+                    context.fillStyle = `rgba(${mixLayer(120, 112, sunAmount)}, ${mixLayer(132, 104, sunAmount)}, ${mixLayer(150, 140, sunAmount)}, ${layerAmounts.mountain})`;
+                    context.beginPath();
+                    context.moveTo(width * 0.05 + mountainShift, horizonY + 1);
+                    context.lineTo(width * 0.22 + mountainShift, horizonY - height * 0.2);
+                    context.lineTo(width * 0.62 + mountainShift, horizonY - height * 0.215);
+                    context.lineTo(width * 0.7 + mountainShift, horizonY - height * 0.17);
+                    context.lineTo(width * 0.95 + mountainShift, horizonY + 1);
+                    context.closePath();
+                    context.fill();
+                    context.strokeStyle = `rgba(255, 255, 255, ${0.35 * layerAmounts.mountain})`;
+                    context.lineWidth = 1;
+                    context.beginPath();
+                    context.moveTo(width * 0.22 + mountainShift, horizonY - height * 0.2);
+                    context.lineTo(width * 0.62 + mountainShift, horizonY - height * 0.215);
+                    context.stroke();
+                }
+                // Ground (sidewalks) and road.
+                context.fillStyle = `rgb(${mixLayer(200, 214, sunAmount)}, ${mixLayer(198, 188, sunAmount)}, ${mixLayer(192, 170, sunAmount)})`;
+                context.fillRect(0, horizonY, width, height - horizonY);
+                const roadGradient = context.createLinearGradient(0, horizonY, 0, height);
+                roadGradient.addColorStop(0, `rgb(${mixLayer(150, 70, wetAmount)}, ${mixLayer(150, 72, wetAmount)}, ${mixLayer(152, 82, wetAmount)})`);
+                roadGradient.addColorStop(1, `rgb(${mixLayer(128, 38, wetAmount)}, ${mixLayer(128, 40, wetAmount)}, ${mixLayer(132, 48, wetAmount)})`);
+                context.fillStyle = roadGradient;
+                context.beginPath();
+                context.moveTo(roadEdgeX(-1, 0), horizonY);
+                context.lineTo(roadEdgeX(1, 0), horizonY);
+                context.lineTo(roadEdgeX(1, 1), height);
+                context.lineTo(roadEdgeX(-1, 1), height);
+                context.closePath();
+                context.fill();
+                const travel = elapsedSeconds * 1.4;
+                // Wet road: colored reflections under each house and a sun streak down the middle.
+                if (wetAmount > 0) {
+                    for (let sliceIndex = HOUSE_SLICES; sliceIndex >= 0; sliceIndex--) {
+                        const sliceDistance = sliceIndex - (travel % 1);
+                        const depthScale = 1 / (1 + Math.max(0, sliceDistance) * 0.42);
+                        const houseNumber = Math.floor(travel) + sliceIndex;
+                        for (const side of [-1, 1]) {
+                            const reflectionColor = PASTEL_COLORS[(houseNumber * 3 + (side > 0 ? 1 : 0)) % PASTEL_COLORS.length];
+                            const reflectionX = roadEdgeX(side * 0.86, depthScale);
+                            const reflectionTop = groundY(depthScale);
+                            const reflectionGradient = context.createLinearGradient(0, reflectionTop, 0, reflectionTop + height * 0.22 * depthScale);
+                            reflectionGradient.addColorStop(0, reflectionColor);
+                            reflectionGradient.addColorStop(1, 'rgba(0,0,0,0)');
+                            context.globalAlpha = 0.3 * wetAmount * Math.max(0.35, housesAmount);
+                            context.fillStyle = reflectionGradient;
+                            context.fillRect(reflectionX - 14 * depthScale, reflectionTop, 28 * depthScale, height * 0.22 * depthScale);
+                        }
+                    }
+                    context.globalAlpha = 1;
+                    if (sunAmount > 0) {
+                        const streakGradient = context.createLinearGradient(0, horizonY, 0, height);
+                        streakGradient.addColorStop(0, `rgba(255, 230, 170, ${0.9 * sunAmount * wetAmount})`);
+                        streakGradient.addColorStop(1, 'rgba(255, 210, 150, 0)');
+                        context.fillStyle = streakGradient;
+                        context.beginPath();
+                        context.moveTo(vanishingX + width * 0.07, horizonY);
+                        context.lineTo(vanishingX + width * 0.09, horizonY);
+                        context.lineTo(width / 2 + width * 0.08, height);
+                        context.lineTo(width / 2 - width * 0.02, height);
+                        context.closePath();
+                        context.fill();
+                    }
+                    for (let puddleIndex = 0; puddleIndex < 5; puddleIndex++) {
+                        const puddleDistance = ((puddleIndex * 2.3 - travel * 1.1) % 11 + 11) % 11;
+                        const depthScale = 1 / (1 + puddleDistance * 0.42);
+                        const puddleX = vanishingX + (width / 2 + ((puddleIndex % 3) - 1) * width * 0.12 - vanishingX) * depthScale;
+                        context.fillStyle = sunAmount > 0 ? `rgba(255, 220, 160, ${0.45 * wetAmount})` : `rgba(200, 215, 235, ${0.35 * wetAmount})`;
+                        context.beginPath();
+                        context.ellipse(puddleX, groundY(depthScale), width * 0.05 * depthScale, height * 0.012 * depthScale + 0.5, 0, 0, Math.PI * 2);
+                        context.fill();
+                    }
+                }
+                // Center dashes.
+                for (let dashIndex = 0; dashIndex < 10; dashIndex++) {
+                    const dashDistance = dashIndex * 1.2 - ((travel * 1.2) % 1.2);
+                    const nearScale = 1 / (1 + Math.max(0, dashDistance) * 0.42);
+                    const farScale = 1 / (1 + (Math.max(0, dashDistance) + 0.5) * 0.42);
+                    context.fillStyle = `rgba(255, 255, 240, ${0.75 - wetAmount * 0.2})`;
+                    context.beginPath();
+                    context.moveTo(roadEdgeX(0, nearScale) - 1.6 * nearScale, groundY(nearScale));
+                    context.lineTo(roadEdgeX(0, nearScale) + 1.6 * nearScale, groundY(nearScale));
+                    context.lineTo(roadEdgeX(0, farScale) + 1, groundY(farScale));
+                    context.lineTo(roadEdgeX(0, farScale) - 1, groundY(farScale));
+                    context.fill();
+                }
+                // Houses, far to near, scrolling toward the camera.
+                for (let sliceIndex = HOUSE_SLICES; sliceIndex >= 0; sliceIndex--) {
+                    const farDistance = sliceIndex + 1 - (travel % 1);
+                    const nearDistance = Math.max(0, sliceIndex - (travel % 1));
+                    const farScale = 1 / (1 + farDistance * 0.42);
+                    const nearScale = 1 / (1 + nearDistance * 0.42);
+                    const houseNumber = Math.floor(travel) + sliceIndex;
+                    for (const side of [-1, 1]) {
+                        const houseSeed = (houseNumber * 7 + (side > 0 ? 3 : 0)) % 11;
+                        const houseHeight = height * (0.5 + (houseSeed % 4) * 0.07);
+                        const farX = houseEdgeX(side, farScale);
+                        const nearX = houseEdgeX(side, nearScale);
+                        const plainShade = 196 - (houseSeed % 3) * 10;
+                        const pastel = PASTEL_COLORS[(houseNumber * 3 + (side > 0 ? 1 : 0)) % PASTEL_COLORS.length];
+                        // End wall facing the camera, filling out to the canvas edge.
+                        const outerX = side < 0 ? 0 : width;
+                        const endWallTop = groundY(nearScale) - houseHeight * nearScale;
+                        context.fillStyle = `rgb(${plainShade - 24}, ${plainShade - 28}, ${plainShade - 34})`;
+                        context.fillRect(Math.min(nearX, outerX), endWallTop, Math.abs(outerX - nearX), groundY(nearScale) - endWallTop + 1);
+                        if (housesAmount > 0) {
+                            context.globalAlpha = housesAmount;
+                            context.fillStyle = pastel;
+                            context.fillRect(Math.min(nearX, outerX), endWallTop, Math.abs(outerX - nearX), groundY(nearScale) - endWallTop + 1);
+                            context.fillStyle = 'rgba(0, 0, 0, 0.18)';
+                            context.fillRect(Math.min(nearX, outerX), endWallTop, Math.abs(outerX - nearX), groundY(nearScale) - endWallTop + 1);
+                            context.globalAlpha = 1;
+                        }
+                        context.fillStyle = `rgb(${plainShade}, ${plainShade - 4}, ${plainShade - 12})`;
+                        context.beginPath();
+                        context.moveTo(farX, groundY(farScale));
+                        context.lineTo(nearX, groundY(nearScale));
+                        context.lineTo(nearX, groundY(nearScale) - houseHeight * nearScale);
+                        context.lineTo(farX, groundY(farScale) - houseHeight * farScale);
+                        context.closePath();
+                        context.fill();
+                        if (housesAmount > 0) {
+                            context.globalAlpha = housesAmount;
+                            context.fillStyle = pastel;
+                            context.fill();
+                            context.fillStyle = 'rgba(40, 40, 60, 0.35)';
+                            for (let windowRow = 0; windowRow < 2; windowRow++) {
+                                const rowFraction = 0.3 + windowRow * 0.32;
+                                const windowCenterScale = (farScale + nearScale) / 2;
+                                const windowX = (farX + nearX) / 2;
+                                const windowY = groundY(windowCenterScale) - houseHeight * windowCenterScale * (1 - rowFraction);
+                                const windowWidth = Math.abs(nearX - farX) * 0.32;
+                                context.fillRect(windowX - windowWidth / 2, windowY, windowWidth, houseHeight * windowCenterScale * 0.13);
+                            }
+                            context.fillStyle = 'rgba(255,255,255,0.5)';
+                            context.fillRect(Math.min(farX, nearX), groundY(nearScale) - houseHeight * nearScale - 1, Math.abs(nearX - farX), 2 * nearScale + 0.5);
+                            context.globalAlpha = 1;
+                        }
+                        if (sunAmount > 0 && side < 0) {
+                            context.fillStyle = `rgba(60, 30, 40, ${0.16 * sunAmount})`;
+                            context.beginPath();
+                            context.moveTo(roadEdgeX(-1, farScale), groundY(farScale));
+                            context.lineTo(roadEdgeX(-1, nearScale), groundY(nearScale));
+                            context.lineTo(roadEdgeX(-0.45, nearScale), groundY(nearScale));
+                            context.lineTo(roadEdgeX(-0.45, farScale), groundY(farScale));
+                            context.fill();
+                        }
+                    }
+                }
+                // Skater weaving down the hill.
+                const skaterScale = height / 180;
+                const skaterX = width / 2 + Math.sin(elapsedSeconds * 1.3) * width * 0.05;
+                const skaterY = height * 0.88 + Math.sin(elapsedSeconds * 6) * 0.6;
+                const lean = Math.cos(elapsedSeconds * 1.3) * 0.25;
+                if (sunAmount > 0) {
+                    context.fillStyle = `rgba(40, 20, 30, ${0.3 * sunAmount})`;
+                    context.beginPath();
+                    context.ellipse(skaterX - 10 * skaterScale, skaterY + 2 * skaterScale, 16 * skaterScale, 2.5 * skaterScale, -0.3, 0, Math.PI * 2);
+                    context.fill();
+                }
+                context.save();
+                context.translate(skaterX, skaterY);
+                context.rotate(lean);
+                context.fillStyle = '#1f2937';
+                context.fillRect(-7 * skaterScale, -1 * skaterScale, 14 * skaterScale, 2 * skaterScale);
+                context.fillStyle = '#374151';
+                context.fillRect(-4 * skaterScale, -10 * skaterScale, 3 * skaterScale, 9 * skaterScale);
+                context.fillRect(1 * skaterScale, -10 * skaterScale, 3 * skaterScale, 9 * skaterScale);
+                context.fillStyle = '#dc2626';
+                context.beginPath();
+                context.roundRect(-5 * skaterScale, -20 * skaterScale, 10 * skaterScale, 11 * skaterScale, 3 * skaterScale);
+                context.fill();
+                context.fillStyle = '#f3f4f6';
+                context.beginPath();
+                context.arc(0, -23.5 * skaterScale, 3.6 * skaterScale, 0, Math.PI * 2);
+                context.fill();
+                context.restore();
+                // Birds lifting off and drifting away.
+                if (layerAmounts.birds > 0) {
+                    context.strokeStyle = `rgba(55, 55, 70, ${0.85 * layerAmounts.birds})`;
+                    context.lineWidth = Math.max(1, skaterScale * 0.9);
+                    context.lineCap = 'round';
+                    for (let birdIndex = 0; birdIndex < BIRD_COUNT; birdIndex++) {
+                        const birdCycle = ((elapsedSeconds * 0.16 + birdIndex / BIRD_COUNT) % 1);
+                        const birdX = width * (0.18 + (birdIndex % 3) * 0.06) + birdCycle * width * 0.7;
+                        const birdY = height * (0.72 - (birdIndex % 4) * 0.05) - birdCycle * height * 0.55;
+                        const wingSpan = (3 + (1 - birdCycle) * 4) * skaterScale;
+                        const flap = Math.sin(elapsedSeconds * 14 + birdIndex) * wingSpan * 0.6;
+                        context.beginPath();
+                        context.moveTo(birdX - wingSpan, birdY - flap);
+                        context.lineTo(birdX, birdY);
+                        context.lineTo(birdX + wingSpan, birdY - flap);
+                        context.stroke();
+                    }
+                }
+            }
+            function stepLayerAmounts(deltaSeconds) {
+                let isSettled = true;
+                DETAIL_ORDER.forEach((layerName) => {
+                    const target = layers[layerName] ? 1 : 0;
+                    const current = layerAmounts[layerName];
+                    if (Math.abs(target - current) > 0.001) {
+                        isSettled = false;
+                        layerAmounts[layerName] = isReducedMotion ? target : current + (target - current) * Math.min(1, deltaSeconds * 5);
+                    }
+                    else
+                        layerAmounts[layerName] = target;
+                });
+                return isSettled;
+            }
+            function isLoopAllowed() {
+                return !isReducedMotion && isVisible && !document.hidden;
+            }
+            function runFrame(frameTime) {
+                frameId = 0;
+                if (!isLoopAllowed()) {
+                    lastFrameTime = 0;
+                    return;
+                }
+                const deltaSeconds = lastFrameTime ? Math.min(0.1, (frameTime - lastFrameTime) / 1000) : 0.016;
+                lastFrameTime = frameTime;
+                elapsedSeconds += deltaSeconds;
+                panCurrent += (panTarget - panCurrent) * Math.min(1, deltaSeconds * 4);
+                stepLayerAmounts(deltaSeconds);
+                if (frameTime - lastDrawTime >= options.frameIntervalMs) {
+                    lastDrawTime = frameTime;
+                    drawScene();
+                }
+                frameId = requestAnimationFrame(runFrame);
+            }
+            function refreshLoop() {
+                if (!isLoopAllowed() && frameId) {
+                    cancelAnimationFrame(frameId);
+                    frameId = 0;
+                }
+                if (!frameId && isLoopAllowed())
+                    frameId = requestAnimationFrame(runFrame);
+            }
+            function setLayer(layerName, isOn) {
+                layers[layerName] = isOn;
+                const chipButton = chipButtons.find((candidateButton) => candidateButton.dataset.detail === layerName);
+                chipButton?.setAttribute('aria-pressed', String(isOn));
+                chipButton?.querySelector('[data-chip-plus]')?.setAttribute('d', isOn ? 'm2.5 6.3 2.2 2.2 4.8-5' : 'M6 2.5v7M2.5 6h7');
+                const phraseElement = root.querySelector(`[data-phrase="${layerName}"]`);
+                if (phraseElement) {
+                    phraseElement.hidden = !isOn;
+                    phraseElement.dataset.fresh = String(isOn);
+                    if (isOn)
+                        window.setTimeout(() => { phraseElement.dataset.fresh = 'false'; }, 900);
+                }
+                const activeCount = DETAIL_ORDER.filter((detailName) => layers[detailName]).length;
+                detailCountDisplay.textContent = String(activeCount);
+                detailPips.forEach((pipElement, pipIndex) => { pipElement.dataset.on = String(pipIndex < activeCount); });
+                if (isReducedMotion) {
+                    stepLayerAmounts(1);
+                    drawScene();
+                }
+            }
+            const chipHandlers = chipButtons.map((chipButton) => {
+                const handleChipClick = () => {
+                    hasUserInteracted = true;
+                    const layerName = chipButton.dataset.detail;
+                    setLayer(layerName, !layers[layerName]);
+                    liveRegion.textContent = `${chipButton.textContent?.trim()} ${layers[layerName] ? 'added' : 'removed'}`;
+                };
+                chipButton.addEventListener('click', handleChipClick);
+                return handleChipClick;
+            });
+            const handlePointerMove = (pointerEvent) => {
+                const canvasRect = canvasElement.getBoundingClientRect();
+                panTarget = Math.min(1, Math.max(-1, ((pointerEvent.clientX - canvasRect.left) / canvasRect.width - 0.5) * 2));
+                if (!frameId) {
+                    panCurrent = panTarget;
+                    drawScene();
+                }
+            };
+            const handlePointerLeave = () => { panTarget = 0; };
+            const handleVisibilityChange = () => {
+                lastFrameTime = 0;
+                refreshLoop();
+            };
+            function runDemoStep() {
+                if (hasUserInteracted)
+                    return;
+                const nextLayer = DETAIL_ORDER.find((layerName) => !layers[layerName]);
+                if (!nextLayer)
+                    return;
+                setLayer(nextLayer, true);
+                demoTimerId = window.setTimeout(runDemoStep, DEMO_STEP_MS);
+            }
+            root.addEventListener('pointermove', handlePointerMove);
+            root.addEventListener('pointerleave', handlePointerLeave);
+            document.addEventListener('visibilitychange', handleVisibilityChange);
+            let hasStartedDemo = false;
+            const visibilityObserver = 'IntersectionObserver' in window
+                ? new IntersectionObserver((entryList) => {
+                    isVisible = entryList[entryList.length - 1].isIntersecting;
+                    lastFrameTime = 0;
+                    refreshLoop();
+                    if (isVisible && options.autoDemo && !hasStartedDemo && !isReducedMotion) {
+                        hasStartedDemo = true;
+                        demoTimerId = window.setTimeout(runDemoStep, 500);
+                    }
+                })
+                : null;
+            visibilityObserver?.observe(root);
+            const resizeObserver = 'ResizeObserver' in window ? new ResizeObserver(resizeCanvas) : null;
+            resizeObserver?.observe(canvasElement);
+            if (options.autoDemo && isReducedMotion)
+                DETAIL_ORDER.forEach((layerName) => setLayer(layerName, true));
+            resizeCanvas();
+            refreshLoop();
+            return () => {
+                if (frameId)
+                    cancelAnimationFrame(frameId);
+                window.clearTimeout(demoTimerId);
+                visibilityObserver?.disconnect();
+                resizeObserver?.disconnect();
+                root.removeEventListener('pointermove', handlePointerMove);
+                root.removeEventListener('pointerleave', handlePointerLeave);
+                document.removeEventListener('visibilitychange', handleVisibilityChange);
+                chipButtons.forEach((chipButton, buttonIndex) => chipButton.removeEventListener('click', chipHandlers[buttonIndex]));
+            };
+        }
+
+        mount(document.querySelector('[data-tessera-root]'), { autoDemo: true, frameIntervalMs: 33 })
+      })()
+    </script>
+  </body>
+</html>
