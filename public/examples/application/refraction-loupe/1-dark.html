@@ -165,24 +165,23 @@ void main() {
   float shadowDistance = length(point - u_center - vec2(0.0, 14.0 * u_pixelRatio)) / u_radius;
   outside *= 1.0 - u_shadowStrength * smoothstep(1.32, 0.92, shadowDistance);
 
-  // Magnified in the middle, bending back to 1x at the rim like a thick glass ball.
-  float edge = pow(clamp(distanceRatio, 0.0, 1.0), 5.0);
-  float magnification = mix(1.0 / u_zoom, 1.06, edge * 0.92);
-  float aberration = 0.045 * pow(clamp(distanceRatio, 0.0, 1.0), 3.0);
+  // A clean magnifier: one uniform zoom across the whole lens, so straight lines stay straight.
+  // Only the outer few percent bends a touch, the way a real lens edge does.
+  float rimBand = smoothstep(0.9, 1.0, distanceRatio);
+  float magnification = (1.0 / u_zoom) * (1.0 - 0.05 * rimBand * rimBand);
+  float aberration = 0.006 * rimBand;
   vec3 inside;
   inside.r = samplePhoto(u_center + offset * magnification * (1.0 + aberration)).r;
   inside.g = samplePhoto(u_center + offset * magnification).g;
   inside.b = samplePhoto(u_center + offset * magnification * (1.0 - aberration)).b;
 
   vec2 unitOffset = shapedOffset / u_radius;
-  inside *= 1.0 - 0.38 * smoothstep(0.78, 1.0, distanceRatio) * (0.6 + 0.4 * clamp(unitOffset.y + 0.4, 0.0, 1.0));
-  inside += u_rimTint * 0.14 * pow(distanceRatio, 7.0);
-  float rimLine = smoothstep(0.935, 0.975, distanceRatio) * (1.0 - smoothstep(0.975, 1.0, distanceRatio));
-  inside += u_rimTint * rimLine * 0.55;
-  vec2 glintOffset = (unitOffset - vec2(-0.36, -0.44)) * vec2(1.0, 1.9);
-  inside += vec3(1.0) * 0.62 * exp(-dot(glintOffset, glintOffset) * 16.0);
-  vec2 lowGlintOffset = (unitOffset - vec2(0.42, 0.5)) * vec2(1.6, 3.2);
-  inside += u_rimTint * 0.22 * exp(-dot(lowGlintOffset, lowGlintOffset) * 10.0);
+  inside *= 1.0 - 0.16 * smoothstep(0.9, 1.0, distanceRatio);
+  float rimLine = smoothstep(0.94, 0.975, distanceRatio) * (1.0 - smoothstep(0.975, 1.0, distanceRatio));
+  // A thin highlight on the upper-left of the rim, brightest where the light would catch the glass.
+  vec2 rimDirection = unitOffset / max(length(unitOffset), 0.0001);
+  float facingLight = clamp(dot(rimDirection, vec2(-0.6, -0.8)), 0.0, 1.0);
+  inside += u_rimTint * rimLine * (0.22 + 0.4 * facingLight * facingLight);
 
   float edgeSoftness = 1.4 / u_radius;
   float lensMask = 1.0 - smoothstep(1.0 - edgeSoftness, 1.0, distanceRatio);
@@ -282,7 +281,7 @@ void main() {
             },
           }
         }
-        // Same look without WebGL: a clipped, scaled copy of the photo with a drawn rim and glint.
+        // Same look without WebGL: a clipped, scaled copy of the photo with a drawn rim and rim highlight.
         function createCanvasRenderer(canvasElement, photoElement) {
           const drawingContext = canvasElement.getContext('2d')
           if (!drawingContext) return null
@@ -332,27 +331,21 @@ void main() {
               const rimShade = drawingContext.createRadialGradient(
                 centerX,
                 centerY,
-                radius * 0.7,
+                radius * 0.88,
                 centerX,
                 centerY,
                 radius,
               )
               rimShade.addColorStop(0, 'rgba(0,0,0,0)')
-              rimShade.addColorStop(1, 'rgba(0,0,0,0.35)')
+              rimShade.addColorStop(1, 'rgba(0,0,0,0.18)')
               drawingContext.fillStyle = rimShade
               drawingContext.fillRect(centerX - radius, centerY - radius, radius * 2, radius * 2)
-              const glint = drawingContext.createRadialGradient(
-                centerX - radius * 0.36,
-                centerY - radius * 0.44,
-                0,
-                centerX - radius * 0.36,
-                centerY - radius * 0.44,
-                radius * 0.4,
-              )
-              glint.addColorStop(0, 'rgba(255,255,255,0.6)')
-              glint.addColorStop(1, 'rgba(255,255,255,0)')
-              drawingContext.fillStyle = glint
-              drawingContext.fillRect(centerX - radius, centerY - radius, radius * 2, radius * 2)
+              drawingContext.strokeStyle = 'rgba(255,255,255,0.5)'
+              drawingContext.lineWidth = 2.5 * ratio
+              drawingContext.lineCap = 'round'
+              drawingContext.beginPath()
+              drawingContext.arc(centerX, centerY, radius - 3 * ratio, Math.PI * 1.08, Math.PI * 1.52)
+              drawingContext.stroke()
               drawingContext.restore()
               drawingContext.strokeStyle = 'rgba(255,255,255,0.55)'
               drawingContext.lineWidth = 1.5 * ratio
@@ -461,7 +454,7 @@ void main() {
               centerY: positionY,
               radius: readLensRadius(),
               zoom,
-              stretch: Math.min(speed / 60, 0.16),
+              stretch: Math.min(speed / 120, 0.04),
               stretchAngle: Math.atan2(velocityY, velocityX),
               pixelRatio,
             })

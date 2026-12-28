@@ -133,7 +133,7 @@
           data-tab-bar="true"
           role="tablist"
           aria-label="Main"
-          class="relative flex h-16 items-stretch rounded-full p-1.5 bg-gray-950 shadow-[inset_0_1px_3px_rgba(0,0,0,0.5)] ring-1 ring-white/10"
+          class="relative flex h-16 touch-pan-y items-stretch rounded-full p-1.5 bg-gray-950 shadow-[inset_0_1px_3px_rgba(0,0,0,0.5)] ring-1 ring-white/10"
         >
           <svg data-blob-svg="true" class="pointer-events-none absolute inset-0 overflow-visible" aria-hidden="true">
             <defs>
@@ -397,6 +397,11 @@
           let hasInteracted = false
           let autoPlayTimerId = 0
           let hasPlaced = false
+          // Drag: press on the bar and slide; the blob follows the finger and lands on the nearest tab.
+          let dragStartX = null
+          let dragPointerX = null
+          let isDragging = false
+          let isClickSuppressed = false
           function readTabTarget(tabIndex) {
             const barBox = barElement.getBoundingClientRect()
             const tabBox = tabButtons[tabIndex].getBoundingClientRect()
@@ -417,18 +422,57 @@
             hasPlaced = true
             drawBlob(0)
           }
+          function readMotionAmount() {
+            const travel =
+              Math.abs(head.velocity) / 500 +
+              Math.abs(headWidth.velocity) / 900 +
+              Math.abs(head.position - tail.position) / 30
+            return clampNumber(isDragging ? Math.max(travel, 0.6) : travel, 0, 1)
+          }
+          function readDragTarget() {
+            const barWidth = barElement.clientWidth
+            const halfWidth = headWidth.position / 2
+            return clampNumber(dragPointerX, halfWidth + 6, barWidth - halfWidth - 6)
+          }
+          function findNearestTabIndex(barX) {
+            let nearestIndex = activeTabIndex
+            let nearestDistance = Infinity
+            tabButtons.forEach((tabButton, buttonIndex) => {
+              const tabCenter = tabButton.offsetLeft + tabButton.offsetWidth / 2
+              const distanceToTab = Math.abs(tabCenter - barX)
+              if (distanceToTab < nearestDistance) {
+                nearestDistance = distanceToTab
+                nearestIndex = buttonIndex
+              }
+            })
+            return nearestIndex
+          }
+          function isBlobSettled(target) {
+            return (
+              !isDragging &&
+              droplets.length === 0 &&
+              feelerRadius < 0.2 &&
+              Math.abs(head.velocity) < 2 &&
+              Math.abs(tail.velocity) < 2 &&
+              Math.abs(headWidth.velocity) < 2 &&
+              Math.abs(head.position - target.center) < 0.3 &&
+              Math.abs(tail.position - target.center) < 0.3 &&
+              Math.abs(headWidth.position - target.width) < 0.3
+            )
+          }
           function drawBlob(now) {
             const blobHeight = barHeight - 12
             const centerY = barHeight / 2
             const speed = Math.abs(head.velocity)
+            // 0 at rest, 1 while travelling: every molten effect scales with it, so a resting pill is calm and round.
+            const motionAmount = readMotionAmount()
             const stretch = 1 + Math.min(speed / 2600, 0.32)
-            const breathe = isReducedMotion() ? 0 : Math.sin(now / 900) * 1.2
             const barWidth = barElement.clientWidth
             // Width overshoot squashes the height, so the blob jiggles like liquid when it lands.
             const squash = clampNumber(headWidth.velocity / 2400, -0.12, 0.12)
-            const height = (blobHeight / (1 + (stretch - 1) * 0.7)) * (1 - squash) + breathe * 0.5
-            const rawLeft = head.position - (headWidth.position * stretch + breathe) / 2
-            const rawRight = head.position + (headWidth.position * stretch + breathe) / 2
+            const height = (blobHeight / (1 + (stretch - 1) * 0.7)) * (1 - squash)
+            const rawLeft = head.position - (headWidth.position * stretch) / 2
+            const rawRight = head.position + (headWidth.position * stretch) / 2
             const left = Math.max(5, rawLeft)
             const width = Math.max(height, Math.min(barWidth - 5, rawRight) - left)
             headElement.setAttribute('x', left.toFixed(2))
@@ -445,12 +489,12 @@
             glowElement.setAttribute('cy', (centerY + height * 0.42).toFixed(2))
             glowElement.setAttribute('rx', (width * 0.5).toFixed(2))
             glowElement.setAttribute('ry', (height * 0.32).toFixed(2))
-            // A bead of molten glass clings to the trailing end and breathes in and out, held by surface tension.
+            // A bead of molten glass trails behind while the blob travels and is pulled back in as it lands.
             const roomOnRight = barWidth - (left + width)
             const roomOnLeft = left
-            const beadSide = roomOnRight < 24 ? -1 : roomOnLeft < 24 ? 1 : head.velocity < -40 ? -1 : 1
-            const beadPulse = isReducedMotion() ? 0.55 : 0.5 + Math.sin(now / 620) * 0.5
-            const beadRadius = height * 0.17
+            const beadSide = roomOnRight < 24 ? -1 : roomOnLeft < 24 ? 1 : head.velocity < -40 ? 1 : -1
+            const beadPulse = 0.5 + Math.sin(now / 620) * 0.5
+            const beadRadius = height * 0.17 * motionAmount
             const beadX =
               beadSide > 0
                 ? left + width + beadRadius * (0.2 + beadPulse * 0.9)
@@ -464,18 +508,17 @@
               'r',
               Math.min(height * 0.42, 4 + Math.abs(head.position - tail.position) * 0.4).toFixed(2),
             )
-            // Lobes roll inside the blob and push soft bulges through its edge, so it never looks like a flat pill.
-            const isStill = isReducedMotion()
+            // Lobes roll inside the blob and push soft bulges through its edge while it moves; at rest they sit still inside it.
             lobeElements.forEach((lobeElement, lobeIndex) => {
               const lobePhase = now / (700 + lobeIndex * 230) + lobeIndex * 2.1
               const lobeAlong = (lobeIndex - (lobeElements.length - 1) / 2) * (width / (lobeElements.length + 0.6))
               lobeElement.setAttribute(
                 'cx',
-                (left + width / 2 + lobeAlong + (isStill ? 0 : Math.cos(lobePhase) * 4)).toFixed(2),
+                (left + width / 2 + lobeAlong + Math.cos(lobePhase) * 4 * motionAmount).toFixed(2),
               )
               lobeElement.setAttribute(
                 'cy',
-                (centerY + (isStill ? 0 : Math.sin(lobePhase) * (3.5 + speed / 500))).toFixed(2),
+                (centerY + Math.sin(lobePhase) * (3.5 + speed / 500) * motionAmount).toFixed(2),
               )
               lobeElement.setAttribute('r', (height * 0.44).toFixed(2))
             })
@@ -527,7 +570,8 @@
             const elapsedSeconds = lastFrameTime ? Math.min(0.034, (now - lastFrameTime) / 1000) : 0.016
             lastFrameTime = now
             const target = readTabTarget(activeTabIndex)
-            stepSpring(head, target.center, HEAD_STIFFNESS, HEAD_DAMPING, elapsedSeconds)
+            const headTarget = isDragging ? readDragTarget() : target.center
+            stepSpring(head, headTarget, HEAD_STIFFNESS, HEAD_DAMPING, elapsedSeconds)
             stepSpring(tail, head.position, TAIL_STIFFNESS, TAIL_DAMPING, elapsedSeconds)
             stepSpring(headWidth, target.width, WIDTH_STIFFNESS, WIDTH_DAMPING, elapsedSeconds)
             const reach = headWidth.position / 2 + 22
@@ -548,6 +592,12 @@
               spawnDroplet()
             }
             stepDroplets(elapsedSeconds)
+            if (isBlobSettled(target)) {
+              // Snap the last fraction of a pixel and stop the loop: nothing moves until the next selection.
+              placeBlobAtRest()
+              lastFrameTime = 0
+              return
+            }
             drawBlob(now)
             requestFrame()
           }
@@ -578,6 +628,7 @@
           }
           const clickHandlers = tabButtons.map((tabButton, buttonIndex) => () => {
             stopAutoPlay()
+            if (isClickSuppressed) return
             selectTab(buttonIndex, false)
           })
           function handleKeyDown(keyEvent) {
@@ -589,21 +640,47 @@
             keyEvent.preventDefault()
             stopAutoPlay()
           }
+          function handlePointerDown(pointerEvent) {
+            stopAutoPlay()
+            if (pointerEvent.button !== 0) return
+            dragStartX = pointerEvent.clientX - barElement.getBoundingClientRect().left
+            isClickSuppressed = false
+          }
           function handlePointerMove(pointerEvent) {
-            const barBox = barElement.getBoundingClientRect()
-            const isNearBar = pointerEvent.clientY > barBox.top - 30 && pointerEvent.clientY < barBox.bottom + 30
-            pointerX = isNearBar ? pointerEvent.clientX - barBox.left : null
+            if (dragStartX === null) return
+            const barX = pointerEvent.clientX - barElement.getBoundingClientRect().left
+            if (!isDragging && Math.abs(barX - dragStartX) > 6) {
+              isDragging = true
+              barElement.setPointerCapture?.(pointerEvent.pointerId)
+            }
+            if (!isDragging) return
+            // The feeler reaches toward the finger, and the blob is pulled along behind it.
+            dragPointerX = barX
+            pointerX = barX
             requestFrame()
           }
-          function handlePointerLeave() {
-            pointerX = null
+          function handlePointerUp(pointerEvent) {
+            if (isDragging) {
+              const barX = pointerEvent.clientX - barElement.getBoundingClientRect().left
+              isClickSuppressed = true
+              window.setTimeout(() => {
+                isClickSuppressed = false
+              }, 0)
+              isDragging = false
+              dragPointerX = null
+              pointerX = null
+              selectTab(findNearestTabIndex(barX), false)
+            }
+            dragStartX = null
           }
           tabButtons.forEach((tabButton, buttonIndex) =>
             tabButton.addEventListener('click', clickHandlers[buttonIndex]),
           )
           barElement.addEventListener('keydown', handleKeyDown)
-          root.addEventListener('pointermove', handlePointerMove)
-          root.addEventListener('pointerleave', handlePointerLeave)
+          barElement.addEventListener('pointerdown', handlePointerDown)
+          barElement.addEventListener('pointermove', handlePointerMove)
+          barElement.addEventListener('pointerup', handlePointerUp)
+          barElement.addEventListener('pointercancel', handlePointerUp)
           root.addEventListener('pointerdown', stopAutoPlay)
           const visibilityObserver =
             'IntersectionObserver' in window
@@ -623,6 +700,7 @@
               ? new ResizeObserver(() => {
                   resizeSvg()
                   if (!hasPlaced || isReducedMotion()) placeBlobAtRest()
+                  else requestFrame()
                 })
               : null
           resizeObserver?.observe(barElement)
@@ -644,13 +722,15 @@
               tabButton.removeEventListener('click', clickHandlers[buttonIndex]),
             )
             barElement.removeEventListener('keydown', handleKeyDown)
-            root.removeEventListener('pointermove', handlePointerMove)
-            root.removeEventListener('pointerleave', handlePointerLeave)
+            barElement.removeEventListener('pointerdown', handlePointerDown)
+            barElement.removeEventListener('pointermove', handlePointerMove)
+            barElement.removeEventListener('pointerup', handlePointerUp)
+            barElement.removeEventListener('pointercancel', handlePointerUp)
             root.removeEventListener('pointerdown', stopAutoPlay)
             droplets.forEach((droplet) => droplet.element.remove())
           }
         }
-        const DEFAULT_OPTIONS = { defaultTabIndex: 0, autoPlayMs: 3200 }
+        const DEFAULT_OPTIONS = { defaultTabIndex: 0, autoPlayMs: 0 }
         const MOLTEN_TABS = [
           {
             id: 'home',

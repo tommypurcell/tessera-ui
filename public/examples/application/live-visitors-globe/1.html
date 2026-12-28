@@ -11,6 +11,7 @@
     <section
       data-tessera-root=""
       data-paused="false"
+      data-view="globe"
       aria-label="Live visitors"
       class="group/visitors relative w-full overflow-hidden rounded-3xl border border-gray-200 bg-white [--globe-land:#4338ca] [--globe-arc:#0891b2] [--globe-home:#e11d48] [--globe-ocean-inner:#fbfbff] [--globe-ocean-outer:#e3e6fb] [--globe-halo:rgba(129,140,248,0.30)] [--globe-shade:rgba(67,56,202,0.12)] [--globe-blend:source-over] [--globe-rim:rgba(255,255,255,1)] [--globe-grid-alpha:0.09]"
     >
@@ -37,39 +38,43 @@
             ><span class="text-sm text-gray-500">people online</span>
           </p>
         </div>
-        <button
-          type="button"
-          data-pause-button="true"
-          aria-pressed="false"
-          aria-label="Pause live updates"
-          class="grid size-8 shrink-0 place-items-center rounded-full border transition-colors focus-visible:outline-none focus-visible:ring-2 border-gray-200 bg-white text-gray-600 hover:bg-gray-50 focus-visible:ring-indigo-500"
-        >
-          <svg
-            class="size-3.5 group-data-[paused=true]/visitors:hidden"
-            viewBox="0 0 16 16"
-            fill="currentColor"
-            aria-hidden="true"
+        <div class="flex shrink-0 items-center gap-2">
+          <div role="group" aria-label="View" class="flex h-8 items-center rounded-full p-0.5 ring-1 ring-inset bg-gray-100 ring-gray-200"><button type="button" data-view-option="globe" aria-pressed="true" class="inline-flex h-7 items-center gap-1 rounded-full px-2 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 sm:px-2.5 text-gray-500 hover:text-gray-900 aria-pressed:bg-white aria-pressed:text-gray-900 aria-pressed:shadow-sm focus-visible:ring-indigo-500"><svg class="size-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="6.25"></circle><path d="M1.75 8h12.5M8 1.75c1.9 2 2.6 4.1 2.6 6.25S9.9 12.25 8 14.25M8 1.75C6.1 3.75 5.4 5.85 5.4 8s.7 4.25 2.6 6.25"></path></svg><span class="sr-only sm:not-sr-only">Globe</span></button><button type="button" data-view-option="map" aria-pressed="false" class="inline-flex h-7 items-center gap-1 rounded-full px-2 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 sm:px-2.5 text-gray-500 hover:text-gray-900 aria-pressed:bg-white aria-pressed:text-gray-900 aria-pressed:shadow-sm focus-visible:ring-indigo-500"><svg class="size-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M1.75 3.75 5.6 2.25l4.8 1.5 3.85-1.5v10l-3.85 1.5-4.8-1.5-3.85 1.5z"></path><path d="M5.6 2.25v10M10.4 3.75v10"></path></svg><span class="sr-only sm:not-sr-only">Map</span></button></div>
+          <button
+            type="button"
+            data-pause-button="true"
+            aria-pressed="false"
+            aria-label="Pause live updates"
+            class="grid size-8 shrink-0 place-items-center rounded-full border transition-colors focus-visible:outline-none focus-visible:ring-2 border-gray-200 bg-white text-gray-600 hover:bg-gray-50 focus-visible:ring-indigo-500"
           >
-            <rect x="3.5" y="3" width="3" height="10" rx="1"></rect>
-            <rect x="9.5" y="3" width="3" height="10" rx="1"></rect></svg
-          ><svg
-            class="hidden size-3.5 group-data-[paused=true]/visitors:block"
-            viewBox="0 0 16 16"
-            fill="currentColor"
-            aria-hidden="true"
-          >
-            <path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5Z"></path>
-          </svg>
-        </button>
+            <svg
+              class="size-3.5 group-data-[paused=true]/visitors:hidden"
+              viewBox="0 0 16 16"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <rect x="3.5" y="3" width="3" height="10" rx="1"></rect>
+              <rect x="9.5" y="3" width="3" height="10" rx="1"></rect></svg
+            ><svg
+              class="hidden size-3.5 group-data-[paused=true]/visitors:block"
+              viewBox="0 0 16 16"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5Z"></path>
+            </svg>
+          </button>
+        </div>
       </div>
       <div
         data-globe-stage="true"
         tabindex="0"
         role="img"
         aria-label="Globe of where visitors are arriving from; drag or use arrow keys to turn it"
-        class="relative mx-auto mt-1 h-[264px] w-full max-w-[420px] cursor-grab touch-none select-none rounded-2xl focus-visible:outline-none focus-visible:ring-2 sm:h-[300px] focus-visible:ring-indigo-500"
+        class="relative mx-auto mt-1 h-[264px] w-full max-w-[420px] cursor-grab touch-none select-none rounded-2xl focus-visible:outline-none focus-visible:ring-2 sm:h-[300px] focus-visible:ring-indigo-500 transition-[height] duration-500 ease-out motion-reduce:transition-none group-data-[view=map]/visitors:max-w-none group-data-[view=map]/visitors:cursor-default"
       >
-        <canvas data-globe-canvas="true" class="absolute inset-0 size-full" aria-hidden="true"></canvas
+        <canvas data-globe-canvas="true" class="absolute inset-0 size-full transition-[opacity,scale] duration-500 ease-out group-data-[view=map]/visitors:scale-90 group-data-[view=map]/visitors:opacity-0 motion-reduce:transition-none" aria-hidden="true"></canvas
+        ><canvas data-map-canvas="true" class="pointer-events-none absolute inset-0 size-full scale-[1.04] opacity-0 transition-[opacity,scale] duration-500 ease-out group-data-[view=map]/visitors:scale-100 group-data-[view=map]/visitors:opacity-100 motion-reduce:transition-none" aria-hidden="true"></canvas
         ><span
           data-globe-tooltip="true"
           hidden=""
@@ -508,6 +513,19 @@
         const PING_DURATION_MS = 1400
         const DEGREES = Math.PI / 180
         const MAX_FEED_ROWS = 4
+        // Flat map: a Miller projection cropped to the inhabited latitudes, so the continents read at a glance.
+        const MAP_TOP_LATITUDE = 80
+        const MAP_BOTTOM_LATITUDE = -58
+        const MAP_STAGE_ASPECT_RATIO = 2.05
+        const VIEW_SWITCH_MS = 520
+        const GLOBE_STAGE_LABEL = 'Globe of where visitors are arriving from; drag or use arrow keys to turn it'
+        const MAP_STAGE_LABEL = 'Flat world map of where visitors are arriving from'
+        function projectMillerY(latitude) {
+          return 1.25 * Math.log(Math.tan(Math.PI / 4 + 0.4 * latitude * DEGREES))
+        }
+        function inverseMillerLatitude(millerY) {
+          return (2.5 * Math.atan(Math.exp(0.8 * millerY)) - 0.625 * Math.PI) / DEGREES
+        }
         function isInsideOutline(longitude, latitude, outline) {
           let isInside = false
           for (
@@ -558,6 +576,27 @@
           }
           return color
         }
+        function isLandAt(longitude, latitude) {
+          return CONTINENT_OUTLINES.some((outline) => isInsideOutline(longitude, latitude, outline))
+        }
+        // Dots on an even grid in map space, split into land and ocean. Positions are relative to the map's top-left.
+        function buildMapDots(mapWidth) {
+          const dotSpacing = Math.max(3.4, mapWidth / 96)
+          const millerScale = mapWidth / (Math.PI * 2)
+          const millerTop = projectMillerY(MAP_TOP_LATITUDE)
+          const mapHeight = (millerTop - projectMillerY(MAP_BOTTOM_LATITUDE)) * millerScale
+          const landDots = []
+          const oceanDots = []
+          for (let dotY = dotSpacing / 2; dotY < mapHeight; dotY += dotSpacing) {
+            const latitude = inverseMillerLatitude(millerTop - dotY / millerScale)
+            for (let dotX = dotSpacing / 2; dotX < mapWidth; dotX += dotSpacing) {
+              const longitude = (dotX / mapWidth) * 360 - 180
+              if (isLandAt(longitude, latitude)) landDots.push({ x: dotX, y: dotY })
+              else oceanDots.push({ x: dotX, y: dotY })
+            }
+          }
+          return { landDots, oceanDots, dotSpacing, mapHeight }
+        }
         function readUnitVector(latitude, longitude) {
           const cosLatitude = Math.cos(latitude * DEGREES)
           return [
@@ -568,6 +607,8 @@
         }
         function mount(root, options) {
           const canvasElement = root.querySelector('[data-globe-canvas]')
+          const mapCanvasElement = root.querySelector('[data-map-canvas]')
+          const viewButtons = Array.from(root.querySelectorAll('[data-view-option]'))
           const stageElement = root.querySelector('[data-globe-stage]')
           const tooltipElement = root.querySelector('[data-globe-tooltip]')
           const countElement = root.querySelector('[data-live-count]')
@@ -575,6 +616,9 @@
           const feedListElement = root.querySelector('[data-activity-feed]')
           const pauseButton = root.querySelector('[data-pause-button]')
           const drawingContext = canvasElement.getContext('2d')
+          const mapContext = mapCanvasElement.getContext('2d')
+          const mapBaseCanvas = document.createElement('canvas')
+          const mapBaseContext = mapBaseCanvas.getContext('2d')
           const isReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
           const themeStyle = getComputedStyle(root)
           const readThemeColor = (name, fallback) => themeStyle.getPropertyValue(name).trim() || fallback
@@ -609,15 +653,115 @@
           let arrivalTimerId = 0
           let canvasSize = 0
           let globeRadius = 0
+          let activeView = options.initialView === 'map' ? 'map' : 'globe'
+          let viewSwitchEndTime = 0
+          let mapDots = null
+          let mapDotsWidth = 0
+          let mapLeft = 0
+          let mapTop = 0
+          let mapWidth = 0
+          let mapHeight = 0
+          let pixelRatio = 1
+          function readMapStageHeight() {
+            return Math.round(Math.max(140, Math.min(300, stageElement.clientWidth / MAP_STAGE_ASPECT_RATIO)))
+          }
+          // The stage is shorter in map view so the flat map fills it edge to edge; the height change animates in CSS.
+          function applyStageHeight() {
+            const nextHeight = activeView === 'map' ? `${readMapStageHeight()}px` : ''
+            if (stageElement.style.height !== nextHeight) stageElement.style.height = nextHeight
+          }
           function resizeCanvas() {
-            const pixelRatio = Math.min(window.devicePixelRatio || 1, 2)
+            pixelRatio = Math.min(window.devicePixelRatio || 1, 2)
+            applyStageHeight()
             canvasSize = stageElement.clientWidth
             const canvasHeight = stageElement.clientHeight
-            canvasElement.width = Math.round(canvasSize * pixelRatio)
-            canvasElement.height = Math.round(canvasHeight * pixelRatio)
-            drawingContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0)
+            for (const [surfaceCanvas, surfaceContext] of [
+              [canvasElement, drawingContext],
+              [mapCanvasElement, mapContext],
+            ]) {
+              surfaceCanvas.width = Math.round(canvasSize * pixelRatio)
+              surfaceCanvas.height = Math.round(canvasHeight * pixelRatio)
+              surfaceContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0)
+            }
             globeRadius = Math.min(canvasSize, canvasHeight) * 0.39
-            drawGlobe(performance.now())
+            layoutMap(canvasHeight)
+            drawSurfaces(performance.now())
+          }
+          function layoutMap(canvasHeight) {
+            mapWidth = Math.max(1, canvasSize - 12)
+            if (!mapDots || mapDotsWidth !== mapWidth) {
+              mapDots = buildMapDots(mapWidth)
+              mapDotsWidth = mapWidth
+              paintMapBase()
+            }
+            mapHeight = mapDots.mapHeight
+            mapLeft = (canvasSize - mapWidth) / 2
+            // Sit the map a little low: arcs bow upward and need the headroom.
+            mapTop = Math.max(4, (canvasHeight - mapHeight) * 0.7)
+          }
+          // Ocean grid, land dots and the HQ glow never change between frames, so they are painted once per size.
+          function paintMapBase() {
+            mapBaseCanvas.width = Math.round(mapWidth * pixelRatio)
+            mapBaseCanvas.height = Math.round(mapDots.mapHeight * pixelRatio)
+            mapBaseContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0)
+            mapBaseContext.clearRect(0, 0, mapWidth, mapDots.mapHeight)
+            const dotRadius = mapDots.dotSpacing * 0.3
+            mapBaseContext.fillStyle = landColor
+            // The ocean grid fades out toward the edges so the map has no hard frame.
+            const fadeWidth = mapWidth * 0.08
+            const fadeHeight = mapDots.mapHeight * 0.14
+            for (const oceanDot of mapDots.oceanDots) {
+              const edgeFade = Math.min(
+                1,
+                oceanDot.x / fadeWidth,
+                (mapWidth - oceanDot.x) / fadeWidth,
+                oceanDot.y / fadeHeight,
+                (mapDots.mapHeight - oceanDot.y) / fadeHeight,
+              )
+              mapBaseContext.globalAlpha = graticuleAlpha * 0.9 * edgeFade
+              mapBaseContext.beginPath()
+              mapBaseContext.arc(oceanDot.x, oceanDot.y, dotRadius * 0.7, 0, Math.PI * 2)
+              mapBaseContext.fill()
+            }
+            // Land is lit from the top-left, like the globe, so it keeps a little depth.
+            for (const landDot of mapDots.landDots) {
+              const lightAmount = 1 - (landDot.x / mapWidth) * 0.25 - (landDot.y / mapDots.mapHeight) * 0.2
+              mapBaseContext.globalAlpha = 0.42 + lightAmount * 0.42
+              mapBaseContext.beginPath()
+              mapBaseContext.arc(landDot.x, landDot.y, dotRadius, 0, Math.PI * 2)
+              mapBaseContext.fill()
+            }
+            mapBaseContext.globalAlpha = 1
+          }
+          function projectMapPoint(latitude, longitude) {
+            const millerScale = mapWidth / (Math.PI * 2)
+            return {
+              x: mapLeft + ((longitude + 180) / 360) * mapWidth,
+              y: mapTop + (projectMillerY(MAP_TOP_LATITUDE) - projectMillerY(latitude)) * millerScale,
+              depth: 1,
+            }
+          }
+          // On the map an arrival bows upward from its city to HQ, higher for longer trips.
+          function readMapArcPoint(fromCity, progress) {
+            const fromPoint = projectMapPoint(fromCity.latitude, fromCity.longitude)
+            const toPoint = projectMapPoint(HOME_CITY.latitude, HOME_CITY.longitude)
+            const tripLength = Math.hypot(toPoint.x - fromPoint.x, toPoint.y - fromPoint.y)
+            const controlX = (fromPoint.x + toPoint.x) / 2
+            const controlY = Math.max(
+              mapTop - 6,
+              Math.min(fromPoint.y, toPoint.y) - Math.min(tripLength * 0.3, mapHeight * 0.4),
+            )
+            const remaining = 1 - progress
+            return {
+              x: remaining * remaining * fromPoint.x + 2 * remaining * progress * controlX + progress * progress * toPoint.x,
+              y: remaining * remaining * fromPoint.y + 2 * remaining * progress * controlY + progress * progress * toPoint.y,
+              depth: 1,
+            }
+          }
+          function drawSurfaces(now) {
+            const isSwitching = now < viewSwitchEndTime
+            if (activeView === 'globe' || isSwitching) drawGlobe(now)
+            if (activeView === 'map' || isSwitching) drawMap(now)
           }
           function projectPoint(latitude, longitude, altitude = 1) {
             const viewLongitude = rotationLongitude + pointerLeanX
@@ -680,26 +824,7 @@
               drawingContext.fill()
             }
             drawingContext.globalAlpha = 1
-            drawingContext.save()
-            drawingContext.globalCompositeOperation = arcBlend
-            for (const arrivalArc of arrivalArcs) drawArrivalArc(arrivalArc, now)
-            for (const pingRing of pingRings) drawPingRing(pingRing, now)
-            drawingContext.restore()
-            for (const city of [HOME_CITY, ...VISITOR_CITIES]) {
-              const projected = projectPoint(city.latitude, city.longitude)
-              if (projected.depth <= 0.05) continue
-              const isHome = city === HOME_CITY
-              drawingContext.globalAlpha = 0.35 + projected.depth * 0.65
-              drawingContext.fillStyle = isHome ? homeColor : arcColor
-              drawingContext.beginPath()
-              drawingContext.arc(projected.x, projected.y, isHome ? 4.2 : 2.8, 0, Math.PI * 2)
-              drawingContext.fill()
-              drawingContext.globalAlpha *= 0.25
-              drawingContext.beginPath()
-              drawingContext.arc(projected.x, projected.y, isHome ? 9 : 6, 0, Math.PI * 2)
-              drawingContext.fill()
-            }
-            drawingContext.globalAlpha = 1
+            drawRoutesAndCities(globeSurface, now)
             // Thin bright rim, like an atmosphere catching the light.
             const rimGradient = drawingContext.createLinearGradient(
               centerX - globeRadius,
@@ -729,6 +854,52 @@
             drawingContext.beginPath()
             drawingContext.arc(centerX, centerY, globeRadius, 0, Math.PI * 2)
             drawingContext.fill()
+          }
+          function drawMap(now) {
+            const canvasHeight = stageElement.clientHeight
+            mapContext.clearRect(0, 0, canvasSize, canvasHeight)
+            // A soft glow of the globe's halo around HQ, where every arc lands.
+            const homePoint = projectMapPoint(HOME_CITY.latitude, HOME_CITY.longitude)
+            const glowRadius = Math.min(mapWidth * 0.16, homePoint.y)
+            const homeGlow = mapContext.createRadialGradient(
+              homePoint.x,
+              homePoint.y,
+              0,
+              homePoint.x,
+              homePoint.y,
+              glowRadius,
+            )
+            homeGlow.addColorStop(0, haloColor)
+            homeGlow.addColorStop(1, scaleColorAlpha(haloColor, 0))
+            mapContext.fillStyle = homeGlow
+            mapContext.beginPath()
+            mapContext.arc(homePoint.x, homePoint.y, glowRadius, 0, Math.PI * 2)
+            mapContext.fill()
+            mapContext.drawImage(mapBaseCanvas, mapLeft, mapTop, mapWidth, mapHeight)
+            drawRoutesAndCities(mapSurface, now)
+          }
+          function drawRoutesAndCities(surface, now) {
+            const surfaceContext = surface.context
+            surfaceContext.save()
+            surfaceContext.globalCompositeOperation = arcBlend
+            for (const arrivalArc of arrivalArcs) drawArrivalArc(surface, arrivalArc, now)
+            for (const pingRing of pingRings) drawPingRing(surface, pingRing, now)
+            surfaceContext.restore()
+            for (const city of [HOME_CITY, ...VISITOR_CITIES]) {
+              const projected = surface.projectCity(city.latitude, city.longitude)
+              if (projected.depth <= 0.05) continue
+              const isHome = city === HOME_CITY
+              surfaceContext.globalAlpha = 0.35 + projected.depth * 0.65
+              surfaceContext.fillStyle = isHome ? homeColor : arcColor
+              surfaceContext.beginPath()
+              surfaceContext.arc(projected.x, projected.y, isHome ? 4.2 : 2.8, 0, Math.PI * 2)
+              surfaceContext.fill()
+              surfaceContext.globalAlpha *= 0.25
+              surfaceContext.beginPath()
+              surfaceContext.arc(projected.x, projected.y, isHome ? 9 : 6, 0, Math.PI * 2)
+              surfaceContext.fill()
+            }
+            surfaceContext.globalAlpha = 1
           }
           // Faint latitude and longitude lines on the near side give the sphere its curvature.
           function drawGraticule() {
@@ -780,37 +951,51 @@
             const offsetY = point.y - stageElement.clientHeight / 2
             return point.depth > 0 || offsetX * offsetX + offsetY * offsetY > globeRadius * globeRadius
           }
-          function drawArrivalArc(arrivalArc, now) {
+          const homeVector = readUnitVector(HOME_CITY.latitude, HOME_CITY.longitude)
+          // A surface is one way of drawing the same live data: the 3D globe or the flat map.
+          const globeSurface = {
+            context: drawingContext,
+            projectCity: (latitude, longitude) => projectPoint(latitude, longitude),
+            readArcPoint: (fromCity, progress) =>
+              interpolateArcPoint(readUnitVector(fromCity.latitude, fromCity.longitude), homeVector, progress),
+            isPointVisible: isArcPointVisible,
+          }
+          const mapSurface = {
+            context: mapContext,
+            projectCity: projectMapPoint,
+            readArcPoint: readMapArcPoint,
+            isPointVisible: () => true,
+          }
+          function drawArrivalArc(surface, arrivalArc, now) {
+            const surfaceContext = surface.context
             const progress = arrivalArc.frozenProgress ?? Math.min(1, (now - arrivalArc.startedAt) / ARC_DURATION_MS)
-            const fromVector = readUnitVector(arrivalArc.from.latitude, arrivalArc.from.longitude)
-            const toVector = readUnitVector(HOME_CITY.latitude, HOME_CITY.longitude)
             const headProgress = Math.min(1, progress * 1.25)
             const tailProgress = Math.max(0, progress * 1.25 - 0.55)
             const stepCount = 36
-            drawingContext.lineCap = 'round'
+            surfaceContext.lineCap = 'round'
             // Faint full path, then a bright comet from tail to head.
             let previousPoint = null
             for (let stepIndex = 0; stepIndex <= stepCount; stepIndex++) {
               const along = stepIndex / stepCount
-              const point = interpolateArcPoint(fromVector, toVector, along)
-              if (previousPoint && isArcPointVisible(point) && isArcPointVisible(previousPoint)) {
+              const point = surface.readArcPoint(arrivalArc.from, along)
+              if (previousPoint && surface.isPointVisible(point) && surface.isPointVisible(previousPoint)) {
                 const isLit = along >= tailProgress && along <= headProgress
                 const litStrength = isLit ? (along - tailProgress) / Math.max(0.001, headProgress - tailProgress) : 0
-                drawingContext.strokeStyle = arcColor
-                drawingContext.globalAlpha =
+                surfaceContext.strokeStyle = arcColor
+                surfaceContext.globalAlpha =
                   (isLit ? 0.4 + litStrength * 0.6 : 0.32) * (1 - Math.max(0, progress - 0.85) / 0.15)
-                drawingContext.lineWidth = isLit ? 1.4 + litStrength * 2.6 : 1.2
-                drawingContext.beginPath()
-                drawingContext.moveTo(previousPoint.x, previousPoint.y)
-                drawingContext.lineTo(point.x, point.y)
-                drawingContext.stroke()
+                surfaceContext.lineWidth = isLit ? 1.4 + litStrength * 2.6 : 1.2
+                surfaceContext.beginPath()
+                surfaceContext.moveTo(previousPoint.x, previousPoint.y)
+                surfaceContext.lineTo(point.x, point.y)
+                surfaceContext.stroke()
               }
               previousPoint = point
             }
             if (headProgress < 1) {
-              const headPoint = interpolateArcPoint(fromVector, toVector, headProgress)
-              if (isArcPointVisible(headPoint)) {
-                const glowGradient = drawingContext.createRadialGradient(
+              const headPoint = surface.readArcPoint(arrivalArc.from, headProgress)
+              if (surface.isPointVisible(headPoint)) {
+                const glowGradient = surfaceContext.createRadialGradient(
                   headPoint.x,
                   headPoint.y,
                   0,
@@ -820,25 +1005,26 @@
                 )
                 glowGradient.addColorStop(0, arcColor)
                 glowGradient.addColorStop(1, scaleColorAlpha(arcColor, 0))
-                drawingContext.globalAlpha = 1
-                drawingContext.fillStyle = glowGradient
-                drawingContext.beginPath()
-                drawingContext.arc(headPoint.x, headPoint.y, 12, 0, Math.PI * 2)
-                drawingContext.fill()
+                surfaceContext.globalAlpha = 1
+                surfaceContext.fillStyle = glowGradient
+                surfaceContext.beginPath()
+                surfaceContext.arc(headPoint.x, headPoint.y, 12, 0, Math.PI * 2)
+                surfaceContext.fill()
               }
             }
-            drawingContext.globalAlpha = 1
+            surfaceContext.globalAlpha = 1
           }
-          function drawPingRing(pingRing, now) {
+          function drawPingRing(surface, pingRing, now) {
+            const surfaceContext = surface.context
             const progress = pingRing.frozenProgress ?? (now - pingRing.startedAt) / PING_DURATION_MS
             if (progress < 0 || progress > 1) return
-            const projected = projectPoint(pingRing.latitude, pingRing.longitude)
+            const projected = surface.projectCity(pingRing.latitude, pingRing.longitude)
             if (projected.depth <= 0.05) return
-            drawingContext.globalAlpha = (1 - progress) * 0.9
-            drawingContext.strokeStyle = pingRing.isHome ? homeColor : arcColor
-            drawingContext.lineWidth = 1.6
-            drawingContext.beginPath()
-            drawingContext.ellipse(
+            surfaceContext.globalAlpha = (1 - progress) * 0.9
+            surfaceContext.strokeStyle = pingRing.isHome ? homeColor : arcColor
+            surfaceContext.lineWidth = 1.6
+            surfaceContext.beginPath()
+            surfaceContext.ellipse(
               projected.x,
               projected.y,
               3 + progress * 16,
@@ -847,8 +1033,8 @@
               0,
               Math.PI * 2,
             )
-            drawingContext.stroke()
-            drawingContext.globalAlpha = 1
+            surfaceContext.stroke()
+            surfaceContext.globalAlpha = 1
           }
           function stepFrame(now) {
             frameId = 0
@@ -856,7 +1042,8 @@
             lastFrameTime = now
             if (!isDragging) {
               const isIdle = now - lastInteractionTime > 1800
-              if (isIdle && !isReducedMotion() && !isPaused)
+              // The globe only spins while it is the view on screen.
+              if (isIdle && !isReducedMotion() && !isPaused && activeView === 'globe')
                 spinVelocity += (options.spinDegreesPerSecond - spinVelocity) * Math.min(1, elapsedSeconds * 1.5)
               else spinVelocity *= Math.pow(0.04, elapsedSeconds)
               tiltVelocity *= Math.pow(0.02, elapsedSeconds)
@@ -869,13 +1056,15 @@
             pingRings = pingRings.filter(
               (pingRing) => pingRing.frozenProgress !== undefined || now - pingRing.startedAt < PING_DURATION_MS,
             )
-            drawGlobe(now)
+            drawSurfaces(now)
             refreshTooltip()
-            const isStill = isReducedMotion() || isPaused
+            const isStill = isReducedMotion() || isPaused || activeView === 'map'
             const hasLiveArcs =
               arrivalArcs.some((arrivalArc) => arrivalArc.frozenProgress === undefined) ||
               pingRings.some((pingRing) => pingRing.frozenProgress === undefined)
-            const hasMotion = !isStill || isDragging || Math.abs(spinVelocity) > 0.05 || hasLiveArcs
+            const isSwitchingView = now < viewSwitchEndTime + 32
+            const hasMotion =
+              !isStill || isDragging || Math.abs(spinVelocity) > 0.05 || hasLiveArcs || isSwitchingView
             if (isVisible && hasMotion) requestFrame()
             else lastFrameTime = 0
           }
@@ -890,8 +1079,9 @@
             let nearestCity = null
             let nearestDistance = 14
             let nearestProjected = null
+            const activeSurface = activeView === 'map' ? mapSurface : globeSurface
             for (const city of [HOME_CITY, ...VISITOR_CITIES]) {
-              const projected = projectPoint(city.latitude, city.longitude)
+              const projected = activeSurface.projectCity(city.latitude, city.longitude)
               if (projected.depth <= 0.1) continue
               const distance = Math.hypot(projected.x - hoverPoint.x, projected.y - hoverPoint.y)
               if (distance < nearestDistance) {
@@ -1019,7 +1209,8 @@
             const facingCities = VISITOR_CITIES.filter(
               (visitorCity) => projectPoint(visitorCity.latitude, visitorCity.longitude).depth > 0.25,
             )
-            const cityPool = facingCities.length > 0 && Math.random() < 0.85 ? facingCities : VISITOR_CITIES
+            const isFacingPreferred = activeView === 'globe' && facingCities.length > 0 && Math.random() < 0.85
+            const cityPool = isFacingPreferred ? facingCities : VISITOR_CITIES
             const city = cityPool[Math.floor(Math.random() * cityPool.length)]
             const now = performance.now()
             if (isReducedMotion()) {
@@ -1063,6 +1254,8 @@
             )
           }
           function handlePointerDown(pointerEvent) {
+            // The flat map shows the whole world at once, so it has nothing to drag.
+            if (activeView === 'map') return
             isDragging = true
             dragLastX = pointerEvent.clientX
             dragLastY = pointerEvent.clientY
@@ -1086,7 +1279,7 @@
               tiltLatitude = Math.max(-35, Math.min(45, tiltLatitude + deltaY * degreesPerPixel))
               spinVelocity = -deltaX * degreesPerPixel * 60
               tiltVelocity = deltaY * degreesPerPixel * 60
-            } else if (!isReducedMotion()) {
+            } else if (!isReducedMotion() && activeView === 'globe') {
               pointerLeanX = ((hoverPoint.x - stageBox.width / 2) / stageBox.width) * -10
               pointerLeanY = ((hoverPoint.y - stageBox.height / 2) / stageBox.height) * 8
             }
@@ -1110,13 +1303,36 @@
           function handleKeyDown(keyEvent) {
             const turnByKey = { ArrowLeft: [-12, 0], ArrowRight: [12, 0], ArrowUp: [0, -8], ArrowDown: [0, 8] }
             const turn = turnByKey[keyEvent.key]
-            if (!turn) return
+            if (!turn || activeView === 'map') return
             keyEvent.preventDefault()
             rotationLongitude += turn[0]
             tiltLatitude = Math.max(-35, Math.min(45, tiltLatitude + turn[1]))
             lastInteractionTime = performance.now()
             requestFrame()
           }
+          function setView(nextView, isAnimated) {
+            activeView = nextView
+            root.dataset.view = nextView
+            viewButtons.forEach((viewButton) =>
+              viewButton.setAttribute('aria-pressed', String(viewButton.dataset.viewOption === nextView)),
+            )
+            stageElement.setAttribute('aria-label', nextView === 'map' ? MAP_STAGE_LABEL : GLOBE_STAGE_LABEL)
+            pointerLeanX = 0
+            pointerLeanY = 0
+            if (!isAnimated) {
+              // First paint: jump straight to the right height with no transition.
+              stageElement.style.transition = 'none'
+              applyStageHeight()
+              stageElement.getBoundingClientRect()
+              stageElement.style.transition = ''
+            } else applyStageHeight()
+            viewSwitchEndTime = isAnimated && !isReducedMotion() ? performance.now() + VIEW_SWITCH_MS : 0
+            requestFrame()
+          }
+          const viewClickHandlers = viewButtons.map((viewButton) => () => {
+            const nextView = viewButton.dataset.viewOption === 'map' ? 'map' : 'globe'
+            if (nextView !== activeView) setView(nextView, true)
+          })
           function handlePauseClick() {
             isPaused = !isPaused
             pauseButton.setAttribute('aria-pressed', String(isPaused))
@@ -1145,6 +1361,10 @@
           stageElement.addEventListener('pointerleave', handlePointerLeave)
           stageElement.addEventListener('keydown', handleKeyDown)
           pauseButton.addEventListener('click', handlePauseClick)
+          viewButtons.forEach((viewButton, buttonIndex) =>
+            viewButton.addEventListener('click', viewClickHandlers[buttonIndex]),
+          )
+          setView(activeView, false)
           resizeCanvas()
           renderVisitorCount()
           // Two arcs already in flight so the first frame is alive.
@@ -1198,9 +1418,17 @@
             stageElement.removeEventListener('pointerleave', handlePointerLeave)
             stageElement.removeEventListener('keydown', handleKeyDown)
             pauseButton.removeEventListener('click', handlePauseClick)
+            viewButtons.forEach((viewButton, buttonIndex) =>
+              viewButton.removeEventListener('click', viewClickHandlers[buttonIndex]),
+            )
           }
         }
-        const DEFAULT_OPTIONS = { initialVisitorCount: 1284, arrivalIntervalMs: 1700, spinDegreesPerSecond: 9 }
+        const DEFAULT_OPTIONS = {
+          initialVisitorCount: 1284,
+          arrivalIntervalMs: 1700,
+          spinDegreesPerSecond: 9,
+          initialView: 'globe',
+        }
         const TOP_PAGES = [
           { path: '/pricing', count: 48 },
           { path: '/docs/quickstart', count: 37 },

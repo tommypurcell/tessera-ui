@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "name": "application-live-visitors-globe",
   "title": "Live Visitors Globe",
-  "description": "A realtime visitors card built around a dotted 3D globe on canvas: lit land dots with a graticule, rim light and atmosphere glow, auto-rotation you can grab and fling with inertia, arrivals that arc from their city to your HQ as a travelling comet with ping rings, city tooltips, a live count that rolls digit by digit, top pages that reorder with a FLIP slide and a sliding activity feed.",
+  "description": "A realtime visitors card built around a dotted 3D globe on canvas: lit land dots with a graticule, rim light and atmosphere glow, auto-rotation you can grab and fling with inertia, a Globe / Map toggle that swaps to a flat dotted world map, arrivals that arc from their city to your HQ as a travelling comet with ping rings, city tooltips, a live count that rolls digit by digit, top pages that reorder with a FLIP slide and a sliding activity feed.",
   "category": "application/charts",
   "section": "charts",
   "tier": "pro",
@@ -12,7 +12,8 @@
   "useWhen": [
     "A realtime analytics or launch-day dashboard where the hero tile should show where people are arriving from right now.",
     "You want one card that pairs a live count, top pages and recent signups with a geographic picture people can grab and spin.",
-    "A marketing or status page wants proof of live usage that looks alive even before anyone interacts."
+    "A marketing or status page wants proof of live usage that looks alive even before anyone interacts.",
+    "You want visitors to flip between a 3D globe and a flat world map that shows every arrival at once."
   ],
   "avoidWhen": [
     "You need exact country breakdowns or a compact tile; use `application-visitors-map`, which lists regions with counts.",
@@ -20,9 +21,10 @@
     "You need a full traffic funnel rather than live arrivals; use `application-funnel-chart`."
   ],
   "dependencies": [],
-  "responsiveBehavior": "The globe canvas resizes with its stage through a ResizeObserver and keeps a 0.39 radius ratio, so it stays round from 300 px up; below 640 px the top pages and activity feed stack under the globe, and from sm up they sit side by side.",
+  "responsiveBehavior": "The globe canvas resizes with its stage through a ResizeObserver and keeps a 0.39 radius ratio, so it stays round from 300 px up; below 640 px the top pages and activity feed stack under the globe, and from sm up they sit side by side. The map view widens the stage to the full card and sets its height from the width (about 2:1), so the whole world stays visible down to 300 px.",
   "accessibility": [
     "The globe stage is focusable with a descriptive label; arrow keys turn it, and the canvas itself is aria-hidden.",
+    "The Globe / Map toggle is two buttons with aria-pressed; the stage label changes to describe the flat map, and the map needs no dragging.",
     "The live count is a polite status region with a full aria-label, and the activity feed is a polite live list.",
     "A pause button stops arrivals, spin and the ping animation; under prefers-reduced-motion the globe holds still with routes drawn frozen and rows update without sliding."
   ],
@@ -37,7 +39,7 @@
         "tsx": "tsx/LiveVisitorsGlobeVariant1.tsx"
       },
       "appearance": "light",
-      "states": ["live", "paused", "dragging", "hover-city", "focus-visible"],
+      "states": ["live", "paused", "dragging", "hover-city", "focus-visible", "map-view"],
       "accessibility": ["Paused and live states are shown with text in the badge, not only by the dot."]
     },
     {
@@ -49,7 +51,33 @@
         "tsx": "tsx/LiveVisitorsGlobeVariant1Dark.tsx"
       },
       "appearance": "dark",
-      "states": ["live", "paused", "dragging", "hover-city", "focus-visible"],
+      "states": ["live", "paused", "dragging", "hover-city", "focus-visible", "map-view"],
+      "accessibility": ["Muted labels use gray-400 on gray-900 to keep AA contrast."]
+    },
+    {
+      "id": "live-visitors-globe-2",
+      "title": "Live visitors map",
+      "description": "The same live card opening on a flat dotted world map: indigo land dots on a faint ocean grid, cyan arcs that bow up into a rose HQ pin, with the Globe / Map toggle to spin up the 3D globe.",
+      "source": {
+        "html": "../../../../public/examples/application/live-visitors-globe/2.html",
+        "tsx": "tsx/LiveVisitorsGlobeVariant2.tsx"
+      },
+      "appearance": "light",
+      "states": ["live", "paused", "map-view", "hover-city", "focus-visible"],
+      "accessibility": [
+        "The map view is described by the stage label, and the toggle states the active view with aria-pressed."
+      ]
+    },
+    {
+      "id": "live-visitors-globe-2-dark",
+      "title": "Live visitors map (Dark)",
+      "description": "The flat world map on gray-900 with soft indigo land dots and additive cyan arcs that glow as they land on HQ.",
+      "source": {
+        "html": "../../../../public/examples/application/live-visitors-globe/2-dark.html",
+        "tsx": "tsx/LiveVisitorsGlobeVariant2Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": ["live", "paused", "map-view", "hover-city", "focus-visible"],
       "accessibility": ["Muted labels use gray-400 on gray-900 to keep AA contrast."]
     }
   ]
