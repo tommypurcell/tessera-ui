@@ -17,6 +17,13 @@ function mount(root, options) {
     const emit = (value) => root.dispatchEvent(new CustomEvent('tessera-action', { detail: value }));
     const setStatus = (value) => { const statusElement = query('[role="status"]'); if (statusElement)
         statusElement.textContent = value; };
+    const instanceId = 'tessera-' + Math.random().toString(36).slice(2, 10);
+    const syncTabAssociations = () => { const panelElement = query('[role=tabpanel]'); const tabButtons = all('[role=tab]'); if (!panelElement || !tabButtons.length)
+        return; panelElement.id = instanceId + '-panel'; tabButtons.forEach((button, index) => { button.id = instanceId + '-tab-' + index; button.setAttribute('aria-controls', panelElement.id); if (button.getAttribute('aria-selected') === 'true')
+        panelElement.setAttribute('aria-labelledby', button.id); }); };
+    on(root, 'click', event => { const button = event.target?.closest('button'); if (button && !button.hasAttribute('type'))
+        button.type = 'button'; queueMicrotask(syncTabAssociations); });
+    on(root, 'keydown', () => queueMicrotask(syncTabAssociations));
     const drawLoop = (drawFrame) => {
         let frameId = 0, previousTime = 0, activeTime = 0, lastPaintTime = 0, isVisible = true;
         const draw = (time) => { if (time - lastPaintTime < (motionQuery.matches ? 120 : 32)) {
@@ -85,6 +92,9 @@ function mount(root, options) {
         context.fillText('✦', 0, 4);
         context.restore();
     } });
+    all('button').forEach(button => { if (!button.hasAttribute('type'))
+        button.type = 'button'; });
+    syncTabAssociations();
     return () => cleanupTasks.reverse().forEach(cleanup => cleanup());
 }
 mount(document.querySelector('.tessera-coin-collect-counter'), { "initialBalance": 1240 });

@@ -8,13 +8,13 @@
     <script src="/component.js" defer></script>
   </head>
   <body class="mx-auto max-w-3xl bg-gray-950 p-4 sm:p-6">
-    <section data-tessera-root class="relative isolate w-full overflow-hidden rounded-3xl bg-gray-900 ring-1 ring-white/10 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.8)] p-3 sm:p-4" aria-label="Agent factory board">
+    <section data-tessera-root class="relative isolate w-full overflow-hidden rounded-3xl bg-gray-900 ring-1 ring-white/10 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.8)] p-3 sm:p-4" aria-label="Agent release board">
       <div class="flex items-start justify-between gap-3 px-1">
         <div class="min-w-0">
-          <h2 class="text-base font-semibold tracking-tight text-white">Software factory</h2>
-          <p class="mt-0.5 truncate text-xs text-gray-400">Free agents take the next card</p>
+          <h2 class="text-base font-semibold tracking-tight text-white">Release garden</h2>
+          <p class="mt-0.5 truncate text-xs text-gray-400">Small agents, steady progress</p>
         </div>
-        <div class="flex shrink-0 items-center gap-1.5 rounded-full bg-white/[0.06] text-white py-1 pr-3 pl-2 text-sm font-semibold tabular-nums" aria-label="Factory clock">
+        <div class="flex shrink-0 items-center gap-1.5 rounded-full bg-white/[0.06] text-white py-1 pr-3 pl-2 text-sm font-semibold tabular-nums" aria-label="Team clock">
           <span data-clock-sun class="text-amber-500" aria-hidden="true"><svg class="size-4" viewBox="0 0 20 20" fill="currentColor"><circle cx="10" cy="10" r="4" /><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6 16 16M4 16l1.4-1.4M14.6 5.4 16 4" /></g></svg></span>
           <span data-clock-moon hidden class="text-indigo-300" aria-hidden="true"><svg class="size-4" viewBox="0 0 20 20" fill="currentColor"><path d="M15.8 12.6A6.6 6.6 0 0 1 7.4 4.2a6.6 6.6 0 1 0 8.4 8.4Z" /></svg></span>
           <span data-clock-label>07:50</span>
@@ -88,10 +88,10 @@
         ];
         const TAG_COLOR_MAP = { Bug: '#f43f5e', Feature: '#6366f1', Speed: '#f59e0b', Design: '#ec4899', Safety: '#10b981' };
         const CARD_IDEAS = [
-            ['Fix footer links', 'Bug'], ['Translate to Polish', 'Feature'], ['Speed up search', 'Speed'], ['Dark invoices', 'Design'],
-            ['Mask card numbers', 'Safety'], ['Add CSV export', 'Feature'], ['Cache the reports', 'Speed'], ['Fix time zone bug', 'Bug'],
-            ['Shorter sign-up', 'Design'], ['Limit API calls', 'Safety'], ['Sync calendars', 'Feature'], ['Resize uploads', 'Speed'],
-            ['Undo for deletes', 'Feature'], ['Fix double charge', 'Bug'], ['New pricing page', 'Design'], ['Add audit log', 'Safety'],
+            ['Refine empty screens', 'Bug'], ['Add workspace roles', 'Feature'], ['Warm the preview cache', 'Speed'], ['Polish keyboard paths', 'Design'],
+            ['Check permission edges', 'Safety'], ['Add saved collections', 'Feature'], ['Trim the image payload', 'Speed'], ['Resolve calendar drift', 'Bug'],
+            ['Simplify first steps', 'Design'], ['Verify rate limits', 'Safety'], ['Connect team schedules', 'Feature'], ['Pack upload previews', 'Speed'],
+            ['Keep a recovery window', 'Feature'], ['Guard repeated actions', 'Bug'], ['Refresh invitation copy', 'Design'], ['Record approval history', 'Safety'],
         ];
         const WORK_STEPS = ['Reading the code', 'Writing the change', 'Running the tests'];
         const VISIBLE_LIMIT_MAP = { todo: 3, working: 3, ready: 3, shipped: 3 };
@@ -123,7 +123,7 @@
             return blobElement;
         }
         function mount(root, options) {
-            const visibleLimitMap = root.clientWidth < 400 ? { todo: 2, working: 2, ready: 2, shipped: 2 } : VISIBLE_LIMIT_MAP;
+            const visibleLimitMap = root.clientWidth < 400 ? { todo: 2, working: 1, ready: 1, shipped: 1 } : VISIBLE_LIMIT_MAP;
             const boardElement = root.querySelector('[data-board]');
             const carryLayer = root.querySelector('[data-carry-layer]');
             const cardTemplate = root.querySelector('[data-card-template] [data-card]');
@@ -435,11 +435,12 @@
             createCard('shipped');
             createCard('ready');
             createCard('working', 62, 0);
-            createCard('working', 22, 1);
+            if (root.clientWidth >= 400) createCard('working', 22, 1);
             createCard('todo');
             createCard('todo');
             createCard('todo');
             trimColumn('todo');
+            trimColumn('shipped');
             refreshClock();
             refreshCounts();
             approveButton.addEventListener('click', handleApproveClick);

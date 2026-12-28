@@ -6,7 +6,7 @@
 @media(max-width:500px){.tessera-sky-sketch-builder{padding:16px;border-radius:18px} .tessera-sky-sketch-builder header{margin-bottom:14px;gap:8px} .tessera-sky-sketch-builder h2{font-size:25px} .tessera-sky-sketch-builder canvas{height:240px} .tessera-sky-sketch-builder .edition{width:28px;height:28px}}
 @media(prefers-reduced-motion:reduce){.tessera-sky-sketch-builder *,.tessera-sky-sketch-builder *::before,.tessera-sky-sketch-builder *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
-.tessera-sky-sketch-builder canvas{height:290px;touch-action:none;cursor:crosshair}.tessera-sky-sketch-builder .sky-note{position:absolute;bottom:14px;left:16px;font:9px ui-monospace,monospace;letter-spacing:.12em;color:#547079;pointer-events:none}</style><header><div><p class="eyebrow">Cloudworks / sketchpad 01</p><h2>A little world, by hand.</h2><p class="subtitle">Draw a path. Let a neighborhood find its feet.</p></div><span class="edition" aria-hidden="true">✳</span></header><div class="visual"><canvas aria-label="Draw floating houses in the sky" tabindex="0"></canvas><span class="sky-note">DRAG TO BUILD · TAP TO PLANT</span></div><div class="toolbar"><button data-tool="draw" aria-pressed="true">✎ Build</button><button data-tool="erase" aria-pressed="false">⌫ Erase</button><button data-undo>↶ Undo</button><button data-palette>◒ Palette</button><button data-clear>Clear</button></div><div class="toolbar" data-colors hidden><button data-color="#bb735a" aria-label="Terracotta" style="background:#bb735a">Clay</button><button data-color="#4e8681" aria-label="Teal" style="background:#4e8681">Tide</button><button data-color="#7b709b" aria-label="Violet" style="background:#7b709b">Dusk</button></div><div class="meta"><span role="status">6 homes above the clouds</span><span>YOUR OWN SMALL ORBIT</span></div></section><script>"use strict";
+.tessera-sky-sketch-builder canvas{height:290px;object-fit:cover;touch-action:none;cursor:crosshair}@media(max-width:500px){.tessera-sky-sketch-builder canvas{height:240px}}.tessera-sky-sketch-builder .sky-note{position:absolute;bottom:14px;left:16px;font:9px ui-monospace,monospace;letter-spacing:.12em;color:#547079;pointer-events:none}</style><header><div><p class="eyebrow">Cloudworks / sketchpad 01</p><h2>A little world, by hand.</h2><p class="subtitle">Draw a path. Let a neighborhood find its feet.</p></div><span class="edition" aria-hidden="true">✳</span></header><div class="visual"><canvas aria-label="Draw floating houses in the sky" tabindex="0"></canvas><span class="sky-note">DRAG TO BUILD · TAP TO PLANT</span></div><div class="toolbar"><button data-tool="draw" aria-pressed="true">✎ Build</button><button data-tool="erase" aria-pressed="false">⌫ Erase</button><button data-undo>↶ Undo</button><button data-palette>◒ Palette</button><button data-clear>Clear</button></div><div class="toolbar" data-colors hidden><button data-color="#bb735a" aria-label="Terracotta" style="background:#bb735a">Clay</button><button data-color="#4e8681" aria-label="Teal" style="background:#4e8681">Tide</button><button data-color="#7b709b" aria-label="Violet" style="background:#7b709b">Dusk</button></div><div class="meta"><span role="status">6 homes above the clouds</span><span>YOUR OWN SMALL ORBIT</span></div></section><script>"use strict";
 function mount(root, options) {
     const cleanupTasks = [];
     const query = (selector) => root.querySelector(selector);
@@ -17,6 +17,13 @@ function mount(root, options) {
     const emit = (value) => root.dispatchEvent(new CustomEvent('tessera-action', { detail: value }));
     const setStatus = (value) => { const statusElement = query('[role="status"]'); if (statusElement)
         statusElement.textContent = value; };
+    const instanceId = 'tessera-' + Math.random().toString(36).slice(2, 10);
+    const syncTabAssociations = () => { const panelElement = query('[role=tabpanel]'); const tabButtons = all('[role=tab]'); if (!panelElement || !tabButtons.length)
+        return; panelElement.id = instanceId + '-panel'; tabButtons.forEach((button, index) => { button.id = instanceId + '-tab-' + index; button.setAttribute('aria-controls', panelElement.id); if (button.getAttribute('aria-selected') === 'true')
+        panelElement.setAttribute('aria-labelledby', button.id); }); };
+    on(root, 'click', event => { const button = event.target?.closest('button'); if (button && !button.hasAttribute('type'))
+        button.type = 'button'; queueMicrotask(syncTabAssociations); });
+    on(root, 'keydown', () => queueMicrotask(syncTabAssociations));
     const drawLoop = (drawFrame) => {
         let frameId = 0, previousTime = 0, activeTime = 0, lastPaintTime = 0, isVisible = true;
         const draw = (time) => { if (time - lastPaintTime < (motionQuery.matches ? 120 : 32)) {
@@ -45,10 +52,12 @@ function mount(root, options) {
     on(root, 'pointermove', (pointerEvent) => { const position = pointerEvent; const bounds = root.getBoundingClientRect(); root.style.setProperty('--pointer-x', ((position.clientX - bounds.left) / bounds.width * 100) + '%'); root.style.setProperty('--pointer-y', ((position.clientY - bounds.top) / bounds.height * 100) + '%'); });
     const { canvasElement, context, width, height } = createCanvas('canvas', 720, 320);
     let roofColor = '#bb735a', tool = 'draw', isDrawing = false, lastX = -100, lastY = -100;
-    const homes = Array.from({ length: 6 }, (_, homeIndex) => ({ x: 160 + homeIndex * 75, y: 155 + Math.sin(homeIndex * 1.4) * 30, levels: 2 + homeIndex % 3, color: roofColor, born: -5 }));
+    const isCompact = canvasElement.clientWidth < 400;
+    const homes = Array.from({ length: Math.min(isCompact ? 3 : 6, Math.max(1, options.maxHomes)) }, (_, homeIndex) => ({ x: isCompact ? 280 + homeIndex * 80 : 160 + homeIndex * 75, y: 155 + Math.sin(homeIndex * 1.4) * 30, levels: 2 + homeIndex % 3, color: roofColor, born: -5 }));
     let phaseTime = 0;
+    setStatus((homes.length === 1 ? '1 home' : homes.length + ' homes') + ' above the clouds');
     function plantHome(pointerEvent) {
-        const bounds = canvasElement.getBoundingClientRect(), positionX = (pointerEvent.clientX - bounds.left) / bounds.width * width, positionY = (pointerEvent.clientY - bounds.top) / bounds.height * height;
+        const bounds = canvasElement.getBoundingClientRect(), coverScale = Math.max(bounds.width / width, bounds.height / height), positionX = (pointerEvent.clientX - bounds.left - bounds.width / 2) / coverScale + width / 2, positionY = (pointerEvent.clientY - bounds.top - bounds.height / 2) / coverScale + height / 2;
         if (tool === 'erase') {
             const closest = homes.findIndex(home => Math.hypot(home.x - positionX, home.y - positionY) < 40);
             if (closest >= 0)
@@ -61,7 +70,7 @@ function mount(root, options) {
             lastX = positionX;
             lastY = positionY;
         }
-        setStatus(homes.length + ' homes above the clouds');
+        setStatus((homes.length === 1 ? '1 home' : homes.length + ' homes') + ' above the clouds');
         emit(String(homes.length));
     }
     on(canvasElement, 'pointerdown', event => { const pointerEvent = event; isDrawing = true; lastX = -100; canvasElement.setPointerCapture(pointerEvent.pointerId); plantHome(pointerEvent); });
@@ -71,13 +80,13 @@ function mount(root, options) {
     on(canvasElement, 'pointercancel', () => { isDrawing = false; });
     on(canvasElement, 'keydown', event => { const keyEvent = event; if (keyEvent.key === 'Enter' || keyEvent.key === ' ') {
         keyEvent.preventDefault();
-        homes.push({ x: 120 + Math.random() * 480, y: 130 + Math.random() * 80, levels: 3, color: roofColor, born: phaseTime });
-        setStatus(homes.length + ' homes above the clouds');
+        homes.push({ x: isCompact ? 270 + Math.random() * 180 : 120 + Math.random() * 480, y: 130 + Math.random() * 80, levels: 3, color: roofColor, born: phaseTime });
+        setStatus((homes.length === 1 ? '1 home' : homes.length + ' homes') + ' above the clouds');
     } });
     all('[data-tool]').forEach(button => on(button, 'click', () => { tool = button.dataset.tool; all('[data-tool]').forEach(option => option.setAttribute('aria-pressed', String(option === button))); }));
     on(query('[data-palette]'), 'click', () => { query('[data-colors]').hidden = !query('[data-colors]').hidden; });
     all('[data-color]').forEach(button => on(button, 'click', () => { roofColor = button.dataset.color; query('[data-colors]').hidden = true; }));
-    on(query('[data-undo]'), 'click', () => { homes.pop(); setStatus(homes.length + ' homes above the clouds'); });
+    on(query('[data-undo]'), 'click', () => { homes.pop(); setStatus((homes.length === 1 ? '1 home' : homes.length + ' homes') + ' above the clouds'); });
     on(query('[data-clear]'), 'click', () => { homes.splice(0); setStatus('A fresh sky. Draw anywhere.'); });
     drawLoop(phase => {
         phaseTime = phase;
@@ -113,6 +122,9 @@ function mount(root, options) {
             context.fillRect(-3, buildingY - 7, 6, 9);
         } context.restore(); });
     });
+    all('button').forEach(button => { if (!button.hasAttribute('type'))
+        button.type = 'button'; });
+    syncTabAssociations();
     return () => cleanupTasks.reverse().forEach(cleanup => cleanup());
 }
 mount(document.querySelector('.tessera-sky-sketch-builder'), { "maxHomes": 80 });
