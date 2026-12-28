@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "name": "application-sundial-clock",
+  "title": "Sundial Clock",
+  "description": "A sundial that works as a time picker: a raised gnomon casts a soft shadow onto an embossed 24-hour dial, the shadow lengthens toward dawn and dusk, every tick throws its own small shadow from the same light, the card's ambient color warms to golden hour and cools at night, and dragging around the dial or using the arrow keys sets the time while hovering previews it as a faint ghost shadow.",
+  "category": "application/forms",
+  "section": "scheduling",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "sundial",
+    "clock",
+    "time picker",
+    "dial",
+    "shadow",
+    "light",
+    "skeuomorphic",
+    "golden hour",
+    "slider"
+  ],
+  "useWhen": [
+    "Picking a time of day where the feel of the light matters: golden-hour photo planning, a sunrise alarm, a wind-down reminder.",
+    "A calm wellness or home widget that shows the current time as light and shadow rather than hands.",
+    "You want a single round control that covers the whole day with 5-minute steps and full keyboard support."
+  ],
+  "avoidWhen": [
+    "People must type or pick exact minutes fast in a form; use `application-time-picker`.",
+    "You need times in several cities; use `application-world-clock-row`.",
+    "Tiny spaces under about 180 px, where the dial ticks and shadow stop reading."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The dial is a square up to 224 px wide that shrinks with its card, drawn in an SVG viewBox so ticks and shadows stay crisp; the time and Now button sit in one row below it that fits a 340 px screen.",
+  "accessibility": [
+    "The dial is a focusable role=\"slider\" from 0 to 1439 minutes with value text like \"18:04, Golden hour\"; arrows move 5 minutes, Page Up and Page Down an hour, Home and End go to midnight.",
+    "The time and period are also visible text below the dial, and the Now button jumps back to the device clock.",
+    "Under Reduce Motion the shadow and ambient color jump to the new time instead of sweeping."
+  ],
+  "compatibleWith": [
+    "application-time-picker",
+    "application-world-clock-row",
+    "application-time-of-day-scene"
+  ],
+  "integration": {
+    "note": "Read the chosen time from the dial's aria-valuenow (minutes after midnight). Pass `isLiveTimeEnabled` to start on the device clock. Ambient colors per hour are in SUNDIAL_AMBIENT."
+  },
+  "variants": [
+    {
+      "id": "sundial-clock-1",
+      "title": "Sundial time picker",
+      "description": "A cream embossed dial on a warm stone card that turns peach at golden hour and lavender at night, with a soft gray shadow from the center gnomon.",
+      "source": {
+        "html": "../../../../public/examples/application/sundial-clock/1.html",
+        "tsx": "tsx/SundialClockVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "day",
+        "golden-hour",
+        "night",
+        "hover-preview",
+        "dragging",
+        "focus-visible"
+      ],
+      "accessibility": [
+        "Gray-900 time and gray-600 period text stay at WCAG AA across every ambient tone of the light card."
+      ]
+    },
+    {
+      "id": "sundial-clock-1-dark",
+      "title": "Sundial time picker (Dark)",
+      "description": "A graphite dial on a charcoal card whose ambient shifts to ember brown at golden hour and deep navy at night; shadows get denser instead of turning light.",
+      "source": {
+        "html": "../../../../public/examples/application/sundial-clock/1-dark.html",
+        "tsx": "tsx/SundialClockVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "day",
+        "golden-hour",
+        "night",
+        "hover-preview",
+        "dragging",
+        "focus-visible"
+      ],
+      "accessibility": [
+        "White time and gray-400 period text stay at WCAG AA across every ambient tone of the dark card."
+      ]
+    }
+  ]
+}

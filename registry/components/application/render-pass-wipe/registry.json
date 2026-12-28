@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "name": "application-render-pass-wipe",
+  "title": "Render Pass Wipe",
+  "description": "A live WebGL scene of surf churning around dark wet rocks with a draggable wipe that splits the same frame into the finished Beauty pass and a second pass you pick: uncolored Clay, a Normals map or a Foam mask; moving the pointer leans the view and sets off foam rings in the water.",
+  "category": "application/media",
+  "section": "media",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "compare",
+    "wipe",
+    "render pass",
+    "webgl",
+    "shader",
+    "before after",
+    "3d",
+    "water",
+    "slider"
+  ],
+  "useWhen": [
+    "A 3D, rendering, VFX or AI-image tool shows that its output is generated, by putting the shaded result and its underlying pass side by side.",
+    "A landing page for a graphics product needs a hero people can drag, where the comparison is the proof.",
+    "You want a before/after slider whose right side switches between several modes with a segmented control."
+  ],
+  "avoidWhen": [
+    "You are comparing two of your own photos or screenshots; use `application-comparison-slider`, which takes images.",
+    "You need a water surface with style presets and ripples but no comparison; use `application-water-style-shader`.",
+    "Low-power or older devices are a large share of your audience; the shader samples noise many times per pixel."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The stage is 4:3 below sm and 16:10 from sm up and fills its card; the canvas renders at up to 1.5x pixel ratio and resizes with the stage. The pass control and caption wrap onto two lines at 340 px instead of overflowing.",
+  "accessibility": [
+    "The wipe handle is a button with role=\"slider\" (0 to 100) and value text such as \"55 percent Beauty\"; arrows, Home and End move it.",
+    "The comparison pass is a native radio group with a visually hidden legend; pass names are also shown as badges on the stage.",
+    "The canvas is aria-hidden; under Reduce Motion the surf is a still frame and pointer foam rings are off, while the wipe still works. Without WebGL a static gradient shows."
+  ],
+  "compatibleWith": [
+    "application-comparison-slider",
+    "application-water-style-shader",
+    "application-nebula-volume-viewer"
+  ],
+  "integration": {
+    "note": "Swap the fragment shader's Beauty branch for your own scene, or keep the surf as a demo. `initialWipe` (0 to 1) places the split and `isSurfAnimated` freezes it to one frame."
+  },
+  "variants": [
+    {
+      "id": "render-pass-wipe-1",
+      "title": "Surf with Beauty and Clay wipe",
+      "description": "The dark surf stage framed in a white card with a gray segmented control for Clay, Normals and Foam and a mono caption.",
+      "source": {
+        "html": "../../../../public/examples/application/render-pass-wipe/1.html",
+        "tsx": "tsx/RenderPassWipeVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "clay",
+        "normals",
+        "foam",
+        "dragging",
+        "pointer-splash",
+        "reduced-motion"
+      ],
+      "accessibility": [
+        "Segment labels in gray-600 and gray-900 meet WCAG AA on gray-100 and white."
+      ]
+    },
+    {
+      "id": "render-pass-wipe-1-dark",
+      "title": "Surf with Beauty and Clay wipe (Dark)",
+      "description": "The same stage in a gray-900 card with a gray-800 control and gray-700 selected pill, so the frame recedes and the scene leads.",
+      "source": {
+        "html": "../../../../public/examples/application/render-pass-wipe/1-dark.html",
+        "tsx": "tsx/RenderPassWipeVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "clay",
+        "normals",
+        "foam",
+        "dragging",
+        "pointer-splash",
+        "reduced-motion"
+      ],
+      "accessibility": [
+        "Segment labels in gray-400 and white meet WCAG AA on gray-800 and gray-700."
+      ]
+    }
+  ]
+}

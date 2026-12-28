@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en" class="dark bg-gray-950 font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ridge Ride Focus Timer (dark)</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-2xl bg-gray-950 p-6">
+    <section data-tessera-root class="relative isolate h-[21rem] w-full overflow-hidden rounded-2xl bg-indigo-950 sm:h-[23rem]" aria-label="Focus timer">
+      <canvas data-ride-canvas class="absolute inset-0 size-full" aria-hidden="true"></canvas>
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black/65 to-transparent" aria-hidden="true"></div>
+      <div class="absolute top-3 left-3 flex gap-1 rounded-full bg-black/25 p-0.5 backdrop-blur-md" role="radiogroup" aria-label="Session length">
+        <button type="button" role="radio" aria-checked="false" data-length-button="15" class="rounded-full px-2.5 py-1 text-[11px] font-medium text-white/80 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white aria-checked:bg-white aria-checked:text-gray-900">15</button>
+        <button type="button" role="radio" aria-checked="true" data-length-button="25" class="rounded-full px-2.5 py-1 text-[11px] font-medium text-white/80 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white aria-checked:bg-white aria-checked:text-gray-900">25</button>
+        <button type="button" role="radio" aria-checked="false" data-length-button="50" class="rounded-full px-2.5 py-1 text-[11px] font-medium text-white/80 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white aria-checked:bg-white aria-checked:text-gray-900">50</button>
+      </div>
+      <div class="absolute inset-x-0 bottom-0 p-4 sm:p-5">
+        <p data-ride-status class="text-[11px] font-medium tracking-wide text-white/80 uppercase" aria-live="polite">Ready to ride</p>
+        <div class="mt-0.5 flex items-end justify-between gap-3">
+          <p data-time-display class="text-5xl font-semibold tracking-tight text-white tabular-nums [text-shadow:0_2px_12px_rgba(0,0,0,0.35)]" role="timer" aria-label="Time left">25:00</p>
+          <div class="flex shrink-0 gap-1.5 pb-1">
+            <button type="button" data-reset-button aria-label="Reset" class="grid size-10 place-items-center rounded-full bg-white/15 text-white backdrop-blur-md hover:bg-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"><svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 1 0 1.7-4M2.5 2.5V5.5h3" /></svg></button>
+            <button type="button" data-start-button class="h-10 rounded-full bg-white px-5 text-sm font-semibold text-gray-900 hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black/40">Start</button>
+          </div>
+        </div>
+        <div class="mt-3 h-1 overflow-hidden rounded-full bg-white/20"><div data-progress-bar class="h-full w-0 rounded-full bg-fuchsia-300"></div></div>
+      </div>
+    </section>
+
+    <script>
+      ;(function () {
+        "use strict";
+        const RIDE_PALETTES = {
+            light: { skyTop: '#6fb2ec', skyHorizon: '#e4f3fb', sea: '#2f86a8', seaFar: '#8cc6d8', grassLight: '#93d052', grassDark: '#7fc044', pathLight: '#dcc68e', pathDark: '#cfb77c', cliff: '#4f7f36', stack: '#3f6d3a', cloud: '#ffffff', rider: '#e03131' },
+            dark: { skyTop: '#1a1648', skyHorizon: '#f39aa8', sea: '#1b3550', seaFar: '#7a6a96', grassLight: '#3f6b4a', grassDark: '#355d40', pathLight: '#b8a98f', pathDark: '#a99a80', cliff: '#223f2d', stack: '#24303f', cloud: '#e3b2c8', rider: '#ff6b81' },
+        };
+        const RIDE_SEGMENT_LENGTH = 200;
+        const RIDE_DRAW_DISTANCE = 110;
+        const RIDE_CAMERA_HEIGHT = 900;
+        const RIDE_CAMERA_DEPTH = 0.84;
+        const RIDE_TOP_SPEED = 5200;
+        function readCurve(worldZ) {
+            return Math.sin(worldZ * 0.00042) * 1.6 + Math.sin(worldZ * 0.00013 + 1.2) * 1.1;
+        }
+        function readHill(worldZ) {
+            return Math.sin(worldZ * 0.00031) * 700 + Math.sin(worldZ * 0.00009 + 2) * 500;
+        }
+        function formatTimer(totalSeconds) {
+            const roundedSeconds = Math.max(0, Math.ceil(totalSeconds));
+            return `${String(Math.floor(roundedSeconds / 60)).padStart(2, '0')}:${String(roundedSeconds % 60).padStart(2, '0')}`;
+        }
+        function mount(root, options) {
+            const canvasElement = root.querySelector('[data-ride-canvas]');
+            const timeDisplay = root.querySelector('[data-time-display]');
+            const statusDisplay = root.querySelector('[data-ride-status]');
+            const startButton = root.querySelector('[data-start-button]');
+            const resetButton = root.querySelector('[data-reset-button]');
+            const progressBar = root.querySelector('[data-progress-bar]');
+            const lengthButtons = Array.from(root.querySelectorAll('[data-length-button]'));
+            const context = canvasElement.getContext('2d');
+            const palette = RIDE_PALETTES[options.theme];
+            const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+            let sessionSeconds = options.initialMinutes * 60;
+            let remainingSeconds = sessionSeconds;
+            let isRunning = false;
+            let trackPosition = 0;
+            let rideSpeed = options.isIdleRideEnabled ? 900 : 0;
+            let steerOffset = 0;
+            let steerTarget = 0;
+            let canvasWidth = 0;
+            let canvasHeight = 0;
+            let pixelRatio = 1;
+            let isVisible = true;
+            let frameId = 0;
+            let lastFrameTime = performance.now();
+            let lastShownTime = '';
+            function resizeCanvas() {
+                canvasWidth = Math.max(1, root.clientWidth);
+                canvasHeight = Math.max(1, root.clientHeight);
+                pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+                canvasElement.width = Math.round(canvasWidth * pixelRatio);
+                canvasElement.height = Math.round(canvasHeight * pixelRatio);
+            }
+            function drawQuad(x1, y1, halfWidth1, x2, y2, halfWidth2, fillColor) {
+                context.fillStyle = fillColor;
+                context.beginPath();
+                context.moveTo(x1 - halfWidth1, y1);
+                context.lineTo(x1 + halfWidth1, y1);
+                context.lineTo(x2 + halfWidth2, y2);
+                context.lineTo(x2 - halfWidth2, y2);
+                context.closePath();
+                context.fill();
+            }
+            function paintScene(seconds) {
+                context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+                const horizonY = canvasHeight * 0.42;
+                const skyGradient = context.createLinearGradient(0, 0, 0, horizonY);
+                skyGradient.addColorStop(0, palette.skyTop);
+                skyGradient.addColorStop(1, palette.skyHorizon);
+                context.fillStyle = skyGradient;
+                context.fillRect(0, 0, canvasWidth, horizonY + 2);
+                const seaGradient = context.createLinearGradient(0, horizonY, 0, canvasHeight);
+                seaGradient.addColorStop(0, palette.seaFar);
+                seaGradient.addColorStop(0.4, palette.sea);
+                seaGradient.addColorStop(1, palette.sea);
+                context.fillStyle = seaGradient;
+                context.fillRect(0, horizonY, canvasWidth, canvasHeight - horizonY);
+                const startIndex = Math.floor(trackPosition / RIDE_SEGMENT_LENGTH);
+                const segmentFraction = (trackPosition % RIDE_SEGMENT_LENGTH) / RIDE_SEGMENT_LENGTH;
+                const headingDrift = readCurve(trackPosition) * 60 + steerOffset * 40;
+                context.fillStyle = palette.cloud;
+                for (let cloudIndex = 0; cloudIndex < 7; cloudIndex += 1) {
+                    const cloudX = (((cloudIndex * 197 - headingDrift * 0.6 + seconds * 4) % (canvasWidth + 240)) + canvasWidth + 240) % (canvasWidth + 240) - 120;
+                    const cloudY = horizonY * (0.25 + (cloudIndex % 3) * 0.18);
+                    context.globalAlpha = 0.75;
+                    for (let puffIndex = 0; puffIndex < 5; puffIndex += 1) {
+                        context.beginPath();
+                        context.arc(cloudX + puffIndex * 16, cloudY - Math.sin(puffIndex * 1.3) * 8, 14 + (puffIndex % 2) * 6, 0, Math.PI * 2);
+                        context.fill();
+                    }
+                }
+                context.globalAlpha = 1;
+                context.fillStyle = palette.stack;
+                for (let stackIndex = 0; stackIndex < 6; stackIndex += 1) {
+                    const stackX = (((stackIndex * 173 + 40 - headingDrift) % (canvasWidth + 120)) + canvasWidth + 120) % (canvasWidth + 120) - 60;
+                    const stackHeight = 16 + (stackIndex % 3) * 14;
+                    const stackWidth = 10 + (stackIndex % 2) * 8;
+                    context.beginPath();
+                    context.moveTo(stackX - stackWidth * 0.6, horizonY + 3);
+                    context.quadraticCurveTo(stackX - stackWidth * 0.55, horizonY - stackHeight, stackX, horizonY - stackHeight - 3);
+                    context.quadraticCurveTo(stackX + stackWidth * 0.55, horizonY - stackHeight, stackX + stackWidth * 0.6, horizonY + 3);
+                    context.closePath();
+                    context.fill();
+                }
+                const cameraHillY = readHill(trackPosition) + RIDE_CAMERA_HEIGHT;
+                const projectedList = [];
+                let curveOffset = 0;
+                let curveStep = -readCurve(startIndex * RIDE_SEGMENT_LENGTH) * segmentFraction;
+                for (let segmentIndex = 0; segmentIndex < RIDE_DRAW_DISTANCE; segmentIndex += 1) {
+                    const worldIndex = startIndex + segmentIndex;
+                    const worldZ = worldIndex * RIDE_SEGMENT_LENGTH;
+                    const relativeZ = (segmentIndex - segmentFraction) * RIDE_SEGMENT_LENGTH + 1;
+                    const projectionScale = RIDE_CAMERA_DEPTH / (relativeZ / 1000);
+                    curveOffset += curveStep;
+                    curveStep += readCurve(worldZ) * 0.9;
+                    const screenX = canvasWidth / 2 + (curveOffset - steerOffset * 900) * projectionScale * (canvasWidth / 2000);
+                    const screenY = horizonY + (cameraHillY - readHill(worldZ)) * projectionScale * (canvasHeight / 2000);
+                    projectedList.push({ screenX, screenY, halfWidth: 1300 * projectionScale * (canvasWidth / 2000), worldIndex });
+                }
+                let clipY = canvasHeight;
+                const visibleSegments = [];
+                for (let segmentIndex = 0; segmentIndex < projectedList.length - 1; segmentIndex += 1) {
+                    const farPoint = projectedList[segmentIndex + 1];
+                    if (farPoint.screenY < clipY) {
+                        visibleSegments.push(segmentIndex);
+                        clipY = farPoint.screenY;
+                    }
+                }
+                for (let listIndex = visibleSegments.length - 1; listIndex >= 0; listIndex -= 1) {
+                    const segmentIndex = visibleSegments[listIndex];
+                    const nearPoint = projectedList[segmentIndex];
+                    const farPoint = projectedList[segmentIndex + 1];
+                    if (nearPoint.screenY < horizonY - 4)
+                        continue;
+                    const isStripe = Math.floor(nearPoint.worldIndex / 3) % 2 === 0;
+                    drawQuad(nearPoint.screenX, nearPoint.screenY + nearPoint.halfWidth * 0.22, nearPoint.halfWidth * 1.3, farPoint.screenX, farPoint.screenY + farPoint.halfWidth * 0.22, farPoint.halfWidth * 1.3, palette.cliff);
+                    drawQuad(nearPoint.screenX, nearPoint.screenY, nearPoint.halfWidth, farPoint.screenX, farPoint.screenY, farPoint.halfWidth, isStripe ? palette.grassLight : palette.grassDark);
+                    drawQuad(nearPoint.screenX, nearPoint.screenY, nearPoint.halfWidth * 0.14, farPoint.screenX, farPoint.screenY, farPoint.halfWidth * 0.14, isStripe ? palette.pathLight : palette.pathDark);
+                }
+                const riderPoint = projectedList[7];
+                if (riderPoint) {
+                    const riderScale = riderPoint.halfWidth / 1300 * 70;
+                    const bob = Math.sin(seconds * 9) * riderScale * 0.06 * Math.min(1, rideSpeed / 2000);
+                    context.fillStyle = 'rgba(0, 0, 0, 0.25)';
+                    context.beginPath();
+                    context.ellipse(riderPoint.screenX, riderPoint.screenY, riderScale * 0.5, riderScale * 0.12, 0, 0, Math.PI * 2);
+                    context.fill();
+                    context.fillStyle = '#1f2328';
+                    context.fillRect(riderPoint.screenX - riderScale * 0.06, riderPoint.screenY - riderScale * 0.5, riderScale * 0.12, riderScale * 0.5);
+                    context.fillStyle = palette.rider;
+                    context.beginPath();
+                    context.ellipse(riderPoint.screenX, riderPoint.screenY - riderScale * 0.78 + bob, riderScale * 0.26, riderScale * 0.32, 0, 0, Math.PI * 2);
+                    context.fill();
+                    context.fillStyle = '#f8f9fa';
+                    context.beginPath();
+                    context.arc(riderPoint.screenX, riderPoint.screenY - riderScale * 1.18 + bob, riderScale * 0.14, 0, Math.PI * 2);
+                    context.fill();
+                }
+                const speedAmount = Math.min(1, rideSpeed / RIDE_TOP_SPEED);
+                if (speedAmount > 0.15 && !reducedMotionQuery.matches) {
+                    context.strokeStyle = `rgba(255, 255, 255, ${(0.18 * speedAmount).toFixed(3)})`;
+                    context.lineWidth = 1.5;
+                    for (let streakIndex = 0; streakIndex < 14; streakIndex += 1) {
+                        const streakSide = streakIndex % 2 === 0 ? -1 : 1;
+                        const streakPhase = ((seconds * 2.2 * speedAmount + streakIndex * 0.37) % 1);
+                        const startX = canvasWidth / 2 + streakSide * (canvasWidth * (0.18 + streakPhase * 0.6));
+                        const startY = horizonY + (canvasHeight - horizonY) * (0.3 + streakPhase * 0.75) + (streakIndex % 3) * 6;
+                        context.beginPath();
+                        context.moveTo(startX, startY);
+                        context.lineTo(startX + streakSide * 30 * speedAmount, startY + 18 * speedAmount);
+                        context.stroke();
+                    }
+                }
+            }
+            function paintTimer() {
+                const shownTime = formatTimer(remainingSeconds);
+                if (shownTime !== lastShownTime) {
+                    timeDisplay.textContent = shownTime;
+                    lastShownTime = shownTime;
+                }
+                progressBar.style.width = `${((1 - remainingSeconds / sessionSeconds) * 100).toFixed(2)}%`;
+                startButton.textContent = isRunning ? 'Pause' : remainingSeconds < sessionSeconds && remainingSeconds > 0 ? 'Resume' : remainingSeconds <= 0 ? 'Again' : 'Start';
+                const statusText = remainingSeconds <= 0 ? 'Session complete' : isRunning ? 'Riding · stay with it' : remainingSeconds < sessionSeconds ? 'Paused' : 'Ready to ride';
+                if (statusDisplay.textContent !== statusText)
+                    statusDisplay.textContent = statusText;
+                lengthButtons.forEach((lengthButton) => lengthButton.setAttribute('aria-checked', String(Number(lengthButton.dataset.lengthButton) * 60 === sessionSeconds)));
+            }
+            function runFrame(frameTime) {
+                frameId = 0;
+                const deltaSeconds = Math.min(0.05, (frameTime - lastFrameTime) / 1000);
+                lastFrameTime = frameTime;
+                if (isRunning) {
+                    remainingSeconds = Math.max(0, remainingSeconds - deltaSeconds);
+                    if (remainingSeconds <= 0)
+                        isRunning = false;
+                }
+                const targetSpeed = isRunning ? RIDE_TOP_SPEED : options.isIdleRideEnabled ? 900 : 0;
+                rideSpeed += (targetSpeed - rideSpeed) * Math.min(1, deltaSeconds * 0.9);
+                const isReduced = reducedMotionQuery.matches;
+                if (!isReduced)
+                    trackPosition += rideSpeed * deltaSeconds;
+                steerOffset += (steerTarget - steerOffset) * 0.06;
+                paintScene(isReduced ? 0 : frameTime / 1000);
+                paintTimer();
+                if (isVisible && (!isReduced || isRunning))
+                    frameId = requestAnimationFrame(runFrame);
+            }
+            function requestFrame() {
+                if (!frameId && isVisible) {
+                    lastFrameTime = performance.now();
+                    frameId = requestAnimationFrame(runFrame);
+                }
+            }
+            const handleStartClick = () => {
+                if (remainingSeconds <= 0)
+                    remainingSeconds = sessionSeconds;
+                isRunning = !isRunning;
+                requestFrame();
+            };
+            const handleResetClick = () => {
+                isRunning = false;
+                remainingSeconds = sessionSeconds;
+                requestFrame();
+            };
+            const lengthCleanupList = lengthButtons.map((lengthButton) => {
+                const handleLengthClick = () => {
+                    sessionSeconds = Number(lengthButton.dataset.lengthButton) * 60;
+                    remainingSeconds = sessionSeconds;
+                    isRunning = false;
+                    requestFrame();
+                };
+                lengthButton.addEventListener('click', handleLengthClick);
+                return () => lengthButton.removeEventListener('click', handleLengthClick);
+            });
+            const handlePointerMove = (pointerEvent) => {
+                const bounds = root.getBoundingClientRect();
+                steerTarget = ((pointerEvent.clientX - bounds.left) / bounds.width - 0.5) * 0.8;
+                requestFrame();
+            };
+            const handlePointerLeave = () => {
+                steerTarget = 0;
+                requestFrame();
+            };
+            resizeCanvas();
+            const resizeObserver = new ResizeObserver(() => {
+                resizeCanvas();
+                requestFrame();
+            });
+            resizeObserver.observe(root);
+            const visibilityObserver = new IntersectionObserver((entryList) => {
+                isVisible = entryList[entryList.length - 1].isIntersecting;
+                if (isVisible)
+                    requestFrame();
+            });
+            visibilityObserver.observe(root);
+            startButton.addEventListener('click', handleStartClick);
+            resetButton.addEventListener('click', handleResetClick);
+            root.addEventListener('pointermove', handlePointerMove);
+            root.addEventListener('pointerleave', handlePointerLeave);
+            reducedMotionQuery.addEventListener('change', requestFrame);
+            paintTimer();
+            requestFrame();
+            return () => {
+                cancelAnimationFrame(frameId);
+                resizeObserver.disconnect();
+                visibilityObserver.disconnect();
+                startButton.removeEventListener('click', handleStartClick);
+                resetButton.removeEventListener('click', handleResetClick);
+                root.removeEventListener('pointermove', handlePointerMove);
+                root.removeEventListener('pointerleave', handlePointerLeave);
+                reducedMotionQuery.removeEventListener('change', requestFrame);
+                lengthCleanupList.forEach((cleanup) => cleanup());
+            };
+        }
+
+        mount(document.querySelector('[data-tessera-root]'), {initialMinutes: 25, isIdleRideEnabled: true, theme: "dark"})
+      })()
+    </script>
+  </body>
+</html>

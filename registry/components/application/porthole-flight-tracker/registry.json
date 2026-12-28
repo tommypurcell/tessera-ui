@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "name": "application-porthole-flight-tracker",
+  "title": "Porthole Flight Tracker",
+  "description": "An airplane window beside a flight card: the porthole shows a live canvas sky with drifting cloud layers that moves from afternoon through sunset, a starry night and first light as the flight progresses, the clouds parallax with the pointer, the shade drags down, and the plane on the route arc is a slider that scrubs the whole journey.",
+  "category": "application/travel",
+  "section": "industry",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "flight",
+    "travel",
+    "airplane",
+    "window",
+    "progress",
+    "sky",
+    "canvas",
+    "slider",
+    "boarding"
+  ],
+  "useWhen": [
+    "A travel or airline app shows an in-flight status: time to landing and how far along the route the plane is.",
+    "A booking confirmation or trip page wants an atmospheric hero that still carries real data (route, time left, phase).",
+    "You want a progress indicator people can scrub, where the scene itself shows the progress."
+  ],
+  "avoidWhen": [
+    "You need flight search results with airline, stops and fare; use `application-flight-route-card`.",
+    "A multi-leg itinerary with times for each stop; use `application-itinerary-timeline`.",
+    "Exact progress matters more than mood (live ops, delays); a plain progress bar with numbers is clearer."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "Below sm the window narrows to 88 px and the card takes the remaining width, so window and card sit side by side in a 340 px card; from sm up the window is 144 px and the card 192 px. The sky canvas redraws at the window's size on resize.",
+  "accessibility": [
+    "The plane is a button with role=\"slider\" (0 to 100) whose value text gives percent and hours left; arrow keys, Page Up/Down, Home and End move it.",
+    "The window shade is a second slider moved by drag or arrow keys; the sky canvas is decorative and aria-hidden.",
+    "The phase label is a polite live region; under Reduce Motion the clouds stop drifting and the flight no longer advances on its own, but scrubbing still updates the sky."
+  ],
+  "compatibleWith": [
+    "application-flight-route-card",
+    "application-itinerary-timeline",
+    "application-time-of-day-scene"
+  ],
+  "integration": {
+    "note": "Set the route codes and cities in the markup and pass `flightMinutes` for your flight. Feed real progress by setting the plane's value instead of `isAutoFlyEnabled`. Sky colors per phase are in SKY_KEYFRAMES."
+  },
+  "variants": [
+    {
+      "id": "porthole-flight-tracker-1",
+      "title": "Airplane window with a route card",
+      "description": "A warm off-white window bezel on a pale cabin wall next to a black route card with a violet-to-pink flown arc and a white plane marker.",
+      "source": {
+        "html": "../../../../public/examples/application/porthole-flight-tracker/1.html",
+        "tsx": "tsx/PortholeFlightTrackerVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "afternoon",
+        "sunset",
+        "night",
+        "first-light",
+        "scrubbing",
+        "reduced-motion"
+      ],
+      "accessibility": [
+        "White and gray-400 text on the gray-950 card meet WCAG AA."
+      ]
+    },
+    {
+      "id": "porthole-flight-tracker-1-dark",
+      "title": "Airplane window with a route card (Dark)",
+      "description": "A graphite bezel on a near-black wall and an all-black card ringed in white/10, so the glowing window becomes the light source of the piece.",
+      "source": {
+        "html": "../../../../public/examples/application/porthole-flight-tracker/1-dark.html",
+        "tsx": "tsx/PortholeFlightTrackerVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "afternoon",
+        "sunset",
+        "night",
+        "first-light",
+        "scrubbing",
+        "reduced-motion"
+      ],
+      "accessibility": [
+        "White and gray-400 text on the black card meet WCAG AA; the card is outlined so it separates from the dark wall."
+      ]
+    }
+  ]
+}

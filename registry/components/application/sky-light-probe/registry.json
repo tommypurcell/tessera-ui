@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "name": "application-sky-light-probe",
+  "title": "Sky Light Probe",
+  "description": "A real-time WebGL sky above a sea of lit cloud billows with three probe spheres (mirror, satin and matte) that reflect and catch the same light: drag the sky or use the sliders to move the sun and everything relights at once from noon white through golden hour to dusk, with the sun and sky colors read out as hex swatches.",
+  "category": "application/motion",
+  "section": "motion-and-effects",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "sky",
+    "clouds",
+    "webgl",
+    "shader",
+    "lighting",
+    "sun",
+    "hdri",
+    "probe",
+    "3d",
+    "color picker"
+  ],
+  "useWhen": [
+    "A 3D, rendering or design tool needs a lighting or environment picker where people see the light on real materials.",
+    "A landing page hero for a graphics, weather or aviation product that people can drag to change the time of day.",
+    "You want to pull a warm or cool palette from a sky: the swatches give the current key light and sky color."
+  ],
+  "avoidWhen": [
+    "You need an illustrated landscape switching between named times of day; use `application-time-of-day-scene`.",
+    "You need a rotatable volume of dense cloud for science or space visuals; use `application-nebula-volume-viewer`.",
+    "Older phones or low-power laptops are common for your audience; the shader traces a cloud plane and three spheres per pixel."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The stage is 4:3 below sm and 16:10 from sm up and fills its card, rendering at up to 1.5x pixel ratio. The two sliders sit side by side even at 340 px, and the sky swatch hides below sm so only the sun swatch shows.",
+  "accessibility": [
+    "Sun height and sun direction are native range inputs with visible labels and live degree readouts, so keyboard and screen-reader users can do everything a drag does.",
+    "The canvas is aria-hidden; the hex values are real text beside their swatches.",
+    "Under Reduce Motion the clouds stop drifting and the view does not ease after the pointer; without WebGL a static gradient shows and the controls still update the readouts."
+  ],
+  "compatibleWith": [
+    "application-time-of-day-scene",
+    "application-nebula-volume-viewer",
+    "marketing-shader-hero"
+  ],
+  "integration": {
+    "note": "Listen to the two range inputs to drive your own scene's light. Colors for each sun height come from computeSkyColors, which also feeds the shader. `isCloudDriftEnabled` stops the cloud drift."
+  },
+  "variants": [
+    {
+      "id": "sky-light-probe-1",
+      "title": "Cloud sky with light probes",
+      "description": "The sky stage in a white card with violet-600 range sliders and gray labels below it.",
+      "source": {
+        "html": "../../../../public/examples/application/sky-light-probe/1.html",
+        "tsx": "tsx/SkyLightProbeVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "noon",
+        "golden-hour",
+        "dusk",
+        "dragging",
+        "reduced-motion"
+      ],
+      "accessibility": [
+        "Gray-700 labels and gray-500 readouts meet WCAG AA on white."
+      ]
+    },
+    {
+      "id": "sky-light-probe-1-dark",
+      "title": "Cloud sky with light probes (Dark)",
+      "description": "The same stage in a gray-900 card with violet-400 sliders and gray-300 labels, so the glowing sky stays the brightest thing.",
+      "source": {
+        "html": "../../../../public/examples/application/sky-light-probe/1-dark.html",
+        "tsx": "tsx/SkyLightProbeVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "noon",
+        "golden-hour",
+        "dusk",
+        "dragging",
+        "reduced-motion"
+      ],
+      "accessibility": [
+        "Gray-300 labels and gray-400 readouts meet WCAG AA on gray-900."
+      ]
+    }
+  ]
+}
