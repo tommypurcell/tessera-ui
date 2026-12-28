@@ -7,7 +7,7 @@
     <link href="/component.css" rel="stylesheet" />
     <script src="/component.js" defer></script>
   </head>
-  <body class="mx-auto max-w-xl bg-white p-6 pb-16">
+  <body class="mx-auto max-w-xl bg-white p-6">
     <section
       data-tessera-root=""
       aria-labelledby="fuse-confirm-heading"
@@ -137,6 +137,31 @@
           Undo
         </button>
       </div>
+      <div class="relative border-t px-5 pt-4 pb-5 border-gray-100">
+        <p class="text-[11px] font-medium tracking-wide uppercase text-gray-500">Recent changes</p>
+        <ul class="mt-2.5 space-y-2.5">
+          <li class="flex items-center gap-2.5 text-xs">
+            <span class="size-1.5 shrink-0 rounded-full bg-rose-400" aria-hidden="true"></span
+            ><span class="min-w-0 flex-1 truncate text-gray-700">Lena archived atlas-docs</span
+            ><span class="shrink-0 tabular-nums text-gray-500">2d</span>
+          </li>
+          <li class="flex items-center gap-2.5 text-xs">
+            <span class="size-1.5 shrink-0 rounded-full bg-gray-300" aria-hidden="true"></span
+            ><span class="min-w-0 flex-1 truncate text-gray-700">Deploy key rotated by Omar</span
+            ><span class="shrink-0 tabular-nums text-gray-500">5d</span>
+          </li>
+          <li class="flex items-center gap-2.5 text-xs">
+            <span class="size-1.5 shrink-0 rounded-full bg-rose-400" aria-hidden="true"></span
+            ><span class="min-w-0 flex-1 truncate text-gray-700">Preview branches pruned (38)</span
+            ><span class="shrink-0 tabular-nums text-gray-500">1w</span>
+          </li>
+          <li class="flex items-center gap-2.5 text-xs">
+            <span class="size-1.5 shrink-0 rounded-full bg-gray-300" aria-hidden="true"></span
+            ><span class="min-w-0 flex-1 truncate text-gray-700">SSO enforced for all members</span
+            ><span class="shrink-0 tabular-nums text-gray-500">2w</span>
+          </li>
+        </ul>
+      </div>
       <div
         data-popover="true"
         hidden=""
@@ -197,11 +222,12 @@
             ><button
               type="button"
               data-hold="true"
-              class="group/hold relative h-10 flex-1 touch-none overflow-hidden rounded-full text-sm font-semibold select-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed bg-gray-900 text-white focus-visible:ring-rose-500 focus-visible:ring-offset-white disabled:bg-gray-300 disabled:text-gray-500"
+              class="group/hold relative h-10 flex-1 touch-none overflow-hidden rounded-full text-sm font-semibold select-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed bg-gray-900 text-white focus-visible:ring-rose-500 focus-visible:ring-offset-white disabled:opacity-40"
             >
               <span
                 data-heat="true"
-                class="absolute inset-0 origin-left scale-x-0 bg-gradient-to-r from-orange-500 via-red-500 to-rose-600"
+                class="absolute inset-0 origin-left bg-gradient-to-r from-amber-500/90 via-orange-500 to-rose-600"
+                style="transform: scaleX(0)"
                 aria-hidden="true"
               ></span
               ><svg
@@ -388,6 +414,7 @@
           function renderHoldProgress() {
             fuseBurn.style.strokeDashoffset = String(fuseLength * (1 - holdProgress))
             heatElement.style.transform = `scaleX(${holdProgress})`
+            fuseBurn.style.opacity = holdProgress > 0.001 ? '1' : '0'
             const isLit = holdProgress > 0.001 && holdProgress < 0.999
             sparkElement.style.opacity = isLit ? '1' : '0'
             if (isLit && fuseLength > 0) {
@@ -467,8 +494,14 @@
             const popoverWidth = popoverElement.offsetWidth
             const rightEdge = triggerBox.right - rootBox.left
             const left = Math.max(8, Math.min(rightEdge - popoverWidth, root.clientWidth - popoverWidth - 8))
+            const popoverHeight = popoverElement.offsetHeight
+            const belowTop = triggerBox.bottom - rootBox.top + 8
+            // Always open under the trigger; the card grows to hold the popover so it never clips or covers the row.
+            root.style.minHeight = ''
+            const neededHeight = belowTop + popoverHeight + 12
+            if (neededHeight > root.offsetHeight) root.style.minHeight = `${Math.ceil(neededHeight)}px`
             popoverElement.style.left = `${left}px`
-            popoverElement.style.top = `${triggerBox.bottom - rootBox.top + 8}px`
+            popoverElement.style.top = `${belowTop}px`
           }
           // FLIP: the popover starts exactly on the trigger's box, then grows into place.
           function animateFromTrigger(isOpening) {
@@ -541,6 +574,7 @@
             const finishClose = () => {
               popoverElement.hidden = true
               closingTrigger.style.opacity = ''
+              root.style.minHeight = ''
             }
             if (isInstant) finishClose()
             else animateFromTrigger(false).then(finishClose)
@@ -743,6 +777,7 @@
           document.addEventListener('pointerdown', handleDocumentPointerDown)
           const resizeObserver = 'ResizeObserver' in window ? new ResizeObserver(handleResize) : null
           resizeObserver?.observe(root)
+          resizeObserver?.observe(popoverElement)
           const previewTrigger = triggerButtons.find(
             (triggerButton) => triggerButton.dataset.trigger === options.previewActionId,
           )
@@ -768,6 +803,12 @@
             document.removeEventListener('pointerdown', handleDocumentPointerDown)
           }
         }
+        const RECENT_CHANGES = [
+          { text: 'Lena archived atlas-docs', time: '2d', isDestructive: true },
+          { text: 'Deploy key rotated by Omar', time: '5d', isDestructive: false },
+          { text: 'Preview branches pruned (38)', time: '1w', isDestructive: true },
+          { text: 'SSO enforced for all members', time: '2w', isDestructive: false },
+        ]
         const DEFAULT_OPTIONS = { holdDurationMs: 1100, previewActionId: 'delete-project' }
 
         mount(document.querySelector('[data-tessera-root]'), DEFAULT_OPTIONS)

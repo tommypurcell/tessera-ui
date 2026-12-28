@@ -150,15 +150,29 @@
                 <stop offset="0" stop-color="#8b5cf6"></stop>
                 <stop offset="1" stop-color="#6d28d9"></stop>
               </linearGradient>
+              <filter id="molten-glow" x="-50%" y="-200%" width="200%" height="500%">
+                <feGaussianBlur stdDeviation="8"></feGaussianBlur>
+              </filter>
               <linearGradient id="molten-shine" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0" stop-color="#ffffff" stop-opacity="0.55"></stop>
                 <stop offset="1" stop-color="#ffffff" stop-opacity="0"></stop>
               </linearGradient>
             </defs>
+            <ellipse
+              data-blob-glow="true"
+              cx="0"
+              cy="0"
+              rx="0"
+              ry="0"
+              fill="#8b5cf6"
+              opacity="0.45"
+              filter="url(#molten-glow)"
+            ></ellipse>
             <g filter="url(#molten-goo)" fill="url(#molten-fill)">
               <rect data-blob-head="true" x="0" y="6" width="0" height="0"></rect>
               <circle data-blob-tail="true" cx="0" cy="0" r="0"></circle>
               <circle data-blob-feeler="true" cx="0" cy="0" r="0"></circle>
+              <circle data-blob-bead="true" cx="0" cy="0" r="0"></circle>
               <circle data-blob-lobe="true" cx="0" cy="0" r="0"></circle>
               <circle data-blob-lobe="true" cx="0" cy="0" r="0"></circle>
               <circle data-blob-lobe="true" cx="0" cy="0" r="0"></circle>
@@ -340,7 +354,7 @@
         const TAIL_STIFFNESS = 70
         const TAIL_DAMPING = 11
         const WIDTH_STIFFNESS = 320
-        const WIDTH_DAMPING = 26
+        const WIDTH_DAMPING = 15
         const DROPLET_SPAWN_SPEED = 700
         const DROPLET_SPAWN_GAP_MS = 45
         const MAX_DROPLETS = 7
@@ -361,6 +375,8 @@
           const feelerElement = root.querySelector('[data-blob-feeler]')
           const dropletGroup = root.querySelector('[data-blob-droplets]')
           const shineElement = root.querySelector('[data-blob-shine]')
+          const glowElement = root.querySelector('[data-blob-glow]')
+          const beadElement = root.querySelector('[data-blob-bead]')
           const lobeElements = Array.from(root.querySelectorAll('[data-blob-lobe]'))
           const tabButtons = Array.from(root.querySelectorAll('[role="tab"]'))
           const panelElements = Array.from(root.querySelectorAll('[role="tabpanel"]'))
@@ -408,7 +424,9 @@
             const stretch = 1 + Math.min(speed / 2600, 0.32)
             const breathe = isReducedMotion() ? 0 : Math.sin(now / 900) * 1.2
             const barWidth = barElement.clientWidth
-            const height = blobHeight / (1 + (stretch - 1) * 0.7) + breathe * 0.5
+            // Width overshoot squashes the height, so the blob jiggles like liquid when it lands.
+            const squash = clampNumber(headWidth.velocity / 2400, -0.12, 0.12)
+            const height = (blobHeight / (1 + (stretch - 1) * 0.7)) * (1 - squash) + breathe * 0.5
             const rawLeft = head.position - (headWidth.position * stretch + breathe) / 2
             const rawRight = head.position + (headWidth.position * stretch + breathe) / 2
             const left = Math.max(5, rawLeft)
@@ -423,6 +441,23 @@
             shineElement.setAttribute('width', Math.max(0, width - 16).toFixed(2))
             shineElement.setAttribute('height', (height * 0.42).toFixed(2))
             shineElement.setAttribute('rx', (height * 0.21).toFixed(2))
+            glowElement.setAttribute('cx', (left + width / 2).toFixed(2))
+            glowElement.setAttribute('cy', (centerY + height * 0.42).toFixed(2))
+            glowElement.setAttribute('rx', (width * 0.5).toFixed(2))
+            glowElement.setAttribute('ry', (height * 0.32).toFixed(2))
+            // A bead of molten glass clings to the trailing end and breathes in and out, held by surface tension.
+            const roomOnRight = barWidth - (left + width)
+            const roomOnLeft = left
+            const beadSide = roomOnRight < 24 ? -1 : roomOnLeft < 24 ? 1 : head.velocity < -40 ? -1 : 1
+            const beadPulse = isReducedMotion() ? 0.55 : 0.5 + Math.sin(now / 620) * 0.5
+            const beadRadius = height * 0.17
+            const beadX =
+              beadSide > 0
+                ? left + width + beadRadius * (0.2 + beadPulse * 0.9)
+                : left - beadRadius * (0.2 + beadPulse * 0.9)
+            beadElement.setAttribute('cx', clampNumber(beadX, 8, barWidth - 8).toFixed(2))
+            beadElement.setAttribute('cy', (centerY + height * 0.16).toFixed(2))
+            beadElement.setAttribute('r', (beadRadius * (1 - Math.min(speed / 1400, 0.8))).toFixed(2))
             tailElement.setAttribute('cx', clampNumber(tail.position, 16, barWidth - 16).toFixed(2))
             tailElement.setAttribute('cy', centerY.toFixed(2))
             tailElement.setAttribute(

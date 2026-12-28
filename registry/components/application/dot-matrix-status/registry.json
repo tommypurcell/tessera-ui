@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "name": "application-dot-matrix-status",
+  "title": "Dot Matrix Status",
+  "description": "A deploy status card drawn in glowing dot matrices: each pipeline step plays its own waiting pattern (spiral, rain, ripple, snake), fills in its own order as progress arrives and resolves into a check or a cross drawn in dots with a bloom, while a large matrix fills ring by ring with overall progress and ends in a big check or cross.",
+  "category": "application/loaders",
+  "section": "feedback",
+  "tier": "pro",
+  "frameworks": ["html", "react"],
+  "styling": "tailwind",
+  "tags": ["loader", "progress", "status", "deploy", "pipeline", "dot-matrix", "canvas", "success", "error"],
+  "useWhen": [
+    "A multi-step job (deploy, import, build, sync) where each step needs its own waiting, progress and finished state in one compact card.",
+    "You want determinate progress to feel alive while still being readable at a glance, then a clear check or cross at the end.",
+    "A developer or ops product with a retro display aesthetic where a dot-matrix motif fits the brand."
+  ],
+  "avoidWhen": [
+    "A single spinner or bar is enough; use `application-loaders`.",
+    "You want a tiny ambient shader loader with no steps; use `application-shader-spinners`.",
+    "The job has a long log the user must read; pair a log view instead of hiding progress in a graphic."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "From sm up the big matrix sits left of a two-by-two step grid; below 640 px the big matrix centers on top and the four steps form one row of compact tiles. Canvases re-measure with a ResizeObserver and draw at up to 2x pixel ratio.",
+  "accessibility": [
+    "Canvases are aria-hidden; each step shows its name and time as text, and a polite status region announces each passed step and the final result.",
+    "Running, Deployed and Failed are shown as words in the status pill, not only by color, and success and failure use different glyphs.",
+    "Under prefers-reduced-motion the card shows a still mid-run scene and resolves instantly when Succeed or Fail is pressed; loops pause off screen and stop once the run settles."
+  ],
+  "compatibleWith": ["application-loaders", "application-shader-spinners", "application-spinning-top-loader"],
+  "variants": [
+    {
+      "id": "dot-matrix-status-1",
+      "title": "Deploy status in dot matrices",
+      "description": "A white card with violet dot matrices on pale gray dots, emerald checks for finished steps and a black Succeed button.",
+      "source": {
+        "html": "../../../../public/examples/application/dot-matrix-status/1.html",
+        "tsx": "tsx/DotMatrixStatusVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": ["waiting", "running", "step-done", "deployed", "failed", "hover"],
+      "accessibility": ["Step state is also announced in the live region and shown as elapsed time text."]
+    },
+    {
+      "id": "dot-matrix-status-1-dark",
+      "title": "Deploy status in dot matrices (Dark)",
+      "description": "The same card on gray-900 where lit dots glow additively in violet, mint and rose over near-black dots.",
+      "source": {
+        "html": "../../../../public/examples/application/dot-matrix-status/1-dark.html",
+        "tsx": "tsx/DotMatrixStatusVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": ["waiting", "running", "step-done", "deployed", "failed", "hover"],
+      "accessibility": ["Muted text uses gray-400 on gray-900 for AA contrast."]
+    }
+  ]
+}

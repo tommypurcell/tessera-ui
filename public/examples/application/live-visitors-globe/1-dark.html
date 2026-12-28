@@ -12,7 +12,7 @@
       data-tessera-root=""
       data-paused="false"
       aria-label="Live visitors"
-      class="group/visitors relative w-full overflow-hidden rounded-3xl border border-gray-800 bg-gray-900 [--globe-land:#a5b4fc] [--globe-arc:#22d3ee] [--globe-home:#fb7185] [--globe-ocean-inner:#1e2140] [--globe-ocean-outer:#0b0d1c] [--globe-halo:rgba(99,102,241,0.38)] [--globe-shade:rgba(0,0,0,0.45)] [--globe-blend:lighter]"
+      class="group/visitors relative w-full overflow-hidden rounded-3xl border border-gray-800 bg-gray-900 [--globe-land:#a5b4fc] [--globe-arc:#22d3ee] [--globe-home:#fb7185] [--globe-ocean-inner:#1e2140] [--globe-ocean-outer:#0b0d1c] [--globe-halo:rgba(99,102,241,0.42)] [--globe-shade:rgba(0,0,0,0.45)] [--globe-blend:lighter] [--globe-rim:rgba(165,180,252,0.55)] [--globe-grid-alpha:0.12]"
     >
       <div class="flex items-start justify-between gap-3 px-5 pt-5">
         <div class="min-w-0">
@@ -171,6 +171,13 @@
                 ><span class="font-medium text-gray-50">Started a trial</span
                 ><span class="text-gray-400"> · São Paulo</span></span
               ><span class="shrink-0 tabular-nums text-gray-400">12s</span>
+            </li>
+            <li class="flex items-center gap-2 py-1.5 text-xs">
+              <span class="shrink-0 text-sm leading-none" aria-hidden="true">🇮🇳</span
+              ><span class="min-w-0 flex-1 truncate"
+                ><span class="font-medium text-gray-50">Opened the docs</span
+                ><span class="text-gray-400"> · Mumbai</span></span
+              ><span class="shrink-0 tabular-nums text-gray-400">19s</span>
             </li>
           </ul>
         </div>
@@ -497,7 +504,7 @@
           'Invited a teammate',
           'Opened the docs',
         ]
-        const ARC_DURATION_MS = 2300
+        const ARC_DURATION_MS = 3200
         const PING_DURATION_MS = 1400
         const DEGREES = Math.PI / 180
         const MAX_FEED_ROWS = 4
@@ -535,6 +542,22 @@
           }
           return landDots
         }
+        // Theme colors arrive minified (#rrggbbaa or rgba()); returns the same color with its alpha scaled.
+        function scaleColorAlpha(color, alphaScale) {
+          const hexMatch = color.match(/^#([0-9a-f]{6})([0-9a-f]{2})?$/i)
+          if (hexMatch) {
+            const channelValue = Number.parseInt(hexMatch[1], 16)
+            const alpha = hexMatch[2] ? Number.parseInt(hexMatch[2], 16) / 255 : 1
+            return `rgba(${(channelValue >> 16) & 255},${(channelValue >> 8) & 255},${channelValue & 255},${(alpha * alphaScale).toFixed(3)})`
+          }
+          const functionMatch = color.match(/^rgba?\(([^)]+)\)$/)
+          if (functionMatch) {
+            const channelParts = functionMatch[1].split(/[\s,/]+/).filter(Boolean)
+            const alpha = channelParts[3] === undefined ? 1 : Number.parseFloat(channelParts[3])
+            return `rgba(${channelParts[0]},${channelParts[1]},${channelParts[2]},${(alpha * alphaScale).toFixed(3)})`
+          }
+          return color
+        }
         function readUnitVector(latitude, longitude) {
           const cosLatitude = Math.cos(latitude * DEGREES)
           return [
@@ -562,9 +585,11 @@
           const oceanOuter = readThemeColor('--globe-ocean-outer', '#e0e7ff')
           const haloColor = readThemeColor('--globe-halo', 'rgba(99,102,241,0.28)')
           const arcBlend = readThemeColor('--globe-blend', 'source-over')
+          const rimColor = readThemeColor('--globe-rim', 'rgba(255,255,255,0.9)')
+          const graticuleAlpha = Number.parseFloat(readThemeColor('--globe-grid-alpha', '0.1'))
           const landDots = buildLandDots(2.6)
           let visitorCount = options.initialVisitorCount
-          let rotationLongitude = -20
+          let rotationLongitude = -8
           let tiltLatitude = 18
           let spinVelocity = 0
           let tiltVelocity = 0
@@ -591,7 +616,7 @@
             canvasElement.width = Math.round(canvasSize * pixelRatio)
             canvasElement.height = Math.round(canvasHeight * pixelRatio)
             drawingContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0)
-            globeRadius = Math.min(canvasSize, canvasHeight) * 0.42
+            globeRadius = Math.min(canvasSize, canvasHeight) * 0.39
             drawGlobe(performance.now())
           }
           function projectPoint(latitude, longitude, altitude = 1) {
@@ -617,16 +642,17 @@
             const haloGradient = drawingContext.createRadialGradient(
               centerX,
               centerY,
-              globeRadius * 0.9,
+              globeRadius * 0.96,
               centerX,
               centerY,
-              globeRadius * 1.28,
+              globeRadius * 1.2,
             )
             haloGradient.addColorStop(0, haloColor)
-            haloGradient.addColorStop(1, 'rgba(0,0,0,0)')
+            haloGradient.addColorStop(0.45, scaleColorAlpha(haloColor, 0.35))
+            haloGradient.addColorStop(1, scaleColorAlpha(haloColor, 0))
             drawingContext.fillStyle = haloGradient
             drawingContext.beginPath()
-            drawingContext.arc(centerX, centerY, globeRadius * 1.28, 0, Math.PI * 2)
+            drawingContext.arc(centerX, centerY, globeRadius * 1.2, 0, Math.PI * 2)
             drawingContext.fill()
             const oceanGradient = drawingContext.createRadialGradient(
               centerX - globeRadius * 0.35,
@@ -642,13 +668,16 @@
             drawingContext.beginPath()
             drawingContext.arc(centerX, centerY, globeRadius, 0, Math.PI * 2)
             drawingContext.fill()
+            drawGraticule()
             drawingContext.fillStyle = landColor
             for (const landDot of landDots) {
               const projected = projectPoint(landDot.latitude, landDot.longitude)
               if (projected.depth <= 0.02) continue
               drawingContext.globalAlpha = 0.18 + projected.depth * 0.82
-              const dotRadius = 0.5 + projected.depth * globeRadius * 0.0085
-              drawingContext.fillRect(projected.x - dotRadius, projected.y - dotRadius, dotRadius * 2, dotRadius * 2)
+              const dotRadius = 0.45 + projected.depth * globeRadius * 0.0105
+              drawingContext.beginPath()
+              drawingContext.arc(projected.x, projected.y, dotRadius, 0, Math.PI * 2)
+              drawingContext.fill()
             }
             drawingContext.globalAlpha = 1
             drawingContext.save()
@@ -663,10 +692,28 @@
               drawingContext.globalAlpha = 0.35 + projected.depth * 0.65
               drawingContext.fillStyle = isHome ? homeColor : arcColor
               drawingContext.beginPath()
-              drawingContext.arc(projected.x, projected.y, isHome ? 4 : 2.6, 0, Math.PI * 2)
+              drawingContext.arc(projected.x, projected.y, isHome ? 4.2 : 2.8, 0, Math.PI * 2)
+              drawingContext.fill()
+              drawingContext.globalAlpha *= 0.25
+              drawingContext.beginPath()
+              drawingContext.arc(projected.x, projected.y, isHome ? 9 : 6, 0, Math.PI * 2)
               drawingContext.fill()
             }
             drawingContext.globalAlpha = 1
+            // Thin bright rim, like an atmosphere catching the light.
+            const rimGradient = drawingContext.createLinearGradient(
+              centerX - globeRadius,
+              centerY - globeRadius,
+              centerX + globeRadius,
+              centerY + globeRadius,
+            )
+            rimGradient.addColorStop(0, rimColor)
+            rimGradient.addColorStop(1, 'rgba(255,255,255,0)')
+            drawingContext.strokeStyle = rimGradient
+            drawingContext.lineWidth = 1.5
+            drawingContext.beginPath()
+            drawingContext.arc(centerX, centerY, globeRadius - 0.5, 0, Math.PI * 2)
+            drawingContext.stroke()
             // Soft terminator so the globe reads as a lit sphere, not a flat disc.
             const shadeGradient = drawingContext.createRadialGradient(
               centerX - globeRadius * 0.45,
@@ -682,6 +729,36 @@
             drawingContext.beginPath()
             drawingContext.arc(centerX, centerY, globeRadius, 0, Math.PI * 2)
             drawingContext.fill()
+          }
+          // Faint latitude and longitude lines on the near side give the sphere its curvature.
+          function drawGraticule() {
+            drawingContext.strokeStyle = landColor
+            drawingContext.lineWidth = 0.7
+            const drawPolyline = (points) => {
+              for (let pointIndex = 1; pointIndex < points.length; pointIndex++) {
+                const previousPoint = points[pointIndex - 1]
+                const currentPoint = points[pointIndex]
+                if (previousPoint.depth <= 0 || currentPoint.depth <= 0) continue
+                drawingContext.globalAlpha = graticuleAlpha * Math.min(previousPoint.depth, currentPoint.depth)
+                drawingContext.beginPath()
+                drawingContext.moveTo(previousPoint.x, previousPoint.y)
+                drawingContext.lineTo(currentPoint.x, currentPoint.y)
+                drawingContext.stroke()
+              }
+            }
+            for (let longitude = -180; longitude < 180; longitude += 30) {
+              const meridianPoints = []
+              for (let latitude = -80; latitude <= 80; latitude += 5)
+                meridianPoints.push(projectPoint(latitude, longitude))
+              drawPolyline(meridianPoints)
+            }
+            for (let latitude = -60; latitude <= 60; latitude += 30) {
+              const parallelPoints = []
+              for (let longitude = -180; longitude <= 180; longitude += 6)
+                parallelPoints.push(projectPoint(latitude, longitude))
+              drawPolyline(parallelPoints)
+            }
+            drawingContext.globalAlpha = 1
           }
           function interpolateArcPoint(fromVector, toVector, progress) {
             const dot = Math.min(
@@ -704,7 +781,7 @@
             return point.depth > 0 || offsetX * offsetX + offsetY * offsetY > globeRadius * globeRadius
           }
           function drawArrivalArc(arrivalArc, now) {
-            const progress = Math.min(1, (now - arrivalArc.startedAt) / ARC_DURATION_MS)
+            const progress = arrivalArc.frozenProgress ?? Math.min(1, (now - arrivalArc.startedAt) / ARC_DURATION_MS)
             const fromVector = readUnitVector(arrivalArc.from.latitude, arrivalArc.from.longitude)
             const toVector = readUnitVector(HOME_CITY.latitude, HOME_CITY.longitude)
             const headProgress = Math.min(1, progress * 1.25)
@@ -721,8 +798,8 @@
                 const litStrength = isLit ? (along - tailProgress) / Math.max(0.001, headProgress - tailProgress) : 0
                 drawingContext.strokeStyle = arcColor
                 drawingContext.globalAlpha =
-                  (isLit ? 0.25 + litStrength * 0.75 : 0.16) * (1 - Math.max(0, progress - 0.85) / 0.15)
-                drawingContext.lineWidth = isLit ? 1 + litStrength * 1.8 : 1
+                  (isLit ? 0.4 + litStrength * 0.6 : 0.32) * (1 - Math.max(0, progress - 0.85) / 0.15)
+                drawingContext.lineWidth = isLit ? 1.4 + litStrength * 2.6 : 1.2
                 drawingContext.beginPath()
                 drawingContext.moveTo(previousPoint.x, previousPoint.y)
                 drawingContext.lineTo(point.x, point.y)
@@ -739,21 +816,21 @@
                   0,
                   headPoint.x,
                   headPoint.y,
-                  9,
+                  12,
                 )
                 glowGradient.addColorStop(0, arcColor)
-                glowGradient.addColorStop(1, 'rgba(0,0,0,0)')
+                glowGradient.addColorStop(1, scaleColorAlpha(arcColor, 0))
                 drawingContext.globalAlpha = 1
                 drawingContext.fillStyle = glowGradient
                 drawingContext.beginPath()
-                drawingContext.arc(headPoint.x, headPoint.y, 9, 0, Math.PI * 2)
+                drawingContext.arc(headPoint.x, headPoint.y, 12, 0, Math.PI * 2)
                 drawingContext.fill()
               }
             }
             drawingContext.globalAlpha = 1
           }
           function drawPingRing(pingRing, now) {
-            const progress = (now - pingRing.startedAt) / PING_DURATION_MS
+            const progress = pingRing.frozenProgress ?? (now - pingRing.startedAt) / PING_DURATION_MS
             if (progress < 0 || progress > 1) return
             const projected = projectPoint(pingRing.latitude, pingRing.longitude)
             if (projected.depth <= 0.05) return
@@ -786,13 +863,19 @@
               rotationLongitude += spinVelocity * elapsedSeconds
               tiltLatitude = Math.max(-35, Math.min(45, tiltLatitude + tiltVelocity * elapsedSeconds))
             }
-            arrivalArcs = arrivalArcs.filter((arrivalArc) => now - arrivalArc.startedAt < ARC_DURATION_MS)
-            pingRings = pingRings.filter((pingRing) => now - pingRing.startedAt < PING_DURATION_MS)
+            arrivalArcs = arrivalArcs.filter(
+              (arrivalArc) => arrivalArc.frozenProgress !== undefined || now - arrivalArc.startedAt < ARC_DURATION_MS,
+            )
+            pingRings = pingRings.filter(
+              (pingRing) => pingRing.frozenProgress !== undefined || now - pingRing.startedAt < PING_DURATION_MS,
+            )
             drawGlobe(now)
             refreshTooltip()
             const isStill = isReducedMotion() || isPaused
-            const hasMotion =
-              !isStill || isDragging || Math.abs(spinVelocity) > 0.05 || arrivalArcs.length > 0 || pingRings.length > 0
+            const hasLiveArcs =
+              arrivalArcs.some((arrivalArc) => arrivalArc.frozenProgress === undefined) ||
+              pingRings.some((pingRing) => pingRing.frozenProgress === undefined)
+            const hasMotion = !isStill || isDragging || Math.abs(spinVelocity) > 0.05 || hasLiveArcs
             if (isVisible && hasMotion) requestFrame()
             else lastFrameTime = 0
           }
@@ -836,14 +919,14 @@
               for (const character of formattedCount) {
                 const characterElement = document.createElement('span')
                 if (/\d/.test(character)) {
-                  characterElement.className = 'relative inline-block h-[1em] w-[0.62em] overflow-hidden align-top'
+                  characterElement.className = 'relative inline-block h-[1.15em] w-[0.6em] overflow-hidden align-bottom'
                   const reelElement = document.createElement('span')
                   reelElement.dataset.digitReel = ''
                   reelElement.className =
                     'absolute inset-x-0 top-0 flex flex-col transition-transform duration-700 ease-[cubic-bezier(.2,.9,.25,1.15)] motion-reduce:transition-none'
                   for (let digitValue = 0; digitValue <= 9; digitValue++) {
                     const digitElement = document.createElement('span')
-                    digitElement.className = 'block h-[1em] text-center leading-none'
+                    digitElement.className = 'block h-[1.15em] text-center leading-[1.15em]'
                     digitElement.textContent = String(digitValue)
                     reelElement.appendChild(digitElement)
                   }
@@ -932,9 +1015,27 @@
             }
           }
           function spawnArrival() {
-            const city = VISITOR_CITIES[Math.floor(Math.random() * VISITOR_CITIES.length)]
+            // Most arrivals come from the side facing the viewer, so the arcs are seen.
+            const facingCities = VISITOR_CITIES.filter(
+              (visitorCity) => projectPoint(visitorCity.latitude, visitorCity.longitude).depth > 0.25,
+            )
+            const cityPool = facingCities.length > 0 && Math.random() < 0.85 ? facingCities : VISITOR_CITIES
+            const city = cityPool[Math.floor(Math.random() * cityPool.length)]
             const now = performance.now()
-            if (!isReducedMotion()) {
+            if (isReducedMotion()) {
+              // Still frame: swap the oldest drawn route for the new one, with no travel.
+              arrivalArcs = [...arrivalArcs.slice(-2), { from: city, startedAt: now, frozenProgress: 0.62 }]
+              pingRings = [
+                ...pingRings.slice(-2),
+                {
+                  latitude: city.latitude,
+                  longitude: city.longitude,
+                  startedAt: now,
+                  isHome: false,
+                  frozenProgress: 0.35,
+                },
+              ]
+            } else {
               arrivalArcs.push({ from: city, startedAt: now })
               pingRings.push({ latitude: city.latitude, longitude: city.longitude, startedAt: now, isHome: false })
               pingRings.push({
@@ -1048,11 +1149,40 @@
           renderVisitorCount()
           // Two arcs already in flight so the first frame is alive.
           const startTime = performance.now()
-          if (!isReducedMotion()) {
+          if (isReducedMotion()) {
+            // Reduce Motion (and the catalog snapshot) still shows routes: three arcs frozen mid-flight with their pings.
+            for (const [cityName, frozenProgress] of [
+              ['São Paulo', 0.7],
+              ['Nairobi', 0.55],
+              ['Cape Town', 0.4],
+            ]) {
+              const frozenCity =
+                VISITOR_CITIES.find((visitorCity) => visitorCity.name === cityName) ?? VISITOR_CITIES[0]
+              arrivalArcs.push({ from: frozenCity, startedAt: startTime, frozenProgress })
+              pingRings.push({
+                latitude: frozenCity.latitude,
+                longitude: frozenCity.longitude,
+                startedAt: startTime,
+                isHome: false,
+                frozenProgress: 0.35,
+              })
+            }
+            pingRings.push({
+              latitude: HOME_CITY.latitude,
+              longitude: HOME_CITY.longitude,
+              startedAt: startTime,
+              isHome: true,
+              frozenProgress: 0.3,
+            })
+          } else {
+            const cityByName = (cityName) =>
+              VISITOR_CITIES.find((visitorCity) => visitorCity.name === cityName) ?? VISITOR_CITIES[0]
             arrivalArcs.push(
-              { from: VISITOR_CITIES[0], startedAt: startTime - 900 },
-              { from: VISITOR_CITIES[7], startedAt: startTime - 300 },
+              { from: cityByName('São Paulo'), startedAt: startTime - 1500 },
+              { from: cityByName('Nairobi'), startedAt: startTime - 700 },
+              { from: cityByName('Cape Town'), startedAt: startTime + 400 },
             )
+            pingRings.push({ latitude: -1.3, longitude: 36.8, startedAt: startTime - 300, isHome: false })
           }
           requestFrame()
           scheduleArrival()
@@ -1081,6 +1211,7 @@
           { flag: '🇩🇪', action: 'Upgraded to Pro', city: 'Berlin', time: '4s' },
           { flag: '🇯🇵', action: 'Signed up', city: 'Tokyo', time: '8s' },
           { flag: '🇧🇷', action: 'Started a trial', city: 'São Paulo', time: '12s' },
+          { flag: '🇮🇳', action: 'Opened the docs', city: 'Mumbai', time: '19s' },
         ]
 
         mount(document.querySelector('[data-tessera-root]'), DEFAULT_OPTIONS)
