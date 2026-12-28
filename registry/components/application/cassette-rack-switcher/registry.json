@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "name": "application-cassette-rack-switcher",
+  "title": "Cassette Rack Switcher",
+  "description": "A section switcher built as a tape rack and deck: each category is a labelled cassette in a metal rack, hovering slides a tape out toward you, picking one flies it into the deck window where its reels spin, the page tint, project cards and a media-style control bar (previous, current, next, play) follow the loaded tape.",
+  "category": "application/navigation",
+  "section": "navigation",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "tabs",
+    "cassette",
+    "tape",
+    "portfolio",
+    "switcher",
+    "retro",
+    "media controls",
+    "category",
+    "skeuomorphic"
+  ],
+  "useWhen": [
+    "A portfolio, studio or creator page groups work into four to six categories and wants the switcher itself to be memorable.",
+    "Music, podcast or media brands where a tape deck fits the voice and previous/next/play controls make sense.",
+    "You want tabs with real tab semantics (arrow keys, Home, End) but a physical, playful look."
+  ],
+  "avoidWhen": [
+    "An app's main navigation or settings tabs, where a plain tab bar is faster to scan; use `application-tabs`.",
+    "More than about six categories; the rack gets tall and the labels too small.",
+    "Category names longer than one or two words; the tape labels truncate."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "Below sm the rack and deck stack above the cards at up to 240 px wide, so the tape visual is the first thing in a narrow card; from sm up the rack sits on the right at 224 px and the cards fill the left. Card titles truncate and the control bar label shrinks before anything overflows at 340 px.",
+  "accessibility": [
+    "The tapes are a vertical role=\"tablist\" of buttons with aria-selected and roving tabindex; arrow keys, Home and End move and load, and the content is a tabpanel labelled by the loaded tab.",
+    "Previous, next and play are labelled buttons; play exposes aria-pressed and swaps its label between Play and Pause.",
+    "Under Reduce Motion tapes swap with no flight and the reels stay still; reel spin also stops while the piece is off screen."
+  ],
+  "compatibleWith": [
+    "application-tabs",
+    "application-audio-player",
+    "application-album-grid-card"
+  ],
+  "integration": {
+    "note": "Edit CASSETTE_SECTIONS for your categories, colors and cards, and keep one tape button per section in the rack markup. `initialIndex` picks the starting tape and `isPlayingOnStart` sets whether the reels spin."
+  },
+  "variants": [
+    {
+      "id": "cassette-rack-switcher-1",
+      "title": "Tape rack with a deck and project cards",
+      "description": "A pink-tinted card (it changes with each tape) holding a silver rack of five labelled cassettes, a light gray deck with the loaded tape, two project cards and a black control bar.",
+      "source": {
+        "html": "../../../../public/examples/application/cassette-rack-switcher/1.html",
+        "tsx": "tsx/CassetteRackSwitcherVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "loaded",
+        "hover-pull",
+        "loading-flight",
+        "playing",
+        "paused",
+        "focus-visible"
+      ],
+      "accessibility": [
+        "Gray-900 titles and gray-600 meta text meet WCAG AA on every light tint."
+      ]
+    },
+    {
+      "id": "cassette-rack-switcher-1-dark",
+      "title": "Tape rack with a deck and project cards (Dark)",
+      "description": "The same piece on deep tints of each tape color with a graphite rack and deck, so the bright tape labels carry the color at night.",
+      "source": {
+        "html": "../../../../public/examples/application/cassette-rack-switcher/1-dark.html",
+        "tsx": "tsx/CassetteRackSwitcherVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "loaded",
+        "hover-pull",
+        "loading-flight",
+        "playing",
+        "paused",
+        "focus-visible"
+      ],
+      "accessibility": [
+        "White titles and gray-400 meta text meet WCAG AA on every dark tint."
+      ]
+    }
+  ]
+}
