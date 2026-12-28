@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en" class="font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Commit Lane Graph</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-2xl bg-white p-4 sm:p-6">
+    <section data-tessera-root data-surface="light" class="w-full rounded-3xl bg-white ring-1 ring-gray-200 shadow-[0_12px_40px_-18px_rgba(0,0,0,0.18)] p-3 sm:p-4" aria-labelledby="commit-graph-heading">
+      <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+        <h2 id="commit-graph-heading" class="flex min-w-0 items-center gap-2 text-sm font-semibold text-gray-900"><svg class="size-4 shrink-0 text-gray-400" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="4" cy="3.5" r="1.6" /><circle cx="4" cy="12.5" r="1.6" /><circle cx="12" cy="5.5" r="1.6" /><path d="M4 5.1v5.8M12 7.1c0 2.5-3 2.5-6.6 4.3" /></svg><span class="truncate">payments-v2</span><span class="font-mono text-xs font-normal text-gray-400">PR 219</span></h2>
+        <div class="flex items-center gap-0.5 rounded-full bg-gray-100 p-0.5" role="group" aria-label="History">
+          <button type="button" data-scenario-button data-scenario="diverged" aria-pressed="false" class="h-7 rounded-full px-2.5 text-xs font-medium text-gray-500 hover:text-gray-900 aria-pressed:bg-white aria-pressed:text-indigo-700 aria-pressed:shadow-sm focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:outline-none sm:px-3">Diverged</button><button type="button" data-scenario-button data-scenario="merge" aria-pressed="false" class="h-7 rounded-full px-2.5 text-xs font-medium text-gray-500 hover:text-gray-900 aria-pressed:bg-white aria-pressed:text-indigo-700 aria-pressed:shadow-sm focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:outline-none sm:px-3">Merge</button><button type="button" data-scenario-button data-scenario="rebase" aria-pressed="false" class="h-7 rounded-full px-2.5 text-xs font-medium text-gray-500 hover:text-gray-900 aria-pressed:bg-white aria-pressed:text-indigo-700 aria-pressed:shadow-sm focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:outline-none sm:px-3">Rebase</button><button type="button" data-scenario-button data-scenario="squash" aria-pressed="false" class="h-7 rounded-full px-2.5 text-xs font-medium text-gray-500 hover:text-gray-900 aria-pressed:bg-white aria-pressed:text-indigo-700 aria-pressed:shadow-sm focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:outline-none sm:px-3">Squash</button>
+        </div>
+      </div>
+      <div class="relative mt-3 overflow-hidden rounded-2xl bg-gray-50 ring-1 ring-gray-200/70">
+        <svg data-lane-svg class="pointer-events-none absolute top-0 left-0 h-full w-14" aria-hidden="true"></svg>
+        <ol data-commit-list class="relative transition-[height] duration-500 ease-out motion-reduce:transition-none" aria-label="Commits"></ol>
+        <div data-commit-card hidden class="pointer-events-none absolute right-2 z-10 w-52 rounded-xl bg-white ring-1 ring-gray-200 shadow-lg p-3 text-xs">
+          <p data-card-message class="font-semibold text-gray-900"></p>
+          <p class="mt-1.5 flex items-center gap-1.5 text-gray-500"><span data-card-avatar class="grid size-5 place-items-center rounded-full text-[9px] font-bold text-white"></span><span data-card-author></span><span aria-hidden="true">·</span><span data-card-when></span></p>
+          <p class="mt-1.5 flex items-center justify-between font-mono"><span data-card-sha class="text-gray-500"></span><span><span data-card-added class="text-emerald-600"></span> <span data-card-removed class="text-rose-600"></span></span></p>
+        </div>
+      </div>
+      <ul data-row-template hidden>
+        <li data-commit-row class="absolute inset-x-0 flex h-10 items-center gap-2 pr-3 transition-[top,opacity,background-color] duration-500 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none data-[dimmed=true]:opacity-40 hover:bg-white">
+          <span data-row-gutter class="shrink-0"></span>
+          <span data-row-merge-icon hidden class="text-gray-400" aria-hidden="true"><svg class="size-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="4" cy="3.5" r="1.5" /><circle cx="4" cy="12.5" r="1.5" /><circle cx="12" cy="9" r="1.5" /><path d="M4 5v6M4 5c0 3 2 4 6.5 4" /></svg></span>
+          <span data-row-message class="min-w-0 flex-1 truncate text-[13px] text-gray-800"></span>
+          <span data-row-badge hidden class="hidden shrink-0 rounded-full px-1.5 py-0.5 font-mono text-[10px] font-medium sm:inline"></span>
+          <span data-row-sha class="shrink-0 font-mono text-[11px] text-gray-400"></span>
+        </li>
+      </ul>
+      <p data-live-region class="sr-only" aria-live="polite"></p>
+    </section>
+
+    <script>
+      ;(function () {
+        "use strict";
+        const ROW_HEIGHT = 40;
+        const LANE_GAP = 14;
+        const LANE_OFFSET = 14;
+        const CYCLE_MS = 3600;
+        const SCENARIO_ORDER = ['diverged', 'merge', 'rebase', 'squash'];
+        const LANE_COLORS = ['#6366f1', '#ec4899', '#10b981'];
+        const DETAIL_MAP = {
+            base: { author: 'Ana Ruiz', initials: 'AR', color: '#6366f1', when: '3 days ago', added: 412, removed: 0 },
+            rounding: { author: 'Jun Park', initials: 'JP', color: '#0ea5e9', when: '2 days ago', added: 38, removed: 12 },
+            runtime: { author: 'Jun Park', initials: 'JP', color: '#0ea5e9', when: '6 hours ago', added: 9, removed: 9 },
+            retry: { author: 'Mia Chen', initials: 'MC', color: '#ec4899', when: 'yesterday', added: 164, removed: 21 },
+            timeouts: { author: 'Mia Chen', initials: 'MC', color: '#ec4899', when: '20 hours ago', added: 57, removed: 8 },
+            keys: { author: 'Mia Chen', initials: 'MC', color: '#ec4899', when: '3 hours ago', added: 31, removed: 2 },
+            merge: { author: 'Ana Ruiz', initials: 'AR', color: '#6366f1', when: 'just now', added: 252, removed: 31 },
+            squash: { author: 'Mia Chen', initials: 'MC', color: '#ec4899', when: 'just now', added: 252, removed: 31 },
+        };
+        const FEATURE_COMMITS = [
+            { key: 'keys', sha: '9c4e1a2', message: 'Log idempotency keys', lane: 1, parents: ['timeouts'], badge: 'feat/payments' },
+            { key: 'timeouts', sha: '51d0b7e', message: 'Handle webhook timeouts', lane: 1, parents: ['retry'] },
+            { key: 'retry', sha: 'e27fa90', message: 'Add retry queue', lane: 1, parents: ['rounding'] },
+        ];
+        const MAIN_COMMITS = [
+            { key: 'runtime', sha: '0b8d3f4', message: 'Bump runtime to 22', lane: 0, parents: ['rounding'], badge: 'main' },
+            { key: 'rounding', sha: 'a61c5d2', message: 'Fix currency rounding', lane: 0, parents: ['base'] },
+            { key: 'base', sha: '3f9e0c1', message: 'Initial payments service', lane: 0, parents: [] },
+        ];
+        const SCENARIO_MAP = {
+            diverged: [FEATURE_COMMITS[0], MAIN_COMMITS[0], FEATURE_COMMITS[1], FEATURE_COMMITS[2], MAIN_COMMITS[1], MAIN_COMMITS[2]],
+            merge: [
+                { key: 'merge', sha: 'd4a7e03', message: 'Merge feat/payments into main', lane: 0, parents: ['runtime', 'keys'], isMerge: true, badge: 'main' },
+                { ...FEATURE_COMMITS[0], badge: undefined }, { ...MAIN_COMMITS[0], badge: undefined }, FEATURE_COMMITS[1], FEATURE_COMMITS[2], MAIN_COMMITS[1], MAIN_COMMITS[2],
+            ],
+            rebase: [
+                { ...FEATURE_COMMITS[0], sha: '7ae210f', lane: 0, badge: 'rebased' },
+                { ...FEATURE_COMMITS[1], sha: 'c90b4d8', lane: 0, badge: 'rebased' },
+                { ...FEATURE_COMMITS[2], sha: '2f6d81b', lane: 0, parents: ['runtime'], badge: 'rebased' },
+                { ...MAIN_COMMITS[0], badge: undefined }, MAIN_COMMITS[1], MAIN_COMMITS[2],
+            ],
+            squash: [
+                { key: 'squash', sha: '6b03c9e', message: 'Payments retries (3 commits)', lane: 0, parents: ['runtime'], badge: 'squashed' },
+                { ...MAIN_COMMITS[0], badge: undefined }, MAIN_COMMITS[1], MAIN_COMMITS[2],
+            ],
+        };
+        function laneX(lane) {
+            return LANE_OFFSET + lane * LANE_GAP;
+        }
+        function mount(root, options) {
+            const listElement = root.querySelector('[data-commit-list]');
+            const laneSvg = root.querySelector('[data-lane-svg]');
+            const rowTemplate = root.querySelector('[data-row-template] [data-commit-row]');
+            const scenarioButtons = Array.from(root.querySelectorAll('[data-scenario-button]'));
+            const commitCard = root.querySelector('[data-commit-card]');
+            const liveRegion = root.querySelector('[data-live-region]');
+            const isDark = root.dataset.surface === 'dark';
+            const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const rowMap = new Map();
+            let activeScenario = options.initialScenario;
+            let cycleTimerId = 0;
+            let hasUserInteracted = false;
+            let isVisible = true;
+            function badgeClass(badgeText) {
+                if (badgeText === 'main')
+                    return isDark ? 'bg-indigo-400/15 text-indigo-200' : 'bg-indigo-50 text-indigo-700';
+                if (badgeText === 'rebased' || badgeText === 'squashed')
+                    return isDark ? 'bg-amber-400/15 text-amber-200' : 'bg-amber-50 text-amber-700';
+                return isDark ? 'bg-pink-400/15 text-pink-200' : 'bg-pink-50 text-pink-700';
+            }
+            function buildRow(commitNode) {
+                const rowElement = rowTemplate.cloneNode(true);
+                rowElement.dataset.key = commitNode.key;
+                rowElement.style.opacity = '0';
+                listElement.append(rowElement);
+                rowMap.set(commitNode.key, rowElement);
+                return rowElement;
+            }
+            function drawLanes(commits, shouldAnimate) {
+                const rowIndexMap = new Map(commits.map((commitNode, rowIndex) => [commitNode.key, rowIndex]));
+                const svgNamespace = 'http://www.w3.org/2000/svg';
+                laneSvg.replaceChildren();
+                laneSvg.setAttribute('viewBox', `0 0 56 ${commits.length * ROW_HEIGHT}`);
+                laneSvg.style.height = `${commits.length * ROW_HEIGHT}px`;
+                commits.forEach((commitNode, rowIndex) => {
+                    commitNode.parents.forEach((parentKey) => {
+                        const parentIndex = rowIndexMap.get(parentKey);
+                        if (parentIndex === undefined)
+                            return;
+                        const parentNode = commits[parentIndex];
+                        const startX = laneX(commitNode.lane);
+                        const startY = rowIndex * ROW_HEIGHT + ROW_HEIGHT / 2;
+                        const endX = laneX(parentNode.lane);
+                        const endY = parentIndex * ROW_HEIGHT + ROW_HEIGHT / 2;
+                        const laneColor = LANE_COLORS[Math.max(commitNode.lane, parentNode.lane)];
+                        const pathElement = document.createElementNS(svgNamespace, 'path');
+                        // Branch-off curves bend near the parent; merge curves bend near the child.
+                        const curveY = commitNode.lane > parentNode.lane ? endY - ROW_HEIGHT * 0.9 : startY + ROW_HEIGHT * 0.9;
+                        const pathData = startX === endX
+                            ? `M ${startX} ${startY} L ${endX} ${endY}`
+                            : commitNode.lane > parentNode.lane
+                                ? `M ${startX} ${startY} L ${startX} ${curveY} C ${startX} ${endY - ROW_HEIGHT * 0.35} ${endX} ${endY - ROW_HEIGHT * 0.45} ${endX} ${endY}`
+                                : `M ${startX} ${startY} C ${startX} ${startY + ROW_HEIGHT * 0.45} ${endX} ${startY + ROW_HEIGHT * 0.35} ${endX} ${curveY} L ${endX} ${endY}`;
+                        pathElement.setAttribute('d', pathData);
+                        pathElement.setAttribute('fill', 'none');
+                        pathElement.setAttribute('stroke', laneColor);
+                        pathElement.setAttribute('stroke-width', '2');
+                        pathElement.setAttribute('stroke-linecap', 'round');
+                        pathElement.dataset.lane = String(Math.max(commitNode.lane, parentNode.lane));
+                        laneSvg.append(pathElement);
+                        if (shouldAnimate && !isReducedMotion) {
+                            const pathLength = pathElement.getTotalLength();
+                            pathElement.style.strokeDasharray = String(pathLength);
+                            pathElement.animate([{ strokeDashoffset: pathLength }, { strokeDashoffset: 0 }], { duration: 520, delay: 120 + rowIndex * 70, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'backwards' });
+                        }
+                    });
+                });
+                commits.forEach((commitNode, rowIndex) => {
+                    const nodeElement = document.createElementNS(svgNamespace, 'circle');
+                    nodeElement.setAttribute('cx', String(laneX(commitNode.lane)));
+                    nodeElement.setAttribute('cy', String(rowIndex * ROW_HEIGHT + ROW_HEIGHT / 2));
+                    nodeElement.setAttribute('r', commitNode.isMerge || commitNode.key === 'squash' ? '5' : '4');
+                    nodeElement.setAttribute('fill', commitNode.isMerge ? (isDark ? '#111827' : '#ffffff') : LANE_COLORS[commitNode.lane]);
+                    nodeElement.setAttribute('stroke', LANE_COLORS[commitNode.lane]);
+                    nodeElement.setAttribute('stroke-width', '2');
+                    nodeElement.dataset.lane = String(commitNode.lane);
+                    laneSvg.append(nodeElement);
+                    if (shouldAnimate && !isReducedMotion)
+                        nodeElement.animate([{ transform: 'scale(0)', transformOrigin: `${laneX(commitNode.lane)}px ${rowIndex * ROW_HEIGHT + ROW_HEIGHT / 2}px` }, { transform: 'scale(1)', transformOrigin: `${laneX(commitNode.lane)}px ${rowIndex * ROW_HEIGHT + ROW_HEIGHT / 2}px` }], { duration: 300, delay: 80 + rowIndex * 70, easing: 'cubic-bezier(.3,1.6,.5,1)', fill: 'backwards' });
+                });
+            }
+            function showScenario(scenarioName, shouldAnimate) {
+                activeScenario = scenarioName;
+                scenarioButtons.forEach((scenarioButton) => scenarioButton.setAttribute('aria-pressed', String(scenarioButton.dataset.scenario === scenarioName)));
+                const commits = SCENARIO_MAP[scenarioName];
+                const visibleKeys = new Set(commits.map(({ key }) => key));
+                const gutterWidth = laneX(Math.max(...commits.map(({ lane }) => lane))) + 14;
+                listElement.style.height = `${commits.length * ROW_HEIGHT}px`;
+                commits.forEach((commitNode, rowIndex) => {
+                    const rowElement = rowMap.get(commitNode.key) || buildRow(commitNode);
+                    rowElement.style.top = `${rowIndex * ROW_HEIGHT}px`;
+                    rowElement.style.opacity = '1';
+                    rowElement.setAttribute('aria-hidden', 'false');
+                    rowElement.dataset.lane = String(commitNode.lane);
+                    rowElement.querySelector('[data-row-gutter]').style.width = `${Math.max(36, gutterWidth)}px`;
+                    rowElement.querySelector('[data-row-message]').textContent = commitNode.message;
+                    const shaDisplay = rowElement.querySelector('[data-row-sha]');
+                    if (shaDisplay.textContent && shaDisplay.textContent !== commitNode.sha && shouldAnimate && !isReducedMotion) {
+                        shaDisplay.animate([{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 400, delay: 200 });
+                    }
+                    shaDisplay.textContent = commitNode.sha;
+                    rowElement.querySelector('[data-row-merge-icon]').hidden = !commitNode.isMerge;
+                    const badgeElement = rowElement.querySelector('[data-row-badge]');
+                    badgeElement.hidden = !commitNode.badge;
+                    badgeElement.textContent = commitNode.badge || '';
+                    badgeElement.className = `hidden shrink-0 rounded-full px-1.5 py-0.5 font-mono text-[10px] font-medium sm:inline ${badgeClass(commitNode.badge || '')}`;
+                });
+                rowMap.forEach((rowElement, rowKey) => {
+                    if (visibleKeys.has(rowKey))
+                        return;
+                    // Squashed or folded commits slide into the top commit and fade out.
+                    rowElement.style.top = '0px';
+                    rowElement.style.opacity = '0';
+                    rowElement.setAttribute('aria-hidden', 'true');
+                });
+                drawLanes(commits, shouldAnimate);
+                commitCard.hidden = true;
+                rowMap.forEach((rowElement) => { rowElement.dataset.dimmed = 'false'; });
+                liveRegion.textContent = `${scenarioName} history, ${commits.length} commits`;
+            }
+            function scheduleCycle() {
+                window.clearTimeout(cycleTimerId);
+                cycleTimerId = 0;
+                if (!options.autoCycle || hasUserInteracted || isReducedMotion || !isVisible || document.hidden)
+                    return;
+                cycleTimerId = window.setTimeout(() => {
+                    const nextScenario = SCENARIO_ORDER[(SCENARIO_ORDER.indexOf(activeScenario) + 1) % SCENARIO_ORDER.length];
+                    showScenario(nextScenario, true);
+                    scheduleCycle();
+                }, CYCLE_MS);
+            }
+            function highlightLane(rowElement) {
+                const activeLane = rowElement?.dataset.lane ?? null;
+                rowMap.forEach((otherRow) => { otherRow.dataset.dimmed = String(activeLane !== null && otherRow.dataset.lane !== activeLane && otherRow.style.opacity !== '0'); });
+                laneSvg.querySelectorAll('path, circle').forEach((laneShape) => {
+                    laneShape.style.opacity = activeLane !== null && laneShape.dataset.lane !== activeLane ? '0.25' : '1';
+                });
+                if (!rowElement) {
+                    commitCard.hidden = true;
+                    return;
+                }
+                const commitNode = SCENARIO_MAP[activeScenario].find(({ key }) => key === rowElement.dataset.key);
+                const detail = commitNode ? DETAIL_MAP[commitNode.key] : null;
+                if (!commitNode || !detail)
+                    return;
+                commitCard.hidden = false;
+                commitCard.querySelector('[data-card-message]').textContent = commitNode.message;
+                const avatarElement = commitCard.querySelector('[data-card-avatar]');
+                avatarElement.textContent = detail.initials;
+                avatarElement.style.background = detail.color;
+                commitCard.querySelector('[data-card-author]').textContent = detail.author;
+                commitCard.querySelector('[data-card-when]').textContent = detail.when;
+                commitCard.querySelector('[data-card-sha]').textContent = commitNode.sha;
+                commitCard.querySelector('[data-card-added]').textContent = `+${detail.added}`;
+                commitCard.querySelector('[data-card-removed]').textContent = `-${detail.removed}`;
+                const rowTop = parseFloat(rowElement.style.top || '0');
+                const listHeight = SCENARIO_MAP[activeScenario].length * ROW_HEIGHT;
+                commitCard.style.top = `${Math.min(listHeight - 96, rowTop + ROW_HEIGHT)}px`;
+            }
+            const scenarioHandlers = scenarioButtons.map((scenarioButton) => {
+                const handleScenarioClick = () => {
+                    hasUserInteracted = true;
+                    scheduleCycle();
+                    showScenario(scenarioButton.dataset.scenario || 'diverged', true);
+                };
+                scenarioButton.addEventListener('click', handleScenarioClick);
+                return handleScenarioClick;
+            });
+            const handlePointerMove = (pointerEvent) => {
+                const hoveredRow = pointerEvent.target.closest('[data-commit-row]');
+                highlightLane(hoveredRow && hoveredRow.style.opacity !== '0' ? hoveredRow : null);
+            };
+            const handlePointerLeave = () => highlightLane(null);
+            const handleVisibilityChange = () => scheduleCycle();
+            listElement.addEventListener('pointermove', handlePointerMove);
+            listElement.addEventListener('pointerleave', handlePointerLeave);
+            document.addEventListener('visibilitychange', handleVisibilityChange);
+            const visibilityObserver = 'IntersectionObserver' in window
+                ? new IntersectionObserver((entryList) => {
+                    isVisible = entryList[entryList.length - 1].isIntersecting;
+                    scheduleCycle();
+                })
+                : null;
+            visibilityObserver?.observe(root);
+            showScenario(activeScenario, true);
+            return () => {
+                window.clearTimeout(cycleTimerId);
+                visibilityObserver?.disconnect();
+                listElement.removeEventListener('pointermove', handlePointerMove);
+                listElement.removeEventListener('pointerleave', handlePointerLeave);
+                document.removeEventListener('visibilitychange', handleVisibilityChange);
+                scenarioButtons.forEach((scenarioButton, buttonIndex) => scenarioButton.removeEventListener('click', scenarioHandlers[buttonIndex]));
+                rowMap.forEach((rowElement) => rowElement.remove());
+                laneSvg.replaceChildren();
+            };
+        }
+
+        mount(document.querySelector('[data-tessera-root]'), { initialScenario: "diverged", autoCycle: true })
+      })()
+    </script>
+  </body>
+</html>

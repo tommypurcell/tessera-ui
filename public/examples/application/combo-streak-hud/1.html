@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en" class="font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Combo Streak HUD</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-3xl bg-white p-4 sm:p-6">
+    <section data-tessera-root data-surface="light" tabindex="0" class="relative isolate aspect-[16/10] min-h-[300px] w-full overflow-hidden rounded-3xl bg-[#f6d7b8] ring-1 ring-black/10 select-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:outline-none" aria-label="Combo streak HUD. Use A and D or the arrow keys to change lanes, W to boost, Space to hop." aria-describedby="combo-hud-status">
+      <canvas data-road-canvas class="absolute inset-0 size-full" aria-hidden="true"></canvas>
+      <div data-shake-layer class="pointer-events-none absolute inset-0">
+        <div class="absolute inset-x-0 top-3 flex flex-col items-center sm:top-4">
+          <p class="font-mono text-3xl leading-none font-bold tracking-tight tabular-nums text-gray-900 drop-shadow-[0_1px_0_rgba(255,255,255,0.6)] sm:text-4xl"><span data-distance-display>0</span><span class="ml-1 text-base sm:text-lg">M</span></p>
+          <p class="mt-1 font-mono text-[10px] tracking-[0.2em] uppercase text-gray-700/80">Best <span data-best-display class="tabular-nums">0</span> m</p>
+        </div>
+        <div data-combo-chip class="absolute top-3 right-3 origin-center rounded-xl bg-gray-900 text-amber-300 px-2.5 py-1 font-mono text-lg leading-none font-black italic tabular-nums opacity-0 shadow-lg sm:top-4 sm:right-4 sm:text-xl">×<span data-combo-display>1</span></div>
+        <div class="absolute top-3 left-3 flex items-center gap-1.5 rounded-full bg-white/70 text-gray-800 px-2 py-0.5 font-mono text-[10px] backdrop-blur sm:top-4 sm:left-4"><span data-score-display class="font-semibold tabular-nums">0</span> pts</div>
+        <div data-callout-layer class="absolute inset-0"></div>
+      </div>
+      <div class="absolute bottom-3 left-3 flex flex-col items-center gap-1 sm:bottom-4 sm:left-4" role="group" aria-label="Controls">
+        <button type="button" data-keycap="w" aria-label="Boost" class="grid size-6 sm:size-8 place-items-center rounded-md border-b-2 border-black/25 bg-white/80 text-gray-800 data-[pressed=true]:bg-gray-900 data-[pressed=true]:text-white font-mono text-[10px] font-semibold backdrop-blur transition-[transform,background-color,color] duration-75 data-[pressed=true]:translate-y-px data-[pressed=true]:border-b focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:outline-none">W</button>
+        <div class="flex gap-1"><button type="button" data-keycap="a" aria-label="Lane left" class="grid size-6 sm:size-8 place-items-center rounded-md border-b-2 border-black/25 bg-white/80 text-gray-800 data-[pressed=true]:bg-gray-900 data-[pressed=true]:text-white font-mono text-[10px] font-semibold backdrop-blur transition-[transform,background-color,color] duration-75 data-[pressed=true]:translate-y-px data-[pressed=true]:border-b focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:outline-none">A</button><button type="button" data-keycap="s" aria-label="Brake" class="grid size-6 sm:size-8 place-items-center rounded-md border-b-2 border-black/25 bg-white/80 text-gray-800 data-[pressed=true]:bg-gray-900 data-[pressed=true]:text-white font-mono text-[10px] font-semibold backdrop-blur transition-[transform,background-color,color] duration-75 data-[pressed=true]:translate-y-px data-[pressed=true]:border-b focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:outline-none">S</button><button type="button" data-keycap="d" aria-label="Lane right" class="grid size-6 sm:size-8 place-items-center rounded-md border-b-2 border-black/25 bg-white/80 text-gray-800 data-[pressed=true]:bg-gray-900 data-[pressed=true]:text-white font-mono text-[10px] font-semibold backdrop-blur transition-[transform,background-color,color] duration-75 data-[pressed=true]:translate-y-px data-[pressed=true]:border-b focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:outline-none">D</button></div>
+        <button type="button" data-keycap=" " aria-label="Hop" class="grid h-5 w-[80px] sm:h-6 sm:w-[104px] place-items-center rounded-md border-b-2 border-black/25 bg-white/80 text-gray-800 data-[pressed=true]:bg-gray-900 data-[pressed=true]:text-white font-mono text-[10px] font-semibold backdrop-blur transition-[transform,background-color,color] duration-75 data-[pressed=true]:translate-y-px data-[pressed=true]:border-b focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:outline-none">SPACE</button>
+      </div>
+      <p id="combo-hud-status" data-status-display class="sr-only" aria-live="polite"></p>
+    </section>
+
+    <script>
+      ;(function () {
+        "use strict";
+        const LANE_COUNT = 3;
+        const VIEW_DISTANCE = 70;
+        const PLAYER_DISTANCE = 2.2;
+        const COMBO_WINDOW_SECONDS = 3.5;
+        const HOP_SECONDS = 0.55;
+        const AUTOPILOT_RESUME_MS = 3500;
+        const MAX_CANVAS_PIXEL_RATIO = 2;
+        const PALETTE_MAP = {
+            light: { skyTop: '#f7b58f', skyLow: '#ffe7c7', glow: 'rgba(255, 214, 150, 0.9)', road: '#4a4658', roadEdge: '#2f2c3a', dash: 'rgba(255, 248, 230, 0.85)', body: '#2b2838', light: '#fff4cf', railLight: '#ff8a5c', player: '#ff6b3d', playerGlow: 'rgba(255, 120, 60, 0.55)', ground: '#9c7f86', skyline: 'rgba(92, 62, 84, 0.55)' },
+            dark: { skyTop: '#05070f', skyLow: '#1b2340', glow: 'rgba(120, 150, 255, 0.35)', road: '#14161f', roadEdge: '#0a0b10', dash: 'rgba(200, 210, 255, 0.55)', body: '#090a10', light: '#fff2c4', railLight: '#ff4d6d', player: '#ffb020', playerGlow: 'rgba(255, 176, 32, 0.6)', ground: '#07080d', skyline: '#0b0e18' },
+        };
+        function mount(root, options) {
+            const canvasElement = root.querySelector('[data-road-canvas]');
+            const context = canvasElement.getContext('2d');
+            const shakeLayer = root.querySelector('[data-shake-layer]');
+            const calloutLayer = root.querySelector('[data-callout-layer]');
+            const distanceDisplay = root.querySelector('[data-distance-display]');
+            const bestDisplay = root.querySelector('[data-best-display]');
+            const scoreDisplay = root.querySelector('[data-score-display]');
+            const comboChip = root.querySelector('[data-combo-chip]');
+            const comboDisplay = root.querySelector('[data-combo-display]');
+            const statusDisplay = root.querySelector('[data-status-display]');
+            const keycapButtons = Array.from(root.querySelectorAll('[data-keycap]'));
+            const palette = PALETTE_MAP[root.dataset.surface === 'dark' ? 'dark' : 'light'];
+            const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const pressedKeys = new Set();
+            const obstacles = [
+                { lane: 0, distanceAhead: 18, hasPassed: false, tint: 0.3 },
+                { lane: 2, distanceAhead: 34, hasPassed: false, tint: 0.8 },
+                { lane: 1, distanceAhead: 55, hasPassed: false, tint: 0.5 },
+            ];
+            let canvasWidth = 1;
+            let canvasHeight = 1;
+            let travelled = 0;
+            let runDistance = 0;
+            let bestDistance = 0;
+            let score = 0;
+            let combo = 1;
+            let comboTimer = 0;
+            let targetLane = 1;
+            let laneOffset = 1;
+            let hopTimer = 0;
+            let shakeTimer = 0;
+            let spawnTimer = 0.8;
+            let frameId = 0;
+            let lastFrameTime = 0;
+            let isVisible = true;
+            let isPointerInside = false;
+            let lastManualInputTime = -Infinity;
+            function resizeCanvas() {
+                const pixelRatio = Math.min(window.devicePixelRatio || 1, MAX_CANVAS_PIXEL_RATIO);
+                canvasWidth = Math.max(1, canvasElement.clientWidth);
+                canvasHeight = Math.max(1, canvasElement.clientHeight);
+                canvasElement.width = Math.round(canvasWidth * pixelRatio);
+                canvasElement.height = Math.round(canvasHeight * pixelRatio);
+                context?.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+                drawRoad();
+            }
+            // Perspective: 1 at the camera, approaching 0 at the horizon.
+            function projectDepth(distanceAhead) {
+                return 2.4 / (2.4 + Math.max(0, distanceAhead));
+            }
+            function laneScreenX(laneValue, depthScale) {
+                const roadHalfWidth = canvasWidth * 0.62 * depthScale + 6;
+                const laneWidth = (roadHalfWidth * 2) / LANE_COUNT;
+                const cameraShift = (laneOffset - 1) * laneWidth * 0.55;
+                return canvasWidth / 2 - roadHalfWidth + laneWidth * (laneValue + 0.5) - cameraShift;
+            }
+            function drawRoad() {
+                if (!context)
+                    return;
+                const horizonY = canvasHeight * 0.44;
+                const bottomY = canvasHeight;
+                const depthToY = (depthScale) => horizonY + (bottomY - horizonY) * depthScale;
+                const skyGradient = context.createLinearGradient(0, 0, 0, horizonY);
+                skyGradient.addColorStop(0, palette.skyTop);
+                skyGradient.addColorStop(1, palette.skyLow);
+                context.fillStyle = skyGradient;
+                context.fillRect(0, 0, canvasWidth, horizonY + 1);
+                const glowGradient = context.createRadialGradient(canvasWidth / 2, horizonY, 0, canvasWidth / 2, horizonY, canvasWidth * 0.45);
+                glowGradient.addColorStop(0, palette.glow);
+                glowGradient.addColorStop(1, 'rgba(0,0,0,0)');
+                context.fillStyle = glowGradient;
+                context.fillRect(0, 0, canvasWidth, horizonY + 1);
+                // Skyline blocks on the horizon.
+                context.fillStyle = palette.skyline;
+                for (let blockIndex = 0; blockIndex < 26; blockIndex++) {
+                    const blockWidth = canvasWidth / 26;
+                    const blockHeight = 6 + ((blockIndex * 37) % 23) * (canvasHeight / 300);
+                    context.fillRect(blockIndex * blockWidth, horizonY - blockHeight, blockWidth - 1, blockHeight);
+                }
+                const nearLeft = laneScreenX(-0.5, 1);
+                const nearRight = laneScreenX(LANE_COUNT - 0.5, 1);
+                const farLeft = laneScreenX(-0.5, projectDepth(VIEW_DISTANCE));
+                const farRight = laneScreenX(LANE_COUNT - 0.5, projectDepth(VIEW_DISTANCE));
+                context.fillStyle = palette.ground;
+                context.fillRect(0, horizonY, canvasWidth, bottomY - horizonY);
+                const roadGradient = context.createLinearGradient(0, horizonY, 0, bottomY);
+                roadGradient.addColorStop(0, palette.roadEdge);
+                roadGradient.addColorStop(1, palette.road);
+                context.fillStyle = roadGradient;
+                context.beginPath();
+                context.moveTo(farLeft, depthToY(projectDepth(VIEW_DISTANCE)));
+                context.lineTo(farRight, depthToY(projectDepth(VIEW_DISTANCE)));
+                context.lineTo(nearRight, bottomY);
+                context.lineTo(nearLeft, bottomY);
+                context.closePath();
+                context.fill();
+                // Lane dashes and rail lights scroll with distance travelled.
+                for (let dashIndex = 0; dashIndex < 16; dashIndex++) {
+                    const dashDistance = dashIndex * 5 - (travelled % 5);
+                    const nearScale = projectDepth(dashDistance);
+                    const farScale = projectDepth(dashDistance + 2);
+                    context.fillStyle = palette.dash;
+                    for (let dividerIndex = 1; dividerIndex < LANE_COUNT; dividerIndex++) {
+                        const laneEdge = dividerIndex - 0.5;
+                        const dashWidth = Math.max(1, 3 * nearScale);
+                        context.beginPath();
+                        context.moveTo(laneScreenX(laneEdge, nearScale) - dashWidth, depthToY(nearScale));
+                        context.lineTo(laneScreenX(laneEdge, nearScale) + dashWidth, depthToY(nearScale));
+                        context.lineTo(laneScreenX(laneEdge, farScale) + dashWidth * 0.6, depthToY(farScale));
+                        context.lineTo(laneScreenX(laneEdge, farScale) - dashWidth * 0.6, depthToY(farScale));
+                        context.fill();
+                    }
+                    const postScale = projectDepth(dashIndex * 5 - (travelled % 5) + 1);
+                    context.fillStyle = palette.railLight;
+                    const postSize = Math.max(1, 4 * postScale);
+                    context.fillRect(laneScreenX(-0.75, postScale) - postSize / 2, depthToY(postScale) - postSize * 6, postSize, postSize);
+                    context.fillRect(laneScreenX(LANE_COUNT - 0.25, postScale) - postSize / 2, depthToY(postScale) - postSize * 6, postSize, postSize);
+                }
+                // Oncoming traffic, far to near, with wet-road light streaks.
+                obstacles.slice().sort((obstacleA, obstacleB) => obstacleB.distanceAhead - obstacleA.distanceAhead).forEach((roadObstacle) => {
+                    const depthScale = projectDepth(roadObstacle.distanceAhead);
+                    if (roadObstacle.distanceAhead < -1.5)
+                        return;
+                    const centerX = laneScreenX(roadObstacle.lane, depthScale);
+                    const baseY = depthToY(depthScale);
+                    const laneWidth = ((canvasWidth * 0.62 * depthScale + 6) * 2) / LANE_COUNT;
+                    const bodyWidth = laneWidth * 0.72;
+                    const bodyHeight = bodyWidth * (0.7 + roadObstacle.tint * 0.35);
+                    const streakGradient = context.createLinearGradient(0, baseY, 0, baseY + bodyHeight * 1.6);
+                    streakGradient.addColorStop(0, 'rgba(255, 240, 200, 0.45)');
+                    streakGradient.addColorStop(1, 'rgba(255, 240, 200, 0)');
+                    context.fillStyle = streakGradient;
+                    context.fillRect(centerX - bodyWidth * 0.34, baseY, bodyWidth * 0.68, bodyHeight * 1.6);
+                    context.fillStyle = palette.body;
+                    context.beginPath();
+                    context.roundRect(centerX - bodyWidth / 2, baseY - bodyHeight, bodyWidth, bodyHeight, bodyWidth * 0.08);
+                    context.fill();
+                    context.fillStyle = 'rgba(255,255,255,0.08)';
+                    context.fillRect(centerX - bodyWidth * 0.38, baseY - bodyHeight * 0.92, bodyWidth * 0.76, bodyHeight * 0.35);
+                    const lampRadius = Math.max(1.2, bodyWidth * 0.09);
+                    for (const lampSide of [-1, 1]) {
+                        const lampX = centerX + lampSide * bodyWidth * 0.32;
+                        const lampY = baseY - bodyHeight * 0.22;
+                        const lampGlow = context.createRadialGradient(lampX, lampY, 0, lampX, lampY, lampRadius * 5);
+                        lampGlow.addColorStop(0, 'rgba(255, 244, 207, 0.9)');
+                        lampGlow.addColorStop(1, 'rgba(255, 244, 207, 0)');
+                        context.fillStyle = lampGlow;
+                        context.fillRect(lampX - lampRadius * 5, lampY - lampRadius * 5, lampRadius * 10, lampRadius * 10);
+                        context.fillStyle = palette.light;
+                        context.beginPath();
+                        context.arc(lampX, lampY, lampRadius, 0, Math.PI * 2);
+                        context.fill();
+                    }
+                });
+                // The player: a glowing arrow that hops.
+                const playerScale = projectDepth(PLAYER_DISTANCE);
+                const playerX = laneScreenX(laneOffset, playerScale);
+                const hopHeight = hopTimer > 0 ? Math.sin((1 - hopTimer / HOP_SECONDS) * Math.PI) * canvasHeight * 0.12 : 0;
+                const playerY = depthToY(playerScale) + canvasHeight * 0.06 - hopHeight;
+                const playerSize = Math.min(canvasWidth, canvasHeight) * 0.07;
+                context.fillStyle = 'rgba(0,0,0,0.35)';
+                context.beginPath();
+                context.ellipse(playerX, depthToY(playerScale) + canvasHeight * 0.075, playerSize * (1 - hopHeight / canvasHeight), playerSize * 0.28, 0, 0, Math.PI * 2);
+                context.fill();
+                const playerGlow = context.createRadialGradient(playerX, playerY, 0, playerX, playerY, playerSize * 2.4);
+                playerGlow.addColorStop(0, palette.playerGlow);
+                playerGlow.addColorStop(1, 'rgba(0,0,0,0)');
+                context.fillStyle = playerGlow;
+                context.fillRect(playerX - playerSize * 2.4, playerY - playerSize * 2.4, playerSize * 4.8, playerSize * 4.8);
+                context.fillStyle = palette.player;
+                context.beginPath();
+                context.moveTo(playerX, playerY - playerSize * 1.25);
+                context.quadraticCurveTo(playerX + playerSize * 0.95, playerY + playerSize * 0.2, playerX + playerSize * 0.7, playerY + playerSize * 0.7);
+                context.lineTo(playerX - playerSize * 0.7, playerY + playerSize * 0.7);
+                context.quadraticCurveTo(playerX - playerSize * 0.95, playerY + playerSize * 0.2, playerX, playerY - playerSize * 1.25);
+                context.fill();
+                context.fillStyle = 'rgba(255,255,255,0.45)';
+                context.beginPath();
+                context.moveTo(playerX, playerY - playerSize * 1.05);
+                context.lineTo(playerX + playerSize * 0.18, playerY + playerSize * 0.4);
+                context.lineTo(playerX - playerSize * 0.18, playerY + playerSize * 0.4);
+                context.fill();
+            }
+            function spawnCallout(text, laneValue) {
+                const calloutElement = document.createElement('span');
+                calloutElement.className = 'absolute font-mono text-sm font-black tracking-wide whitespace-nowrap text-white italic [text-shadow:0_2px_0_rgba(0,0,0,0.55),0_0_14px_rgba(255,176,32,0.9)]';
+                calloutElement.textContent = text;
+                const playerScale = projectDepth(PLAYER_DISTANCE);
+                calloutElement.style.left = `${laneScreenX(laneValue, playerScale)}px`;
+                calloutElement.style.top = `${canvasHeight * 0.58}px`;
+                calloutLayer.append(calloutElement);
+                const calloutAnimation = calloutElement.animate([
+                    { transform: 'translate(-50%, 8px) scale(0.6)', opacity: 0 },
+                    { transform: 'translate(-50%, -6px) scale(1.15)', opacity: 1, offset: 0.2 },
+                    { transform: 'translate(-50%, -40px) scale(1)', opacity: 0 },
+                ], { duration: 950, easing: 'cubic-bezier(.2,.8,.3,1)' });
+                calloutAnimation.finished.then(() => calloutElement.remove());
+            }
+            function popComboChip() {
+                comboDisplay.textContent = String(combo);
+                comboChip.style.opacity = combo > 1 ? '1' : '0';
+                if (combo > 1 && !isReducedMotion)
+                    comboChip.animate([{ transform: 'scale(1.6) rotate(-8deg)' }, { transform: 'scale(1) rotate(0deg)' }], { duration: 320, easing: 'cubic-bezier(.3,1.6,.5,1)' });
+            }
+            function refreshReadouts() {
+                distanceDisplay.textContent = String(Math.floor(runDistance));
+                bestDisplay.textContent = String(Math.floor(bestDistance));
+                scoreDisplay.textContent = String(score);
+            }
+            function registerNearMiss(roadObstacle) {
+                combo = Math.min(9, combo + 1);
+                comboTimer = COMBO_WINDOW_SECONDS;
+                const bonus = options.closeBonus * combo;
+                score += bonus;
+                spawnCallout(`NEAR MISS +${bonus}`, roadObstacle.lane);
+                popComboChip();
+                statusDisplay.textContent = `Near miss, combo ${combo}`;
+            }
+            function registerHit() {
+                shakeTimer = 0.4;
+                combo = 1;
+                comboTimer = 0;
+                popComboChip();
+                bestDistance = Math.max(bestDistance, runDistance);
+                runDistance = 0;
+                spawnCallout('BUMP', Math.round(laneOffset));
+                statusDisplay.textContent = `Hit. Best run ${Math.floor(bestDistance)} metres`;
+            }
+            function steerAutopilot() {
+                const playerLane = targetLane;
+                const threat = obstacles.find((roadObstacle) => roadObstacle.lane === playerLane && roadObstacle.distanceAhead > PLAYER_DISTANCE && roadObstacle.distanceAhead < 16);
+                if (!threat)
+                    return;
+                const blockedLanes = new Set(obstacles.filter((roadObstacle) => roadObstacle.distanceAhead > PLAYER_DISTANCE - 1 && roadObstacle.distanceAhead < 12).map(({ lane }) => lane));
+                const freeLanes = [playerLane - 1, playerLane + 1].filter((laneValue) => laneValue >= 0 && laneValue < LANE_COUNT && !blockedLanes.has(laneValue));
+                if (freeLanes.length)
+                    targetLane = freeLanes[Math.floor(Math.random() * freeLanes.length)];
+            }
+            function stepSimulation(deltaSeconds) {
+                const isBoosting = pressedKeys.has('w');
+                const isBraking = pressedKeys.has('s');
+                const speed = options.baseSpeed * (isBoosting ? 1.7 : isBraking ? 0.45 : 1) * (1 + Math.min(0.6, runDistance / 2000));
+                travelled += speed * deltaSeconds;
+                runDistance += speed * deltaSeconds * 0.4;
+                bestDistance = Math.max(bestDistance, runDistance);
+                laneOffset += (targetLane - laneOffset) * Math.min(1, deltaSeconds * 12);
+                hopTimer = Math.max(0, hopTimer - deltaSeconds);
+                shakeTimer = Math.max(0, shakeTimer - deltaSeconds);
+                if (comboTimer > 0) {
+                    comboTimer -= deltaSeconds;
+                    if (comboTimer <= 0) {
+                        combo = 1;
+                        popComboChip();
+                    }
+                }
+                spawnTimer -= deltaSeconds;
+                if (spawnTimer <= 0) {
+                    spawnTimer = 0.55 + Math.random() * 0.8;
+                    obstacles.push({ lane: Math.floor(Math.random() * LANE_COUNT), distanceAhead: VIEW_DISTANCE, hasPassed: false, tint: Math.random() });
+                }
+                const isAutopilot = !isPointerInside && performance.now() - lastManualInputTime > AUTOPILOT_RESUME_MS;
+                if (isAutopilot)
+                    steerAutopilot();
+                for (let obstacleIndex = obstacles.length - 1; obstacleIndex >= 0; obstacleIndex--) {
+                    const roadObstacle = obstacles[obstacleIndex];
+                    roadObstacle.distanceAhead -= (speed + 10) * deltaSeconds;
+                    if (!roadObstacle.hasPassed && roadObstacle.distanceAhead <= PLAYER_DISTANCE) {
+                        roadObstacle.hasPassed = true;
+                        const laneGap = Math.abs(roadObstacle.lane - laneOffset);
+                        if (laneGap < 0.5 && hopTimer <= 0)
+                            registerHit();
+                        else if (laneGap < 1.5)
+                            registerNearMiss(roadObstacle);
+                    }
+                    if (roadObstacle.distanceAhead < -3)
+                        obstacles.splice(obstacleIndex, 1);
+                }
+                shakeLayer.style.transform = shakeTimer > 0 ? `translate(${(Math.random() - 0.5) * 10 * shakeTimer}px, ${(Math.random() - 0.5) * 8 * shakeTimer}px)` : '';
+                canvasElement.style.transform = shakeLayer.style.transform;
+            }
+            function isLoopAllowed() {
+                return !isReducedMotion && isVisible && !document.hidden;
+            }
+            function runFrame(frameTime) {
+                frameId = 0;
+                if (!isLoopAllowed()) {
+                    lastFrameTime = 0;
+                    return;
+                }
+                const deltaSeconds = lastFrameTime ? Math.min(0.05, (frameTime - lastFrameTime) / 1000) : 0.016;
+                lastFrameTime = frameTime;
+                stepSimulation(deltaSeconds);
+                drawRoad();
+                refreshReadouts();
+                frameId = requestAnimationFrame(runFrame);
+            }
+            function refreshLoop() {
+                if (!isLoopAllowed() && frameId) {
+                    cancelAnimationFrame(frameId);
+                    frameId = 0;
+                }
+                if (!frameId && isLoopAllowed())
+                    frameId = requestAnimationFrame(runFrame);
+            }
+            function setKeyPressed(keyName, isPressed) {
+                if (isPressed)
+                    pressedKeys.add(keyName);
+                else
+                    pressedKeys.delete(keyName);
+                keycapButtons.forEach((keycapButton) => {
+                    if (keycapButton.dataset.keycap === keyName)
+                        keycapButton.dataset.pressed = String(isPressed);
+                });
+                if (!isPressed)
+                    return;
+                lastManualInputTime = performance.now();
+                if (keyName === 'a')
+                    targetLane = Math.max(0, targetLane - 1);
+                if (keyName === 'd')
+                    targetLane = Math.min(LANE_COUNT - 1, targetLane + 1);
+                if (keyName === ' ' && hopTimer <= 0)
+                    hopTimer = HOP_SECONDS;
+                if (isReducedMotion) {
+                    laneOffset = targetLane;
+                    drawRoad();
+                }
+            }
+            function normalizeKey(rawKey) {
+                const keyAliasMap = { ArrowLeft: 'a', ArrowRight: 'd', ArrowUp: 'w', ArrowDown: 's', ' ': ' ', a: 'a', d: 'd', w: 'w', s: 's', A: 'a', D: 'd', W: 'w', S: 's' };
+                return keyAliasMap[rawKey] || '';
+            }
+            const handleKeyDown = (keyEvent) => {
+                if (!isPointerInside && !root.contains(document.activeElement))
+                    return;
+                const keyName = normalizeKey(keyEvent.key);
+                if (!keyName)
+                    return;
+                keyEvent.preventDefault();
+                if (!keyEvent.repeat)
+                    setKeyPressed(keyName, true);
+            };
+            const handleKeyUp = (keyEvent) => {
+                const keyName = normalizeKey(keyEvent.key);
+                if (keyName && pressedKeys.has(keyName))
+                    setKeyPressed(keyName, false);
+            };
+            const handlePointerMove = (pointerEvent) => {
+                isPointerInside = true;
+                if (pointerEvent.target.closest('[data-keycap]'))
+                    return;
+                const rootRect = root.getBoundingClientRect();
+                const pointerFraction = (pointerEvent.clientX - rootRect.left) / rootRect.width;
+                targetLane = Math.min(LANE_COUNT - 1, Math.max(0, Math.floor(pointerFraction * LANE_COUNT)));
+                if (isReducedMotion) {
+                    laneOffset = targetLane;
+                    drawRoad();
+                }
+            };
+            const handlePointerLeave = () => { isPointerInside = false; };
+            const keycapHandlers = keycapButtons.map((keycapButton) => {
+                const keyName = keycapButton.dataset.keycap || '';
+                const handleKeycapDown = (pointerEvent) => {
+                    pointerEvent.preventDefault();
+                    setKeyPressed(keyName, true);
+                };
+                const handleKeycapUp = () => { if (pressedKeys.has(keyName))
+                    setKeyPressed(keyName, false); };
+                const handleKeycapClick = (clickEvent) => {
+                    if (clickEvent.detail !== 0)
+                        return;
+                    setKeyPressed(keyName, true);
+                    window.setTimeout(() => setKeyPressed(keyName, false), 120);
+                };
+                keycapButton.addEventListener('pointerdown', handleKeycapDown);
+                keycapButton.addEventListener('pointerup', handleKeycapUp);
+                keycapButton.addEventListener('pointerleave', handleKeycapUp);
+                keycapButton.addEventListener('click', handleKeycapClick);
+                return { keycapButton, handleKeycapDown, handleKeycapUp, handleKeycapClick };
+            });
+            const handleVisibilityChange = () => {
+                lastFrameTime = 0;
+                refreshLoop();
+            };
+            window.addEventListener('keydown', handleKeyDown);
+            window.addEventListener('keyup', handleKeyUp);
+            root.addEventListener('pointermove', handlePointerMove);
+            root.addEventListener('pointerleave', handlePointerLeave);
+            document.addEventListener('visibilitychange', handleVisibilityChange);
+            const visibilityObserver = 'IntersectionObserver' in window
+                ? new IntersectionObserver((entryList) => {
+                    isVisible = entryList[entryList.length - 1].isIntersecting;
+                    lastFrameTime = 0;
+                    refreshLoop();
+                })
+                : null;
+            visibilityObserver?.observe(root);
+            const resizeObserver = 'ResizeObserver' in window ? new ResizeObserver(resizeCanvas) : null;
+            resizeObserver?.observe(canvasElement);
+            if (isReducedMotion) {
+                runDistance = 119;
+                bestDistance = 119;
+                combo = 3;
+                popComboChip();
+            }
+            resizeCanvas();
+            refreshReadouts();
+            refreshLoop();
+            return () => {
+                if (frameId)
+                    cancelAnimationFrame(frameId);
+                visibilityObserver?.disconnect();
+                resizeObserver?.disconnect();
+                window.removeEventListener('keydown', handleKeyDown);
+                window.removeEventListener('keyup', handleKeyUp);
+                root.removeEventListener('pointermove', handlePointerMove);
+                root.removeEventListener('pointerleave', handlePointerLeave);
+                document.removeEventListener('visibilitychange', handleVisibilityChange);
+                keycapHandlers.forEach(({ keycapButton, handleKeycapDown, handleKeycapUp, handleKeycapClick }) => {
+                    keycapButton.removeEventListener('pointerdown', handleKeycapDown);
+                    keycapButton.removeEventListener('pointerup', handleKeycapUp);
+                    keycapButton.removeEventListener('pointerleave', handleKeycapUp);
+                    keycapButton.removeEventListener('click', handleKeycapClick);
+                });
+                calloutLayer.replaceChildren();
+            };
+        }
+
+        mount(document.querySelector('[data-tessera-root]'), { baseSpeed: 14, closeBonus: 9 })
+      })()
+    </script>
+  </body>
+</html>

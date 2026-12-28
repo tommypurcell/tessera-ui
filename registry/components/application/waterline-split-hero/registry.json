@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "name": "application-waterline-split-hero",
+  "title": "Waterline Split Hero",
+  "description": "A hero card cut by a living waterline in one raw-WebGL shader: sky, sun and jungle ridges above, refracted light shafts, a caustic band and drifting motes below. The pointer raises or lowers the camera through the surface and tilts the sun, a tap sends a ripple, the dark version is a night dive with glowing plankton. CSS fallback without WebGL, a still frame under Reduce Motion, paused off screen.",
+  "category": "application/motion",
+  "section": "motion-and-effects",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "hero",
+    "webgl",
+    "shader",
+    "water",
+    "underwater",
+    "god rays",
+    "ripple",
+    "background",
+    "travel"
+  ],
+  "useWhen": [
+    "A hero for travel, diving, swimming or any brand about going deeper, where the split above and below water tells the story.",
+    "You want a full-bleed animated background that reacts to the pointer and taps without loading a 3D library.",
+    "Light and dark themes should feel like day and night versions of the same scene."
+  ],
+  "avoidWhen": [
+    "You need a calm pool texture behind text with no horizon; use `application-caustic-light-field`.",
+    "You want switchable water looks on one surface; use `application-water-style-shader`.",
+    "Low-power devices are your main audience and a full-screen shader is too costly."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The card keeps a 420 px minimum height, the waterline rises on tall narrow cards so the headline always sits underwater, and the shader renders at up to 1.75 device pixels.",
+  "accessibility": [
+    "The canvas is decorative and aria-hidden; the headline, copy and links are real text with focus rings.",
+    "A Pause button stops the loop, it pauses when off screen or when the tab is hidden, and Reduce Motion holds a still frame.",
+    "Without WebGL a CSS split gradient with a bright waterline takes its place."
+  ],
+  "compatibleWith": [
+    "application-caustic-light-field",
+    "application-water-style-shader",
+    "application-grotto-parallax-hero"
+  ],
+  "variants": [
+    {
+      "id": "waterline-split-hero-1",
+      "title": "Reef tour hero",
+      "description": "Midday sky, jungle ridges and a turquoise sea split by a bright waterline, with light shafts and motes under the headline.",
+      "source": {
+        "html": "../../../../public/examples/application/waterline-split-hero/1.html",
+        "tsx": "tsx/WaterlineSplitHeroVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "playing",
+        "paused",
+        "rippling",
+        "fallback"
+      ],
+      "accessibility": [
+        "The canvas is decorative and aria-hidden; the headline, copy and links are real text with focus rings."
+      ]
+    },
+    {
+      "id": "waterline-split-hero-1-dark",
+      "title": "Reef tour hero (Dark)",
+      "description": "A night dive: stars and a moon above, deep blue water below with glowing cyan plankton and a cyan call to action.",
+      "source": {
+        "html": "../../../../public/examples/application/waterline-split-hero/1-dark.html",
+        "tsx": "tsx/WaterlineSplitHeroVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "playing",
+        "paused",
+        "rippling",
+        "fallback"
+      ],
+      "accessibility": [
+        "A Pause button stops the loop, it pauses when off screen or when the tab is hidden, and Reduce Motion holds a still frame."
+      ]
+    }
+  ]
+}

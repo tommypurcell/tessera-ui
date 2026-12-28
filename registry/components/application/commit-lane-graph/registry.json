@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "name": "application-commit-lane-graph",
+  "title": "Commit Lane Graph",
+  "description": "A git history view where branches are colored lanes drawn in SVG beside each commit row. Diverged, Merge, Rebase and Squash tabs replay the same history: rows glide to their new places, lanes redraw with a stroke draw-in, rebased commits get new hashes and squashed ones fold into one. Hovering a row lights its lane and opens a card with author and diff stats, Reduce Motion swaps states without the draw-in.",
+  "category": "application/developer-tools",
+  "section": "developer-tools",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "git",
+    "commits",
+    "branches",
+    "graph",
+    "merge",
+    "rebase",
+    "squash",
+    "svg",
+    "history"
+  ],
+  "useWhen": [
+    "Showing a branch history in a code review, deploy or docs page, with lanes beside readable commit rows.",
+    "Teaching the difference between merge, rebase and squash by replaying the same commits.",
+    "A pull request summary that needs author and diff stats on hover."
+  ],
+  "avoidWhen": [
+    "Large repos with dozens of branches; use a dedicated git client view.",
+    "A list of CI runs or deploys; use `application-build-status-row`.",
+    "You need line-level changes; use `application-split-pane-diff`."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "Rows keep a 40 px height with messages truncating, branch badges hide on phones, the lane gutter only grows when a second lane exists and the hover card stays inside the list.",
+  "accessibility": [
+    "Commits are an ordered list of text rows; the SVG lanes and dots are decorative.",
+    "History tabs are toggle buttons and each change is announced with the commit count.",
+    "Under Reduce Motion rows move and lanes redraw without the draw-in or auto cycle."
+  ],
+  "compatibleWith": [
+    "application-split-pane-diff",
+    "application-build-status-row",
+    "application-pipeline-flow"
+  ],
+  "variants": [
+    {
+      "id": "commit-lane-graph-1",
+      "title": "Payments branch history",
+      "description": "A feature branch in pink beside main in indigo, with branch badges, short hashes and tabs to replay merge, rebase and squash.",
+      "source": {
+        "html": "../../../../public/examples/application/commit-lane-graph/1.html",
+        "tsx": "tsx/CommitLaneGraphVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "diverged",
+        "merge",
+        "rebase",
+        "squash",
+        "hover"
+      ],
+      "accessibility": [
+        "Commits are an ordered list of text rows; the SVG lanes and dots are decorative."
+      ]
+    },
+    {
+      "id": "commit-lane-graph-1-dark",
+      "title": "Payments branch history (Dark)",
+      "description": "Gray-900 card with a black list well, the same lane colors and a gray-800 hover card.",
+      "source": {
+        "html": "../../../../public/examples/application/commit-lane-graph/1-dark.html",
+        "tsx": "tsx/CommitLaneGraphVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "diverged",
+        "merge",
+        "rebase",
+        "squash",
+        "hover"
+      ],
+      "accessibility": [
+        "History tabs are toggle buttons and each change is announced with the commit count."
+      ]
+    }
+  ]
+}
