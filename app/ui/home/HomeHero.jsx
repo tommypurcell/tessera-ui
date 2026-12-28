@@ -243,6 +243,61 @@ function Strip({ tiles }) {
     setIsDriftOn(!matchMedia('(prefers-reduced-motion: reduce)').matches)
   }, [])
 
+  // Drag the row sideways with a mouse (touch already scrolls it natively).
+  // A drag that moves more than a few pixels swallows the click, so letting
+  // go over a tile doesn't open its quick look.
+  useEffect(() => {
+    const trackElement = trackReference.current
+    if (!trackElement) {
+      return undefined
+    }
+    let dragStartX = 0
+    let dragStartScroll = 0
+    let isDragging = false
+    let hasDragged = false
+    const startDrag = (pointerEvent) => {
+      if (pointerEvent.pointerType !== 'mouse' || pointerEvent.button !== 0) {
+        return
+      }
+      dragStartX = pointerEvent.clientX
+      dragStartScroll = trackElement.scrollLeft
+      isDragging = true
+      hasDragged = false
+    }
+    const moveDrag = (pointerEvent) => {
+      if (!isDragging) {
+        return
+      }
+      const dragDistance = pointerEvent.clientX - dragStartX
+      if (Math.abs(dragDistance) > 4) {
+        hasDragged = true
+        trackElement.toggleAttribute('data-dragging', true)
+      }
+      trackElement.scrollLeft = dragStartScroll - dragDistance
+    }
+    const endDrag = () => {
+      isDragging = false
+      trackElement.toggleAttribute('data-dragging', false)
+    }
+    const swallowDragClick = (clickEvent) => {
+      if (hasDragged) {
+        clickEvent.preventDefault()
+        clickEvent.stopPropagation()
+        hasDragged = false
+      }
+    }
+    trackElement.addEventListener('pointerdown', startDrag)
+    window.addEventListener('pointermove', moveDrag)
+    window.addEventListener('pointerup', endDrag)
+    trackElement.addEventListener('click', swallowDragClick, true)
+    return () => {
+      trackElement.removeEventListener('pointerdown', startDrag)
+      window.removeEventListener('pointermove', moveDrag)
+      window.removeEventListener('pointerup', endDrag)
+      trackElement.removeEventListener('click', swallowDragClick, true)
+    }
+  }, [])
+
   useEffect(() => {
     const trackElement = trackReference.current
     if (!isDriftOn || !trackElement) {
@@ -264,6 +319,9 @@ function Strip({ tiles }) {
     const stepDrift = (frameTime) => {
       const elapsedSeconds = Math.min(frameTime - lastFrameTime, 100) / 1000
       lastFrameTime = frameTime
+      if (trackElement.hasAttribute('data-dragging')) {
+        heldUntilTime = frameTime + RESUME_AFTER_MS
+      }
       if (isVisible && !isFocused && frameTime > heldUntilTime) {
         scrollPosition += DRIFT_PIXELS_PER_SECOND * elapsedSeconds
         if (scrollPosition >= loopWidth) {
