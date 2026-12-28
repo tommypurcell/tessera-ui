@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en" class="font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sky Sketch Builder</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-3xl bg-white p-4 sm:p-6">
+    <section data-tessera-root data-surface="light" class="relative isolate aspect-[4/5] w-full overflow-hidden rounded-3xl bg-sky-300 ring-1 ring-black/10 select-none sm:aspect-[16/11]" aria-label="Sky town drawing canvas">
+      <canvas data-sky-canvas class="absolute inset-0 size-full touch-none cursor-crosshair" role="img" aria-label="Floating town. Drag on the sky to build houses along your stroke."></canvas>
+      <div class="pointer-events-none absolute top-3 left-3 sm:top-4 sm:left-4">
+        <h2 class="text-sm font-semibold text-sky-950">Sky town</h2>
+        <p class="text-xs text-sky-900/70"><span data-house-count class="tabular-nums">0</span> houses · drag to build</p>
+      </div>
+      <div class="absolute inset-x-0 bottom-3 flex justify-center px-3 sm:bottom-4">
+        <div class="flex max-w-full items-center gap-1 overflow-x-auto rounded-full bg-white/85 ring-1 ring-black/5 shadow-[0_10px_30px_-10px_rgba(14,48,90,0.45)] p-1 backdrop-blur" role="toolbar" aria-label="Town tools">
+          <button type="button" data-tool-button data-tool="draw" aria-pressed="true" aria-label="Draw" class="grid size-9 place-items-center rounded-full transition-colors focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:outline-none text-gray-600 hover:bg-gray-100 aria-pressed:bg-gray-900 aria-pressed:text-white"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 3.5 16.5 6.5 7 16H4v-3z" /><path d="m11.5 5.5 3 3" /></svg></button>
+          <button type="button" data-tool-button data-tool="erase" aria-pressed="false" aria-label="Erase" class="grid size-9 place-items-center rounded-full transition-colors focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:outline-none text-gray-600 hover:bg-gray-100 aria-pressed:bg-gray-900 aria-pressed:text-white"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 16 8.5-8.5-4-4L4 12l4 4h8" /><path d="m6.5 9.5 4 4" /></svg></button>
+          <span class="mx-1 hidden h-5 w-px sm:block bg-gray-200" aria-hidden="true"></span>
+          <label class="hidden items-center gap-1.5 px-1 sm:flex"><span class="sr-only">Brush size</span><span class="size-1.5 rounded-full bg-gray-400" aria-hidden="true"></span><input data-size-input type="range" min="14" max="40" value="24" class="h-1 w-14 cursor-pointer accent-sky-600 sm:w-20" /><span class="size-3 rounded-full bg-gray-400" aria-hidden="true"></span></label>
+          <span class="mx-1 h-5 w-px bg-gray-200" aria-hidden="true"></span>
+          <div class="flex items-center gap-1.5 px-1" role="group" aria-label="Town style"><button type="button" data-style-button data-style="harbor" aria-pressed="true" aria-label="Harbor pastels" class="size-6 shrink-0 rounded-full bg-[conic-gradient(#f9b8a6_0_25%,#ffe08a_0_50%,#9fd8cb_0_75%,#d9774b_0)] ring-2 ring-offset-2 ring-transparent ring-offset-white aria-pressed:ring-gray-900 focus-visible:outline-none focus-visible:ring-sky-500"></button><button type="button" data-style-button data-style="nordic" aria-pressed="false" aria-label="Pine cabins" class="size-6 shrink-0 rounded-full bg-[conic-gradient(#f4f1ea_0_25%,#c0392b_0_50%,#2f3640_0_75%,#e1b12c_0)] ring-2 ring-offset-2 ring-transparent ring-offset-white aria-pressed:ring-gray-900 focus-visible:outline-none focus-visible:ring-sky-500"></button><button type="button" data-style-button data-style="desert" aria-pressed="false" aria-label="Desert clay" class="size-6 shrink-0 rounded-full bg-[conic-gradient(#e8c9a0_0_25%,#c96f3b_0_50%,#3b7dd8_0_75%,#f2e3c6_0)] ring-2 ring-offset-2 ring-transparent ring-offset-white aria-pressed:ring-gray-900 focus-visible:outline-none focus-visible:ring-sky-500"></button><button type="button" data-style-button data-style="lantern" aria-pressed="false" aria-label="Lantern night" class="size-6 shrink-0 rounded-full bg-[conic-gradient(#3d2c5c_0_25%,#ffb347_0_50%,#ff5e7e_0_75%,#2b1d40_0)] ring-2 ring-offset-2 ring-transparent ring-offset-white aria-pressed:ring-gray-900 focus-visible:outline-none focus-visible:ring-sky-500"></button></div>
+          <span class="mx-1 h-5 w-px bg-gray-200" aria-hidden="true"></span>
+          <button type="button" data-undo-button aria-label="Undo last stroke" class="grid size-9 place-items-center rounded-full transition-colors focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:outline-none text-gray-600 hover:bg-gray-100 aria-pressed:bg-gray-900 aria-pressed:text-white"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 5 4 8.5 7.5 12" /><path d="M4 8.5h8a4 4 0 0 1 0 8H9" /></svg></button>
+          <button type="button" data-clear-button aria-label="Clear the sky" class="grid size-9 place-items-center rounded-full transition-colors focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:outline-none text-gray-600 hover:bg-gray-100 aria-pressed:bg-gray-900 aria-pressed:text-white"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6h11M8 6V4.5h4V6M6 6l.8 9.5h6.4L14 6" /></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      ;(function () {
+        "use strict";
+        const STYLE_MAP = {
+            harbor: { walls: ['#f9b8a6', '#ffe08a', '#9fd8cb', '#f6d6e8', '#bfe3ff', '#fff1d6'], roofs: ['#d9774b', '#c4553b', '#e39a5a'], trim: '#ffffff', window: '#5b6b8c', litWindow: '#ffd36b', rock: '#a07a5a', rockShade: '#6f513b', grass: '#7cc576', outline: 'rgba(60, 40, 40, 0.55)' },
+            nordic: { walls: ['#f4f1ea', '#c0392b', '#e8d9b5', '#9c2a1f', '#dfe6e9'], roofs: ['#2f3640', '#40444b', '#57606f'], trim: '#ffffff', window: '#3d4a5c', litWindow: '#ffe28a', rock: '#8d8f94', rockShade: '#5b5e66', grass: '#6fae6b', outline: 'rgba(30, 30, 40, 0.55)' },
+            desert: { walls: ['#e8c9a0', '#f2e3c6', '#dcae7d', '#f0d2a8'], roofs: ['#c96f3b', '#b5582c', '#d98b50'], trim: '#fff7e8', window: '#3b7dd8', litWindow: '#ffcb6b', rock: '#c48a5a', rockShade: '#8e5a35', grass: '#a3b86c', outline: 'rgba(90, 50, 30, 0.5)' },
+            lantern: { walls: ['#3d2c5c', '#4b3a6e', '#2f2448', '#56407a'], roofs: ['#ff5e7e', '#ff8a5c', '#c2417a'], trim: '#ffb347', window: '#ffb347', litWindow: '#ffd27a', rock: '#3a3350', rockShade: '#231e33', grass: '#4f8a6b', outline: 'rgba(10, 5, 25, 0.7)' },
+        };
+        const MIN_POINT_SPACING = 0.62;
+        const GROW_SECONDS = 0.45;
+        const ERASE_RADIUS = 28;
+        const MAX_CANVAS_PIXEL_RATIO = 2;
+        const DEMO_STROKE = [[0.18, 0.5], [0.26, 0.42], [0.36, 0.4], [0.46, 0.46], [0.54, 0.5], [0.63, 0.47], [0.72, 0.4], [0.8, 0.36]];
+        function createSeededRandom(seed) {
+            let state = seed * 9301 + 49297;
+            return () => {
+                state = (state * 9301 + 49297) % 233280;
+                return state / 233280;
+            };
+        }
+        function easeOutBack(progress) {
+            const overshoot = 1.9;
+            return 1 + (overshoot + 1) * Math.pow(progress - 1, 3) + overshoot * Math.pow(progress - 1, 2);
+        }
+        function mount(root, options) {
+            const canvasElement = root.querySelector('[data-sky-canvas]');
+            const context = canvasElement.getContext('2d');
+            const toolButtons = Array.from(root.querySelectorAll('[data-tool-button]'));
+            const styleButtons = Array.from(root.querySelectorAll('[data-style-button]'));
+            const sizeInput = root.querySelector('[data-size-input]');
+            const undoButton = root.querySelector('[data-undo-button]');
+            const clearButton = root.querySelector('[data-clear-button]');
+            const houseCountDisplay = root.querySelector('[data-house-count]');
+            const isNight = root.dataset.surface === 'dark';
+            const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const blocks = [];
+            const poofParticles = [];
+            const clouds = Array.from({ length: 9 }, (_, cloudIndex) => ({
+                x: (cloudIndex * 0.37) % 1.2 - 0.1,
+                y: 0.08 + ((cloudIndex * 0.29) % 0.85),
+                scale: 0.6 + ((cloudIndex * 0.53) % 0.9),
+                speed: 0.004 + ((cloudIndex * 0.17) % 0.01),
+                depth: 0.3 + ((cloudIndex * 0.41) % 0.7),
+            }));
+            let activeStyle = STYLE_MAP[styleButtons.find((styleButton) => styleButton.getAttribute('aria-pressed') === 'true')?.dataset.style || 'harbor'] || STYLE_MAP.harbor;
+            let activeTool = 'draw';
+            let canvasWidth = 1;
+            let canvasHeight = 1;
+            let elapsedSeconds = 0;
+            let strokeCounter = 0;
+            let seedCounter = 1;
+            let activePointerId = -1;
+            let lastPlacedPoint = null;
+            let pointerFraction = { x: 0.5, y: 0.5 };
+            let hoverPoint = null;
+            let frameId = 0;
+            let lastFrameTime = 0;
+            let lastDrawTime = 0;
+            let isVisible = true;
+            let hasUserInteracted = false;
+            let demoTimerId = 0;
+            function resizeCanvas() {
+                const pixelRatio = Math.min(window.devicePixelRatio || 1, MAX_CANVAS_PIXEL_RATIO);
+                const previousWidth = canvasWidth;
+                const previousHeight = canvasHeight;
+                canvasWidth = Math.max(1, canvasElement.clientWidth);
+                canvasHeight = Math.max(1, canvasElement.clientHeight);
+                canvasElement.width = Math.round(canvasWidth * pixelRatio);
+                canvasElement.height = Math.round(canvasHeight * pixelRatio);
+                context?.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+                if (previousWidth > 1) {
+                    blocks.forEach((townBlock) => {
+                        townBlock.x *= canvasWidth / previousWidth;
+                        townBlock.y *= canvasHeight / previousHeight;
+                    });
+                }
+                drawSky();
+            }
+            function brushSize() {
+                return Number(sizeInput.value) * Math.min(1, canvasWidth / 520) + 6;
+            }
+            function placeBlock(x, y, strokeId) {
+                const size = brushSize() * (0.85 + Math.random() * 0.3);
+                blocks.push({ x, y, size, seed: seedCounter, strokeId, bornAt: isReducedMotion ? -10 : elapsedSeconds, storeyCount: 1 + Math.floor(Math.random() * 3) });
+                seedCounter += 1;
+                houseCountDisplay.textContent = String(blocks.reduce((total, townBlock) => total + townBlock.storeyCount, 0));
+            }
+            function extendStroke(x, y) {
+                const spacing = brushSize() * MIN_POINT_SPACING;
+                if (!lastPlacedPoint) {
+                    placeBlock(x, y, strokeCounter);
+                    lastPlacedPoint = { x, y };
+                    return;
+                }
+                let distance = Math.hypot(x - lastPlacedPoint.x, y - lastPlacedPoint.y);
+                while (distance >= spacing) {
+                    const stepFraction = spacing / distance;
+                    const nextX = lastPlacedPoint.x + (x - lastPlacedPoint.x) * stepFraction;
+                    const nextY = lastPlacedPoint.y + (y - lastPlacedPoint.y) * stepFraction;
+                    placeBlock(nextX, nextY, strokeCounter);
+                    lastPlacedPoint = { x: nextX, y: nextY };
+                    distance = Math.hypot(x - lastPlacedPoint.x, y - lastPlacedPoint.y);
+                }
+            }
+            function eraseNear(x, y) {
+                for (let blockIndex = blocks.length - 1; blockIndex >= 0; blockIndex--) {
+                    const townBlock = blocks[blockIndex];
+                    if (Math.hypot(townBlock.x - x, townBlock.y - townBlock.size * 0.6 - y) < ERASE_RADIUS + townBlock.size * 0.4) {
+                        blocks.splice(blockIndex, 1);
+                        for (let particleIndex = 0; particleIndex < 5; particleIndex++) {
+                            poofParticles.push({ x: townBlock.x, y: townBlock.y - townBlock.size * 0.5, velocityX: (Math.random() - 0.5) * 120, velocityY: -40 - Math.random() * 80, age: 0 });
+                        }
+                    }
+                }
+                houseCountDisplay.textContent = String(blocks.reduce((total, townBlock) => total + townBlock.storeyCount, 0));
+            }
+            function drawCloud(cloudX, cloudY, cloudScale, alpha) {
+                if (!context)
+                    return;
+                context.fillStyle = isNight ? `rgba(150, 165, 220, ${alpha * 0.35})` : `rgba(255, 255, 255, ${alpha})`;
+                const puffRadius = 22 * cloudScale;
+                for (const [offsetX, offsetY, radiusFactor] of [[0, 0, 1], [-1.1, 0.25, 0.75], [1.1, 0.2, 0.8], [0.45, -0.45, 0.8], [-0.5, -0.3, 0.65], [1.8, 0.4, 0.5], [-1.8, 0.45, 0.5]]) {
+                    context.beginPath();
+                    context.arc(cloudX + offsetX * puffRadius, cloudY + offsetY * puffRadius, puffRadius * radiusFactor, 0, Math.PI * 2);
+                    context.fill();
+                }
+            }
+            function drawHouseStack(townBlock, bobOffset) {
+                if (!context)
+                    return;
+                const growth = Math.min(1, (elapsedSeconds - townBlock.bornAt) / GROW_SECONDS);
+                if (growth <= 0)
+                    return;
+                const scale = isReducedMotion ? 1 : Math.max(0, easeOutBack(growth));
+                const seeded = createSeededRandom(townBlock.seed);
+                const baseX = townBlock.x;
+                const baseY = townBlock.y + bobOffset;
+                const size = townBlock.size * scale;
+                context.lineWidth = 1;
+                context.strokeStyle = activeStyle.outline;
+                // Hanging rock under the block.
+                const rockDepth = size * (0.9 + seeded() * 0.7);
+                context.fillStyle = activeStyle.rock;
+                context.beginPath();
+                context.moveTo(baseX - size * 0.62, baseY);
+                context.lineTo(baseX + size * 0.78, baseY);
+                context.lineTo(baseX + size * 0.42, baseY + rockDepth * 0.45);
+                context.lineTo(baseX + (seeded() - 0.5) * size * 0.3, baseY + rockDepth);
+                context.lineTo(baseX - size * 0.36, baseY + rockDepth * 0.4);
+                context.closePath();
+                context.fill();
+                context.stroke();
+                context.fillStyle = activeStyle.rockShade;
+                context.beginPath();
+                context.moveTo(baseX + size * 0.1, baseY);
+                context.lineTo(baseX + size * 0.78, baseY);
+                context.lineTo(baseX + size * 0.42, baseY + rockDepth * 0.45);
+                context.lineTo(baseX + (seeded() - 0.5) * size * 0.1, baseY + rockDepth * 0.9);
+                context.closePath();
+                context.fill();
+                context.fillStyle = activeStyle.grass;
+                context.fillRect(baseX - size * 0.64, baseY - 2, size * 1.44, 3);
+                let storeyBaseY = baseY - 1;
+                let storeyX = baseX;
+                for (let storeyIndex = 0; storeyIndex < townBlock.storeyCount; storeyIndex++) {
+                    const storeyWidth = size * (0.9 - storeyIndex * 0.1) * (0.85 + seeded() * 0.3);
+                    const storeyHeight = size * (0.62 + seeded() * 0.4);
+                    const sideDepth = storeyWidth * 0.36;
+                    const wallColor = activeStyle.walls[Math.floor(seeded() * activeStyle.walls.length)];
+                    const roofColor = activeStyle.roofs[Math.floor(seeded() * activeStyle.roofs.length)];
+                    const frontLeft = storeyX - storeyWidth / 2;
+                    const frontTop = storeyBaseY - storeyHeight;
+                    // Side wall.
+                    context.fillStyle = wallColor;
+                    context.beginPath();
+                    context.moveTo(frontLeft + storeyWidth, storeyBaseY);
+                    context.lineTo(frontLeft + storeyWidth + sideDepth, storeyBaseY - sideDepth * 0.5);
+                    context.lineTo(frontLeft + storeyWidth + sideDepth, frontTop - sideDepth * 0.5);
+                    context.lineTo(frontLeft + storeyWidth, frontTop);
+                    context.closePath();
+                    context.fill();
+                    context.fillStyle = 'rgba(0, 0, 0, 0.18)';
+                    context.fill();
+                    context.stroke();
+                    // Front wall.
+                    context.fillStyle = wallColor;
+                    context.fillRect(frontLeft, frontTop, storeyWidth, storeyHeight);
+                    context.strokeRect(frontLeft, frontTop, storeyWidth, storeyHeight);
+                    // Windows, some lit.
+                    const windowCount = storeyWidth > 18 ? 2 : 1;
+                    for (let windowIndex = 0; windowIndex < windowCount; windowIndex++) {
+                        const windowWidth = storeyWidth * 0.2;
+                        const windowX = frontLeft + storeyWidth * (windowCount === 1 ? 0.4 : 0.18 + windowIndex * 0.44);
+                        const isLit = isNight ? seeded() < 0.8 : seeded() < 0.15;
+                        context.fillStyle = isLit ? activeStyle.litWindow : activeStyle.window;
+                        context.fillRect(windowX, frontTop + storeyHeight * 0.28, windowWidth, storeyHeight * 0.32);
+                        if (isLit && isNight) {
+                            context.fillStyle = 'rgba(255, 200, 110, 0.18)';
+                            context.beginPath();
+                            context.arc(windowX + windowWidth / 2, frontTop + storeyHeight * 0.44, windowWidth * 1.6, 0, Math.PI * 2);
+                            context.fill();
+                        }
+                    }
+                    // Awning on some ground floors.
+                    if (storeyIndex === 0 && seeded() < 0.5) {
+                        context.fillStyle = activeStyle.trim;
+                        context.fillRect(frontLeft - 1, frontTop + storeyHeight * 0.68, storeyWidth + 2, Math.max(2, storeyHeight * 0.08));
+                    }
+                    // Gable roof.
+                    const roofHeight = storeyHeight * (0.35 + seeded() * 0.25);
+                    context.fillStyle = roofColor;
+                    context.beginPath();
+                    context.moveTo(frontLeft - 2, frontTop);
+                    context.lineTo(storeyX, frontTop - roofHeight);
+                    context.lineTo(storeyX + sideDepth, frontTop - roofHeight - sideDepth * 0.5);
+                    context.lineTo(frontLeft + storeyWidth + sideDepth + 2, frontTop - sideDepth * 0.5);
+                    context.lineTo(frontLeft + storeyWidth + 2, frontTop);
+                    context.closePath();
+                    context.fill();
+                    context.stroke();
+                    context.fillStyle = 'rgba(255, 255, 255, 0.25)';
+                    context.beginPath();
+                    context.moveTo(frontLeft - 2, frontTop);
+                    context.lineTo(storeyX, frontTop - roofHeight);
+                    context.lineTo(frontLeft + storeyWidth + 2, frontTop);
+                    context.closePath();
+                    context.fill();
+                    storeyBaseY = frontTop - roofHeight * 0.35;
+                    storeyX += (seeded() - 0.5) * storeyWidth * 0.3;
+                }
+                // Rooftop tree on some stacks.
+                if (seeded() < 0.35) {
+                    context.fillStyle = activeStyle.grass;
+                    context.beginPath();
+                    context.arc(storeyX + size * 0.1, storeyBaseY - size * 0.25, size * 0.22, 0, Math.PI * 2);
+                    context.arc(storeyX - size * 0.08, storeyBaseY - size * 0.15, size * 0.16, 0, Math.PI * 2);
+                    context.fill();
+                    context.stroke();
+                }
+            }
+            function drawSky() {
+                if (!context)
+                    return;
+                const skyGradient = context.createLinearGradient(0, 0, 0, canvasHeight);
+                if (isNight) {
+                    skyGradient.addColorStop(0, '#070b1f');
+                    skyGradient.addColorStop(0.6, '#1a2350');
+                    skyGradient.addColorStop(1, '#3a2d5e');
+                }
+                else {
+                    skyGradient.addColorStop(0, '#5aa9f0');
+                    skyGradient.addColorStop(0.65, '#a9d6fb');
+                    skyGradient.addColorStop(1, '#ffe2d0');
+                }
+                context.fillStyle = skyGradient;
+                context.fillRect(0, 0, canvasWidth, canvasHeight);
+                if (isNight) {
+                    context.fillStyle = 'rgba(255, 255, 255, 0.7)';
+                    for (let starIndex = 0; starIndex < 60; starIndex++) {
+                        const starX = ((starIndex * 97.3) % 1) * canvasWidth;
+                        const starY = ((starIndex * 53.7) % 1) * canvasHeight * 0.7;
+                        const twinkle = 0.5 + 0.5 * Math.sin(elapsedSeconds * 2 + starIndex);
+                        context.globalAlpha = 0.3 + twinkle * 0.6;
+                        context.fillRect(starX, starY, 1.2, 1.2);
+                    }
+                    context.globalAlpha = 1;
+                }
+                const parallaxX = (pointerFraction.x - 0.5) * 30;
+                const parallaxY = (pointerFraction.y - 0.5) * 16;
+                clouds.filter(({ depth }) => depth < 0.6).forEach((driftCloud) => {
+                    const cloudX = (((driftCloud.x + elapsedSeconds * driftCloud.speed) % 1.3) - 0.15) * canvasWidth - parallaxX * driftCloud.depth;
+                    drawCloud(cloudX, driftCloud.y * canvasHeight - parallaxY * driftCloud.depth, driftCloud.scale * Math.min(1.2, canvasWidth / 500), 0.75);
+                });
+                const bobOffset = isReducedMotion ? 0 : Math.sin(elapsedSeconds * 1.1) * 3;
+                blocks.slice().sort((blockA, blockB) => blockA.y - blockB.y).forEach((townBlock) => drawHouseStack(townBlock, bobOffset));
+                clouds.filter(({ depth }) => depth >= 0.6).forEach((driftCloud) => {
+                    const cloudX = (((driftCloud.x + elapsedSeconds * driftCloud.speed * 1.6) % 1.3) - 0.15) * canvasWidth - parallaxX * driftCloud.depth;
+                    drawCloud(cloudX, (driftCloud.y * 0.5 + 0.55) * canvasHeight - parallaxY * driftCloud.depth, driftCloud.scale * 1.3 * Math.min(1.2, canvasWidth / 500), 0.9);
+                });
+                poofParticles.forEach((poofParticle) => {
+                    context.fillStyle = `rgba(255, 255, 255, ${1 - poofParticle.age / 0.6})`;
+                    context.beginPath();
+                    context.arc(poofParticle.x, poofParticle.y, 4 + poofParticle.age * 10, 0, Math.PI * 2);
+                    context.fill();
+                });
+                if (hoverPoint && activePointerId === -1) {
+                    context.strokeStyle = isNight ? 'rgba(255, 255, 255, 0.6)' : 'rgba(14, 48, 90, 0.45)';
+                    context.setLineDash([3, 3]);
+                    context.beginPath();
+                    context.arc(hoverPoint.x, hoverPoint.y, activeTool === 'erase' ? ERASE_RADIUS : brushSize() * 0.6, 0, Math.PI * 2);
+                    context.stroke();
+                    context.setLineDash([]);
+                }
+            }
+            function isLoopAllowed() {
+                return !isReducedMotion && isVisible && !document.hidden;
+            }
+            function runFrame(frameTime) {
+                frameId = 0;
+                if (!isLoopAllowed()) {
+                    lastFrameTime = 0;
+                    return;
+                }
+                const deltaSeconds = lastFrameTime ? Math.min(0.1, (frameTime - lastFrameTime) / 1000) : 0.016;
+                lastFrameTime = frameTime;
+                elapsedSeconds += deltaSeconds;
+                for (let particleIndex = poofParticles.length - 1; particleIndex >= 0; particleIndex--) {
+                    const poofParticle = poofParticles[particleIndex];
+                    poofParticle.age += deltaSeconds;
+                    poofParticle.x += poofParticle.velocityX * deltaSeconds;
+                    poofParticle.y += poofParticle.velocityY * deltaSeconds;
+                    if (poofParticle.age > 0.6)
+                        poofParticles.splice(particleIndex, 1);
+                }
+                if (frameTime - lastDrawTime >= options.frameIntervalMs) {
+                    lastDrawTime = frameTime;
+                    drawSky();
+                }
+                frameId = requestAnimationFrame(runFrame);
+            }
+            function refreshLoop() {
+                if (!isLoopAllowed() && frameId) {
+                    cancelAnimationFrame(frameId);
+                    frameId = 0;
+                }
+                if (!frameId && isLoopAllowed())
+                    frameId = requestAnimationFrame(runFrame);
+            }
+            function redrawIfStill() {
+                if (!frameId)
+                    drawSky();
+            }
+            function toCanvasPoint(pointerEvent) {
+                const canvasRect = canvasElement.getBoundingClientRect();
+                return { x: pointerEvent.clientX - canvasRect.left, y: pointerEvent.clientY - canvasRect.top };
+            }
+            function playDemoStroke() {
+                if (hasUserInteracted || blocks.length)
+                    return;
+                strokeCounter += 1;
+                lastPlacedPoint = null;
+                const strokePoints = DEMO_STROKE.map(([fractionX, fractionY]) => ({ x: fractionX * canvasWidth, y: fractionY * canvasHeight }));
+                if (isReducedMotion) {
+                    strokePoints.forEach(({ x, y }) => extendStroke(x, y));
+                    lastPlacedPoint = null;
+                    redrawIfStill();
+                    return;
+                }
+                let pointIndex = 0;
+                const drawNextSegment = () => {
+                    if (hasUserInteracted || pointIndex >= strokePoints.length) {
+                        lastPlacedPoint = null;
+                        return;
+                    }
+                    extendStroke(strokePoints[pointIndex].x, strokePoints[pointIndex].y);
+                    pointIndex += 1;
+                    demoTimerId = window.setTimeout(drawNextSegment, 110);
+                };
+                drawNextSegment();
+            }
+            const handlePointerDown = (pointerEvent) => {
+                hasUserInteracted = true;
+                activePointerId = pointerEvent.pointerId;
+                canvasElement.setPointerCapture(pointerEvent.pointerId);
+                const canvasPoint = toCanvasPoint(pointerEvent);
+                if (activeTool === 'draw') {
+                    strokeCounter += 1;
+                    lastPlacedPoint = null;
+                    extendStroke(canvasPoint.x, canvasPoint.y);
+                }
+                else
+                    eraseNear(canvasPoint.x, canvasPoint.y);
+                redrawIfStill();
+            };
+            const handlePointerMove = (pointerEvent) => {
+                const canvasPoint = toCanvasPoint(pointerEvent);
+                pointerFraction = { x: canvasPoint.x / canvasWidth, y: canvasPoint.y / canvasHeight };
+                hoverPoint = canvasPoint;
+                if (pointerEvent.pointerId === activePointerId) {
+                    if (activeTool === 'draw')
+                        extendStroke(canvasPoint.x, canvasPoint.y);
+                    else
+                        eraseNear(canvasPoint.x, canvasPoint.y);
+                }
+                redrawIfStill();
+            };
+            const handlePointerUp = (pointerEvent) => {
+                if (pointerEvent.pointerId !== activePointerId)
+                    return;
+                activePointerId = -1;
+                lastPlacedPoint = null;
+            };
+            const handlePointerLeave = () => {
+                hoverPoint = null;
+                pointerFraction = { x: 0.5, y: 0.5 };
+                redrawIfStill();
+            };
+            const toolHandlers = toolButtons.map((toolButton) => {
+                const handleToolClick = () => {
+                    activeTool = toolButton.dataset.tool || 'draw';
+                    toolButtons.forEach((otherButton) => otherButton.setAttribute('aria-pressed', String(otherButton === toolButton)));
+                };
+                toolButton.addEventListener('click', handleToolClick);
+                return handleToolClick;
+            });
+            const styleHandlers = styleButtons.map((styleButton) => {
+                const handleStyleClick = () => {
+                    activeStyle = STYLE_MAP[styleButton.dataset.style || 'harbor'] || STYLE_MAP.harbor;
+                    styleButtons.forEach((otherButton) => otherButton.setAttribute('aria-pressed', String(otherButton === styleButton)));
+                    redrawIfStill();
+                };
+                styleButton.addEventListener('click', handleStyleClick);
+                return handleStyleClick;
+            });
+            const handleUndoClick = () => {
+                hasUserInteracted = true;
+                const lastStrokeId = blocks.reduce((highestId, townBlock) => Math.max(highestId, townBlock.strokeId), -1);
+                for (let blockIndex = blocks.length - 1; blockIndex >= 0; blockIndex--) {
+                    if (blocks[blockIndex].strokeId === lastStrokeId)
+                        blocks.splice(blockIndex, 1);
+                }
+                houseCountDisplay.textContent = String(blocks.reduce((total, townBlock) => total + townBlock.storeyCount, 0));
+                redrawIfStill();
+            };
+            const handleClearClick = () => {
+                hasUserInteracted = true;
+                blocks.forEach((townBlock) => poofParticles.push({ x: townBlock.x, y: townBlock.y - townBlock.size * 0.5, velocityX: (Math.random() - 0.5) * 80, velocityY: -60, age: 0 }));
+                blocks.length = 0;
+                houseCountDisplay.textContent = '0';
+                redrawIfStill();
+            };
+            const handleVisibilityChange = () => {
+                lastFrameTime = 0;
+                refreshLoop();
+            };
+            canvasElement.addEventListener('pointerdown', handlePointerDown);
+            canvasElement.addEventListener('pointermove', handlePointerMove);
+            canvasElement.addEventListener('pointerup', handlePointerUp);
+            canvasElement.addEventListener('pointercancel', handlePointerUp);
+            canvasElement.addEventListener('pointerleave', handlePointerLeave);
+            undoButton.addEventListener('click', handleUndoClick);
+            clearButton.addEventListener('click', handleClearClick);
+            document.addEventListener('visibilitychange', handleVisibilityChange);
+            let hasPlayedDemo = false;
+            const visibilityObserver = 'IntersectionObserver' in window
+                ? new IntersectionObserver((entryList) => {
+                    isVisible = entryList[entryList.length - 1].isIntersecting;
+                    lastFrameTime = 0;
+                    refreshLoop();
+                    if (isVisible && options.autoDemo && !hasPlayedDemo) {
+                        hasPlayedDemo = true;
+                        demoTimerId = window.setTimeout(playDemoStroke, 400);
+                    }
+                })
+                : null;
+            visibilityObserver?.observe(root);
+            const resizeObserver = 'ResizeObserver' in window ? new ResizeObserver(resizeCanvas) : null;
+            resizeObserver?.observe(canvasElement);
+            resizeCanvas();
+            // With Reduce Motion the sample town is placed at once, so the canvas never starts empty.
+            if (options.autoDemo && isReducedMotion) {
+                hasPlayedDemo = true;
+                playDemoStroke();
+            }
+            refreshLoop();
+            return () => {
+                if (frameId)
+                    cancelAnimationFrame(frameId);
+                window.clearTimeout(demoTimerId);
+                visibilityObserver?.disconnect();
+                resizeObserver?.disconnect();
+                canvasElement.removeEventListener('pointerdown', handlePointerDown);
+                canvasElement.removeEventListener('pointermove', handlePointerMove);
+                canvasElement.removeEventListener('pointerup', handlePointerUp);
+                canvasElement.removeEventListener('pointercancel', handlePointerUp);
+                canvasElement.removeEventListener('pointerleave', handlePointerLeave);
+                undoButton.removeEventListener('click', handleUndoClick);
+                clearButton.removeEventListener('click', handleClearClick);
+                document.removeEventListener('visibilitychange', handleVisibilityChange);
+                toolButtons.forEach((toolButton, buttonIndex) => toolButton.removeEventListener('click', toolHandlers[buttonIndex]));
+                styleButtons.forEach((styleButton, buttonIndex) => styleButton.removeEventListener('click', styleHandlers[buttonIndex]));
+            };
+        }
+
+        mount(document.querySelector('[data-tessera-root]'), { autoDemo: true, frameIntervalMs: 33 })
+      })()
+    </script>
+  </body>
+</html>
