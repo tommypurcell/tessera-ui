@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "name": "application-orbit-date-reel",
+  "title": "Orbit Date Reel",
+  "description": "A send-later scheduler built from 3D cylinder reels for day, hour, minute and AM or PM: rows ride a real rotateX drum, fade toward the edges and swell under a glass selection band. Flick with momentum, scroll, tap a row or use the keys; quick chips spin every reel to a preset with a staggered roll, the summary reads the choice in words and past times are flagged.",
+  "category": "application/forms",
+  "section": "form-inputs",
+  "tier": "pro",
+  "frameworks": ["html", "react"],
+  "styling": "tailwind",
+  "tags": ["date picker", "time picker", "wheel", "reel", "schedule", "send later", "3d", "momentum", "spinbutton"],
+  "useWhen": [
+    "Picking a near-future moment (send later, remind me, schedule a post) where a day plus a time matters more than a month grid.",
+    "Touch-first or mobile-style UI where flicking a wheel is faster than typing a time.",
+    "You want presets and free choice in one place: chips for the common answers, reels for everything else."
+  ],
+  "avoidWhen": [
+    "People pick dates far ahead or need to see weeks at a glance; use `application-date-picker` or `application-date-range-picker`.",
+    "Only a duration is needed, not a moment in time; use `application-swipe-dial-duration`.",
+    "Exact minutes matter (logging a time to the minute); set `minuteStep` to 1 or use a typed time input instead."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The four reels share one row at every width: the day reel takes the most room and uses a 15 px label below 640 px, numbers stay centred, and the chips and Schedule button wrap onto two lines on narrow cards; the reel area is a fixed 216 px tall so it never jumps.",
+  "accessibility": [
+    "Each reel is a focusable spinbutton with aria-valuenow and aria-valuetext; Arrow Up and Down step, Page Up and Down jump (a week, three hours, fifteen minutes) and Home and End go to the ends.",
+    "The chips are toggle buttons with aria-pressed that matches the current choice, and Schedule disables with a written warning when the time has passed.",
+    "Under prefers-reduced-motion reels jump straight to their value with no roll-in, flick momentum or tick pulse."
+  ],
+  "compatibleWith": ["application-date-picker", "application-swipe-dial-duration", "application-date-range-picker"],
+  "variants": [
+    {
+      "id": "orbit-date-reel-1",
+      "title": "Send-later reel picker",
+      "description": "A white card that reads Tomorrow at 9:00 AM over four 3D reels with a pale sky glass band, preset chips and a Schedule button.",
+      "source": {
+        "html": "../../../../public/examples/application/orbit-date-reel/1.html",
+        "tsx": "tsx/OrbitDateReelVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": ["resting", "dragging", "spinning", "preset", "past-time", "scheduled", "focus-visible"],
+      "accessibility": ["The chosen moment is spelled out in the summary, not only shown in the band."]
+    },
+    {
+      "id": "orbit-date-reel-1-dark",
+      "title": "Send-later reel picker (Dark)",
+      "description": "The same picker on gray-900 with a glowing sky band, white centred rows and a bright sky Schedule button.",
+      "source": {
+        "html": "../../../../public/examples/application/orbit-date-reel/1-dark.html",
+        "tsx": "tsx/OrbitDateReelVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": ["resting", "dragging", "spinning", "preset", "past-time", "scheduled", "focus-visible"],
+      "accessibility": ["Centred rows are white and side rows gray-500 on gray-900, keeping the selection readable."]
+    }
+  ]
+}
