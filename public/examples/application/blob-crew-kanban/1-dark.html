@@ -58,7 +58,7 @@
       </div>
       <p data-live-region class="sr-only" aria-live="polite"></p>
       <ul data-card-template hidden>
-        <li data-card data-column="todo" class="group/card relative list-none rounded-xl border border-white/[0.07] bg-gray-800/80 shadow-[0_1px_2px_rgba(0,0,0,0.4)] data-[column=working]:border-violet-400/30 data-[column=shipped]:border-emerald-400/30 data-[column=shipped]:bg-emerald-400/[0.07] p-2 pr-2.5 transition-[translate,box-shadow] duration-200 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+        <li data-card data-column="todo" class="group/card relative list-none rounded-xl border border-white/[0.07] bg-gray-800/80 shadow-[0_1px_2px_rgba(0,0,0,0.4)] data-[column=working]:border-violet-400/30 data-[column=shipped]:border-emerald-400/30 data-[column=shipped]:bg-emerald-400/[0.07] p-1.5 sm:p-2 sm:pr-2.5 transition-[translate,box-shadow] duration-200 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
           <div class="flex items-center justify-between gap-1 text-[10px] leading-4">
             <span data-card-number class="tabular-nums text-gray-500">#400</span>
             <span class="flex min-w-0 items-center gap-1 text-gray-400"><span data-card-tag-dot class="size-1.5 shrink-0 rounded-full"></span><span data-card-tag class="truncate">Feature</span></span>
@@ -123,6 +123,7 @@
             return blobElement;
         }
         function mount(root, options) {
+            const visibleLimitMap = root.clientWidth < 400 ? { todo: 2, working: 2, ready: 2, shipped: 2 } : VISIBLE_LIMIT_MAP;
             const boardElement = root.querySelector('[data-board]');
             const carryLayer = root.querySelector('[data-carry-layer]');
             const cardTemplate = root.querySelector('[data-card-template] [data-card]');
@@ -244,7 +245,7 @@
             }
             function trimColumn(columnId) {
                 const columnCards = cardsIn(columnId);
-                while (columnCards.length > VISIBLE_LIMIT_MAP[columnId]) {
+                while (columnCards.length > visibleLimitMap[columnId]) {
                     const oldestCard = columnCards.pop();
                     cards.splice(cards.indexOf(oldestCard), 1);
                     oldestCard.element.remove();
@@ -321,7 +322,7 @@
             async function startNextCard() {
                 const idleAgentIndex = crewAgents.findIndex((agent) => agent.busyCardNumber === 0);
                 const nextCard = cardsIn('todo')[0];
-                if (idleAgentIndex < 0 || !nextCard || cardsIn('working').length >= VISIBLE_LIMIT_MAP.working)
+                if (idleAgentIndex < 0 || !nextCard || cardsIn('working').length >= visibleLimitMap.working)
                     return false;
                 const agent = crewAgents[idleAgentIndex];
                 agent.busyCardNumber = nextCard.cardNumber;
@@ -379,7 +380,7 @@
                     isCarrying = true;
                     refreshCounts();
                     const finishedCard = cardsIn('working').find((boardCard) => boardCard.progress >= 100);
-                    if (finishedCard && cardsIn('ready').length < VISIBLE_LIMIT_MAP.ready) {
+                    if (finishedCard && cardsIn('ready').length < visibleLimitMap.ready) {
                         await finishCard(finishedCard);
                     }
                     else {
@@ -388,7 +389,7 @@
                             renderCardStatus(boardCard);
                         });
                         const didStart = Math.random() < 0.7 ? await startNextCard() : false;
-                        if (!didStart && cardsIn('todo').length < VISIBLE_LIMIT_MAP.todo) {
+                        if (!didStart && cardsIn('todo').length < visibleLimitMap.todo) {
                             const beforeRects = captureCardRects();
                             const newCard = createCard('todo');
                             playFlip(beforeRects);
@@ -399,7 +400,7 @@
                     isCarrying = false;
                     refreshCounts();
                     const isIdle = performance.now() - lastInteractionTime > IDLE_AUTO_APPROVE_MS;
-                    if (options.autoApprove && isIdle && cardsIn('ready').length >= VISIBLE_LIMIT_MAP.ready)
+                    if (options.autoApprove && isIdle && cardsIn('ready').length >= visibleLimitMap.ready)
                         await approveReadyCards();
                 }
                 scheduleNextStep();
@@ -438,6 +439,7 @@
             createCard('todo');
             createCard('todo');
             createCard('todo');
+            trimColumn('todo');
             refreshClock();
             refreshCounts();
             approveButton.addEventListener('click', handleApproveClick);

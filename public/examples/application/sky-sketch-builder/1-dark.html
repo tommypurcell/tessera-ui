@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en" class="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A little world, by hand.</title><link rel="stylesheet" href="/component.css"><script src="/component.js" defer></script></head><body style="margin:0;padding:16px;background:#0c1417"><section class="tessera-sky-sketch-builder" data-tessera-root data-theme="dark"><style>
+.tessera-sky-sketch-builder{--paper:#faf9f6;--surface:#fff;--ink:#202929;--muted:#65706c;--line:#dedfd8;--accent:#1a806c;--soft:#e4eee8;position:relative;isolation:isolate;box-sizing:border-box;width:100%;max-width:880px;margin:auto;border:1px solid var(--line);border-radius:24px;padding:24px;background:radial-gradient(circle at var(--pointer-x,70%) var(--pointer-y,0%),color-mix(in srgb,var(--accent) 9%,transparent),transparent 60%),var(--paper);color:var(--ink);font:14px/1.45 ui-sans-serif,system-ui,sans-serif;overflow:hidden}
+.tessera-sky-sketch-builder[data-theme=dark]{--paper:#121d20;--surface:#1b292d;--ink:#f0f1e5;--muted:#a0b8b5;--line:#34474a;--accent:#9be8be;--soft:#263e38}
+.tessera-sky-sketch-builder *{box-sizing:border-box} .tessera-sky-sketch-builder [hidden]{display:none!important} .tessera-sky-sketch-builder header{display:flex;justify-content:space-between;gap:18px;align-items:start;margin-bottom:20px} .tessera-sky-sketch-builder .eyebrow{font:10px ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin:0 0 6px} .tessera-sky-sketch-builder h2{font:500 clamp(24px,4vw,34px)/1.08 Georgia,serif;letter-spacing:-.04em;margin:0} .tessera-sky-sketch-builder .subtitle{font-size:12px;color:var(--muted);margin:8px 0 0;max-width:470px} .tessera-sky-sketch-builder .edition{font:10px ui-monospace,monospace;border:1px solid var(--line);border-radius:50%;width:36px;height:36px;display:grid;place-items:center;flex-shrink:0} .tessera-sky-sketch-builder button,.tessera-sky-sketch-builder input,.tessera-sky-sketch-builder select{font:inherit} .tessera-sky-sketch-builder button{cursor:pointer;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);padding:8px 14px;transition:transform .25s,background .25s,box-shadow .25s} .tessera-sky-sketch-builder button:hover{transform:translateY(-2px);box-shadow:0 5px 15px #0001} .tessera-sky-sketch-builder button[aria-pressed=true],.tessera-sky-sketch-builder button[aria-selected=true],.tessera-sky-sketch-builder .primary{background:var(--accent);border-color:var(--accent);color:var(--paper)} .tessera-sky-sketch-builder button:disabled{opacity:.45;cursor:default} .tessera-sky-sketch-builder :focus-visible{outline:3px solid var(--accent);outline-offset:3px} .tessera-sky-sketch-builder input[type=range]{accent-color:var(--accent);min-width:0;max-width:100%} .tessera-sky-sketch-builder .toolbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:14px 0 0} .tessera-sky-sketch-builder .toolbar button{font-size:11px;padding:7px 12px} .tessera-sky-sketch-builder .visual{position:relative;min-width:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)} .tessera-sky-sketch-builder canvas{display:block;width:100%;height:280px} .tessera-sky-sketch-builder .meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;font:10px ui-monospace,monospace;color:var(--muted)} .tessera-sky-sketch-builder [role=status]{min-height:15px} .tessera-sky-sketch-builder .badge{border:1px solid var(--line);padding:5px 9px;border-radius:99px;font-size:10px} .tessera-sky-sketch-builder .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:500px){.tessera-sky-sketch-builder{padding:16px;border-radius:18px} .tessera-sky-sketch-builder header{margin-bottom:14px;gap:8px} .tessera-sky-sketch-builder h2{font-size:25px} .tessera-sky-sketch-builder canvas{height:240px} .tessera-sky-sketch-builder .edition{width:28px;height:28px}}
+@media(prefers-reduced-motion:reduce){.tessera-sky-sketch-builder *,.tessera-sky-sketch-builder *::before,.tessera-sky-sketch-builder *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.tessera-sky-sketch-builder canvas{height:290px;touch-action:none;cursor:crosshair}.tessera-sky-sketch-builder .sky-note{position:absolute;bottom:14px;left:16px;font:9px ui-monospace,monospace;letter-spacing:.12em;color:#547079;pointer-events:none}</style><header><div><p class="eyebrow">Cloudworks / sketchpad 01</p><h2>A little world, by hand.</h2><p class="subtitle">Draw a path. Let a neighborhood find its feet.</p></div><span class="edition" aria-hidden="true">✳</span></header><div class="visual"><canvas aria-label="Draw floating houses in the sky" tabindex="0"></canvas><span class="sky-note">DRAG TO BUILD · TAP TO PLANT</span></div><div class="toolbar"><button data-tool="draw" aria-pressed="true">✎ Build</button><button data-tool="erase" aria-pressed="false">⌫ Erase</button><button data-undo>↶ Undo</button><button data-palette>◒ Palette</button><button data-clear>Clear</button></div><div class="toolbar" data-colors hidden><button data-color="#bb735a" aria-label="Terracotta" style="background:#bb735a">Clay</button><button data-color="#4e8681" aria-label="Teal" style="background:#4e8681">Tide</button><button data-color="#7b709b" aria-label="Violet" style="background:#7b709b">Dusk</button></div><div class="meta"><span role="status">6 homes above the clouds</span><span>YOUR OWN SMALL ORBIT</span></div></section><script>"use strict";
+function mount(root, options) {
+    const cleanupTasks = [];
+    const query = (selector) => root.querySelector(selector);
+    const all = (selector) => Array.from(root.querySelectorAll(selector));
+    const isDark = root.dataset.theme === 'dark';
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const on = (element, type, handler) => { element.addEventListener(type, handler); cleanupTasks.push(() => element.removeEventListener(type, handler)); };
+    const emit = (value) => root.dispatchEvent(new CustomEvent('tessera-action', { detail: value }));
+    const setStatus = (value) => { const statusElement = query('[role="status"]'); if (statusElement)
+        statusElement.textContent = value; };
+    const drawLoop = (drawFrame) => {
+        let frameId = 0, previousTime = 0, activeTime = 0, lastPaintTime = 0, isVisible = true;
+        const draw = (time) => { if (time - lastPaintTime < (motionQuery.matches ? 120 : 32)) {
+            frameId = requestAnimationFrame(draw);
+            return;
+        } ; lastPaintTime = time; const delta = Math.min(50, time - (previousTime || time)); previousTime = time; if (isVisible && !document.hidden) {
+            if (!motionQuery.matches)
+                activeTime += delta;
+            drawFrame(activeTime / 1000, motionQuery.matches ? 0 : delta / 1000);
+        } frameId = requestAnimationFrame(draw); };
+        const observer = new IntersectionObserver(([entry]) => { isVisible = entry.isIntersecting; previousTime = 0; });
+        observer.observe(root);
+        frameId = requestAnimationFrame(draw);
+        cleanupTasks.push(() => { cancelAnimationFrame(frameId); observer.disconnect(); });
+    };
+    const createCanvas = (selector, width = 720, height = 300) => {
+        const canvasElement = query(selector);
+        const context = canvasElement.getContext('2d');
+        const resize = () => { const ratio = Math.min(2, window.devicePixelRatio || 1); canvasElement.width = width * ratio; canvasElement.height = height * ratio; context.setTransform(ratio, 0, 0, ratio, 0, 0); };
+        resize();
+        const observer = new ResizeObserver(resize);
+        observer.observe(canvasElement);
+        cleanupTasks.push(() => observer.disconnect());
+        return { canvasElement, context, width, height };
+    };
+    on(root, 'pointermove', (pointerEvent) => { const position = pointerEvent; const bounds = root.getBoundingClientRect(); root.style.setProperty('--pointer-x', ((position.clientX - bounds.left) / bounds.width * 100) + '%'); root.style.setProperty('--pointer-y', ((position.clientY - bounds.top) / bounds.height * 100) + '%'); });
+    const { canvasElement, context, width, height } = createCanvas('canvas', 720, 320);
+    let roofColor = '#bb735a', tool = 'draw', isDrawing = false, lastX = -100, lastY = -100;
+    const homes = Array.from({ length: 6 }, (_, homeIndex) => ({ x: 160 + homeIndex * 75, y: 155 + Math.sin(homeIndex * 1.4) * 30, levels: 2 + homeIndex % 3, color: roofColor, born: -5 }));
+    let phaseTime = 0;
+    function plantHome(pointerEvent) {
+        const bounds = canvasElement.getBoundingClientRect(), positionX = (pointerEvent.clientX - bounds.left) / bounds.width * width, positionY = (pointerEvent.clientY - bounds.top) / bounds.height * height;
+        if (tool === 'erase') {
+            const closest = homes.findIndex(home => Math.hypot(home.x - positionX, home.y - positionY) < 40);
+            if (closest >= 0)
+                homes.splice(closest, 1);
+        }
+        else if (Math.hypot(positionX - lastX, positionY - lastY) > 34) {
+            if (homes.length >= Math.max(1, options.maxHomes))
+                homes.shift();
+            homes.push({ x: positionX, y: positionY, levels: 2 + Math.floor(Math.random() * 3), color: roofColor, born: phaseTime });
+            lastX = positionX;
+            lastY = positionY;
+        }
+        setStatus(homes.length + ' homes above the clouds');
+        emit(String(homes.length));
+    }
+    on(canvasElement, 'pointerdown', event => { const pointerEvent = event; isDrawing = true; lastX = -100; canvasElement.setPointerCapture(pointerEvent.pointerId); plantHome(pointerEvent); });
+    on(canvasElement, 'pointermove', event => { if (isDrawing)
+        plantHome(event); });
+    on(canvasElement, 'pointerup', () => { isDrawing = false; });
+    on(canvasElement, 'pointercancel', () => { isDrawing = false; });
+    on(canvasElement, 'keydown', event => { const keyEvent = event; if (keyEvent.key === 'Enter' || keyEvent.key === ' ') {
+        keyEvent.preventDefault();
+        homes.push({ x: 120 + Math.random() * 480, y: 130 + Math.random() * 80, levels: 3, color: roofColor, born: phaseTime });
+        setStatus(homes.length + ' homes above the clouds');
+    } });
+    all('[data-tool]').forEach(button => on(button, 'click', () => { tool = button.dataset.tool; all('[data-tool]').forEach(option => option.setAttribute('aria-pressed', String(option === button))); }));
+    on(query('[data-palette]'), 'click', () => { query('[data-colors]').hidden = !query('[data-colors]').hidden; });
+    all('[data-color]').forEach(button => on(button, 'click', () => { roofColor = button.dataset.color; query('[data-colors]').hidden = true; }));
+    on(query('[data-undo]'), 'click', () => { homes.pop(); setStatus(homes.length + ' homes above the clouds'); });
+    on(query('[data-clear]'), 'click', () => { homes.splice(0); setStatus('A fresh sky. Draw anywhere.'); });
+    drawLoop(phase => {
+        phaseTime = phase;
+        const skyGradient = context.createLinearGradient(0, 0, 0, height);
+        skyGradient.addColorStop(0, isDark ? '#19364a' : '#cfe9e9');
+        skyGradient.addColorStop(1, isDark ? '#304b58' : '#f8efe3');
+        context.fillStyle = skyGradient;
+        context.fillRect(0, 0, width, height);
+        for (let cloudIndex = 0; cloudIndex < 9; cloudIndex++) {
+            const cloudX = (cloudIndex * 113 + phase * 4) % 850 - 60, cloudY = 45 + (cloudIndex % 3) * 100;
+            context.fillStyle = isDark ? '#e2f6fa0a' : '#ffffff85';
+            context.beginPath();
+            context.ellipse(cloudX, cloudY, 75, 13, 0, 0, Math.PI * 2);
+            context.fill();
+        }
+        homes.forEach((home, homeIndex) => { const growth = motionQuery.matches ? 1 : Math.min(1, (phase - home.born) * 2.5); context.save(); context.translate(home.x, home.y + Math.sin(phase + homeIndex) * 3); context.scale(growth, growth); context.fillStyle = '#54766a'; context.beginPath(); context.moveTo(-22, 6); context.lineTo(18, 7); context.lineTo(5, 32); context.lineTo(-9, 25); context.closePath(); context.fill(); context.fillStyle = '#8ba883'; context.beginPath(); context.ellipse(0, 5, 25, 8, 0, 0, Math.PI * 2); context.fill(); for (let levelIndex = 0; levelIndex < home.levels; levelIndex++) {
+            const buildingY = -levelIndex * 25;
+            context.fillStyle = levelIndex % 2 ? '#e8d5ae' : '#f6e8c9';
+            context.fillRect(-15, buildingY - 23, 30, 25);
+            context.fillStyle = '#b4a78d';
+            context.fillRect(12, buildingY - 23, 5, 25);
+            context.fillStyle = home.color;
+            context.beginPath();
+            context.moveTo(-19, buildingY - 23);
+            context.lineTo(0, buildingY - 39);
+            context.lineTo(20, buildingY - 23);
+            context.closePath();
+            context.fill();
+            context.fillStyle = isDark ? '#fcd990' : '#376777';
+            context.fillRect(-8, buildingY - 16, 6, 8);
+            context.fillRect(4, buildingY - 16, 5, 8);
+            context.fillStyle = '#846650';
+            context.fillRect(-3, buildingY - 7, 6, 9);
+        } context.restore(); });
+    });
+    return () => cleanupTasks.reverse().forEach(cleanup => cleanup());
+}
+mount(document.querySelector('.tessera-sky-sketch-builder'), { "maxHomes": 80 });
+</script></body></html>
