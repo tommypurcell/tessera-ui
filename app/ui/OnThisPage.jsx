@@ -23,7 +23,7 @@ export default function OnThisPage({ items, markdownHref }) {
   }, [items])
 
   return (
-    <nav aria-label="On this page" className="sticky top-24 hidden w-56 shrink-0 self-start xl:block">
+    <nav aria-label="On this page" className="sticky top-24 hidden w-56 shrink-0 self-start 2xl:block">
       <p className="text-sm text-gray-500">On this page</p>
       <ul className="mt-4 space-y-2.5 text-sm">
         {items.map(({ id, label, className }) => (

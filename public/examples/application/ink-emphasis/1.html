@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" class="font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ink Emphasis</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+    <style>
+      /* Marks draw in order once the copy scrolls into view. Before that the words read as plain text. */
+      .ink-mark { position: relative; white-space: nowrap; }
+      .ink-mark > svg { position: absolute; pointer-events: none; overflow: visible; }
+      .ink-mark path { fill: none; stroke: var(--ink-stroke); stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+      [data-ink-state='drawn'] .ink-mark path { transition: stroke-dashoffset var(--ink-duration, 700ms) cubic-bezier(0.6, 0, 0.3, 1) var(--ink-delay, 0ms); stroke-dashoffset: 0; }
+
+      /* marker: a highlighter swipe behind the words */
+      .ink-marker::before { content: ''; position: absolute; inset: 0.08em -0.18em 0.02em; z-index: -1; border-radius: 0.2em 0.35em 0.25em 0.4em; background: var(--ink-marker); transform: scaleX(0) skewX(-8deg); transform-origin: 0 50%; }
+      [data-ink-state='drawn'] .ink-marker { color: var(--ink-marker-text); transition: color 200ms ease calc(var(--ink-delay, 0ms) + 260ms); }
+      [data-ink-state='drawn'] .ink-marker::before { transition: transform 620ms cubic-bezier(0.7, 0, 0.25, 1) var(--ink-delay, 0ms); transform: scaleX(1) skewX(-8deg); }
+
+      /* strike: a quick pen line through the old value, which then fades back */
+      .ink-strike { transition: color 400ms ease var(--ink-delay, 0ms); }
+      .ink-strike > svg { left: -0.1em; right: -0.1em; top: 0.3em; width: calc(100% + 0.2em); height: 0.5em; }
+      [data-ink-state='drawn'] .ink-strike { color: var(--ink-faded); transition-delay: calc(var(--ink-delay, 0ms) + 300ms); }
+
+      /* squiggle: a wavy underline drawn left to right */
+      .ink-squiggle > svg { left: 0; bottom: -0.36em; width: 100%; height: 0.42em; }
+
+      /* circle: a loose hand drawn loop around one word */
+      .ink-circle > svg { left: -0.3em; top: -0.3em; width: calc(100% + 0.6em); height: calc(100% + 0.64em); }
+
+      /* outline: letters start as a stroke and fill from left to right */
+      .ink-outline { color: transparent; -webkit-text-stroke: 1px var(--ink-ink); background: linear-gradient(90deg, var(--ink-ink) 50%, transparent 50%) 100% 0 / 200% 100% no-repeat; -webkit-background-clip: text; background-clip: text; }
+      [data-ink-state='drawn'] .ink-outline { transition: background-position 800ms cubic-bezier(0.6, 0, 0.3, 1) var(--ink-delay, 0ms); background-position: 0 0; }
+
+      /* block: a solid bar wipes across, and the word is there when it leaves */
+      .ink-block { display: inline-block; }
+      .ink-block::after { content: ''; position: absolute; inset: 0.06em -0.08em; background: var(--ink-block); transform: scaleX(0); transform-origin: 0 50%; }
+      [data-ink-state='waiting'] .ink-block { color: transparent; }
+      [data-ink-state='drawn'] .ink-block { animation: ink-block-text 900ms steps(1, end) var(--ink-delay, 0ms) both; }
+      [data-ink-state='drawn'] .ink-block::after { animation: ink-block-wipe 900ms cubic-bezier(0.7, 0, 0.3, 1) var(--ink-delay, 0ms) both; }
+      @keyframes ink-block-text { 0% { color: transparent; } 50%, 100% { color: inherit; } }
+      @keyframes ink-block-wipe { 0% { transform: scaleX(0); transform-origin: 0 50%; } 49.9% { transform: scaleX(1); transform-origin: 0 50%; } 50% { transform: scaleX(1); transform-origin: 100% 50%; } 100% { transform: scaleX(0); transform-origin: 100% 50%; } }
+
+      @media (prefers-reduced-motion: reduce) {
+        .ink-root .ink-mark path { stroke-dashoffset: 0; transition: none; }
+        .ink-root .ink-marker::before { transform: scaleX(1) skewX(-8deg); transition: none; }
+        .ink-root .ink-marker { color: var(--ink-marker-text); transition: none; }
+        .ink-root .ink-outline { background-position: 0 0; transition: none; }
+        .ink-root .ink-strike { color: var(--ink-faded); transition: none; }
+        .ink-root .ink-block, .ink-root .ink-block::after { animation: none; color: inherit; }
+      }
+    </style>
+  </head>
+  <body class="mx-auto max-w-2xl bg-white p-4 sm:p-6">
+    <section data-tessera-root class="ink-root w-full rounded-2xl border border-gray-200 bg-white p-6 sm:p-8 [--ink-block:#4f46e5] [--ink-faded:#a1a1a2] [--ink-ink:#151516] [--ink-marker:#fde68a] [--ink-marker-text:#151516] [--ink-stroke:#e11d48]" data-ink-state="waiting" aria-labelledby="ink-emphasis-title">
+      <div class="flex items-center justify-between gap-3">
+        <p class="text-xs font-medium tracking-wide uppercase text-indigo-600">Case study</p>
+        <button type="button" data-replay-button class="inline-flex h-7 shrink-0 items-center gap-1.5 rounded-md border px-2.5 text-xs font-medium border-gray-200 text-gray-700 hover:bg-gray-50 focus-visible:ring-indigo-500 focus-visible:ring-offset-white focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"><svg class="size-3" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 1 0 1.6-3.9" /><path d="M2.5 2.5v2.8h2.8" /></svg>Replay</button>
+      </div>
+      <h2 id="ink-emphasis-title" class="mt-4 text-2xl leading-snug font-medium tracking-tight text-balance text-gray-950 sm:text-[1.75rem]">Onboarding used to take <span class="ink-mark ink-strike" data-ink-mark>two weeks<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" stroke-width="2.6" d="M1 6.5 C 22 4.6, 48 6.8, 70 4.4 S 92 4.8, 99 3.6" /></svg></span>. Now it takes <span class="ink-mark ink-marker isolate" data-ink-mark>one afternoon</span>.</h2>
+      <p class="mt-5 text-base/7 text-gray-700">Teams <span class="ink-mark ink-circle" data-ink-mark>stop<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" stroke-width="2" d="M58 4 C 30 1, 4 7, 3 20 C 2 33, 34 38, 60 36 C 86 34, 98 26, 96 16 C 94 6, 70 2, 44 5" /></svg></span> guessing, <span class="ink-mark ink-squiggle" data-ink-mark>ship on Friday<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" stroke-width="1.8" d="M1 6 Q 5 1, 9 5 T 17 5 T 25 5 T 33 5 T 41 5 T 49 5 T 57 5 T 65 5 T 73 5 T 81 5 T 89 5 T 97 5" /></svg></span>, and every change is <span class="ink-mark ink-outline font-semibold" data-ink-mark>reviewed</span> before it goes <span class="ink-mark ink-block font-semibold" data-ink-mark>live</span>.</p>
+      <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-gray-100 pt-4 text-sm">
+        <span class="font-medium text-gray-950">Northwind Freight</span>
+        <span class="text-gray-500">42 people, 3 offices</span>
+      </div>
+    </section>
+
+    <script>
+      ;(function () {
+        'use strict'
+        function mount(root, options) {
+            const replayButton = root.querySelector('[data-replay-button]');
+            const markElements = [...root.querySelectorAll('[data-ink-mark]')];
+            markElements.forEach((markElement, markIndex) => markElement.style.setProperty('--ink-delay', markIndex * options.staggerMs + 'ms'));
+            let replayTimerId = 0;
+            function drawMarks() {
+                root.dataset.inkState = 'drawn';
+            }
+            function replayMarks() {
+                window.clearTimeout(replayTimerId);
+                root.dataset.inkState = 'waiting';
+                void root.offsetWidth;
+                replayTimerId = window.setTimeout(drawMarks, 120);
+            }
+            const visibilityObserver = 'IntersectionObserver' in window
+                ? new IntersectionObserver((entryList) => {
+                    if (entryList.some((entry) => entry.isIntersecting)) {
+                        drawMarks();
+                        visibilityObserver?.disconnect();
+                    }
+                }, { threshold: options.threshold })
+                : null;
+            if (visibilityObserver)
+                visibilityObserver.observe(root);
+            else
+                drawMarks();
+            replayButton.addEventListener('click', replayMarks);
+            return () => {
+                window.clearTimeout(replayTimerId);
+                visibilityObserver?.disconnect();
+                replayButton.removeEventListener('click', replayMarks);
+            };
+        }
+
+        mount(document.querySelector('[data-tessera-root]'), {staggerMs: 420,threshold: 0.4})
+      })()
+    </script>
+  </body>
+</html>

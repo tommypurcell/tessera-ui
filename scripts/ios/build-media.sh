@@ -11,7 +11,7 @@
 # async waits and its second fling lands a few points off, so it ends with a crossfade (xf > 0, raw s)
 # taken while the screen is at rest.
 #
-# Usage: WORK=<dir with raw .mov> zsh scripts/ios/build-media.sh
+# Usage: WORK=<dir with raw .mov> zsh scripts/ios/build-media.sh [slug ...]   (no slugs = every job)
 set -euo pipefail
 ROOT=${0:A:h:h:h}
 OUT=$ROOT/public/ios
@@ -30,10 +30,15 @@ jobs=(
   "liquid-tab-bar|1|3.50|10.90|0|24|1"
   "dock-magnify|2|3.50|35.483|0|27|3"
   "jelly-button|2|3.50|35.50|0|27|3"
+  "glitter-foil-sticker|2|4.00|18.40|0|23|6.3"
+  "swipe-dial-duration|2|4.00|26.00|0|23|9.3"
+  "origin-morph-panel|2|17.50|26.50|0|23|1.8"
+  "voice-mood-capsule|2|4.00|20.00|0|23|4.8"
 )
 
 for job in $jobs; do
   IFS='|' read -r slug speed start end xf crf poster <<< "$job"
+  (( $# == 0 )) || [[ " $* " == *" $slug "* ]] || continue
   src=$SRC/$slug.mov
   base="scale=${W}:${H}:flags=lanczos,setsar=1"
   tail_="setpts=PTS/${speed},fps=30,format=yuv420p"
@@ -50,8 +55,9 @@ for job in $jobs; do
   fi
   $FF -y -v error -i "$src" -an -filter_complex "$graph" -map '[v]' \
     -c:v libx264 -preset slow -crf $crf -profile:v high -pix_fmt yuv420p -movflags +faststart "$OUT/$slug.mp4"
-  $FF -y -v error -ss $((start + poster * speed)) -i "$src" -frames:v 1 \
-    -vf "scale=${W}:${H}:flags=lanczos" -q:v 3 "$OUT/$slug.jpg"
+  # Poster from the finished loop: raw Simulator recordings are variable frame rate (no frames while the
+  # screen is still), so seeking the raw file can land on a later frame.
+  $FF -y -v error -ss $poster -i "$OUT/$slug.mp4" -frames:v 1 -q:v 3 "$OUT/$slug.jpg"
   printf '%-20s %6s KB  %ss\n' $slug $(( $(stat -f %z "$OUT/$slug.mp4") / 1024 )) \
     $(ffprobe -v error -show_entries format=duration -of csv=p=0 "$OUT/$slug.mp4")
 done

@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en" class="dark bg-gray-950 font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lens Ride Picker (dark)</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-md bg-gray-950 p-4 sm:p-6">
+    <section data-tessera-root class="relative w-full overflow-hidden rounded-[2rem] border border-gray-800 bg-gray-950" aria-label="Choose a ride">
+      <div data-ride-map class="relative h-44 overflow-hidden">
+        <svg data-map-layer class="absolute -inset-6 h-[calc(100%+3rem)] w-[calc(100%+3rem)]" viewBox="0 0 400 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="400" height="230" fill="#17181c" />
+          <path d="M300 0 C320 60 380 90 400 100 L400 0 Z" fill="#132a3d" />
+          <rect x="150" y="40" width="70" height="46" rx="6" fill="#173323" />
+          <g stroke="#202227" stroke-width="5"><path d="M0 30 H400 M0 120 H400 M0 200 H400 M60 0 V230 M240 0 V230 M330 0 V230" /></g>
+          <g stroke="#2a2c33" stroke-width="10" stroke-linecap="round"><path d="M0 75 H400 M0 160 H400 M120 0 V230 M285 0 V230" /><path d="M-10 230 L170 0" /></g>
+          <path data-route d="M70 190 L120 160 L120 100 L240 100 L240 60 L300 60" fill="none" stroke="#60a5fa" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 8" />
+          <circle data-route-car r="6" fill="#60a5fa" stroke="#ffffff" stroke-width="2.5" cx="70" cy="190" />
+          <circle cx="300" cy="60" r="7" fill="#111827" stroke="#ffffff" stroke-width="3" />
+          <text x="168" y="68" font-size="9" fill="#9ca3af" font-weight="600">Mercer Square</text>
+        </svg>
+        <p class="absolute top-3 left-3 rounded-full px-3 py-1.5 text-xs font-medium shadow-sm backdrop-blur bg-gray-900/80 text-white ring-1 ring-white/15">Pickup in <span data-pickup-minutes>3</span> min</p>
+      </div>
+      <div class="relative -mt-6 rounded-t-[1.75rem] px-3 pt-2 pb-3 backdrop-blur-xl backdrop-saturate-150 border-t border-white/10 bg-gray-900/75 shadow-[0_-12px_40px_-12px_rgba(0,0,0,0.8)]">
+        <div class="mx-auto mb-2 h-1 w-9 rounded-full bg-white/20" aria-hidden="true"></div>
+        <div class="flex items-baseline justify-between px-2">
+          <h2 class="text-base font-semibold text-white">Choose a ride</h2>
+          <p class="text-xs text-gray-400">Mercer Hotel · 3.4 mi</p>
+        </div>
+        <fieldset class="group relative mt-2" data-ride-list>
+          <legend class="sr-only">Ride type</legend>
+          <div data-ride-lens class="pointer-events-auto absolute inset-x-0 top-0 z-10 h-14 cursor-grab touch-none overflow-hidden rounded-2xl backdrop-blur-[1px] active:cursor-grabbing group-has-[input:focus-visible]:outline-2 group-has-[input:focus-visible]:outline-offset-2 group-has-[input:focus-visible]:outline-blue-500 bg-white/[0.07] shadow-[inset_0_1px_0_rgba(255,255,255,0.35),inset_0_-1px_0_rgba(255,255,255,0.08),inset_1.5px_0_2px_rgba(96,165,250,0.45),inset_-1.5px_0_2px_rgba(244,114,182,0.4),0_10px_30px_-8px_rgba(0,0,0,0.7)] ring-1 ring-white/20" aria-hidden="true">
+            <div data-lens-content class="absolute inset-x-0 top-0"></div>
+            <div class="pointer-events-none absolute inset-0 rounded-2xl bg-[linear-gradient(180deg,rgba(255,255,255,0.35)_0%,transparent_40%,transparent_70%,rgba(255,255,255,0.12)_100%)]"></div>
+          </div>
+          <div data-ride-rows class="relative space-y-1">
+            <label class="relative flex h-14 cursor-pointer items-center gap-3 rounded-2xl px-3" data-ride-row>
+              <input type="radio" name="lens-ride" value="standard" data-price="12.40" data-name="Standard" class="peer sr-only" />
+              <span class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-white/10 text-white"><svg class="size-5" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13.5 5 9a2 2 0 0 1 1.8-1.2h8.4A2 2 0 0 1 17 9l2 4.5M3 13.5V17h2.5M3 13.5h16m0 0V17h-2.5M5.5 17a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0m8 0a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0" /></svg></span>
+              <span class="min-w-0 flex-1"><span class="block text-sm font-semibold text-white">Standard</span><span class="block text-xs text-gray-400">4 min · 4 seats</span></span>
+              <span class="text-sm font-semibold tabular-nums text-white">$12.40</span>
+            </label>
+            <label class="relative flex h-14 cursor-pointer items-center gap-3 rounded-2xl px-3" data-ride-row>
+              <input type="radio" name="lens-ride" value="comfort" data-price="15.80" data-name="Comfort" class="peer sr-only" checked />
+              <span class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-white/10 text-white"><svg class="size-5" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 13 4.8 8.6A2.5 2.5 0 0 1 7 7.3h8a2.5 2.5 0 0 1 2.2 1.3l2.3 4.4M2.5 13v4h2.8m-2.8-4h17m0 0v4h-2.8M5.3 17a1.6 1.6 0 1 0 3.2 0 1.6 1.6 0 1 0-3.2 0m8.2 0a1.6 1.6 0 1 0 3.2 0 1.6 1.6 0 1 0-3.2 0" /></svg></span>
+              <span class="min-w-0 flex-1"><span class="block text-sm font-semibold text-white">Comfort</span><span class="block text-xs text-gray-400">3 min · Newer cars</span></span>
+              <span class="text-sm font-semibold tabular-nums text-white">$15.80</span>
+            </label>
+            <label class="relative flex h-14 cursor-pointer items-center gap-3 rounded-2xl px-3" data-ride-row>
+              <input type="radio" name="lens-ride" value="xl" data-price="21.10" data-name="XL" class="peer sr-only" />
+              <span class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-white/10 text-white"><svg class="size-5" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12.5V8.2A1.7 1.7 0 0 1 3.7 6.5h11.8a2 2 0 0 1 1.6.8l2.9 3.7v6H18M2 12.5V17h2.4M2 12.5h18M4.4 17a1.6 1.6 0 1 0 3.2 0 1.6 1.6 0 1 0-3.2 0m9.6 0a1.6 1.6 0 1 0 3.2 0 1.6 1.6 0 1 0-3.2 0" /></svg></span>
+              <span class="min-w-0 flex-1"><span class="block text-sm font-semibold text-white">XL</span><span class="block text-xs text-gray-400">6 min · 6 seats</span></span>
+              <span class="text-sm font-semibold tabular-nums text-white">$21.10</span>
+            </label>
+          </div>
+        </fieldset>
+        <p class="mt-2 flex items-center gap-2 px-2 text-xs text-gray-400"><svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="5" width="15" height="10" rx="2" /><path d="M2.5 8.5h15" /></svg>•••• 4242 · Personal</p>
+        <button type="button" data-confirm-ride class="mt-2 inline-flex h-12 w-full items-center justify-center rounded-2xl bg-white text-sm font-semibold text-gray-950 hover:bg-gray-200 focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 focus-visible:outline-none">Confirm Comfort · $15.80</button>
+      </div>
+    </section>
+
+    <script>
+      ;(function () {
+        "use strict";
+        function mount(root, options) {
+            const listElement = root.querySelector('[data-ride-list]');
+            const rowsElement = root.querySelector('[data-ride-rows]');
+            const lensElement = root.querySelector('[data-ride-lens]');
+            const lensContent = root.querySelector('[data-lens-content]');
+            const confirmButton = root.querySelector('[data-confirm-ride]');
+            const mapLayer = root.querySelector('[data-map-layer]');
+            const mapElement = root.querySelector('[data-ride-map]');
+            const routePath = root.querySelector('[data-route]');
+            const routeCar = root.querySelector('[data-route-car]');
+            const pickupMinutesDisplay = root.querySelector('[data-pickup-minutes]');
+            const rideInputs = Array.from(root.querySelectorAll('input[name="lens-ride"]'));
+            const rowElements = Array.from(root.querySelectorAll('[data-ride-row]'));
+            const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const radioGroupName = `lens-ride-${Math.random().toString(36).slice(2, 8)}`;
+            let lensY = 0;
+            let lensVelocity = 0;
+            let lensTarget = 0;
+            let isDragging = false;
+            let dragOffset = 0;
+            let routeProgress = 0;
+            let routeDashOffset = 0;
+            let mapShiftX = 0;
+            let mapShiftY = 0;
+            let mapTargetX = 0;
+            let mapTargetY = 0;
+            let frameId = 0;
+            let lastFrameTime = 0;
+            let isVisible = true;
+            function readSelectedIndex() {
+                const selectedIndex = rideInputs.findIndex((rideInput) => rideInput.checked);
+                return selectedIndex === -1 ? 0 : selectedIndex;
+            }
+            function readRowTop(rowIndex) {
+                return rowElements[rowIndex] ? rowElements[rowIndex].offsetTop : 0;
+            }
+            // The lens holds a copy of the rows; drawing it shifted and slightly enlarged makes the glass
+            // look like it magnifies whatever row sits under it.
+            function copyRowsIntoLens() {
+                const rowsCopy = rowsElement.cloneNode(true);
+                rowsCopy.removeAttribute('data-ride-rows');
+                rowsCopy.setAttribute('inert', '');
+                rowsCopy.querySelectorAll('input').forEach((copiedInput) => copiedInput.remove());
+                lensContent.replaceChildren(rowsCopy);
+            }
+            function refreshSelection() {
+                const selectedIndex = readSelectedIndex();
+                const selectedInput = rideInputs[selectedIndex];
+                lensTarget = readRowTop(selectedIndex);
+                confirmButton.textContent = `Confirm ${selectedInput.dataset.name} · ${options.currencySymbol}${selectedInput.dataset.price}`;
+                pickupMinutesDisplay.textContent = String([4, 3, 6][selectedIndex] ?? 4);
+                root.dataset.selectedRide = selectedInput.value;
+                if (isReducedMotion) {
+                    lensY = lensTarget;
+                    drawLens();
+                }
+                else
+                    requestFrame();
+            }
+            function drawLens() {
+                const lensHeight = lensElement.offsetHeight;
+                const stretch = isReducedMotion ? 0 : Math.min(0.35, Math.abs(lensVelocity) / 2600);
+                lensElement.style.transform = `translateY(${lensY.toFixed(2)}px) scale(${(1 - stretch * 0.25).toFixed(3)}, ${(1 + stretch).toFixed(3)})`;
+                const lensCenterY = lensY + lensHeight / 2;
+                lensContent.style.transformOrigin = `50% ${lensCenterY.toFixed(1)}px`;
+                lensContent.style.transform = `translateY(${(-lensY).toFixed(2)}px) scale(${options.magnification})`;
+                rowElements.forEach((rowElement) => {
+                    const rowCenter = rowElement.offsetTop + rowElement.offsetHeight / 2;
+                    const distance = Math.abs(rowCenter - lensCenterY);
+                    rowElement.style.opacity = Math.min(1, Math.max(0, (distance - lensHeight * 0.2) / (lensHeight * 0.6))).toFixed(3);
+                });
+            }
+            function drawMap() {
+                const routeLength = routePath.getTotalLength();
+                const carPoint = routePath.getPointAtLength(routeLength * routeProgress);
+                routeCar.setAttribute('cx', carPoint.x.toFixed(1));
+                routeCar.setAttribute('cy', carPoint.y.toFixed(1));
+                routePath.setAttribute('stroke-dashoffset', routeDashOffset.toFixed(1));
+                mapLayer.style.transform = `translate(${mapShiftX.toFixed(2)}px, ${mapShiftY.toFixed(2)}px)`;
+            }
+            function runFrame(frameTime) {
+                frameId = 0;
+                if (!isVisible || document.hidden) {
+                    lastFrameTime = 0;
+                    return;
+                }
+                const deltaSeconds = lastFrameTime ? Math.min(frameTime - lastFrameTime, 40) / 1000 : 0.016;
+                lastFrameTime = frameTime;
+                if (!isDragging) {
+                    lensVelocity += ((lensTarget - lensY) * 260 - lensVelocity * 22) * deltaSeconds;
+                    lensY += lensVelocity * deltaSeconds;
+                }
+                routeProgress = (routeProgress + deltaSeconds * 0.09) % 1;
+                routeDashOffset -= deltaSeconds * 18;
+                mapShiftX += (mapTargetX - mapShiftX) * (1 - Math.exp(-deltaSeconds * 4));
+                mapShiftY += (mapTargetY - mapShiftY) * (1 - Math.exp(-deltaSeconds * 4));
+                drawLens();
+                drawMap();
+                frameId = requestAnimationFrame(runFrame);
+            }
+            function requestFrame() {
+                if (isReducedMotion) {
+                    drawLens();
+                    drawMap();
+                    return;
+                }
+                if (!frameId && isVisible)
+                    frameId = requestAnimationFrame(runFrame);
+            }
+            function selectNearestRow() {
+                const lensCenterY = lensY + lensElement.offsetHeight / 2;
+                let nearestIndex = 0;
+                rowElements.forEach((rowElement, rowIndex) => {
+                    const nearestCenter = rowElements[nearestIndex].offsetTop + rowElements[nearestIndex].offsetHeight / 2;
+                    const rowCenter = rowElement.offsetTop + rowElement.offsetHeight / 2;
+                    if (Math.abs(rowCenter - lensCenterY) < Math.abs(nearestCenter - lensCenterY))
+                        nearestIndex = rowIndex;
+                });
+                rideInputs[nearestIndex].checked = true;
+                rideInputs[nearestIndex].dispatchEvent(new Event('change', { bubbles: true }));
+            }
+            const handleRideChange = () => refreshSelection();
+            const handleLensPointerDown = (pointerEvent) => {
+                isDragging = true;
+                dragOffset = pointerEvent.clientY - lensY;
+                lensElement.setPointerCapture(pointerEvent.pointerId);
+            };
+            const handleLensPointerMove = (pointerEvent) => {
+                if (!isDragging)
+                    return;
+                const lastRowTop = readRowTop(rowElements.length - 1);
+                const nextLensY = Math.max(-8, Math.min(lastRowTop + 8, pointerEvent.clientY - dragOffset));
+                lensVelocity = (nextLensY - lensY) * 60;
+                lensY = nextLensY;
+                if (isReducedMotion)
+                    drawLens();
+                else
+                    requestFrame();
+            };
+            const handleLensPointerUp = (pointerEvent) => {
+                if (!isDragging)
+                    return;
+                isDragging = false;
+                if (lensElement.hasPointerCapture(pointerEvent.pointerId))
+                    lensElement.releasePointerCapture(pointerEvent.pointerId);
+                selectNearestRow();
+                refreshSelection();
+            };
+            const handleMapPointerMove = (pointerEvent) => {
+                const mapBounds = mapElement.getBoundingClientRect();
+                mapTargetX = -((pointerEvent.clientX - mapBounds.left) / mapBounds.width - 0.5) * 18;
+                mapTargetY = -((pointerEvent.clientY - mapBounds.top) / Math.max(1, mapBounds.height) - 0.5) * 12;
+                requestFrame();
+            };
+            const handleMapPointerLeave = () => {
+                mapTargetX = 0;
+                mapTargetY = 0;
+                requestFrame();
+            };
+            const handleConfirmClick = () => {
+                const selectedInput = rideInputs[readSelectedIndex()];
+                root.dispatchEvent(new CustomEvent('ride-confirm', { bubbles: true, detail: { ride: selectedInput.value, price: selectedInput.dataset.price } }));
+            };
+            rideInputs.forEach((rideInput) => { rideInput.name = radioGroupName; });
+            listElement.addEventListener('change', handleRideChange);
+            lensElement.addEventListener('pointerdown', handleLensPointerDown);
+            lensElement.addEventListener('pointermove', handleLensPointerMove);
+            lensElement.addEventListener('pointerup', handleLensPointerUp);
+            lensElement.addEventListener('pointercancel', handleLensPointerUp);
+            root.addEventListener('pointermove', handleMapPointerMove);
+            root.addEventListener('pointerleave', handleMapPointerLeave);
+            confirmButton.addEventListener('click', handleConfirmClick);
+            const resizeObserver = 'ResizeObserver' in window ? new ResizeObserver(() => { lensTarget = readRowTop(readSelectedIndex()); lensY = lensTarget; drawLens(); }) : null;
+            resizeObserver?.observe(rowsElement);
+            const visibilityObserver = 'IntersectionObserver' in window
+                ? new IntersectionObserver((entryList) => {
+                    isVisible = entryList[entryList.length - 1].isIntersecting;
+                    lastFrameTime = 0;
+                    requestFrame();
+                })
+                : null;
+            visibilityObserver?.observe(root);
+            copyRowsIntoLens();
+            lensY = readRowTop(readSelectedIndex());
+            refreshSelection();
+            drawLens();
+            drawMap();
+            requestFrame();
+            return () => {
+                cancelAnimationFrame(frameId);
+                resizeObserver?.disconnect();
+                visibilityObserver?.disconnect();
+                listElement.removeEventListener('change', handleRideChange);
+                lensElement.removeEventListener('pointerdown', handleLensPointerDown);
+                lensElement.removeEventListener('pointermove', handleLensPointerMove);
+                lensElement.removeEventListener('pointerup', handleLensPointerUp);
+                lensElement.removeEventListener('pointercancel', handleLensPointerUp);
+                root.removeEventListener('pointermove', handleMapPointerMove);
+                root.removeEventListener('pointerleave', handleMapPointerLeave);
+                confirmButton.removeEventListener('click', handleConfirmClick);
+                lensContent.replaceChildren();
+            };
+        }
+
+        mount(document.querySelector('[data-tessera-root]'), { magnification: 1.07, currencySymbol: '$' })
+      })()
+    </script>
+  </body>
+</html>

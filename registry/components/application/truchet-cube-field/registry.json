@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "name": "application-truchet-cube-field",
+  "title": "Truchet Cube Field",
+  "description": "An isometric field of blocks whose faces carry Truchet arcs: blocks lift on springs under the pointer, a tap sends a ripple that flips every tile it passes, and a slow wave keeps it alive with no pointer.",
+  "category": "application/motion",
+  "section": "motion-and-effects",
+  "tier": "pro",
+  "frameworks": ["html", "react"],
+  "styling": "tailwind",
+  "tags": ["truchet", "isometric", "pattern", "canvas", "generative", "hero", "background", "ripple", "spring"],
+  "useWhen": [
+    "A hero, waitlist or 404 page wants a living generative backdrop that reacts to the pointer instead of a static image.",
+    "A design, math or creative-coding product wants a signature pattern behind one short message and two actions.",
+    "You need a tap-to-ripple moment that rewards exploring without blocking the content on top."
+  ],
+  "avoidWhen": [
+    "The panel holds long copy or a form; the busy pattern competes with reading, so use a calm surface.",
+    "The page already has a heavy animated element above the fold; two canvases fighting for attention looks noisy.",
+    "You want a flat tiling texture with no depth or motion; a CSS background pattern is lighter."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The canvas fills the 460 px card at any width and rebuilds its grid on resize so the field always covers the edges; tile size scales from 46 to 76 px with width. The message panel spans the card bottom on phones (body copy hidden) and docks bottom-left at max 20 rem from sm up.",
+  "accessibility": [
+    "The canvas is decorative and aria-hidden; the heading, copy and buttons are real DOM with visible focus rings.",
+    "Pause motion is a toggle button with aria-pressed that stops the idle wave and springs; prefers-reduced-motion does the same and draws a still frame.",
+    "The animation loop stops when the card scrolls out of view."
+  ],
+  "compatibleWith": ["application-edge-crawler", "application-glitter-foil-sticker", "marketing-mosaic-object-hero"],
+  "variants": [
+    {
+      "id": "truchet-cube-field-1",
+      "title": "Truchet cube field",
+      "description": "Lavender paper blocks with indigo ink arcs, terraced at different heights, with a frosted message panel and Shuffle and Pause buttons.",
+      "source": { "html": "../../../../public/examples/application/truchet-cube-field/1.html", "tsx": "tsx/TruchetCubeFieldVariant1.tsx" },
+      "appearance": "light",
+      "states": ["idle-wave", "pointer-lift", "ripple", "paused", "reduced-motion"],
+      "accessibility": ["Indigo-950 text on a white 75 percent panel keeps AA contrast over the pattern."]
+    },
+    {
+      "id": "truchet-cube-field-1-dark",
+      "title": "Truchet cube field (Dark)",
+      "description": "Charcoal blocks with glowing periwinkle arcs on a near-black field, and a smoked-glass panel with an indigo-400 primary button.",
+      "source": { "html": "../../../../public/examples/application/truchet-cube-field/1-dark.html", "tsx": "tsx/TruchetCubeFieldVariant1Dark.tsx" },
+      "appearance": "dark",
+      "states": ["idle-wave", "pointer-lift", "ripple", "paused", "reduced-motion"],
+      "accessibility": ["White and gray-300 text on a gray-900 75 percent panel stays above AA contrast."]
+    }
+  ]
+}

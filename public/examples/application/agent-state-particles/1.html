@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en" class="font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agent State Particles</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-xl bg-white p-6">
+    <section data-tessera-root class="w-full overflow-hidden rounded-2xl border border-gray-200 bg-[radial-gradient(120%_80%_at_50%_30%,#f5f3ff_0%,#ffffff_62%)] text-left shadow-sm" aria-label="Agent status">
+      <header class="flex items-center justify-between gap-3 px-5 pt-4">
+        <div class="flex min-w-0 items-center gap-2.5">
+          <span class="relative flex size-2.5" aria-hidden="true">
+            <span class="absolute inline-flex size-full rounded-full bg-violet-500 opacity-60 motion-safe:animate-ping"></span>
+            <span class="relative inline-flex size-2.5 rounded-full bg-violet-600"></span>
+          </span>
+          <p class="truncate text-sm font-medium text-gray-900">Atlas agent</p>
+        </div>
+        <p class="font-mono text-xs tabular-nums text-gray-500"><span class="sr-only">Time in this state </span><span data-elapsed>0:00</span></p>
+      </header>
+      <div class="relative mx-auto aspect-square w-full max-w-[16rem]">
+        <canvas data-canvas class="absolute inset-0 size-full text-violet-800" aria-hidden="true"></canvas>
+        <span data-accent class="hidden text-fuchsia-500"></span>
+      </div>
+      <p data-status-label class="-mt-3 px-5 text-center text-lg font-medium tracking-tight text-gray-900" aria-live="polite">Reading the brief…</p>
+      <p data-status-detail class="mt-0.5 px-5 text-center text-xs text-gray-500">Parsing 3 attached files</p>
+      <div class="mt-4 flex flex-wrap justify-center gap-1.5 px-4 pb-5" role="radiogroup" aria-label="Agent state">
+        <button type="button" role="radio" aria-checked="true" tabindex="0" data-state="reading" data-label="Reading the brief…" data-detail="Parsing 3 attached files" class="rounded-full border px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 border-gray-200 bg-white text-gray-600 hover:border-gray-300 hover:text-gray-900 aria-checked:border-violet-600 aria-checked:bg-violet-600 aria-checked:text-white focus-visible:outline-violet-600">Reading</button>
+        <button type="button" role="radio" aria-checked="false" tabindex="-1" data-state="recalling" data-label="Recalling past runs…" data-detail="Matching 12 similar tasks" class="rounded-full border px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 border-gray-200 bg-white text-gray-600 hover:border-gray-300 hover:text-gray-900 aria-checked:border-violet-600 aria-checked:bg-violet-600 aria-checked:text-white focus-visible:outline-violet-600">Recalling</button>
+        <button type="button" role="radio" aria-checked="false" tabindex="-1" data-state="weighing" data-label="Weighing options…" data-detail="Comparing 4 approaches" class="rounded-full border px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 border-gray-200 bg-white text-gray-600 hover:border-gray-300 hover:text-gray-900 aria-checked:border-violet-600 aria-checked:bg-violet-600 aria-checked:text-white focus-visible:outline-violet-600">Weighing</button>
+        <button type="button" role="radio" aria-checked="false" tabindex="-1" data-state="searching" data-label="Searching your library…" data-detail="Scanning 2,418 documents" class="rounded-full border px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 border-gray-200 bg-white text-gray-600 hover:border-gray-300 hover:text-gray-900 aria-checked:border-violet-600 aria-checked:bg-violet-600 aria-checked:text-white focus-visible:outline-violet-600">Searching</button>
+        <button type="button" role="radio" aria-checked="false" tabindex="-1" data-state="drafting" data-label="Drafting a reply…" data-detail="Writing section 2 of 5" class="rounded-full border px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 border-gray-200 bg-white text-gray-600 hover:border-gray-300 hover:text-gray-900 aria-checked:border-violet-600 aria-checked:bg-violet-600 aria-checked:text-white focus-visible:outline-violet-600">Drafting</button>
+        <button type="button" role="radio" aria-checked="false" tabindex="-1" data-state="listening" data-label="Listening…" data-detail="Waiting for your voice" class="rounded-full border px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 border-gray-200 bg-white text-gray-600 hover:border-gray-300 hover:text-gray-900 aria-checked:border-violet-600 aria-checked:bg-violet-600 aria-checked:text-white focus-visible:outline-violet-600">Listening</button>
+        <button type="button" role="radio" aria-checked="false" tabindex="-1" data-state="planning" data-label="Planning the steps…" data-detail="Ordering 6 sub-tasks" class="rounded-full border px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 border-gray-200 bg-white text-gray-600 hover:border-gray-300 hover:text-gray-900 aria-checked:border-violet-600 aria-checked:bg-violet-600 aria-checked:text-white focus-visible:outline-violet-600">Planning</button>
+        <button type="button" role="radio" aria-checked="false" tabindex="-1" data-state="converging" data-label="Converging…" data-detail="Settling on one answer" class="rounded-full border px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 border-gray-200 bg-white text-gray-600 hover:border-gray-300 hover:text-gray-900 aria-checked:border-violet-600 aria-checked:bg-violet-600 aria-checked:text-white focus-visible:outline-violet-600">Converging</button>
+      </div>
+    </section>
+
+    <script>
+      ;(function () {
+        "use strict";
+        const AUTO_CYCLE_DELAY_MS = 3400;
+        const POINTER_PUSH_RADIUS = 46;
+        const SPRING_STRENGTH = 0.055;
+        const SPRING_DAMPING = 0.8;
+        function seededRandom(seedNumber) {
+            let state = seedNumber >>> 0;
+            return () => {
+                state = (state * 1664525 + 1013904223) >>> 0;
+                return state / 4294967296;
+            };
+        }
+        function rotateAroundX(point, angle) {
+            const cosine = Math.cos(angle);
+            const sine = Math.sin(angle);
+            return { x: point.x, y: point.y * cosine - point.z * sine, z: point.y * sine + point.z * cosine };
+        }
+        function rotateAroundZ(point, angle) {
+            const cosine = Math.cos(angle);
+            const sine = Math.sin(angle);
+            return { x: point.x * cosine - point.y * sine, y: point.x * sine + point.y * cosine, z: point.z };
+        }
+        const SHAPE_BUILDERS = {
+            // Latitude rings around a sphere: scanning lines of text.
+            reading: (particleIndex, particleCount) => {
+                const ringCount = 9;
+                const ringIndex = particleIndex % ringCount;
+                const angle = (Math.floor(particleIndex / ringCount) / (particleCount / ringCount)) * Math.PI * 2;
+                const latitude = -Math.PI / 2 + ((ringIndex + 1) * Math.PI) / (ringCount + 1);
+                return { x: Math.cos(latitude) * Math.cos(angle), y: Math.sin(latitude), z: Math.cos(latitude) * Math.sin(angle) };
+            },
+            // Two strands wound into a helix with rungs between them.
+            recalling: (particleIndex, particleCount, randomValue) => {
+                const progress = particleIndex / particleCount;
+                const angle = progress * Math.PI * 7;
+                const isRung = particleIndex % 7 === 0;
+                const strandOffset = particleIndex % 2 === 0 ? 0 : Math.PI;
+                const radius = isRung ? 0.62 * (randomValue * 2 - 1) : 0.62;
+                return { x: Math.cos(angle + strandOffset) * radius, y: (progress - 0.5) * 1.7, z: Math.sin(angle + strandOffset) * radius };
+            },
+            // Three tilted orbits around a small nucleus: options held in balance.
+            weighing: (particleIndex, particleCount, randomValue) => {
+                if (particleIndex % 9 === 0) {
+                    const nucleusAngle = randomValue * Math.PI * 2;
+                    const nucleusHeight = (particleIndex / particleCount) * 2 - 1;
+                    const nucleusRadius = Math.sqrt(1 - nucleusHeight * nucleusHeight) * 0.16;
+                    return { x: Math.cos(nucleusAngle) * nucleusRadius, y: nucleusHeight * 0.16, z: Math.sin(nucleusAngle) * nucleusRadius };
+                }
+                const orbitIndex = particleIndex % 3;
+                const angle = (particleIndex / particleCount) * Math.PI * 2 * 9;
+                const flatPoint = { x: Math.cos(angle) * 0.98, y: 0, z: Math.sin(angle) * 0.98 };
+                return rotateAroundZ(rotateAroundX(flatPoint, 1.15), (orbitIndex * Math.PI * 2) / 3);
+            },
+            // An even shell of points: the whole library at once.
+            searching: (particleIndex, particleCount) => {
+                const height = 1 - (particleIndex / (particleCount - 1)) * 2;
+                const ringRadius = Math.sqrt(1 - height * height);
+                const angle = particleIndex * 2.399963;
+                return { x: Math.cos(angle) * ringRadius, y: height, z: Math.sin(angle) * ringRadius };
+            },
+            // A spiral galaxy: words pulled into arms.
+            drafting: (particleIndex, particleCount, randomValue) => {
+                const armIndex = particleIndex % 3;
+                const radius = Math.sqrt(particleIndex / particleCount) * 1.05;
+                const angle = radius * 4.6 + (armIndex * Math.PI * 2) / 3 + (randomValue - 0.5) * 0.5;
+                const point = { x: Math.cos(angle) * radius, y: (randomValue - 0.5) * 0.12 * (1.2 - radius), z: Math.sin(angle) * radius };
+                return rotateAroundX(point, 0.5);
+            },
+            // Flat concentric ripples: an ear on the room.
+            listening: (particleIndex, particleCount) => {
+                const ringCount = 6;
+                const ringIndex = particleIndex % ringCount;
+                const angle = (Math.floor(particleIndex / ringCount) / (particleCount / ringCount)) * Math.PI * 2;
+                const radius = 0.22 + ringIndex * 0.16;
+                return { x: Math.cos(angle) * radius, y: 0, z: Math.sin(angle) * radius };
+            },
+            // Cube edges: structure before content.
+            planning: (particleIndex, particleCount, randomValue) => {
+                const edgeIndex = particleIndex % 12;
+                const along = randomValue * 2 - 1;
+                const size = 0.66;
+                const cornerA = edgeIndex & 1 ? size : -size;
+                const cornerB = edgeIndex & 2 ? size : -size;
+                if (edgeIndex < 4)
+                    return { x: along * size, y: cornerA, z: cornerB };
+                if (edgeIndex < 8)
+                    return { x: cornerA, y: along * size, z: cornerB };
+                return { x: cornerA, y: cornerB, z: along * size };
+            },
+            // Everything collapses into one bright core.
+            converging: (particleIndex, particleCount, randomValue) => {
+                const height = 1 - (particleIndex / (particleCount - 1)) * 2;
+                const ringRadius = Math.sqrt(1 - height * height);
+                const angle = particleIndex * 2.399963;
+                const radius = 0.08 + Math.pow(randomValue, 3) * 0.32;
+                return { x: Math.cos(angle) * ringRadius * radius, y: height * radius, z: Math.sin(angle) * ringRadius * radius };
+            },
+        };
+        function mount(root, options) {
+            const canvasElement = root.querySelector('[data-canvas]');
+            const accentElement = root.querySelector('[data-accent]');
+            const statusLabel = root.querySelector('[data-status-label]');
+            const statusDetail = root.querySelector('[data-status-detail]');
+            const elapsedDisplay = root.querySelector('[data-elapsed]');
+            const stateButtons = Array.from(root.querySelectorAll('[data-state]'));
+            const drawingContext = canvasElement.getContext('2d');
+            const isReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const isDarkTheme = root.closest('.dark') !== null;
+            const particleCount = Math.max(200, Math.min(2400, Math.round(options.particleCount)));
+            const randomGenerator = seededRandom(7);
+            const particleRandoms = Array.from({ length: particleCount }, () => randomGenerator());
+            const particleStiffness = particleRandoms.map((randomValue) => SPRING_STRENGTH * (0.55 + randomValue * 0.9));
+            const positions = new Float32Array(particleCount * 3);
+            const velocities = new Float32Array(particleCount * 3);
+            const targets = new Float32Array(particleCount * 3);
+            let activeStateIndex = Math.max(0, stateButtons.findIndex((button) => button.getAttribute('aria-checked') === 'true'));
+            let canvasWidth = 0;
+            let canvasHeight = 0;
+            let pixelRatio = 1;
+            let inkColor = '#6d28d9';
+            let accentColor = '#d946ef';
+            let pointerX = -9999;
+            let pointerY = -9999;
+            let pointerTiltX = 0;
+            let pointerTiltY = 0;
+            let targetTiltX = 0;
+            let targetTiltY = 0;
+            let hasPointer = false;
+            let isVisible = true;
+            let frameId = 0;
+            let autoCycleTimerId = 0;
+            let elapsedTimerId = 0;
+            let stateStartTime = performance.now();
+            let rotationAngle = 0.6;
+            let lastFrameTime = performance.now();
+            let isUserPinned = false;
+            function readThemeColors() {
+                inkColor = getComputedStyle(canvasElement).color || inkColor;
+                accentColor = getComputedStyle(accentElement).color || accentColor;
+            }
+            function resizeCanvas() {
+                const canvasBox = canvasElement.getBoundingClientRect();
+                pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+                canvasWidth = Math.max(1, canvasBox.width);
+                canvasHeight = Math.max(1, canvasBox.height);
+                canvasElement.width = Math.round(canvasWidth * pixelRatio);
+                canvasElement.height = Math.round(canvasHeight * pixelRatio);
+                drawingContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+            }
+            function writeTargets(stateName) {
+                const shapeBuilder = SHAPE_BUILDERS[stateName] || SHAPE_BUILDERS.searching;
+                for (let particleIndex = 0; particleIndex < particleCount; particleIndex++) {
+                    const targetPoint = shapeBuilder(particleIndex, particleCount, particleRandoms[particleIndex]);
+                    targets[particleIndex * 3] = targetPoint.x;
+                    targets[particleIndex * 3 + 1] = targetPoint.y;
+                    targets[particleIndex * 3 + 2] = targetPoint.z;
+                }
+            }
+            function formatElapsed(totalSeconds) {
+                return Math.floor(totalSeconds / 60) + ':' + String(totalSeconds % 60).padStart(2, '0');
+            }
+            function updateElapsed() {
+                elapsedDisplay.textContent = formatElapsed(Math.floor((performance.now() - stateStartTime) / 1000));
+            }
+            function selectState(nextStateIndex, isFromUser) {
+                activeStateIndex = (nextStateIndex + stateButtons.length) % stateButtons.length;
+                stateButtons.forEach((button, buttonIndex) => {
+                    const isActive = buttonIndex === activeStateIndex;
+                    button.setAttribute('aria-checked', String(isActive));
+                    button.tabIndex = isActive ? 0 : -1;
+                });
+                const activeButton = stateButtons[activeStateIndex];
+                statusLabel.textContent = activeButton.dataset.label || activeButton.textContent || '';
+                statusDetail.textContent = activeButton.dataset.detail || '';
+                writeTargets(activeButton.dataset.state || 'searching');
+                stateStartTime = performance.now();
+                updateElapsed();
+                if (isFromUser)
+                    isUserPinned = true;
+                if (isReducedMotion()) {
+                    positions.set(targets);
+                    velocities.fill(0);
+                }
+                scheduleAutoCycle();
+                requestFrame();
+            }
+            function scheduleAutoCycle() {
+                window.clearTimeout(autoCycleTimerId);
+                if (!options.isAutoCycling || isUserPinned || !isVisible || isReducedMotion())
+                    return;
+                autoCycleTimerId = window.setTimeout(() => selectState(activeStateIndex + 1, false), AUTO_CYCLE_DELAY_MS);
+            }
+            function stepParticles(deltaSeconds, sceneRadius, centerX, centerY, yawAngle, pitchAngle) {
+                const yawCosine = Math.cos(yawAngle);
+                const yawSine = Math.sin(yawAngle);
+                const pitchCosine = Math.cos(pitchAngle);
+                const pitchSine = Math.sin(pitchAngle);
+                const isListening = stateButtons[activeStateIndex].dataset.state === 'listening';
+                const timeSeconds = performance.now() / 1000;
+                const frameScale = Math.min(2.5, deltaSeconds * 60);
+                for (let particleIndex = 0; particleIndex < particleCount; particleIndex++) {
+                    const offset = particleIndex * 3;
+                    let targetY = targets[offset + 1];
+                    if (isListening) {
+                        const ringRadius = Math.hypot(targets[offset], targets[offset + 2]);
+                        targetY += Math.sin(ringRadius * 13 - timeSeconds * 4.2) * 0.07;
+                    }
+                    const stiffness = particleStiffness[particleIndex] * frameScale;
+                    velocities[offset] = (velocities[offset] + (targets[offset] - positions[offset]) * stiffness) * SPRING_DAMPING;
+                    velocities[offset + 1] = (velocities[offset + 1] + (targetY - positions[offset + 1]) * stiffness) * SPRING_DAMPING;
+                    velocities[offset + 2] = (velocities[offset + 2] + (targets[offset + 2] - positions[offset + 2]) * stiffness) * SPRING_DAMPING;
+                    if (hasPointer) {
+                        // Project, then push away from the pointer in screen space and map the push back into the scene.
+                        const rotatedX = positions[offset] * yawCosine - positions[offset + 2] * yawSine;
+                        const rotatedZ = positions[offset] * yawSine + positions[offset + 2] * yawCosine;
+                        const rotatedY = positions[offset + 1] * pitchCosine - rotatedZ * pitchSine;
+                        const depthZ = positions[offset + 1] * pitchSine + rotatedZ * pitchCosine;
+                        const perspective = 2.6 / (2.6 + depthZ);
+                        const screenX = centerX + rotatedX * sceneRadius * perspective;
+                        const screenY = centerY + rotatedY * sceneRadius * perspective;
+                        const deltaX = screenX - pointerX;
+                        const deltaY = screenY - pointerY;
+                        const distance = Math.hypot(deltaX, deltaY);
+                        if (distance < POINTER_PUSH_RADIUS && distance > 0.01) {
+                            const pushStrength = ((1 - distance / POINTER_PUSH_RADIUS) * 0.05 * frameScale) / distance;
+                            const pushX = deltaX * pushStrength;
+                            const pushY = deltaY * pushStrength;
+                            velocities[offset] += pushX * yawCosine;
+                            velocities[offset + 2] -= pushX * yawSine;
+                            velocities[offset + 1] += pushY;
+                        }
+                    }
+                    positions[offset] += velocities[offset] * frameScale;
+                    positions[offset + 1] += velocities[offset + 1] * frameScale;
+                    positions[offset + 2] += velocities[offset + 2] * frameScale;
+                }
+            }
+            function drawParticles(sceneRadius, centerX, centerY, yawAngle, pitchAngle) {
+                const yawCosine = Math.cos(yawAngle);
+                const yawSine = Math.sin(yawAngle);
+                const pitchCosine = Math.cos(pitchAngle);
+                const pitchSine = Math.sin(pitchAngle);
+                drawingContext.clearRect(0, 0, canvasWidth, canvasHeight);
+                const glowGradient = drawingContext.createRadialGradient(centerX, centerY, 0, centerX, centerY, sceneRadius * 1.25);
+                glowGradient.addColorStop(0, accentColor);
+                glowGradient.addColorStop(1, 'transparent');
+                drawingContext.globalAlpha = isDarkTheme ? 0.16 : 0.08;
+                drawingContext.fillStyle = glowGradient;
+                drawingContext.fillRect(0, 0, canvasWidth, canvasHeight);
+                drawingContext.globalCompositeOperation = isDarkTheme ? 'lighter' : 'source-over';
+                for (let particleIndex = 0; particleIndex < particleCount; particleIndex++) {
+                    const offset = particleIndex * 3;
+                    const rotatedX = positions[offset] * yawCosine - positions[offset + 2] * yawSine;
+                    const rotatedZ = positions[offset] * yawSine + positions[offset + 2] * yawCosine;
+                    const rotatedY = positions[offset + 1] * pitchCosine - rotatedZ * pitchSine;
+                    const depthZ = positions[offset + 1] * pitchSine + rotatedZ * pitchCosine;
+                    const perspective = 2.6 / (2.6 + depthZ);
+                    const nearness = Math.max(0, Math.min(1, (1 - depthZ) / 2));
+                    const screenX = centerX + rotatedX * sceneRadius * perspective;
+                    const screenY = centerY + rotatedY * sceneRadius * perspective;
+                    const dotSize = (0.7 + nearness * 1.5) * perspective;
+                    const speed = Math.abs(velocities[offset]) + Math.abs(velocities[offset + 1]) + Math.abs(velocities[offset + 2]);
+                    drawingContext.globalAlpha = 0.18 + nearness * 0.72;
+                    drawingContext.fillStyle = speed > 0.012 || particleIndex % 11 === 0 ? accentColor : inkColor;
+                    drawingContext.fillRect(screenX - dotSize / 2, screenY - dotSize / 2, dotSize, dotSize);
+                }
+                drawingContext.globalCompositeOperation = 'source-over';
+                drawingContext.globalAlpha = 1;
+            }
+            function runFrame(frameTime) {
+                frameId = 0;
+                const deltaSeconds = Math.min(0.05, (frameTime - lastFrameTime) / 1000);
+                lastFrameTime = frameTime;
+                const isStill = isReducedMotion();
+                if (!isStill)
+                    rotationAngle += deltaSeconds * 0.32;
+                pointerTiltX += (targetTiltX - pointerTiltX) * 0.08;
+                pointerTiltY += (targetTiltY - pointerTiltY) * 0.08;
+                const sceneRadius = Math.min(canvasWidth, canvasHeight) * 0.36;
+                const centerX = canvasWidth / 2;
+                const centerY = canvasHeight / 2;
+                const yawAngle = rotationAngle + pointerTiltX * 0.7;
+                const pitchAngle = 0.32 + pointerTiltY * 0.5;
+                if (!isStill)
+                    stepParticles(deltaSeconds, sceneRadius, centerX, centerY, yawAngle, pitchAngle);
+                drawParticles(sceneRadius, centerX, centerY, yawAngle, pitchAngle);
+                if (isVisible && !isStill)
+                    frameId = requestAnimationFrame(runFrame);
+            }
+            function requestFrame() {
+                if (!frameId && isVisible) {
+                    lastFrameTime = performance.now();
+                    frameId = requestAnimationFrame(runFrame);
+                }
+            }
+            const handlePointerMove = (pointerEvent) => {
+                const canvasBox = canvasElement.getBoundingClientRect();
+                pointerX = pointerEvent.clientX - canvasBox.left;
+                pointerY = pointerEvent.clientY - canvasBox.top;
+                targetTiltX = Math.max(-1, Math.min(1, (pointerX - canvasBox.width / 2) / (canvasBox.width / 2)));
+                targetTiltY = Math.max(-1, Math.min(1, (pointerY - canvasBox.height / 2) / (canvasBox.height / 2)));
+                hasPointer = true;
+                requestFrame();
+            };
+            const handlePointerLeave = () => {
+                hasPointer = false;
+                targetTiltX = 0;
+                targetTiltY = 0;
+                pointerX = -9999;
+                pointerY = -9999;
+            };
+            const handleButtonClick = (clickEvent) => {
+                const clickedButton = clickEvent.target.closest('[data-state]');
+                if (clickedButton)
+                    selectState(stateButtons.indexOf(clickedButton), true);
+            };
+            const handleButtonKeyDown = (keyEvent) => {
+                const keyOffsetMap = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+                let nextStateIndex = activeStateIndex;
+                if (keyEvent.key in keyOffsetMap)
+                    nextStateIndex = activeStateIndex + keyOffsetMap[keyEvent.key];
+                else if (keyEvent.key === 'Home')
+                    nextStateIndex = 0;
+                else if (keyEvent.key === 'End')
+                    nextStateIndex = stateButtons.length - 1;
+                else
+                    return;
+                keyEvent.preventDefault();
+                selectState(nextStateIndex, true);
+                stateButtons[activeStateIndex].focus();
+            };
+            const handleMotionChange = () => {
+                if (isReducedMotion()) {
+                    positions.set(targets);
+                    velocities.fill(0);
+                }
+                scheduleAutoCycle();
+                requestFrame();
+                if (isReducedMotion())
+                    runFrame(performance.now());
+            };
+            const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+            const resizeObserver = new ResizeObserver(() => {
+                resizeCanvas();
+                if (isReducedMotion())
+                    runFrame(performance.now());
+                else
+                    requestFrame();
+            });
+            const visibilityObserver = 'IntersectionObserver' in window
+                ? new IntersectionObserver((entryList) => {
+                    isVisible = entryList[entryList.length - 1].isIntersecting;
+                    if (isVisible)
+                        requestFrame();
+                    scheduleAutoCycle();
+                })
+                : null;
+            // Start from a loose cloud so the first shape assembles on load.
+            for (let particleIndex = 0; particleIndex < particleCount; particleIndex++) {
+                const scatterAngle = particleRandoms[particleIndex] * Math.PI * 2;
+                const scatterRadius = 1.4 + particleRandoms[(particleIndex * 7) % particleCount] * 0.6;
+                positions[particleIndex * 3] = Math.cos(scatterAngle) * scatterRadius;
+                positions[particleIndex * 3 + 1] = (particleRandoms[(particleIndex * 13) % particleCount] - 0.5) * 2.4;
+                positions[particleIndex * 3 + 2] = Math.sin(scatterAngle) * scatterRadius;
+            }
+            readThemeColors();
+            resizeCanvas();
+            root.addEventListener('pointermove', handlePointerMove);
+            root.addEventListener('pointerleave', handlePointerLeave);
+            stateButtons.forEach((button) => {
+                button.addEventListener('click', handleButtonClick);
+                button.addEventListener('keydown', handleButtonKeyDown);
+            });
+            motionQuery.addEventListener('change', handleMotionChange);
+            resizeObserver.observe(canvasElement);
+            visibilityObserver === null || visibilityObserver === void 0 ? void 0 : visibilityObserver.observe(root);
+            elapsedTimerId = window.setInterval(updateElapsed, 1000);
+            selectState(activeStateIndex, false);
+            if (isReducedMotion())
+                runFrame(performance.now());
+            return () => {
+                cancelAnimationFrame(frameId);
+                window.clearTimeout(autoCycleTimerId);
+                window.clearInterval(elapsedTimerId);
+                resizeObserver.disconnect();
+                visibilityObserver === null || visibilityObserver === void 0 ? void 0 : visibilityObserver.disconnect();
+                motionQuery.removeEventListener('change', handleMotionChange);
+                root.removeEventListener('pointermove', handlePointerMove);
+                root.removeEventListener('pointerleave', handlePointerLeave);
+                stateButtons.forEach((button) => {
+                    button.removeEventListener('click', handleButtonClick);
+                    button.removeEventListener('keydown', handleButtonKeyDown);
+                });
+            };
+        }
+
+        mount(document.querySelector('[data-tessera-root]'), { isAutoCycling: true, particleCount: 900 })
+      })()
+    </script>
+  </body>
+</html>

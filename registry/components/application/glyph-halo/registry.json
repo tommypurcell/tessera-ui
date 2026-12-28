@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "name": "application-glyph-halo",
+  "title": "Glyph Halo",
+  "description": "An assistant presence halo: a ring of falling glyph columns over a turning spectral glow, drawn on a 2D canvas around an avatar core, with Idle, Thinking and Speaking states that change the ring width, rain speed and light, and a glow that leans toward the pointer.",
+  "category": "application/ai",
+  "section": "ai-and-agents",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "ai",
+    "assistant",
+    "status",
+    "halo",
+    "glyph",
+    "rain",
+    "canvas",
+    "thinking",
+    "presence",
+    "voice"
+  ],
+  "useWhen": [
+    "An assistant or voice agent needs a visible presence that tells the user whether it is idle, thinking or speaking.",
+    "A chat or call screen wants one striking focal object above the conversation instead of a plain spinner.",
+    "You need a status indicator whose state is also announced as text for screen readers."
+  ],
+  "avoidWhen": [
+    "You only need a small inline 'typing' indicator inside a message list; use a typing dots or skeleton row instead.",
+    "The surface is tiny (under 160 px); the glyph ring needs room to read as a ring.",
+    "You want a soft liquid blob that reacts to audio rather than a code-like texture; use `application-voice-mood-capsule`."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The square stage scales to the card width up to 304 px and the canvas is rebuilt on resize at up to 2x pixel ratio, keeping 10 px glyph cells so the ring stays crisp; the state switch below is a three-column grid that fits at 280 px.",
+  "accessibility": [
+    "State is a native radio group in a fieldset with a hidden legend, so arrow keys switch Idle, Thinking and Speaking.",
+    "The status line is aria-live polite and names the current state in words; the canvas and core icon are aria-hidden.",
+    "Under Reduce Motion the halo draws one still frame per state change and never animates; it also stops off screen."
+  ],
+  "compatibleWith": [
+    "application-voice-mood-capsule",
+    "application-prompt-morph-field",
+    "application-agent-timeline"
+  ],
+  "variants": [
+    {
+      "id": "glyph-halo-1",
+      "title": "Assistant glyph halo",
+      "description": "Indigo glyph rain over a pastel orange, pink, periwinkle and sky glow on a white card, with a white avatar core.",
+      "source": {
+        "html": "../../../../public/examples/application/glyph-halo/1.html",
+        "tsx": "tsx/GlyphHaloVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "idle",
+        "thinking",
+        "speaking",
+        "pointer-lean",
+        "reduced-motion"
+      ],
+      "accessibility": [
+        "Text and the state switch sit below the canvas on plain white, so contrast never depends on the glow."
+      ]
+    },
+    {
+      "id": "glyph-halo-1-dark",
+      "title": "Assistant glyph halo (Dark)",
+      "description": "White and lavender glyphs over a vivid orange, magenta, violet and blue light ring that adds onto a gray-950 card.",
+      "source": {
+        "html": "../../../../public/examples/application/glyph-halo/1-dark.html",
+        "tsx": "tsx/GlyphHaloVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "idle",
+        "thinking",
+        "speaking",
+        "pointer-lean",
+        "reduced-motion"
+      ],
+      "accessibility": [
+        "White and gray-400 text on gray-950 stay above AA; the checked state shows as a lighter pill plus the live status text."
+      ]
+    }
+  ]
+}

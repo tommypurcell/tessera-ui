@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "name": "application-water-style-shader",
+  "title": "Water Style Shader",
+  "description": "One raw-WebGL water surface with five looks (lagoon, woodblock print, bioluminescent glow, lava, ice): a style picker blends every shader uniform smoothly, the pointer sends ripples across the surface, and layer chips toggle foam and reflections.",
+  "category": "application/motion",
+  "section": "motion-and-effects",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "water",
+    "shader",
+    "webgl",
+    "ripple",
+    "caustics",
+    "reflection",
+    "preset",
+    "hero",
+    "ambient"
+  ],
+  "useWhen": [
+    "A landing hero or feature section needs one striking, interactive visual that can switch mood (calm, stylized, night, hot, frozen) without swapping assets.",
+    "You want to show a design-system or game-art idea where the same rendering rules produce several distinct styles from a handful of parameters.",
+    "A product page for a travel, drink, audio or wellness brand needs a living water surface that reacts to the cursor."
+  ],
+  "avoidWhen": [
+    "The page already has a heavy canvas or WebGL scene in view; two continuous shaders compete for GPU and battery.",
+    "You only need a looping decorative gradient or aurora background; `application-glitter-foil-sticker` or a CSS gradient is far lighter.",
+    "The visual has to be pixel-identical across devices or printed; a fragment shader varies slightly with GPU precision."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The canvas fills the card width at a fixed 15 rem height and renders at device pixel ratio up to 1.5 (scaled by the renderScale prop). Style chips and layer chips wrap onto several rows, so nothing scrolls sideways at 340 px.",
+  "accessibility": [
+    "The style picker is a radio group of native buttons with roving tabindex: arrow keys, Home and End move the selection, and aria-checked marks the active style.",
+    "The style name and its one-line description sit in an aria-live polite region, so a style change is announced; the canvas itself is aria-hidden.",
+    "Foam and Reflections are native buttons with aria-pressed. Under prefers-reduced-motion the waves, idle ripples and auto-cycling stop and a still frame is shown; style changes snap instead of blending."
+  ],
+  "compatibleWith": [
+    "application-glitter-foil-sticker",
+    "application-kinetic-type-hero",
+    "application-time-of-day-scene"
+  ],
+  "variants": [
+    {
+      "id": "water-style-shader-1",
+      "title": "Water style shader",
+      "description": "A white card with the water canvas on top (Lagoon selected), the style name over it, five style chips with colour dots, and Foam and Reflections layer chips.",
+      "source": {
+        "html": "../../../../public/examples/application/water-style-shader/1.html",
+        "tsx": "tsx/WaterStyleShaderVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "lagoon",
+        "woodblock",
+        "glow",
+        "lava",
+        "ice",
+        "foam-off",
+        "reflection-off",
+        "hover",
+        "focus-visible"
+      ],
+      "accessibility": [
+        "Selecting a style never relies on the picture alone: the name and description are real text."
+      ]
+    },
+    {
+      "id": "water-style-shader-1-dark",
+      "title": "Water style shader (Dark)",
+      "description": "The same card on near-black with a teal glow; the Glow (bioluminescent) style is selected first and the selected chip is cyan with dark text.",
+      "source": {
+        "html": "../../../../public/examples/application/water-style-shader/1-dark.html",
+        "tsx": "tsx/WaterStyleShaderVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "lagoon",
+        "woodblock",
+        "glow",
+        "lava",
+        "ice",
+        "foam-off",
+        "reflection-off",
+        "hover",
+        "focus-visible"
+      ],
+      "accessibility": [
+        "Chip and label colours are tuned for AA contrast on gray-950, not inverted from the light card."
+      ]
+    }
+  ]
+}

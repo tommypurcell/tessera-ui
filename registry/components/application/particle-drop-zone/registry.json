@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "name": "application-particle-drop-zone",
+  "title": "Particle Drop Zone",
+  "description": "A file upload drop zone whose centerpiece is a 3D sphere of glowing particles: it scatters around the cursor or a dragged file, implodes on drop, fills a progress ring while uploading, then shows a check mark with the file name and size. Includes a real file input and a sample file button.",
+  "category": "application/forms",
+  "section": "form-inputs",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "upload",
+    "file",
+    "drop",
+    "particles",
+    "canvas",
+    "3d",
+    "dropzone",
+    "progress"
+  ],
+  "useWhen": [
+    "A landing page or onboarding step asks for one file (resume, CSV, brand asset) and the upload moment should feel memorable.",
+    "You want drag and drop, a keyboard-friendly file picker and a try-it-without-a-file button in one control, so a demo works without real files.",
+    "You need clear success and too-large states with live progress text for assistive tech."
+  ],
+  "avoidWhen": [
+    "Users upload many files at once or need per-file rows and removal; use `application-file-drop-preview-list` or `application-file-uploaders`.",
+    "The upload is a tiny inline attachment in a form row; this component is a hero-sized block.",
+    "You need a real upload backend wired in; the progress here is simulated and must be replaced by your request events."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The sphere canvas is square and caps at 12.5 rem inside a dashed zone; the Choose and Try buttons wrap onto two rows at 340 px, and the file row truncates long names.",
+  "accessibility": [
+    "Files can be chosen with a native file input inside a label (focus ring on the label), dragged in, or replaced with the sample button; Replace returns focus to the sample button.",
+    "Progress and results are announced in an aria-live line (every 25 percent), the percent overlay and canvas are aria-hidden, and the zone sets aria-busy while uploading.",
+    "Under prefers-reduced-motion the sphere does not rotate or spring: each state appears as a still frame and the upload completes after a short pause."
+  ],
+  "compatibleWith": [
+    "application-file-drop-preview-list",
+    "application-file-uploaders",
+    "application-avatar-uploader"
+  ],
+  "variants": [
+    {
+      "id": "particle-drop-zone-1",
+      "title": "Particle upload zone",
+      "description": "A white card with a sky wash and a dashed zone: the particle sphere, a drop prompt, Choose a file and Try a sample file buttons; sphere, progress ring, check mark and file row are driven by state.",
+      "source": {
+        "html": "../../../../public/examples/application/particle-drop-zone/1.html",
+        "tsx": "tsx/ParticleDropZoneVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "idle",
+        "dragging",
+        "implode",
+        "uploading",
+        "success",
+        "error",
+        "focus-visible"
+      ],
+      "accessibility": [
+        "State is always written in text (prompt, Uploading, Upload complete, size error), not only by particle color."
+      ]
+    },
+    {
+      "id": "particle-drop-zone-1-dark",
+      "title": "Particle upload zone (Dark)",
+      "description": "The same zone on a deep blue-black card with cyan particles that blend additively; success turns emerald and the too-large error turns rose.",
+      "source": {
+        "html": "../../../../public/examples/application/particle-drop-zone/1-dark.html",
+        "tsx": "tsx/ParticleDropZoneVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "idle",
+        "dragging",
+        "implode",
+        "uploading",
+        "success",
+        "error",
+        "focus-visible"
+      ],
+      "accessibility": [
+        "Cyan, emerald and rose states are chosen for contrast on the dark card; text carries the state too."
+      ]
+    }
+  ]
+}

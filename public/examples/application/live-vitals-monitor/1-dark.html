@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en" class="dark bg-gray-950 font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Live Vitals Monitor (dark)</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-xl bg-gray-950 p-6">
+    <section data-tessera-root class="w-full overflow-hidden rounded-2xl border border-gray-800 bg-gray-950" aria-labelledby="vitals-monitor-title">
+      <header class="flex items-center justify-between gap-3 border-b border-gray-800 px-4 py-3">
+        <div class="min-w-0">
+          <h2 id="vitals-monitor-title" class="truncate text-sm font-semibold text-white">Bed 4 · R. Okafor, 58</h2>
+          <p class="mt-0.5 flex items-center gap-1.5 text-xs whitespace-nowrap text-gray-400"><span class="size-1.5 shrink-0 rounded-full bg-emerald-400"></span>Stable · 3 h 12 m</p>
+        </div>
+        <div class="flex shrink-0 items-center gap-2">
+          <svg class="size-9 -rotate-90" viewBox="0 0 36 36" aria-hidden="true">
+            <circle cx="18" cy="18" r="14" fill="none" class="stroke-gray-800" stroke-width="4" />
+            <circle data-cycle-ring cx="18" cy="18" r="14" fill="none" class="stroke-rose-400" stroke-width="4" stroke-linecap="round" stroke-dasharray="87.96" stroke-dashoffset="40" />
+          </svg>
+          <div class="text-right">
+            <p class="text-[10px] font-medium tracking-wide text-gray-400 uppercase">Cycle</p>
+            <p data-cycle-phase class="w-14 text-xs font-medium text-white">Diastole</p>
+          </div>
+        </div>
+      </header>
+      <div data-vitals-traces class="relative grid grid-cols-[1fr_auto] bg-black">
+        <div class="relative h-[204px] min-w-0">
+          <canvas data-vitals-canvas class="absolute inset-0 size-full" aria-hidden="true"></canvas>
+          <span data-inspect-chip hidden class="pointer-events-none absolute top-1 left-0 rounded bg-gray-100 px-1.5 py-0.5 font-mono text-[10px] text-gray-900 tabular-nums">−0.0 s</span>
+          <span class="pointer-events-none absolute top-1.5 left-2 text-[10px] font-semibold text-green-400">II</span>
+          <span class="pointer-events-none absolute top-[70px] left-2 text-[10px] font-semibold text-sky-400">Pleth</span>
+          <span class="pointer-events-none absolute top-[138px] left-2 text-[10px] font-semibold text-yellow-400">Resp</span>
+        </div>
+        <dl class="grid w-[92px] grid-rows-3 border-l border-gray-800">
+          <div class="flex flex-col justify-center px-3">
+            <dt class="flex items-center gap-1 text-[10px] font-semibold text-green-400">HR <svg data-heart-icon class="size-2.5" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 14s-5.5-3.4-5.5-7.4A3 3 0 0 1 8 4.6a3 3 0 0 1 5.5 2C13.5 10.6 8 14 8 14Z" /></svg></dt>
+            <dd class="text-2xl leading-none font-semibold text-green-400 tabular-nums"><span data-heart-rate>72</span></dd>
+            <dd class="mt-0.5 text-[10px] text-gray-400 tabular-nums">50–120</dd>
+          </div>
+          <div class="flex flex-col justify-center px-3">
+            <dt class="text-[10px] font-semibold text-sky-400">SpO₂ %</dt>
+            <dd class="text-2xl leading-none font-semibold text-sky-400 tabular-nums"><span data-oxygen>98</span></dd>
+            <dd class="mt-0.5 text-[10px] text-gray-400 tabular-nums">&gt; 92</dd>
+          </div>
+          <div class="flex flex-col justify-center px-3">
+            <dt class="text-[10px] font-semibold text-yellow-400">RR /min</dt>
+            <dd class="text-2xl leading-none font-semibold text-yellow-400 tabular-nums"><span data-respiration>16</span></dd>
+            <dd class="mt-0.5 text-[10px] text-gray-400 tabular-nums">8–24</dd>
+          </div>
+        </dl>
+      </div>
+      <dl class="grid grid-cols-3 divide-x divide-gray-800 border-t border-gray-800 text-center">
+        <div class="px-2 py-2.5"><dt class="text-[10px] font-medium text-gray-400 uppercase">NIBP</dt><dd class="mt-0.5 text-sm font-semibold text-white tabular-nums">118/76</dd></div>
+        <div class="px-2 py-2.5"><dt class="text-[10px] font-medium text-gray-400 uppercase">Temp</dt><dd class="mt-0.5 text-sm font-semibold text-white tabular-nums">36.8 °C</dd></div>
+        <div class="px-2 py-2.5"><dt class="text-[10px] font-medium text-gray-400 uppercase">EtCO₂</dt><dd class="mt-0.5 text-sm font-semibold text-white tabular-nums">38</dd></div>
+      </dl>
+    </section>
+    <script>
+      ;(function () {
+        "use strict";
+        const VITALS_ROW_COUNT = 3;
+        const VITALS_GAP_PIXELS = 14;
+        function mount(root, options) {
+            const canvasElement = root.querySelector('[data-vitals-canvas]');
+            const tracesElement = root.querySelector('[data-vitals-traces]');
+            const heartRateDisplay = root.querySelector('[data-heart-rate]');
+            const oxygenDisplay = root.querySelector('[data-oxygen]');
+            const respirationDisplay = root.querySelector('[data-respiration]');
+            const heartIcon = root.querySelector('[data-heart-icon]');
+            const cycleRing = root.querySelector('[data-cycle-ring]');
+            const cyclePhaseDisplay = root.querySelector('[data-cycle-phase]');
+            const inspectChip = root.querySelector('[data-inspect-chip]');
+            const drawingContext = canvasElement.getContext('2d');
+            if (!drawingContext)
+                return () => { };
+            const context = drawingContext;
+            const palette = options.palette;
+            const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+            const cycleLength = cycleRing ? 2 * Math.PI * Number(cycleRing.getAttribute('r') ?? 0) : 0;
+            let canvasWidth = 0;
+            let canvasHeight = 0;
+            let traceBuffers = [];
+            let writeX = 0;
+            let columnRemainder = 0;
+            let simulatedSeconds = 0;
+            let lastFrameTime = 0;
+            let frameId = 0;
+            let isVisible = true;
+            let beatStartSeconds = 0;
+            let beatLengthSeconds = 60 / options.baseHeartRate;
+            let pointerX = null;
+            function readGaussian(value, center, width) {
+                return Math.exp(-((value - center) ** 2) / (2 * width * width));
+            }
+            // One heartbeat drives every trace, so they pulse together.
+            function advanceBeat(timeSeconds) {
+                while (timeSeconds - beatStartSeconds >= beatLengthSeconds) {
+                    beatStartSeconds += beatLengthSeconds;
+                    const nextHeartRate = options.baseHeartRate + Math.sin(beatStartSeconds * 0.21) * 3 + (Math.random() - 0.5) * 2;
+                    beatLengthSeconds = 60 / nextHeartRate;
+                    if (heartRateDisplay)
+                        heartRateDisplay.textContent = String(Math.round(nextHeartRate));
+                    if (oxygenDisplay && Math.random() < 0.2)
+                        oxygenDisplay.textContent = String(97 + Math.round(Math.random()));
+                    if (heartIcon && !reducedMotionQuery.matches) {
+                        heartIcon.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.35)' }, { transform: 'scale(1)' }], { duration: 260, easing: 'ease-out' });
+                    }
+                }
+            }
+            function sampleSignals(timeSeconds) {
+                const beatPhase = (timeSeconds - beatStartSeconds) / beatLengthSeconds;
+                const electrocardiogram = 0.12 * readGaussian(beatPhase, 0.12, 0.025) - 0.12 * readGaussian(beatPhase, 0.2, 0.008) + 1 * readGaussian(beatPhase, 0.225, 0.011) - 0.25 * readGaussian(beatPhase, 0.25, 0.01) + 0.28 * readGaussian(beatPhase, 0.45, 0.05);
+                const plethPhase = ((beatPhase - 0.3) % 1 + 1) % 1;
+                const plethysmograph = 0.9 * readGaussian(plethPhase, 0.18, 0.08) + 0.35 * readGaussian(plethPhase, 0.42, 0.07) + 0.1;
+                const respiration = 0.5 + 0.42 * Math.sin((timeSeconds * 2 * Math.PI * 16) / 60);
+                return [electrocardiogram, plethysmograph, respiration];
+            }
+            function resizeCanvas() {
+                const bounds = canvasElement.getBoundingClientRect();
+                const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+                canvasWidth = Math.max(1, Math.round(bounds.width));
+                canvasHeight = Math.max(1, bounds.height);
+                canvasElement.width = Math.round(canvasWidth * pixelRatio);
+                canvasElement.height = Math.round(canvasHeight * pixelRatio);
+                context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+                traceBuffers = Array.from({ length: VITALS_ROW_COUNT }, () => new Float32Array(canvasWidth).fill(Number.NaN));
+                // Pre-fill one sweep so the monitor is never blank.
+                const startSeconds = simulatedSeconds - canvasWidth / options.sweepPixelsPerSecond;
+                beatStartSeconds = Math.min(beatStartSeconds, startSeconds);
+                for (let columnIndex = 0; columnIndex < canvasWidth; columnIndex++) {
+                    const columnSeconds = startSeconds + columnIndex / options.sweepPixelsPerSecond;
+                    advanceBeat(columnSeconds);
+                    const signals = sampleSignals(columnSeconds);
+                    traceBuffers.forEach((traceBuffer, rowIndex) => { traceBuffer[columnIndex] = signals[rowIndex]; });
+                }
+                writeX = canvasWidth - 1;
+            }
+            function drawGrid(rowHeight) {
+                context.strokeStyle = palette.grid;
+                context.lineWidth = 1;
+                context.beginPath();
+                for (let gridX = 0.5; gridX < canvasWidth; gridX += 20) {
+                    context.moveTo(gridX, 0);
+                    context.lineTo(gridX, canvasHeight);
+                }
+                for (let gridY = 0.5; gridY < canvasHeight; gridY += rowHeight / 4) {
+                    context.moveTo(0, gridY);
+                    context.lineTo(canvasWidth, gridY);
+                }
+                context.stroke();
+            }
+            function traceRow(rowIndex, rowHeight, lineWidth, strokeColor, alpha) {
+                const traceBuffer = traceBuffers[rowIndex];
+                const rowTop = rowIndex * rowHeight;
+                const padding = rowHeight * 0.18;
+                const isElectrocardiogram = rowIndex === 0;
+                context.strokeStyle = strokeColor;
+                context.globalAlpha = alpha;
+                context.lineWidth = lineWidth;
+                context.lineJoin = 'round';
+                context.beginPath();
+                let isDrawing = false;
+                for (let columnIndex = 0; columnIndex < canvasWidth; columnIndex++) {
+                    const distanceAhead = (columnIndex - writeX + canvasWidth) % canvasWidth;
+                    const value = traceBuffer[columnIndex];
+                    if ((distanceAhead > 0 && distanceAhead < VITALS_GAP_PIXELS) || Number.isNaN(value)) {
+                        isDrawing = false;
+                        continue;
+                    }
+                    const normalizedValue = isElectrocardiogram ? (value + 0.3) / 1.4 : value;
+                    const pointY = rowTop + rowHeight - padding - normalizedValue * (rowHeight - padding * 2);
+                    if (!isDrawing)
+                        context.moveTo(columnIndex, pointY);
+                    else
+                        context.lineTo(columnIndex, pointY);
+                    isDrawing = true;
+                }
+                context.stroke();
+                context.globalAlpha = 1;
+            }
+            function drawMonitor() {
+                const rowHeight = canvasHeight / VITALS_ROW_COUNT;
+                context.clearRect(0, 0, canvasWidth, canvasHeight);
+                drawGrid(rowHeight);
+                for (let rowIndex = 0; rowIndex < VITALS_ROW_COUNT; rowIndex++) {
+                    if (palette.glow)
+                        traceRow(rowIndex, rowHeight, 5, palette.traceColors[rowIndex], 0.18);
+                    traceRow(rowIndex, rowHeight, 1.8, palette.traceColors[rowIndex], 1);
+                    const headValue = traceBuffers[rowIndex][writeX];
+                    if (!Number.isNaN(headValue) && !reducedMotionQuery.matches) {
+                        const padding = rowHeight * 0.18;
+                        const normalizedValue = rowIndex === 0 ? (headValue + 0.3) / 1.4 : headValue;
+                        context.fillStyle = palette.traceColors[rowIndex];
+                        context.beginPath();
+                        context.arc(writeX, rowIndex * rowHeight + rowHeight - padding - normalizedValue * (rowHeight - padding * 2), 2.4, 0, Math.PI * 2);
+                        context.fill();
+                    }
+                }
+                if (pointerX !== null) {
+                    context.strokeStyle = palette.cursor;
+                    context.setLineDash([3, 3]);
+                    context.beginPath();
+                    context.moveTo(Math.round(pointerX) + 0.5, 0);
+                    context.lineTo(Math.round(pointerX) + 0.5, canvasHeight);
+                    context.stroke();
+                    context.setLineDash([]);
+                    if (inspectChip) {
+                        const columnsBehind = (writeX - Math.round(pointerX) + canvasWidth) % canvasWidth;
+                        inspectChip.textContent = `−${(columnsBehind / options.sweepPixelsPerSecond).toFixed(1)} s`;
+                        inspectChip.style.transform = `translateX(${Math.min(canvasWidth - 44, Math.max(0, pointerX - 22)).toFixed(0)}px)`;
+                    }
+                }
+            }
+            function updateCycleRing(timeSeconds) {
+                const beatPhase = Math.min(1, (timeSeconds - beatStartSeconds) / beatLengthSeconds);
+                if (cycleRing)
+                    cycleRing.style.strokeDashoffset = String(cycleLength * (1 - beatPhase));
+                if (cyclePhaseDisplay)
+                    cyclePhaseDisplay.textContent = beatPhase > 0.2 && beatPhase < 0.5 ? 'Systole' : 'Diastole';
+            }
+            function stepFrame(now) {
+                frameId = 0;
+                const elapsedSeconds = lastFrameTime ? Math.min(0.1, (now - lastFrameTime) / 1000) : 0.016;
+                lastFrameTime = now;
+                const columnsToWrite = elapsedSeconds * options.sweepPixelsPerSecond + columnRemainder;
+                const targetSeconds = simulatedSeconds + elapsedSeconds;
+                const wholeColumns = Math.floor(columnsToWrite);
+                columnRemainder = columnsToWrite - wholeColumns;
+                for (let columnStep = 1; columnStep <= wholeColumns; columnStep++) {
+                    const columnSeconds = simulatedSeconds + (columnStep / Math.max(1, wholeColumns)) * elapsedSeconds;
+                    advanceBeat(columnSeconds);
+                    const signals = sampleSignals(columnSeconds);
+                    writeX = (writeX + 1) % canvasWidth;
+                    traceBuffers.forEach((traceBuffer, rowIndex) => { traceBuffer[writeX] = signals[rowIndex]; });
+                }
+                simulatedSeconds = targetSeconds;
+                advanceBeat(simulatedSeconds);
+                updateCycleRing(simulatedSeconds);
+                drawMonitor();
+                requestFrame();
+            }
+            function requestFrame() {
+                if (frameId || !isVisible)
+                    return;
+                if (reducedMotionQuery.matches) {
+                    drawMonitor();
+                    return;
+                }
+                frameId = requestAnimationFrame(stepFrame);
+            }
+            function handlePointerMove(pointerEvent) {
+                const bounds = canvasElement.getBoundingClientRect();
+                pointerX = Math.max(0, Math.min(canvasWidth - 1, pointerEvent.clientX - bounds.left));
+                if (inspectChip)
+                    inspectChip.hidden = false;
+                requestFrame();
+            }
+            function handlePointerLeave() {
+                pointerX = null;
+                if (inspectChip)
+                    inspectChip.hidden = true;
+                requestFrame();
+            }
+            function handleReducedMotionChange() {
+                if (frameId) {
+                    cancelAnimationFrame(frameId);
+                    frameId = 0;
+                }
+                lastFrameTime = 0;
+                requestFrame();
+            }
+            if (respirationDisplay)
+                respirationDisplay.textContent = '16';
+            resizeCanvas();
+            const resizeObserver = 'ResizeObserver' in window ? new ResizeObserver(() => { resizeCanvas(); drawMonitor(); }) : null;
+            resizeObserver?.observe(canvasElement);
+            const visibilityObserver = 'IntersectionObserver' in window
+                ? new IntersectionObserver(([visibilityEntry]) => {
+                    isVisible = visibilityEntry.isIntersecting;
+                    lastFrameTime = 0;
+                    if (!isVisible && frameId) {
+                        cancelAnimationFrame(frameId);
+                        frameId = 0;
+                    }
+                    else
+                        requestFrame();
+                })
+                : null;
+            visibilityObserver?.observe(root);
+            tracesElement.addEventListener('pointermove', handlePointerMove);
+            tracesElement.addEventListener('pointerleave', handlePointerLeave);
+            reducedMotionQuery.addEventListener('change', handleReducedMotionChange);
+            requestFrame();
+            return () => {
+                if (frameId)
+                    cancelAnimationFrame(frameId);
+                resizeObserver?.disconnect();
+                visibilityObserver?.disconnect();
+                tracesElement.removeEventListener('pointermove', handlePointerMove);
+                tracesElement.removeEventListener('pointerleave', handlePointerLeave);
+                reducedMotionQuery.removeEventListener('change', handleReducedMotionChange);
+            };
+        }
+
+        mount(document.querySelector('[data-tessera-root]'), {"baseHeartRate":72,"sweepPixelsPerSecond":55,"palette":{"grid":"rgba(148,163,184,0.07)","traceColors":["#4ade80","#38bdf8","#facc15"],"glow":true,"cursor":"rgba(226,232,240,0.5)"}})
+      })()
+    </script>
+  </body>
+</html>

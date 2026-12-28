@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en" class="font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Frosted Scroll Shelf</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+    <style>
+      /* Progressive blur: five stacked backdrop blurs, each masked to its own band, so content softens gradually under the bar. */
+      .frost-band { position: absolute; inset-inline: 0; top: 0; height: 9.5rem; pointer-events: none; }
+      .frost-band-1 { backdrop-filter: blur(1px); -webkit-backdrop-filter: blur(1px); mask-image: linear-gradient(to bottom, #000 0 50%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, #000 0 50%, transparent 100%); }
+      .frost-band-2 { backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); mask-image: linear-gradient(to bottom, #000 0 40%, transparent 82%); -webkit-mask-image: linear-gradient(to bottom, #000 0 40%, transparent 82%); }
+      .frost-band-3 { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); mask-image: linear-gradient(to bottom, #000 0 32%, transparent 66%); -webkit-mask-image: linear-gradient(to bottom, #000 0 32%, transparent 66%); }
+      .frost-band-4 { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); mask-image: linear-gradient(to bottom, #000 0 24%, transparent 52%); -webkit-mask-image: linear-gradient(to bottom, #000 0 24%, transparent 52%); }
+      .frost-band-5 { backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); mask-image: linear-gradient(to bottom, #000 0 16%, transparent 40%); -webkit-mask-image: linear-gradient(to bottom, #000 0 16%, transparent 40%); }
+      .frost-tint { background: linear-gradient(to bottom, var(--frost-tint) 0%, transparent 100%); }
+      .frost-scroll { scrollbar-width: none; overscroll-behavior: contain; }
+      .frost-scroll::-webkit-scrollbar { display: none; }
+      .frost-tile { transform-origin: 50% 100%; will-change: transform, opacity, filter; }
+      .frost-wallpaper span { position: absolute; border-radius: 9999px; filter: blur(40px); animation: frost-drift 18s ease-in-out infinite alternate; }
+      @keyframes frost-drift { to { transform: translate3d(12%, 8%, 0) scale(1.15); } }
+      @media (prefers-reduced-motion: reduce) {
+        .frost-wallpaper span { animation: none; }
+      }
+    </style>
+  </head>
+  <body class="bg-white p-4 sm:p-6">
+    <section data-tessera-root class="relative isolate mx-auto w-full max-w-sm overflow-hidden rounded-[2rem] border [clip-path:inset(0_round_2rem)] border-gray-200 [--frost-tint:rgb(255_247_237/0.55)]" aria-label="App shelf">
+      <div class="frost-wallpaper absolute inset-0 bg-orange-50" aria-hidden="true">
+        <span class="top-[-10%] left-[-20%] size-72 bg-rose-300/70"></span>
+        <span class="top-[30%] right-[-25%] size-80 bg-violet-300/70" style="animation-delay: -6s"></span>
+        <span class="bottom-[-15%] left-[10%] size-72 bg-amber-200/80" style="animation-delay: -11s"></span>
+      </div>
+      <div class="frost-scroll relative h-[34rem] overflow-y-auto px-4 pt-24 pb-8" data-frost-scroll tabindex="0" aria-label="App collections, scrollable">
+        <ul class="grid grid-cols-2 gap-x-4 gap-y-5">
+          <li class="frost-tile" data-frost-tile>
+            <div class="rounded-[1.6rem] p-3 ring-1 backdrop-blur-xl bg-white/45 ring-white/70 shadow-lg shadow-rose-900/5">
+              <div class="grid grid-cols-2 gap-2.5">
+                <span class="flex aspect-square w-full items-center justify-center rounded-[28%] bg-gradient-to-br from-orange-400 to-rose-500 shadow-sm shadow-black/10"><svg class="size-7 text-white" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2 4 11h5l-1 7 7-9h-5l1-7Z" /></svg></span>
+                <span class="flex aspect-square w-full items-center justify-center rounded-[28%] bg-gradient-to-br from-fuchsia-400 to-violet-600 shadow-sm shadow-black/10"><svg class="size-7 text-white" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h3l2-2h4l2 2h3v9H3V7Zm7 7a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" /></svg></span>
+                <span class="flex aspect-square w-full items-center justify-center rounded-[28%] bg-gradient-to-br from-cyan-300 to-sky-600 shadow-sm shadow-black/10"><svg class="size-7 text-white" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16C4 8 9 4 16 4c0 7-4 12-12 12Zm0 0 6-6" /></svg></span>
+                <span class="relative grid grid-cols-2 gap-1.5 p-1">
+                  <span class="flex aspect-square w-full items-center justify-center rounded-[28%] bg-gradient-to-br from-sky-400 to-indigo-500 shadow-sm shadow-black/10"><svg class="size-3.5 text-white" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 15V5l8-2v10M8 15a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm8-2a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z" /></svg></span>
+                  <span class="flex aspect-square w-full items-center justify-center rounded-[28%] bg-gradient-to-br from-emerald-400 to-teal-600 shadow-sm shadow-black/10"><svg class="size-3.5 text-white" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 18s6-5.3 6-10a6 6 0 0 0-12 0c0 4.7 6 10 6 10Zm0-8a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" /></svg></span>
+                  <span class="flex aspect-square w-full items-center justify-center rounded-[28%] bg-gradient-to-br from-lime-300 to-emerald-500 shadow-sm shadow-black/10"><svg class="size-3.5 text-white" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h12v8H9l-4 3v-3H4V5Z" /></svg></span>
+                  <span class="flex aspect-square w-full items-center justify-center rounded-[28%] text-[9px] font-semibold bg-white/70 text-gray-700">+2</span>
+                </span>
+              </div>
+            </div>
+            <p class="mt-1.5 truncate text-center text-xs font-medium text-gray-800">Just added</p>
+          </li>
+          <li class="frost-tile" data-frost-tile>
+            <div class="rounded-[1.6rem] p-3 ring-1 backdrop-blur-xl bg-white/45 ring-white/70 shadow-lg shadow-rose-900/5">
+              <div class="grid grid-cols-2 gap-2.5">
+                <span class="flex aspect-square w-full items-center justify-center rounded-[28%] bg-gradient-to-br from-sky-400 to-indigo-500 shadow-sm shadow-black/10"><svg class="size-7 text-white" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h5v5H4V4Zm7 0h5v5h-5V4ZM4 11h5v5H4v-5Zm7 0h5v5h-5v-5Z" /></svg></span>
+                <span class="flex aspect-square w-full items-center justify-center rounded-[28%] bg-gradient-to-br from-amber-300 to-orange-500 shadow-sm shadow-black/10"><svg class="size-7 text-white" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h14v9H3V6Zm0 3h14" /></svg></span>
+                <span class="flex aspect-square w-full items-center justify-center rounded-[28%] bg-gradient-to-br from-lime-300 to-emerald-500 shadow-sm shadow-black/10"><svg class="size-7 text-white" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h5a2 2 0 0 1 2 2v10a2 2 0 0 0-2-2H4V4Zm12 0h-5v12a2 2 0 0 1 2-2h3V4Z" /></svg></span>
+                <span class="relative grid grid-cols-2 gap-1.5 p-1">
+                  <span class="flex aspect-square w-full items-center justify-center rounded-[28%] bg-gradient-to-br from-emerald-400 to-teal-600 shadow-sm shadow-black/10"><svg class="size-3.5 text-white" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h12v8H9l-4 3v-3H4V5Z" /></svg></span>
+                  <span class="flex aspect-square w-full items-center justify-center rounded-[28%] bg-gradient-to-br from-fuchsia-400 to-violet-600 shadow-sm shadow-black/10"><svg class="size-3.5 text-white" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15h8a3.5 3.5 0 0 0 .4-7A5 5 0 0 0 5 9a3 3 0 0 0 1 6Z" /></svg></span>
+                  <span class="flex aspect-square w-full items-center justify-center rounded-[28%] bg-gradient-to-br from-pink-400 to-rose-600 shadow-sm shadow-black/10"><svg class="size-3.5 text-white" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 13V9a4 4 0 1 1 8 0v4l1.5 2h-11L6 13Zm3 4h2" /></svg></span>
+                  <span class="flex aspect-square w-full items-center justify-center rounded-[28%] text-[9px] font-semibold bg-white/70 text-gray-700">+318</span>
+                </span>
+              </div>
+            </div>
+            <p class="mt-1.5 truncate text-center text-xs font-medium text-gray-800">Work and money</p>
+          </li>
+          <li class="frost-tile" data-frost-tile>
+            <div class="rounded-[1.6rem] p-3 ring-1 backdrop-blur-xl bg-white/45 ring-white/70 shadow-lg shadow-rose-900/5">
+              <div class="grid grid-cols-2 gap-2.5">
+                <span class="flex aspect-square w-full items-center justify-center rounded-[28%] bg-gradient-to-br from-emerald-400 to-teal-600 shadow-sm shadow-black/10"><svg class="size-7 text-white" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 15V5l8-2v10M8 15a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm8-2a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z" /></svg></span>
+                <span class="flex aspect-square w-full items-center justify-center rounded-[28%] bg-gradient-to-br from-cyan-300 to-sky-600 shadow-sm shadow-black/10"><svg class="size-7 text-white" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10c2-4 4-4 6 0s4 4 6 0 4-4 4-4" /></svg></span>
+                <span class="flex aspect-square w-full items-center justify-center rounded-[28%] bg-gradient-to-br from-pink-400 to-rose-600 shadow-sm shadow-black/10"><svg class="size-7 text-white" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5v10l8-5-8-5Z" /></svg></span>
+                <span class="relative grid grid-cols-2 gap-1.5 p-1">
+                  <span class="flex aspect-square w-full items-center justify-center rounded-[28%] bg-gradient-to-br from-fuchsia-400 to-violet-600 shadow-sm shadow-black/10"><svg class="size-3.5 text-white" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 16s-6-3.6-6-8a3.3 3.3 0 0 1 6-1.9A3.3 3.3 0 0 1 16 8c0 4.4-6 8-6 8Z" /></svg></span>
+                  <span class="flex aspect-square w-full items-center justify-center rounded-[28%] bg-gradient-to-br from-amber-300 to-orange-500 shadow-sm shadow-black/10"><svg class="size-3.5 text-white" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 3 2.2 4.5 5 .7-3.6 3.5.9 4.9L10 14.3l-4.5 2.3.9-4.9L2.8 8.2l5-.7L10 3Z" /></svg></span>
+                  <span class="flex aspect-square w-full items-center justify-center rounded-[28%] bg-gradient-to-br from-orange-400 to-rose-500 shadow-sm shadow-black/10"><svg class="size-3.5 text-white" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15h8a3.5 3.5 0 0 0 .4-7A5 5 0 0 0 5 9a3 3 0 0 0 1 6Z" /></svg></span>
+                  <span class="flex aspect-square w-full items-center justify-center rounded-[28%] text-[9px] font-semibold bg-white/70 text-gray-700">+12</span>
+                </span>
+              </div>
+            </div>
+            <p class="mt-1.5 truncate text-center text-xs font-medium text-gray-800">Listen</p>
+          </li>
+          <li class="frost-tile" data-frost-tile>
+            <div class="rounded-[1.6rem] p-3 ring-1 backdrop-blur-xl bg-white/45 ring-white/70 shadow-lg shadow-rose-900/5">
+              <div class="grid grid-cols-2 gap-2.5">
+                <span class="flex aspect-square w-full items-center justify-center rounded-[28%] bg-gradient-to-br from-fuchsia-400 to-violet-600 shadow-sm shadow-black/10"><svg class="size-7 text-white" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 18s6-5.3 6-10a6 6 0 0 0-12 0c0 4.7 6 10 6 10Zm0-8a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" /></svg></span>
+                <span class="flex aspect-square w-full items-center justify-center rounded-[28%] bg-gradient-to-br from-lime-300 to-emerald-500 shadow-sm shadow-black/10"><svg class="size-7 text-white" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2 4 11h5l-1 7 7-9h-5l1-7Z" /></svg></span>
+                <span class="flex aspect-square w-full items-center justify-center rounded-[28%] bg-gradient-to-br from-orange-400 to-rose-500 shadow-sm shadow-black/10"><svg class="size-7 text-white" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h14v9H3V6Zm0 3h14" /></svg></span>
+                <span class="relative grid grid-cols-2 gap-1.5 p-1">
+                  <span class="flex aspect-square w-full items-center justify-center rounded-[28%] bg-gradient-to-br from-amber-300 to-orange-500 shadow-sm shadow-black/10"><svg class="size-3.5 text-white" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15h8a3.5 3.5 0 0 0 .4-7A5 5 0 0 0 5 9a3 3 0 0 0 1 6Z" /></svg></span>
+                  <span class="flex aspect-square w-full items-center justify-center rounded-[28%] bg-gradient-to-br from-cyan-300 to-sky-600 shadow-sm shadow-black/10"><svg class="size-3.5 text-white" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h10l-1 10H6L5 7Zm3 0V6a2 2 0 1 1 4 0v1" /></svg></span>
+                  <span class="flex aspect-square w-full items-center justify-center rounded-[28%] bg-gradient-to-br from-sky-400 to-indigo-500 shadow-sm shadow-black/10"><svg class="size-3.5 text-white" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 3 2.2 4.5 5 .7-3.6 3.5.9 4.9L10 14.3l-4.5 2.3.9-4.9L2.8 8.2l5-.7L10 3Z" /></svg></span>
+                  <span class="flex aspect-square w-full items-center justify-center rounded-[28%] text-[9px] font-semibold bg-white/70 text-gray-700">+7</span>
+                </span>
+              </div>
+            </div>
+            <p class="mt-1.5 truncate text-center text-xs font-medium text-gray-800">Get around</p>
+          </li>
+          <li class="frost-tile" data-frost-tile>
+            <div class="rounded-[1.6rem] p-3 ring-1 backdrop-blur-xl bg-white/45 ring-white/70 shadow-lg shadow-rose-900/5">
+              <div class="grid grid-cols-2 gap-2.5">
+                <span class="flex aspect-square w-full items-center justify-center rounded-[28%] bg-gradient-to-br from-amber-300 to-orange-500 shadow-sm shadow-black/10"><svg class="size-7 text-white" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h3l2-2h4l2 2h3v9H3V7Zm7 7a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" /></svg></span>
+                <span class="flex aspect-square w-full items-center justify-center rounded-[28%] bg-gradient-to-br from-pink-400 to-rose-600 shadow-sm shadow-black/10"><svg class="size-7 text-white" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h5v5H4V4Zm7 0h5v5h-5V4ZM4 11h5v5H4v-5Zm7 0h5v5h-5v-5Z" /></svg></span>
+                <span class="flex aspect-square w-full items-center justify-center rounded-[28%] bg-gradient-to-br from-sky-400 to-indigo-500 shadow-sm shadow-black/10"><svg class="size-7 text-white" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16C4 8 9 4 16 4c0 7-4 12-12 12Zm0 0 6-6" /></svg></span>
+                <span class="relative grid grid-cols-2 gap-1.5 p-1">
+                  <span class="flex aspect-square w-full items-center justify-center rounded-[28%] bg-gradient-to-br from-cyan-300 to-sky-600 shadow-sm shadow-black/10"><svg class="size-3.5 text-white" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 16s-6-3.6-6-8a3.3 3.3 0 0 1 6-1.9A3.3 3.3 0 0 1 16 8c0 4.4-6 8-6 8Z" /></svg></span>
+                  <span class="flex aspect-square w-full items-center justify-center rounded-[28%] bg-gradient-to-br from-lime-300 to-emerald-500 shadow-sm shadow-black/10"><svg class="size-3.5 text-white" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10c2-4 4-4 6 0s4 4 6 0 4-4 4-4" /></svg></span>
+                  <span class="flex aspect-square w-full items-center justify-center rounded-[28%] bg-gradient-to-br from-emerald-400 to-teal-600 shadow-sm shadow-black/10"><svg class="size-3.5 text-white" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h5a2 2 0 0 1 2 2v10a2 2 0 0 0-2-2H4V4Zm12 0h-5v12a2 2 0 0 1 2-2h3V4Z" /></svg></span>
+                  <span class="flex aspect-square w-full items-center justify-center rounded-[28%] text-[9px] font-semibold bg-white/70 text-gray-700">+24</span>
+                </span>
+              </div>
+            </div>
+            <p class="mt-1.5 truncate text-center text-xs font-medium text-gray-800">Make things</p>
+          </li>
+          <li class="frost-tile" data-frost-tile>
+            <div class="rounded-[1.6rem] p-3 ring-1 backdrop-blur-xl bg-white/45 ring-white/70 shadow-lg shadow-rose-900/5">
+              <div class="grid grid-cols-2 gap-2.5">
+                <span class="flex aspect-square w-full items-center justify-center rounded-[28%] bg-gradient-to-br from-cyan-300 to-sky-600 shadow-sm shadow-black/10"><svg class="size-7 text-white" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h10l-1 10H6L5 7Zm3 0V6a2 2 0 1 1 4 0v1" /></svg></span>
+                <span class="flex aspect-square w-full items-center justify-center rounded-[28%] bg-gradient-to-br from-orange-400 to-rose-500 shadow-sm shadow-black/10"><svg class="size-7 text-white" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h14v9H3V6Zm0 3h14" /></svg></span>
+                <span class="flex aspect-square w-full items-center justify-center rounded-[28%] bg-gradient-to-br from-emerald-400 to-teal-600 shadow-sm shadow-black/10"><svg class="size-7 text-white" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 16s-6-3.6-6-8a3.3 3.3 0 0 1 6-1.9A3.3 3.3 0 0 1 16 8c0 4.4-6 8-6 8Z" /></svg></span>
+                <span class="relative grid grid-cols-2 gap-1.5 p-1">
+                  <span class="flex aspect-square w-full items-center justify-center rounded-[28%] bg-gradient-to-br from-lime-300 to-emerald-500 shadow-sm shadow-black/10"><svg class="size-3.5 text-white" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 3 2.2 4.5 5 .7-3.6 3.5.9 4.9L10 14.3l-4.5 2.3.9-4.9L2.8 8.2l5-.7L10 3Z" /></svg></span>
+                  <span class="flex aspect-square w-full items-center justify-center rounded-[28%] bg-gradient-to-br from-pink-400 to-rose-600 shadow-sm shadow-black/10"><svg class="size-3.5 text-white" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 13V9a4 4 0 1 1 8 0v4l1.5 2h-11L6 13Zm3 4h2" /></svg></span>
+                  <span class="flex aspect-square w-full items-center justify-center rounded-[28%] bg-gradient-to-br from-fuchsia-400 to-violet-600 shadow-sm shadow-black/10"><svg class="size-3.5 text-white" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 18s6-5.3 6-10a6 6 0 0 0-12 0c0 4.7 6 10 6 10Zm0-8a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" /></svg></span>
+                  <span class="flex aspect-square w-full items-center justify-center rounded-[28%] text-[9px] font-semibold bg-white/70 text-gray-700">+9</span>
+                </span>
+              </div>
+            </div>
+            <p class="mt-1.5 truncate text-center text-xs font-medium text-gray-800">Shop</p>
+          </li>
+          <li class="frost-tile" data-frost-tile>
+            <div class="rounded-[1.6rem] p-3 ring-1 backdrop-blur-xl bg-white/45 ring-white/70 shadow-lg shadow-rose-900/5">
+              <div class="grid grid-cols-2 gap-2.5">
+                <span class="flex aspect-square w-full items-center justify-center rounded-[28%] bg-gradient-to-br from-lime-300 to-emerald-500 shadow-sm shadow-black/10"><svg class="size-7 text-white" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h5a2 2 0 0 1 2 2v10a2 2 0 0 0-2-2H4V4Zm12 0h-5v12a2 2 0 0 1 2-2h3V4Z" /></svg></span>
+                <span class="flex aspect-square w-full items-center justify-center rounded-[28%] bg-gradient-to-br from-sky-400 to-indigo-500 shadow-sm shadow-black/10"><svg class="size-7 text-white" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h12v8H9l-4 3v-3H4V5Z" /></svg></span>
+                <span class="flex aspect-square w-full items-center justify-center rounded-[28%] bg-gradient-to-br from-fuchsia-400 to-violet-600 shadow-sm shadow-black/10"><svg class="size-7 text-white" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16C4 8 9 4 16 4c0 7-4 12-12 12Zm0 0 6-6" /></svg></span>
+                <span class="relative grid grid-cols-2 gap-1.5 p-1">
+                  <span class="flex aspect-square w-full items-center justify-center rounded-[28%] bg-gradient-to-br from-pink-400 to-rose-600 shadow-sm shadow-black/10"><svg class="size-3.5 text-white" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15h8a3.5 3.5 0 0 0 .4-7A5 5 0 0 0 5 9a3 3 0 0 0 1 6Z" /></svg></span>
+                  <span class="flex aspect-square w-full items-center justify-center rounded-[28%] bg-gradient-to-br from-orange-400 to-rose-500 shadow-sm shadow-black/10"><svg class="size-3.5 text-white" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 15V5l8-2v10M8 15a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm8-2a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z" /></svg></span>
+                  <span class="flex aspect-square w-full items-center justify-center rounded-[28%] bg-gradient-to-br from-amber-300 to-orange-500 shadow-sm shadow-black/10"><svg class="size-3.5 text-white" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h5v5H4V4Zm7 0h5v5h-5V4ZM4 11h5v5H4v-5Zm7 0h5v5h-5v-5Z" /></svg></span>
+                  <span class="flex aspect-square w-full items-center justify-center rounded-[28%] text-[9px] font-semibold bg-white/70 text-gray-700">+15</span>
+                </span>
+              </div>
+            </div>
+            <p class="mt-1.5 truncate text-center text-xs font-medium text-gray-800">Read</p>
+          </li>
+          <li class="frost-tile" data-frost-tile>
+            <div class="rounded-[1.6rem] p-3 ring-1 backdrop-blur-xl bg-white/45 ring-white/70 shadow-lg shadow-rose-900/5">
+              <div class="grid grid-cols-2 gap-2.5">
+                <span class="flex aspect-square w-full items-center justify-center rounded-[28%] bg-gradient-to-br from-pink-400 to-rose-600 shadow-sm shadow-black/10"><svg class="size-7 text-white" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5v10l8-5-8-5Z" /></svg></span>
+                <span class="flex aspect-square w-full items-center justify-center rounded-[28%] bg-gradient-to-br from-emerald-400 to-teal-600 shadow-sm shadow-black/10"><svg class="size-7 text-white" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 3 2.2 4.5 5 .7-3.6 3.5.9 4.9L10 14.3l-4.5 2.3.9-4.9L2.8 8.2l5-.7L10 3Z" /></svg></span>
+                <span class="flex aspect-square w-full items-center justify-center rounded-[28%] bg-gradient-to-br from-amber-300 to-orange-500 shadow-sm shadow-black/10"><svg class="size-7 text-white" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2 4 11h5l-1 7 7-9h-5l1-7Z" /></svg></span>
+                <span class="relative grid grid-cols-2 gap-1.5 p-1">
+                  <span class="flex aspect-square w-full items-center justify-center rounded-[28%] bg-gradient-to-br from-orange-400 to-rose-500 shadow-sm shadow-black/10"><svg class="size-3.5 text-white" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 16s-6-3.6-6-8a3.3 3.3 0 0 1 6-1.9A3.3 3.3 0 0 1 16 8c0 4.4-6 8-6 8Z" /></svg></span>
+                  <span class="flex aspect-square w-full items-center justify-center rounded-[28%] bg-gradient-to-br from-sky-400 to-indigo-500 shadow-sm shadow-black/10"><svg class="size-3.5 text-white" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10c2-4 4-4 6 0s4 4 6 0 4-4 4-4" /></svg></span>
+                  <span class="flex aspect-square w-full items-center justify-center rounded-[28%] bg-gradient-to-br from-cyan-300 to-sky-600 shadow-sm shadow-black/10"><svg class="size-3.5 text-white" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h3l2-2h4l2 2h3v9H3V7Zm7 7a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" /></svg></span>
+                  <span class="flex aspect-square w-full items-center justify-center rounded-[28%] text-[9px] font-semibold bg-white/70 text-gray-700">+31</span>
+                </span>
+              </div>
+            </div>
+            <p class="mt-1.5 truncate text-center text-xs font-medium text-gray-800">Play</p>
+          </li>
+        </ul>
+      </div>
+      <div class="pointer-events-none absolute inset-x-0 top-0 h-36" aria-hidden="true">
+        <div class="frost-band frost-band-1"></div>
+        <div class="frost-band frost-band-2"></div>
+        <div class="frost-band frost-band-3"></div>
+        <div class="frost-band frost-band-4"></div>
+        <div class="frost-band frost-band-5"></div>
+        <div class="frost-tint absolute inset-x-0 top-0 h-28"></div>
+      </div>
+      <div class="absolute inset-x-4 top-5">
+        <label class="flex h-12 items-center gap-2.5 rounded-full px-4 ring-1 backdrop-blur-2xl bg-white/55 text-gray-500 ring-white/80 shadow-lg shadow-rose-900/10 focus-within:ring-gray-900/30">
+          <svg class="size-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="5.5" /><path d="m13.5 13.5 3 3" /></svg>
+          <span class="sr-only">Search apps</span>
+          <input type="search" placeholder="Search apps" class="h-full min-w-0 flex-1 border-0 bg-transparent p-0 text-[15px] focus:ring-0 text-gray-900 placeholder:text-gray-500" />
+        </label>
+      </div>
+    </section>
+
+    <script>
+      ;(function () {
+        'use strict'
+        function mount(root, options) {
+            const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const scrollElement = root.querySelector('[data-frost-scroll]');
+            const tileElements = [...root.querySelectorAll('[data-frost-tile]')];
+            let frameId = 0;
+            // Tiles sink and soften as they slide under the search bar, so the bar reads as glass floating above them.
+            function refreshTiles() {
+                frameId = 0;
+                const scrollBox = scrollElement.getBoundingClientRect();
+                const edgeY = scrollBox.top + 64;
+                for (const tileElement of tileElements) {
+                    const tileBox = tileElement.getBoundingClientRect();
+                    const overlapPx = edgeY + options.fadeDistancePx - tileBox.top;
+                    const progress = Math.min(1, Math.max(0, overlapPx / (options.fadeDistancePx + tileBox.height * 0.6)));
+                    if (progress === 0) {
+                        tileElement.style.transform = '';
+                        tileElement.style.opacity = '';
+                        continue;
+                    }
+                    const scale = isReducedMotion ? 1 : 1 - progress * 0.12;
+                    tileElement.style.transform = 'scale(' + scale.toFixed(3) + ') translateY(' + (isReducedMotion ? 0 : progress * 10).toFixed(1) + 'px)';
+                    tileElement.style.opacity = String(Math.max(0, 1 - progress * 1.1).toFixed(3));
+                }
+            }
+            function handleScroll() {
+                if (!frameId)
+                    frameId = requestAnimationFrame(refreshTiles);
+            }
+            scrollElement.scrollTop = options.initialScrollPx;
+            refreshTiles();
+            scrollElement.addEventListener('scroll', handleScroll, { passive: true });
+            window.addEventListener('resize', handleScroll);
+            return () => {
+                cancelAnimationFrame(frameId);
+                scrollElement.removeEventListener('scroll', handleScroll);
+                window.removeEventListener('resize', handleScroll);
+                tileElements.forEach((tileElement) => {
+                    tileElement.style.transform = '';
+                    tileElement.style.opacity = '';
+                });
+            };
+        }
+
+        mount(document.querySelector('[data-tessera-root]'), {fadeDistancePx: 40,initialScrollPx: 70})
+      })()
+    </script>
+  </body>
+</html>

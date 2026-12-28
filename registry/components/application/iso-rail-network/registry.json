@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "name": "application-iso-rail-network",
+  "title": "Iso Rail Network",
+  "description": "A canvas 2D isometric mini world used as a fleet tracker: tiles, a river with bridges, block towns and trees carry three looping rail lines with steam trains that brake, board and puff. Pick a train in the list to ring it with a pulse, ease the camera in to follow it, and read its speed, next stop and ETA live.",
+  "category": "application/data-display",
+  "section": "industry",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "rail",
+    "train",
+    "fleet",
+    "tracker",
+    "isometric",
+    "map",
+    "logistics",
+    "canvas"
+  ],
+  "useWhen": [
+    "A logistics, transit or fleet dashboard wants a friendly overview map with a handful of vehicles you can pick, follow and read live numbers for.",
+    "A landing page or status page should show a living model of a network (routes, stops, vehicles) that people can poke at.",
+    "You need a radio-group list of assets that drives both a camera and a details panel with changing speed, next stop and ETA."
+  ],
+  "avoidWhen": [
+    "You need real geography, tiles or thousands of vehicles; use `application-shipment-tracking-map` or a map library, because this world is a fixed hand-built diorama.",
+    "You only need a table or grid of vehicle statuses; `application-fleet-status-grid` is simpler and scales to hundreds of rows.",
+    "The page cannot spare a continuously redrawn canvas, for example on low-power embeds; the scene redraws every frame while on screen."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The canvas is full width and 15 rem tall: the diamond map is fitted to the width, so it grows with the card and keeps a sky margin above and below. The three train chips share one row at 330 px and the details panel stays three columns.",
+  "accessibility": [
+    "Trains are a radio group of native buttons with roving tabindex: arrow keys, Home and End move the selection; the Overview or Follow button is a toggle with aria-pressed.",
+    "A polite live region announces the selected train's next stop when it changes, while the ticking speed and ETA are plain text that is not announced on every update.",
+    "Under prefers-reduced-motion the simulation and camera easing stop and a still frame is drawn, which still updates when a train is selected."
+  ],
+  "compatibleWith": [
+    "application-fleet-status-grid",
+    "application-shipment-tracking-map",
+    "application-order-status-tracker"
+  ],
+  "variants": [
+    {
+      "id": "iso-rail-network-1",
+      "title": "Valley line tracker",
+      "description": "A pale-sky card with a sunny isometric diorama: red, teal and amber trains on three loops around a river, a train list with the first one ringed, and a panel with speed, next stop and ETA.",
+      "source": {
+        "html": "../../../../public/examples/application/iso-rail-network/1.html",
+        "tsx": "tsx/IsoRailNetworkVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "overview",
+        "following a train",
+        "boarding",
+        "hover highlight",
+        "selected train",
+        "focus-visible"
+      ],
+      "accessibility": [
+        "Train names, speed, next stop and ETA are all text below the map; the canvas is aria-hidden and only adds the visual map."
+      ]
+    },
+    {
+      "id": "iso-rail-network-1-dark",
+      "title": "Valley line tracker (Dark)",
+      "description": "The same world at night: a starry navy sky, lit windows and station lamps, headlight glow on the trains, and a sky-blue selection ring and chip.",
+      "source": {
+        "html": "../../../../public/examples/application/iso-rail-network/1-dark.html",
+        "tsx": "tsx/IsoRailNetworkVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "overview",
+        "following a train",
+        "boarding",
+        "hover highlight",
+        "selected train",
+        "focus-visible"
+      ],
+      "accessibility": [
+        "Chip, status and panel colors are tuned separately for the dark card; the selected chip uses a sky border plus a tinted fill, not color alone."
+      ]
+    }
+  ]
+}

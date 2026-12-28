@@ -179,9 +179,9 @@ function FlowMock() {
 const TOOLS = ['Claude Code', 'Cursor', 'Codex', 'Copilot', 'Windsurf', 'Zed', 'Gemini CLI']
 
 const STEPS = [
-  ['Teach it once', 'npx tessera-ui@latest init writes the config; SKILL.md and llms.txt do the rest.'],
-  ['Search by intent', 'It asks for what it needs and gets ids it can install.'],
-  ['Add in one command', 'The source lands in your repo. Yours to edit, no runtime package.'],
+  ['Run one command', <code key="command" className="agent-step-code">npx tessera-ui init</code>],
+  ['Ask for what you need', 'Your agent finds the right component.'],
+  ['It lands in your code', 'Plain code you own and can edit.'],
 ]
 
 export default function AgentSection() {
@@ -196,8 +196,7 @@ export default function AgentSection() {
             Built for your coding agent.
           </h2>
           <p className="mt-3 max-w-md text-base leading-7 text-gray-600">
-            One command teaches it the whole library. Then it searches and adds components without
-            leaving your repo.
+            Your AI finds the component you need and adds it for you.
           </p>
           <ol className="agent-steps mt-8">
             {STEPS.map(([title, body], index) => (

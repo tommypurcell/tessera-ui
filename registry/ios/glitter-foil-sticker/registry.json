@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "platform": "ios",
+  "name": "ios-glitter-foil-sticker",
+  "slug": "glitter-foil-sticker",
+  "title": "Glitter foil sticker",
+  "description": "A die-cut holographic sticker that tilts as you drag (or tilt the phone). A Metal shader slides rainbow bands, a light streak and glitter across it, and the corner peels back when you pull it.",
+  "type": "component",
+  "category": "shaders",
+  "tier": "pro",
+  "tags": [
+    "holographic",
+    "foil",
+    "glitter",
+    "metal",
+    "shader",
+    "colorEffect",
+    "tilt",
+    "coremotion",
+    "sticker",
+    "peel"
+  ],
+  "useWhen": [
+    "A reward, badge or launch moment that should feel collectible.",
+    "Showing off a Metal colorEffect that reacts to touch and device motion."
+  ],
+  "avoidWhen": [
+    "Dense screens: the sheen pulls the eye away from everything else.",
+    "Content people must read: glitter over small text hurts legibility."
+  ],
+  "accessibility": [
+    "The source has no accessibility labels and no Reduce Motion handling; add both before shipping.",
+    "Give the sticker a label (for example its title) and treat it as an image.",
+    "When Reduce Motion is on, stop the motion tilt and keep a still sheen."
+  ],
+  "related": [
+    "application-glitter-foil-sticker",
+    "tilt-parallax-card",
+    "gyro-photo-cards"
+  ],
+  "requirements": {
+    "minIOS": "17.0",
+    "minIOSSource": "built with xcodebuild in a host app at this deployment target on 2026-12-27; run on the iOS 26.5 Simulator, not on iOS 17",
+    "projectTarget": "17.0",
+    "xcode": "26",
+    "frameworks": [
+      "SwiftUI",
+      "Metal (shader file in the target)",
+      "CoreMotion"
+    ],
+    "packages": [],
+    "assets": [],
+    "apis": [
+      "colorEffect",
+      "ShaderLibrary",
+      "rotation3DEffect",
+      "Path.intersection",
+      "CMMotionManager",
+      "TimelineView",
+      "DragGesture"
+    ]
+  },
+  "files": [
+    {
+      "path": "swift/GlitterFoilSticker.swift",
+      "role": "component",
+      "language": "swift",
+      "lines": 250
+    },
+    {
+      "path": "swift/Foil.metal",
+      "role": "shader",
+      "language": "metal",
+      "lines": 50
+    },
+    {
+      "path": "swift/Reel.swift",
+      "role": "demo",
+      "language": "swift",
+      "lines": 71
+    }
+  ],
+  "integration": {
+    "kind": "drop-in",
+    "extract": [
+      "GlitterFoilSticker",
+      "Foil.metal foilSheen shader",
+      "PeelCutShape / PeelFlapShape",
+      "StickerArt (replace with your art)"
+    ],
+    "note": "On a device with motion data the phone's tilt drives the foil; on the Simulator the autoplay does. Reel.swift (included) holds the autoplay helpers and FingerDot; the recording hides the dot. Touch takes over from the autoplay."
+  },
+  "preview": {
+    "video": "/ios/glitter-foil-sticker.mp4",
+    "poster": "/ios/glitter-foil-sticker.jpg",
+    "frame": "/ios/frame/iphone.webp",
+    "width": 540,
+    "height": 1174,
+    "fps": 30,
+    "durationSeconds": 7.2,
+    "source": "Simulator recording (iPhone 17 Pro, iOS 26.5) of a host app (scripts/ios/registry-app) showing GlitterFoilSticker() at half speed, scripted finger dot hidden; cut to a seamless loop"
+  },
+  "install": {
+    "paste": [
+      "Copy GlitterFoilSticker.swift, Foil.metal and Reel.swift into your Xcode target.",
+      "Make sure Foil.metal is a member of the app target so ShaderLibrary.foilSheen resolves.",
+      "Show GlitterFoilSticker(), or swap StickerArt for your own artwork."
+    ],
+    "cli": {
+      "command": "npx tessera-ui add --swift glitter-foil-sticker",
+      "status": "coming"
+    }
+  },
+  "source": {
+    "repo": "tessera-ui-pro",
+    "path": "registry/ios/glitter-foil-sticker/swift",
+    "license": "Tessera UI Pro licence"
+  }
+}

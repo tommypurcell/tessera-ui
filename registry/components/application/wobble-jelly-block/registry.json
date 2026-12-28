@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "name": "application-wobble-jelly-block",
+  "title": "Wobble Jelly Block",
+  "description": "A glossy jelly block on a plate, drawn on a canvas from a ring of 36 spring-connected points. Press squashes it and it rebounds with a wobble, dragging an edge pulls it and it jiggles back, Space pokes and arrow keys nudge it, and a flavour picker recolours it. One gentle squash with no oscillation under Reduce Motion.",
+  "category": "application/motion",
+  "section": "motion-and-effects",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "jelly",
+    "soft-body",
+    "physics",
+    "canvas",
+    "playful",
+    "squash",
+    "wobble",
+    "toy"
+  ],
+  "useWhen": [
+    "A playful brand, game or food product wants a tactile hero or empty-state toy people can poke and drag.",
+    "You want a delight moment on a success or onboarding screen where a soft, squishy object fits the tone better than confetti.",
+    "A product picker (flavours, colours, themes) should preview the choice on a physical-feeling object rather than a flat swatch."
+  ],
+  "avoidWhen": [
+    "You need a pressable button for a real action; use `application-hold-to-confirm-button` or `application-buttons` instead of a toy.",
+    "The page is a dense work tool where motion distracts; a static illustration or `application-empty-states` is calmer.",
+    "You need a sticker or card that reacts to tilt with a sheen; use `application-glitter-foil-sticker` or `application-tilt-sheen-cards`."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The canvas fills the 288 px stage at any width and redraws at the device pixel ratio on resize; the jelly is 48 percent of the stage width up to 210 px, so at 340 px it still sits centred on its plate. Flavour chips wrap below.",
+  "accessibility": [
+    "The stage is a focusable element with role=\"button\": Space or Enter pokes the jelly and the arrow keys nudge it from each side, with a visible focus ring.",
+    "The flavour picker is a native radio group with a legend, so it works with arrow keys and screen readers; the current flavour is also shown as text.",
+    "Under Reduce Motion a press gives one gentle squash that eases back with no oscillation; the loop sleeps when the jelly settles, off screen and in hidden tabs."
+  ],
+  "compatibleWith": [
+    "application-glitter-foil-sticker",
+    "application-elastic-slider",
+    "application-tilt-sheen-cards"
+  ],
+  "integration": {
+    "note": "Flavours live in FLAVOR_MAP (highlight, base, deep, glow) and match the radio values; the plate colours come from PLATE_MAP by the root data-appearance. The TSX takes `stiffness` and `squashAmount`."
+  },
+  "variants": [
+    {
+      "id": "wobble-jelly-block-1",
+      "title": "Jelly on a plate with a flavour picker",
+      "description": "A cherry jelly on a white plate with a wobble meter, a flavour label and four flavour chips: cherry, lime, mango and blueberry.",
+      "source": {
+        "html": "../../../../public/examples/application/wobble-jelly-block/1.html",
+        "tsx": "tsx/WobbleJellyBlockVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "resting",
+        "pressed",
+        "dragging",
+        "wobbling",
+        "flavour-changed",
+        "reduced-motion"
+      ],
+      "accessibility": [
+        "The first render shows the jelly at rest; it only animates after a press, drag, key or flavour change and stops when it settles."
+      ]
+    },
+    {
+      "id": "wobble-jelly-block-1-dark",
+      "title": "Jelly on a plate with a flavour picker (Dark)",
+      "description": "The same jelly on a dark slate plate with a brighter rim light, a coloured glow on the plate and gray-900 controls.",
+      "source": {
+        "html": "../../../../public/examples/application/wobble-jelly-block/1-dark.html",
+        "tsx": "tsx/WobbleJellyBlockVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "resting",
+        "pressed",
+        "dragging",
+        "wobbling",
+        "flavour-changed",
+        "reduced-motion"
+      ],
+      "accessibility": [
+        "The plate, rim light and chips are re-tuned for the dark stage rather than inverted, so the jelly still reads as lit from above."
+      ]
+    }
+  ]
+}

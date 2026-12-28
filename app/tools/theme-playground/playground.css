@@ -1,0 +1,89 @@
+/* Theme playground: smooth restyling of the preview, and the range sliders. */
+
+/* Colors, corners, shadows and spacing ease to their new values when a control moves.
+   Transitions run on computed values, so a changed CSS variable animates everything that reads it. */
+.playground-preview,
+.playground-preview * {
+  transition-property: color, background-color, border-color, border-radius, box-shadow, padding, margin, gap, opacity, translate, transform;
+  transition-duration: 280ms;
+  transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .playground-preview,
+  .playground-preview * {
+    transition: none;
+  }
+}
+
+/* Range slider: a thin track filled up to the thumb (--range-progress, 0% to 100%). */
+.playground-range {
+  --range-fill: #0e0e0f;
+  --range-track: #e5e5e6;
+  appearance: none;
+  width: 100%;
+  height: 20px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.dark .playground-range {
+  --range-fill: #ebebeb;
+  --range-track: #353536;
+}
+
+.playground-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: linear-gradient(to right, var(--range-fill) var(--range-progress), var(--range-track) var(--range-progress));
+}
+
+.playground-range::-moz-range-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: linear-gradient(to right, var(--range-fill) var(--range-progress), var(--range-track) var(--range-progress));
+}
+
+.playground-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 1.5px solid var(--range-fill);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.18);
+  transition: transform 150ms ease;
+}
+
+.playground-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 1.5px solid var(--range-fill);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.18);
+}
+
+.playground-range:active::-webkit-slider-thumb {
+  transform: scale(1.15);
+}
+
+.playground-range:focus-visible {
+  outline: 2px solid var(--range-fill);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .playground-range::-webkit-slider-thumb {
+    transition: none;
+  }
+}
+
+/* Fit layout: the app sits on a faint dot grid. */
+.playground-canvas-dots {
+  background-color: var(--playground-canvas);
+  background-image: radial-gradient(color-mix(in oklab, var(--color-surface-fg) 14%, transparent) 1px, transparent 1px);
+  background-size: 16px 16px;
+}

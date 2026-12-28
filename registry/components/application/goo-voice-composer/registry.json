@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "name": "application-goo-voice-composer",
+  "title": "Goo Voice Composer",
+  "description": "A chat composer whose mic button melts into a recording pill: a liquid neck stretches as the cancel dot pulls away and snaps free, the pill shows a live level meter and timer, send drops a voice note into the thread, and cancel flows back in.",
+  "category": "application/chat",
+  "section": "messaging-and-social",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "chat",
+    "voice-note",
+    "recording",
+    "gooey",
+    "composer",
+    "svg-filter",
+    "messaging",
+    "animation"
+  ],
+  "useWhen": [
+    "A chat or support thread lets people send short voice notes.",
+    "You want the recording state to feel physical without a modal."
+  ],
+  "avoidWhen": [
+    "You need real microphone capture as-is; this demo simulates levels, so wire getUserMedia in your app.",
+    "The composer must also show attachments and rich text; extend `application-comment-composer`."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The pill grows to the width of the composer row and the cancel dot travels to its left edge, measured on resize, so it works from 320 px up.",
+  "accessibility": [
+    "The mic is a button with aria-pressed and a label that becomes Send voice note while recording; cancel is a labelled button and Escape cancels.",
+    "New notes are announced through a polite live region with their length.",
+    "Under Reduce Motion the states switch instantly with no goo animation."
+  ],
+  "compatibleWith": [
+    "application-chat-bubbles",
+    "application-typing-indicator",
+    "application-audio-player"
+  ],
+  "variants": [
+    {
+      "id": "goo-voice-composer-1",
+      "title": "Voice note thread",
+      "description": "A short thread with a composer that records, sends and cancels voice notes.",
+      "source": {
+        "html": "../../../../public/examples/application/goo-voice-composer/1.html",
+        "tsx": "tsx/GooVoiceComposerVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "idle",
+        "recording",
+        "sent",
+        "cancelled"
+      ],
+      "accessibility": [
+        "The mic is a button with aria-pressed and a label that becomes Send voice note while recording; cancel is a labelled button and Escape cancels."
+      ]
+    },
+    {
+      "id": "goo-voice-composer-1-dark",
+      "title": "Voice note thread (Dark)",
+      "description": "Goo Voice Composer tuned for dark surfaces. Dark mode uses a lime blob with dark icons on a charcoal card instead of an inverted black blob.",
+      "source": {
+        "html": "../../../../public/examples/application/goo-voice-composer/1-dark.html",
+        "tsx": "tsx/GooVoiceComposerVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "idle",
+        "recording",
+        "sent",
+        "cancelled"
+      ],
+      "accessibility": [
+        "Dark mode uses a lime blob with dark icons on a charcoal card instead of an inverted black blob."
+      ]
+    }
+  ]
+}

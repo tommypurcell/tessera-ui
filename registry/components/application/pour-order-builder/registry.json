@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "name": "application-pour-order-builder",
+  "title": "Pour Order Builder",
+  "description": "A drink order builder where the product reacts to every choice: a drawn glass fills to the chosen size and sloshes on spring physics, retints with the flavor, catches falling crumble and a caramel drizzle, tilts toward the pointer, and the Add to bag total rolls digit by digit.",
+  "category": "application/commerce",
+  "section": "commerce",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "order",
+    "product",
+    "configurator",
+    "customizer",
+    "drink",
+    "price",
+    "physics",
+    "svg",
+    "add-to-bag",
+    "menu"
+  ],
+  "useWhen": [
+    "A cafe, juice, dessert or cosmetics shop lets people build one item from a few options and you want the product picture to show each choice.",
+    "Price depends on size and add-ons and should update live where the buyer is about to click.",
+    "You need a configurator built on native radios and checkboxes that still works with keyboard and screen readers."
+  ],
+  "avoidWhen": [
+    "You only need color and size swatches on a product page; use `application-variant-selector`.",
+    "The item has many option groups (more than five) or long option lists; a stepped form reads better.",
+    "The product is not something poured or filled; swap the glass for your own drawing first or pick a plain product card."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "Below 640 px the glass stage sits on top at 224 px and the options stack under it with add-ons in one column; from sm up the stage becomes a 240 px left column and add-ons sit side by side. The SVG scales to 88 percent of the stage height.",
+  "accessibility": [
+    "Flavor and size are native radio groups in fieldsets with legends; each swatch carries a hidden text label as well as its color.",
+    "Add-ons are real checkboxes, quantity uses two labelled buttons and an aria-live output, and the screen-reader total sits beside the visual rolling digits.",
+    "Under Reduce Motion the fill, slosh, crumbs and digit roll change instantly and the glass no longer tilts with the pointer."
+  ],
+  "compatibleWith": [
+    "application-variant-selector",
+    "application-impact-controls",
+    "application-notch-check-card"
+  ],
+  "variants": [
+    {
+      "id": "pour-order-builder-1",
+      "title": "Shake builder with a pouring glass",
+      "description": "A white card whose glass stage takes a soft tint of the flavor, with dark selected chips and a dark Add to bag button.",
+      "source": {
+        "html": "../../../../public/examples/application/pour-order-builder/1.html",
+        "tsx": "tsx/PourOrderBuilderVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "flavor-change",
+        "size-change",
+        "add-on-toggle",
+        "quantity",
+        "pointer-tilt",
+        "submitted",
+        "reduced-motion"
+      ],
+      "accessibility": [
+        "Selected chips invert to white on gray-900 and swatches get a gray-900 ring, so the choice never relies on hue alone."
+      ]
+    },
+    {
+      "id": "pour-order-builder-1-dark",
+      "title": "Shake builder with a pouring glass (Dark)",
+      "description": "A gray-900 card with a deep flavor-tinted stage, white selected chips and an Add to bag button lit in the flavor color.",
+      "source": {
+        "html": "../../../../public/examples/application/pour-order-builder/1-dark.html",
+        "tsx": "tsx/PourOrderBuilderVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "flavor-change",
+        "size-change",
+        "add-on-toggle",
+        "quantity",
+        "pointer-tilt",
+        "submitted",
+        "reduced-motion"
+      ],
+      "accessibility": [
+        "Selected chips are gray-950 on white; the flavor-colored bag button uses gray-950 text, which stays above AA on every flavor."
+      ]
+    }
+  ]
+}

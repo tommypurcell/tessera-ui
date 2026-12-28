@@ -371,14 +371,28 @@ export default function LivePreview({ example, thumbnails, title, bare = false, 
     boxObserver.observe(box)
     // Hovering the grid card deepens the component's shadow inside the frame.
     const card = bare ? null : box.closest('.lib-card')
-    const setHover = (on) => () => frame.contentDocument?.documentElement.toggleAttribute('data-hover', on)
+    const setHover = (on) => () => frame.contentDocument?.documentElement?.toggleAttribute('data-hover', on)
     const hoverOn = setHover(true)
     const hoverOff = setHover(false)
     card?.addEventListener('pointerenter', hoverOn)
     card?.addEventListener('pointerleave', hoverOff)
+    // The live frame sits above the card's link so real hover effects run
+    // (eyes, particles, dock lift). A click inside it still opens the card.
+    const openCardFromFrame = (clickEvent) => {
+      clickEvent.preventDefault()
+      clickEvent.stopPropagation()
+      card?.querySelector('.lib-card-link')?.click()
+    }
+    const bindFrameClick = () => frame.contentDocument?.addEventListener('click', openCardFromFrame, true)
+    if (card) {
+      frame.addEventListener('load', bindFrameClick)
+      bindFrameClick()
+    }
     return () => {
       card?.removeEventListener('pointerenter', hoverOn)
       card?.removeEventListener('pointerleave', hoverOff)
+      frame.removeEventListener('load', bindFrameClick)
+      frame.contentDocument?.removeEventListener('click', openCardFromFrame, true)
       cancelAnimationFrame(pollRequest)
       frame.removeEventListener('load', onLoad)
       boxObserver.disconnect()
@@ -394,7 +408,7 @@ export default function LivePreview({ example, thumbnails, title, bare = false, 
   return (
     <div
       ref={boxReference}
-      className={`absolute inset-0 overflow-hidden ${cropped ? '[mask-image:linear-gradient(to_bottom,#000_calc(100%-56px),transparent_calc(100%-4px))]' : ''}`}
+      className={`absolute inset-0 overflow-hidden ${bare ? '' : 'z-[2]'} ${cropped ? '[mask-image:linear-gradient(to_bottom,#000_calc(100%-56px),transparent_calc(100%-4px))]' : ''}`}
     >
       {near && thumbnail && (!ready || !src) && (
         <img
@@ -407,7 +421,7 @@ export default function LivePreview({ example, thumbnails, title, bare = false, 
       )}
       {src && (
         // The lift wrapper raises the component 2px while its card is hovered.
-        <div className="lib-preview-lift absolute inset-0">
+        <div className={`lib-preview-lift absolute inset-0 ${bare ? '' : 'z-[2]'}`}>
           <iframe
             ref={frameReference}
             key={src}

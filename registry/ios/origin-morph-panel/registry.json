@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "platform": "ios",
+  "name": "ios-origin-morph-panel",
+  "slug": "origin-morph-panel",
+  "title": "Origin morph panel",
+  "description": "A notification chip that grows out of its exact spot into a full panel and shrinks back into it. The surface, bell and badge are shared through matchedGeometryEffect, so the panel always starts and ends at the chip.",
+  "type": "component",
+  "category": "motion",
+  "tier": "pro",
+  "tags": [
+    "matchedGeometryEffect",
+    "morph",
+    "panel",
+    "notifications",
+    "popover",
+    "spring",
+    "transition"
+  ],
+  "useWhen": [
+    "A compact control that opens a larger surface: notifications, filters, a quick composer.",
+    "You want people to see where a panel came from and where it goes back to."
+  ],
+  "avoidWhen": [
+    "Panels taller than the screen: use a sheet.",
+    "Triggers inside scroll views that move under the panel while it is open."
+  ],
+  "accessibility": [
+    "The source has no accessibility labels and no Reduce Motion handling; add both before shipping.",
+    "Label the chip with the unread count and move VoiceOver focus into the panel when it opens.",
+    "Cross-fade instead of morphing when Reduce Motion is on."
+  ],
+  "related": [
+    "application-origin-morph-panel",
+    "now-playing-expand",
+    "morphing-navbar"
+  ],
+  "requirements": {
+    "minIOS": "17.0",
+    "minIOSSource": "built with xcodebuild in a host app at this deployment target on 2026-12-27; run on the iOS 26.5 Simulator, not on iOS 17",
+    "projectTarget": "17.0",
+    "xcode": "26",
+    "frameworks": [
+      "SwiftUI"
+    ],
+    "packages": [],
+    "assets": [],
+    "apis": [
+      "matchedGeometryEffect",
+      "Namespace",
+      "spring animation",
+      "asymmetric transitions"
+    ]
+  },
+  "files": [
+    {
+      "path": "swift/OriginMorphPanel.swift",
+      "role": "component",
+      "language": "swift",
+      "lines": 253
+    },
+    {
+      "path": "swift/Reel.swift",
+      "role": "demo",
+      "language": "swift",
+      "lines": 71
+    }
+  ],
+  "integration": {
+    "kind": "drop-in",
+    "extract": [
+      "OriginMorphPanel (chip, panel, surface)",
+      "MorphNotification (replace with your data)"
+    ],
+    "note": "AppBackdrop is a stand-in screen behind the panel; delete it in your app. Reel.swift (included) holds the autoplay helpers and FingerDot; the recording hides the dot. Touch takes over from the autoplay."
+  },
+  "preview": {
+    "video": "/ios/origin-morph-panel.mp4",
+    "poster": "/ios/origin-morph-panel.jpg",
+    "frame": "/ios/frame/iphone.webp",
+    "width": 540,
+    "height": 1174,
+    "fps": 30,
+    "durationSeconds": 4.8,
+    "source": "Simulator recording (iPhone 17 Pro, iOS 26.5) of a host app (scripts/ios/registry-app) showing OriginMorphPanel() at half speed, scripted finger dot hidden; cut to a seamless loop"
+  },
+  "install": {
+    "paste": [
+      "Copy OriginMorphPanel.swift and Reel.swift into your Xcode target.",
+      "Show OriginMorphPanel() over your screen, or move the chip and panel into your own top bar."
+    ],
+    "cli": {
+      "command": "npx tessera-ui add --swift origin-morph-panel",
+      "status": "coming"
+    }
+  },
+  "source": {
+    "repo": "tessera-ui-pro",
+    "path": "registry/ios/origin-morph-panel/swift",
+    "license": "Tessera UI Pro licence"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "name": "application-bouquet-qr-gift",
+  "title": "Bouquet QR Gift",
+  "description": "Arrange up to nine original SVG flowers (peony, tulip, daisy, poppy, eucalyptus) in a paper wrap, add a card message, then wrap it: the blooms shrink and their colours fly as squares into a QR-style grid on a gift card with a copyable share link. The grid is a decorative code pattern drawn locally from a hash of the message and stems; swap in a real QR encoder to make it scannable. No network, cross-fade under Reduce Motion.",
+  "category": "application/motion",
+  "section": "messaging-and-social",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "gift",
+    "bouquet",
+    "flowers",
+    "qr",
+    "share-link",
+    "greeting-card",
+    "playful",
+    "animation"
+  ],
+  "useWhen": [
+    "A gifting, greeting or social app wants a playful send flow: the sender builds something, then gets a card and a link to share.",
+    "A birthday, thank-you or holiday campaign needs a small delightful moment before the share step, with the message on the card.",
+    "You want a shareable token that looks like a code and is unique to the content (same message and flowers, same pattern) without calling any service."
+  ],
+  "avoidWhen": [
+    "People must scan the code with a phone camera. This pattern is decorative; render a real QR with an encoder or use `application-qr-code-card`.",
+    "You only need a link and a copy button; `application-copy-share-link-row` or `application-share-dialog` is lighter.",
+    "The product is serious or regulated (banking, health); the flying-cells moment will feel out of place."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "From 640 px the stage and the controls sit side by side and the gift card shows the code beside the text; below that they stack, the stage is 256 px tall and the five flower buttons stay in one row. Bouquet and card share one grid cell so the frame keeps its height when it flips.",
+  "accessibility": [
+    "Every flower is a real button named \"Add tulip\" and so on; adds, removals and the wrap are announced in a polite live region, and buttons disable at 0 or 9 stems.",
+    "After wrapping, focus moves to the card heading and the hidden bouquet is inert; Back returns focus to Wrap it. The code is an img with a label saying it is decorative.",
+    "Under Reduce Motion there is no pop, shrink or flight: the card cross-fades in with the finished grid. Copy link falls back to selecting the link if the clipboard is blocked."
+  ],
+  "compatibleWith": [
+    "application-share-dialog",
+    "application-copy-share-link-row",
+    "application-qr-code-card"
+  ],
+  "integration": {
+    "note": "Flower art lives in FLOWER_SHAPES and the nine positions in STEM_SLOTS. Module colours come from each flower button's data-module-color. Replace buildCodeModules with a real QR encoder (and drop the flower colours or keep contrast high) to make the grid scannable. The TSX takes initialStems, maximumStems, defaultMessage and shareBaseUrl."
+  },
+  "variants": [
+    {
+      "id": "bouquet-qr-gift-1",
+      "title": "Bouquet builder that wraps into a code card",
+      "description": "Paper-wrap stage with five starting stems, a five-flower palette, Remove last, a message field and Wrap it; the gift card shows the colour grid, message, stem summary, link field, Copy link and Back.",
+      "source": {
+        "html": "../../../../public/examples/application/bouquet-qr-gift/1.html",
+        "tsx": "tsx/BouquetQrGiftVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "empty",
+        "arranging",
+        "full",
+        "wrapping",
+        "gift-card",
+        "link-copied",
+        "copy-fallback"
+      ],
+      "accessibility": [
+        "The empty stage shows a hint and Wrap it is disabled until a stem is added."
+      ]
+    },
+    {
+      "id": "bouquet-qr-gift-1-dark",
+      "title": "Bouquet builder that wraps into a code card (Dark)",
+      "description": "Bouquet QR Gift for dark surfaces: gray-950 stage with a rose glow, stone-toned paper, gray-900 card and a light-ink grid on a near-black tile.",
+      "source": {
+        "html": "../../../../public/examples/application/bouquet-qr-gift/1-dark.html",
+        "tsx": "tsx/BouquetQrGiftVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "empty",
+        "arranging",
+        "full",
+        "wrapping",
+        "gift-card",
+        "link-copied",
+        "copy-fallback"
+      ],
+      "accessibility": [
+        "Text, borders and the code tile are re-tuned for contrast on dark rather than inverted; flower colours stay readable on the near-black tile."
+      ]
+    }
+  ]
+}

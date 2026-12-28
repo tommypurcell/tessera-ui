@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en" class="font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flap Board Status</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+    <style>
+      /* Each cell is four layers: the next character's top half, the current character's bottom half,
+         and two leaves that turn over the hinge (current top falls, next bottom lands). */
+      .flap-cell { position: relative; display: inline-block; width: 1.32em; height: 1.78em; perspective: 12em; border-radius: 0.28em; box-shadow: var(--flap-edge, none); font-variant-numeric: tabular-nums; }
+      .flap-cell::after { content: ''; position: absolute; inset-inline: 0; top: 50%; height: 1px; background: var(--flap-hinge); z-index: 3; }
+      .flap-half, .flap-leaf { position: absolute; inset-inline: 0; height: 50%; overflow: hidden; background: var(--flap-face); color: var(--flap-ink); }
+      .flap-half > span, .flap-leaf > span { position: absolute; inset-inline: 0; height: 200%; display: flex; align-items: center; justify-content: center; }
+      .flap-top, .flap-leaf-top { top: 0; border-radius: 0.28em 0.28em 0 0; transform-origin: 50% 100%; }
+      .flap-bottom, .flap-leaf-bottom { bottom: 0; border-radius: 0 0 0.28em 0.28em; transform-origin: 50% 0; }
+      .flap-top > span, .flap-leaf-top > span { top: 0; }
+      .flap-bottom > span, .flap-leaf-bottom > span { bottom: 0; }
+      .flap-leaf { visibility: hidden; backface-visibility: hidden; z-index: 2; }
+      .flap-cell[data-flipping] .flap-leaf { visibility: visible; }
+      .flap-cell[data-flipping] .flap-leaf-top { animation: flap-fall var(--flap-step, 90ms) ease-in both; }
+      .flap-cell[data-flipping] .flap-leaf-bottom { animation: flap-land var(--flap-step, 90ms) ease-out both; }
+      @keyframes flap-fall { 0% { transform: rotateX(0deg); } 50%, 100% { transform: rotateX(-90deg); filter: brightness(0.7); } }
+      @keyframes flap-land { 0%, 50% { transform: rotateX(90deg); filter: brightness(1.25); } 100% { transform: rotateX(0deg); } }
+      @media (prefers-reduced-motion: reduce) {
+        .flap-cell[data-flipping] .flap-leaf { visibility: hidden; animation: none; }
+      }
+    </style>
+  </head>
+  <body class="mx-auto max-w-xl bg-white p-4 sm:p-6">
+    <section data-tessera-root class="w-full overflow-hidden rounded-2xl border border-gray-200 bg-white [--flap-face:#1f1f21] [--flap-hinge:rgb(0_0_0/0.55)] [--flap-ink:#fafafb] [--flap-edge:0_1px_1px_rgb(0_0_0/0.18)]" aria-labelledby="flap-board-title">
+      <header class="flex items-center justify-between gap-3 border-b border-gray-100 px-4 py-3">
+        <div class="min-w-0">
+          <h2 id="flap-board-title" class="text-sm font-medium text-gray-900">Release board</h2>
+          <p class="mt-0.5 text-xs text-gray-500">Each status flips letter by letter to its new value.</p>
+        </div>
+        <button type="button" data-pause-button aria-pressed="false" class="inline-flex h-7 shrink-0 items-center rounded-md border px-2.5 text-xs font-medium border-gray-200 text-gray-700 hover:bg-gray-50 focus-visible:ring-blue-500 focus-visible:ring-offset-white focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"><span data-pause-label>Pause</span></button>
+      </header>
+      <div class="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 px-4 pt-3 pb-1 text-[11px] font-medium tracking-wide uppercase text-gray-500" aria-hidden="true"><span>Service</span><span>Status</span></div>
+      <ul class="divide-y divide-gray-100 px-4 pb-2">
+        <li class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 py-2.5" data-flap-row data-status="LIVE">
+          <div class="min-w-0">
+            <p class="truncate text-sm font-medium text-gray-900">API gateway</p>
+            <p class="font-mono text-xs text-gray-500">FRA</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="size-1.5 shrink-0 rounded-full" data-status-dot aria-hidden="true"></span>
+            <span class="flex gap-[3px] font-mono text-[13px] font-semibold sm:text-sm" aria-hidden="true"><span class="flap-cell" data-flap-cell><span class="flap-half flap-top"><span>L</span></span><span class="flap-half flap-bottom"><span>L</span></span><span class="flap-leaf flap-leaf-top"><span>L</span></span><span class="flap-leaf flap-leaf-bottom"><span>L</span></span></span><span class="flap-cell" data-flap-cell><span class="flap-half flap-top"><span>I</span></span><span class="flap-half flap-bottom"><span>I</span></span><span class="flap-leaf flap-leaf-top"><span>I</span></span><span class="flap-leaf flap-leaf-bottom"><span>I</span></span></span><span class="flap-cell" data-flap-cell><span class="flap-half flap-top"><span>V</span></span><span class="flap-half flap-bottom"><span>V</span></span><span class="flap-leaf flap-leaf-top"><span>V</span></span><span class="flap-leaf flap-leaf-bottom"><span>V</span></span></span><span class="flap-cell" data-flap-cell><span class="flap-half flap-top"><span>E</span></span><span class="flap-half flap-bottom"><span>E</span></span><span class="flap-leaf flap-leaf-top"><span>E</span></span><span class="flap-leaf flap-leaf-bottom"><span>E</span></span></span><span class="flap-cell" data-flap-cell><span class="flap-half flap-top"><span> </span></span><span class="flap-half flap-bottom"><span> </span></span><span class="flap-leaf flap-leaf-top"><span> </span></span><span class="flap-leaf flap-leaf-bottom"><span> </span></span></span><span class="flap-cell" data-flap-cell><span class="flap-half flap-top"><span> </span></span><span class="flap-half flap-bottom"><span> </span></span><span class="flap-leaf flap-leaf-top"><span> </span></span><span class="flap-leaf flap-leaf-bottom"><span> </span></span></span></span>
+            <span class="sr-only" data-status-text>LIVE</span>
+          </div>
+        </li>
+        <li class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 py-2.5" data-flap-row data-status="DEPLOY">
+          <div class="min-w-0">
+            <p class="truncate text-sm font-medium text-gray-900">Checkout</p>
+            <p class="font-mono text-xs text-gray-500">IAD</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="size-1.5 shrink-0 rounded-full" data-status-dot aria-hidden="true"></span>
+            <span class="flex gap-[3px] font-mono text-[13px] font-semibold sm:text-sm" aria-hidden="true"><span class="flap-cell" data-flap-cell><span class="flap-half flap-top"><span>D</span></span><span class="flap-half flap-bottom"><span>D</span></span><span class="flap-leaf flap-leaf-top"><span>D</span></span><span class="flap-leaf flap-leaf-bottom"><span>D</span></span></span><span class="flap-cell" data-flap-cell><span class="flap-half flap-top"><span>E</span></span><span class="flap-half flap-bottom"><span>E</span></span><span class="flap-leaf flap-leaf-top"><span>E</span></span><span class="flap-leaf flap-leaf-bottom"><span>E</span></span></span><span class="flap-cell" data-flap-cell><span class="flap-half flap-top"><span>P</span></span><span class="flap-half flap-bottom"><span>P</span></span><span class="flap-leaf flap-leaf-top"><span>P</span></span><span class="flap-leaf flap-leaf-bottom"><span>P</span></span></span><span class="flap-cell" data-flap-cell><span class="flap-half flap-top"><span>L</span></span><span class="flap-half flap-bottom"><span>L</span></span><span class="flap-leaf flap-leaf-top"><span>L</span></span><span class="flap-leaf flap-leaf-bottom"><span>L</span></span></span><span class="flap-cell" data-flap-cell><span class="flap-half flap-top"><span>O</span></span><span class="flap-half flap-bottom"><span>O</span></span><span class="flap-leaf flap-leaf-top"><span>O</span></span><span class="flap-leaf flap-leaf-bottom"><span>O</span></span></span><span class="flap-cell" data-flap-cell><span class="flap-half flap-top"><span>Y</span></span><span class="flap-half flap-bottom"><span>Y</span></span><span class="flap-leaf flap-leaf-top"><span>Y</span></span><span class="flap-leaf flap-leaf-bottom"><span>Y</span></span></span></span>
+            <span class="sr-only" data-status-text>DEPLOY</span>
+          </div>
+        </li>
+        <li class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 py-2.5" data-flap-row data-status="QUEUED">
+          <div class="min-w-0">
+            <p class="truncate text-sm font-medium text-gray-900">Search index</p>
+            <p class="font-mono text-xs text-gray-500">SIN</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="size-1.5 shrink-0 rounded-full" data-status-dot aria-hidden="true"></span>
+            <span class="flex gap-[3px] font-mono text-[13px] font-semibold sm:text-sm" aria-hidden="true"><span class="flap-cell" data-flap-cell><span class="flap-half flap-top"><span>Q</span></span><span class="flap-half flap-bottom"><span>Q</span></span><span class="flap-leaf flap-leaf-top"><span>Q</span></span><span class="flap-leaf flap-leaf-bottom"><span>Q</span></span></span><span class="flap-cell" data-flap-cell><span class="flap-half flap-top"><span>U</span></span><span class="flap-half flap-bottom"><span>U</span></span><span class="flap-leaf flap-leaf-top"><span>U</span></span><span class="flap-leaf flap-leaf-bottom"><span>U</span></span></span><span class="flap-cell" data-flap-cell><span class="flap-half flap-top"><span>E</span></span><span class="flap-half flap-bottom"><span>E</span></span><span class="flap-leaf flap-leaf-top"><span>E</span></span><span class="flap-leaf flap-leaf-bottom"><span>E</span></span></span><span class="flap-cell" data-flap-cell><span class="flap-half flap-top"><span>U</span></span><span class="flap-half flap-bottom"><span>U</span></span><span class="flap-leaf flap-leaf-top"><span>U</span></span><span class="flap-leaf flap-leaf-bottom"><span>U</span></span></span><span class="flap-cell" data-flap-cell><span class="flap-half flap-top"><span>E</span></span><span class="flap-half flap-bottom"><span>E</span></span><span class="flap-leaf flap-leaf-top"><span>E</span></span><span class="flap-leaf flap-leaf-bottom"><span>E</span></span></span><span class="flap-cell" data-flap-cell><span class="flap-half flap-top"><span>D</span></span><span class="flap-half flap-bottom"><span>D</span></span><span class="flap-leaf flap-leaf-top"><span>D</span></span><span class="flap-leaf flap-leaf-bottom"><span>D</span></span></span></span>
+            <span class="sr-only" data-status-text>QUEUED</span>
+          </div>
+        </li>
+        <li class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 py-2.5" data-flap-row data-status="PAUSED">
+          <div class="min-w-0">
+            <p class="truncate text-sm font-medium text-gray-900">Webhooks</p>
+            <p class="font-mono text-xs text-gray-500">SYD</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="size-1.5 shrink-0 rounded-full" data-status-dot aria-hidden="true"></span>
+            <span class="flex gap-[3px] font-mono text-[13px] font-semibold sm:text-sm" aria-hidden="true"><span class="flap-cell" data-flap-cell><span class="flap-half flap-top"><span>P</span></span><span class="flap-half flap-bottom"><span>P</span></span><span class="flap-leaf flap-leaf-top"><span>P</span></span><span class="flap-leaf flap-leaf-bottom"><span>P</span></span></span><span class="flap-cell" data-flap-cell><span class="flap-half flap-top"><span>A</span></span><span class="flap-half flap-bottom"><span>A</span></span><span class="flap-leaf flap-leaf-top"><span>A</span></span><span class="flap-leaf flap-leaf-bottom"><span>A</span></span></span><span class="flap-cell" data-flap-cell><span class="flap-half flap-top"><span>U</span></span><span class="flap-half flap-bottom"><span>U</span></span><span class="flap-leaf flap-leaf-top"><span>U</span></span><span class="flap-leaf flap-leaf-bottom"><span>U</span></span></span><span class="flap-cell" data-flap-cell><span class="flap-half flap-top"><span>S</span></span><span class="flap-half flap-bottom"><span>S</span></span><span class="flap-leaf flap-leaf-top"><span>S</span></span><span class="flap-leaf flap-leaf-bottom"><span>S</span></span></span><span class="flap-cell" data-flap-cell><span class="flap-half flap-top"><span>E</span></span><span class="flap-half flap-bottom"><span>E</span></span><span class="flap-leaf flap-leaf-top"><span>E</span></span><span class="flap-leaf flap-leaf-bottom"><span>E</span></span></span><span class="flap-cell" data-flap-cell><span class="flap-half flap-top"><span>D</span></span><span class="flap-half flap-bottom"><span>D</span></span><span class="flap-leaf flap-leaf-top"><span>D</span></span><span class="flap-leaf flap-leaf-bottom"><span>D</span></span></span></span>
+            <span class="sr-only" data-status-text>PAUSED</span>
+          </div>
+        </li>
+      </ul>
+      <p class="border-t border-gray-100 px-4 py-2.5 text-xs text-gray-500">Updated every few seconds. Reduce Motion swaps values without the flip.</p>
+    </section>
+
+    <script>
+      ;(function () {
+        'use strict'
+        const FLAP_ALPHABET = ' ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        const STATUS_CYCLE = ['LIVE', 'DEPLOY', 'QUEUED', 'PAUSED', 'ROLLBK', 'LIVE'];
+        function buildFlapPath(fromCharacter, toCharacter) {
+            const fromIndex = Math.max(0, FLAP_ALPHABET.indexOf(fromCharacter));
+            const toIndex = Math.max(0, FLAP_ALPHABET.indexOf(toCharacter));
+            const flapPath = [];
+            let characterIndex = fromIndex;
+            while (characterIndex !== toIndex) {
+                characterIndex = (characterIndex + 1) % FLAP_ALPHABET.length;
+                flapPath.push(FLAP_ALPHABET[characterIndex]);
+            }
+            return flapPath;
+        }
+        function mount(root, options) {
+            const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const pauseButton = root.querySelector('[data-pause-button]');
+            const pauseLabel = root.querySelector('[data-pause-label]');
+            const rowElements = [...root.querySelectorAll('[data-flap-row]')];
+            root.style.setProperty('--flap-step', options.stepMs + 'ms');
+            const rows = rowElements.map((rowElement) => ({
+                rowElement,
+                statusDot: rowElement.querySelector('[data-status-dot]'),
+                statusText: rowElement.querySelector('[data-status-text]'),
+                cells: [...rowElement.querySelectorAll('[data-flap-cell]')].map((cellElement) => ({
+                    cellElement,
+                    layers: [...cellElement.querySelectorAll(':scope > span > span')],
+                    currentCharacter: cellElement.querySelector('span > span').textContent || ' ',
+                    pendingCharacters: [],
+                    startAt: 0,
+                })),
+            }));
+            function paintStatusDot(row) {
+                row.statusDot.style.backgroundColor = options.statusColors[row.rowElement.dataset.status || ''] || options.statusColors.DEFAULT;
+            }
+            rows.forEach(paintStatusDot);
+            function setCellCharacter(flapCell, nextCharacter, isAnimated) {
+                const [topLayer, bottomLayer, leafTopLayer, leafBottomLayer] = flapCell.layers;
+                topLayer.textContent = nextCharacter;
+                leafTopLayer.textContent = flapCell.currentCharacter;
+                leafBottomLayer.textContent = nextCharacter;
+                if (isAnimated) {
+                    bottomLayer.textContent = flapCell.currentCharacter;
+                    flapCell.cellElement.removeAttribute('data-flipping');
+                    void flapCell.cellElement.offsetWidth;
+                    flapCell.cellElement.setAttribute('data-flipping', '');
+                }
+                else {
+                    bottomLayer.textContent = nextCharacter;
+                    flapCell.cellElement.removeAttribute('data-flipping');
+                }
+                flapCell.currentCharacter = nextCharacter;
+            }
+            let isPaused = isReducedMotion;
+            let isVisible = true;
+            let frameId = 0;
+            let lastStepTime = 0;
+            let nextChangeTime = performance.now() + options.holdMs;
+            let changeCount = 0;
+            function queueStatus(row, nextStatus, now) {
+                row.rowElement.dataset.status = nextStatus;
+                row.statusText.textContent = nextStatus;
+                row.cells.forEach((flapCell, cellIndex) => {
+                    const targetCharacter = nextStatus[cellIndex] ?? ' ';
+                    if (isReducedMotion) {
+                        flapCell.pendingCharacters = [];
+                        setCellCharacter(flapCell, targetCharacter, false);
+                    }
+                    else {
+                        flapCell.pendingCharacters = buildFlapPath(flapCell.currentCharacter, targetCharacter);
+                        flapCell.startAt = now + cellIndex * options.stepMs * 0.6;
+                    }
+                });
+                if (isReducedMotion)
+                    paintStatusDot(row);
+            }
+            function changeNextRow(now) {
+                const row = rows[changeCount % rows.length];
+                const currentStatusIndex = STATUS_CYCLE.indexOf(row.rowElement.dataset.status || 'LIVE');
+                queueStatus(row, STATUS_CYCLE[(currentStatusIndex + 1) % (STATUS_CYCLE.length - 1)], now);
+                changeCount += 1;
+            }
+            function runFrame(now) {
+                frameId = requestAnimationFrame(runFrame);
+                if (now >= nextChangeTime) {
+                    changeNextRow(now);
+                    nextChangeTime = now + options.holdMs;
+                }
+                if (now - lastStepTime < options.stepMs)
+                    return;
+                lastStepTime = now;
+                rows.forEach((row) => {
+                    let isRowBusy = false;
+                    row.cells.forEach((flapCell) => {
+                        if (flapCell.pendingCharacters.length === 0)
+                            return;
+                        isRowBusy = true;
+                        if (now < flapCell.startAt)
+                            return;
+                        setCellCharacter(flapCell, flapCell.pendingCharacters.shift(), true);
+                    });
+                    if (!isRowBusy && row.statusDot.dataset.paintedStatus !== row.rowElement.dataset.status) {
+                        row.statusDot.dataset.paintedStatus = row.rowElement.dataset.status;
+                        paintStatusDot(row);
+                    }
+                });
+            }
+            function refreshLoop() {
+                cancelAnimationFrame(frameId);
+                if (!isPaused && isVisible && !document.hidden) {
+                    nextChangeTime = Math.max(nextChangeTime, performance.now() + 400);
+                    frameId = requestAnimationFrame(runFrame);
+                }
+            }
+            function refreshPauseButton() {
+                pauseButton.setAttribute('aria-pressed', String(isPaused));
+                pauseLabel.textContent = isPaused ? 'Play' : 'Pause';
+            }
+            function handlePauseClick() {
+                isPaused = !isPaused;
+                if (isReducedMotion && !isPaused)
+                    changeNextRow(performance.now());
+                refreshPauseButton();
+                refreshLoop();
+            }
+            const visibilityObserver = 'IntersectionObserver' in window
+                ? new IntersectionObserver((entryList) => {
+                    isVisible = entryList.some((entry) => entry.isIntersecting);
+                    refreshLoop();
+                })
+                : null;
+            visibilityObserver?.observe(root);
+            document.addEventListener('visibilitychange', refreshLoop);
+            pauseButton.addEventListener('click', handlePauseClick);
+            refreshPauseButton();
+            refreshLoop();
+            return () => {
+                cancelAnimationFrame(frameId);
+                visibilityObserver?.disconnect();
+                document.removeEventListener('visibilitychange', refreshLoop);
+                pauseButton.removeEventListener('click', handlePauseClick);
+            };
+        }
+
+        mount(document.querySelector('[data-tessera-root]'), {stepMs: 90,holdMs: 2600,statusColors: {LIVE: "#059669",DEPLOY: "#2563eb",QUEUED: "#d97706",PAUSED: "#737374",ROLLBK: "#dc2626",DEFAULT: "#737374"}})
+      })()
+    </script>
+  </body>
+</html>

@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "platform": "ios",
+  "name": "ios-hinge-split-view",
+  "slug": "hinge-split-view",
+  "title": "Hinge split view",
+  "description": "A dual-screen layout for two portrait screens joined by a hinge. Four panes slide across the hinge two at a time; tap Span and the artifact stretches over both screens in two columns that keep clear of the seam. The preview runs it on a drawn two-screen foldable that folds shut to one screen and opens again.",
+  "type": "screen",
+  "category": "layout",
+  "tier": "pro",
+  "tags": [
+    "dual-screen",
+    "foldable",
+    "hinge",
+    "span",
+    "split-view",
+    "drag",
+    "rotation3DEffect",
+    "ImageRenderer"
+  ],
+  "useWhen": [
+    "Apps for dual-screen or foldable devices, where two panes (list and detail, chat and artifact) each get a whole screen.",
+    "Wide layouts that should keep content out of a physical seam: give the hinge gap as the gutter and nothing lands under it."
+  ],
+  "avoidWhen": [
+    "Compact iPhone apps with deep navigation: a NavigationStack push is clearer than two narrow panes.",
+    "iPad apps that already use NavigationSplitView; use the system columns there."
+  ],
+  "accessibility": [
+    "Swiping the lane is also an adjustable action: VoiceOver swipe up and down moves one pane pair at a time.",
+    "The Span button has a spoken label (Span across both screens / Show on one screen).",
+    "With Reduce Motion on, the autoplay tour does not run and pane changes jump instead of animating.",
+    "Thread rows use onTapGesture with the button trait; give each a fuller label (sender, subject) before shipping."
+  ],
+  "related": [
+    "application-split-view-layout",
+    "fading-side-panels"
+  ],
+  "requirements": {
+    "minIOS": "17.0",
+    "minIOSSource": "type-checked against the iOS 17.0 Simulator SDK (Xcode 26) on 2026-12-27; the preview was rendered on macOS 14+ with ImageRenderer, not on an iOS 17 device",
+    "projectTarget": "17.0",
+    "xcode": "26",
+    "frameworks": [
+      "SwiftUI"
+    ],
+    "packages": [],
+    "assets": [],
+    "apis": [
+      "DragGesture",
+      "rotation3DEffect",
+      "TimelineView",
+      "accessibilityAdjustableAction",
+      "ImageRenderer (preview only)"
+    ]
+  },
+  "files": [
+    {
+      "path": "swift/HingeSplitView.swift",
+      "role": "component",
+      "language": "swift",
+      "lines": 713
+    },
+    {
+      "path": "swift/DualScreenDevice.swift",
+      "role": "demo",
+      "language": "swift",
+      "lines": 138
+    },
+    {
+      "path": "swift/Reel.swift",
+      "role": "demo",
+      "language": "swift",
+      "lines": 41
+    }
+  ],
+  "integration": {
+    "kind": "drop-in",
+    "extract": [
+      "HingeSplitView",
+      "DualScreenLane / DualScreenWindow (one screen of the lane)",
+      "DualScreenState",
+      "SidebarPane, ThreadListPane, ChatPane, ArtifactPane (swap in your own panes)"
+    ],
+    "note": "HingeSplitView fills its container: two screens of (width - hingeGap) / 2 with hingeGap (default 34 pt) between them, so set hingeGap to your device's seam. The layout is a pure function of DualScreenState (lanePosition 0...2, spanProgress 0...1, selected thread), so you can drive it from any posture source. DualScreenDevice.swift (demo) draws the two-screen device and the fold; Reel.swift holds the autoplay clock and FingerDot. Touch takes over from the autoplay."
+  },
+  "preview": {
+    "video": "/ios/hinge-split-view.mp4",
+    "poster": "/ios/hinge-split-view.jpg",
+    "width": 1080,
+    "height": 810,
+    "fps": 60,
+    "durationSeconds": 13,
+    "source": "DualScreenDeviceDemo(time:) rendered frame by frame with SwiftUI ImageRenderer on macOS at 60 fps (scripts/ios/render-frames.sh), 720x540 pt at 1.5x; scripted finger dot shown; exact 13 s loop",
+    "device": "Drawn dual-screen foldable (SwiftUI), rendered frame by frame"
+  },
+  "install": {
+    "paste": [
+      "Copy HingeSplitView.swift and Reel.swift into your Xcode target (add DualScreenDevice.swift for the device mockup).",
+      "Show HingeSplitView() in a wide container, or replace the four panes with your own views."
+    ],
+    "cli": {
+      "command": "npx tessera-ui add --swift hinge-split-view",
+      "status": "coming"
+    }
+  },
+  "source": {
+    "repo": "tessera-ui-pro",
+    "path": "registry/ios/hinge-split-view/swift",
+    "license": "Tessera UI Pro licence",
+    "post": "https://x.com/RobertJBye/status/2113808129368760750"
+  }
+}

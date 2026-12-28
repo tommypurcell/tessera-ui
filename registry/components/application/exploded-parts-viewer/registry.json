@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "name": "application-exploded-parts-viewer",
+  "title": "Exploded Parts Viewer",
+  "description": "An isometric wireframe of a desk speaker built from real 3D boxes and cylinders. Drag or arrow keys turn it, hover, focus or the Explode toggle lifts the six parts apart on a spring, and each part has a leader-line callout and a list button that highlights it. Hidden edges are dashed; Reduce Motion stops the turn and the spring.",
+  "category": "application/motion",
+  "section": "motion-and-effects",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "3d",
+    "exploded-view",
+    "wireframe",
+    "product",
+    "hardware",
+    "callouts",
+    "isometric",
+    "svg"
+  ],
+  "useWhen": [
+    "A hardware or physical product page wants to show what is inside: each component, its spec, and how the parts stack.",
+    "A spec sheet or launch page needs an interactive diagram people can turn and explore by part name, with the parts list doubling as the legend.",
+    "You want a technical, blueprint-style hero that stays crisp at any size because it is drawn as SVG lines, not a heavy 3D model or video."
+  ],
+  "avoidWhen": [
+    "You have a real CAD or glTF model and need lighting, materials or free orbit; use a WebGL viewer instead of this hand-built wireframe.",
+    "The product is software or a flat object with no internal parts; a plain image or `application-product-card` says more with less.",
+    "You only need to compare two product photos or states; use `application-comparison-slider`."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The drawing is an SVG that scales with the card. From 640 px wide the callouts sit in two columns left and right of the model; below that the callouts hide, the view crops to the model, and the part list below shows each name with its spec line in two columns.",
+  "accessibility": [
+    "The drawing is a focusable slider (role=\"slider\", aria-valuenow in degrees): arrow keys turn it 15 degrees, Home resets, Enter or Space toggles the exploded view.",
+    "Every part is also a real button in the list below, so highlighting a part works with Tab and click; Explode is a toggle button with aria-pressed.",
+    "Under Reduce Motion there is no auto-turn and the parts jump between assembled and exploded; the loop pauses off screen and in hidden tabs."
+  ],
+  "compatibleWith": [
+    "application-vehicle-spec-card",
+    "application-product-card",
+    "application-variant-selector"
+  ],
+  "integration": {
+    "note": "Parts are defined in PART_GEOMETRIES as cylinders, frustums and boxes with top-face details; names and specs come from the part list buttons (data-part-button holds the part index from the base up). The TSX takes `isAutoTurning` and `explodeGap`."
+  },
+  "variants": [
+    {
+      "id": "exploded-parts-viewer-1",
+      "title": "Exploded desk speaker with callouts",
+      "description": "A six-part desk speaker wireframe on a dotted drawing board, with corner readouts for part count, angle and state, two-column callouts and a part list below.",
+      "source": {
+        "html": "../../../../public/examples/application/exploded-parts-viewer/1.html",
+        "tsx": "tsx/ExplodedPartsViewerVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "assembled",
+        "exploded",
+        "auto-turning",
+        "dragging",
+        "part-highlighted",
+        "part-selected",
+        "reduced-motion"
+      ],
+      "accessibility": [
+        "On first render the model slowly turns, assembled; hovering or focusing it explodes the parts."
+      ]
+    },
+    {
+      "id": "exploded-parts-viewer-1-dark",
+      "title": "Exploded desk speaker with callouts (Dark)",
+      "description": "The same viewer on a gray-950 drawing board: gray-900 part surfaces, light gray edges, darker dashed hidden lines and an indigo-400 highlight.",
+      "source": {
+        "html": "../../../../public/examples/application/exploded-parts-viewer/1-dark.html",
+        "tsx": "tsx/ExplodedPartsViewerVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "assembled",
+        "exploded",
+        "auto-turning",
+        "dragging",
+        "part-highlighted",
+        "part-selected",
+        "reduced-motion"
+      ],
+      "accessibility": [
+        "Edges, callout text and the highlight are re-tuned for contrast on the dark board rather than inverted."
+      ]
+    }
+  ]
+}

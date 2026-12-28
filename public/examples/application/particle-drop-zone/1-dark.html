@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en" class="dark bg-gray-950 font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Particle Drop Zone (dark)</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-xl bg-gray-950 p-6">
+    <section data-tessera-root class="group w-full overflow-hidden rounded-2xl border border-gray-800 bg-[radial-gradient(110%_70%_at_50%_25%,#0c2a3d_0%,#0b0f17_66%)] p-3 text-left" aria-label="File upload">
+      <div data-zone class="rounded-xl border-2 border-dashed px-4 pb-5 pt-3 transition-colors group-data-[state=dragging]:border-cyan-300 group-data-[state=dragging]:bg-cyan-400/10 group-data-[state=success]:border-emerald-400/70 group-data-[state=error]:border-rose-400/70 border-gray-700 bg-gray-950/40">
+        <div class="relative mx-auto aspect-square w-full max-w-[12.5rem]">
+          <canvas data-canvas class="absolute inset-0 size-full" aria-hidden="true"></canvas>
+          <span data-ink class="hidden text-sky-200"></span>
+          <span data-accent class="hidden text-cyan-300"></span>
+          <span data-success-color class="hidden text-emerald-300"></span>
+          <span data-danger-color class="hidden text-rose-400"></span>
+          <span data-percent hidden aria-hidden="true" class="pointer-events-none absolute inset-0 flex items-center justify-center text-3xl font-semibold tabular-nums tracking-tight text-cyan-200">0%</span>
+        </div>
+        <p class="-mt-2 px-2 text-center text-base font-medium tracking-tight text-white" aria-live="polite"><span data-status>Drop a file to upload</span><span data-status-extra class="sr-only"></span></p>
+        <p data-hint class="mt-0.5 text-center text-xs text-gray-400">Any file type, up to 25 MB</p>
+        <div class="mt-4 min-h-[3.6rem]"><div data-actions class="flex flex-wrap justify-center gap-2">
+          <label class="inline-flex cursor-pointer items-center rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 border-cyan-300 bg-cyan-300 text-gray-950 hover:bg-cyan-200 has-[:focus-visible]:outline-cyan-200"><input type="file" data-file-input class="sr-only" />Choose a file</label>
+          <button type="button" data-sample class="rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 border-gray-700 bg-gray-900/70 text-gray-200 hover:border-gray-500 hover:text-white focus-visible:outline-cyan-200">Try a sample file</button>
+        </div>
+        <div data-result hidden class="flex items-center gap-3 rounded-xl border p-2.5 border-emerald-400/30 bg-emerald-400/10">
+          <span class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-emerald-400/20 text-emerald-300" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path></svg>
+          </span>
+          <div class="min-w-0 flex-1">
+            <p data-file-name class="truncate text-sm font-medium text-white">q3-report.pdf</p>
+            <p class="text-xs text-gray-300"><span data-file-size>2.4 MB</span> · Uploaded</p>
+          </div>
+          <button type="button" data-reset class="shrink-0 rounded-full px-3 py-1 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 text-cyan-200 hover:bg-white/10 focus-visible:outline-cyan-200">Replace</button>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      ;(function () {
+        "use strict";
+        const SPHERE_RADIUS = 0.8;
+        const RING_RADIUS = 0.86;
+        const SPRING_STRENGTH = 0.06;
+        const SPRING_DAMPING = 0.82;
+        const POINTER_RADIUS_PIXELS = 58;
+        const DRAG_HALO_RADIUS_PIXELS = 120;
+        const IMPLODE_DURATION_MS = 520;
+        const ERROR_DURATION_MS = 1900;
+        const RING_PARTICLE_SHARE = 0.72;
+        const GOLDEN_ANGLE = 2.399963;
+        function seededRandom(seedNumber) {
+            let state = seedNumber >>> 0;
+            return () => {
+                state = (state * 1664525 + 1013904223) >>> 0;
+                return state / 4294967296;
+            };
+        }
+        function formatFileSize(sizeBytes) {
+            if (sizeBytes < 1024)
+                return sizeBytes + ' B';
+            if (sizeBytes < 1024 * 1024)
+                return (sizeBytes / 1024).toFixed(sizeBytes < 10240 ? 1 : 0) + ' KB';
+            return (sizeBytes / (1024 * 1024)).toFixed(1) + ' MB';
+        }
+        function easeOutCubic(progressValue) {
+            return 1 - Math.pow(1 - progressValue, 3);
+        }
+        // A point on the check mark polyline, 0 to 1 along its two strokes.
+        function pickCheckPoint(alongValue) {
+            const shortStrokeShare = 0.32;
+            if (alongValue < shortStrokeShare) {
+                const strokeValue = alongValue / shortStrokeShare;
+                return { x: -0.36 + strokeValue * 0.24, y: 0.02 + strokeValue * 0.28 };
+            }
+            const strokeValue = (alongValue - shortStrokeShare) / (1 - shortStrokeShare);
+            return { x: -0.12 + strokeValue * 0.58, y: 0.3 - strokeValue * 0.62 };
+        }
+        function mount(root, options) {
+            const zoneElement = root.querySelector('[data-zone]');
+            const canvasElement = root.querySelector('[data-canvas]');
+            const inkElement = root.querySelector('[data-ink]');
+            const accentElement = root.querySelector('[data-accent]');
+            const successElement = root.querySelector('[data-success-color]');
+            const dangerElement = root.querySelector('[data-danger-color]');
+            const percentDisplay = root.querySelector('[data-percent]');
+            const statusDisplay = root.querySelector('[data-status]');
+            const statusExtraDisplay = root.querySelector('[data-status-extra]');
+            const hintDisplay = root.querySelector('[data-hint]');
+            const actionPanel = root.querySelector('[data-actions]');
+            const resultPanel = root.querySelector('[data-result]');
+            const fileNameDisplay = root.querySelector('[data-file-name]');
+            const fileSizeDisplay = root.querySelector('[data-file-size]');
+            const fileInput = root.querySelector('[data-file-input]');
+            const sampleButton = root.querySelector('[data-sample]');
+            const resetButton = root.querySelector('[data-reset]');
+            const drawingContext = canvasElement.getContext('2d');
+            const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+            const isReducedMotion = () => motionQuery.matches;
+            const isDarkTheme = root.closest('.dark') !== null;
+            const particleCount = Math.max(300, Math.min(1800, Math.round(options.particleCount)));
+            const ringParticleCount = Math.floor(particleCount * RING_PARTICLE_SHARE);
+            const randomGenerator = seededRandom(11);
+            const particleRandoms = Array.from({ length: particleCount }, () => randomGenerator());
+            const particleStiffness = particleRandoms.map((randomValue) => SPRING_STRENGTH * (0.6 + randomValue * 0.8));
+            const positions = new Float32Array(particleCount * 3);
+            const velocities = new Float32Array(particleCount * 3);
+            const targets = new Float32Array(particleCount * 3);
+            const timerIdList = [];
+            let currentState = 'idle';
+            let pickedFile = { name: '', sizeBytes: 0 };
+            let uploadProgress = 0;
+            let uploadStartTime = 0;
+            let lastAnnouncedStep = -1;
+            let canvasWidth = 0;
+            let canvasHeight = 0;
+            let inkColor = '#6d28d9';
+            let accentColor = '#38bdf8';
+            let successColor = '#22c55e';
+            let dangerColor = '#ef4444';
+            let pointerX = -9999;
+            let pointerY = -9999;
+            let hasPointer = false;
+            let isFileOverZone = false;
+            let tiltX = 0;
+            let tiltY = 0;
+            let targetTiltX = 0;
+            let targetTiltY = 0;
+            let rotationAngle = 0.4;
+            let isVisible = true;
+            let frameId = 0;
+            let lastFrameTime = performance.now();
+            function readThemeColors() {
+                inkColor = getComputedStyle(inkElement).color || inkColor;
+                accentColor = getComputedStyle(accentElement).color || accentColor;
+                successColor = getComputedStyle(successElement).color || successColor;
+                dangerColor = getComputedStyle(dangerElement).color || dangerColor;
+            }
+            function resizeCanvas() {
+                const canvasBox = canvasElement.getBoundingClientRect();
+                const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+                canvasWidth = Math.max(1, canvasBox.width);
+                canvasHeight = Math.max(1, canvasBox.height);
+                canvasElement.width = Math.round(canvasWidth * pixelRatio);
+                canvasElement.height = Math.round(canvasHeight * pixelRatio);
+                drawingContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+            }
+            function clearTimers() {
+                timerIdList.forEach((timerId) => window.clearTimeout(timerId));
+                timerIdList.length = 0;
+            }
+            function writeTargets() {
+                for (let particleIndex = 0; particleIndex < particleCount; particleIndex++) {
+                    const offset = particleIndex * 3;
+                    const randomValue = particleRandoms[particleIndex];
+                    const height = 1 - (particleIndex / (particleCount - 1)) * 2;
+                    const ringRadius = Math.sqrt(1 - height * height);
+                    const sphereAngle = particleIndex * GOLDEN_ANGLE;
+                    let targetX = Math.cos(sphereAngle) * ringRadius * SPHERE_RADIUS;
+                    let targetY = height * SPHERE_RADIUS;
+                    let targetZ = Math.sin(sphereAngle) * ringRadius * SPHERE_RADIUS;
+                    if (currentState === 'imploding') {
+                        const shrink = 0.06 + randomValue * 0.05;
+                        targetX *= shrink;
+                        targetY *= shrink;
+                        targetZ *= shrink;
+                    }
+                    else if (currentState === 'uploading' || currentState === 'success') {
+                        const isRingParticle = currentState === 'uploading' || particleIndex < ringParticleCount;
+                        if (isRingParticle) {
+                            const slotCount = currentState === 'uploading' ? particleCount : ringParticleCount;
+                            const ringAngle = (particleIndex / slotCount) * Math.PI * 2 - Math.PI / 2;
+                            const ringOffset = (randomValue - 0.5) * 0.07;
+                            targetX = Math.cos(ringAngle) * (RING_RADIUS + ringOffset);
+                            targetY = Math.sin(ringAngle) * (RING_RADIUS + ringOffset);
+                            targetZ = (particleRandoms[(particleIndex * 7) % particleCount] - 0.5) * 0.06;
+                        }
+                        else {
+                            const checkValue = (particleIndex - ringParticleCount) / (particleCount - ringParticleCount);
+                            const checkPoint = pickCheckPoint(checkValue);
+                            targetX = checkPoint.x + (randomValue - 0.5) * 0.06;
+                            targetY = checkPoint.y + (particleRandoms[(particleIndex * 5) % particleCount] - 0.5) * 0.06;
+                            targetZ = (particleRandoms[(particleIndex * 3) % particleCount] - 0.5) * 0.05;
+                        }
+                    }
+                    else if (currentState === 'error') {
+                        const burst = 1.55 + randomValue * 0.7;
+                        targetX *= burst;
+                        targetY *= burst;
+                        targetZ *= burst;
+                    }
+                    targets[offset] = targetX;
+                    targets[offset + 1] = targetY;
+                    targets[offset + 2] = targetZ;
+                }
+            }
+            function announceStatus(message, hiddenDetail = '') {
+                statusDisplay.textContent = message;
+                statusExtraDisplay.textContent = hiddenDetail;
+            }
+            function setPanels() {
+                const isShowingResult = currentState === 'success';
+                const isBusy = currentState === 'imploding' || currentState === 'uploading';
+                actionPanel.hidden = isShowingResult || isBusy;
+                resultPanel.hidden = !isShowingResult;
+                hintDisplay.hidden = isShowingResult || isBusy;
+                percentDisplay.hidden = currentState !== 'uploading';
+                root.dataset.state = currentState;
+                zoneElement.setAttribute('aria-busy', String(isBusy));
+            }
+            function snapParticlesIfStill() {
+                if (!isReducedMotion())
+                    return;
+                positions.set(targets);
+                velocities.fill(0);
+                drawParticles();
+            }
+            function enterState(nextState) {
+                currentState = nextState;
+                writeTargets();
+                setPanels();
+                snapParticlesIfStill();
+                requestFrame();
+            }
+            function resetToIdle() {
+                clearTimers();
+                uploadProgress = 0;
+                isFileOverZone = false;
+                fileInput.value = '';
+                announceStatus('Drop a file to upload');
+                enterState('idle');
+            }
+            function finishUpload() {
+                uploadProgress = 1;
+                percentDisplay.textContent = '100%';
+                fileNameDisplay.textContent = pickedFile.name;
+                fileSizeDisplay.textContent = formatFileSize(pickedFile.sizeBytes);
+                announceStatus('Upload complete.', ' ' + pickedFile.name + ', ' + formatFileSize(pickedFile.sizeBytes) + '.');
+                enterState('success');
+            }
+            function showError(message) {
+                clearTimers();
+                announceStatus(message);
+                enterState('error');
+                timerIdList.push(window.setTimeout(resetToIdleKeepingMessage(message), ERROR_DURATION_MS));
+            }
+            function resetToIdleKeepingMessage(message) {
+                return () => {
+                    uploadProgress = 0;
+                    fileInput.value = '';
+                    announceStatus(message);
+                    enterState('idle');
+                };
+            }
+            function startUpload(nextFile) {
+                clearTimers();
+                isFileOverZone = false;
+                if (nextFile.sizeBytes > options.maxFileSizeMegabytes * 1024 * 1024) {
+                    showError(nextFile.name + ' is larger than ' + options.maxFileSizeMegabytes + ' MB. Choose a smaller file.');
+                    return;
+                }
+                pickedFile = nextFile;
+                uploadProgress = 0;
+                lastAnnouncedStep = -1;
+                percentDisplay.textContent = '0%';
+                announceStatus('Uploading…', ' ' + nextFile.name + '.');
+                enterState('imploding');
+                if (isReducedMotion()) {
+                    timerIdList.push(window.setTimeout(finishUpload, 450));
+                    return;
+                }
+                timerIdList.push(window.setTimeout(() => {
+                    uploadStartTime = performance.now();
+                    enterState('uploading');
+                }, IMPLODE_DURATION_MS));
+            }
+            function updateUploadProgress(nowTime) {
+                const elapsedRatio = Math.min(1, (nowTime - uploadStartTime) / (options.uploadDurationSeconds * 1000));
+                // Ease with a small stall in the middle so it feels like real work.
+                const stalledRatio = elapsedRatio < 0.5 ? elapsedRatio * 1.1 : 0.55 + (elapsedRatio - 0.5) * 0.9;
+                uploadProgress = Math.min(1, easeOutCubic(Math.min(1, stalledRatio)) * 0.55 + stalledRatio * 0.45);
+                if (elapsedRatio >= 1)
+                    uploadProgress = 1;
+                const percentValue = Math.round(uploadProgress * 100);
+                percentDisplay.textContent = percentValue + '%';
+                const announcedStep = Math.floor(percentValue / 25);
+                if (announcedStep !== lastAnnouncedStep && percentValue < 100) {
+                    lastAnnouncedStep = announcedStep;
+                    announceStatus('Uploading…', ' ' + pickedFile.name + ', ' + announcedStep * 25 + ' percent.');
+                }
+                if (uploadProgress >= 1)
+                    finishUpload();
+            }
+            function stepParticles(deltaSeconds, sceneRadius, centerX, centerY, yawAngle, pitchAngle) {
+                const yawCosine = Math.cos(yawAngle);
+                const yawSine = Math.sin(yawAngle);
+                const pitchCosine = Math.cos(pitchAngle);
+                const pitchSine = Math.sin(pitchAngle);
+                const frameScale = Math.min(2.5, deltaSeconds * 60);
+                const isHaloMode = isFileOverZone && currentState === 'dragging';
+                const pushRadius = isHaloMode ? DRAG_HALO_RADIUS_PIXELS : POINTER_RADIUS_PIXELS;
+                const canReactToPointer = hasPointer && (currentState === 'idle' || currentState === 'dragging' || currentState === 'success');
+                for (let particleIndex = 0; particleIndex < particleCount; particleIndex++) {
+                    const offset = particleIndex * 3;
+                    const stiffness = particleStiffness[particleIndex] * frameScale;
+                    velocities[offset] = (velocities[offset] + (targets[offset] - positions[offset]) * stiffness) * SPRING_DAMPING;
+                    velocities[offset + 1] = (velocities[offset + 1] + (targets[offset + 1] - positions[offset + 1]) * stiffness) * SPRING_DAMPING;
+                    velocities[offset + 2] = (velocities[offset + 2] + (targets[offset + 2] - positions[offset + 2]) * stiffness) * SPRING_DAMPING;
+                    if (canReactToPointer) {
+                        const rotatedX = positions[offset] * yawCosine - positions[offset + 2] * yawSine;
+                        const rotatedZ = positions[offset] * yawSine + positions[offset + 2] * yawCosine;
+                        const rotatedY = positions[offset + 1] * pitchCosine - rotatedZ * pitchSine;
+                        const depthZ = positions[offset + 1] * pitchSine + rotatedZ * pitchCosine;
+                        const perspective = 2.6 / (2.6 + depthZ);
+                        const deltaX = centerX + rotatedX * sceneRadius * perspective - pointerX;
+                        const deltaY = centerY + rotatedY * sceneRadius * perspective - pointerY;
+                        const distance = Math.hypot(deltaX, deltaY);
+                        if (distance < pushRadius && distance > 0.01) {
+                            // Dragging a file: a halo forms around the cursor (pulled in from far, pushed out from near).
+                            const haloPull = isHaloMode ? (distance > pushRadius * 0.45 ? -0.55 : 1.2) : 1;
+                            const pushStrength = ((1 - distance / pushRadius) * 0.075 * frameScale * haloPull) / distance;
+                            const pushX = deltaX * pushStrength;
+                            const pushY = deltaY * pushStrength;
+                            velocities[offset] += pushX * yawCosine;
+                            velocities[offset + 2] -= pushX * yawSine;
+                            velocities[offset + 1] += pushY;
+                            if (isHaloMode)
+                                velocities[offset + 2] += (particleRandoms[particleIndex] - 0.5) * 0.02 * frameScale;
+                        }
+                    }
+                    positions[offset] += velocities[offset] * frameScale;
+                    positions[offset + 1] += velocities[offset + 1] * frameScale;
+                    positions[offset + 2] += velocities[offset + 2] * frameScale;
+                }
+            }
+            function pickParticleColor(particleIndex, speed) {
+                if (currentState === 'error')
+                    return dangerColor;
+                if (currentState === 'success')
+                    return successColor;
+                if (currentState === 'uploading') {
+                    const isLit = particleIndex / particleCount < uploadProgress;
+                    return isLit ? accentColor : inkColor;
+                }
+                if (currentState === 'dragging')
+                    return particleIndex % 3 === 0 || speed > 0.012 ? accentColor : inkColor;
+                return speed > 0.012 || particleIndex % 13 === 0 ? accentColor : inkColor;
+            }
+            function drawParticles() {
+                const sceneRadius = Math.min(canvasWidth, canvasHeight) * 0.4;
+                const centerX = canvasWidth / 2;
+                const centerY = canvasHeight / 2;
+                const isFlat = currentState === 'uploading' || currentState === 'success';
+                const yawAngle = isFlat ? 0 : rotationAngle + tiltX * 0.7;
+                const pitchAngle = isFlat ? 0 : 0.3 + tiltY * 0.5;
+                const yawCosine = Math.cos(yawAngle);
+                const yawSine = Math.sin(yawAngle);
+                const pitchCosine = Math.cos(pitchAngle);
+                const pitchSine = Math.sin(pitchAngle);
+                drawingContext.clearRect(0, 0, canvasWidth, canvasHeight);
+                const glowColor = currentState === 'success' ? successColor : currentState === 'error' ? dangerColor : accentColor;
+                const glowGradient = drawingContext.createRadialGradient(centerX, centerY, 0, centerX, centerY, sceneRadius * 1.3);
+                glowGradient.addColorStop(0, glowColor);
+                glowGradient.addColorStop(1, 'transparent');
+                drawingContext.globalAlpha = (isDarkTheme ? 0.2 : 0.1) * (isFileOverZone ? 1.6 : 1);
+                drawingContext.fillStyle = glowGradient;
+                drawingContext.fillRect(0, 0, canvasWidth, canvasHeight);
+                drawingContext.globalCompositeOperation = isDarkTheme ? 'lighter' : 'source-over';
+                for (let particleIndex = 0; particleIndex < particleCount; particleIndex++) {
+                    const offset = particleIndex * 3;
+                    const rotatedX = positions[offset] * yawCosine - positions[offset + 2] * yawSine;
+                    const rotatedZ = positions[offset] * yawSine + positions[offset + 2] * yawCosine;
+                    const rotatedY = positions[offset + 1] * pitchCosine - rotatedZ * pitchSine;
+                    const depthZ = positions[offset + 1] * pitchSine + rotatedZ * pitchCosine;
+                    const perspective = 2.6 / (2.6 + depthZ);
+                    const nearness = Math.max(0, Math.min(1, (1 - depthZ) / 2));
+                    const dotSize = Math.min(3.4, (0.8 + nearness * 1.7) * perspective);
+                    const speed = Math.abs(velocities[offset]) + Math.abs(velocities[offset + 1]) + Math.abs(velocities[offset + 2]);
+                    const fillColor = pickParticleColor(particleIndex, speed);
+                    const isDimmedRing = currentState === 'uploading' && fillColor === inkColor;
+                    drawingContext.globalAlpha = isDimmedRing ? 0.22 : 0.2 + nearness * 0.72;
+                    drawingContext.fillStyle = fillColor;
+                    drawingContext.fillRect(centerX + rotatedX * sceneRadius * perspective - dotSize / 2, centerY + rotatedY * sceneRadius * perspective - dotSize / 2, dotSize, dotSize);
+                }
+                drawingContext.globalCompositeOperation = 'source-over';
+                drawingContext.globalAlpha = 1;
+            }
+            function runFrame(frameTime) {
+                frameId = 0;
+                const deltaSeconds = Math.min(0.05, (frameTime - lastFrameTime) / 1000);
+                lastFrameTime = frameTime;
+                const isStill = isReducedMotion();
+                const isFlat = currentState === 'uploading' || currentState === 'success';
+                if (!isStill) {
+                    if (isFlat)
+                        rotationAngle += (Math.round(rotationAngle / (Math.PI * 2)) * Math.PI * 2 - rotationAngle) * 0.08;
+                    else
+                        rotationAngle += deltaSeconds * (currentState === 'imploding' ? 1.6 : 0.3);
+                    if (currentState === 'uploading')
+                        updateUploadProgress(frameTime);
+                }
+                tiltX += (targetTiltX - tiltX) * 0.08;
+                tiltY += (targetTiltY - tiltY) * 0.08;
+                const sceneRadius = Math.min(canvasWidth, canvasHeight) * 0.4;
+                const yawAngle = isFlat ? 0 : rotationAngle + tiltX * 0.7;
+                const pitchAngle = isFlat ? 0 : 0.3 + tiltY * 0.5;
+                if (!isStill)
+                    stepParticles(deltaSeconds, sceneRadius, canvasWidth / 2, canvasHeight / 2, yawAngle, pitchAngle);
+                drawParticles();
+                if (isVisible && !isStill)
+                    frameId = requestAnimationFrame(runFrame);
+            }
+            function requestFrame() {
+                if (!frameId && isVisible) {
+                    lastFrameTime = performance.now();
+                    frameId = requestAnimationFrame(runFrame);
+                }
+            }
+            function updatePointer(clientX, clientY) {
+                const canvasBox = canvasElement.getBoundingClientRect();
+                pointerX = clientX - canvasBox.left;
+                pointerY = clientY - canvasBox.top;
+                targetTiltX = Math.max(-1, Math.min(1, (pointerX - canvasBox.width / 2) / (canvasBox.width / 2)));
+                targetTiltY = Math.max(-1, Math.min(1, (pointerY - canvasBox.height / 2) / (canvasBox.height / 2)));
+                hasPointer = true;
+                requestFrame();
+            }
+            const handlePointerMove = (pointerEvent) => updatePointer(pointerEvent.clientX, pointerEvent.clientY);
+            const handlePointerLeave = () => {
+                if (isFileOverZone)
+                    return;
+                hasPointer = false;
+                targetTiltX = 0;
+                targetTiltY = 0;
+                pointerX = -9999;
+                pointerY = -9999;
+            };
+            const handleDragOver = (dragEvent) => {
+                dragEvent.preventDefault();
+                if (currentState === 'idle' || currentState === 'dragging') {
+                    if (!isFileOverZone) {
+                        isFileOverZone = true;
+                        announceStatus('Release to upload.');
+                        enterState('dragging');
+                    }
+                    updatePointer(dragEvent.clientX, dragEvent.clientY);
+                }
+            };
+            const handleDragLeave = (dragEvent) => {
+                if (dragEvent.relatedTarget instanceof Node && zoneElement.contains(dragEvent.relatedTarget))
+                    return;
+                if (!isFileOverZone)
+                    return;
+                isFileOverZone = false;
+                handlePointerLeave();
+                announceStatus('Drop a file to upload');
+                enterState('idle');
+            };
+            const handleDrop = (dragEvent) => {
+                var _a, _b;
+                dragEvent.preventDefault();
+                const droppedFile = (_b = (_a = dragEvent.dataTransfer) === null || _a === void 0 ? void 0 : _a.files) === null || _b === void 0 ? void 0 : _b[0];
+                isFileOverZone = false;
+                if (!droppedFile || currentState === 'imploding' || currentState === 'uploading')
+                    return;
+                startUpload({ name: droppedFile.name, sizeBytes: droppedFile.size });
+            };
+            const handleFileChange = () => {
+                var _a;
+                const chosenFile = (_a = fileInput.files) === null || _a === void 0 ? void 0 : _a[0];
+                if (chosenFile)
+                    startUpload({ name: chosenFile.name, sizeBytes: chosenFile.size });
+            };
+            const handleSampleClick = () => startUpload({ name: 'q3-report.pdf', sizeBytes: 2516582 });
+            const handleResetClick = () => {
+                resetToIdle();
+                sampleButton.focus();
+            };
+            const handleMotionChange = () => {
+                if (isReducedMotion()) {
+                    positions.set(targets);
+                    velocities.fill(0);
+                    drawParticles();
+                }
+                else
+                    requestFrame();
+            };
+            const resizeObserver = new ResizeObserver(() => {
+                resizeCanvas();
+                if (isReducedMotion())
+                    drawParticles();
+                else
+                    requestFrame();
+            });
+            const visibilityObserver = 'IntersectionObserver' in window
+                ? new IntersectionObserver((entryList) => {
+                    isVisible = entryList[entryList.length - 1].isIntersecting;
+                    if (isVisible)
+                        requestFrame();
+                })
+                : null;
+            for (let particleIndex = 0; particleIndex < particleCount; particleIndex++) {
+                const scatterAngle = particleRandoms[particleIndex] * Math.PI * 2;
+                const scatterRadius = 1.5 + particleRandoms[(particleIndex * 7) % particleCount] * 0.7;
+                positions[particleIndex * 3] = Math.cos(scatterAngle) * scatterRadius;
+                positions[particleIndex * 3 + 1] = (particleRandoms[(particleIndex * 13) % particleCount] - 0.5) * 2.6;
+                positions[particleIndex * 3 + 2] = Math.sin(scatterAngle) * scatterRadius;
+            }
+            readThemeColors();
+            resizeCanvas();
+            zoneElement.addEventListener('pointermove', handlePointerMove);
+            zoneElement.addEventListener('pointerleave', handlePointerLeave);
+            zoneElement.addEventListener('dragover', handleDragOver);
+            zoneElement.addEventListener('dragleave', handleDragLeave);
+            zoneElement.addEventListener('drop', handleDrop);
+            fileInput.addEventListener('change', handleFileChange);
+            sampleButton.addEventListener('click', handleSampleClick);
+            resetButton.addEventListener('click', handleResetClick);
+            motionQuery.addEventListener('change', handleMotionChange);
+            resizeObserver.observe(canvasElement);
+            visibilityObserver === null || visibilityObserver === void 0 ? void 0 : visibilityObserver.observe(root);
+            resetToIdle();
+            if (isReducedMotion()) {
+                positions.set(targets);
+                drawParticles();
+            }
+            return () => {
+                cancelAnimationFrame(frameId);
+                clearTimers();
+                resizeObserver.disconnect();
+                visibilityObserver === null || visibilityObserver === void 0 ? void 0 : visibilityObserver.disconnect();
+                motionQuery.removeEventListener('change', handleMotionChange);
+                zoneElement.removeEventListener('pointermove', handlePointerMove);
+                zoneElement.removeEventListener('pointerleave', handlePointerLeave);
+                zoneElement.removeEventListener('dragover', handleDragOver);
+                zoneElement.removeEventListener('dragleave', handleDragLeave);
+                zoneElement.removeEventListener('drop', handleDrop);
+                fileInput.removeEventListener('change', handleFileChange);
+                sampleButton.removeEventListener('click', handleSampleClick);
+                resetButton.removeEventListener('click', handleResetClick);
+            };
+        }
+
+        mount(document.querySelector('[data-tessera-root]'), { particleCount: 800, uploadDurationSeconds: 2.6, maxFileSizeMegabytes: 25 })
+      })()
+    </script>
+  </body>
+</html>

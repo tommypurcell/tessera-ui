@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "platform": "ios",
+  "name": "ios-voice-mood-capsule",
+  "slug": "voice-mood-capsule",
+  "title": "Voice mood capsule",
+  "description": "A capsule that reacts to your voice's loudness and pitch only: louder makes the bars taller and the glow wider, higher pitch moves the colour from amber to violet. It does not detect emotion, and runs on a demo signal until you turn the mic on.",
+  "type": "component",
+  "category": "ai",
+  "tier": "pro",
+  "tags": [
+    "voice",
+    "microphone",
+    "audio",
+    "pitch",
+    "loudness",
+    "AVAudioEngine",
+    "visualizer",
+    "capsule"
+  ],
+  "useWhen": [
+    "A voice input or voice assistant screen that should show it is listening.",
+    "Feedback for speaking practice where loudness and pitch are the useful signals."
+  ],
+  "avoidWhen": [
+    "Claiming to read mood or emotion: it measures loudness and pitch, nothing more.",
+    "Screens that cannot ask for microphone access; it falls back to the demo signal only."
+  ],
+  "accessibility": [
+    "The source has no accessibility labels and no Reduce Motion handling; add both before shipping.",
+    "Announce listening state changes, and keep the loudness and pitch words as text, not only colour.",
+    "Calm the ripple and glow when Reduce Motion is on."
+  ],
+  "related": [
+    "application-voice-mood-capsule",
+    "thinking-orb"
+  ],
+  "requirements": {
+    "minIOS": "17.0",
+    "minIOSSource": "built with xcodebuild in a host app at this deployment target on 2026-12-27; run on the iOS 26.5 Simulator, not on iOS 17",
+    "projectTarget": "17.0",
+    "xcode": "26",
+    "frameworks": [
+      "SwiftUI",
+      "AVFoundation"
+    ],
+    "packages": [],
+    "assets": [],
+    "apis": [
+      "AVAudioEngine",
+      "installTap",
+      "AVAudioApplication.requestRecordPermission",
+      "Canvas",
+      "TimelineView"
+    ]
+  },
+  "files": [
+    {
+      "path": "swift/VoiceMoodCapsule.swift",
+      "role": "component",
+      "language": "swift",
+      "lines": 284
+    },
+    {
+      "path": "swift/Reel.swift",
+      "role": "demo",
+      "language": "swift",
+      "lines": 71
+    }
+  ],
+  "integration": {
+    "kind": "drop-in",
+    "extract": [
+      "VoiceCapsule",
+      "VoiceReading",
+      "VoiceLevelMeter (mic, RMS and autocorrelation pitch)",
+      "DemoVoice (Simulator fallback)"
+    ],
+    "note": "Needs NSMicrophoneUsageDescription in Info.plist. DemoVoice is an 8 s scripted signal used before the mic is on and on the Simulator. Reel.swift (included) provides Reel.time for the half-speed recording."
+  },
+  "preview": {
+    "video": "/ios/voice-mood-capsule.mp4",
+    "poster": "/ios/voice-mood-capsule.jpg",
+    "frame": "/ios/frame/iphone.webp",
+    "width": 540,
+    "height": 1174,
+    "fps": 30,
+    "durationSeconds": 8.0,
+    "source": "Simulator recording (iPhone 17 Pro, iOS 26.5) of a host app (scripts/ios/registry-app) showing VoiceMoodCapsule() at half speed, scripted finger dot hidden; cut to a seamless loop"
+  },
+  "install": {
+    "paste": [
+      "Copy VoiceMoodCapsule.swift and Reel.swift into your Xcode target.",
+      "Add NSMicrophoneUsageDescription to Info.plist.",
+      "Show VoiceMoodCapsule(), or use VoiceCapsule with your own VoiceLevelMeter."
+    ],
+    "cli": {
+      "command": "npx tessera-ui add --swift voice-mood-capsule",
+      "status": "coming"
+    }
+  },
+  "source": {
+    "repo": "tessera-ui-pro",
+    "path": "registry/ios/voice-mood-capsule/swift",
+    "license": "Tessera UI Pro licence"
+  }
+}

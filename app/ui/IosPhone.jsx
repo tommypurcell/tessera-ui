@@ -96,6 +96,28 @@ export default function IosPhone({ piece, className = '', eager = false, full = 
     return () => observer.disconnect()
   }, [])
 
+  // No bezel: the video shows its own device (a drawn mockup), so it plays as is, fitted to the box.
+  if (!piece.preview.frame) {
+    return (
+      <div className={`relative w-full ${className}`}>
+        <video
+          ref={videoRef}
+          className="absolute inset-0 m-auto max-h-full max-w-full rounded-2xl object-contain"
+          style={{ aspectRatio: `${piece.preview.width} / ${piece.preview.height}` }}
+          src={media.video}
+          poster={near ? media.poster : undefined}
+          onError={() => setUseOriginal(true)}
+          muted
+          loop
+          playsInline
+          preload={eager ? 'auto' : 'none'}
+          aria-hidden="true"
+          tabIndex={-1}
+        />
+      </div>
+    )
+  }
+
   return (
     <div className={`relative aspect-[667/1402] ${className}`}>
       <div className="absolute overflow-hidden bg-black" style={{ ...screenBox, ...screenMask }}>

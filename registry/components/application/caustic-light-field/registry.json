@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "name": "application-caustic-light-field",
+  "title": "Caustic Light Field",
+  "description": "A hero card whose background is a WebGL pool-caustics field: bright interlocking light ridges drifting like sunlight through rippling water, with a depth falloff, a three-swatch tint picker and a Pause button. Falls back to layered CSS gradients without WebGL and holds a still frame under Reduce Motion.",
+  "category": "application/motion",
+  "section": "motion-and-effects",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "webgl",
+    "shader",
+    "caustics",
+    "water",
+    "hero",
+    "background",
+    "ambient",
+    "animation"
+  ],
+  "useWhen": [
+    "A landing or campaign hero for anything near water (a pool, swim school, spa, travel, a summer launch) needs a living background instead of a stock photo.",
+    "You want an ambient GPU background behind a headline and one call to action, with readable text over it thanks to a built-in scrim.",
+    "Brand colours need to swap at runtime: the tint picker shows how pool blue, lagoon teal and dusk violet feed three shader colours from data attributes."
+  ],
+  "avoidWhen": [
+    "The page is a dashboard or a long reading view; a moving full-bleed background competes with content. Use a calm static card such as `application-cta-banner-card`.",
+    "You need a small loading indicator rather than a background; use `application-shader-spinners`.",
+    "The headline itself should be the motion; `application-kinetic-type-hero` animates the type over a plain surface."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The panel is at least 400 px tall (440 px from 640 px) and the canvas fills it at the panel's real size with the pixel ratio capped at 2, re-measured with a ResizeObserver. At 340 px the tint swatches and Pause button share the top row, the headline wraps to three lines and both links stay on screen.",
+  "accessibility": [
+    "The canvas and CSS fallback are aria-hidden decoration; the headline, copy and links are real text over a gradient scrim that keeps them above 4.5:1 in both themes.",
+    "Pause is a real button with aria-pressed, and each tint swatch is a button with an aria-label and aria-pressed; every control has a visible focus ring.",
+    "Under Reduce Motion the shader draws one still frame and the fallback does not drift; the loop also stops when the hero is off screen or the tab is hidden."
+  ],
+  "compatibleWith": [
+    "application-cta-banner-card",
+    "application-kinetic-type-hero",
+    "application-event-countdown-hero"
+  ],
+  "integration": {
+    "note": "Tint colours live on the swatch buttons as data-water, data-ridge and data-deep hex values and are mirrored to --caustic-* CSS variables on the root for the fallback. The TSX takes `frameIntervalMs` (33 is about 30 fps) and `speed`. If the WebGL context is lost the CSS fallback takes over and the shader resumes when the context is restored."
+  },
+  "variants": [
+    {
+      "id": "caustic-light-field-1",
+      "title": "Pool hero with tint picker",
+      "description": "Pale aqua water with bright white light ridges behind a headline, one line of copy, a Book a lane button and a text link; tint swatches and Pause sit on frosted pills at the top.",
+      "source": {
+        "html": "../../../../public/examples/application/caustic-light-field/1.html",
+        "tsx": "tsx/CausticLightFieldVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "playing",
+        "paused",
+        "still-frame",
+        "css-fallback",
+        "tint-pool",
+        "tint-lagoon",
+        "tint-dusk"
+      ],
+      "accessibility": [
+        "A white scrim rises from the bottom so dark text stays readable over the brightest ridges."
+      ]
+    },
+    {
+      "id": "caustic-light-field-1-dark",
+      "title": "Pool hero with tint picker (Dark)",
+      "description": "Deep navy water with luminous cyan ridges, a gray-950 scrim, white type and a cyan button; the lagoon and dusk tints are re-tuned for night rather than inverted.",
+      "source": {
+        "html": "../../../../public/examples/application/caustic-light-field/1-dark.html",
+        "tsx": "tsx/CausticLightFieldVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "playing",
+        "paused",
+        "still-frame",
+        "css-fallback",
+        "tint-pool",
+        "tint-lagoon",
+        "tint-dusk"
+      ],
+      "accessibility": [
+        "Frosted controls use gray-950 at 55% with white text, and the focus ring switches to cyan for contrast on the dark water."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en" class="font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nebula Volume Viewer</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-xl bg-white p-6">
+    <section data-tessera-root class="w-full overflow-hidden rounded-2xl border border-stone-200 bg-white" aria-labelledby="nebula-viewer-title">
+      <div class="flex items-center justify-between gap-3 border-b border-stone-100 px-4 py-3">
+        <div class="min-w-0">
+          <h2 id="nebula-viewer-title" class="truncate text-sm font-medium text-stone-900">Pillar cloud · volume render</h2>
+          <p data-angle-display class="mt-0.5 font-mono text-[11px] text-stone-500 tabular-nums">yaw 328° · pitch 13°</p>
+        </div>
+        <span class="shrink-0 rounded-full bg-stone-100 px-2 py-0.5 font-mono text-[11px] text-stone-600">56 steps</span>
+      </div>
+      <div data-nebula-stage tabindex="0" role="img" aria-label="Rotating 3D volume of three dust pillars inside a wireframe box. Drag or use arrow keys to rotate." class="relative h-[290px] cursor-grab touch-none bg-[#f4f1ea] select-none active:cursor-grabbing focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:outline-none focus-visible:ring-inset">
+        <canvas data-nebula-canvas class="absolute inset-0 size-full"></canvas>
+        <canvas data-nebula-overlay class="pointer-events-none absolute inset-0 size-full"></canvas>
+        <p data-nebula-fallback hidden class="absolute inset-0 grid place-items-center p-6 text-center text-sm text-stone-500">This view needs WebGL 2.</p>
+        <span class="pointer-events-none absolute top-2 right-3 text-[11px] text-stone-500">Drag to rotate</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3">
+        <label class="flex w-full min-w-0 items-center gap-3 text-xs font-medium text-stone-700 sm:w-auto sm:flex-1">
+          <span class="shrink-0">Density</span>
+          <input data-density-input type="range" min="0.4" max="1.8" step="0.1" value="1" class="h-1.5 min-w-0 flex-1 cursor-pointer accent-orange-600" />
+          <output data-density-display class="w-8 shrink-0 text-right font-mono text-stone-500 tabular-nums">1.0×</output>
+        </label>
+        <div class="ml-auto flex shrink-0 gap-2">
+          <button type="button" data-rotate-button aria-pressed="true" class="rounded-md border border-stone-200 px-2.5 py-1 text-xs font-medium text-stone-700 hover:bg-stone-50 aria-pressed:border-stone-900 aria-pressed:bg-stone-900 aria-pressed:text-white focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white focus-visible:outline-none">Auto-rotate</button>
+          <button type="button" data-reset-button class="rounded-md border border-stone-200 px-2.5 py-1 text-xs font-medium text-stone-700 hover:bg-stone-50 focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white focus-visible:outline-none">Reset</button>
+        </div>
+      </div>
+    </section>
+    <script>
+      ;(function () {
+        "use strict";
+        const NEBULA_CAMERA_DISTANCE = 3.9;
+        const NEBULA_FIELD_OF_VIEW_SCALE = 0.82;
+        const NEBULA_RAY_STEPS = 56;
+        const NEBULA_VERTEX_SOURCE = `#version 300 es
+        in vec2 aPosition;
+        void main() { gl_Position = vec4(aPosition, 0.0, 1.0); }`;
+        const NEBULA_FRAGMENT_SOURCE = `#version 300 es
+        precision highp float;
+        uniform vec2 uResolution;
+        uniform mat3 uWorldToVolume;
+        uniform float uTime;
+        uniform float uDensity;
+        uniform vec3 uBackground;
+        uniform vec3 uHaze;
+        uniform vec3 uBody;
+        uniform vec3 uRim;
+        uniform float uStarAmount;
+        out vec4 outColor;
+
+        float hashPoint(vec3 point) {
+          point = fract(point * 0.3183099 + 0.1);
+          point *= 17.0;
+          return fract(point.x * point.y * point.z * (point.x + point.y + point.z));
+        }
+        float valueNoise(vec3 point) {
+          vec3 cell = floor(point);
+          vec3 local = fract(point);
+          local = local * local * (3.0 - 2.0 * local);
+          return mix(
+            mix(mix(hashPoint(cell), hashPoint(cell + vec3(1, 0, 0)), local.x), mix(hashPoint(cell + vec3(0, 1, 0)), hashPoint(cell + vec3(1, 1, 0)), local.x), local.y),
+            mix(mix(hashPoint(cell + vec3(0, 0, 1)), hashPoint(cell + vec3(1, 0, 1)), local.x), mix(hashPoint(cell + vec3(0, 1, 1)), hashPoint(cell + vec3(1, 1, 1)), local.x), local.y),
+            local.z);
+        }
+        float fractalNoise(vec3 point) {
+          float amplitude = 0.5;
+          float total = 0.0;
+          for (int octave = 0; octave < 4; octave++) {
+            total += amplitude * valueNoise(point);
+            point = point * 2.03 + vec3(1.7, 9.2, 3.1);
+            amplitude *= 0.5;
+          }
+          return total;
+        }
+        float pillarDistance(vec3 point, vec2 base, float radius, float top) {
+          float heightFraction = clamp((point.y + 1.0) / (top + 1.0), 0.0, 1.0);
+          vec2 axis = base + vec2(sin(point.y * 2.3 + base.x * 3.0), cos(point.y * 1.9 + base.y)) * 0.07;
+          float columnRadius = radius * (1.0 - 0.5 * heightFraction);
+          return max(length(point.xz - axis) - columnRadius, point.y - top);
+        }
+        vec2 sampleDensity(vec3 point) {
+          float detail = fractalNoise(point * 2.4 + vec3(0.0, uTime * 0.04, 0.0));
+          float pillars = min(min(pillarDistance(point, vec2(-0.38, 0.12), 0.3, 0.5), pillarDistance(point, vec2(0.12, -0.12), 0.24, 0.78)), pillarDistance(point, vec2(0.52, 0.28), 0.17, 0.08));
+          float column = smoothstep(0.1, -0.1, pillars + (detail - 0.5) * 0.42);
+          float haze = smoothstep(0.38, 0.82, fractalNoise(point * 1.25 + 4.0)) * smoothstep(1.05, 0.35, length(point));
+          return vec2(column, haze);
+        }
+        vec2 intersectBox(vec3 rayOrigin, vec3 rayDirection) {
+          vec3 inverseDirection = 1.0 / rayDirection;
+          vec3 nearHits = (vec3(-1.0) - rayOrigin) * inverseDirection;
+          vec3 farHits = (vec3(1.0) - rayOrigin) * inverseDirection;
+          vec3 minimumHits = min(nearHits, farHits);
+          vec3 maximumHits = max(nearHits, farHits);
+          return vec2(max(max(minimumHits.x, minimumHits.y), minimumHits.z), min(min(maximumHits.x, maximumHits.y), maximumHits.z));
+        }
+        void main() {
+          vec2 screenPoint = (gl_FragCoord.xy - 0.5 * uResolution) / uResolution.y;
+          vec3 rayOrigin = uWorldToVolume * vec3(0.0, 0.0, ${NEBULA_CAMERA_DISTANCE.toFixed(2)});
+          vec3 rayDirection = uWorldToVolume * normalize(vec3(screenPoint * ${NEBULA_FIELD_OF_VIEW_SCALE.toFixed(2)}, -1.0));
+          vec3 lightDirection = normalize(uWorldToVolume * vec3(0.3, 0.9, 0.4));
+          float starNoise = hashPoint(vec3(floor(gl_FragCoord.xy * 0.7), 3.0));
+          vec3 background = uBackground + vec3(step(0.996, starNoise) * uStarAmount * starNoise);
+          vec2 hits = intersectBox(rayOrigin, rayDirection);
+          vec3 color = vec3(0.0);
+          float transmittance = 1.0;
+          if (hits.y > max(hits.x, 0.0)) {
+            float travel = max(hits.x, 0.0);
+            float stepLength = (hits.y - travel) / float(${NEBULA_RAY_STEPS});
+            travel += stepLength * hashPoint(vec3(gl_FragCoord.xy, uTime));
+            for (int stepIndex = 0; stepIndex < ${NEBULA_RAY_STEPS}; stepIndex++) {
+              vec3 samplePoint = rayOrigin + rayDirection * travel;
+              vec2 densities = sampleDensity(samplePoint);
+              float extinction = (densities.x * 7.0 + densities.y * 2.6) * uDensity;
+              if (extinction > 0.02) {
+                float lit = sampleDensity(samplePoint + lightDirection * 0.09).x;
+                float rim = clamp((densities.x - lit) * 1.6, 0.0, 1.0) * densities.x;
+                float columnShare = densities.x * 7.0 / (densities.x * 7.0 + densities.y * 2.6 + 0.0001);
+                vec3 sampleColor = mix(uHaze, uBody, columnShare) + uRim * rim;
+                float alpha = 1.0 - exp(-extinction * stepLength);
+                color += transmittance * alpha * sampleColor;
+                transmittance *= 1.0 - alpha;
+                if (transmittance < 0.02) break;
+              }
+              travel += stepLength;
+            }
+          }
+          outColor = vec4(color + transmittance * background, 1.0);
+        }`;
+        function mount(root, options) {
+            const stageElement = root.querySelector('[data-nebula-stage]');
+            const volumeCanvas = root.querySelector('[data-nebula-canvas]');
+            const overlayCanvas = root.querySelector('[data-nebula-overlay]');
+            const densityInput = root.querySelector('[data-density-input]');
+            const densityDisplay = root.querySelector('[data-density-display]');
+            const rotateButton = root.querySelector('[data-rotate-button]');
+            const resetButton = root.querySelector('[data-reset-button]');
+            const angleDisplay = root.querySelector('[data-angle-display]');
+            const fallbackElement = root.querySelector('[data-nebula-fallback]');
+            const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+            const palette = options.palette;
+            const overlayContext = overlayCanvas.getContext('2d');
+            const graphics = volumeCanvas.getContext('webgl2', { antialias: false, premultipliedAlpha: false });
+            if (!graphics || !overlayContext) {
+                fallbackElement?.removeAttribute('hidden');
+                return () => { };
+            }
+            const gl = graphics;
+            const overlay = overlayContext;
+            function compileShader(shaderType, source) {
+                const shader = gl.createShader(shaderType);
+                gl.shaderSource(shader, source);
+                gl.compileShader(shader);
+                if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS))
+                    console.warn(gl.getShaderInfoLog(shader));
+                return shader;
+            }
+            const program = gl.createProgram();
+            gl.attachShader(program, compileShader(gl.VERTEX_SHADER, NEBULA_VERTEX_SOURCE));
+            gl.attachShader(program, compileShader(gl.FRAGMENT_SHADER, NEBULA_FRAGMENT_SOURCE));
+            gl.linkProgram(program);
+            if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+                fallbackElement?.removeAttribute('hidden');
+                return () => { };
+            }
+            gl.useProgram(program);
+            const quadBuffer = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, quadBuffer);
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+            const positionLocation = gl.getAttribLocation(program, 'aPosition');
+            gl.enableVertexAttribArray(positionLocation);
+            gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
+            const uniformLocations = {
+                resolution: gl.getUniformLocation(program, 'uResolution'),
+                worldToVolume: gl.getUniformLocation(program, 'uWorldToVolume'),
+                time: gl.getUniformLocation(program, 'uTime'),
+                density: gl.getUniformLocation(program, 'uDensity'),
+                background: gl.getUniformLocation(program, 'uBackground'),
+                haze: gl.getUniformLocation(program, 'uHaze'),
+                body: gl.getUniformLocation(program, 'uBody'),
+                rim: gl.getUniformLocation(program, 'uRim'),
+                starAmount: gl.getUniformLocation(program, 'uStarAmount'),
+            };
+            gl.uniform3fv(uniformLocations.background, palette.background);
+            gl.uniform3fv(uniformLocations.haze, palette.haze);
+            gl.uniform3fv(uniformLocations.body, palette.body);
+            gl.uniform3fv(uniformLocations.rim, palette.rim);
+            gl.uniform1f(uniformLocations.starAmount, palette.starAmount);
+            const initialYaw = -0.55;
+            const initialPitch = 0.22;
+            let yaw = initialYaw;
+            let pitch = initialPitch;
+            let hoverYaw = 0;
+            let hoverPitch = 0;
+            let targetHoverYaw = 0;
+            let targetHoverPitch = 0;
+            let densityAmount = densityInput ? Number(densityInput.value) : 1;
+            let isAutoRotating = true;
+            let dragStart = null;
+            let frameId = 0;
+            let isVisible = true;
+            let lastFrameTime = 0;
+            let stageWidth = 1;
+            let stageHeight = 1;
+            function resizeStage() {
+                const bounds = stageElement.getBoundingClientRect();
+                stageWidth = Math.max(1, bounds.width);
+                stageHeight = Math.max(1, bounds.height);
+                const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+                volumeCanvas.width = Math.max(1, Math.round(stageWidth * options.renderScale));
+                volumeCanvas.height = Math.max(1, Math.round(stageHeight * options.renderScale));
+                overlayCanvas.width = Math.round(stageWidth * pixelRatio);
+                overlayCanvas.height = Math.round(stageHeight * pixelRatio);
+                overlay.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+                gl.viewport(0, 0, volumeCanvas.width, volumeCanvas.height);
+            }
+            // Volume-to-world rotation: yaw around Y, then pitch around X. Rows of the returned array are world axes.
+            function readRotation() {
+                const totalYaw = yaw + hoverYaw;
+                const totalPitch = pitch + hoverPitch;
+                const cosineYaw = Math.cos(totalYaw);
+                const sineYaw = Math.sin(totalYaw);
+                const cosinePitch = Math.cos(totalPitch);
+                const sinePitch = Math.sin(totalPitch);
+                return [
+                    [cosineYaw, 0, sineYaw],
+                    [sinePitch * sineYaw, cosinePitch, -sinePitch * cosineYaw],
+                    [-cosinePitch * sineYaw, sinePitch, cosinePitch * cosineYaw],
+                ];
+            }
+            function projectCorner(rotation, corner) {
+                const worldX = rotation[0][0] * corner[0] + rotation[0][1] * corner[1] + rotation[0][2] * corner[2];
+                const worldY = rotation[1][0] * corner[0] + rotation[1][1] * corner[1] + rotation[1][2] * corner[2];
+                const worldZ = rotation[2][0] * corner[0] + rotation[2][1] * corner[1] + rotation[2][2] * corner[2];
+                const perspective = 1 / ((NEBULA_CAMERA_DISTANCE - worldZ) * NEBULA_FIELD_OF_VIEW_SCALE);
+                return { x: stageWidth / 2 + worldX * perspective * stageHeight, y: stageHeight / 2 - worldY * perspective * stageHeight, depth: worldZ };
+            }
+            function drawBoxOverlay(rotation) {
+                overlay.clearRect(0, 0, stageWidth, stageHeight);
+                const corners = [-1, 1].flatMap((cornerX) => [-1, 1].flatMap((cornerY) => [-1, 1].map((cornerZ) => [cornerX, cornerY, cornerZ])));
+                const projected = corners.map((corner) => projectCorner(rotation, corner));
+                overlay.lineWidth = 1;
+                for (let firstIndex = 0; firstIndex < corners.length; firstIndex++) {
+                    for (let secondIndex = firstIndex + 1; secondIndex < corners.length; secondIndex++) {
+                        const differingAxes = corners[firstIndex].filter((value, axisIndex) => value !== corners[secondIndex][axisIndex]).length;
+                        if (differingAxes !== 1)
+                            continue;
+                        const averageDepth = (projected[firstIndex].depth + projected[secondIndex].depth) / 2;
+                        overlay.globalAlpha = averageDepth > 0 ? 0.9 : 0.35;
+                        overlay.strokeStyle = palette.boxLine;
+                        overlay.setLineDash(averageDepth > 0 ? [] : [3, 4]);
+                        overlay.beginPath();
+                        overlay.moveTo(projected[firstIndex].x, projected[firstIndex].y);
+                        overlay.lineTo(projected[secondIndex].x, projected[secondIndex].y);
+                        overlay.stroke();
+                    }
+                }
+                overlay.setLineDash([]);
+                overlay.globalAlpha = 1;
+                overlay.fillStyle = palette.boxLabel;
+                overlay.font = '500 10px ui-monospace, SFMono-Regular, Menlo, monospace';
+                const axisLabels = [['x', [1.18, -1, 1]], ['y', [-1, 1.18, 1]], ['z', [1, -1, -1.18]]];
+                for (const [axisName, labelPoint] of axisLabels) {
+                    const labelPosition = projectCorner(rotation, labelPoint);
+                    overlay.fillText(axisName, labelPosition.x - 3, labelPosition.y + 3);
+                }
+                for (const tickValue of [-0.5, 0, 0.5]) {
+                    const tickPosition = projectCorner(rotation, [tickValue, -1, 1]);
+                    overlay.fillRect(tickPosition.x - 0.5, tickPosition.y, 1, 4);
+                }
+            }
+            function renderVolume(timeSeconds) {
+                const rotation = readRotation();
+                // uniformMatrix3fv reads columns; passing the rows of volume-to-world gives the transpose, world-to-volume.
+                gl.uniformMatrix3fv(uniformLocations.worldToVolume, false, new Float32Array([...rotation[0], ...rotation[1], ...rotation[2]]));
+                gl.uniform2f(uniformLocations.resolution, volumeCanvas.width, volumeCanvas.height);
+                gl.uniform1f(uniformLocations.time, timeSeconds);
+                gl.uniform1f(uniformLocations.density, densityAmount);
+                gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+                drawBoxOverlay(rotation);
+                if (angleDisplay) {
+                    const yawDegrees = Math.round((((yaw * 180) / Math.PI) % 360 + 360) % 360);
+                    angleDisplay.textContent = `yaw ${yawDegrees}° · pitch ${Math.round((pitch * 180) / Math.PI)}°`;
+                }
+            }
+            function stepFrame(now) {
+                frameId = 0;
+                const elapsedSeconds = lastFrameTime ? Math.min(0.05, (now - lastFrameTime) / 1000) : 0;
+                lastFrameTime = now;
+                if (isAutoRotating && !dragStart)
+                    yaw += (options.autoRotateDegreesPerSecond * Math.PI) / 180 * elapsedSeconds;
+                hoverYaw += (targetHoverYaw - hoverYaw) * 0.08;
+                hoverPitch += (targetHoverPitch - hoverPitch) * 0.08;
+                renderVolume(now / 1000);
+                requestFrame();
+            }
+            function requestFrame() {
+                if (frameId || !isVisible)
+                    return;
+                if (reducedMotionQuery.matches) {
+                    hoverYaw = 0;
+                    hoverPitch = 0;
+                    renderVolume(0);
+                    return;
+                }
+                frameId = requestAnimationFrame(stepFrame);
+            }
+            function handlePointerDown(pointerEvent) {
+                dragStart = { pointerX: pointerEvent.clientX, pointerY: pointerEvent.clientY, yaw, pitch };
+                stageElement.setPointerCapture(pointerEvent.pointerId);
+            }
+            function handlePointerMove(pointerEvent) {
+                if (dragStart) {
+                    yaw = dragStart.yaw + ((pointerEvent.clientX - dragStart.pointerX) / stageWidth) * Math.PI * 1.6;
+                    pitch = Math.max(-1.2, Math.min(1.2, dragStart.pitch + ((pointerEvent.clientY - dragStart.pointerY) / stageHeight) * Math.PI));
+                }
+                else {
+                    const bounds = stageElement.getBoundingClientRect();
+                    targetHoverYaw = (((pointerEvent.clientX - bounds.left) / bounds.width) * 2 - 1) * 0.25;
+                    targetHoverPitch = (((pointerEvent.clientY - bounds.top) / bounds.height) * 2 - 1) * 0.15;
+                }
+                requestFrame();
+            }
+            function handlePointerUp() {
+                dragStart = null;
+            }
+            function handlePointerLeave() {
+                targetHoverYaw = 0;
+                targetHoverPitch = 0;
+                requestFrame();
+            }
+            function handleStageKeydown(keyEvent) {
+                const rotationStep = 0.12;
+                if (keyEvent.key === 'ArrowLeft')
+                    yaw -= rotationStep;
+                else if (keyEvent.key === 'ArrowRight')
+                    yaw += rotationStep;
+                else if (keyEvent.key === 'ArrowUp')
+                    pitch = Math.max(-1.2, pitch - rotationStep);
+                else if (keyEvent.key === 'ArrowDown')
+                    pitch = Math.min(1.2, pitch + rotationStep);
+                else
+                    return;
+                keyEvent.preventDefault();
+                requestFrame();
+            }
+            function handleDensityInput() {
+                if (!densityInput)
+                    return;
+                densityAmount = Number(densityInput.value);
+                if (densityDisplay)
+                    densityDisplay.textContent = `${densityAmount.toFixed(1)}×`;
+                requestFrame();
+            }
+            function handleRotateClick() {
+                isAutoRotating = !isAutoRotating;
+                rotateButton?.setAttribute('aria-pressed', String(isAutoRotating));
+                lastFrameTime = 0;
+                requestFrame();
+            }
+            function handleResetClick() {
+                yaw = initialYaw;
+                pitch = initialPitch;
+                requestFrame();
+            }
+            function handleReducedMotionChange() {
+                if (frameId) {
+                    cancelAnimationFrame(frameId);
+                    frameId = 0;
+                }
+                requestFrame();
+            }
+            if (reducedMotionQuery.matches) {
+                isAutoRotating = false;
+                rotateButton?.setAttribute('aria-pressed', 'false');
+            }
+            resizeStage();
+            const resizeObserver = 'ResizeObserver' in window ? new ResizeObserver(() => { resizeStage(); renderVolume(performance.now() / 1000); }) : null;
+            resizeObserver?.observe(stageElement);
+            const visibilityObserver = 'IntersectionObserver' in window
+                ? new IntersectionObserver(([visibilityEntry]) => {
+                    isVisible = visibilityEntry.isIntersecting;
+                    lastFrameTime = 0;
+                    if (!isVisible && frameId) {
+                        cancelAnimationFrame(frameId);
+                        frameId = 0;
+                    }
+                    else
+                        requestFrame();
+                })
+                : null;
+            visibilityObserver?.observe(root);
+            stageElement.addEventListener('pointerdown', handlePointerDown);
+            stageElement.addEventListener('pointermove', handlePointerMove);
+            stageElement.addEventListener('pointerup', handlePointerUp);
+            stageElement.addEventListener('pointercancel', handlePointerUp);
+            stageElement.addEventListener('pointerleave', handlePointerLeave);
+            stageElement.addEventListener('keydown', handleStageKeydown);
+            densityInput?.addEventListener('input', handleDensityInput);
+            rotateButton?.addEventListener('click', handleRotateClick);
+            resetButton?.addEventListener('click', handleResetClick);
+            reducedMotionQuery.addEventListener('change', handleReducedMotionChange);
+            requestFrame();
+            return () => {
+                if (frameId)
+                    cancelAnimationFrame(frameId);
+                resizeObserver?.disconnect();
+                visibilityObserver?.disconnect();
+                stageElement.removeEventListener('pointerdown', handlePointerDown);
+                stageElement.removeEventListener('pointermove', handlePointerMove);
+                stageElement.removeEventListener('pointerup', handlePointerUp);
+                stageElement.removeEventListener('pointercancel', handlePointerUp);
+                stageElement.removeEventListener('pointerleave', handlePointerLeave);
+                stageElement.removeEventListener('keydown', handleStageKeydown);
+                densityInput?.removeEventListener('input', handleDensityInput);
+                rotateButton?.removeEventListener('click', handleRotateClick);
+                resetButton?.removeEventListener('click', handleResetClick);
+                reducedMotionQuery.removeEventListener('change', handleReducedMotionChange);
+                gl.deleteProgram(program);
+                gl.deleteBuffer(quadBuffer);
+            };
+        }
+
+        mount(document.querySelector('[data-tessera-root]'), {"autoRotateDegreesPerSecond":12,"renderScale":0.75,"palette":{"background":[0.957,0.945,0.918],"haze":[0.5,0.64,0.8],"body":[0.2,0.14,0.11],"rim":[0.9,0.45,0.15],"starAmount":0,"boxLine":"rgba(68,64,60,0.7)","boxLabel":"rgba(68,64,60,0.85)"}})
+      })()
+    </script>
+  </body>
+</html>

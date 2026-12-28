@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="en" class="dark bg-gray-950 font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dew Web Radar (dark)</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-xl bg-gray-950 p-6">
+    <section data-tessera-root class="w-full overflow-hidden rounded-2xl border border-gray-800 bg-[radial-gradient(120%_80%_at_50%_35%,#0f2a21_0%,#070b0a_68%)] text-left" aria-label="Plan fit radar">
+      <header class="px-5 pt-4">
+        <h3 class="text-sm font-semibold text-white">Plan fit</h3>
+        <p class="mt-0.5 text-xs text-gray-400">Brush the web to pluck it. Tap a plan to weave it.</p>
+      </header>
+      <div class="relative mx-auto aspect-[33/29] w-full max-w-[26rem]">
+        <canvas data-canvas class="absolute inset-0 size-full cursor-crosshair touch-pan-y" aria-hidden="true"></canvas>
+        <span data-color-silk class="hidden text-slate-300"></span>
+        <span data-color-label class="hidden text-slate-300"></span>
+        <span data-color-hot class="hidden text-white"></span>
+        <span data-color-dew class="hidden text-cyan-200"></span>
+        <span data-color-glow class="hidden text-emerald-500"></span>
+      </div>
+      <div class="flex flex-wrap justify-center gap-2 px-4" role="group" aria-label="Plans">
+          <button type="button" data-series="0" data-name="Meadow" aria-pressed="true" class="inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 border-gray-700 bg-gray-900/60 text-gray-300 hover:border-gray-500 hover:text-white aria-pressed:border-gray-300 aria-pressed:text-white focus-visible:outline-emerald-300"><span data-swatch class="size-2.5 rounded-full bg-current text-emerald-400" aria-hidden="true"></span>Meadow<span class="tabular-nums text-gray-400" data-average-wrap><span class="sr-only"> average </span><span data-average>0</span></span></button>
+          <button type="button" data-series="1" data-name="Orchard" aria-pressed="true" class="inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 border-gray-700 bg-gray-900/60 text-gray-300 hover:border-gray-500 hover:text-white aria-pressed:border-gray-300 aria-pressed:text-white focus-visible:outline-emerald-300"><span data-swatch class="size-2.5 rounded-full bg-current text-amber-400" aria-hidden="true"></span>Orchard<span class="tabular-nums text-gray-400" data-average-wrap><span class="sr-only"> average </span><span data-average>0</span></span></button>
+      </div>
+      <p data-readout class="px-5 pb-4 pt-2.5 text-center text-xs text-gray-400" aria-live="polite"></p>
+      <table class="sr-only">
+        <caption>Plan fit scores out of 100</caption>
+        <thead>
+          <tr><th scope="col">Axis</th><th scope="col">Meadow</th><th scope="col">Orchard</th></tr>
+        </thead>
+        <tbody>
+            <tr data-axis-row><th scope="row">Speed</th><td>82</td><td>50</td></tr>
+            <tr data-axis-row><th scope="row">Reach</th><td>64</td><td>88</td></tr>
+            <tr data-axis-row><th scope="row">Depth</th><td>90</td><td>60</td></tr>
+            <tr data-axis-row><th scope="row">Comfort</th><td>55</td><td>84</td></tr>
+            <tr data-axis-row><th scope="row">Price</th><td>72</td><td>45</td></tr>
+            <tr data-axis-row><th scope="row">Trust</th><td>78</td><td>66</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <script>
+      ;(function () {
+        "use strict";
+        const SPOKE_DAMPING = 0.975;
+        const REST_SPRING = 0.02;
+        const CONSTRAINT_PASSES = 3;
+        const PLUCK_RADIUS_PIXELS = 38;
+        const WEAVE_STIFFNESS = 0.085;
+        const WEAVE_DAMPING = 0.87;
+        const IDLE_DRIP_INTERVAL_MS = 2600;
+        function seededRandom(seedNumber) {
+            let state = seedNumber >>> 0;
+            return () => {
+                state = (state * 1664525 + 1013904223) >>> 0;
+                return state / 4294967296;
+            };
+        }
+        function clampNumber(value, lowest, highest) {
+            return Math.max(lowest, Math.min(highest, value));
+        }
+        function mount(root, options) {
+            const canvasElement = root.querySelector('[data-canvas]');
+            const silkElement = root.querySelector('[data-color-silk]');
+            const labelElement = root.querySelector('[data-color-label]');
+            const hotElement = root.querySelector('[data-color-hot]');
+            const dewElement = root.querySelector('[data-color-dew]');
+            const glowElement = root.querySelector('[data-color-glow]');
+            const readoutDisplay = root.querySelector('[data-readout]');
+            const axisRowList = Array.from(root.querySelectorAll('[data-axis-row]'));
+            const seriesButtonList = Array.from(root.querySelectorAll('[data-series]'));
+            const drawingContext = canvasElement.getContext('2d');
+            const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+            const isReducedMotion = () => motionQuery.matches;
+            const isDarkTheme = root.closest('.dark') !== null;
+            const colorProbeContext = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+            const axisCount = axisRowList.length;
+            const ringCount = Math.round(clampNumber(options.ringCount, 3, 8));
+            const axisNameList = axisRowList.map((axisRow) => { var _a, _b; return ((_b = (_a = axisRow.querySelector('th')) === null || _a === void 0 ? void 0 : _a.textContent) === null || _b === void 0 ? void 0 : _b.trim()) || ''; });
+            const randomGenerator = seededRandom(23);
+            const nodeList = [];
+            const edgeList = [];
+            let canvasWidth = 0;
+            let canvasHeight = 0;
+            let sizeScale = 1;
+            let webCenterX = 0;
+            let webCenterY = 0;
+            let webRadius = 0;
+            let silkRgb = [120, 120, 120];
+            let labelColor = '#666';
+            let hotColor = '#16a34a';
+            let dewRgb = [90, 110, 150];
+            let glowColor = '#16a34a';
+            let pointerX = -9999;
+            let pointerY = -9999;
+            let hasPointer = false;
+            let hoveredAxisIndex = -1;
+            let isVisible = true;
+            let frameId = 0;
+            let lastFrameTime = performance.now();
+            let nextDripTime = performance.now() + 900;
+            const seriesList = [];
+            function resolveRgb(colorText) {
+                colorProbeContext.clearRect(0, 0, 1, 1);
+                colorProbeContext.fillStyle = '#000';
+                colorProbeContext.fillStyle = colorText;
+                colorProbeContext.fillRect(0, 0, 1, 1);
+                const pixelData = colorProbeContext.getImageData(0, 0, 1, 1).data;
+                return [pixelData[0], pixelData[1], pixelData[2]];
+            }
+            function rgbaText(rgb, alpha) {
+                return 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',' + alpha.toFixed(3) + ')';
+            }
+            function readThemeColors() {
+                silkRgb = resolveRgb(getComputedStyle(silkElement).color);
+                labelColor = getComputedStyle(labelElement).color;
+                hotColor = getComputedStyle(hotElement).color;
+                dewRgb = resolveRgb(getComputedStyle(dewElement).color);
+                glowColor = getComputedStyle(glowElement).color;
+                seriesList.forEach((seriesState) => {
+                    seriesState.rgb = resolveRgb(getComputedStyle(seriesState.button.querySelector('[data-swatch]')).color);
+                });
+            }
+            function getSpokeAngle(axisIndex) {
+                return -Math.PI / 2 + (axisIndex / axisCount) * Math.PI * 2;
+            }
+            function getNodeIndex(axisIndex, ringNumber) {
+                return 1 + axisIndex * ringCount + (ringNumber - 1);
+            }
+            function buildWeb() {
+                nodeList.length = 0;
+                edgeList.length = 0;
+                const makeNode = (restX, restY, isPinned) => ({ restX, restY, x: restX, y: restY, previousX: restX, previousY: restY, isPinned, energy: 0 });
+                nodeList.push(makeNode(webCenterX, webCenterY, false));
+                for (let axisIndex = 0; axisIndex < axisCount; axisIndex++) {
+                    const spokeAngle = getSpokeAngle(axisIndex);
+                    for (let ringNumber = 1; ringNumber <= ringCount; ringNumber++) {
+                        const ringRadius = (ringNumber / ringCount) * webRadius;
+                        nodeList.push(makeNode(webCenterX + Math.cos(spokeAngle) * ringRadius, webCenterY + Math.sin(spokeAngle) * ringRadius, false));
+                    }
+                }
+                // Pinned anchor points just beyond the frame: the guy threads the web hangs from.
+                const anchorStartIndex = nodeList.length;
+                for (let axisIndex = 0; axisIndex < axisCount; axisIndex++) {
+                    const spokeAngle = getSpokeAngle(axisIndex);
+                    nodeList.push(makeNode(webCenterX + Math.cos(spokeAngle) * webRadius * 1.1, webCenterY + Math.sin(spokeAngle) * webRadius * 1.1, true));
+                }
+                const addEdge = (startIndex, endIndex, isRingThread) => {
+                    const startNode = nodeList[startIndex];
+                    const endNode = nodeList[endIndex];
+                    const beadList = [];
+                    const beadCount = isRingThread ? 3 + Math.floor(randomGenerator() * 2) : 2 + Math.floor(randomGenerator() * 2);
+                    for (let beadIndex = 0; beadIndex < beadCount; beadIndex++) {
+                        beadList.push({ along: (beadIndex + 0.25 + randomGenerator() * 0.5) / beadCount, radius: 1.3 + Math.pow(randomGenerator(), 1.5) * 2.4, phase: randomGenerator() });
+                    }
+                    edgeList.push({ startIndex, endIndex, restLength: Math.hypot(endNode.restX - startNode.restX, endNode.restY - startNode.restY), isRingThread, beadList });
+                };
+                for (let axisIndex = 0; axisIndex < axisCount; axisIndex++) {
+                    addEdge(getNodeIndex(axisIndex, ringCount), anchorStartIndex + axisIndex, false);
+                    addEdge(0, getNodeIndex(axisIndex, 1), false);
+                    for (let ringNumber = 1; ringNumber < ringCount; ringNumber++)
+                        addEdge(getNodeIndex(axisIndex, ringNumber), getNodeIndex(axisIndex, ringNumber + 1), false);
+                    for (let ringNumber = 1; ringNumber <= ringCount; ringNumber++)
+                        addEdge(getNodeIndex(axisIndex, ringNumber), getNodeIndex((axisIndex + 1) % axisCount, ringNumber), true);
+                }
+            }
+            function resizeCanvas() {
+                const canvasBox = canvasElement.getBoundingClientRect();
+                const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+                canvasWidth = Math.max(1, canvasBox.width);
+                canvasHeight = Math.max(1, canvasBox.height);
+                canvasElement.width = Math.round(canvasWidth * pixelRatio);
+                canvasElement.height = Math.round(canvasHeight * pixelRatio);
+                drawingContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+                sizeScale = clampNumber(canvasWidth / 330, 0.8, 1.5);
+                webCenterX = canvasWidth / 2;
+                webCenterY = canvasHeight / 2;
+                webRadius = Math.min(canvasWidth * 0.33, canvasHeight * 0.335);
+                buildWeb();
+            }
+            function pluckWeb(pluckX, pluckY, pushX, pushY, strength) {
+                for (const webNode of nodeList) {
+                    if (webNode.isPinned)
+                        continue;
+                    const distance = Math.hypot(webNode.x - pluckX, webNode.y - pluckY);
+                    if (distance > PLUCK_RADIUS_PIXELS * sizeScale)
+                        continue;
+                    const falloff = 1 - distance / (PLUCK_RADIUS_PIXELS * sizeScale);
+                    webNode.previousX -= pushX * falloff * strength;
+                    webNode.previousY -= pushY * falloff * strength;
+                }
+            }
+            function getPointOnSpoke(axisIndex, level) {
+                if (level <= 0)
+                    return { x: nodeList[0].x, y: nodeList[0].y };
+                const lowerRing = Math.min(ringCount, Math.floor(level));
+                const fraction = level - lowerRing;
+                const lowerNode = lowerRing === 0 ? nodeList[0] : nodeList[getNodeIndex(axisIndex, lowerRing)];
+                if (lowerRing >= ringCount) {
+                    const outerNode = nodeList[getNodeIndex(axisIndex, ringCount)];
+                    const innerNode = nodeList[getNodeIndex(axisIndex, ringCount - 1)];
+                    return { x: outerNode.x + (outerNode.x - innerNode.x) * (level - ringCount), y: outerNode.y + (outerNode.y - innerNode.y) * (level - ringCount) };
+                }
+                const upperNode = nodeList[getNodeIndex(axisIndex, lowerRing + 1)];
+                return { x: lowerNode.x + (upperNode.x - lowerNode.x) * fraction, y: lowerNode.y + (upperNode.y - lowerNode.y) * fraction };
+            }
+            function getPointOnEdge(webEdge, along) {
+                const startNode = nodeList[webEdge.startIndex];
+                const endNode = nodeList[webEdge.endIndex];
+                let pointX = startNode.x + (endNode.x - startNode.x) * along;
+                let pointY = startNode.y + (endNode.y - startNode.y) * along;
+                if (webEdge.isRingThread) {
+                    // Capture threads sag toward the hub between two spokes.
+                    const sag = Math.sin(along * Math.PI) * 0.07;
+                    pointX += (webCenterX - pointX) * sag;
+                    pointY += (webCenterY - pointY) * sag;
+                }
+                return { x: pointX, y: pointY };
+            }
+            function calculateAverage(seriesState) {
+                return Math.round((seriesState.valueList.reduce((sum, value) => sum + value, 0) / axisCount) * 100);
+            }
+            function startWeaving(seriesState) {
+                for (let axisIndex = 0; axisIndex < axisCount; axisIndex++) {
+                    seriesState.shownValueList[axisIndex] = 0.02;
+                    seriesState.shownVelocityList[axisIndex] = 0;
+                    seriesState.delayFrameList[axisIndex] = isReducedMotion() ? 0 : axisIndex * 5;
+                    if (isReducedMotion())
+                        seriesState.shownValueList[axisIndex] = seriesState.valueList[axisIndex];
+                }
+            }
+            function announceReadout() {
+                const onNameList = seriesList.filter((seriesState) => seriesState.isOn).map((seriesState) => seriesState.name + ' ' + calculateAverage(seriesState));
+                readoutDisplay.textContent = 'Average score: ' + onNameList.join(', ') + '.';
+            }
+            function toggleSeries(seriesIndex) {
+                const seriesState = seriesList[seriesIndex];
+                const onCount = seriesList.filter((otherSeries) => otherSeries.isOn).length;
+                // The last visible plan is re-woven instead of hidden, so the chart is never empty.
+                const canHide = seriesState.isOn && onCount > 1;
+                if (canHide)
+                    seriesState.isOn = false;
+                else {
+                    seriesState.isOn = true;
+                    startWeaving(seriesState);
+                }
+                seriesState.button.setAttribute('aria-pressed', String(seriesState.isOn));
+                announceReadout();
+                if (isReducedMotion()) {
+                    seriesState.visibility = seriesState.isOn ? 1 : 0;
+                    drawWeb(performance.now());
+                }
+                else
+                    requestFrame();
+            }
+            function stepWeb(timeNow, frameScale) {
+                const timeSeconds = timeNow / 1000;
+                const windStrength = options.hasIdleBreeze ? 0.03 : 0;
+                for (const webNode of nodeList) {
+                    const velocityX = (webNode.x - webNode.previousX) * SPOKE_DAMPING;
+                    const velocityY = (webNode.y - webNode.previousY) * SPOKE_DAMPING;
+                    webNode.energy = webNode.energy * 0.9 + Math.hypot(velocityX, velocityY) * 0.1;
+                    if (webNode.isPinned)
+                        continue;
+                    webNode.previousX = webNode.x;
+                    webNode.previousY = webNode.y;
+                    const gust = Math.sin(timeSeconds * 0.9 + webNode.restY * 0.021) * windStrength;
+                    const flutter = Math.sin(timeSeconds * 1.7 + webNode.restX * 0.03) * windStrength * 0.6;
+                    webNode.x += velocityX * frameScale + (webNode.restX - webNode.x) * REST_SPRING * frameScale + gust * sizeScale;
+                    webNode.y += velocityY * frameScale + (webNode.restY - webNode.y) * REST_SPRING * frameScale + flutter * sizeScale;
+                }
+                for (let passIndex = 0; passIndex < CONSTRAINT_PASSES; passIndex++) {
+                    for (const webEdge of edgeList) {
+                        const startNode = nodeList[webEdge.startIndex];
+                        const endNode = nodeList[webEdge.endIndex];
+                        const deltaX = endNode.x - startNode.x;
+                        const deltaY = endNode.y - startNode.y;
+                        const length = Math.hypot(deltaX, deltaY) || 0.0001;
+                        const correction = ((length - webEdge.restLength) / length) * 0.42;
+                        const startShare = startNode.isPinned ? 0 : endNode.isPinned ? 1 : 0.5;
+                        const endShare = endNode.isPinned ? 0 : startNode.isPinned ? 1 : 0.5;
+                        startNode.x += deltaX * correction * startShare * 2;
+                        startNode.y += deltaY * correction * startShare * 2;
+                        endNode.x -= deltaX * correction * endShare * 2;
+                        endNode.y -= deltaY * correction * endShare * 2;
+                    }
+                }
+            }
+            function stepSeries(frameScale) {
+                for (const seriesState of seriesList) {
+                    seriesState.visibility += ((seriesState.isOn ? 1 : 0) - seriesState.visibility) * 0.12 * frameScale;
+                    for (let axisIndex = 0; axisIndex < axisCount; axisIndex++) {
+                        if (seriesState.delayFrameList[axisIndex] > 0) {
+                            seriesState.delayFrameList[axisIndex] -= frameScale;
+                            continue;
+                        }
+                        const targetValue = seriesState.isOn ? seriesState.valueList[axisIndex] : 0.04;
+                        const shownValue = seriesState.shownValueList[axisIndex];
+                        let shownVelocity = seriesState.shownVelocityList[axisIndex];
+                        shownVelocity = (shownVelocity + (targetValue - shownValue) * WEAVE_STIFFNESS * frameScale) * Math.pow(WEAVE_DAMPING, frameScale);
+                        seriesState.shownValueList[axisIndex] = shownValue + shownVelocity * frameScale;
+                        seriesState.shownVelocityList[axisIndex] = shownVelocity;
+                        if (Math.abs(shownVelocity) > 0.004) {
+                            // A fast-moving thread tugs the spoke it rides on.
+                            const spokeAngle = getSpokeAngle(axisIndex);
+                            const tugStrength = shownVelocity * 5 * sizeScale;
+                            for (let ringNumber = 1; ringNumber < ringCount; ringNumber++) {
+                                const spokeNode = nodeList[getNodeIndex(axisIndex, ringNumber)];
+                                const share = ringNumber / ringCount;
+                                spokeNode.previousX -= Math.cos(spokeAngle + Math.PI / 2) * tugStrength * share * (ringNumber % 2 ? 1 : -1);
+                                spokeNode.previousY -= Math.sin(spokeAngle + Math.PI / 2) * tugStrength * share * (ringNumber % 2 ? 1 : -1);
+                            }
+                        }
+                    }
+                }
+            }
+            function drawDewBead(beadX, beadY, beadRadius, tintRgb, glint, isLarge) {
+                const radius = beadRadius * sizeScale;
+                const rimAlpha = isDarkTheme ? 0.6 : 0.85;
+                if (!isDarkTheme) {
+                    drawingContext.fillStyle = rgbaText(silkRgb, 0.16);
+                    drawingContext.beginPath();
+                    drawingContext.arc(beadX + radius * 0.22, beadY + radius * 0.4, radius * 1.05, 0, Math.PI * 2);
+                    drawingContext.fill();
+                }
+                const bodyGradient = drawingContext.createRadialGradient(beadX - radius * 0.25, beadY - radius * 0.3, 0, beadX, beadY, radius);
+                bodyGradient.addColorStop(0, rgbaText([255, 255, 255], isDarkTheme ? 0.5 : 0.7));
+                bodyGradient.addColorStop(0.35, rgbaText(tintRgb, isDarkTheme ? 0.3 : 0.38));
+                bodyGradient.addColorStop(0.85, rgbaText(tintRgb, isDarkTheme ? 0.42 : 0.6));
+                bodyGradient.addColorStop(1, rgbaText(isLarge ? tintRgb : silkRgb, rimAlpha));
+                drawingContext.fillStyle = bodyGradient;
+                drawingContext.beginPath();
+                drawingContext.arc(beadX, beadY, radius, 0, Math.PI * 2);
+                drawingContext.fill();
+                // Light focused through the drop lands as a bright crescent on the far side.
+                drawingContext.strokeStyle = rgbaText([255, 255, 255], (isDarkTheme ? 0.55 : 0.5) * (0.5 + glint * 0.5));
+                drawingContext.lineWidth = Math.max(0.6, radius * 0.22);
+                drawingContext.beginPath();
+                drawingContext.arc(beadX, beadY, radius * 0.7, Math.PI * 0.1, Math.PI * 0.62);
+                drawingContext.stroke();
+                drawingContext.fillStyle = rgbaText([255, 255, 255], clampNumber(0.55 + glint * 0.45, 0, 1));
+                drawingContext.beginPath();
+                drawingContext.arc(beadX - radius * 0.34, beadY - radius * 0.38, Math.max(0.5, radius * (0.2 + glint * 0.12)), 0, Math.PI * 2);
+                drawingContext.fill();
+                if (glint > 0.82) {
+                    const sparkleLength = radius * (1 + glint * 1.4);
+                    drawingContext.strokeStyle = rgbaText([255, 255, 255], (glint - 0.7) * (isDarkTheme ? 1.6 : 1.1));
+                    drawingContext.lineWidth = 0.7;
+                    drawingContext.beginPath();
+                    drawingContext.moveTo(beadX - radius * 0.34 - sparkleLength, beadY - radius * 0.38);
+                    drawingContext.lineTo(beadX - radius * 0.34 + sparkleLength, beadY - radius * 0.38);
+                    drawingContext.moveTo(beadX - radius * 0.34, beadY - radius * 0.38 - sparkleLength);
+                    drawingContext.lineTo(beadX - radius * 0.34, beadY - radius * 0.38 + sparkleLength);
+                    drawingContext.stroke();
+                }
+            }
+            function calculateGlint(beadX, beadY, phase, timeSeconds, energy) {
+                const twinkle = Math.pow(0.5 + 0.5 * Math.sin(timeSeconds * 1.3 + phase * 6.28), 7) * 0.7;
+                const sweepAngle = timeSeconds * 0.45;
+                const beadAngle = Math.atan2(beadY - webCenterY, beadX - webCenterX);
+                const sweep = Math.pow(Math.max(0, Math.cos(beadAngle - sweepAngle)), 14) * 0.55;
+                const pointerDistance = Math.hypot(beadX - pointerX, beadY - pointerY);
+                const pointerGlow = hasPointer && pointerDistance < 70 * sizeScale ? (1 - pointerDistance / (70 * sizeScale)) * 0.6 : 0;
+                return clampNumber(twinkle + sweep + pointerGlow + energy * 1.4, 0, 1);
+            }
+            function drawWeb(timeNow) {
+                const timeSeconds = isReducedMotion() ? 2 : timeNow / 1000;
+                drawingContext.clearRect(0, 0, canvasWidth, canvasHeight);
+                const haloGradient = drawingContext.createRadialGradient(webCenterX, webCenterY, 0, webCenterX, webCenterY, webRadius * 1.5);
+                haloGradient.addColorStop(0, glowColor);
+                haloGradient.addColorStop(1, 'transparent');
+                drawingContext.globalAlpha = isDarkTheme ? 0.2 : 0.11;
+                drawingContext.fillStyle = haloGradient;
+                drawingContext.fillRect(0, 0, canvasWidth, canvasHeight);
+                drawingContext.globalAlpha = 1;
+                // Silk: spokes first, then the capture threads.
+                drawingContext.lineCap = 'round';
+                for (const webEdge of edgeList) {
+                    const startNode = nodeList[webEdge.startIndex];
+                    const endNode = nodeList[webEdge.endIndex];
+                    const energy = Math.min(1, (startNode.energy + endNode.energy) * 1.5);
+                    drawingContext.strokeStyle = rgbaText(silkRgb, (webEdge.isRingThread ? 0.62 : 0.8) + energy * 0.3);
+                    drawingContext.lineWidth = (webEdge.isRingThread ? 0.9 : 1.15) * sizeScale;
+                    drawingContext.beginPath();
+                    drawingContext.moveTo(startNode.x, startNode.y);
+                    if (webEdge.isRingThread) {
+                        const sagPoint = getPointOnEdge(webEdge, 0.5);
+                        drawingContext.quadraticCurveTo(sagPoint.x + (sagPoint.x - (startNode.x + endNode.x) / 2), sagPoint.y + (sagPoint.y - (startNode.y + endNode.y) / 2), endNode.x, endNode.y);
+                    }
+                    else
+                        drawingContext.lineTo(endNode.x, endNode.y);
+                    drawingContext.stroke();
+                }
+                // Axis labels sit on fixed positions around the frame.
+                drawingContext.font = '600 ' + Math.round(12 * sizeScale) + 'px ui-sans-serif, system-ui, sans-serif';
+                drawingContext.textBaseline = 'middle';
+                for (let axisIndex = 0; axisIndex < axisCount; axisIndex++) {
+                    const spokeAngle = getSpokeAngle(axisIndex);
+                    const labelRadius = webRadius * 1.2 + 6 * sizeScale;
+                    const labelX = webCenterX + Math.cos(spokeAngle) * labelRadius;
+                    const labelY = webCenterY + Math.sin(spokeAngle) * labelRadius;
+                    drawingContext.textAlign = Math.cos(spokeAngle) > 0.3 ? 'left' : Math.cos(spokeAngle) < -0.3 ? 'right' : 'center';
+                    drawingContext.fillStyle = axisIndex === hoveredAxisIndex ? hotColor : labelColor;
+                    drawingContext.fillText(axisNameList[axisIndex], labelX, labelY);
+                }
+                // Dew on the silk.
+                for (const webEdge of edgeList) {
+                    const startNode = nodeList[webEdge.startIndex];
+                    const endNode = nodeList[webEdge.endIndex];
+                    const energy = Math.min(1, (startNode.energy + endNode.energy) * 1.2);
+                    for (const dewBead of webEdge.beadList) {
+                        const beadPoint = getPointOnEdge(webEdge, dewBead.along);
+                        drawDewBead(beadPoint.x, beadPoint.y, dewBead.radius, dewRgb, calculateGlint(beadPoint.x, beadPoint.y, dewBead.phase, timeSeconds, energy), false);
+                    }
+                }
+                // Data threads: a brighter silk polygon per series with larger dew at each vertex.
+                for (const seriesState of seriesList) {
+                    if (seriesState.visibility < 0.02)
+                        continue;
+                    const vertexList = seriesState.shownValueList.map((shownValue, axisIndex) => getPointOnSpoke(axisIndex, clampNumber(shownValue, 0, 1.18) * ringCount));
+                    drawingContext.globalAlpha = seriesState.visibility;
+                    drawingContext.beginPath();
+                    vertexList.forEach((vertexPoint, axisIndex) => (axisIndex === 0 ? drawingContext.moveTo(vertexPoint.x, vertexPoint.y) : drawingContext.lineTo(vertexPoint.x, vertexPoint.y)));
+                    drawingContext.closePath();
+                    drawingContext.fillStyle = rgbaText(seriesState.rgb, isDarkTheme ? 0.16 : 0.13);
+                    drawingContext.fill();
+                    drawingContext.save();
+                    drawingContext.shadowColor = rgbaText(seriesState.rgb, isDarkTheme ? 0.9 : 0.5);
+                    drawingContext.shadowBlur = (isDarkTheme ? 12 : 6) * sizeScale;
+                    drawingContext.strokeStyle = rgbaText(seriesState.rgb, 1);
+                    drawingContext.lineWidth = 2.2 * sizeScale;
+                    drawingContext.lineJoin = 'round';
+                    drawingContext.stroke();
+                    drawingContext.restore();
+                    drawingContext.strokeStyle = rgbaText([255, 255, 255], 0.55);
+                    drawingContext.lineWidth = 0.7 * sizeScale;
+                    drawingContext.stroke();
+                    vertexList.forEach((vertexPoint, axisIndex) => {
+                        const nextPoint = vertexList[(axisIndex + 1) % axisCount];
+                        for (const along of [0.33, 0.66]) {
+                            const beadX = vertexPoint.x + (nextPoint.x - vertexPoint.x) * along;
+                            const beadY = vertexPoint.y + (nextPoint.y - vertexPoint.y) * along;
+                            drawDewBead(beadX, beadY, 1.9, seriesState.rgb, calculateGlint(beadX, beadY, along + axisIndex * 0.13, timeSeconds, 0), false);
+                        }
+                    });
+                    vertexList.forEach((vertexPoint, axisIndex) => {
+                        const spokeEnergy = nodeList[getNodeIndex(axisIndex, Math.max(1, Math.min(ringCount, Math.round(seriesState.shownValueList[axisIndex] * ringCount))))].energy;
+                        drawDewBead(vertexPoint.x, vertexPoint.y, 4.2, seriesState.rgb, calculateGlint(vertexPoint.x, vertexPoint.y, axisIndex * 0.21, timeSeconds, spokeEnergy), true);
+                    });
+                    if (hoveredAxisIndex >= 0 && seriesState.isOn) {
+                        const tagPoint = vertexList[hoveredAxisIndex];
+                        drawingContext.font = '700 ' + Math.round(11 * sizeScale) + 'px ui-sans-serif, system-ui, sans-serif';
+                        drawingContext.textAlign = 'center';
+                        drawingContext.fillStyle = rgbaText(seriesState.rgb, 1);
+                        drawingContext.strokeStyle = isDarkTheme ? 'rgba(8,12,10,0.8)' : 'rgba(255,255,255,0.9)';
+                        drawingContext.lineWidth = 3;
+                        const tagText = String(Math.round(seriesState.valueList[hoveredAxisIndex] * 100));
+                        drawingContext.strokeText(tagText, tagPoint.x, tagPoint.y - 11 * sizeScale);
+                        drawingContext.fillText(tagText, tagPoint.x, tagPoint.y - 11 * sizeScale);
+                    }
+                    drawingContext.globalAlpha = 1;
+                }
+            }
+            function runFrame(frameTime) {
+                frameId = 0;
+                const frameScale = Math.min(2.2, ((frameTime - lastFrameTime) / 1000) * 60);
+                lastFrameTime = frameTime;
+                if (!isReducedMotion()) {
+                    if (options.hasIdleBreeze && frameTime > nextDripTime) {
+                        nextDripTime = frameTime + IDLE_DRIP_INTERVAL_MS + randomGenerator() * 2400;
+                        const dripAngle = randomGenerator() * Math.PI * 2;
+                        const dripRadius = webRadius * (0.35 + randomGenerator() * 0.55);
+                        pluckWeb(webCenterX + Math.cos(dripAngle) * dripRadius, webCenterY + Math.sin(dripAngle) * dripRadius, (randomGenerator() - 0.5) * 6, (randomGenerator() - 0.5) * 6, 1);
+                    }
+                    stepWeb(frameTime, frameScale);
+                    stepSeries(frameScale);
+                }
+                drawWeb(frameTime);
+                if (isVisible && !isReducedMotion())
+                    frameId = requestAnimationFrame(runFrame);
+            }
+            function requestFrame() {
+                if (!frameId && isVisible) {
+                    lastFrameTime = performance.now();
+                    frameId = requestAnimationFrame(runFrame);
+                }
+            }
+            const handlePointerMove = (pointerEvent) => {
+                const canvasBox = canvasElement.getBoundingClientRect();
+                const nextX = pointerEvent.clientX - canvasBox.left;
+                const nextY = pointerEvent.clientY - canvasBox.top;
+                const moveX = hasPointer ? nextX - pointerX : 0;
+                const moveY = hasPointer ? nextY - pointerY : 0;
+                pointerX = nextX;
+                pointerY = nextY;
+                hasPointer = true;
+                const offsetX = nextX - webCenterX;
+                const offsetY = nextY - webCenterY;
+                const offsetLength = Math.hypot(offsetX, offsetY);
+                if (offsetLength > webRadius * 0.2 && offsetLength < webRadius * 1.45) {
+                    const spokeFraction = (Math.atan2(offsetY, offsetX) + Math.PI / 2 + Math.PI * 2) % (Math.PI * 2) / (Math.PI * 2);
+                    hoveredAxisIndex = Math.round(spokeFraction * axisCount) % axisCount;
+                }
+                else
+                    hoveredAxisIndex = -1;
+                if (isReducedMotion()) {
+                    drawWeb(performance.now());
+                    return;
+                }
+                const moveSpeed = Math.hypot(moveX, moveY);
+                if (moveSpeed > 0.4)
+                    pluckWeb(nextX, nextY, clampNumber(moveX, -14, 14), clampNumber(moveY, -14, 14), 0.5);
+                requestFrame();
+            };
+            const handlePointerLeave = () => {
+                hasPointer = false;
+                hoveredAxisIndex = -1;
+                pointerX = -9999;
+                pointerY = -9999;
+                if (isReducedMotion())
+                    drawWeb(performance.now());
+            };
+            const handlePointerDown = (pointerEvent) => {
+                if (isReducedMotion())
+                    return;
+                const canvasBox = canvasElement.getBoundingClientRect();
+                const burstX = pointerEvent.clientX - canvasBox.left;
+                const burstY = pointerEvent.clientY - canvasBox.top;
+                for (let burstIndex = 0; burstIndex < 8; burstIndex++) {
+                    const burstAngle = (burstIndex / 8) * Math.PI * 2;
+                    pluckWeb(burstX + Math.cos(burstAngle) * 14, burstY + Math.sin(burstAngle) * 14, Math.cos(burstAngle) * 9, Math.sin(burstAngle) * 9, 0.4);
+                }
+                requestFrame();
+            };
+            const handleButtonClick = (clickEvent) => {
+                const clickedButton = clickEvent.target.closest('[data-series]');
+                if (clickedButton)
+                    toggleSeries(seriesButtonList.indexOf(clickedButton));
+            };
+            const handleMotionChange = () => {
+                if (isReducedMotion()) {
+                    nodeList.forEach((webNode) => {
+                        webNode.x = webNode.previousX = webNode.restX;
+                        webNode.y = webNode.previousY = webNode.restY;
+                    });
+                    seriesList.forEach((seriesState) => {
+                        seriesState.visibility = seriesState.isOn ? 1 : 0;
+                        seriesState.shownValueList = seriesState.valueList.slice();
+                        seriesState.shownVelocityList = seriesState.valueList.map(() => 0);
+                    });
+                    drawWeb(performance.now());
+                }
+                else
+                    requestFrame();
+            };
+            seriesButtonList.forEach((seriesButton, seriesIndex) => {
+                const valueList = axisRowList.map((axisRow) => { var _a; return Number(((_a = axisRow.querySelectorAll('td')[seriesIndex]) === null || _a === void 0 ? void 0 : _a.textContent) || 0) / 100; });
+                seriesList.push({
+                    name: seriesButton.dataset.name || 'Series ' + (seriesIndex + 1),
+                    valueList,
+                    shownValueList: valueList.map(() => 0.02),
+                    shownVelocityList: valueList.map(() => 0),
+                    delayFrameList: valueList.map(() => 0),
+                    isOn: seriesButton.getAttribute('aria-pressed') === 'true',
+                    visibility: 0,
+                    rgb: [22, 163, 74],
+                    button: seriesButton,
+                    averageDisplay: seriesButton.querySelector('[data-average]'),
+                });
+            });
+            seriesList.forEach((seriesState) => {
+                seriesState.averageDisplay.textContent = String(calculateAverage(seriesState));
+                if (seriesState.isOn)
+                    startWeaving(seriesState);
+            });
+            const resizeObserver = new ResizeObserver(() => {
+                resizeCanvas();
+                if (isReducedMotion()) {
+                    seriesList.forEach((seriesState) => {
+                        seriesState.shownValueList = seriesState.valueList.slice();
+                        seriesState.visibility = seriesState.isOn ? 1 : 0;
+                    });
+                    drawWeb(performance.now());
+                }
+                else
+                    requestFrame();
+            });
+            const visibilityObserver = 'IntersectionObserver' in window
+                ? new IntersectionObserver((entryList) => {
+                    isVisible = entryList[entryList.length - 1].isIntersecting;
+                    if (isVisible)
+                        requestFrame();
+                })
+                : null;
+            readThemeColors();
+            resizeCanvas();
+            announceReadout();
+            root.addEventListener('pointermove', handlePointerMove);
+            root.addEventListener('pointerleave', handlePointerLeave);
+            canvasElement.addEventListener('pointerdown', handlePointerDown);
+            seriesButtonList.forEach((seriesButton) => seriesButton.addEventListener('click', handleButtonClick));
+            motionQuery.addEventListener('change', handleMotionChange);
+            resizeObserver.observe(canvasElement);
+            visibilityObserver === null || visibilityObserver === void 0 ? void 0 : visibilityObserver.observe(root);
+            if (isReducedMotion())
+                handleMotionChange();
+            else
+                requestFrame();
+            return () => {
+                cancelAnimationFrame(frameId);
+                resizeObserver.disconnect();
+                visibilityObserver === null || visibilityObserver === void 0 ? void 0 : visibilityObserver.disconnect();
+                motionQuery.removeEventListener('change', handleMotionChange);
+                root.removeEventListener('pointermove', handlePointerMove);
+                root.removeEventListener('pointerleave', handlePointerLeave);
+                canvasElement.removeEventListener('pointerdown', handlePointerDown);
+                seriesButtonList.forEach((seriesButton) => seriesButton.removeEventListener('click', handleButtonClick));
+            };
+        }
+
+        mount(document.querySelector('[data-tessera-root]'), { hasIdleBreeze: true, ringCount: 6 })
+      })()
+    </script>
+  </body>
+</html>

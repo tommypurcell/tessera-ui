@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en" class="dark bg-gray-950 font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Iso Icon Inspector (dark)</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+    <style>
+      .iso-preview { background-image: radial-gradient(var(--iso-dot) 1px, transparent 1px); background-size: 14px 14px; background-position: 7px 7px; }
+      .iso-tile svg, .iso-preview svg { overflow: visible; }
+      .iso-range { accent-color: var(--iso-accent); }
+      .iso-swatch { box-shadow: 0 0 0 2px var(--iso-surface), 0 0 0 3.5px transparent; transition: box-shadow 150ms ease, transform 150ms ease; }
+      .iso-swatch[aria-pressed='true'] { box-shadow: 0 0 0 2px var(--iso-surface), 0 0 0 3.5px currentColor; transform: scale(1.08); }
+    </style>
+  </head>
+  <body class="mx-auto max-w-3xl bg-gray-950 p-4 sm:p-6">
+    <section data-tessera-root class="w-full overflow-hidden rounded-2xl border border-gray-800 bg-gray-900 [--iso-accent:#60a5fa] [--iso-dot:rgb(255_255_255/0.08)] [--iso-surface:#151516]" data-iso-line="#e5e5e6" aria-labelledby="iso-title">
+      <div class="grid md:grid-cols-[minmax(0,1fr)_17rem]">
+        <div class="p-4">
+          <div class="flex items-center justify-between gap-3">
+            <h2 id="iso-title" class="text-sm font-medium text-gray-100">Isometric icons</h2>
+            <span class="font-mono text-[11px] text-gray-400" data-iso-summary>Left · filled · 1.5px</span>
+          </div>
+          <ul class="mt-3 grid grid-cols-3 gap-2">
+            <li><button type="button" data-iso-tile="heart" aria-pressed="true" class="iso-tile flex w-full flex-col items-center gap-1.5 rounded-xl border px-2 pt-3 pb-2 text-[11px] font-medium border-gray-800 text-gray-400 hover:border-gray-700 hover:bg-gray-800/60 aria-pressed:border-blue-400/40 aria-pressed:bg-blue-400/10 aria-pressed:text-gray-100 focus-visible:ring-blue-400 focus-visible:ring-offset-gray-900 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"><svg class="size-14" viewBox="-16 -16 32 32" aria-hidden="true" data-iso-svg></svg>Favorite</button></li>
+            <li><button type="button" data-iso-tile="star" aria-pressed="false" class="iso-tile flex w-full flex-col items-center gap-1.5 rounded-xl border px-2 pt-3 pb-2 text-[11px] font-medium border-gray-800 text-gray-400 hover:border-gray-700 hover:bg-gray-800/60 aria-pressed:border-blue-400/40 aria-pressed:bg-blue-400/10 aria-pressed:text-gray-100 focus-visible:ring-blue-400 focus-visible:ring-offset-gray-900 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"><svg class="size-14" viewBox="-16 -16 32 32" aria-hidden="true" data-iso-svg></svg>Star</button></li>
+            <li><button type="button" data-iso-tile="bolt" aria-pressed="false" class="iso-tile flex w-full flex-col items-center gap-1.5 rounded-xl border px-2 pt-3 pb-2 text-[11px] font-medium border-gray-800 text-gray-400 hover:border-gray-700 hover:bg-gray-800/60 aria-pressed:border-blue-400/40 aria-pressed:bg-blue-400/10 aria-pressed:text-gray-100 focus-visible:ring-blue-400 focus-visible:ring-offset-gray-900 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"><svg class="size-14" viewBox="-16 -16 32 32" aria-hidden="true" data-iso-svg></svg>Power</button></li>
+            <li><button type="button" data-iso-tile="folder" aria-pressed="false" class="iso-tile flex w-full flex-col items-center gap-1.5 rounded-xl border px-2 pt-3 pb-2 text-[11px] font-medium border-gray-800 text-gray-400 hover:border-gray-700 hover:bg-gray-800/60 aria-pressed:border-blue-400/40 aria-pressed:bg-blue-400/10 aria-pressed:text-gray-100 focus-visible:ring-blue-400 focus-visible:ring-offset-gray-900 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"><svg class="size-14" viewBox="-16 -16 32 32" aria-hidden="true" data-iso-svg></svg>Folder</button></li>
+            <li><button type="button" data-iso-tile="bubble" aria-pressed="false" class="iso-tile flex w-full flex-col items-center gap-1.5 rounded-xl border px-2 pt-3 pb-2 text-[11px] font-medium border-gray-800 text-gray-400 hover:border-gray-700 hover:bg-gray-800/60 aria-pressed:border-blue-400/40 aria-pressed:bg-blue-400/10 aria-pressed:text-gray-100 focus-visible:ring-blue-400 focus-visible:ring-offset-gray-900 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"><svg class="size-14" viewBox="-16 -16 32 32" aria-hidden="true" data-iso-svg></svg>Message</button></li>
+            <li><button type="button" data-iso-tile="drop" aria-pressed="false" class="iso-tile flex w-full flex-col items-center gap-1.5 rounded-xl border px-2 pt-3 pb-2 text-[11px] font-medium border-gray-800 text-gray-400 hover:border-gray-700 hover:bg-gray-800/60 aria-pressed:border-blue-400/40 aria-pressed:bg-blue-400/10 aria-pressed:text-gray-100 focus-visible:ring-blue-400 focus-visible:ring-offset-gray-900 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"><svg class="size-14" viewBox="-16 -16 32 32" aria-hidden="true" data-iso-svg></svg>Drop</button></li>
+            <li><button type="button" data-iso-tile="home" aria-pressed="false" class="iso-tile flex w-full flex-col items-center gap-1.5 rounded-xl border px-2 pt-3 pb-2 text-[11px] font-medium border-gray-800 text-gray-400 hover:border-gray-700 hover:bg-gray-800/60 aria-pressed:border-blue-400/40 aria-pressed:bg-blue-400/10 aria-pressed:text-gray-100 focus-visible:ring-blue-400 focus-visible:ring-offset-gray-900 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"><svg class="size-14" viewBox="-16 -16 32 32" aria-hidden="true" data-iso-svg></svg>Home</button></li>
+            <li><button type="button" data-iso-tile="shield" aria-pressed="false" class="iso-tile flex w-full flex-col items-center gap-1.5 rounded-xl border px-2 pt-3 pb-2 text-[11px] font-medium border-gray-800 text-gray-400 hover:border-gray-700 hover:bg-gray-800/60 aria-pressed:border-blue-400/40 aria-pressed:bg-blue-400/10 aria-pressed:text-gray-100 focus-visible:ring-blue-400 focus-visible:ring-offset-gray-900 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"><svg class="size-14" viewBox="-16 -16 32 32" aria-hidden="true" data-iso-svg></svg>Secure</button></li>
+            <li><button type="button" data-iso-tile="tag" aria-pressed="false" class="iso-tile flex w-full flex-col items-center gap-1.5 rounded-xl border px-2 pt-3 pb-2 text-[11px] font-medium border-gray-800 text-gray-400 hover:border-gray-700 hover:bg-gray-800/60 aria-pressed:border-blue-400/40 aria-pressed:bg-blue-400/10 aria-pressed:text-gray-100 focus-visible:ring-blue-400 focus-visible:ring-offset-gray-900 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"><svg class="size-14" viewBox="-16 -16 32 32" aria-hidden="true" data-iso-svg></svg>Label</button></li>
+          </ul>
+        </div>
+        <div class="flex flex-col gap-4 border-t p-4 md:border-t-0 md:border-l border-gray-800">
+          <div class="iso-preview relative flex aspect-[4/3] items-center justify-center rounded-xl bg-gray-950 ring-1 ring-white/5">
+            <svg class="h-4/5 w-4/5" viewBox="-17 -17 34 34" role="img" aria-label="Favorite icon, isometric, left view, filled" data-iso-preview></svg>
+            <span class="absolute bottom-2 left-3 text-[11px] font-medium tracking-wide uppercase text-gray-400" data-iso-name>Favorite</span>
+          </div>
+          <div class="flex items-center justify-between gap-3">
+            <span class="text-xs font-medium text-gray-100">Direction</span>
+            <div class="inline-flex rounded-lg p-0.5 bg-gray-950" role="group" aria-label="Direction">
+              <button type="button" data-iso-direction="left" aria-pressed="true" class="rounded-md px-2.5 py-1 text-xs font-medium text-gray-400 aria-pressed:bg-gray-800 aria-pressed:text-gray-50 focus-visible:ring-blue-400 focus-visible:ring-offset-gray-950 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none">Left</button>
+              <button type="button" data-iso-direction="top" aria-pressed="false" class="rounded-md px-2.5 py-1 text-xs font-medium text-gray-400 aria-pressed:bg-gray-800 aria-pressed:text-gray-50 focus-visible:ring-blue-400 focus-visible:ring-offset-gray-950 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none">Top</button>
+              <button type="button" data-iso-direction="right" aria-pressed="false" class="rounded-md px-2.5 py-1 text-xs font-medium text-gray-400 aria-pressed:bg-gray-800 aria-pressed:text-gray-50 focus-visible:ring-blue-400 focus-visible:ring-offset-gray-950 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none">Right</button>
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-3">
+            <span class="text-xs font-medium text-gray-100">Edges</span>
+            <div class="inline-flex rounded-lg p-0.5 bg-gray-950" role="group" aria-label="Edges">
+              <button type="button" data-iso-edge="miter" aria-pressed="false" class="rounded-md px-2.5 py-1 text-xs font-medium text-gray-400 aria-pressed:bg-gray-800 aria-pressed:text-gray-50 focus-visible:ring-blue-400 focus-visible:ring-offset-gray-950 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none">Sharp</button>
+              <button type="button" data-iso-edge="round" aria-pressed="true" class="rounded-md px-2.5 py-1 text-xs font-medium text-gray-400 aria-pressed:bg-gray-800 aria-pressed:text-gray-50 focus-visible:ring-blue-400 focus-visible:ring-offset-gray-950 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none">Rounded</button>
+            </div>
+          </div>
+          <label class="flex items-center justify-between gap-3 text-xs font-medium text-gray-100">Fill<input type="checkbox" data-iso-fill checked class="size-4 rounded border-gray-600 bg-gray-800 text-blue-400 focus:ring-blue-400 focus:ring-offset-gray-900" /></label>
+          <label class="block text-xs font-medium text-gray-100"><span class="flex justify-between"><span>Stroke</span><output data-iso-stroke-output class="font-mono text-gray-400">1.5px</output></span><input type="range" min="0.5" max="3" step="0.25" value="1.5" data-iso-stroke class="iso-range mt-2 w-full" /></label>
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex gap-2.5 p-1" role="group" aria-label="Color">
+              <button type="button" data-iso-color="#3b82f6" aria-pressed="true" class="iso-swatch size-5 rounded-full text-gray-100" style="background-color: #3b82f6" aria-label="Color #3b82f6"></button>
+              <button type="button" data-iso-color="#ef4444" aria-pressed="false" class="iso-swatch size-5 rounded-full text-gray-100" style="background-color: #ef4444" aria-label="Color #ef4444"></button>
+              <button type="button" data-iso-color="#f59e0b" aria-pressed="false" class="iso-swatch size-5 rounded-full text-gray-100" style="background-color: #f59e0b" aria-label="Color #f59e0b"></button>
+              <button type="button" data-iso-color="#10b981" aria-pressed="false" class="iso-swatch size-5 rounded-full text-gray-100" style="background-color: #10b981" aria-label="Color #10b981"></button>
+              <button type="button" data-iso-color="#8b5cf6" aria-pressed="false" class="iso-swatch size-5 rounded-full text-gray-100" style="background-color: #8b5cf6" aria-label="Color #8b5cf6"></button>
+              <button type="button" data-iso-color="#ec4899" aria-pressed="false" class="iso-swatch size-5 rounded-full text-gray-100" style="background-color: #ec4899" aria-label="Color #ec4899"></button>
+            </div>
+            <button type="button" data-iso-copy class="inline-flex h-7 shrink-0 items-center rounded-md px-2.5 text-xs font-medium bg-gray-100 text-gray-950 hover:bg-white focus-visible:ring-blue-400 focus-visible:ring-offset-gray-900 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"><span data-iso-copy-label>Copy SVG</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      ;(function () {
+        'use strict'
+        const SVG_NAMESPACE = 'http://www.w3.org/2000/svg';
+        const ICON_NAMES = { heart: 'Favorite', star: 'Star', bolt: 'Power', folder: 'Folder', bubble: 'Message', drop: 'Drop', home: 'Home', shield: 'Secure', tag: 'Label' };
+        function buildGlyph(glyphId) {
+            const points = [];
+            if (glyphId === 'heart') {
+                for (let stepIndex = 0; stepIndex < 44; stepIndex += 1) {
+                    const angle = (stepIndex / 44) * Math.PI * 2;
+                    points.push([16 * Math.pow(Math.sin(angle), 3) * 0.62, -(13 * Math.cos(angle) - 5 * Math.cos(2 * angle) - 2 * Math.cos(3 * angle) - Math.cos(4 * angle)) * 0.62 - 1.5]);
+                }
+            }
+            else if (glyphId === 'star') {
+                for (let stepIndex = 0; stepIndex < 10; stepIndex += 1) {
+                    const angle = (stepIndex / 10) * Math.PI * 2 - Math.PI / 2;
+                    const radius = stepIndex % 2 === 0 ? 11 : 4.8;
+                    points.push([Math.cos(angle) * radius, Math.sin(angle) * radius + 0.8]);
+                }
+            }
+            else if (glyphId === 'bolt') {
+                points.push([2, -11], [-7, 1.5], [-0.5, 1.5], [-2.5, 11], [7, -2], [0.5, -2], [2, -11]);
+                points.pop();
+            }
+            else if (glyphId === 'folder') {
+                points.push([-10, -7], [-3, -7], [-1, -4.5], [10, -4.5], [10, 8], [-10, 8]);
+            }
+            else if (glyphId === 'bubble') {
+                const corner = (centerX, centerY, startAngle) => {
+                    for (let stepIndex = 0; stepIndex <= 6; stepIndex += 1) {
+                        const angle = startAngle + (stepIndex / 6) * (Math.PI / 2);
+                        points.push([centerX + Math.cos(angle) * 3, centerY + Math.sin(angle) * 3]);
+                    }
+                };
+                corner(-7.5, -5.5, Math.PI);
+                corner(7.5, -5.5, Math.PI * 1.5);
+                corner(7.5, 3.5, 0);
+                points.push([-2, 6.5], [-6.5, 10.5], [-5.5, 6.5]);
+                corner(-7.5, 3.5, Math.PI / 2);
+            }
+            else if (glyphId === 'home') {
+                points.push([0, -10], [10, -1.5], [7, -1.5], [7, 9], [2.5, 9], [2.5, 3], [-2.5, 3], [-2.5, 9], [-7, 9], [-7, -1.5], [-10, -1.5]);
+            }
+            else if (glyphId === 'shield') {
+                points.push([0, -10.5], [8.5, -7], [8.5, -1]);
+                for (let stepIndex = 1; stepIndex < 10; stepIndex += 1) {
+                    const progress = stepIndex / 10;
+                    points.push([8.5 * Math.cos(progress * Math.PI / 2), -1 + 11.5 * Math.sin(progress * Math.PI / 2)]);
+                }
+                points.push([0, 10.5]);
+                for (let stepIndex = 9; stepIndex >= 1; stepIndex -= 1) {
+                    const progress = stepIndex / 10;
+                    points.push([-8.5 * Math.cos(progress * Math.PI / 2), -1 + 11.5 * Math.sin(progress * Math.PI / 2)]);
+                }
+                points.push([-8.5, -1], [-8.5, -7]);
+            }
+            else if (glyphId === 'tag') {
+                points.push([-10, -3], [-3, -10], [9, -10], [9, 2], [2, 9], [-10, 9]);
+            }
+            else {
+                for (let stepIndex = 0; stepIndex < 36; stepIndex += 1) {
+                    const angle = (stepIndex / 36) * Math.PI * 2;
+                    const pinch = Math.pow(Math.sin(angle / 2), 1.6);
+                    points.push([Math.sin(angle) * 8 * pinch, -Math.cos(angle) * 10.5 + 1.5]);
+                }
+            }
+            return points;
+        }
+        function projectionFor(direction, depth) {
+            const cosine = Math.cos(Math.PI / 6);
+            if (direction === 'left')
+                return { a: cosine, b: 0.5, c: 0, d: 1, backX: cosine * depth, backY: -0.5 * depth, frontX: 0, frontY: 0 };
+            if (direction === 'right')
+                return { a: cosine, b: -0.5, c: 0, d: 1, backX: -cosine * depth, backY: -0.5 * depth, frontX: 0, frontY: 0 };
+            return { a: cosine, b: 0.5, c: -cosine, d: 0.5, backX: 0, backY: depth * 0.5, frontX: 0, frontY: -depth * 0.5 };
+        }
+        function mixProjection(fromProjection, toProjection, amount) {
+            const mixed = { ...fromProjection };
+            Object.keys(mixed).forEach((projectionKey) => { mixed[projectionKey] = fromProjection[projectionKey] + (toProjection[projectionKey] - fromProjection[projectionKey]) * amount; });
+            return mixed;
+        }
+        function shadeHex(hexColor, amount) {
+            const channels = [1, 3, 5].map((offset) => parseInt(hexColor.slice(offset, offset + 2), 16));
+            return 'rgb(' + channels.map((channel) => Math.round(amount < 1 ? channel * amount : channel + (255 - channel) * (amount - 1))).join(',') + ')';
+        }
+        function renderIcon(svgElement, glyphPoints, projection, style) {
+            const mapPoint = ([pointX, pointY], offsetX, offsetY) => [pointX * projection.a + pointY * projection.c + offsetX, pointX * projection.b + pointY * projection.d + offsetY];
+            const backPoints = glyphPoints.map((glyphPoint) => mapPoint(glyphPoint, projection.backX, projection.backY));
+            const frontPoints = glyphPoints.map((glyphPoint) => mapPoint(glyphPoint, projection.frontX, projection.frontY));
+            const toPath = (pathPoints) => 'M' + pathPoints.map(([pointX, pointY]) => pointX.toFixed(2) + ' ' + pointY.toFixed(2)).join('L') + 'Z';
+            const sides = glyphPoints.map((_, pointIndex) => {
+                const nextIndex = (pointIndex + 1) % glyphPoints.length;
+                const quad = [backPoints[pointIndex], backPoints[nextIndex], frontPoints[nextIndex], frontPoints[pointIndex]];
+                const edgeX = glyphPoints[nextIndex][0] - glyphPoints[pointIndex][0];
+                const edgeY = glyphPoints[nextIndex][1] - glyphPoints[pointIndex][1];
+                const edgeLength = Math.hypot(edgeX, edgeY) || 1;
+                const light = 0.62 + 0.3 * ((edgeY / edgeLength) * 0.6 - (edgeX / edgeLength) * 0.4);
+                const depthKey = (quad[0][1] + quad[1][1] + quad[2][1] + quad[3][1]) / 4;
+                return { quad, light, depthKey };
+            }).sort((sideA, sideB) => sideA.depthKey - sideB.depthKey);
+            const strokeColor = style.isFilled ? shadeHex(style.color, 0.45) : style.lineColor;
+            const strokeWidth = style.strokeWidth * 0.45;
+            const lineAttributes = 'fill="none" stroke="' + strokeColor + '" stroke-width="' + strokeWidth + '" stroke-linejoin="' + style.lineJoin + '" stroke-linecap="round"';
+            const pathList = [];
+            const signedArea = (quad) => quad.reduce((areaSum, [pointX, pointY], pointIndex) => { const [nextX, nextY] = quad[(pointIndex + 1) % quad.length]; return areaSum + pointX * nextY - nextX * pointY; }, 0);
+            const sideAreas = glyphPoints.map((_, pointIndex) => { const nextIndex = (pointIndex + 1) % glyphPoints.length; return signedArea([backPoints[pointIndex], backPoints[nextIndex], frontPoints[nextIndex], frontPoints[pointIndex]]); });
+            if (style.isFilled) {
+                pathList.push('<path d="' + toPath(backPoints) + '" fill="' + shadeHex(style.color, 0.5) + '" />');
+                for (const side of sides) {
+                    const sideFill = shadeHex(style.color, side.light);
+                    pathList.push('<path d="' + toPath(side.quad) + '" fill="' + sideFill + '" stroke="' + sideFill + '" stroke-width="0.35" stroke-linejoin="round" />');
+                }
+            }
+            else {
+                pathList.push('<path d="' + toPath(backPoints) + '" ' + lineAttributes + ' opacity="0.45" />');
+            }
+            // Connect front and back only on the silhouette and at sharp corners, the way a hand-drawn isometric icon would.
+            glyphPoints.forEach((glyphPoint, pointIndex) => {
+                const previousIndex = (pointIndex - 1 + glyphPoints.length) % glyphPoints.length;
+                const nextIndex = (pointIndex + 1) % glyphPoints.length;
+                const incomingAngle = Math.atan2(glyphPoint[1] - glyphPoints[previousIndex][1], glyphPoint[0] - glyphPoints[previousIndex][0]);
+                const outgoingAngle = Math.atan2(glyphPoints[nextIndex][1] - glyphPoint[1], glyphPoints[nextIndex][0] - glyphPoint[0]);
+                let turnAngle = Math.abs(outgoingAngle - incomingAngle);
+                if (turnAngle > Math.PI)
+                    turnAngle = Math.PI * 2 - turnAngle;
+                const isSilhouette = Math.sign(sideAreas[previousIndex]) !== Math.sign(sideAreas[pointIndex]);
+                const isVisibleCorner = turnAngle > 0.5 && sideAreas[pointIndex] * sideAreas[previousIndex] > 0 && Math.sign(sideAreas[pointIndex]) === Math.sign(sideAreas.reduce((areaSum, areaValue) => areaSum + areaValue, 0) * -1 || 1);
+                if (!isSilhouette && !(isVisibleCorner && !style.isFilled) && !(isVisibleCorner && style.isFilled))
+                    return;
+                pathList.push('<path d="M' + backPoints[pointIndex][0].toFixed(2) + ' ' + backPoints[pointIndex][1].toFixed(2) + 'L' + frontPoints[pointIndex][0].toFixed(2) + ' ' + frontPoints[pointIndex][1].toFixed(2) + '" ' + lineAttributes + ' />');
+            });
+            pathList.push('<path d="' + toPath(frontPoints) + '" ' + (style.isFilled ? 'fill="' + shadeHex(style.color, 1.12) + '" stroke="' + strokeColor + '" stroke-width="' + strokeWidth + '" stroke-linejoin="' + style.lineJoin + '"' : lineAttributes) + ' />');
+            svgElement.innerHTML = pathList.join('');
+        }
+        function mount(root, options) {
+            const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const previewSvg = root.querySelector('[data-iso-preview]');
+            const nameDisplay = root.querySelector('[data-iso-name]');
+            const summaryDisplay = root.querySelector('[data-iso-summary]');
+            const strokeInput = root.querySelector('[data-iso-stroke]');
+            const strokeOutput = root.querySelector('[data-iso-stroke-output]');
+            const fillInput = root.querySelector('[data-iso-fill]');
+            const copyButton = root.querySelector('[data-iso-copy]');
+            const copyLabel = root.querySelector('[data-iso-copy-label]');
+            const tileButtons = [...root.querySelectorAll('[data-iso-tile]')];
+            const directionButtons = [...root.querySelectorAll('[data-iso-direction]')];
+            const edgeButtons = [...root.querySelectorAll('[data-iso-edge]')];
+            const colorButtons = [...root.querySelectorAll('[data-iso-color]')];
+            const glyphMap = {};
+            tileButtons.forEach((tileButton) => { glyphMap[tileButton.dataset.isoTile || 'heart'] = buildGlyph(tileButton.dataset.isoTile || 'heart'); });
+            const style = { color: colorButtons[0]?.dataset.isoColor || '#3b82f6', isFilled: true, strokeWidth: 1.5, lineJoin: 'round', lineColor: root.dataset.isoLine || '#151516' };
+            let selectedIconId = 'heart';
+            let direction = 'left';
+            let currentProjection = projectionFor(direction, options.depth);
+            let previewDepthScale = 1;
+            let tweenFrameId = 0;
+            let copyTimerId = 0;
+            function renderAll() {
+                tileButtons.forEach((tileButton) => renderIcon(tileButton.querySelector('[data-iso-svg]'), glyphMap[tileButton.dataset.isoTile || 'heart'], currentProjection, style));
+                const previewProjection = { ...currentProjection, backX: currentProjection.backX * previewDepthScale, backY: currentProjection.backY * previewDepthScale, frontX: currentProjection.frontX * previewDepthScale, frontY: currentProjection.frontY * previewDepthScale };
+                renderIcon(previewSvg, glyphMap[selectedIconId], previewProjection, style);
+                summaryDisplay.textContent = direction[0].toUpperCase() + direction.slice(1) + ' · ' + (style.isFilled ? 'filled' : 'outline') + ' · ' + style.strokeWidth + 'px';
+                previewSvg.setAttribute('aria-label', ICON_NAMES[selectedIconId] + ' icon, isometric, ' + direction + ' view, ' + (style.isFilled ? 'filled' : 'outline'));
+            }
+            function tweenTo(nextDirection, isGrowing) {
+                cancelAnimationFrame(tweenFrameId);
+                const fromProjection = currentProjection;
+                const toProjection = projectionFor(nextDirection, options.depth);
+                direction = nextDirection;
+                if (isReducedMotion) {
+                    currentProjection = toProjection;
+                    previewDepthScale = 1;
+                    renderAll();
+                    return;
+                }
+                const startTime = performance.now();
+                const stepTween = (now) => {
+                    const progress = Math.min(1, (now - startTime) / options.tweenMs);
+                    const eased = progress < 1 ? 1 - Math.pow(1 - progress, 3) * Math.cos(progress * Math.PI * 0.5) : 1;
+                    currentProjection = mixProjection(fromProjection, toProjection, Math.min(1, eased));
+                    previewDepthScale = isGrowing ? 0.15 + 0.85 * (1 - Math.pow(1 - progress, 4)) + Math.sin(progress * Math.PI) * 0.18 : 1;
+                    renderAll();
+                    if (progress < 1)
+                        tweenFrameId = requestAnimationFrame(stepTween);
+                };
+                tweenFrameId = requestAnimationFrame(stepTween);
+            }
+            function pressOnly(buttonList, pressedButton) {
+                buttonList.forEach((otherButton) => otherButton.setAttribute('aria-pressed', String(otherButton === pressedButton)));
+            }
+            function handleTileClick(clickEvent) {
+                const tileButton = clickEvent.currentTarget;
+                selectedIconId = tileButton.dataset.isoTile || 'heart';
+                nameDisplay.textContent = ICON_NAMES[selectedIconId];
+                pressOnly(tileButtons, tileButton);
+                tweenTo(direction, true);
+            }
+            function handleDirectionClick(clickEvent) {
+                const directionButton = clickEvent.currentTarget;
+                pressOnly(directionButtons, directionButton);
+                tweenTo(directionButton.dataset.isoDirection || 'top', false);
+            }
+            function handleEdgeClick(clickEvent) {
+                const edgeButton = clickEvent.currentTarget;
+                pressOnly(edgeButtons, edgeButton);
+                style.lineJoin = edgeButton.dataset.isoEdge || 'round';
+                renderAll();
+            }
+            function handleColorClick(clickEvent) {
+                const colorButton = clickEvent.currentTarget;
+                pressOnly(colorButtons, colorButton);
+                style.color = colorButton.dataset.isoColor || '#3b82f6';
+                renderAll();
+            }
+            function handleFillChange() {
+                style.isFilled = fillInput.checked;
+                renderAll();
+            }
+            function handleStrokeInput() {
+                style.strokeWidth = Number(strokeInput.value);
+                strokeOutput.textContent = style.strokeWidth + 'px';
+                renderAll();
+            }
+            function handleCopyClick() {
+                const svgMarkup = '<svg xmlns="' + SVG_NAMESPACE + '" viewBox="-17 -17 34 34" width="96" height="96">' + previewSvg.innerHTML + '</svg>';
+                const finishCopy = (labelText) => {
+                    copyLabel.textContent = labelText;
+                    window.clearTimeout(copyTimerId);
+                    copyTimerId = window.setTimeout(() => { copyLabel.textContent = 'Copy SVG'; }, 1600);
+                };
+                if (navigator.clipboard)
+                    navigator.clipboard.writeText(svgMarkup).then(() => finishCopy('Copied'), () => finishCopy('Copy failed'));
+                else
+                    finishCopy('Copy failed');
+            }
+            renderAll();
+            tileButtons.forEach((tileButton) => tileButton.addEventListener('click', handleTileClick));
+            directionButtons.forEach((directionButton) => directionButton.addEventListener('click', handleDirectionClick));
+            edgeButtons.forEach((edgeButton) => edgeButton.addEventListener('click', handleEdgeClick));
+            colorButtons.forEach((colorButton) => colorButton.addEventListener('click', handleColorClick));
+            fillInput.addEventListener('change', handleFillChange);
+            strokeInput.addEventListener('input', handleStrokeInput);
+            copyButton.addEventListener('click', handleCopyClick);
+            return () => {
+                cancelAnimationFrame(tweenFrameId);
+                window.clearTimeout(copyTimerId);
+                tileButtons.forEach((tileButton) => tileButton.removeEventListener('click', handleTileClick));
+                directionButtons.forEach((directionButton) => directionButton.removeEventListener('click', handleDirectionClick));
+                edgeButtons.forEach((edgeButton) => edgeButton.removeEventListener('click', handleEdgeClick));
+                colorButtons.forEach((colorButton) => colorButton.removeEventListener('click', handleColorClick));
+                fillInput.removeEventListener('change', handleFillChange);
+                strokeInput.removeEventListener('input', handleStrokeInput);
+                copyButton.removeEventListener('click', handleCopyClick);
+            };
+        }
+
+        mount(document.querySelector('[data-tessera-root]'), {depth: 5,tweenMs: 520})
+      })()
+    </script>
+  </body>
+</html>

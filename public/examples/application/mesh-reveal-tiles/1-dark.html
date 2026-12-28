@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en" class="dark bg-gray-950 font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mesh Reveal Tiles (dark)</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+    <style>
+      .mesh-blob { position: absolute; inset: 14%; border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; animation: mesh-blob-morph 9s ease-in-out infinite alternate; transition: transform 500ms cubic-bezier(0.3, 1.4, 0.5, 1); }
+      [data-mesh-state='solid'] .mesh-blob { transform: scale(1.08) rotate(8deg); }
+      @keyframes mesh-blob-morph { 33% { border-radius: 63% 37% 45% 55% / 55% 62% 38% 45%; } 66% { border-radius: 38% 62% 56% 44% / 63% 39% 61% 37%; } 100% { border-radius: 55% 45% 38% 62% / 42% 58% 42% 58%; } }
+      .mesh-tile canvas { position: relative; display: block; width: 100%; height: 100%; }
+      .mesh-label { transition: opacity 300ms ease, transform 300ms ease; }
+      [data-mesh-state='wire'] .mesh-label-solid, [data-mesh-state='solid'] .mesh-label-wire { opacity: 0; transform: translateY(4px); }
+      @media (prefers-reduced-motion: reduce) {
+        .mesh-blob { animation: none; transition: none; }
+      }
+    </style>
+  </head>
+  <body class="mx-auto max-w-3xl bg-gray-950 p-4 sm:p-6">
+    <section data-tessera-root class="w-full overflow-hidden rounded-2xl border border-gray-800 bg-gray-900" data-wire-color="#9b9ba3" aria-labelledby="mesh-reveal-title">
+      <div class="flex items-center justify-between gap-3 px-5 pt-5">
+        <div class="min-w-0">
+          <h2 id="mesh-reveal-title" class="text-sm font-medium text-gray-100">Model library</h2>
+          <p class="mt-0.5 text-xs text-gray-400">Hover a model to dress the wireframe. Drag to turn it.</p>
+        </div>
+        <span class="hidden shrink-0 rounded-full px-2 py-0.5 font-mono text-[11px] sm:inline bg-gray-800 text-gray-300">3 meshes</span>
+      </div>
+      <ul class="grid grid-cols-1 gap-3 p-5 min-[460px]:grid-cols-3">
+        <li>
+          <button type="button" data-mesh-tile="donut" data-mesh-state="wire" aria-pressed="false" class="mesh-tile group relative block aspect-square w-full touch-none rounded-2xl bg-gray-950 focus-visible:ring-gray-100 focus-visible:ring-offset-gray-900 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none" aria-label="Glazed ring, show shaded model">
+            <span class="mesh-blob bg-teal-500/25 shadow-[0_0_60px_rgb(45_212_191/0.25)]" aria-hidden="true"></span>
+            <canvas data-mesh-canvas aria-hidden="true"></canvas>
+            <span class="absolute inset-x-0 bottom-2.5 grid justify-items-center text-[11px] font-medium" aria-hidden="true">
+              <span class="mesh-label mesh-label-wire col-start-1 row-start-1 text-gray-400">Glazed ring · wire</span>
+              <span class="mesh-label mesh-label-solid col-start-1 row-start-1 text-gray-100">Glazed ring</span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" data-mesh-tile="planet" data-mesh-state="wire" aria-pressed="false" class="mesh-tile group relative block aspect-square w-full touch-none rounded-2xl bg-gray-950 focus-visible:ring-gray-100 focus-visible:ring-offset-gray-900 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none" aria-label="Banded planet, show shaded model">
+            <span class="mesh-blob bg-violet-500/25 shadow-[0_0_60px_rgb(139_92_246/0.25)]" aria-hidden="true"></span>
+            <canvas data-mesh-canvas aria-hidden="true"></canvas>
+            <span class="absolute inset-x-0 bottom-2.5 grid justify-items-center text-[11px] font-medium" aria-hidden="true">
+              <span class="mesh-label mesh-label-wire col-start-1 row-start-1 text-gray-400">Banded planet · wire</span>
+              <span class="mesh-label mesh-label-solid col-start-1 row-start-1 text-gray-100">Banded planet</span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" data-mesh-tile="knot" data-mesh-state="wire" aria-pressed="false" class="mesh-tile group relative block aspect-square w-full touch-none rounded-2xl bg-gray-950 focus-visible:ring-gray-100 focus-visible:ring-offset-gray-900 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none" aria-label="Trefoil knot, show shaded model">
+            <span class="mesh-blob bg-lime-400/20 shadow-[0_0_60px_rgb(163_230_53/0.2)]" aria-hidden="true"></span>
+            <canvas data-mesh-canvas aria-hidden="true"></canvas>
+            <span class="absolute inset-x-0 bottom-2.5 grid justify-items-center text-[11px] font-medium" aria-hidden="true">
+              <span class="mesh-label mesh-label-wire col-start-1 row-start-1 text-gray-400">Trefoil knot · wire</span>
+              <span class="mesh-label mesh-label-solid col-start-1 row-start-1 text-gray-100">Trefoil knot</span>
+            </span>
+          </button>
+        </li>
+      </ul>
+    </section>
+
+    <script>
+      ;(function () {
+        'use strict'
+        function buildTorus(majorRadius, minorRadius, majorSegments, minorSegments, colorForFace, squashY = 1) {
+            const vertices = [];
+            const faces = [];
+            for (let majorIndex = 0; majorIndex < majorSegments; majorIndex += 1) {
+                const majorAngle = (majorIndex / majorSegments) * Math.PI * 2;
+                for (let minorIndex = 0; minorIndex < minorSegments; minorIndex += 1) {
+                    const minorAngle = (minorIndex / minorSegments) * Math.PI * 2;
+                    const ringRadius = majorRadius + minorRadius * Math.cos(minorAngle);
+                    vertices.push([ringRadius * Math.cos(majorAngle), minorRadius * Math.sin(minorAngle) * squashY, ringRadius * Math.sin(majorAngle)]);
+                }
+            }
+            for (let majorIndex = 0; majorIndex < majorSegments; majorIndex += 1) {
+                for (let minorIndex = 0; minorIndex < minorSegments; minorIndex += 1) {
+                    const nextMajor = (majorIndex + 1) % majorSegments;
+                    const nextMinor = (minorIndex + 1) % minorSegments;
+                    faces.push({ vertexIndices: [majorIndex * minorSegments + minorIndex, nextMajor * minorSegments + minorIndex, nextMajor * minorSegments + nextMinor, majorIndex * minorSegments + nextMinor], color: colorForFace(majorIndex, minorIndex) });
+                }
+            }
+            return { vertices, faces };
+        }
+        function buildSphere(radius, longitudeSegments, latitudeSegments, colorForBand) {
+            const vertices = [];
+            const faces = [];
+            for (let latitudeIndex = 0; latitudeIndex <= latitudeSegments; latitudeIndex += 1) {
+                const polarAngle = (latitudeIndex / latitudeSegments) * Math.PI;
+                for (let longitudeIndex = 0; longitudeIndex < longitudeSegments; longitudeIndex += 1) {
+                    const azimuthAngle = (longitudeIndex / longitudeSegments) * Math.PI * 2;
+                    vertices.push([radius * Math.sin(polarAngle) * Math.cos(azimuthAngle), radius * Math.cos(polarAngle), radius * Math.sin(polarAngle) * Math.sin(azimuthAngle)]);
+                }
+            }
+            for (let latitudeIndex = 0; latitudeIndex < latitudeSegments; latitudeIndex += 1) {
+                for (let longitudeIndex = 0; longitudeIndex < longitudeSegments; longitudeIndex += 1) {
+                    const nextLongitude = (longitudeIndex + 1) % longitudeSegments;
+                    faces.push({ vertexIndices: [latitudeIndex * longitudeSegments + longitudeIndex, latitudeIndex * longitudeSegments + nextLongitude, (latitudeIndex + 1) * longitudeSegments + nextLongitude, (latitudeIndex + 1) * longitudeSegments + longitudeIndex], color: colorForBand(latitudeIndex) });
+                }
+            }
+            return { vertices, faces };
+        }
+        function buildKnot(tubeRadius, pathSegments, tubeSegments) {
+            const pathPoint = (pathProgress) => {
+                const angle = pathProgress * Math.PI * 2;
+                return [(Math.sin(angle) + 2 * Math.sin(2 * angle)) * 0.24, (Math.cos(angle) - 2 * Math.cos(2 * angle)) * 0.24, -Math.sin(3 * angle) * 0.24];
+            };
+            const vertices = [];
+            const faces = [];
+            for (let pathIndex = 0; pathIndex < pathSegments; pathIndex += 1) {
+                const center = pathPoint(pathIndex / pathSegments);
+                const ahead = pathPoint((pathIndex + 1) / pathSegments);
+                const tangent = [ahead[0] - center[0], ahead[1] - center[1], ahead[2] - center[2]];
+                const tangentLength = Math.hypot(tangent[0], tangent[1], tangent[2]);
+                tangent[0] /= tangentLength;
+                tangent[1] /= tangentLength;
+                tangent[2] /= tangentLength;
+                let normal = [-tangent[1], tangent[0], 0];
+                const normalLength = Math.hypot(normal[0], normal[1]) || 1;
+                normal = [normal[0] / normalLength, normal[1] / normalLength, 0];
+                const binormal = [tangent[1] * normal[2] - tangent[2] * normal[1], tangent[2] * normal[0] - tangent[0] * normal[2], tangent[0] * normal[1] - tangent[1] * normal[0]];
+                for (let tubeIndex = 0; tubeIndex < tubeSegments; tubeIndex += 1) {
+                    const tubeAngle = (tubeIndex / tubeSegments) * Math.PI * 2;
+                    const cosine = Math.cos(tubeAngle) * tubeRadius;
+                    const sine = Math.sin(tubeAngle) * tubeRadius;
+                    vertices.push([center[0] + normal[0] * cosine + binormal[0] * sine, center[1] + normal[1] * cosine + binormal[1] * sine, center[2] + normal[2] * cosine + binormal[2] * sine]);
+                }
+            }
+            for (let pathIndex = 0; pathIndex < pathSegments; pathIndex += 1) {
+                const hueProgress = 0.5 + 0.5 * Math.sin((pathIndex / pathSegments) * Math.PI * 2);
+                const faceColor = [Math.round(139 + (34 - 139) * hueProgress), Math.round(92 + (211 - 92) * hueProgress), Math.round(246 + (238 - 246) * hueProgress)];
+                for (let tubeIndex = 0; tubeIndex < tubeSegments; tubeIndex += 1) {
+                    const nextPath = (pathIndex + 1) % pathSegments;
+                    const nextTube = (tubeIndex + 1) % tubeSegments;
+                    faces.push({ vertexIndices: [pathIndex * tubeSegments + tubeIndex, nextPath * tubeSegments + tubeIndex, nextPath * tubeSegments + nextTube, pathIndex * tubeSegments + nextTube], color: faceColor });
+                }
+            }
+            return { vertices, faces };
+        }
+        function mergeModels(modelList) {
+            const merged = { vertices: [], faces: [] };
+            for (const meshModel of modelList) {
+                const vertexOffset = merged.vertices.length;
+                merged.vertices.push(...meshModel.vertices);
+                merged.faces.push(...meshModel.faces.map(({ vertexIndices, color }) => ({ vertexIndices: vertexIndices.map((vertexIndex) => vertexIndex + vertexOffset), color })));
+            }
+            return merged;
+        }
+        function buildModel(modelId) {
+            if (modelId === 'donut') {
+                return buildTorus(0.6, 0.3, 30, 14, (majorIndex, minorIndex) => {
+                    const isIcing = minorIndex >= 2 && minorIndex <= 6;
+                    const isSprinkle = isIcing && (majorIndex * 7 + minorIndex * 3) % 11 === 0;
+                    if (isSprinkle)
+                        return [[250, 204, 21], [56, 189, 248], [255, 255, 255]][majorIndex % 3];
+                    return isIcing ? [244, 114, 182] : [222, 160, 98];
+                });
+            }
+            if (modelId === 'planet') {
+                const bandColors = [[253, 230, 138], [251, 191, 36], [217, 119, 6], [254, 215, 170], [234, 88, 12], [253, 186, 116]];
+                const sphere = buildSphere(0.52, 26, 16, (latitudeIndex) => bandColors[Math.floor(latitudeIndex / 2.7) % bandColors.length]);
+                const ring = buildTorus(0.88, 0.1, 40, 4, (majorIndex, minorIndex) => (minorIndex % 2 === 0 ? [196, 181, 253] : [167, 139, 250]), 0.12);
+                ring.vertices = ring.vertices.map(([vertexX, vertexY, vertexZ]) => [vertexX, vertexY + vertexX * 0.32, vertexZ]);
+                return mergeModels([sphere, ring]);
+            }
+            return buildKnot(0.1, 90, 9);
+        }
+        function mount(root, options) {
+            const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const wireColor = root.dataset.wireColor || '#a1a1a2';
+            const lightDirection = (() => { const vector = [-0.45, 0.65, 0.62]; const length = Math.hypot(vector[0], vector[1], vector[2]); return vector.map((component) => component / length); })();
+            const halfVector = (() => { const vector = [lightDirection[0], lightDirection[1], lightDirection[2] + 1]; const length = Math.hypot(vector[0], vector[1], vector[2]); return vector.map((component) => component / length); })();
+            const tiles = [...root.querySelectorAll('[data-mesh-tile]')].map((tileButton, tileIndex) => ({
+                tileButton,
+                canvasElement: tileButton.querySelector('[data-mesh-canvas]'),
+                meshModel: buildModel(tileButton.dataset.meshTile || 'donut'),
+                yaw: 0.6 + tileIndex * 1.1,
+                pitch: 0.42,
+                targetYaw: 0.6 + tileIndex * 1.1,
+                targetPitch: 0.42,
+                reveal: isReducedMotion ? 1 : 0,
+                isHovered: false,
+                isPinned: false,
+                isDragging: false,
+                dragStartX: 0,
+                dragStartY: 0,
+                dragStartYaw: 0,
+                dragStartPitch: 0,
+            }));
+            let frameId = 0;
+            let lastDrawTime = 0;
+            let cycleIndex = 0;
+            let nextCycleTime = performance.now() + 900;
+            let isVisible = true;
+            function sizeCanvas(canvasElement) {
+                const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+                const canvasBox = canvasElement.getBoundingClientRect();
+                canvasElement.width = Math.max(1, Math.round(canvasBox.width * pixelRatio));
+                canvasElement.height = Math.max(1, Math.round(canvasBox.height * pixelRatio));
+            }
+            function drawTile(tile) {
+                const drawingContext = tile.canvasElement.getContext('2d');
+                if (!drawingContext)
+                    return;
+                const width = tile.canvasElement.width;
+                const height = tile.canvasElement.height;
+                drawingContext.clearRect(0, 0, width, height);
+                const cosineYaw = Math.cos(tile.yaw);
+                const sineYaw = Math.sin(tile.yaw);
+                const cosinePitch = Math.cos(tile.pitch);
+                const sinePitch = Math.sin(tile.pitch);
+                const projectionScale = Math.min(width, height) * 0.4 * (0.94 + tile.reveal * 0.06);
+                const rotated = tile.meshModel.vertices.map(([vertexX, vertexY, vertexZ]) => {
+                    const yawX = vertexX * cosineYaw - vertexZ * sineYaw;
+                    const yawZ = vertexX * sineYaw + vertexZ * cosineYaw;
+                    const pitchY = vertexY * cosinePitch - yawZ * sinePitch;
+                    const pitchZ = vertexY * sinePitch + yawZ * cosinePitch;
+                    return [yawX, pitchY, pitchZ];
+                });
+                const projected = rotated.map(([rotatedX, rotatedY, rotatedZ]) => {
+                    const perspective = 3.2 / (3.2 - rotatedZ);
+                    return [width / 2 + rotatedX * projectionScale * perspective, height * 0.47 - rotatedY * projectionScale * perspective];
+                });
+                const visibleFaces = tile.meshModel.faces.map((meshFace) => {
+                    const [firstIndex, secondIndex, , fourthIndex] = meshFace.vertexIndices;
+                    const first = rotated[firstIndex];
+                    const edgeA = [rotated[secondIndex][0] - first[0], rotated[secondIndex][1] - first[1], rotated[secondIndex][2] - first[2]];
+                    const edgeB = [rotated[fourthIndex][0] - first[0], rotated[fourthIndex][1] - first[1], rotated[fourthIndex][2] - first[2]];
+                    let normal = [edgeA[1] * edgeB[2] - edgeA[2] * edgeB[1], edgeA[2] * edgeB[0] - edgeA[0] * edgeB[2], edgeA[0] * edgeB[1] - edgeA[1] * edgeB[0]];
+                    const normalLength = Math.hypot(normal[0], normal[1], normal[2]) || 1;
+                    normal = normal.map((component) => component / normalLength);
+                    const depth = meshFace.vertexIndices.reduce((depthSum, vertexIndex) => depthSum + rotated[vertexIndex][2], 0) / meshFace.vertexIndices.length;
+                    return { meshFace, normal, depth };
+                }).sort((faceA, faceB) => faceA.depth - faceB.depth);
+                drawingContext.lineJoin = 'round';
+                for (const { meshFace, normal, depth } of visibleFaces) {
+                    const facingAmount = normal[2];
+                    drawingContext.beginPath();
+                    meshFace.vertexIndices.forEach((vertexIndex, cornerIndex) => {
+                        const [screenX, screenY] = projected[vertexIndex];
+                        if (cornerIndex === 0)
+                            drawingContext.moveTo(screenX, screenY);
+                        else
+                            drawingContext.lineTo(screenX, screenY);
+                    });
+                    drawingContext.closePath();
+                    if (tile.reveal > 0.01) {
+                        const orientedNormal = facingAmount < 0 ? normal.map((component) => -component) : normal;
+                        const diffuse = Math.max(0, orientedNormal[0] * lightDirection[0] + orientedNormal[1] * lightDirection[1] + orientedNormal[2] * lightDirection[2]);
+                        const specular = Math.pow(Math.max(0, orientedNormal[0] * halfVector[0] + orientedNormal[1] * halfVector[1] + orientedNormal[2] * halfVector[2]), 28) * 0.55;
+                        const shade = 0.42 + diffuse * 0.62;
+                        const [red, green, blue] = meshFace.color;
+                        drawingContext.globalAlpha = tile.reveal;
+                        drawingContext.fillStyle = 'rgb(' + Math.min(255, Math.round(red * shade + specular * 255)) + ',' + Math.min(255, Math.round(green * shade + specular * 255)) + ',' + Math.min(255, Math.round(blue * shade + specular * 255)) + ')';
+                        drawingContext.fill();
+                        drawingContext.strokeStyle = drawingContext.fillStyle;
+                        drawingContext.lineWidth = 0.6;
+                        drawingContext.stroke();
+                    }
+                    const wireAlpha = (1 - tile.reveal * 0.92) * (facingAmount < 0 ? 0.28 : 0.85) * (0.6 + (depth + 1) * 0.25);
+                    if (wireAlpha > 0.02) {
+                        drawingContext.globalAlpha = Math.min(1, wireAlpha);
+                        drawingContext.strokeStyle = wireColor;
+                        drawingContext.lineWidth = Math.max(0.6, width / 520);
+                        drawingContext.stroke();
+                    }
+                }
+                drawingContext.globalAlpha = 1;
+            }
+            function runFrame(now) {
+                frameId = requestAnimationFrame(runFrame);
+                if (now - lastDrawTime < options.frameIntervalMs)
+                    return;
+                lastDrawTime = now;
+                const isAnyHovered = tiles.some((tile) => tile.isHovered || tile.isPinned);
+                if (!isAnyHovered && now >= nextCycleTime) {
+                    cycleIndex = (cycleIndex + 1) % (tiles.length + 1);
+                    nextCycleTime = now + options.autoCycleMs;
+                }
+                tiles.forEach((tile, tileIndex) => {
+                    const isRevealed = tile.isHovered || tile.isPinned || (!isAnyHovered && cycleIndex === tileIndex + 1);
+                    tile.reveal += ((isRevealed ? 1 : 0) - tile.reveal) * 0.12;
+                    if (!tile.isDragging)
+                        tile.targetYaw += 0.006;
+                    tile.yaw += (tile.targetYaw - tile.yaw) * 0.14;
+                    tile.pitch += (tile.targetPitch - tile.pitch) * 0.14;
+                    tile.tileButton.dataset.meshState = tile.reveal > 0.5 ? 'solid' : 'wire';
+                    drawTile(tile);
+                });
+            }
+            function refreshLoop() {
+                cancelAnimationFrame(frameId);
+                if (!isReducedMotion && isVisible && !document.hidden)
+                    frameId = requestAnimationFrame(runFrame);
+            }
+            function drawStill() {
+                tiles.forEach((tile) => {
+                    tile.reveal = tile.isPinned || tile.isHovered || isReducedMotion ? 1 : tile.reveal;
+                    tile.yaw = tile.targetYaw;
+                    tile.pitch = tile.targetPitch;
+                    tile.tileButton.dataset.meshState = tile.reveal > 0.5 ? 'solid' : 'wire';
+                    drawTile(tile);
+                });
+            }
+            const cleanupList = [];
+            tiles.forEach((tile) => {
+                const handleEnter = () => { tile.isHovered = true; if (isReducedMotion)
+                    drawStill(); };
+                const handleLeave = () => { tile.isHovered = false; tile.isDragging = false; if (isReducedMotion)
+                    drawStill(); };
+                const handleClick = () => {
+                    tile.isPinned = !tile.isPinned;
+                    tile.tileButton.setAttribute('aria-pressed', String(tile.isPinned));
+                    if (isReducedMotion)
+                        drawStill();
+                };
+                const handlePointerDown = (pointerEvent) => {
+                    tile.isDragging = true;
+                    tile.dragStartX = pointerEvent.clientX;
+                    tile.dragStartY = pointerEvent.clientY;
+                    tile.dragStartYaw = tile.targetYaw;
+                    tile.dragStartPitch = tile.targetPitch;
+                };
+                const handlePointerMove = (pointerEvent) => {
+                    if (!tile.isDragging || pointerEvent.buttons === 0)
+                        return;
+                    tile.targetYaw = tile.dragStartYaw + (pointerEvent.clientX - tile.dragStartX) * 0.012;
+                    tile.targetPitch = Math.max(-1.2, Math.min(1.2, tile.dragStartPitch + (pointerEvent.clientY - tile.dragStartY) * 0.012));
+                    if (isReducedMotion)
+                        drawStill();
+                };
+                const handlePointerUp = () => { tile.isDragging = false; };
+                tile.tileButton.addEventListener('pointerenter', handleEnter);
+                tile.tileButton.addEventListener('pointerleave', handleLeave);
+                tile.tileButton.addEventListener('focus', handleEnter);
+                tile.tileButton.addEventListener('blur', handleLeave);
+                tile.tileButton.addEventListener('click', handleClick);
+                tile.tileButton.addEventListener('pointerdown', handlePointerDown);
+                tile.tileButton.addEventListener('pointermove', handlePointerMove);
+                tile.tileButton.addEventListener('pointerup', handlePointerUp);
+                cleanupList.push(() => {
+                    tile.tileButton.removeEventListener('pointerenter', handleEnter);
+                    tile.tileButton.removeEventListener('pointerleave', handleLeave);
+                    tile.tileButton.removeEventListener('focus', handleEnter);
+                    tile.tileButton.removeEventListener('blur', handleLeave);
+                    tile.tileButton.removeEventListener('click', handleClick);
+                    tile.tileButton.removeEventListener('pointerdown', handlePointerDown);
+                    tile.tileButton.removeEventListener('pointermove', handlePointerMove);
+                    tile.tileButton.removeEventListener('pointerup', handlePointerUp);
+                });
+            });
+            function handleResize() {
+                tiles.forEach((tile) => sizeCanvas(tile.canvasElement));
+                drawStill();
+            }
+            handleResize();
+            const resizeObserver = 'ResizeObserver' in window ? new ResizeObserver(handleResize) : null;
+            resizeObserver?.observe(root);
+            const visibilityObserver = 'IntersectionObserver' in window
+                ? new IntersectionObserver((entryList) => {
+                    isVisible = entryList.some((entry) => entry.isIntersecting);
+                    refreshLoop();
+                })
+                : null;
+            visibilityObserver?.observe(root);
+            document.addEventListener('visibilitychange', refreshLoop);
+            refreshLoop();
+            return () => {
+                cancelAnimationFrame(frameId);
+                resizeObserver?.disconnect();
+                visibilityObserver?.disconnect();
+                document.removeEventListener('visibilitychange', refreshLoop);
+                cleanupList.forEach((cleanup) => cleanup());
+            };
+        }
+
+        mount(document.querySelector('[data-tessera-root]'), {frameIntervalMs: 33,autoCycleMs: 2200})
+      })()
+    </script>
+  </body>
+</html>

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "name": "application-spinning-top-loader",
+  "title": "Spinning Top Loader",
+  "description": "A progress card built around a 3D spinning top: it spins fast and upright while work runs, its painted stripes blur with speed, it slows into a wide wobble when the work completes, then tips over beside a Done badge.",
+  "category": "application/feedback",
+  "section": "feedback",
+  "tier": "pro",
+  "frameworks": ["html", "react"],
+  "styling": "tailwind",
+  "tags": ["loader", "progress", "spinner", "3d", "canvas", "physics", "sync", "upload", "playful"],
+  "useWhen": [
+    "A long sync, import, upload or export takes several seconds and a progress bar alone feels dead.",
+    "A playful consumer or kids' product wants the finished state to feel earned: the top slows, wobbles and falls when the job is done.",
+    "You want a loader people can poke while they wait (a sideways swipe flicks it faster)."
+  ],
+  "avoidWhen": [
+    "The wait is under a second; use a small spinner or a skeleton instead of a whole stage.",
+    "The work has no known progress; this ties the finish animation to reaching 100 percent.",
+    "The product is serious or regulated (banking, health records); a toy reads as flippant there."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The 260 px stage fills the card width and the top scales to the smaller of 62 percent of the stage height or half its width, so it never clips at 320 px. Label and percent share one row with the label truncating; the bar and footer stretch to the card.",
+  "accessibility": [
+    "Progress is a real role=progressbar with aria-valuenow, labelled by the heading, which changes to 'Library synced' at 100 percent.",
+    "The canvas is aria-hidden; the Done badge, percent and counts are text, and Replay is a button with a focus ring.",
+    "Under prefers-reduced-motion the top is drawn once, upright and still, and the loop pauses off screen."
+  ],
+  "compatibleWith": ["application-shader-spinners", "application-progress-bars", "application-loaders"],
+  "variants": [
+    {
+      "id": "spinning-top-loader-1",
+      "title": "Daylight top",
+      "description": "A rose, amber, sky and emerald striped top on a warm peach stage with a soft rose floor glow, over a white progress card.",
+      "source": { "html": "../../../../public/examples/application/spinning-top-loader/1.html", "tsx": "tsx/SpinningTopLoaderVariant1.tsx" },
+      "appearance": "light",
+      "states": ["working", "slowing", "toppled-done", "flicked", "reduced-motion"],
+      "accessibility": ["Gray-900 label and gray-500 caption on white keep AA contrast."]
+    },
+    {
+      "id": "spinning-top-loader-1-dark",
+      "title": "Lamplight top (Dark)",
+      "description": "Brighter candy stripes on a dark umber stage with an amber floor glow, over a gray-900 card with an emerald-400 Done badge.",
+      "source": { "html": "../../../../public/examples/application/spinning-top-loader/1-dark.html", "tsx": "tsx/SpinningTopLoaderVariant1Dark.tsx" },
+      "appearance": "dark",
+      "states": ["working", "slowing", "toppled-done", "flicked", "reduced-motion"],
+      "accessibility": ["White label and gray-400 caption on gray-900 keep AA contrast."]
+    }
+  ]
+}

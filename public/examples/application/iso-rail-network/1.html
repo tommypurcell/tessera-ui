@@ -1,0 +1,1123 @@
+<!doctype html>
+<html lang="en" class="font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Iso Rail Network</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-xl bg-white p-6">
+    <section data-tessera-root class="w-full overflow-hidden rounded-2xl border border-sky-100 bg-[linear-gradient(180deg,#e0f2fe_0%,#ffffff_55%)] text-left shadow-sm" aria-label="Rail fleet tracker">
+      <header class="flex items-center justify-between gap-3 px-4 pt-3.5">
+        <div class="flex min-w-0 items-center gap-2">
+          <span class="relative flex size-2" aria-hidden="true"><span class="absolute inline-flex size-full rounded-full bg-emerald-500 opacity-60 motion-safe:animate-ping"></span><span class="relative inline-flex size-2 rounded-full bg-emerald-500"></span></span>
+          <p class="truncate text-sm font-semibold text-slate-900">Valley line</p>
+        </div>
+        <p class="text-xs text-slate-500">3 trains live</p>
+      </header>
+      <div class="relative mt-2.5 h-60 w-full">
+        <canvas data-canvas class="absolute inset-0 size-full" aria-hidden="true"></canvas>
+        <button type="button" data-overview-button aria-pressed="true" class="absolute right-2.5 top-2 rounded-full border px-2.5 py-1 text-xs font-medium backdrop-blur transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 border-white/70 bg-white/75 text-slate-700 hover:bg-white focus-visible:outline-indigo-600">Follow train</button>
+        <span data-swatch="skyTop" class="hidden text-sky-200"></span><span data-swatch="skyBottom" class="hidden text-sky-50"></span><span data-swatch="cloud" class="hidden text-white"></span><span data-swatch="grassA" class="hidden text-emerald-300"></span><span data-swatch="grassB" class="hidden text-emerald-200"></span><span data-swatch="grassC" class="hidden text-lime-300"></span><span data-swatch="soil" class="hidden text-amber-700"></span><span data-swatch="soilDark" class="hidden text-stone-600"></span><span data-swatch="water" class="hidden text-sky-400"></span><span data-swatch="waterLight" class="hidden text-sky-100"></span><span data-swatch="bank" class="hidden text-amber-200"></span><span data-swatch="ballast" class="hidden text-stone-300"></span><span data-swatch="rail" class="hidden text-stone-100"></span><span data-swatch="sleeper" class="hidden text-stone-600"></span><span data-swatch="platform" class="hidden text-stone-100"></span><span data-swatch="buildingA" class="hidden text-orange-200"></span><span data-swatch="buildingB" class="hidden text-rose-200"></span><span data-swatch="buildingC" class="hidden text-amber-100"></span><span data-swatch="roof" class="hidden text-red-400"></span><span data-swatch="windowLit" class="hidden text-sky-700"></span><span data-swatch="treeA" class="hidden text-emerald-600"></span><span data-swatch="treeB" class="hidden text-green-700"></span><span data-swatch="trunk" class="hidden text-amber-900"></span><span data-swatch="field" class="hidden text-yellow-300"></span><span data-swatch="steam" class="hidden text-white"></span><span data-swatch="accent" class="hidden text-indigo-600"></span><span data-swatch="trainA" class="hidden text-red-500"></span><span data-swatch="trainB" class="hidden text-teal-500"></span><span data-swatch="trainC" class="hidden text-amber-500"></span><span data-swatch="trainDark" class="hidden text-slate-700"></span><span data-swatch="stone" class="hidden text-stone-400"></span><span data-swatch="label" class="hidden text-slate-900"></span>
+      </div>
+      <div class="grid grid-cols-3 gap-1.5 px-3 pt-3" role="radiogroup" aria-label="Trains">
+        <button type="button" role="radio" aria-checked="true" tabindex="0" data-train data-name="Alder Express" class="flex min-w-0 items-center gap-2 rounded-xl border px-2.5 py-2 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 border-slate-200 bg-white/80 text-slate-700 hover:border-slate-300 aria-checked:border-indigo-500 aria-checked:bg-indigo-50 aria-checked:text-indigo-950 focus-visible:outline-indigo-600">
+          <span class="size-2.5 shrink-0 rounded-full bg-red-500"></span>
+          <span class="min-w-0"><span class="block truncate text-xs font-semibold">Alder</span><span class="block truncate text-[0.65rem] opacity-70">Express</span></span>
+        </button>
+        <button type="button" role="radio" aria-checked="false" tabindex="-1" data-train data-name="Brook Local" class="flex min-w-0 items-center gap-2 rounded-xl border px-2.5 py-2 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 border-slate-200 bg-white/80 text-slate-700 hover:border-slate-300 aria-checked:border-indigo-500 aria-checked:bg-indigo-50 aria-checked:text-indigo-950 focus-visible:outline-indigo-600">
+          <span class="size-2.5 shrink-0 rounded-full bg-teal-500"></span>
+          <span class="min-w-0"><span class="block truncate text-xs font-semibold">Brook</span><span class="block truncate text-[0.65rem] opacity-70">Local</span></span>
+        </button>
+        <button type="button" role="radio" aria-checked="false" tabindex="-1" data-train data-name="Cedar Freight" class="flex min-w-0 items-center gap-2 rounded-xl border px-2.5 py-2 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 border-slate-200 bg-white/80 text-slate-700 hover:border-slate-300 aria-checked:border-indigo-500 aria-checked:bg-indigo-50 aria-checked:text-indigo-950 focus-visible:outline-indigo-600">
+          <span class="size-2.5 shrink-0 rounded-full bg-amber-500"></span>
+          <span class="min-w-0"><span class="block truncate text-xs font-semibold">Cedar</span><span class="block truncate text-[0.65rem] opacity-70">Freight</span></span>
+        </button>
+      </div>
+      <div class="mx-3 mb-3.5 mt-2 rounded-xl border p-3 border-slate-200 bg-white/85" role="group" aria-label="Selected train">
+        <div class="flex items-center justify-between gap-2">
+          <p data-train-title class="truncate text-sm font-semibold text-slate-900">Alder Express</p>
+          <p data-status data-state="running" class="rounded-full px-2 py-0.5 text-[0.65rem] font-semibold bg-emerald-100 text-emerald-800 data-[state=boarding]:bg-amber-100 data-[state=boarding]:text-amber-900">Running</p>
+        </div>
+        <dl class="mt-2 grid grid-cols-3 gap-2">
+          <div class="min-w-0"><dt class="text-[0.6rem] font-medium uppercase tracking-wider text-slate-500">Speed</dt><dd data-speed class="mt-0.5 truncate font-mono text-sm font-semibold tabular-nums text-slate-900">72 km/h</dd></div>
+          <div class="min-w-0"><dt class="text-[0.6rem] font-medium uppercase tracking-wider text-slate-500">Next stop</dt><dd data-next-stop class="mt-0.5 truncate text-sm font-semibold text-slate-900">Hollin</dd></div>
+          <div class="min-w-0"><dt class="text-[0.6rem] font-medium uppercase tracking-wider text-slate-500">ETA</dt><dd data-eta class="mt-0.5 truncate font-mono text-sm font-semibold tabular-nums text-slate-900">0:12</dd></div>
+        </dl>
+      </div>
+      <p data-live class="sr-only" aria-live="polite"></p>
+    </section>
+
+    <script>
+      ;(function () {
+        "use strict";
+        const MAP_SIZE = 10;
+        const TILE_HALF_WIDTH = 1;
+        const TILE_HALF_HEIGHT = 0.62;
+        const HEIGHT_SCALE = 1.1;
+        const SLAB_DEPTH = 0.75;
+        const SAMPLE_SPACING = 0.09;
+        const TRACK_HALF_WIDTH = 0.25;
+        const RAIL_OFFSET = 0.1;
+        const RIVER_HALF_WIDTH = 0.5;
+        const BRIDGE_HEIGHT = 0.2;
+        const BRIDGE_RAMP_DISTANCE = 0.55;
+        const OVERVIEW_ZOOM = 1;
+        const FOLLOW_ZOOM = 2.35;
+        const CAMERA_EASE_RATE = 3.2;
+        const FOLLOW_EASE_RATE = 6.5;
+        const HOVER_PAN_PIXELS = 14;
+        const HIT_RADIUS_PIXELS = 26;
+        const ACCELERATION = 0.9;
+        const DWELL_SECONDS = 2.4;
+        const KILOMETERS_PER_TILE_SECOND = 44;
+        const MAX_PUFF_COUNT = 70;
+        const CAR_SPACING = 0.92;
+        const DISPLAY_TICK_MS = 250;
+        const RIVER_CENTERLINE = [[11, 2.4], [9, 3.3], [7.5, 3.9], [6.3, 5.1], [4.8, 5.6], [3.2, 6.2], [1.8, 7.1], [0.2, 8.1], [-1.2, 10]];
+        const STATION_DEFINITIONS = [
+            { name: 'Hollin', x: 5, y: 1, routeIndex: 0 },
+            { name: 'Marsh End', x: 9, y: 6.6, routeIndex: 0 },
+            { name: 'Tarn Cross', x: 5, y: 9, routeIndex: 0 },
+            { name: 'Ashby', x: 1, y: 3.4, routeIndex: 0 },
+            { name: 'Millrace', x: 4.4, y: 3.4, routeIndex: 1 },
+            { name: 'Fenwick', x: 5.6, y: 6.6, routeIndex: 1 },
+            { name: 'Corbel', x: 7.7, y: 2.3, routeIndex: 2 },
+            { name: 'Larch', x: 2.5, y: 7.9, routeIndex: 2 },
+            { name: 'Kestrel', x: 6.2, y: 6.2, routeIndex: 2 },
+        ];
+        function clampNumber(value, minimum, maximum) {
+            return Math.max(minimum, Math.min(maximum, value));
+        }
+        function smoothStep(edgeStart, edgeEnd, value) {
+            const fraction = clampNumber((value - edgeStart) / (edgeEnd - edgeStart), 0, 1);
+            return fraction * fraction * (3 - 2 * fraction);
+        }
+        function seededRandom(seedNumber) {
+            let state = seedNumber >>> 0;
+            return () => {
+                state = (state * 1664525 + 1013904223) >>> 0;
+                return state / 4294967296;
+            };
+        }
+        function formatSeconds(totalSeconds) {
+            const wholeSeconds = Math.max(0, Math.round(totalSeconds));
+            return Math.floor(wholeSeconds / 60) + ':' + String(wholeSeconds % 60).padStart(2, '0');
+        }
+        // A closed outline with rounded corners, as a list of points.
+        function buildRoundedOutline(cornerPoints, cornerRadius) {
+            const outline = [];
+            const cornerCount = cornerPoints.length;
+            for (let cornerIndex = 0; cornerIndex < cornerCount; cornerIndex++) {
+                const previousCorner = cornerPoints[(cornerIndex + cornerCount - 1) % cornerCount];
+                const currentCorner = cornerPoints[cornerIndex];
+                const nextCorner = cornerPoints[(cornerIndex + 1) % cornerCount];
+                const incomingLength = Math.hypot(currentCorner[0] - previousCorner[0], currentCorner[1] - previousCorner[1]);
+                const outgoingLength = Math.hypot(nextCorner[0] - currentCorner[0], nextCorner[1] - currentCorner[1]);
+                const incomingFraction = Math.min(cornerRadius, incomingLength / 2) / incomingLength;
+                const outgoingFraction = Math.min(cornerRadius, outgoingLength / 2) / outgoingLength;
+                const startX = currentCorner[0] + (previousCorner[0] - currentCorner[0]) * incomingFraction;
+                const startY = currentCorner[1] + (previousCorner[1] - currentCorner[1]) * incomingFraction;
+                const endX = currentCorner[0] + (nextCorner[0] - currentCorner[0]) * outgoingFraction;
+                const endY = currentCorner[1] + (nextCorner[1] - currentCorner[1]) * outgoingFraction;
+                for (let stepIndex = 0; stepIndex <= 10; stepIndex++) {
+                    const fraction = stepIndex / 10;
+                    const inverse = 1 - fraction;
+                    outline.push([
+                        inverse * inverse * startX + 2 * inverse * fraction * currentCorner[0] + fraction * fraction * endX,
+                        inverse * inverse * startY + 2 * inverse * fraction * currentCorner[1] + fraction * fraction * endY,
+                    ]);
+                }
+            }
+            return outline;
+        }
+        function buildEllipseOutline(centerX, centerY, majorRadius, minorRadius) {
+            const outline = [];
+            const axisX = Math.SQRT1_2;
+            for (let stepIndex = 0; stepIndex < 120; stepIndex++) {
+                const angle = (stepIndex / 120) * Math.PI * 2;
+                const alongMajor = Math.cos(angle) * majorRadius;
+                const alongMinor = Math.sin(angle) * minorRadius;
+                outline.push([centerX + (alongMajor + alongMinor) * axisX, centerY + (-alongMajor + alongMinor) * axisX]);
+            }
+            return outline;
+        }
+        function distanceToRiver(pointX, pointY) {
+            let nearestDistance = 99;
+            for (let segmentIndex = 0; segmentIndex < RIVER_CENTERLINE.length - 1; segmentIndex++) {
+                const startPoint = RIVER_CENTERLINE[segmentIndex];
+                const endPoint = RIVER_CENTERLINE[segmentIndex + 1];
+                const segmentX = endPoint[0] - startPoint[0];
+                const segmentY = endPoint[1] - startPoint[1];
+                const fraction = clampNumber(((pointX - startPoint[0]) * segmentX + (pointY - startPoint[1]) * segmentY) / (segmentX * segmentX + segmentY * segmentY), 0, 1);
+                nearestDistance = Math.min(nearestDistance, Math.hypot(pointX - (startPoint[0] + segmentX * fraction), pointY - (startPoint[1] + segmentY * fraction)));
+            }
+            return nearestDistance;
+        }
+        function resampleOutline(outline) {
+            const closedOutline = outline.concat([outline[0]]);
+            const cumulativeLengths = [0];
+            for (let pointIndex = 1; pointIndex < closedOutline.length; pointIndex++) {
+                cumulativeLengths.push(cumulativeLengths[pointIndex - 1] + Math.hypot(closedOutline[pointIndex][0] - closedOutline[pointIndex - 1][0], closedOutline[pointIndex][1] - closedOutline[pointIndex - 1][1]));
+            }
+            const totalLength = cumulativeLengths[cumulativeLengths.length - 1];
+            const sampleCount = Math.round(totalLength / SAMPLE_SPACING);
+            const pointXs = [];
+            const pointYs = [];
+            const elevations = [];
+            let sourceIndex = 0;
+            for (let sampleIndex = 0; sampleIndex <= sampleCount; sampleIndex++) {
+                const targetLength = (sampleIndex / sampleCount) * totalLength;
+                while (sourceIndex < cumulativeLengths.length - 2 && cumulativeLengths[sourceIndex + 1] < targetLength)
+                    sourceIndex++;
+                const segmentLength = cumulativeLengths[sourceIndex + 1] - cumulativeLengths[sourceIndex] || 1;
+                const fraction = clampNumber((targetLength - cumulativeLengths[sourceIndex]) / segmentLength, 0, 1);
+                const sampleX = closedOutline[sourceIndex][0] + (closedOutline[sourceIndex + 1][0] - closedOutline[sourceIndex][0]) * fraction;
+                const sampleY = closedOutline[sourceIndex][1] + (closedOutline[sourceIndex + 1][1] - closedOutline[sourceIndex][1]) * fraction;
+                pointXs.push(sampleX);
+                pointYs.push(sampleY);
+                elevations.push(BRIDGE_HEIGHT * smoothStep(RIVER_HALF_WIDTH + BRIDGE_RAMP_DISTANCE, RIVER_HALF_WIDTH + 0.12, distanceToRiver(sampleX, sampleY)));
+            }
+            return { pointXs, pointYs, elevations, sampleCount, totalLength };
+        }
+        function mount(root, options) {
+            const canvasElement = root.querySelector('[data-canvas]');
+            const drawingContext = canvasElement.getContext('2d');
+            const trainButtons = Array.from(root.querySelectorAll('[data-train]'));
+            const overviewButton = root.querySelector('[data-overview-button]');
+            const titleDisplay = root.querySelector('[data-train-title]');
+            const statusDisplay = root.querySelector('[data-status]');
+            const speedDisplay = root.querySelector('[data-speed]');
+            const nextStopDisplay = root.querySelector('[data-next-stop]');
+            const etaDisplay = root.querySelector('[data-eta]');
+            const liveRegion = root.querySelector('[data-live]');
+            const swatchElements = Array.from(root.querySelectorAll('[data-swatch]'));
+            const isReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const isNightTheme = root.closest('.dark') !== null;
+            const speedScale = clampNumber(options.trainSpeedScale, 0.4, 2.5);
+            const swatchColors = {};
+            const shadeCache = new Map();
+            const projectedPoint = [0, 0];
+            const layerPoint = [0, 0];
+            let canvasWidth = 0;
+            let canvasHeight = 0;
+            let pixelRatio = 1;
+            let fitScale = 10;
+            let cameraFocusX = MAP_SIZE / 2;
+            let cameraFocusY = MAP_SIZE / 2;
+            let cameraZoom = OVERVIEW_ZOOM;
+            let targetZoom = OVERVIEW_ZOOM;
+            let selectedIndex = 0;
+            let isOverview = true;
+            let hoveredIndex = -1;
+            let pointerNormalX = 0;
+            let pointerNormalY = 0;
+            let panX = 0;
+            let panY = 0;
+            let pointerPixelX = -999;
+            let pointerPixelY = -999;
+            let isVisible = true;
+            let frameId = 0;
+            let displayTimerId = 0;
+            let pulseSeconds = 0;
+            let timeSeconds = 0;
+            let lastFrameTime = performance.now();
+            let lastAnnouncedStop = '';
+            let layerCanvas = null;
+            let layerScale = 1;
+            let layerMinX = 0;
+            let layerMinY = 0;
+            let layerMaxX = 0;
+            let layerMaxY = 0;
+            // ---- colours -------------------------------------------------------------
+            const colorReader = document.createElement('canvas');
+            colorReader.width = 1;
+            colorReader.height = 1;
+            const colorContext = colorReader.getContext('2d', { willReadFrequently: true });
+            function readColorToRgb(colorText) {
+                colorContext.clearRect(0, 0, 1, 1);
+                colorContext.fillStyle = '#000';
+                colorContext.fillStyle = colorText;
+                colorContext.fillRect(0, 0, 1, 1);
+                const pixelData = colorContext.getImageData(0, 0, 1, 1).data;
+                return [pixelData[0], pixelData[1], pixelData[2]];
+            }
+            function readThemeColors() {
+                swatchElements.forEach((swatchElement) => {
+                    swatchColors[swatchElement.dataset.swatch || ''] = readColorToRgb(getComputedStyle(swatchElement).color);
+                });
+            }
+            // Brightness factor below 1 darkens towards black, above 1 lightens towards white.
+            function shade(colorName, factor, alpha = 1) {
+                const cacheKey = colorName + '|' + factor.toFixed(3) + '|' + alpha.toFixed(2);
+                const cachedColor = shadeCache.get(cacheKey);
+                if (cachedColor)
+                    return cachedColor;
+                const baseColor = swatchColors[colorName] || [128, 128, 128];
+                const mixedColor = baseColor.map((channel) => Math.round(factor <= 1 ? channel * factor : channel + (255 - channel) * (factor - 1)));
+                const colorText = 'rgba(' + mixedColor[0] + ',' + mixedColor[1] + ',' + mixedColor[2] + ',' + alpha + ')';
+                shadeCache.set(cacheKey, colorText);
+                return colorText;
+            }
+            // ---- world ---------------------------------------------------------------
+            const routeSampleList = [
+                resampleOutline(buildRoundedOutline([[1, 1], [9, 1], [9, 9], [1, 9]], 1.3)),
+                resampleOutline(buildRoundedOutline([[3, 3.4], [3, 6.6], [7, 6.6], [7, 3.4]], 0.9)),
+                resampleOutline(buildEllipseOutline(5, 5, 3.9, 1.7)),
+            ];
+            const stationList = STATION_DEFINITIONS.map((stationDefinition) => {
+                const routeSamples = routeSampleList[stationDefinition.routeIndex];
+                let nearestIndex = 0;
+                let nearestDistance = 99;
+                for (let sampleIndex = 0; sampleIndex < routeSamples.sampleCount; sampleIndex++) {
+                    const sampleDistance = Math.hypot(routeSamples.pointXs[sampleIndex] - stationDefinition.x, routeSamples.pointYs[sampleIndex] - stationDefinition.y);
+                    if (sampleDistance < nearestDistance) {
+                        nearestDistance = sampleDistance;
+                        nearestIndex = sampleIndex;
+                    }
+                }
+                return { name: stationDefinition.name, x: routeSamples.pointXs[nearestIndex], y: routeSamples.pointYs[nearestIndex], routeIndex: stationDefinition.routeIndex, arc: nearestIndex * SAMPLE_SPACING };
+            });
+            const stationsByRoute = routeSampleList.map((routeSamples, routeIndex) => stationList.filter((stationInfo) => stationInfo.routeIndex === routeIndex).sort((first, second) => first.arc - second.arc));
+            function readRoutePoint(routeIndex, arc) {
+                const routeSamples = routeSampleList[routeIndex];
+                const wrappedArc = ((arc % routeSamples.totalLength) + routeSamples.totalLength) % routeSamples.totalLength;
+                const floatIndex = wrappedArc / SAMPLE_SPACING;
+                const lowerIndex = Math.min(routeSamples.sampleCount - 1, Math.floor(floatIndex));
+                const fraction = floatIndex - lowerIndex;
+                return {
+                    x: routeSamples.pointXs[lowerIndex] + (routeSamples.pointXs[lowerIndex + 1] - routeSamples.pointXs[lowerIndex]) * fraction,
+                    y: routeSamples.pointYs[lowerIndex] + (routeSamples.pointYs[lowerIndex + 1] - routeSamples.pointYs[lowerIndex]) * fraction,
+                    elevation: routeSamples.elevations[lowerIndex] + (routeSamples.elevations[lowerIndex + 1] - routeSamples.elevations[lowerIndex]) * fraction,
+                };
+            }
+            function readRouteHeading(routeIndex, arc) {
+                const behindPoint = readRoutePoint(routeIndex, arc - 0.14);
+                const aheadPoint = readRoutePoint(routeIndex, arc + 0.14);
+                const headingLength = Math.hypot(aheadPoint.x - behindPoint.x, aheadPoint.y - behindPoint.y) || 1;
+                return { headingX: (aheadPoint.x - behindPoint.x) / headingLength, headingY: (aheadPoint.y - behindPoint.y) / headingLength };
+            }
+            const trainList = trainButtons.map((trainButton, trainIndex) => {
+                const trainDefinitions = [
+                    { routeIndex: 0, startArc: 4, cruiseSpeed: 1.7, carCount: 4, bodyColorName: 'trainA', cargoColorName: null },
+                    { routeIndex: 1, startArc: 2, cruiseSpeed: 1.15, carCount: 3, bodyColorName: 'trainB', cargoColorName: null },
+                    { routeIndex: 2, startArc: 6, cruiseSpeed: 1.4, carCount: 4, bodyColorName: 'trainC', cargoColorName: 'accent' },
+                ];
+                const trainDefinition = trainDefinitions[trainIndex % trainDefinitions.length];
+                const stopList = stationsByRoute[trainDefinition.routeIndex];
+                let nextStopIndex = stopList.findIndex((stationInfo) => stationInfo.arc > trainDefinition.startArc);
+                if (nextStopIndex < 0)
+                    nextStopIndex = 0;
+                return {
+                    name: trainButton.dataset.name || 'Train ' + (trainIndex + 1), routeIndex: trainDefinition.routeIndex, arc: trainDefinition.startArc,
+                    speed: trainDefinition.cruiseSpeed * speedScale, cruiseSpeed: trainDefinition.cruiseSpeed * speedScale, nextStopIndex, dwellSecondsLeft: 0,
+                    carCount: trainDefinition.carCount, steamTimer: trainIndex * 0.07, bodyColorName: trainDefinition.bodyColorName, cargoColorName: trainDefinition.cargoColorName,
+                };
+            });
+            const buildingList = [];
+            const treeList = [];
+            const puffList = [];
+            const worldRandom = seededRandom(23);
+            function isTooCloseToTrack(pointX, pointY, minimumDistance) {
+                for (const routeSamples of routeSampleList) {
+                    for (let sampleIndex = 0; sampleIndex < routeSamples.sampleCount; sampleIndex += 2) {
+                        if (Math.hypot(routeSamples.pointXs[sampleIndex] - pointX, routeSamples.pointYs[sampleIndex] - pointY) < minimumDistance)
+                            return true;
+                    }
+                }
+                return false;
+            }
+            function isTooCloseToStation(pointX, pointY) {
+                return stationList.some((stationInfo) => Math.hypot(stationInfo.x - pointX, stationInfo.y - pointY) < 0.95);
+            }
+            function placeBuildings() {
+                const clusterList = [{ x: 2.7, y: 2.2, radius: 1.3, count: 7 }, { x: 7.3, y: 7.9, radius: 1.3, count: 6 }, { x: 2.3, y: 5.2, radius: 0.7, count: 3 }];
+                const colorNames = ['buildingA', 'buildingB', 'buildingC'];
+                for (const cluster of clusterList) {
+                    let placedCount = 0;
+                    for (let attemptIndex = 0; attemptIndex < 60 && placedCount < cluster.count; attemptIndex++) {
+                        const buildingX = cluster.x + (worldRandom() - 0.5) * cluster.radius * 2;
+                        const buildingY = cluster.y + (worldRandom() - 0.5) * cluster.radius * 1.6;
+                        const footprint = 0.42 + worldRandom() * 0.3;
+                        const isOverlapping = buildingList.some((placedBuilding) => Math.abs(placedBuilding.x - buildingX) < (placedBuilding.width + footprint) / 2 + 0.08 && Math.abs(placedBuilding.y - buildingY) < (placedBuilding.depth + footprint) / 2 + 0.08);
+                        if (isOverlapping || isTooCloseToTrack(buildingX, buildingY, 0.65) || isTooCloseToStation(buildingX, buildingY) || distanceToRiver(buildingX, buildingY) < 1.1)
+                            continue;
+                        buildingList.push({ x: buildingX, y: buildingY, width: footprint, depth: footprint * (0.8 + worldRandom() * 0.4), height: 0.45 + worldRandom() * 0.9 + (cluster.radius > 1 ? 0.25 : 0), colorName: colorNames[Math.floor(worldRandom() * 3)], hasRoof: worldRandom() > 0.45 });
+                        placedCount++;
+                    }
+                }
+            }
+            function placeTrees() {
+                for (let attemptIndex = 0; attemptIndex < 220 && treeList.length < 34; attemptIndex++) {
+                    const treeX = 0.5 + worldRandom() * (MAP_SIZE - 1);
+                    const treeY = 0.5 + worldRandom() * (MAP_SIZE - 1);
+                    const isBlocked = isTooCloseToTrack(treeX, treeY, 0.6) || distanceToRiver(treeX, treeY) < 0.95 || isTooCloseToStation(treeX, treeY) || buildingList.some((placedBuilding) => Math.hypot(placedBuilding.x - treeX, placedBuilding.y - treeY) < 0.75);
+                    if (isBlocked)
+                        continue;
+                    treeList.push({ x: treeX, y: treeY, size: 0.7 + worldRandom() * 0.6, isPine: worldRandom() > 0.55, shadeShift: worldRandom() });
+                }
+            }
+            placeBuildings();
+            placeTrees();
+            // ---- projection ----------------------------------------------------------
+            function getCameraIsoX() {
+                return (cameraFocusX - cameraFocusY) * TILE_HALF_WIDTH;
+            }
+            function getCameraIsoY() {
+                return (cameraFocusX + cameraFocusY) * TILE_HALF_HEIGHT;
+            }
+            const projectToScreen = (worldX, worldY, worldZ, output) => {
+                const scale = fitScale * cameraZoom;
+                output[0] = canvasWidth / 2 + panX + ((worldX - worldY) * TILE_HALF_WIDTH - getCameraIsoX()) * scale;
+                output[1] = canvasHeight * 0.53 + panY + ((worldX + worldY) * TILE_HALF_HEIGHT - getCameraIsoY() - worldZ * HEIGHT_SCALE) * scale;
+            };
+            const projectToLayer = (worldX, worldY, worldZ, output) => {
+                output[0] = ((worldX - worldY) * TILE_HALF_WIDTH - layerMinX) * layerScale;
+                output[1] = ((worldX + worldY) * TILE_HALF_HEIGHT - worldZ * HEIGHT_SCALE - layerMinY) * layerScale;
+            };
+            function tracePolygon(context, projector, pointList) {
+                pointList.forEach(([worldX, worldY, worldZ], pointIndex) => {
+                    projector(worldX, worldY, worldZ, layerPoint);
+                    if (pointIndex === 0)
+                        context.moveTo(layerPoint[0], layerPoint[1]);
+                    else
+                        context.lineTo(layerPoint[0], layerPoint[1]);
+                });
+                context.closePath();
+            }
+            function fillWorldPolygon(context, projector, pointList, fillStyle) {
+                context.beginPath();
+                tracePolygon(context, projector, pointList);
+                context.fillStyle = fillStyle;
+                context.fill();
+            }
+            // A box rotated to a heading, drawn as its visible sides plus top.
+            function drawPrism(context, projector, centerX, centerY, baseZ, length, width, height, headingX, headingY, colorName, brightness = 1) {
+                const perpendicularX = -headingY;
+                const perpendicularY = headingX;
+                const halfLength = length / 2;
+                const halfWidth = width / 2;
+                const cornerList = [
+                    [centerX + headingX * halfLength + perpendicularX * halfWidth, centerY + headingY * halfLength + perpendicularY * halfWidth],
+                    [centerX + headingX * halfLength - perpendicularX * halfWidth, centerY + headingY * halfLength - perpendicularY * halfWidth],
+                    [centerX - headingX * halfLength - perpendicularX * halfWidth, centerY - headingY * halfLength - perpendicularY * halfWidth],
+                    [centerX - headingX * halfLength + perpendicularX * halfWidth, centerY - headingY * halfLength + perpendicularY * halfWidth],
+                ];
+                const normalList = [[headingX, headingY], [-perpendicularX, -perpendicularY], [-headingX, -headingY], [perpendicularX, perpendicularY]];
+                for (let sideIndex = 0; sideIndex < 4; sideIndex++) {
+                    const [normalX, normalY] = normalList[sideIndex];
+                    if (normalX + normalY <= 0.02)
+                        continue;
+                    const startCorner = cornerList[sideIndex];
+                    const endCorner = cornerList[(sideIndex + 1) % 4];
+                    const lightAmount = clampNumber(normalX * 0.2 + normalY * 0.98, 0, 1);
+                    fillWorldPolygon(context, projector, [[startCorner[0], startCorner[1], baseZ], [endCorner[0], endCorner[1], baseZ], [endCorner[0], endCorner[1], baseZ + height], [startCorner[0], startCorner[1], baseZ + height]], shade(colorName, (0.55 + lightAmount * 0.4) * brightness));
+                }
+                fillWorldPolygon(context, projector, cornerList.map((corner) => [corner[0], corner[1], baseZ + height]), shade(colorName, 1.08 * brightness));
+            }
+            // ---- static ground layer -------------------------------------------------
+            function buildGroundLayer() {
+                layerMinX = -MAP_SIZE * TILE_HALF_WIDTH - 0.3;
+                layerMaxX = MAP_SIZE * TILE_HALF_WIDTH + 0.3;
+                layerMinY = -2.2;
+                layerMaxY = MAP_SIZE * 2 * TILE_HALF_HEIGHT + SLAB_DEPTH * HEIGHT_SCALE + 0.6;
+                layerScale = Math.min(fitScale * FOLLOW_ZOOM * pixelRatio, 3400 / (layerMaxX - layerMinX));
+                layerCanvas = document.createElement('canvas');
+                layerCanvas.width = Math.round((layerMaxX - layerMinX) * layerScale);
+                layerCanvas.height = Math.round((layerMaxY - layerMinY) * layerScale);
+                const layerContext = layerCanvas.getContext('2d');
+                const projector = projectToLayer;
+                // Soil sides of the slab.
+                const soilGradient = layerContext.createLinearGradient(0, 0, 0, layerCanvas.height);
+                soilGradient.addColorStop(0, shade('soil', 1));
+                soilGradient.addColorStop(1, shade('soilDark', 1));
+                fillWorldPolygon(layerContext, projector, [[0, MAP_SIZE, 0], [MAP_SIZE, MAP_SIZE, 0], [MAP_SIZE, MAP_SIZE, -SLAB_DEPTH], [0, MAP_SIZE, -SLAB_DEPTH]], shade('soil', 0.92));
+                fillWorldPolygon(layerContext, projector, [[MAP_SIZE, MAP_SIZE, 0], [MAP_SIZE, 0, 0], [MAP_SIZE, 0, -SLAB_DEPTH], [MAP_SIZE, MAP_SIZE, -SLAB_DEPTH]], shade('soilDark', 1));
+                layerContext.save();
+                layerContext.beginPath();
+                tracePolygon(layerContext, projector, [[0, 0, 0], [MAP_SIZE, 0, 0], [MAP_SIZE, MAP_SIZE, 0], [0, MAP_SIZE, 0]]);
+                layerContext.clip();
+                // Grass tiles.
+                const grassRandom = seededRandom(5);
+                for (let tileX = 0; tileX < MAP_SIZE; tileX++) {
+                    for (let tileY = 0; tileY < MAP_SIZE; tileY++) {
+                        const isChecker = (tileX + tileY) % 2 === 0;
+                        const patchNoise = grassRandom();
+                        const colorName = patchNoise > 0.82 ? 'grassC' : isChecker ? 'grassA' : 'grassB';
+                        fillWorldPolygon(layerContext, projector, [[tileX, tileY, 0], [tileX + 1.01, tileY, 0], [tileX + 1.01, tileY + 1.01, 0], [tileX, tileY + 1.01, 0]], shade(colorName, 0.94 + grassRandom() * 0.12));
+                    }
+                }
+                // Fields.
+                for (const field of [{ x: 1.4, y: 4.6, width: 1.6, depth: 1.2 }, { x: 7.4, y: 4.9, width: 1.2, depth: 1.5 }]) {
+                    for (let stripeIndex = 0; stripeIndex < 6; stripeIndex++) {
+                        const stripeWidth = field.width / 6;
+                        fillWorldPolygon(layerContext, projector, [[field.x + stripeIndex * stripeWidth, field.y, 0], [field.x + (stripeIndex + 0.62) * stripeWidth, field.y, 0], [field.x + (stripeIndex + 0.62) * stripeWidth, field.y + field.depth, 0], [field.x + stripeIndex * stripeWidth, field.y + field.depth, 0]], shade('field', stripeIndex % 2 === 0 ? 1 : 0.86));
+                    }
+                }
+                // River with sandy banks.
+                const leftBank = [];
+                const rightBank = [];
+                const bankPointList = [];
+                for (let pointIndex = 0; pointIndex <= 90; pointIndex++) {
+                    const lineFloat = (pointIndex / 90) * (RIVER_CENTERLINE.length - 1);
+                    const lineIndex = Math.min(RIVER_CENTERLINE.length - 2, Math.floor(lineFloat));
+                    const lineFraction = lineFloat - lineIndex;
+                    const pointX = RIVER_CENTERLINE[lineIndex][0] + (RIVER_CENTERLINE[lineIndex + 1][0] - RIVER_CENTERLINE[lineIndex][0]) * lineFraction;
+                    const pointY = RIVER_CENTERLINE[lineIndex][1] + (RIVER_CENTERLINE[lineIndex + 1][1] - RIVER_CENTERLINE[lineIndex][1]) * lineFraction;
+                    const directionX = RIVER_CENTERLINE[lineIndex + 1][0] - RIVER_CENTERLINE[lineIndex][0];
+                    const directionY = RIVER_CENTERLINE[lineIndex + 1][1] - RIVER_CENTERLINE[lineIndex][1];
+                    const directionLength = Math.hypot(directionX, directionY);
+                    const normalX = -directionY / directionLength;
+                    const normalY = directionX / directionLength;
+                    const wobble = 1 + Math.sin(pointIndex * 0.45) * 0.12;
+                    leftBank.push([pointX + normalX * RIVER_HALF_WIDTH * wobble, pointY + normalY * RIVER_HALF_WIDTH * wobble, 0]);
+                    rightBank.push([pointX - normalX * RIVER_HALF_WIDTH * wobble, pointY - normalY * RIVER_HALF_WIDTH * wobble, 0]);
+                    bankPointList.push([pointX, pointY]);
+                }
+                const widenedLeft = leftBank.map((bankPoint, pointIndex) => [bankPoint[0] + (bankPoint[0] - bankPointList[pointIndex][0]) * 0.28, bankPoint[1] + (bankPoint[1] - bankPointList[pointIndex][1]) * 0.28, 0]);
+                const widenedRight = rightBank.map((bankPoint, pointIndex) => [bankPoint[0] + (bankPoint[0] - bankPointList[pointIndex][0]) * 0.28, bankPoint[1] + (bankPoint[1] - bankPointList[pointIndex][1]) * 0.28, 0]);
+                fillWorldPolygon(layerContext, projector, widenedLeft.concat(widenedRight.slice().reverse()), shade('bank', 1));
+                fillWorldPolygon(layerContext, projector, leftBank.concat(rightBank.slice().reverse()), shade('water', 1));
+                layerContext.lineJoin = 'round';
+                // Soft shadows under buildings and trees.
+                layerContext.fillStyle = 'rgba(0,0,0,0.16)';
+                for (const building of buildingList) {
+                    fillWorldPolygon(layerContext, projector, [[building.x - building.width / 2 + 0.06, building.y - building.depth / 2 + 0.06, 0], [building.x + building.width / 2 + 0.3, building.y - building.depth / 2 + 0.1, 0], [building.x + building.width / 2 + 0.3, building.y + building.depth / 2 + 0.3, 0], [building.x - building.width / 2 + 0.06, building.y + building.depth / 2 + 0.3, 0]], 'rgba(0,0,0,0.16)');
+                }
+                for (const tree of treeList) {
+                    layerContext.beginPath();
+                    for (let angleIndex = 0; angleIndex < 16; angleIndex++) {
+                        const angle = (angleIndex / 16) * Math.PI * 2;
+                        projector(tree.x + 0.12 + Math.cos(angle) * 0.26 * tree.size, tree.y + 0.12 + Math.sin(angle) * 0.26 * tree.size, 0, layerPoint);
+                        if (angleIndex === 0)
+                            layerContext.moveTo(layerPoint[0], layerPoint[1]);
+                        else
+                            layerContext.lineTo(layerPoint[0], layerPoint[1]);
+                    }
+                    layerContext.closePath();
+                    layerContext.fillStyle = 'rgba(0,0,0,0.17)';
+                    layerContext.fill();
+                }
+                // Tracks.
+                routeSampleList.forEach((routeSamples) => {
+                    const normalXs = [];
+                    const normalYs = [];
+                    for (let sampleIndex = 0; sampleIndex <= routeSamples.sampleCount; sampleIndex++) {
+                        const nextIndex = Math.min(routeSamples.sampleCount, sampleIndex + 1);
+                        const previousIndex = Math.max(0, sampleIndex - 1);
+                        const tangentX = routeSamples.pointXs[nextIndex] - routeSamples.pointXs[previousIndex];
+                        const tangentY = routeSamples.pointYs[nextIndex] - routeSamples.pointYs[previousIndex];
+                        const tangentLength = Math.hypot(tangentX, tangentY) || 1;
+                        normalXs.push(-tangentY / tangentLength);
+                        normalYs.push(tangentX / tangentLength);
+                    }
+                    // Bridge sides first.
+                    for (let sampleIndex = 0; sampleIndex < routeSamples.sampleCount; sampleIndex++) {
+                        const elevationHere = routeSamples.elevations[sampleIndex];
+                        const elevationNext = routeSamples.elevations[sampleIndex + 1];
+                        if (elevationHere < 0.01 && elevationNext < 0.01)
+                            continue;
+                        for (const sideSign of [-1, 1]) {
+                            if ((normalXs[sampleIndex] + normalYs[sampleIndex]) * sideSign <= 0)
+                                continue;
+                            const edgeOffset = TRACK_HALF_WIDTH * sideSign;
+                            fillWorldPolygon(layerContext, projector, [
+                                [routeSamples.pointXs[sampleIndex] + normalXs[sampleIndex] * edgeOffset, routeSamples.pointYs[sampleIndex] + normalYs[sampleIndex] * edgeOffset, elevationHere],
+                                [routeSamples.pointXs[sampleIndex + 1] + normalXs[sampleIndex + 1] * edgeOffset, routeSamples.pointYs[sampleIndex + 1] + normalYs[sampleIndex + 1] * edgeOffset, elevationNext],
+                                [routeSamples.pointXs[sampleIndex + 1] + normalXs[sampleIndex + 1] * edgeOffset, routeSamples.pointYs[sampleIndex + 1] + normalYs[sampleIndex + 1] * edgeOffset, 0],
+                                [routeSamples.pointXs[sampleIndex] + normalXs[sampleIndex] * edgeOffset, routeSamples.pointYs[sampleIndex] + normalYs[sampleIndex] * edgeOffset, 0],
+                            ], shade('stone', sideSign > 0 ? 0.85 : 1));
+                        }
+                    }
+                    layerContext.beginPath();
+                    for (let sampleIndex = 0; sampleIndex < routeSamples.sampleCount; sampleIndex++) {
+                        const cornerData = [[1, sampleIndex], [1, sampleIndex + 1], [-1, sampleIndex + 1], [-1, sampleIndex]];
+                        cornerData.forEach(([sideSign, cornerSampleIndex], cornerIndex) => {
+                            projector(routeSamples.pointXs[cornerSampleIndex] + normalXs[cornerSampleIndex] * TRACK_HALF_WIDTH * sideSign, routeSamples.pointYs[cornerSampleIndex] + normalYs[cornerSampleIndex] * TRACK_HALF_WIDTH * sideSign, routeSamples.elevations[cornerSampleIndex], layerPoint);
+                            if (cornerIndex === 0)
+                                layerContext.moveTo(layerPoint[0], layerPoint[1]);
+                            else
+                                layerContext.lineTo(layerPoint[0], layerPoint[1]);
+                        });
+                        layerContext.closePath();
+                    }
+                    layerContext.fillStyle = shade('ballast', 1);
+                    layerContext.fill();
+                    layerContext.beginPath();
+                    for (let sampleIndex = 0; sampleIndex < routeSamples.sampleCount; sampleIndex += 4) {
+                        for (const sideSign of [-1, 1]) {
+                            projector(routeSamples.pointXs[sampleIndex] + normalXs[sampleIndex] * 0.2 * sideSign, routeSamples.pointYs[sampleIndex] + normalYs[sampleIndex] * 0.2 * sideSign, routeSamples.elevations[sampleIndex] + 0.005, layerPoint);
+                            if (sideSign === -1)
+                                layerContext.moveTo(layerPoint[0], layerPoint[1]);
+                            else
+                                layerContext.lineTo(layerPoint[0], layerPoint[1]);
+                        }
+                    }
+                    layerContext.strokeStyle = shade('sleeper', 1);
+                    layerContext.lineWidth = layerScale * 0.05;
+                    layerContext.stroke();
+                    for (const railSign of [-1, 1]) {
+                        layerContext.beginPath();
+                        for (let sampleIndex = 0; sampleIndex <= routeSamples.sampleCount; sampleIndex++) {
+                            projector(routeSamples.pointXs[sampleIndex] + normalXs[sampleIndex] * RAIL_OFFSET * railSign, routeSamples.pointYs[sampleIndex] + normalYs[sampleIndex] * RAIL_OFFSET * railSign, routeSamples.elevations[sampleIndex] + 0.012, layerPoint);
+                            if (sampleIndex === 0)
+                                layerContext.moveTo(layerPoint[0], layerPoint[1]);
+                            else
+                                layerContext.lineTo(layerPoint[0], layerPoint[1]);
+                        }
+                        layerContext.strokeStyle = shade('rail', 1);
+                        layerContext.lineWidth = layerScale * 0.035;
+                        layerContext.stroke();
+                    }
+                });
+                // Station platforms.
+                stationList.forEach((stationInfo) => {
+                    const heading = readRouteHeading(stationInfo.routeIndex, stationInfo.arc);
+                    const sideX = -heading.headingY;
+                    const sideY = heading.headingX;
+                    const sideSign = sideX + sideY > 0 ? -1 : 1;
+                    drawPrism(layerContext, projector, stationInfo.x + sideX * sideSign * 0.5, stationInfo.y + sideY * sideSign * 0.5, 0, 1.25, 0.34, 0.07, heading.headingX, heading.headingY, 'platform');
+                });
+                layerContext.restore();
+            }
+            // ---- sizing --------------------------------------------------------------
+            function resizeCanvas() {
+                const canvasBox = canvasElement.getBoundingClientRect();
+                pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+                canvasWidth = Math.max(1, canvasBox.width);
+                canvasHeight = Math.max(1, canvasBox.height);
+                canvasElement.width = Math.round(canvasWidth * pixelRatio);
+                canvasElement.height = Math.round(canvasHeight * pixelRatio);
+                drawingContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+                const mapIsoWidth = MAP_SIZE * 2 * TILE_HALF_WIDTH;
+                const mapIsoHeight = MAP_SIZE * 2 * TILE_HALF_HEIGHT + SLAB_DEPTH * HEIGHT_SCALE + 1.8;
+                fitScale = Math.min((canvasWidth - 20) / mapIsoWidth, (canvasHeight - 30) / mapIsoHeight);
+                buildGroundLayer();
+            }
+            // ---- simulation ----------------------------------------------------------
+            function readDistanceToNextStop(trainState) {
+                const stopList = stationsByRoute[trainState.routeIndex];
+                const nextStop = stopList[trainState.nextStopIndex % stopList.length];
+                const totalLength = routeSampleList[trainState.routeIndex].totalLength;
+                return ((nextStop.arc - trainState.arc) % totalLength + totalLength) % totalLength;
+            }
+            function spawnPuff(trainState) {
+                const headPoint = readRoutePoint(trainState.routeIndex, trainState.arc);
+                const heading = readRouteHeading(trainState.routeIndex, trainState.arc);
+                if (puffList.length >= MAX_PUFF_COUNT)
+                    puffList.shift();
+                puffList.push({ x: headPoint.x + heading.headingX * 0.3, y: headPoint.y + heading.headingY * 0.3, z: headPoint.elevation + 0.62, age: 0, life: 1.5 + Math.random() * 0.7 });
+            }
+            function stepSimulation(deltaSeconds) {
+                trainList.forEach((trainState) => {
+                    if (trainState.dwellSecondsLeft > 0) {
+                        trainState.dwellSecondsLeft -= deltaSeconds;
+                        trainState.speed = Math.max(0, trainState.speed - ACCELERATION * 1.6 * deltaSeconds);
+                        if (trainState.dwellSecondsLeft <= 0)
+                            trainState.nextStopIndex = (trainState.nextStopIndex + 1) % stationsByRoute[trainState.routeIndex].length;
+                    }
+                    else {
+                        const distanceToStop = readDistanceToNextStop(trainState);
+                        const brakingSpeed = Math.sqrt(2 * ACCELERATION * 0.8 * Math.max(0, distanceToStop - 0.03)) + 0.05;
+                        const desiredSpeed = Math.min(trainState.cruiseSpeed, brakingSpeed);
+                        const speedChange = clampNumber(desiredSpeed - trainState.speed, -ACCELERATION * 1.4 * deltaSeconds, ACCELERATION * deltaSeconds);
+                        trainState.speed = Math.max(0, trainState.speed + speedChange);
+                        if (distanceToStop < 0.06 && trainState.speed < 0.18) {
+                            trainState.dwellSecondsLeft = DWELL_SECONDS;
+                            trainState.speed = 0;
+                        }
+                    }
+                    const totalLength = routeSampleList[trainState.routeIndex].totalLength;
+                    trainState.arc = (trainState.arc + trainState.speed * deltaSeconds) % totalLength;
+                    trainState.steamTimer -= deltaSeconds;
+                    if (trainState.steamTimer <= 0) {
+                        spawnPuff(trainState);
+                        trainState.steamTimer = trainState.speed > 0.2 ? 0.13 : 0.45;
+                    }
+                });
+                for (let puffIndex = puffList.length - 1; puffIndex >= 0; puffIndex--) {
+                    const puff = puffList[puffIndex];
+                    puff.age += deltaSeconds;
+                    puff.z += deltaSeconds * 0.5;
+                    puff.x += deltaSeconds * 0.22;
+                    puff.y -= deltaSeconds * 0.1;
+                    if (puff.age > puff.life)
+                        puffList.splice(puffIndex, 1);
+                }
+            }
+            // ---- panel ---------------------------------------------------------------
+            function refreshPanel(isAnnounced) {
+                const trainState = trainList[selectedIndex];
+                const stopList = stationsByRoute[trainState.routeIndex];
+                const nextStop = stopList[trainState.nextStopIndex % stopList.length];
+                const isBoarding = trainState.dwellSecondsLeft > 0;
+                titleDisplay.textContent = trainState.name;
+                statusDisplay.textContent = isBoarding ? 'Boarding' : trainState.speed < 0.2 ? 'Holding' : 'Running';
+                statusDisplay.dataset.state = isBoarding ? 'boarding' : 'running';
+                speedDisplay.textContent = Math.round(trainState.speed * KILOMETERS_PER_TILE_SECOND) + ' km/h';
+                nextStopDisplay.textContent = nextStop.name;
+                const estimatedSeconds = isBoarding ? trainState.dwellSecondsLeft : readDistanceToNextStop(trainState) / Math.max(trainState.speed, trainState.cruiseSpeed * 0.55);
+                etaDisplay.textContent = isBoarding ? 'Departs ' + formatSeconds(estimatedSeconds) : formatSeconds(estimatedSeconds);
+                const stopKey = trainState.name + nextStop.name;
+                if (isAnnounced || stopKey !== lastAnnouncedStop) {
+                    if (isAnnounced || lastAnnouncedStop.startsWith(trainState.name))
+                        liveRegion.textContent = trainState.name + ' is heading to ' + nextStop.name + '.';
+                    lastAnnouncedStop = stopKey;
+                }
+            }
+            function selectTrain(nextIndex, isFromUser) {
+                selectedIndex = (nextIndex + trainButtons.length) % trainButtons.length;
+                trainButtons.forEach((trainButton, buttonIndex) => {
+                    const isSelected = buttonIndex === selectedIndex;
+                    trainButton.setAttribute('aria-checked', String(isSelected));
+                    trainButton.tabIndex = isSelected ? 0 : -1;
+                });
+                if (isFromUser) {
+                    isOverview = !options.isFollowingSelection;
+                    refreshOverviewButton();
+                }
+                pulseSeconds = 0;
+                updateCameraTarget();
+                refreshPanel(isFromUser);
+                requestFrame();
+            }
+            function refreshOverviewButton() {
+                overviewButton.setAttribute('aria-pressed', String(isOverview));
+                overviewButton.textContent = isOverview ? 'Follow train' : 'Overview';
+            }
+            function updateCameraTarget() {
+                targetZoom = isOverview ? OVERVIEW_ZOOM : FOLLOW_ZOOM;
+            }
+            // ---- drawing -------------------------------------------------------------
+            function drawSky() {
+                const skyGradient = drawingContext.createLinearGradient(0, 0, 0, canvasHeight);
+                skyGradient.addColorStop(0, shade('skyTop', 1));
+                skyGradient.addColorStop(1, shade('skyBottom', 1));
+                drawingContext.fillStyle = skyGradient;
+                drawingContext.fillRect(0, 0, canvasWidth, canvasHeight);
+                const skyRandom = seededRandom(11);
+                for (let objectIndex = 0; objectIndex < 6; objectIndex++) {
+                    const objectX = ((skyRandom() * canvasWidth * 1.4 + timeSeconds * (3 + objectIndex)) % (canvasWidth * 1.4)) - canvasWidth * 0.2;
+                    const objectY = 14 + skyRandom() * canvasHeight * 0.35;
+                    if (isNightTheme) {
+                        drawingContext.fillStyle = shade('cloud', 1, 0.35 + 0.5 * Math.abs(Math.sin(timeSeconds * 1.3 + objectIndex)));
+                        drawingContext.fillRect(objectX, objectY, 1.6, 1.6);
+                    }
+                    else {
+                        drawingContext.fillStyle = shade('cloud', 1, 0.55);
+                        for (let puffPartIndex = 0; puffPartIndex < 3; puffPartIndex++) {
+                            drawingContext.beginPath();
+                            drawingContext.ellipse(objectX + puffPartIndex * 14, objectY + (puffPartIndex % 2) * -4, 16, 7, 0, 0, Math.PI * 2);
+                            drawingContext.fill();
+                        }
+                    }
+                }
+            }
+            function drawGroundLayer() {
+                if (!layerCanvas)
+                    return;
+                const scale = fitScale * cameraZoom;
+                projectToScreen(0, 0, 0, projectedPoint);
+                const originX = projectedPoint[0];
+                const originY = projectedPoint[1];
+                // layer origin = iso (layerMinX, layerMinY); world (0,0,0) sits at iso (0,0).
+                drawingContext.drawImage(layerCanvas, originX + layerMinX * scale, originY + layerMinY * scale, (layerMaxX - layerMinX) * scale, (layerMaxY - layerMinY) * scale);
+            }
+            function drawWaterShimmer() {
+                drawingContext.save();
+                drawingContext.beginPath();
+                const cornerList = [[0, 0], [MAP_SIZE, 0], [MAP_SIZE, MAP_SIZE], [0, MAP_SIZE]];
+                cornerList.forEach(([cornerX, cornerY], cornerIndex) => {
+                    projectToScreen(cornerX, cornerY, 0, projectedPoint);
+                    if (cornerIndex === 0)
+                        drawingContext.moveTo(projectedPoint[0], projectedPoint[1]);
+                    else
+                        drawingContext.lineTo(projectedPoint[0], projectedPoint[1]);
+                });
+                drawingContext.closePath();
+                drawingContext.clip();
+                drawingContext.lineCap = 'round';
+                drawingContext.lineWidth = Math.max(1, fitScale * cameraZoom * 0.06);
+                for (let shimmerIndex = 0; shimmerIndex < 34; shimmerIndex++) {
+                    const lineFloat = ((shimmerIndex * 0.2931 + 0.03) % 1) * (RIVER_CENTERLINE.length - 1);
+                    const lineIndex = Math.min(RIVER_CENTERLINE.length - 2, Math.floor(lineFloat));
+                    const lineFraction = lineFloat - lineIndex;
+                    const pointX = RIVER_CENTERLINE[lineIndex][0] + (RIVER_CENTERLINE[lineIndex + 1][0] - RIVER_CENTERLINE[lineIndex][0]) * lineFraction;
+                    const pointY = RIVER_CENTERLINE[lineIndex][1] + (RIVER_CENTERLINE[lineIndex + 1][1] - RIVER_CENTERLINE[lineIndex][1]) * lineFraction;
+                    const directionX = RIVER_CENTERLINE[lineIndex + 1][0] - RIVER_CENTERLINE[lineIndex][0];
+                    const directionY = RIVER_CENTERLINE[lineIndex + 1][1] - RIVER_CENTERLINE[lineIndex][1];
+                    const directionLength = Math.hypot(directionX, directionY);
+                    const sideOffset = (((shimmerIndex * 0.618) % 1) - 0.5) * RIVER_HALF_WIDTH * 1.2;
+                    const flowShift = ((timeSeconds * 0.18 + shimmerIndex * 0.37) % 1) * 0.5;
+                    const startX = pointX + (-directionY / directionLength) * sideOffset - (directionX / directionLength) * flowShift;
+                    const startY = pointY + (directionX / directionLength) * sideOffset - (directionY / directionLength) * flowShift;
+                    projectToScreen(startX, startY, 0.01, projectedPoint);
+                    drawingContext.beginPath();
+                    drawingContext.moveTo(projectedPoint[0], projectedPoint[1]);
+                    projectToScreen(startX + (directionX / directionLength) * 0.3, startY + (directionY / directionLength) * 0.3, 0.01, projectedPoint);
+                    drawingContext.lineTo(projectedPoint[0], projectedPoint[1]);
+                    drawingContext.strokeStyle = shade('waterLight', 1, 0.25 + 0.45 * Math.abs(Math.sin(timeSeconds * 1.7 + shimmerIndex)));
+                    drawingContext.stroke();
+                }
+                drawingContext.restore();
+            }
+            function drawRing(worldX, worldY, worldZ, radius, strokeStyle, lineWidth) {
+                drawingContext.beginPath();
+                for (let angleIndex = 0; angleIndex <= 28; angleIndex++) {
+                    const angle = (angleIndex / 28) * Math.PI * 2;
+                    projectToScreen(worldX + Math.cos(angle) * radius, worldY + Math.sin(angle) * radius, worldZ, projectedPoint);
+                    if (angleIndex === 0)
+                        drawingContext.moveTo(projectedPoint[0], projectedPoint[1]);
+                    else
+                        drawingContext.lineTo(projectedPoint[0], projectedPoint[1]);
+                }
+                drawingContext.strokeStyle = strokeStyle;
+                drawingContext.lineWidth = lineWidth;
+                drawingContext.stroke();
+            }
+            function drawBuilding(building) {
+                drawPrism(drawingContext, projectToScreen, building.x, building.y, 0, building.width, building.depth, building.height, 1, 0, building.colorName);
+                if (building.hasRoof)
+                    drawPrism(drawingContext, projectToScreen, building.x, building.y, building.height, building.width + 0.08, building.depth + 0.08, 0.1, 1, 0, 'roof');
+                // Window rows on the two visible faces.
+                const rowCount = Math.max(1, Math.floor(building.height / 0.3));
+                drawingContext.fillStyle = isNightTheme ? shade('windowLit', 1, 0.9) : shade('windowLit', 1, 0.45);
+                for (let rowIndex = 0; rowIndex < rowCount; rowIndex++) {
+                    for (let columnIndex = 0; columnIndex < 2; columnIndex++) {
+                        const windowZ = 0.18 + rowIndex * 0.27;
+                        if (windowZ > building.height - 0.12)
+                            continue;
+                        const alongFront = building.x - building.width / 2 + (columnIndex + 0.5) * (building.width / 2);
+                        projectToScreen(alongFront, building.y + building.depth / 2, windowZ, projectedPoint);
+                        const windowSize = Math.max(1.2, fitScale * cameraZoom * 0.09);
+                        drawingContext.fillRect(projectedPoint[0] - windowSize / 2, projectedPoint[1] - windowSize / 2, windowSize, windowSize * 0.8);
+                        const alongSide = building.y - building.depth / 2 + (columnIndex + 0.5) * (building.depth / 2);
+                        projectToScreen(building.x + building.width / 2, alongSide, windowZ, projectedPoint);
+                        drawingContext.fillRect(projectedPoint[0] - windowSize / 2, projectedPoint[1] - windowSize / 2, windowSize, windowSize * 0.8);
+                    }
+                }
+            }
+            function drawTree(tree) {
+                const scale = fitScale * cameraZoom;
+                projectToScreen(tree.x, tree.y, 0, projectedPoint);
+                const baseX = projectedPoint[0];
+                const baseY = projectedPoint[1];
+                const treeSize = tree.size * scale;
+                drawingContext.fillStyle = shade('trunk', 1);
+                drawingContext.fillRect(baseX - treeSize * 0.04, baseY - treeSize * 0.3, treeSize * 0.08, treeSize * 0.3);
+                const colorName = tree.shadeShift > 0.5 ? 'treeA' : 'treeB';
+                if (tree.isPine) {
+                    for (let tierIndex = 0; tierIndex < 3; tierIndex++) {
+                        const tierBase = baseY - treeSize * (0.22 + tierIndex * 0.24);
+                        const tierHalfWidth = treeSize * (0.3 - tierIndex * 0.07);
+                        drawingContext.beginPath();
+                        drawingContext.moveTo(baseX - tierHalfWidth, tierBase);
+                        drawingContext.lineTo(baseX + tierHalfWidth, tierBase);
+                        drawingContext.lineTo(baseX, tierBase - treeSize * 0.38);
+                        drawingContext.closePath();
+                        drawingContext.fillStyle = shade(colorName, 0.75 + tierIndex * 0.17);
+                        drawingContext.fill();
+                    }
+                }
+                else {
+                    drawingContext.beginPath();
+                    drawingContext.ellipse(baseX, baseY - treeSize * 0.52, treeSize * 0.3, treeSize * 0.27, 0, 0, Math.PI * 2);
+                    drawingContext.fillStyle = shade(colorName, 0.78);
+                    drawingContext.fill();
+                    drawingContext.beginPath();
+                    drawingContext.ellipse(baseX - treeSize * 0.05, baseY - treeSize * 0.58, treeSize * 0.22, treeSize * 0.19, 0, 0, Math.PI * 2);
+                    drawingContext.fillStyle = shade(colorName, 1.05);
+                    drawingContext.fill();
+                }
+            }
+            function drawStationRoof(stationInfo) {
+                const heading = readRouteHeading(stationInfo.routeIndex, stationInfo.arc);
+                const sideX = -heading.headingY;
+                const sideY = heading.headingX;
+                const sideSign = sideX + sideY > 0 ? -1 : 1;
+                const platformX = stationInfo.x + sideX * sideSign * 0.5;
+                const platformY = stationInfo.y + sideY * sideSign * 0.5;
+                for (const pillarOffset of [-0.45, 0.45]) {
+                    drawPrism(drawingContext, projectToScreen, platformX + heading.headingX * pillarOffset, platformY + heading.headingY * pillarOffset, 0.07, 0.05, 0.05, 0.33, heading.headingX, heading.headingY, 'platform', 0.7);
+                }
+                drawPrism(drawingContext, projectToScreen, platformX, platformY, 0.4, 1.1, 0.4, 0.05, heading.headingX, heading.headingY, 'roof');
+                if (isNightTheme) {
+                    projectToScreen(platformX, platformY, 0.36, projectedPoint);
+                    const lampGradient = drawingContext.createRadialGradient(projectedPoint[0], projectedPoint[1], 0, projectedPoint[0], projectedPoint[1], fitScale * cameraZoom * 0.9);
+                    lampGradient.addColorStop(0, shade('windowLit', 1, 0.5));
+                    lampGradient.addColorStop(1, shade('windowLit', 1, 0));
+                    drawingContext.fillStyle = lampGradient;
+                    drawingContext.fillRect(projectedPoint[0] - 60, projectedPoint[1] - 60, 120, 120);
+                }
+            }
+            function drawTrain(trainState, trainIndex, sceneItemList) {
+                for (let carIndex = 0; carIndex < trainState.carCount; carIndex++) {
+                    const carArc = trainState.arc - carIndex * CAR_SPACING;
+                    const carPoint = readRoutePoint(trainState.routeIndex, carArc);
+                    const heading = readRouteHeading(trainState.routeIndex, carArc);
+                    const isLocomotive = carIndex === 0;
+                    sceneItemList.push({
+                        depth: carPoint.x + carPoint.y,
+                        draw: () => {
+                            const baseZ = carPoint.elevation + 0.04;
+                            const isHighlighted = trainIndex === selectedIndex || trainIndex === hoveredIndex;
+                            const brightness = isHighlighted ? 1.12 : 1;
+                            drawPrism(drawingContext, projectToScreen, carPoint.x, carPoint.y, baseZ, isLocomotive ? 1.0 : 0.8, 0.3, 0.07, heading.headingX, heading.headingY, 'trainDark');
+                            if (isLocomotive) {
+                                drawPrism(drawingContext, projectToScreen, carPoint.x + heading.headingX * 0.12, carPoint.y + heading.headingY * 0.12, baseZ + 0.07, 0.7, 0.32, 0.3, heading.headingX, heading.headingY, 'trainDark', 1.1);
+                                drawPrism(drawingContext, projectToScreen, carPoint.x - heading.headingX * 0.3, carPoint.y - heading.headingY * 0.3, baseZ + 0.07, 0.36, 0.34, 0.44, heading.headingX, heading.headingY, trainState.bodyColorName, brightness);
+                                drawPrism(drawingContext, projectToScreen, carPoint.x - heading.headingX * 0.3, carPoint.y - heading.headingY * 0.3, baseZ + 0.51, 0.42, 0.38, 0.05, heading.headingX, heading.headingY, 'roof');
+                                drawPrism(drawingContext, projectToScreen, carPoint.x + heading.headingX * 0.3, carPoint.y + heading.headingY * 0.3, baseZ + 0.37, 0.1, 0.1, 0.2, heading.headingX, heading.headingY, 'trainDark', 1.2);
+                                if (isNightTheme) {
+                                    projectToScreen(carPoint.x + heading.headingX * 0.62, carPoint.y + heading.headingY * 0.62, baseZ + 0.22, projectedPoint);
+                                    const beamGradient = drawingContext.createRadialGradient(projectedPoint[0], projectedPoint[1], 0, projectedPoint[0], projectedPoint[1], fitScale * cameraZoom * 1.3);
+                                    beamGradient.addColorStop(0, shade('windowLit', 1.2, 0.75));
+                                    beamGradient.addColorStop(1, shade('windowLit', 1, 0));
+                                    drawingContext.fillStyle = beamGradient;
+                                    drawingContext.fillRect(projectedPoint[0] - 90, projectedPoint[1] - 90, 180, 180);
+                                }
+                            }
+                            else {
+                                const isCargoWagon = trainState.cargoColorName !== null;
+                                drawPrism(drawingContext, projectToScreen, carPoint.x, carPoint.y, baseZ + 0.07, 0.78, 0.32, isCargoWagon ? 0.14 : 0.3, heading.headingX, heading.headingY, isCargoWagon ? 'trainDark' : trainState.bodyColorName, brightness);
+                                if (isCargoWagon)
+                                    drawPrism(drawingContext, projectToScreen, carPoint.x, carPoint.y, baseZ + 0.21, 0.64, 0.24, 0.1 + (carIndex % 2) * 0.05, heading.headingX, heading.headingY, trainState.cargoColorName);
+                                else
+                                    drawPrism(drawingContext, projectToScreen, carPoint.x, carPoint.y, baseZ + 0.37, 0.76, 0.3, 0.04, heading.headingX, heading.headingY, 'roof');
+                            }
+                        },
+                    });
+                }
+            }
+            function drawPuff(puff) {
+                const lifeFraction = puff.age / puff.life;
+                projectToScreen(puff.x, puff.y, puff.z, projectedPoint);
+                const puffRadius = fitScale * cameraZoom * (0.07 + lifeFraction * 0.24);
+                drawingContext.beginPath();
+                drawingContext.arc(projectedPoint[0], projectedPoint[1], puffRadius, 0, Math.PI * 2);
+                drawingContext.fillStyle = shade('steam', 1, 0.62 * (1 - lifeFraction) * (1 - lifeFraction * 0.3));
+                drawingContext.fill();
+            }
+            function drawStationLabels() {
+                const scale = fitScale * cameraZoom;
+                const fontSize = clampNumber(scale * 0.5, 8, 11.5);
+                drawingContext.font = '600 ' + fontSize.toFixed(1) + 'px ui-sans-serif, system-ui, sans-serif';
+                drawingContext.textAlign = 'center';
+                drawingContext.lineJoin = 'round';
+                const selectedTrain = trainList[selectedIndex];
+                const nextStop = stationsByRoute[selectedTrain.routeIndex][selectedTrain.nextStopIndex % stationsByRoute[selectedTrain.routeIndex].length];
+                stationList.forEach((stationInfo) => {
+                    const isNextStop = stationInfo === nextStop;
+                    if (!isNextStop && (cameraZoom > 1.5 || stationInfo.routeIndex !== selectedTrain.routeIndex))
+                        return;
+                    projectToScreen(stationInfo.x, stationInfo.y, 0.75, projectedPoint);
+                    drawingContext.lineWidth = 3;
+                    drawingContext.strokeStyle = shade('skyTop', 1, 0.85);
+                    drawingContext.strokeText(stationInfo.name, projectedPoint[0], projectedPoint[1]);
+                    drawingContext.fillStyle = isNextStop ? shade('accent', 1) : shade('label', 1);
+                    drawingContext.fillText(stationInfo.name, projectedPoint[0], projectedPoint[1]);
+                });
+            }
+            function drawScene() {
+                drawingContext.clearRect(0, 0, canvasWidth, canvasHeight);
+                drawSky();
+                drawGroundLayer();
+                drawWaterShimmer();
+                // Rings under the trains.
+                trainList.forEach((trainState, trainIndex) => {
+                    const isSelected = trainIndex === selectedIndex;
+                    if (!isSelected && trainIndex !== hoveredIndex)
+                        return;
+                    const centerPoint = readRoutePoint(trainState.routeIndex, trainState.arc - 0.3);
+                    drawRing(centerPoint.x, centerPoint.y, centerPoint.elevation + 0.02, isSelected ? 0.9 : 0.78, shade('accent', 1, isSelected ? 0.95 : 0.6), Math.max(1.5, fitScale * cameraZoom * 0.07));
+                    if (isSelected) {
+                        for (let pulseIndex = 0; pulseIndex < 2; pulseIndex++) {
+                            const pulsePhase = (pulseSeconds * 0.7 + pulseIndex * 0.5) % 1;
+                            drawRing(centerPoint.x, centerPoint.y, centerPoint.elevation + 0.02, 0.9 + pulsePhase * 1.7, shade('accent', 1, (1 - pulsePhase) * 0.7), Math.max(1, fitScale * cameraZoom * 0.05));
+                        }
+                    }
+                });
+                const sceneItemList = [];
+                buildingList.forEach((building) => sceneItemList.push({ depth: building.x + building.y + building.depth / 2, draw: () => drawBuilding(building) }));
+                treeList.forEach((tree) => sceneItemList.push({ depth: tree.x + tree.y, draw: () => drawTree(tree) }));
+                stationList.forEach((stationInfo) => sceneItemList.push({ depth: stationInfo.x + stationInfo.y + 0.4, draw: () => drawStationRoof(stationInfo) }));
+                trainList.forEach((trainState, trainIndex) => drawTrain(trainState, trainIndex, sceneItemList));
+                puffList.forEach((puff) => sceneItemList.push({ depth: puff.x + puff.y + puff.z * 0.5, draw: () => drawPuff(puff) }));
+                sceneItemList.sort((firstItem, secondItem) => firstItem.depth - secondItem.depth);
+                sceneItemList.forEach((sceneItem) => sceneItem.draw());
+                drawStationLabels();
+            }
+            function updateCamera(deltaSeconds, isInstant) {
+                const selectedTrain = trainList[selectedIndex];
+                const focusPoint = isOverview ? { x: MAP_SIZE / 2, y: MAP_SIZE / 2 } : readRoutePoint(selectedTrain.routeIndex, selectedTrain.arc - 0.9);
+                const easeFraction = isInstant ? 1 : 1 - Math.exp(-deltaSeconds * CAMERA_EASE_RATE);
+                const focusEaseFraction = isInstant ? 1 : 1 - Math.exp(-deltaSeconds * (isOverview ? CAMERA_EASE_RATE : FOLLOW_EASE_RATE));
+                cameraFocusX += (focusPoint.x - cameraFocusX) * focusEaseFraction;
+                cameraFocusY += (focusPoint.y - cameraFocusY) * focusEaseFraction;
+                cameraZoom += (targetZoom - cameraZoom) * easeFraction;
+                const panFraction = isInstant ? 1 : 1 - Math.exp(-deltaSeconds * 5);
+                panX += (-pointerNormalX * HOVER_PAN_PIXELS - panX) * panFraction;
+                panY += (-pointerNormalY * HOVER_PAN_PIXELS * 0.6 - panY) * panFraction;
+            }
+            function updateHover() {
+                let nearestIndex = -1;
+                let nearestDistance = HIT_RADIUS_PIXELS;
+                trainList.forEach((trainState, trainIndex) => {
+                    const headPoint = readRoutePoint(trainState.routeIndex, trainState.arc - 0.3);
+                    projectToScreen(headPoint.x, headPoint.y, headPoint.elevation + 0.25, projectedPoint);
+                    const pointerDistance = Math.hypot(projectedPoint[0] - pointerPixelX, projectedPoint[1] - pointerPixelY);
+                    if (pointerDistance < nearestDistance) {
+                        nearestDistance = pointerDistance;
+                        nearestIndex = trainIndex;
+                    }
+                });
+                hoveredIndex = nearestIndex;
+                canvasElement.style.cursor = nearestIndex >= 0 ? 'pointer' : 'default';
+            }
+            function runFrame(frameTime) {
+                frameId = 0;
+                const deltaSeconds = Math.min(0.05, (frameTime - lastFrameTime) / 1000);
+                lastFrameTime = frameTime;
+                timeSeconds += deltaSeconds;
+                pulseSeconds += deltaSeconds;
+                stepSimulation(deltaSeconds);
+                updateCamera(deltaSeconds, false);
+                updateHover();
+                drawScene();
+                if (isVisible && !isReducedMotion())
+                    frameId = requestAnimationFrame(runFrame);
+            }
+            function requestFrame() {
+                if (isReducedMotion()) {
+                    updateCamera(0, true);
+                    updateHover();
+                    drawScene();
+                    return;
+                }
+                if (!frameId && isVisible) {
+                    lastFrameTime = performance.now();
+                    frameId = requestAnimationFrame(runFrame);
+                }
+            }
+            function scheduleDisplayTimer() {
+                window.clearInterval(displayTimerId);
+                if (isVisible && !isReducedMotion())
+                    displayTimerId = window.setInterval(() => refreshPanel(false), DISPLAY_TICK_MS);
+            }
+            // ---- input ---------------------------------------------------------------
+            const handlePointerMove = (pointerEvent) => {
+                const canvasBox = canvasElement.getBoundingClientRect();
+                pointerPixelX = pointerEvent.clientX - canvasBox.left;
+                pointerPixelY = pointerEvent.clientY - canvasBox.top;
+                pointerNormalX = clampNumber((pointerPixelX / canvasBox.width - 0.5) * 2, -1, 1);
+                pointerNormalY = clampNumber((pointerPixelY / canvasBox.height - 0.5) * 2, -1, 1);
+                requestFrame();
+            };
+            const handlePointerLeave = () => {
+                pointerPixelX = -999;
+                pointerPixelY = -999;
+                pointerNormalX = 0;
+                pointerNormalY = 0;
+                hoveredIndex = -1;
+                canvasElement.style.cursor = 'default';
+                requestFrame();
+            };
+            const handleCanvasClick = (clickEvent) => {
+                const canvasBox = canvasElement.getBoundingClientRect();
+                pointerPixelX = clickEvent.clientX - canvasBox.left;
+                pointerPixelY = clickEvent.clientY - canvasBox.top;
+                updateHover();
+                if (hoveredIndex >= 0) {
+                    selectTrain(hoveredIndex, true);
+                    trainButtons[selectedIndex].focus({ preventScroll: true });
+                }
+            };
+            const handleTrainClick = (clickEvent) => {
+                const clickedButton = clickEvent.target.closest('[data-train]');
+                if (clickedButton)
+                    selectTrain(trainButtons.indexOf(clickedButton), true);
+            };
+            const handleTrainKeyDown = (keyEvent) => {
+                const keyOffsetMap = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+                let nextIndex = selectedIndex;
+                if (keyEvent.key in keyOffsetMap)
+                    nextIndex = selectedIndex + keyOffsetMap[keyEvent.key];
+                else if (keyEvent.key === 'Home')
+                    nextIndex = 0;
+                else if (keyEvent.key === 'End')
+                    nextIndex = trainButtons.length - 1;
+                else
+                    return;
+                keyEvent.preventDefault();
+                selectTrain(nextIndex, true);
+                trainButtons[selectedIndex].focus();
+            };
+            const handleOverviewClick = () => {
+                isOverview = !isOverview;
+                refreshOverviewButton();
+                updateCameraTarget();
+                requestFrame();
+            };
+            const handleMotionChange = () => {
+                scheduleDisplayTimer();
+                requestFrame();
+            };
+            const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+            const resizeObserver = new ResizeObserver(() => {
+                resizeCanvas();
+                requestFrame();
+            });
+            const visibilityObserver = 'IntersectionObserver' in window
+                ? new IntersectionObserver((entryList) => {
+                    isVisible = entryList[entryList.length - 1].isIntersecting;
+                    if (isVisible)
+                        requestFrame();
+                    scheduleDisplayTimer();
+                })
+                : null;
+            readThemeColors();
+            resizeCanvas();
+            // Warm the simulation so the first frame already has steam and trains between stops.
+            for (let warmupIndex = 0; warmupIndex < 40; warmupIndex++)
+                stepSimulation(0.05);
+            selectTrain(0, false);
+            isOverview = true;
+            refreshOverviewButton();
+            updateCameraTarget();
+            updateCamera(0, true);
+            canvasElement.addEventListener('pointermove', handlePointerMove);
+            canvasElement.addEventListener('pointerleave', handlePointerLeave);
+            canvasElement.addEventListener('click', handleCanvasClick);
+            trainButtons.forEach((trainButton) => {
+                trainButton.addEventListener('click', handleTrainClick);
+                trainButton.addEventListener('keydown', handleTrainKeyDown);
+            });
+            overviewButton.addEventListener('click', handleOverviewClick);
+            motionQuery.addEventListener('change', handleMotionChange);
+            resizeObserver.observe(canvasElement);
+            visibilityObserver === null || visibilityObserver === void 0 ? void 0 : visibilityObserver.observe(root);
+            scheduleDisplayTimer();
+            requestFrame();
+            return () => {
+                cancelAnimationFrame(frameId);
+                window.clearInterval(displayTimerId);
+                resizeObserver.disconnect();
+                visibilityObserver === null || visibilityObserver === void 0 ? void 0 : visibilityObserver.disconnect();
+                motionQuery.removeEventListener('change', handleMotionChange);
+                canvasElement.removeEventListener('pointermove', handlePointerMove);
+                canvasElement.removeEventListener('pointerleave', handlePointerLeave);
+                canvasElement.removeEventListener('click', handleCanvasClick);
+                trainButtons.forEach((trainButton) => {
+                    trainButton.removeEventListener('click', handleTrainClick);
+                    trainButton.removeEventListener('keydown', handleTrainKeyDown);
+                });
+                overviewButton.removeEventListener('click', handleOverviewClick);
+            };
+        }
+
+        mount(document.querySelector('[data-tessera-root]'), { isFollowingSelection: true, trainSpeedScale: 1 })
+      })()
+    </script>
+  </body>
+</html>

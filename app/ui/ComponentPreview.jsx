@@ -1,6 +1,6 @@
 'use client'
 
-import { Check, Copy, Hash, Monitor, Pencil, RotateCcw, Smartphone, Tablet } from 'lucide-react'
+import { Check, Copy, Expand, Hash, Monitor, Pencil, RotateCcw, Smartphone, Tablet } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 
 import { trackCopy } from '../../src/lib/track'
@@ -12,6 +12,20 @@ const previewWidths = [
   { label: 'Tablet', width: '768px', icon: Tablet },
   { label: 'Full', width: '100%', icon: Monitor },
 ]
+
+// The preview is a stage, not a strip: short components sit centred in at
+// least this much room, on a quiet dotted backdrop instead of a white box.
+// On desktop the stage fills what is left of the window under the title and toolbar.
+const stageMinimumHeight = { phone: 380, desktop: 420, desktopMaximum: 640, chromeAboveStage: 260 }
+const neutralBodyBackgrounds = ['bg-white', 'bg-gray-50', 'bg-gray-100', 'bg-gray-900', 'bg-gray-950', 'bg-black']
+const stageStyle = `
+html { min-height: 100%; height: 100%; }
+html.tessera-stage--light { background: #fafafa radial-gradient(circle, #e4e4e7 1px, transparent 1.2px) 0 0 / 22px 22px; }
+html.tessera-stage--dark { background: #0a0a0b radial-gradient(circle, #232326 1px, transparent 1.2px) 0 0 / 22px 22px; }
+body { min-height: 100%; box-sizing: border-box; align-items: center; align-content: center; }
+body.tessera-stage--transparent { background-color: transparent !important; }
+body:not([class*="flex"]):not([class*="grid"]) { display: grid; }
+`
 
 const codeFormats = [
   { id: 'html', label: 'HTML' },
@@ -76,6 +90,7 @@ export default function ComponentPreview({
   slug,
   themeVisibility,
   proLock = null,
+  isOnlyVariant = false,
 }) {
   const [previewWidth, setPreviewWidth] = useState('100%')
   const [isPreviewVisible, setIsPreviewVisible] = useState(true)
@@ -84,7 +99,9 @@ export default function ComponentPreview({
   const [previewHeight, setPreviewHeight] = useState(320)
   const [editableHtml, setEditableHtml] = useState(markup)
   const [isEditing, setIsEditing] = useState(false)
+  const [replayCount, setReplayCount] = useState(0)
   const iframeReference = useRef(null)
+  const stageReference = useRef(null)
   const componentName = toPascalCase(`${slug}-${component.index}${component.dark ? '-dark' : ''}`)
 
   const formattedCode = useMemo(() => {
@@ -100,6 +117,25 @@ export default function ComponentPreview({
 
     return editableHtml
   }, [componentName, editableHtml, markup, selectedCodeFormat, tsxMarkup])
+
+  function applyStage(previewDocument) {
+    if (previewDocument.getElementById('tessera-stage')) {
+      return
+    }
+    const style = previewDocument.createElement('style')
+    style.id = 'tessera-stage'
+    style.textContent = stageStyle
+    previewDocument.head?.appendChild(style)
+    previewDocument.documentElement.classList.add(component.dark ? 'tessera-stage--dark' : 'tessera-stage--light')
+    const bodyClasses = previewDocument.body?.classList
+    if (bodyClasses && (!/\bbg-/.test(bodyClasses.value) || neutralBodyBackgrounds.some((name) => bodyClasses.contains(name)))) {
+      bodyClasses.add('tessera-stage--transparent')
+    }
+  }
+
+  function openFullscreen() {
+    stageReference.current?.requestFullscreen?.()
+  }
 
   function resizePreviewFrame() {
     if (component.wrapper) {
@@ -117,13 +153,25 @@ export default function ComponentPreview({
     if (!component.dark) {
       previewDocument.documentElement.classList.remove('dark')
     }
+    applyStage(previewDocument)
 
-    // Measure the body, not the document: the document is always at least as
-    // tall as the iframe, so measuring it means the frame can only ever grow.
-    const contentHeight = previewDocument.body?.scrollHeight ?? 0
+    // Measure the body with its stage minimum height lifted: the stretched
+    // body is always as tall as the iframe, so the frame could only ever grow.
+    const previewBody = previewDocument.body
+    if (!previewBody) {
+      return
+    }
+    previewBody.style.minHeight = '0'
+    const contentHeight = previewBody.scrollHeight
+    previewBody.style.minHeight = ''
 
     if (contentHeight > 0) {
-      setPreviewHeight(Math.max(256, contentHeight))
+      const isPhoneScreen = window.matchMedia('(max-width: 639px)').matches
+      const desktopStageHeight = Math.min(
+        stageMinimumHeight.desktopMaximum,
+        Math.max(stageMinimumHeight.desktop, window.innerHeight - stageMinimumHeight.chromeAboveStage),
+      )
+      setPreviewHeight(Math.max(isPhoneScreen ? stageMinimumHeight.phone : desktopStageHeight, contentHeight))
     }
   }
 
@@ -162,66 +210,90 @@ export default function ComponentPreview({
   }
 
   const tabClass = (isActive) =>
-    `rounded-lg px-3.5 py-1.5 text-sm font-medium transition-colors ${isActive ? 'bg-white text-gray-950 shadow-sm' : 'text-gray-500 hover:text-gray-950'}`
+    `rounded-md px-2.5 py-1 text-sm font-medium transition-colors ${isActive ? 'bg-gray-100 text-gray-950' : 'text-gray-500 hover:text-gray-950'}`
   const iconButtonClass = (isActive) =>
-    `rounded-lg p-2 transition-colors ${isActive ? 'bg-gray-100 text-gray-950' : 'text-gray-500 hover:bg-gray-100 hover:text-gray-950'}`
+    `rounded-md p-1.5 transition-colors ${isActive ? 'bg-gray-100 text-gray-950' : 'text-gray-400 hover:bg-gray-100 hover:text-gray-950'}`
 
   return (
     <section id={component.id} className={`scroll-mt-24 ${themeVisibility ?? ''}`}>
-      <a href={`#${component.id}`} className="group inline-flex items-center gap-2">
-        <h2 className="text-xl font-medium tracking-tight text-gray-950">{component.title}</h2>
-        <Hash className="size-4 text-gray-400 opacity-0 transition-opacity group-hover:opacity-100" />
-      </a>
-      {component.description && <p className="mt-1.5 text-sm text-gray-600">{component.description}</p>}
+      {isOnlyVariant ? (
+        <h2 className="sr-only">{component.title}</h2>
+      ) : (
+        <>
+          <a href={`#${component.id}`} className="group inline-flex items-center gap-2">
+            <h2 className="text-xl font-medium tracking-tight text-gray-950">{component.title}</h2>
+            <Hash className="size-4 text-gray-400 opacity-0 transition-opacity group-hover:opacity-100" />
+          </a>
+          {component.description && <p className="mt-1.5 text-sm text-gray-600">{component.description}</p>}
+        </>
+      )}
 
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-        <div role="tablist" aria-label="Preview or code" className="inline-flex rounded-xl border border-gray-200 bg-gray-100 p-1">
-          <button type="button" role="tab" aria-selected={isPreviewVisible} onClick={() => setIsPreviewVisible(true)} className={tabClass(isPreviewVisible)}>
-            Preview
-          </button>
-          <button type="button" role="tab" aria-selected={!isPreviewVisible} onClick={() => setIsPreviewVisible(false)} className={tabClass(!isPreviewVisible)}>
-            Code
-          </button>
-        </div>
+      <div ref={stageReference} className={`${isOnlyVariant ? '' : 'mt-4 '}overflow-hidden rounded-2xl border border-gray-200 [&:fullscreen]:flex [&:fullscreen]:flex-col ${component.dark ? 'bg-[#0a0a0b]' : 'bg-[#fafafa]'}`}>
+        <div className="flex items-center justify-between gap-2 border-b border-gray-200 bg-white px-2 py-1.5 dark:bg-[#111112]">
+          <div role="tablist" aria-label="Preview or code" className="inline-flex gap-0.5">
+            <button type="button" role="tab" aria-selected={isPreviewVisible} onClick={() => setIsPreviewVisible(true)} className={tabClass(isPreviewVisible)}>
+              Preview
+            </button>
+            <button type="button" role="tab" aria-selected={!isPreviewVisible} onClick={() => setIsPreviewVisible(false)} className={tabClass(!isPreviewVisible)}>
+              Code
+            </button>
+          </div>
 
-        <div className="flex items-center gap-1">
-          {isPreviewVisible &&
-            previewWidths.map(({ label, width, icon: Icon }) => (
+          <div className="flex items-center gap-0.5">
+            {isPreviewVisible && (
               <button
                 type="button"
-                title={label}
-                aria-label={`${label} preview`}
-                aria-pressed={previewWidth === width}
-                key={width}
-                onClick={() => setPreviewWidth(width)}
-                className={iconButtonClass(previewWidth === width)}
+                title="Replay"
+                aria-label="Replay preview"
+                onClick={() => setReplayCount((count) => count + 1)}
+                className={iconButtonClass(false)}
               >
-                <Icon className="size-4" />
+                <RotateCcw className="size-4" />
               </button>
-            ))}
-          {isPreviewVisible && !proLock && (
-          <button
-            type="button"
-            onClick={copyCode}
-            title={`Copy ${selectedCodeFormat.toUpperCase()}`}
-            className={iconButtonClass(false)}
-            aria-label={`Copy ${selectedCodeFormat.toUpperCase()} code`}
-          >
-            {hasCopiedCode ? <Check className="size-4 text-green-600" /> : <Copy className="size-4" />}
-          </button>
-          )}
+            )}
+            {isPreviewVisible && <span aria-hidden="true" className="mx-1 h-4 w-px bg-gray-200 max-sm:hidden" />}
+            {isPreviewVisible &&
+              previewWidths.map(({ label, width, icon: Icon }) => (
+                <button
+                  type="button"
+                  title={label}
+                  aria-label={`${label} preview`}
+                  aria-pressed={previewWidth === width}
+                  key={width}
+                  onClick={() => setPreviewWidth(width)}
+                  className={`${iconButtonClass(previewWidth === width)} max-sm:hidden`}
+                >
+                  <Icon className="size-4" />
+                </button>
+              ))}
+            {isPreviewVisible && <span aria-hidden="true" className="mx-1 h-4 w-px bg-gray-200 max-sm:hidden" />}
+            {isPreviewVisible && !proLock && (
+            <button
+              type="button"
+              onClick={copyCode}
+              title={`Copy ${selectedCodeFormat.toUpperCase()}`}
+              className={iconButtonClass(false)}
+              aria-label={`Copy ${selectedCodeFormat.toUpperCase()} code`}
+            >
+              {hasCopiedCode ? <Check className="size-4 text-green-600" /> : <Copy className="size-4" />}
+            </button>
+            )}
+            {isPreviewVisible && (
+              <button type="button" title="Full screen" aria-label="Show preview full screen" onClick={openFullscreen} className={iconButtonClass(false)}>
+                <Expand className="size-4" />
+              </button>
+            )}
+          </div>
         </div>
-      </div>
-
-      <div className="mt-3 overflow-hidden rounded-2xl border border-gray-200 bg-gray-50">
       {isPreviewVisible ? (
         <iframe
+          key={replayCount}
           ref={iframeReference}
           {...(proLock ? { src: proLock.exampleSrc } : { srcDoc: editableHtml })}
           title={component.title}
           loading={component.index === 1 && !component.dark ? 'eager' : 'lazy'}
           onLoad={handlePreviewLoad}
-          className={`mx-auto block w-full transition-[max-width] duration-300 ${component.wrapper ?? ''} ${component.dark ? 'bg-gray-900' : 'preview-frame--light bg-white'}`}
+          className={`mx-auto block w-full transition-[max-width] duration-300 ${component.wrapper ?? ''} ${component.dark ? 'bg-[#0a0a0b]' : 'preview-frame--light bg-[#fafafa]'} [:fullscreen_&]:h-auto! [:fullscreen_&]:flex-1`}
           style={{
             maxWidth: previewWidth,
             ...(component.wrapper ? {} : { height: `${previewHeight}px` }),

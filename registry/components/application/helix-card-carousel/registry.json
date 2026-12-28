@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "name": "application-helix-card-carousel",
+  "title": "Helix Card Carousel",
+  "description": "A 3D card carousel wound on a double helix: ten gradient-art cards on two opposing strands with glowing ribbons and rungs, turned by drag, wheel or arrow keys with inertia and snap. The front card is sharp and lit, the ones behind dim and blur with depth, and the pointer tilts the whole helix.",
+  "category": "application/media",
+  "section": "media",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "carousel",
+    "gallery",
+    "3d",
+    "helix",
+    "cards",
+    "drag",
+    "showcase",
+    "depth"
+  ],
+  "useWhen": [
+    "A hero or portfolio strip needs a showpiece way to browse 6 to 12 visual cards, where the depth and spin are part of the pitch.",
+    "You want one card in focus with a caption and details panel, and the rest as a glimpse of what comes next.",
+    "The audience is on desktop or touch and will enjoy dragging, scrolling the wheel or pressing arrow keys to turn the set."
+  ],
+  "avoidWhen": [
+    "The user must compare many items at once or scan quickly; use `application-image-gallery-lightbox` or a plain grid, because only about seven cards are visible on the helix.",
+    "You need a flat, low-effort slider that works the same everywhere; use `application-carousel`, which has no 3D stacking or blur filters.",
+    "The page already runs several heavy animated scenes; this one keeps a canvas and ten filtered 3D layers moving."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The stage is a fixed 20 rem tall and the helix radius scales with the width (up to 120 px), so it stays centred from 330 px upward. Cards are 88 by 118 px and never cause horizontal scroll; touch drags turn the helix while vertical page scroll still works.",
+  "accessibility": [
+    "The stage is a focusable carousel group: arrow keys turn the helix, Home and End jump to the first and last card, Enter or Space opens the front card's details and Escape closes them.",
+    "Previous, Next and Details are native buttons, and an aria-live region announces the front card (its number, title and subtitle) after every user-driven change.",
+    "Under prefers-reduced-motion the helix stops swaying and auto-advancing, and turns jump straight to the target card with no spring."
+  ],
+  "compatibleWith": [
+    "application-carousel",
+    "application-image-gallery-lightbox",
+    "application-album-grid-card"
+  ],
+  "variants": [
+    {
+      "id": "helix-card-carousel-1",
+      "title": "Helix gallery",
+      "description": "A pale indigo card with a ten-card helix of gradient studies: Aurora Drift lit in front, ribbons and rungs behind it, a caption row and previous and next buttons.",
+      "source": {
+        "html": "../../../../public/examples/application/helix-card-carousel/1.html",
+        "tsx": "tsx/HelixCardCarouselVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "idle sway",
+        "hover tilt",
+        "dragging",
+        "snapping",
+        "details open",
+        "focus-visible"
+      ],
+      "accessibility": [
+        "The card title and subtitle are always shown as text under the stage, so the gradient art carries no information."
+      ]
+    },
+    {
+      "id": "helix-card-carousel-1-dark",
+      "title": "Helix gallery (Dark)",
+      "description": "The same helix on a near-black plum field: ribbons glow indigo and pink, the front card has a sky-blue halo, and the details panel is a dark glass sheet.",
+      "source": {
+        "html": "../../../../public/examples/application/helix-card-carousel/1-dark.html",
+        "tsx": "tsx/HelixCardCarouselVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "idle sway",
+        "hover tilt",
+        "dragging",
+        "snapping",
+        "details open",
+        "focus-visible"
+      ],
+      "accessibility": [
+        "Text and button borders are tuned for contrast on the dark surface; the lit card halo is decorative."
+      ]
+    }
+  ]
+}

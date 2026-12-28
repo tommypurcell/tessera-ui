@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en" class="dark bg-gray-950 font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spinning Top Loader (dark)</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-xl bg-gray-950 p-6">
+    <section data-tessera-root class="w-full overflow-hidden rounded-2xl border border-gray-800 bg-gray-900" aria-labelledby="spinning-top-title">
+      <div data-top-stage class="relative h-[260px] overflow-hidden bg-gradient-to-b from-[#1a1410] via-[#17110f] to-[#1f1015]">
+        <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-rose-950/50 to-transparent" aria-hidden="true"></div>
+        <canvas data-top-canvas class="absolute inset-0 size-full" aria-hidden="true"></canvas>
+        <span data-done-badge hidden class="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-emerald-400 px-2 py-0.5 text-[11px] font-semibold text-emerald-950 shadow-sm">
+          <svg class="size-3" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" stroke-linecap="round" stroke-linejoin="round" /></svg>Done
+        </span>
+        <span class="pointer-events-none absolute bottom-2 left-3 text-[11px] text-rose-200/40">Swipe across to flick it</span>
+      </div>
+      <div class="p-4">
+        <div class="flex items-baseline justify-between gap-3">
+          <h2 id="spinning-top-title" class="min-w-0 truncate text-sm font-semibold text-white"><span data-label-display>Syncing your library</span></h2>
+          <span data-percent-display class="shrink-0 text-sm font-semibold text-white tabular-nums">35%</span>
+        </div>
+        <div data-progress role="progressbar" aria-labelledby="spinning-top-title" aria-valuemin="0" aria-valuemax="100" aria-valuenow="35" class="mt-2 h-1.5 overflow-hidden rounded-full bg-gray-800">
+          <div data-progress-bar class="h-full origin-left rounded-full bg-gradient-to-r from-rose-400 via-amber-400 to-sky-400 will-change-transform" style="transform: scaleX(0.35)"></div>
+        </div>
+        <div class="mt-3 flex items-center justify-between gap-3">
+          <p class="min-w-0 truncate text-xs text-gray-400">2,140 of 6,100 photos</p>
+          <button type="button" data-replay-button class="shrink-0 rounded-md border border-gray-700 px-2 py-1 text-xs font-medium text-gray-200 hover:bg-gray-800 focus-visible:ring-2 focus-visible:ring-rose-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 focus-visible:outline-none">Replay</button>
+        </div>
+      </div>
+    </section>
+    <script>
+      ;(function () {
+        "use strict";
+        const TOP_RING_HEIGHTS = [0, 0.04, 0.08, 0.12, 0.18, 0.24, 0.3, 0.36, 0.42, 0.48, 0.53, 0.57, 0.6, 0.63, 0.66, 0.69, 0.72, 0.75, 0.78, 0.81, 0.84, 0.87, 0.9, 1.02, 1.08];
+        const TOP_SEGMENT_COUNT = 36;
+        const TOP_WORKING_SPIN = 42;
+        const TOP_CAMERA_PITCH = 0.42;
+        function mount(root, options) {
+            const canvasElement = root.querySelector('[data-top-canvas]');
+            const stageElement = root.querySelector('[data-top-stage]');
+            const percentDisplay = root.querySelector('[data-percent-display]');
+            const labelDisplay = root.querySelector('[data-label-display]');
+            const progressElement = root.querySelector('[data-progress]');
+            const progressBar = root.querySelector('[data-progress-bar]');
+            const doneBadge = root.querySelector('[data-done-badge]');
+            const replayButton = root.querySelector('[data-replay-button]');
+            const drawingContext = canvasElement.getContext('2d');
+            if (!drawingContext)
+                return () => { };
+            const context = drawingContext;
+            const palette = options.palette;
+            const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+            const maximumRadius = Math.max(...TOP_RING_HEIGHTS.map(readProfileRadius));
+            const widestHeight = TOP_RING_HEIGHTS.reduce((bestHeight, ringHeight) => (readProfileRadius(ringHeight) > readProfileRadius(bestHeight) ? ringHeight : bestHeight), 0);
+            const restingTilt = Math.PI / 2 - Math.atan2(maximumRadius, widestHeight);
+            let canvasWidth = 0;
+            let canvasHeight = 0;
+            let modelScale = 100;
+            let spinSpeed = TOP_WORKING_SPIN;
+            let spinAngle = 0;
+            let tilt = 0.05;
+            let tiltVelocity = 0;
+            let precessionAngle = 0;
+            let tipWanderAngle = 0;
+            let workStartedAt = performance.now();
+            let doneAt = 0;
+            let hasToppled = false;
+            let frameId = 0;
+            let isVisible = true;
+            let lastFrameTime = 0;
+            let cameraYaw = 0;
+            let targetCameraYaw = 0;
+            let lastPointerX = null;
+            let lastPointerTime = 0;
+            function readProfileRadius(ringHeight) {
+                if (ringHeight <= 0.001)
+                    return 0.004;
+                if (ringHeight < 0.08)
+                    return 0.028;
+                if (ringHeight < 0.6)
+                    return 0.03 + 0.42 * Math.pow((ringHeight - 0.08) / 0.52, 0.8);
+                if (ringHeight < 0.9)
+                    return 0.45 * Math.cos(((ringHeight - 0.6) / 0.3) * (Math.PI / 2) * 0.9);
+                if (ringHeight < 1.06)
+                    return 0.075;
+                return 0.001;
+            }
+            function readBandColor(ringIndex) {
+                if (ringIndex < 3)
+                    return palette.metal;
+                if (ringIndex >= TOP_RING_HEIGHTS.length - 3)
+                    return palette.bands[0];
+                return palette.bands[Math.floor((ringIndex - 3) / 4) % palette.bands.length];
+            }
+            function mixColors(firstColor, secondColor, amount) {
+                const parseHex = (hex) => [1, 3, 5].map((offset) => parseInt(hex.slice(offset, offset + 2), 16));
+                const firstChannels = parseHex(firstColor);
+                const secondChannels = parseHex(secondColor);
+                return `rgb(${firstChannels.map((channel, channelIndex) => Math.round(channel + (secondChannels[channelIndex] - channel) * amount)).join(',')})`;
+            }
+            function shadeColor(color, brightness) {
+                const channels = color.startsWith('#') ? [1, 3, 5].map((offset) => parseInt(color.slice(offset, offset + 2), 16)) : (color.match(/\d+/g) ?? ['0', '0', '0']).slice(0, 3).map(Number);
+                return `rgb(${channels.map((channel) => Math.round(Math.min(255, channel * brightness))).join(',')})`;
+            }
+            function resizeCanvas() {
+                const bounds = canvasElement.getBoundingClientRect();
+                const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+                canvasWidth = Math.max(1, bounds.width);
+                canvasHeight = Math.max(1, bounds.height);
+                canvasElement.width = Math.round(canvasWidth * pixelRatio);
+                canvasElement.height = Math.round(canvasHeight * pixelRatio);
+                context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+                modelScale = Math.min(canvasHeight * 0.62, canvasWidth * 0.5);
+            }
+            // Body space: y along the spin axis from the tip. World: y up, the tip on the floor.
+            function transformPoint(bodyX, bodyY, bodyZ, tipX, tipZ) {
+                const spinCosine = Math.cos(spinAngle);
+                const spinSine = Math.sin(spinAngle);
+                const spunX = bodyX * spinCosine - bodyZ * spinSine;
+                const spunZ = bodyX * spinSine + bodyZ * spinCosine;
+                // Tilt around the axis perpendicular to the precession direction.
+                const tiltCosine = Math.cos(tilt);
+                const tiltSine = Math.sin(tilt);
+                const tiltedX = spunX * tiltCosine + bodyY * tiltSine;
+                const tiltedY = -spunX * tiltSine + bodyY * tiltCosine;
+                const precessionCosine = Math.cos(precessionAngle + cameraYaw);
+                const precessionSine = Math.sin(precessionAngle + cameraYaw);
+                const worldX = tiltedX * precessionCosine - spunZ * precessionSine + tipX;
+                const worldZ = tiltedX * precessionSine + spunZ * precessionCosine + tipZ;
+                const worldY = tiltedY;
+                const pitchCosine = Math.cos(TOP_CAMERA_PITCH);
+                const pitchSine = Math.sin(TOP_CAMERA_PITCH);
+                return {
+                    x: canvasWidth / 2 + worldX * modelScale,
+                    y: canvasHeight * 0.8 - (worldY * pitchCosine - worldZ * pitchSine) * modelScale,
+                    depth: worldZ * pitchCosine + worldY * pitchSine,
+                    worldY,
+                };
+            }
+            function drawFloor(tipX, tipZ) {
+                const floorPoint = transformPoint(0, 0, 0, tipX, tipZ);
+                const leanX = Math.sin(tilt) * Math.cos(precessionAngle + cameraYaw) * modelScale * 0.5;
+                const shadowWidth = modelScale * (0.42 + Math.sin(tilt) * 0.45);
+                const shadowGradient = context.createRadialGradient(floorPoint.x + leanX, floorPoint.y, 0, floorPoint.x + leanX, floorPoint.y, shadowWidth);
+                shadowGradient.addColorStop(0, palette.shadow);
+                shadowGradient.addColorStop(1, 'rgba(0,0,0,0)');
+                context.fillStyle = shadowGradient;
+                context.save();
+                context.translate(floorPoint.x + leanX, floorPoint.y);
+                context.scale(1, 0.32);
+                context.beginPath();
+                context.arc(0, 0, shadowWidth, 0, Math.PI * 2);
+                context.fill();
+                context.restore();
+            }
+            function drawTop(tipX, tipZ) {
+                const faces = [];
+                const blurAmount = Math.max(0, Math.min(1, (spinSpeed - 6) / 22));
+                const lightX = -0.5;
+                const lightY = 0.7;
+                const lightZ = 0.5;
+                for (let ringIndex = 0; ringIndex < TOP_RING_HEIGHTS.length - 1; ringIndex++) {
+                    const lowerHeight = TOP_RING_HEIGHTS[ringIndex];
+                    const upperHeight = TOP_RING_HEIGHTS[ringIndex + 1];
+                    const lowerRadius = readProfileRadius(lowerHeight);
+                    const upperRadius = readProfileRadius(upperHeight);
+                    const slope = (upperRadius - lowerRadius) / Math.max(0.001, upperHeight - lowerHeight);
+                    const bandColor = readBandColor(ringIndex);
+                    for (let segmentIndex = 0; segmentIndex < TOP_SEGMENT_COUNT; segmentIndex++) {
+                        const startAngle = (segmentIndex / TOP_SEGMENT_COUNT) * Math.PI * 2;
+                        const endAngle = ((segmentIndex + 1) / TOP_SEGMENT_COUNT) * Math.PI * 2;
+                        const middleAngle = (startAngle + endAngle) / 2;
+                        const corners = [
+                            transformPoint(Math.cos(startAngle) * lowerRadius, lowerHeight, Math.sin(startAngle) * lowerRadius, tipX, tipZ),
+                            transformPoint(Math.cos(endAngle) * lowerRadius, lowerHeight, Math.sin(endAngle) * lowerRadius, tipX, tipZ),
+                            transformPoint(Math.cos(endAngle) * upperRadius, upperHeight, Math.sin(endAngle) * upperRadius, tipX, tipZ),
+                            transformPoint(Math.cos(startAngle) * upperRadius, upperHeight, Math.sin(startAngle) * upperRadius, tipX, tipZ),
+                        ];
+                        const normalOrigin = transformPoint(0, (lowerHeight + upperHeight) / 2, 0, 0, 0);
+                        const normalTip = transformPoint(Math.cos(middleAngle), (lowerHeight + upperHeight) / 2 - slope, Math.sin(middleAngle), 0, 0);
+                        const normalX = (normalTip.x - normalOrigin.x) / modelScale;
+                        const normalY = -(normalTip.y - normalOrigin.y) / modelScale;
+                        const normalZ = normalTip.depth - normalOrigin.depth;
+                        const normalLength = Math.hypot(normalX, normalY, normalZ) || 1;
+                        if (normalZ / normalLength < -0.05 && ringIndex > 1)
+                            continue;
+                        const lightAmount = Math.max(0, (normalX * lightX + normalY * lightY + normalZ * lightZ) / normalLength);
+                        const isStripe = ringIndex >= 3 && ringIndex < TOP_RING_HEIGHTS.length - 3 && segmentIndex % 6 < 3;
+                        const surfaceColor = isStripe ? mixColors(palette.stripe, bandColor.startsWith('#') ? bandColor : '#888888', blurAmount * 0.6) : bandColor;
+                        faces.push({
+                            depth: corners.reduce((total, corner) => total + corner.depth, 0) / 4,
+                            points: corners,
+                            color: shadeColor(surfaceColor, 0.55 + lightAmount * 0.6),
+                        });
+                    }
+                }
+                faces.sort((firstFace, secondFace) => firstFace.depth - secondFace.depth);
+                for (const face of faces) {
+                    context.beginPath();
+                    context.moveTo(face.points[0].x, face.points[0].y);
+                    for (let pointIndex = 1; pointIndex < 4; pointIndex++)
+                        context.lineTo(face.points[pointIndex].x, face.points[pointIndex].y);
+                    context.closePath();
+                    context.fillStyle = face.color;
+                    context.fill();
+                    context.strokeStyle = face.color;
+                    context.lineWidth = 0.6;
+                    context.stroke();
+                }
+            }
+            function readWorkProgress(now) {
+                if (reducedMotionQuery.matches)
+                    return 0.64;
+                return Math.min(1, (now - workStartedAt) / (options.workSeconds * 1000));
+            }
+            function updateLabels(progress) {
+                const percent = Math.round(progress * 100);
+                if (percentDisplay)
+                    percentDisplay.textContent = `${percent}%`;
+                progressElement?.setAttribute('aria-valuenow', String(percent));
+                if (progressBar)
+                    progressBar.style.transform = `scaleX(${progress.toFixed(4)})`;
+                const isDone = progress >= 1;
+                if (labelDisplay)
+                    labelDisplay.textContent = isDone ? 'Library synced' : 'Syncing your library';
+                if (doneBadge)
+                    doneBadge.hidden = !isDone;
+            }
+            function updatePhysics(elapsedSeconds, now, progress) {
+                if (progress >= 1 && !doneAt)
+                    doneAt = now;
+                if (!doneAt) {
+                    spinSpeed += (TOP_WORKING_SPIN - spinSpeed) * Math.min(1, elapsedSeconds * 1.5);
+                }
+                else {
+                    spinSpeed *= Math.exp(-elapsedSeconds * 0.9);
+                }
+                spinAngle += spinSpeed * elapsedSeconds;
+                // Slower spin means a lazier, wider wobble, then a fall.
+                const wobbleTarget = Math.min(restingTilt, 0.05 + 2.4 / Math.max(2, spinSpeed) + Math.sin(now / 160) * 0.02);
+                if (spinSpeed < 3.2)
+                    hasToppled = true;
+                if (hasToppled) {
+                    // Fall sideways so the resting top reads in profile.
+                    const sidewaysAngle = Math.round(precessionAngle / Math.PI) * Math.PI;
+                    precessionAngle += (sidewaysAngle - precessionAngle) * Math.min(1, elapsedSeconds * 4);
+                    tiltVelocity += (restingTilt - tilt) * 60 * elapsedSeconds;
+                    tiltVelocity *= Math.exp(-elapsedSeconds * 5);
+                    tilt += tiltVelocity * elapsedSeconds;
+                    if (tilt > restingTilt) {
+                        tilt = restingTilt;
+                        tiltVelocity *= -0.35;
+                    }
+                }
+                else {
+                    tilt += (wobbleTarget - tilt) * Math.min(1, elapsedSeconds * 3);
+                    precessionAngle += (18 / Math.max(4, spinSpeed)) * elapsedSeconds;
+                    tipWanderAngle += elapsedSeconds * 1.3;
+                }
+                if (doneAt && now - doneAt > 5200)
+                    restartWork(now);
+            }
+            function restartWork(now) {
+                workStartedAt = now;
+                doneAt = 0;
+                hasToppled = false;
+                spinSpeed = TOP_WORKING_SPIN;
+                tilt = 0.4;
+                tiltVelocity = 0;
+            }
+            function drawScene() {
+                context.clearRect(0, 0, canvasWidth, canvasHeight);
+                const wanderRadius = hasToppled ? 0 : 0.05;
+                // Keep the body, not the tip, near the centre as it leans.
+                const tipX = Math.cos(tipWanderAngle) * wanderRadius - Math.sin(tilt) * Math.cos(precessionAngle + cameraYaw) * 0.45;
+                const tipZ = Math.sin(tipWanderAngle) * wanderRadius * 0.6;
+                const floorGlow = context.createRadialGradient(canvasWidth / 2, canvasHeight * 0.8, 0, canvasWidth / 2, canvasHeight * 0.8, modelScale);
+                floorGlow.addColorStop(0, palette.floorLine);
+                floorGlow.addColorStop(1, 'rgba(0,0,0,0)');
+                context.save();
+                context.translate(0, canvasHeight * 0.8);
+                context.scale(1, Math.sin(TOP_CAMERA_PITCH));
+                context.translate(0, -canvasHeight * 0.8);
+                context.fillStyle = floorGlow;
+                context.fillRect(0, 0, canvasWidth, canvasHeight * 1.6);
+                context.restore();
+                drawFloor(tipX, tipZ);
+                drawTop(tipX, tipZ);
+            }
+            function stepFrame(now) {
+                frameId = 0;
+                const elapsedSeconds = lastFrameTime ? Math.min(0.05, (now - lastFrameTime) / 1000) : 0.016;
+                lastFrameTime = now;
+                const progress = readWorkProgress(now);
+                cameraYaw += (targetCameraYaw - cameraYaw) * 0.06;
+                updatePhysics(elapsedSeconds, now, progress);
+                updateLabels(progress);
+                drawScene();
+                requestFrame();
+            }
+            function requestFrame() {
+                if (frameId || !isVisible)
+                    return;
+                if (reducedMotionQuery.matches) {
+                    spinSpeed = 30;
+                    tilt = 0.12;
+                    updateLabels(readWorkProgress(performance.now()));
+                    drawScene();
+                    return;
+                }
+                frameId = requestAnimationFrame(stepFrame);
+            }
+            function handlePointerMove(pointerEvent) {
+                const bounds = stageElement.getBoundingClientRect();
+                targetCameraYaw = (((pointerEvent.clientX - bounds.left) / bounds.width) * 2 - 1) * 0.5;
+                const now = performance.now();
+                // A quick sideways swipe flicks the top: more spin, steadier wobble.
+                if (lastPointerX !== null && now - lastPointerTime < 80) {
+                    const swipeSpeed = Math.abs(pointerEvent.clientX - lastPointerX) / Math.max(8, now - lastPointerTime);
+                    if (swipeSpeed > 1.2 && !hasToppled)
+                        spinSpeed = Math.min(60, spinSpeed + swipeSpeed * 2);
+                }
+                lastPointerX = pointerEvent.clientX;
+                lastPointerTime = now;
+                requestFrame();
+            }
+            function handlePointerLeave() {
+                targetCameraYaw = 0;
+                lastPointerX = null;
+            }
+            function handleReplayClick() {
+                restartWork(performance.now());
+                requestFrame();
+            }
+            function handleReducedMotionChange() {
+                if (frameId) {
+                    cancelAnimationFrame(frameId);
+                    frameId = 0;
+                }
+                lastFrameTime = 0;
+                requestFrame();
+            }
+            resizeCanvas();
+            const resizeObserver = 'ResizeObserver' in window ? new ResizeObserver(() => { resizeCanvas(); drawScene(); }) : null;
+            resizeObserver?.observe(canvasElement);
+            const visibilityObserver = 'IntersectionObserver' in window
+                ? new IntersectionObserver(([visibilityEntry]) => {
+                    isVisible = visibilityEntry.isIntersecting;
+                    lastFrameTime = 0;
+                    if (!isVisible && frameId) {
+                        cancelAnimationFrame(frameId);
+                        frameId = 0;
+                    }
+                    else
+                        requestFrame();
+                })
+                : null;
+            visibilityObserver?.observe(root);
+            stageElement.addEventListener('pointermove', handlePointerMove);
+            stageElement.addEventListener('pointerleave', handlePointerLeave);
+            replayButton?.addEventListener('click', handleReplayClick);
+            reducedMotionQuery.addEventListener('change', handleReducedMotionChange);
+            workStartedAt = performance.now() - options.workSeconds * 1000 * 0.35;
+            requestFrame();
+            return () => {
+                if (frameId)
+                    cancelAnimationFrame(frameId);
+                resizeObserver?.disconnect();
+                visibilityObserver?.disconnect();
+                stageElement.removeEventListener('pointermove', handlePointerMove);
+                stageElement.removeEventListener('pointerleave', handlePointerLeave);
+                replayButton?.removeEventListener('click', handleReplayClick);
+                reducedMotionQuery.removeEventListener('change', handleReducedMotionChange);
+            };
+        }
+
+        mount(document.querySelector('[data-tessera-root]'), {"workSeconds":9,"palette":{"bands":["#fb7185","#fbbf24","#38bdf8","#34d399"],"stripe":"#fff1e6","metal":"#d1d5db","shadow":"rgba(0,0,0,0.6)","floorLine":"rgba(251,191,36,0.14)"}})
+      })()
+    </script>
+  </body>
+</html>

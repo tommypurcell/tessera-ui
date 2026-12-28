@@ -26,7 +26,35 @@ const swiftKeywords = new Set([
 const tokenPattern =
   /(<!--[\s\S]*?-->|\{\/\*[\s\S]*?\*\/\}|\/\*[\s\S]*?\*\/|\/\/[^\n]*)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|`(?:[^`\\]|\\.)*`)|(<\/?[A-Za-z][\w.-]*|\/?>)|([A-Za-z_:@-][\w:.-]*)(?==)|\b([A-Za-z_$][\w$]*)\b/g
 
+// CSS and shell need their own pass: at-rules, custom properties, values, # comments.
+const cssTokenPattern =
+  /(\/\*[\s\S]*?\*\/)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|(@[\w-]+|:root\b)|(--[\w-]+)|(#[0-9a-fA-F]{3,8}\b|-?\d*\.?\d+(?:rem|px|em|%)?)/g
+const shellTokenPattern =
+  /(#[^\n]*)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|(\b(?:npx|cat|JSON)\b)|(--?[a-z][\w-]*)|(<<)/g
+const languagePatterns = { css: cssTokenPattern, bash: shellTokenPattern }
+const languageKinds = ['comment', 'string', 'keyword', 'attribute', 'type']
+
+function tokenizeWithPattern(code, pattern) {
+  const tokens = []
+  let lastIndex = 0
+  for (const match of code.matchAll(pattern)) {
+    if (match.index > lastIndex) {
+      tokens.push({ text: code.slice(lastIndex, match.index) })
+    }
+    const groupIndex = match.slice(1).findIndex((groupText) => groupText !== undefined)
+    tokens.push({ text: match[0], kind: languageKinds[groupIndex] })
+    lastIndex = match.index + match[0].length
+  }
+  if (lastIndex < code.length) {
+    tokens.push({ text: code.slice(lastIndex) })
+  }
+  return tokens
+}
+
 function tokenize(code, language) {
+  if (languagePatterns[language]) {
+    return tokenizeWithPattern(code, languagePatterns[language])
+  }
   const tokens = []
   let lastIndex = 0
   for (const match of code.matchAll(tokenPattern)) {
@@ -72,17 +100,37 @@ const tokenClasses = {
   type: 'text-indigo-700 dark:text-[#9cb8ff]',
 }
 
-export default function CodeBlock({ code, language, filename, panelId, labelledBy, actions }) {
+// `highlightedLineIndexes` tints those lines (the theme playground flashes changed lines).
+// `onCopy` replaces the default copy event; `isCollapsible={false}` always shows every line;
+// `isLineWrapped` wraps long lines instead of scrolling sideways (narrow panels).
+export default function CodeBlock({
+  code,
+  language,
+  filename,
+  panelId,
+  labelledBy,
+  actions,
+  highlightedLineIndexes = [],
+  onCopy,
+  isCollapsible = true,
+  maxHeightClassName = '',
+  isLineWrapped = false,
+}) {
   const [isExpanded, setIsExpanded] = useState(false)
   const [hasCopied, setHasCopied] = useState(false)
   const lines = toLines(tokenize(code, language))
-  const canCollapse = lines.length > collapsedLineCount
+  const canCollapse = isCollapsible && lines.length > collapsedLineCount
+  const highlightedLineSet = new Set(highlightedLineIndexes)
   const visibleLines = canCollapse && !isExpanded ? lines.slice(0, collapsedLineCount) : lines
 
   async function copyCode() {
     try {
       await navigator.clipboard.writeText(code)
-      trackCopy(language)
+      if (onCopy) {
+        onCopy()
+      } else {
+        trackCopy(language)
+      }
       setHasCopied(true)
       window.setTimeout(() => setHasCopied(false), 1600)
     } catch {
@@ -110,12 +158,16 @@ export default function CodeBlock({ code, language, filename, panelId, labelledB
         </div>
       </div>
       <div className="relative">
-        <pre className="overflow-x-auto bg-[#fbfbfb] py-4 font-mono text-[13px] leading-6 text-gray-800 dark:bg-[#1a1a1b] dark:text-gray-200">
+        <pre className={`overflow-x-auto ${maxHeightClassName} bg-[#fbfbfb] py-4 font-mono text-[13px] leading-6 text-gray-800 dark:bg-[#1a1a1b] dark:text-gray-200`}>
           <code className="grid">
             {visibleLines.map((line, lineIndex) => (
-              <span key={lineIndex} className="flex">
+              <span
+                key={lineIndex}
+                data-highlighted={highlightedLineSet.has(lineIndex) || undefined}
+                className="flex transition-colors duration-700 ease-out motion-reduce:transition-none data-highlighted:bg-amber-200/60 data-highlighted:duration-100 dark:data-highlighted:bg-amber-300/15"
+              >
                 <span className="w-12 shrink-0 pr-4 text-right text-gray-400 select-none dark:text-gray-600">{lineIndex + 1}</span>
-                <span className="pr-6 whitespace-pre">
+                <span className={isLineWrapped ? 'min-w-0 pr-4 break-words whitespace-pre-wrap' : 'pr-6 whitespace-pre'}>
                   {line.map((token, tokenIndex) =>
                     token.kind ? (
                       <span key={tokenIndex} className={tokenClasses[token.kind]}>{token.text}</span>

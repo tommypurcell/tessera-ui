@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "name": "application-mesh-reveal-tiles",
+  "title": "Mesh Reveal Tiles",
+  "description": "Three 3D models (glazed ring, banded planet, trefoil knot) drawn by a tiny canvas renderer: hovering or focusing a tile dresses the wireframe in shaded faces, dragging turns the model, idle tiles take turns, and each sits on a morphing blob.",
+  "category": "application/motion",
+  "section": "motion-and-effects",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "3d",
+    "wireframe",
+    "canvas",
+    "models",
+    "hover",
+    "showcase",
+    "interactive",
+    "animation"
+  ],
+  "useWhen": [
+    "A product page or asset library wants to show that its objects are real 3D, not flat art.",
+    "You need a light 3D moment without loading a 3D library."
+  ],
+  "avoidWhen": [
+    "You must load real model files (glTF); use a WebGL library.",
+    "The models need textures or soft shading; this renderer draws flat-shaded faces."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "Tiles are one per row below 460 px and three across above; canvases resize with their tiles at up to 2x pixel density.",
+  "accessibility": [
+    "Each tile is a button with a name and aria-pressed to pin the shaded view; focus reveals the model like hover.",
+    "Under Reduce Motion the models are shown shaded and still, and only move when dragged.",
+    "Drawing stops when the card is off screen or the tab is hidden."
+  ],
+  "compatibleWith": [
+    "application-tilt-sheen-cards",
+    "application-glitter-foil-sticker",
+    "application-icon-glow-card"
+  ],
+  "variants": [
+    {
+      "id": "mesh-reveal-tiles-1",
+      "title": "Model library",
+      "description": "A ring, a planet and a knot that switch from wireframe to shaded.",
+      "source": {
+        "html": "../../../../public/examples/application/mesh-reveal-tiles/1.html",
+        "tsx": "tsx/MeshRevealTilesVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "wireframe",
+        "shaded",
+        "dragging",
+        "auto-cycle"
+      ],
+      "accessibility": [
+        "Each tile is a button with a name and aria-pressed to pin the shaded view; focus reveals the model like hover."
+      ]
+    },
+    {
+      "id": "mesh-reveal-tiles-1-dark",
+      "title": "Model library (Dark)",
+      "description": "Mesh Reveal Tiles tuned for dark surfaces. Dark mode places glowing translucent blobs behind the models on near-black tiles.",
+      "source": {
+        "html": "../../../../public/examples/application/mesh-reveal-tiles/1-dark.html",
+        "tsx": "tsx/MeshRevealTilesVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "wireframe",
+        "shaded",
+        "dragging",
+        "auto-cycle"
+      ],
+      "accessibility": [
+        "Dark mode places glowing translucent blobs behind the models on near-black tiles."
+      ]
+    }
+  ]
+}

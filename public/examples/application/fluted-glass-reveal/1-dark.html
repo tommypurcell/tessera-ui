@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en" class="dark bg-gray-950 font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fluted Glass Reveal (dark)</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-xl bg-gray-950 p-6">
+    <section data-tessera-root class="w-full overflow-hidden rounded-2xl border border-gray-800 bg-gray-900 p-4 text-left" aria-label="Fluted glass reveal">
+      <div class="flex items-baseline justify-between gap-3 px-1">
+        <h3 class="text-sm font-semibold text-gray-100">Reeded glass</h3>
+        <p class="text-xs text-gray-400">Move to clear a window</p>
+      </div>
+      <div data-stage tabindex="0" role="img" aria-label="An evening landscape with the words Soft focus, seen through vertical glass ribs. Arrow keys move the clear window." class="relative mt-3 aspect-[4/3] w-full cursor-crosshair overflow-hidden rounded-xl ring-1 ring-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300">
+        <canvas data-canvas class="absolute inset-0 size-full" aria-hidden="true"></canvas>
+      </div>
+      <div class="hidden" aria-hidden="true">
+        <span data-scene-title>Soft focus</span>
+        <span data-swatch class="text-[#05040f]"></span>
+        <span data-swatch class="text-[#2e1065]"></span>
+        <span data-swatch class="text-[#9d174d]"></span>
+        <span data-swatch class="text-[#fbcfe8]"></span>
+        <span data-swatch class="text-[#1e1b4b]"></span>
+        <span data-swatch class="text-[#06050d]"></span>
+        <span data-swatch class="text-[#f5f3ff]"></span>
+      </div>
+      <div class="mt-4 grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-3 px-1">
+        <label class="flex min-w-0 items-center gap-3 text-xs font-medium text-gray-300">
+          <span class="w-9 shrink-0">Ribs</span>
+          <input data-rib-input type="range" min="8" max="64" step="1" value="36" class="h-1.5 w-full min-w-0 accent-violet-400" />
+          <span data-rib-display class="w-6 shrink-0 text-right font-mono tabular-nums text-gray-400">36</span>
+        </label>
+        <button data-frost-button type="button" aria-pressed="false" class="row-span-2 rounded-lg border px-3 py-2 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 border-gray-700 bg-gray-800 text-gray-200 hover:border-gray-500 aria-pressed:border-violet-400 aria-pressed:bg-violet-400/15 aria-pressed:text-violet-200 focus-visible:outline-violet-300">Frost</button>
+        <label class="flex min-w-0 items-center gap-3 text-xs font-medium text-gray-300">
+          <span class="w-9 shrink-0">Bend</span>
+          <input data-bend-input type="range" min="0" max="100" step="1" value="55" class="h-1.5 w-full min-w-0 accent-violet-400" />
+          <span class="w-6 shrink-0"></span>
+        </label>
+      </div>
+    </section>
+
+    <script>
+      ;(function () {
+        "use strict";
+        const LENS_RADIUS = 0.25;
+        const LENS_KEY_STEP = 0.06;
+        const VERTEX_SHADER_SOURCE = `
+        attribute vec2 cornerPosition;
+        void main() { gl_Position = vec4(cornerPosition, 0.0, 1.0); }
+        `;
+        const FRAGMENT_SHADER_SOURCE = `
+        precision mediump float;
+        uniform sampler2D sceneTexture;
+        uniform vec2 canvasResolution;
+        uniform vec2 lensCenter;
+        uniform float ribCount;
+        uniform float bendStrength;
+        uniform float frostAmount;
+        uniform float lensRadius;
+        uniform float elapsedSeconds;
+
+        vec3 sampleScene(vec2 sampleCoordinate) {
+          return texture2D(sceneTexture, clamp(sampleCoordinate, vec2(0.001), vec2(0.999))).rgb;
+        }
+
+        void main() {
+          vec2 pixelCoordinate = gl_FragCoord.xy / canvasResolution;
+          vec2 sceneCoordinate = vec2(pixelCoordinate.x, 1.0 - pixelCoordinate.y);
+          float aspectRatio = canvasResolution.x / canvasResolution.y;
+          vec2 lensOffset = (sceneCoordinate - lensCenter) * vec2(aspectRatio, 1.0);
+          float lensDistance = length(lensOffset);
+          float clearMask = 1.0 - smoothstep(lensRadius * 0.62, lensRadius, lensDistance);
+          float glassMask = 1.0 - clearMask;
+
+          float ribCoordinate = sceneCoordinate.x * ribCount + sin(sceneCoordinate.y * 3.0 + elapsedSeconds * 0.4) * 0.04;
+          float ribLocal = fract(ribCoordinate) - 0.5;
+          float bend = bendStrength * glassMask;
+          float horizontalShift = -ribLocal / ribCount * bend * 0.85;
+          float verticalShift = ribLocal * ribLocal * bend * 0.05;
+
+          vec2 redCoordinate = sceneCoordinate + vec2(horizontalShift * 1.08, verticalShift);
+          vec2 greenCoordinate = sceneCoordinate + vec2(horizontalShift, verticalShift);
+          vec2 blueCoordinate = sceneCoordinate + vec2(horizontalShift * 0.92, verticalShift);
+          float frostStep = frostAmount * glassMask * 0.012;
+          vec3 color = vec3(0.0);
+          for (int sampleIndex = 0; sampleIndex < 4; sampleIndex++) {
+            float sampleOffset = (float(sampleIndex) - 1.5) * frostStep;
+            color.r += sampleScene(redCoordinate + vec2(0.0, sampleOffset)).r;
+            color.g += sampleScene(greenCoordinate + vec2(sampleOffset * 0.5, sampleOffset)).g;
+            color.b += sampleScene(blueCoordinate + vec2(-sampleOffset * 0.5, sampleOffset)).b;
+          }
+          color /= 4.0;
+
+          float edgeShade = pow(abs(ribLocal) * 2.0, 2.4) * 0.3 * glassMask;
+          float highlightPosition = 0.18 + (lensCenter.x - 0.5) * 0.3;
+          float ribHighlight = smoothstep(0.1, 0.0, abs(ribLocal - highlightPosition)) * 0.22 * glassMask;
+          float lensRing = smoothstep(0.0, 0.5, clearMask) * smoothstep(1.0, 0.5, clearMask) * 0.22;
+          color = color * (1.0 - edgeShade) + vec3(ribHighlight + lensRing);
+          gl_FragColor = vec4(color, 1.0);
+        }
+        `;
+        function compileShader(glContext, shaderType, shaderSource) {
+            const shader = glContext.createShader(shaderType);
+            glContext.shaderSource(shader, shaderSource);
+            glContext.compileShader(shader);
+            return shader;
+        }
+        function readColor(element, fallbackColor) {
+            return element ? getComputedStyle(element).color || fallbackColor : fallbackColor;
+        }
+        function mount(root, options) {
+            const stageElement = root.querySelector('[data-stage]');
+            const canvasElement = root.querySelector('[data-canvas]');
+            const ribInput = root.querySelector('[data-rib-input]');
+            const bendInput = root.querySelector('[data-bend-input]');
+            const frostButton = root.querySelector('[data-frost-button]');
+            const ribDisplay = root.querySelector('[data-rib-display]');
+            const sceneTitle = root.querySelector('[data-scene-title]');
+            const swatchElements = Array.from(root.querySelectorAll('[data-swatch]'));
+            const isReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const sceneCanvas = document.createElement('canvas');
+            const sceneContext = sceneCanvas.getContext('2d');
+            const glContext = canvasElement.getContext('webgl', { antialias: false, premultipliedAlpha: false });
+            let fallbackContext = null;
+            let shaderProgram = null;
+            let sceneTextureHandle = null;
+            const uniformLocations = {};
+            let canvasWidth = 1;
+            let canvasHeight = 1;
+            let lensX = 0.62;
+            let lensY = 0.42;
+            let targetLensX = 0.62;
+            let targetLensY = 0.42;
+            let ribCount = Math.max(8, Math.min(64, Math.round(options.ribCount)));
+            let bendStrength = Number(bendInput.value) / 100;
+            let frostAmount = frostButton.getAttribute('aria-pressed') === 'true' ? 1 : 0;
+            let targetFrostAmount = frostAmount;
+            let hasPointer = false;
+            let isVisible = true;
+            let frameId = 0;
+            let startTime = performance.now();
+            function paintSceneTexture() {
+                const textureWidth = Math.round(canvasWidth);
+                const textureHeight = Math.round(canvasHeight);
+                sceneCanvas.width = textureWidth;
+                sceneCanvas.height = textureHeight;
+                const [skyTop, skyMiddle, skyBottom, sunColor, farHillColor, nearHillColor, inkColor] = swatchElements.map((swatchElement) => readColor(swatchElement, '#888'));
+                const skyGradient = sceneContext.createLinearGradient(0, 0, 0, textureHeight);
+                skyGradient.addColorStop(0, skyTop);
+                skyGradient.addColorStop(0.55, skyMiddle);
+                skyGradient.addColorStop(1, skyBottom);
+                sceneContext.fillStyle = skyGradient;
+                sceneContext.fillRect(0, 0, textureWidth, textureHeight);
+                // A glowing sun and two hill silhouettes give the ribs round and straight edges to bend.
+                const sunX = textureWidth * 0.7;
+                const sunY = textureHeight * 0.5;
+                const sunRadius = textureHeight * 0.17;
+                const sunGlow = sceneContext.createRadialGradient(sunX, sunY, sunRadius * 0.6, sunX, sunY, sunRadius * 3.2);
+                sunGlow.addColorStop(0, sunColor);
+                sunGlow.addColorStop(1, 'rgba(0,0,0,0)');
+                sceneContext.globalAlpha = 0.55;
+                sceneContext.fillStyle = sunGlow;
+                sceneContext.fillRect(0, 0, textureWidth, textureHeight);
+                sceneContext.globalAlpha = 1;
+                sceneContext.fillStyle = sunColor;
+                sceneContext.beginPath();
+                sceneContext.arc(sunX, sunY, sunRadius, 0, Math.PI * 2);
+                sceneContext.fill();
+                const hillLayers = [
+                    [farHillColor, 0.62, 0.07, 2.2],
+                    [nearHillColor, 0.76, 0.09, 3.4],
+                ];
+                for (const [hillColor, baseHeight, waveHeight, waveFrequency] of hillLayers) {
+                    sceneContext.fillStyle = hillColor;
+                    sceneContext.beginPath();
+                    sceneContext.moveTo(0, textureHeight);
+                    for (let stepIndex = 0; stepIndex <= 48; stepIndex++) {
+                        const stepX = (stepIndex / 48) * textureWidth;
+                        const stepY = textureHeight * (baseHeight - Math.sin((stepIndex / 48) * Math.PI * waveFrequency + baseHeight * 9) * waveHeight);
+                        sceneContext.lineTo(stepX, stepY);
+                    }
+                    sceneContext.lineTo(textureWidth, textureHeight);
+                    sceneContext.closePath();
+                    sceneContext.fill();
+                }
+                const titleSize = Math.round(textureHeight * 0.16);
+                sceneContext.fillStyle = inkColor;
+                sceneContext.font = `700 ${titleSize}px ${getComputedStyle(root).fontFamily}`;
+                sceneContext.textBaseline = 'alphabetic';
+                sceneContext.fillText(sceneTitle.textContent || '', textureWidth * 0.07, textureHeight * 0.34);
+                if (glContext && sceneTextureHandle) {
+                    glContext.bindTexture(glContext.TEXTURE_2D, sceneTextureHandle);
+                    glContext.texImage2D(glContext.TEXTURE_2D, 0, glContext.RGBA, glContext.RGBA, glContext.UNSIGNED_BYTE, sceneCanvas);
+                }
+            }
+            function setupWebGl(webGlContext) {
+                const program = webGlContext.createProgram();
+                webGlContext.attachShader(program, compileShader(webGlContext, webGlContext.VERTEX_SHADER, VERTEX_SHADER_SOURCE));
+                webGlContext.attachShader(program, compileShader(webGlContext, webGlContext.FRAGMENT_SHADER, FRAGMENT_SHADER_SOURCE));
+                webGlContext.linkProgram(program);
+                if (!webGlContext.getProgramParameter(program, webGlContext.LINK_STATUS))
+                    return false;
+                webGlContext.useProgram(program);
+                const cornerBuffer = webGlContext.createBuffer();
+                webGlContext.bindBuffer(webGlContext.ARRAY_BUFFER, cornerBuffer);
+                webGlContext.bufferData(webGlContext.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), webGlContext.STATIC_DRAW);
+                const cornerLocation = webGlContext.getAttribLocation(program, 'cornerPosition');
+                webGlContext.enableVertexAttribArray(cornerLocation);
+                webGlContext.vertexAttribPointer(cornerLocation, 2, webGlContext.FLOAT, false, 0, 0);
+                for (const uniformName of ['sceneTexture', 'canvasResolution', 'lensCenter', 'ribCount', 'bendStrength', 'frostAmount', 'lensRadius', 'elapsedSeconds']) {
+                    uniformLocations[uniformName] = webGlContext.getUniformLocation(program, uniformName);
+                }
+                sceneTextureHandle = webGlContext.createTexture();
+                webGlContext.bindTexture(webGlContext.TEXTURE_2D, sceneTextureHandle);
+                webGlContext.texParameteri(webGlContext.TEXTURE_2D, webGlContext.TEXTURE_WRAP_S, webGlContext.CLAMP_TO_EDGE);
+                webGlContext.texParameteri(webGlContext.TEXTURE_2D, webGlContext.TEXTURE_WRAP_T, webGlContext.CLAMP_TO_EDGE);
+                webGlContext.texParameteri(webGlContext.TEXTURE_2D, webGlContext.TEXTURE_MIN_FILTER, webGlContext.LINEAR);
+                webGlContext.texParameteri(webGlContext.TEXTURE_2D, webGlContext.TEXTURE_MAG_FILTER, webGlContext.LINEAR);
+                shaderProgram = program;
+                return true;
+            }
+            function resizeCanvas() {
+                const stageBox = canvasElement.getBoundingClientRect();
+                const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+                canvasWidth = Math.max(1, Math.round(stageBox.width * pixelRatio));
+                canvasHeight = Math.max(1, Math.round(stageBox.height * pixelRatio));
+                canvasElement.width = canvasWidth;
+                canvasElement.height = canvasHeight;
+                if (glContext)
+                    glContext.viewport(0, 0, canvasWidth, canvasHeight);
+                paintSceneTexture();
+            }
+            // Without WebGL the ribs are drawn as compressed, mirrored slices of the scene.
+            function drawFallback() {
+                if (!fallbackContext)
+                    return;
+                const ribWidth = canvasWidth / ribCount;
+                fallbackContext.clearRect(0, 0, canvasWidth, canvasHeight);
+                for (let ribIndex = 0; ribIndex < ribCount; ribIndex++) {
+                    const sourceWidth = ribWidth * (1 - bendStrength * 0.6);
+                    const sourceX = ribIndex * ribWidth + (ribWidth - sourceWidth) / 2;
+                    fallbackContext.save();
+                    fallbackContext.translate(ribIndex * ribWidth + ribWidth, 0);
+                    fallbackContext.scale(-1, 1);
+                    fallbackContext.drawImage(sceneCanvas, sourceX, 0, sourceWidth, canvasHeight, 0, 0, ribWidth, canvasHeight);
+                    fallbackContext.restore();
+                }
+            }
+            function drawFrame(frameTime) {
+                if (!glContext || !shaderProgram) {
+                    drawFallback();
+                    return;
+                }
+                glContext.uniform1i(uniformLocations.sceneTexture, 0);
+                glContext.uniform2f(uniformLocations.canvasResolution, canvasWidth, canvasHeight);
+                glContext.uniform2f(uniformLocations.lensCenter, lensX, lensY);
+                glContext.uniform1f(uniformLocations.ribCount, ribCount);
+                glContext.uniform1f(uniformLocations.bendStrength, bendStrength);
+                glContext.uniform1f(uniformLocations.frostAmount, frostAmount);
+                glContext.uniform1f(uniformLocations.lensRadius, LENS_RADIUS);
+                glContext.uniform1f(uniformLocations.elapsedSeconds, isReducedMotion() ? 0 : (frameTime - startTime) / 1000);
+                glContext.drawArrays(glContext.TRIANGLE_STRIP, 0, 4);
+            }
+            function runFrame(frameTime) {
+                frameId = 0;
+                if (!hasPointer && options.isIdleDriftEnabled && !isReducedMotion()) {
+                    const driftSeconds = (frameTime - startTime) / 1000;
+                    targetLensX = 0.5 + Math.sin(driftSeconds * 0.45) * 0.3;
+                    targetLensY = 0.48 + Math.sin(driftSeconds * 0.7 + 1.2) * 0.2;
+                }
+                const easing = isReducedMotion() ? 1 : 0.12;
+                lensX += (targetLensX - lensX) * easing;
+                lensY += (targetLensY - lensY) * easing;
+                frostAmount += (targetFrostAmount - frostAmount) * (isReducedMotion() ? 1 : 0.1);
+                drawFrame(frameTime);
+                const isSettled = Math.abs(targetLensX - lensX) < 0.0005 && Math.abs(targetLensY - lensY) < 0.0005 && Math.abs(targetFrostAmount - frostAmount) < 0.002;
+                const isAnimating = !isReducedMotion() && (options.isIdleDriftEnabled || hasPointer || !isSettled);
+                if (isVisible && isAnimating)
+                    frameId = requestAnimationFrame(runFrame);
+            }
+            function requestFrame() {
+                if (!frameId && isVisible)
+                    frameId = requestAnimationFrame(runFrame);
+            }
+            function updateRibDisplay() {
+                ribDisplay.textContent = String(ribCount);
+            }
+            const handlePointerMove = (pointerEvent) => {
+                const stageBox = canvasElement.getBoundingClientRect();
+                targetLensX = Math.max(0, Math.min(1, (pointerEvent.clientX - stageBox.left) / stageBox.width));
+                targetLensY = Math.max(0, Math.min(1, (pointerEvent.clientY - stageBox.top) / stageBox.height));
+                hasPointer = true;
+                requestFrame();
+            };
+            const handlePointerLeave = () => {
+                hasPointer = false;
+                requestFrame();
+            };
+            const handleStageKeyDown = (keyEvent) => {
+                const keyMap = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+                if (!(keyEvent.key in keyMap))
+                    return;
+                keyEvent.preventDefault();
+                hasPointer = true;
+                targetLensX = Math.max(0, Math.min(1, targetLensX + keyMap[keyEvent.key][0] * LENS_KEY_STEP));
+                targetLensY = Math.max(0, Math.min(1, targetLensY + keyMap[keyEvent.key][1] * LENS_KEY_STEP));
+                requestFrame();
+            };
+            const handleStageBlur = () => {
+                hasPointer = false;
+                requestFrame();
+            };
+            const handleRibInput = () => {
+                ribCount = Math.round(Number(ribInput.value));
+                updateRibDisplay();
+                requestFrame();
+                if (isReducedMotion())
+                    runFrame(performance.now());
+            };
+            const handleBendInput = () => {
+                bendStrength = Number(bendInput.value) / 100;
+                requestFrame();
+                if (isReducedMotion())
+                    runFrame(performance.now());
+            };
+            const handleFrostClick = () => {
+                const isPressed = frostButton.getAttribute('aria-pressed') !== 'true';
+                frostButton.setAttribute('aria-pressed', String(isPressed));
+                targetFrostAmount = isPressed ? 1 : 0;
+                requestFrame();
+                if (isReducedMotion())
+                    runFrame(performance.now());
+            };
+            if (!glContext || !setupWebGl(glContext)) {
+                fallbackContext = canvasElement.getContext('2d');
+            }
+            ribInput.value = String(ribCount);
+            updateRibDisplay();
+            const resizeObserver = new ResizeObserver(() => {
+                resizeCanvas();
+                runFrame(performance.now());
+            });
+            const visibilityObserver = 'IntersectionObserver' in window
+                ? new IntersectionObserver((entryList) => {
+                    isVisible = entryList[entryList.length - 1].isIntersecting;
+                    if (isVisible)
+                        requestFrame();
+                })
+                : null;
+            const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+            const handleMotionChange = () => {
+                startTime = performance.now();
+                requestFrame();
+            };
+            // Repaint the texture once web fonts arrive so the headline uses the page font.
+            const fontSet = document.fonts;
+            let isMounted = true;
+            fontSet === null || fontSet === void 0 ? void 0 : fontSet.ready.then(() => {
+                if (!isMounted)
+                    return;
+                paintSceneTexture();
+                runFrame(performance.now());
+            });
+            root.addEventListener('pointermove', handlePointerMove);
+            root.addEventListener('pointerleave', handlePointerLeave);
+            stageElement.addEventListener('keydown', handleStageKeyDown);
+            stageElement.addEventListener('blur', handleStageBlur);
+            ribInput.addEventListener('input', handleRibInput);
+            bendInput.addEventListener('input', handleBendInput);
+            frostButton.addEventListener('click', handleFrostClick);
+            motionQuery.addEventListener('change', handleMotionChange);
+            resizeObserver.observe(canvasElement);
+            visibilityObserver === null || visibilityObserver === void 0 ? void 0 : visibilityObserver.observe(root);
+            resizeCanvas();
+            runFrame(performance.now());
+            return () => {
+                isMounted = false;
+                cancelAnimationFrame(frameId);
+                resizeObserver.disconnect();
+                visibilityObserver === null || visibilityObserver === void 0 ? void 0 : visibilityObserver.disconnect();
+                motionQuery.removeEventListener('change', handleMotionChange);
+                root.removeEventListener('pointermove', handlePointerMove);
+                root.removeEventListener('pointerleave', handlePointerLeave);
+                stageElement.removeEventListener('keydown', handleStageKeyDown);
+                stageElement.removeEventListener('blur', handleStageBlur);
+                ribInput.removeEventListener('input', handleRibInput);
+                bendInput.removeEventListener('input', handleBendInput);
+                frostButton.removeEventListener('click', handleFrostClick);
+            };
+        }
+
+        mount(document.querySelector('[data-tessera-root]'), { ribCount: 36, isIdleDriftEnabled: true })
+      })()
+    </script>
+  </body>
+</html>

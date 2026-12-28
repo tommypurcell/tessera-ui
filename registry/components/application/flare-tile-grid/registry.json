@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "name": "application-flare-tile-grid",
+  "title": "Flare Tile Grid",
+  "description": "A grid of nine small live controls (like, switch, rating, stepper, audio bars, segmented, slider and two loaders) lit by a travelling lens flare on a canvas: tile rims catch the light by distance, each tile warms where the flare passes, and the flare follows the pointer or tours the grid on its own.",
+  "category": "application/showcase",
+  "section": "motion-and-effects",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "grid",
+    "bento",
+    "lens-flare",
+    "glow",
+    "spotlight",
+    "controls",
+    "showcase",
+    "canvas",
+    "micro-interactions"
+  ],
+  "useWhen": [
+    "A landing page or docs home shows off a set of micro-interactions or features as tiles and needs one moving light to pull the eye across them.",
+    "You want a dark, premium showcase grid where every tile is still a working control, not a screenshot.",
+    "The pointer should make the grid feel lit by hand while it still looks alive with no pointer at all."
+  ],
+  "avoidWhen": [
+    "The grid is a real dashboard people work in all day; a travelling flare is a showcase effect.",
+    "You need large content tiles with text and images; use `application-magnet-bento`.",
+    "You only want a glow on a single card; a lighter per-card spotlight is simpler."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "Always a 3 by 3 grid of square tiles that fills the card, about 96 px tiles at a 340 px screen and up to 120 px on desktop; the canvas re-measures tile positions on resize so rims stay aligned.",
+  "accessibility": [
+    "Every tile control is native: buttons with aria-pressed, a role=switch button, radio groups for rating and range, an output for the stepper and a labelled range input.",
+    "The flare canvas and loader animations are aria-hidden; focus outlines are indigo on every control.",
+    "Under Reduce Motion the flare stops touring and only follows the pointer, the audio bars and loaders stand still."
+  ],
+  "compatibleWith": [
+    "application-magnet-bento",
+    "application-impact-controls",
+    "application-shader-spinners"
+  ],
+  "variants": [
+    {
+      "id": "flare-tile-grid-1",
+      "title": "Interaction tiles under a lens flare",
+      "description": "White tiles on gray-50 with an indigo flare and indigo-lit rims, dark controls and indigo accents.",
+      "source": {
+        "html": "../../../../public/examples/application/flare-tile-grid/1.html",
+        "tsx": "tsx/FlareTileGridVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "touring",
+        "pointer-follow",
+        "liked",
+        "switch-on",
+        "rating",
+        "audio-paused",
+        "reduced-motion"
+      ],
+      "accessibility": [
+        "Tile labels are gray-500 on white and controls use gray-900 with indigo-600 accents above AA."
+      ]
+    },
+    {
+      "id": "flare-tile-grid-1-dark",
+      "title": "Interaction tiles under a lens flare (Dark)",
+      "description": "Near-black glass tiles with a white-hot flare, horizontal streak and ghosts that add light onto the grid.",
+      "source": {
+        "html": "../../../../public/examples/application/flare-tile-grid/1-dark.html",
+        "tsx": "tsx/FlareTileGridVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "touring",
+        "pointer-follow",
+        "liked",
+        "switch-on",
+        "rating",
+        "audio-paused",
+        "reduced-motion"
+      ],
+      "accessibility": [
+        "Tile labels are gray-400 on near-black and controls are white or indigo-400, all above AA."
+      ]
+    }
+  ]
+}

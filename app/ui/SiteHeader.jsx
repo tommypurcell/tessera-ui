@@ -133,7 +133,25 @@ export default function SiteHeader() {
       if (!response.ok) {
         throw new Error('Could not load SKILL.md')
       }
-      await navigator.clipboard.writeText(await response.text())
+      const skillText = await response.text()
+      // The clipboard API exists only on secure pages (https, localhost) and
+      // can refuse after the fetch; fall back to a hidden textarea copy.
+      try {
+        await navigator.clipboard.writeText(skillText)
+      } catch {
+        const fallbackTextarea = document.createElement('textarea')
+        fallbackTextarea.value = skillText
+        fallbackTextarea.setAttribute('readonly', '')
+        fallbackTextarea.style.position = 'fixed'
+        fallbackTextarea.style.opacity = '0'
+        document.body.appendChild(fallbackTextarea)
+        fallbackTextarea.select()
+        const hasCopiedWithFallback = document.execCommand('copy')
+        fallbackTextarea.remove()
+        if (!hasCopiedWithFallback) {
+          throw new Error('Could not copy SKILL.md')
+        }
+      }
       trackCopy('skill', 'none')
       setSkillCopied(true)
       window.setTimeout(() => setSkillCopied(false), 1600)

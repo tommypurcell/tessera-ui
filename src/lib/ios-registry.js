@@ -53,7 +53,11 @@ export const iosRegistrySchema = z.object({
   preview: z.object({
     video: z.string().startsWith('/ios/'),
     poster: z.string().startsWith('/ios/'),
-    frame: z.string().startsWith('/ios/'),
+    // The iPhone bezel drawn around the video. Leave it out when the video already
+    // shows its own device (for example a drawn dual-screen mockup); `device` then
+    // names that device under the preview.
+    frame: z.string().startsWith('/ios/').optional(),
+    device: z.string().min(5).optional(),
     width: z.number().int(),
     height: z.number().int(),
     fps: z.number(),
@@ -115,7 +119,9 @@ export function getIosPieces() {
   }
   const pieces = fs
     .readdirSync(iosRoot, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory())
+    // A folder without registry.json is Pro Swift copied in by pro:fetch for a piece whose
+    // public registry.json is not merged yet. It is not a piece until that file lands.
+    .filter((entry) => entry.isDirectory() && fs.existsSync(path.join(iosRoot, entry.name, 'registry.json')))
     .map((entry) => {
       const file = path.join(iosRoot, entry.name, 'registry.json')
       return iosRegistrySchema.parse(JSON.parse(fs.readFileSync(file, 'utf8')))

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en" class="font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gravity Letters</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+    <style>
+      /* Letters are split by the script; each gets --letter-index for its stagger and --scatter-* for Scatter. */
+      .gravity-word { display: inline-block; white-space: nowrap; }
+      .gravity-letter { display: inline-block; will-change: transform; }
+      .gravity-accent { color: var(--gravity-accent); }
+      [data-gravity-play='run'] .gravity-letter { animation-duration: var(--gravity-duration, 900ms); animation-delay: calc(var(--letter-index) * var(--gravity-stagger, 45ms)); animation-fill-mode: both; }
+      [data-gravity-mode='drop'][data-gravity-play='run'] .gravity-letter { animation-name: gravity-drop; animation-timing-function: linear; }
+      [data-gravity-mode='hop'][data-gravity-play='run'] .gravity-letter { animation-name: gravity-hop; animation-timing-function: ease-out; }
+      [data-gravity-mode='wave'][data-gravity-play='run'] .gravity-letter { animation-name: gravity-wave; animation-duration: 1600ms; animation-iteration-count: 2; animation-timing-function: ease-in-out; animation-fill-mode: none; }
+      [data-gravity-mode='swing'][data-gravity-play='run'] .gravity-letter { animation-name: gravity-swing; animation-duration: 1500ms; transform-origin: 50% -0.35em; animation-timing-function: ease-out; }
+      [data-gravity-mode='scatter'][data-gravity-play='run'] .gravity-letter { animation-name: gravity-scatter; animation-duration: 1800ms; animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); animation-delay: calc(var(--letter-index) * 18ms); }
+      @keyframes gravity-drop {
+        0% { transform: translateY(-1.6em); opacity: 0; animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45); }
+        30% { opacity: 0.15; }
+        46% { opacity: 1; }
+        52% { transform: translateY(0) scale(1.12, 0.84); animation-timing-function: cubic-bezier(0, 0.55, 0.45, 1); }
+        70% { transform: translateY(-0.22em) scale(0.96, 1.05); animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45); }
+        86% { transform: translateY(0) scale(1.04, 0.96); }
+        100% { transform: none; }
+      }
+      @keyframes gravity-hop { 0%, 100% { transform: none; } 30% { transform: translateY(-0.45em) rotate(-6deg); } 55% { transform: translateY(0) scale(1.08, 0.9); } 75% { transform: translateY(-0.08em); } }
+      @keyframes gravity-wave { 0%, 100% { transform: none; } 50% { transform: translateY(-0.28em); } }
+      @keyframes gravity-swing { 0% { transform: rotate(-62deg); opacity: 0; } 20% { opacity: 1; } 32% { transform: rotate(28deg); } 52% { transform: rotate(-13deg); } 70% { transform: rotate(6deg); } 86% { transform: rotate(-2deg); } 100% { transform: none; } }
+      @keyframes gravity-scatter {
+        0% { transform: none; }
+        32% { transform: translate(var(--scatter-x), 1.2em) rotate(var(--scatter-rotate)); opacity: 0; }
+        46% { transform: translate(calc(var(--scatter-x) * -1.4), -1.4em) rotate(calc(var(--scatter-rotate) * -1)); opacity: 0; }
+        100% { transform: none; opacity: 1; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        [data-gravity-play] .gravity-letter { animation: none !important; }
+      }
+    </style>
+  </head>
+  <body class="mx-auto max-w-2xl bg-white p-4 sm:p-6">
+    <section data-tessera-root class="w-full overflow-hidden rounded-2xl border border-gray-200 bg-gradient-to-b from-orange-50/60 to-white [--gravity-accent:#ea580c]" data-gravity-mode="drop" data-gravity-play="idle" aria-labelledby="gravity-heading">
+      <div class="px-5 pt-5 sm:px-8 sm:pt-8">
+        <p class="inline-flex items-center gap-2 text-xs font-medium text-orange-700"><span class="size-1.5 rounded-full bg-orange-500" aria-hidden="true"></span>Spring launch week</p>
+        <h2 id="gravity-heading" class="mt-4 text-4xl leading-[1.05] font-semibold tracking-tight text-gray-950 sm:text-6xl" data-gravity-text>Small team, big drop.</h2>
+        <p class="mt-4 max-w-md text-sm/6 text-gray-600">Five ways for a headline to land. Pick one, then replay it to feel the timing.</p>
+      </div>
+      <div class="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 px-5 py-3 sm:px-8">
+        <div class="inline-flex flex-wrap rounded-lg p-0.5 bg-gray-100" role="group" aria-label="Motion">
+          <button type="button" data-mode-button="drop" aria-pressed="true" class="rounded-md px-2.5 py-1 text-xs font-medium text-gray-600 aria-pressed:bg-white aria-pressed:text-gray-900 aria-pressed:shadow-xs focus-visible:ring-orange-500 focus-visible:ring-offset-gray-100 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none">Drop</button>
+          <button type="button" data-mode-button="hop" aria-pressed="false" class="rounded-md px-2.5 py-1 text-xs font-medium text-gray-600 aria-pressed:bg-white aria-pressed:text-gray-900 aria-pressed:shadow-xs focus-visible:ring-orange-500 focus-visible:ring-offset-gray-100 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none">Hop</button>
+          <button type="button" data-mode-button="wave" aria-pressed="false" class="rounded-md px-2.5 py-1 text-xs font-medium text-gray-600 aria-pressed:bg-white aria-pressed:text-gray-900 aria-pressed:shadow-xs focus-visible:ring-orange-500 focus-visible:ring-offset-gray-100 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none">Wave</button>
+          <button type="button" data-mode-button="swing" aria-pressed="false" class="rounded-md px-2.5 py-1 text-xs font-medium text-gray-600 aria-pressed:bg-white aria-pressed:text-gray-900 aria-pressed:shadow-xs focus-visible:ring-orange-500 focus-visible:ring-offset-gray-100 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none">Swing</button>
+          <button type="button" data-mode-button="scatter" aria-pressed="false" class="rounded-md px-2.5 py-1 text-xs font-medium text-gray-600 aria-pressed:bg-white aria-pressed:text-gray-900 aria-pressed:shadow-xs focus-visible:ring-orange-500 focus-visible:ring-offset-gray-100 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none">Scatter</button>
+        </div>
+        <button type="button" data-replay-button class="inline-flex h-7 items-center gap-1.5 rounded-md border px-2.5 text-xs font-medium border-gray-200 bg-white text-gray-700 hover:bg-gray-50 focus-visible:ring-orange-500 focus-visible:ring-offset-white focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"><svg class="size-3" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 1 0 1.6-3.9" /><path d="M2.5 2.5v2.8h2.8" /></svg>Replay</button>
+      </div>
+    </section>
+
+    <script>
+      ;(function () {
+        'use strict'
+        function splitHeadlineLetters(headlineElement) {
+            const originalText = headlineElement.textContent || '';
+            headlineElement.setAttribute('aria-label', originalText);
+            headlineElement.textContent = '';
+            let letterIndex = 0;
+            const wordList = originalText.split(' ');
+            wordList.forEach((wordText, wordIndex) => {
+                if (wordIndex > 0)
+                    headlineElement.append(' ');
+                const wordElement = document.createElement('span');
+                wordElement.className = wordIndex === wordList.length - 1 ? 'gravity-word gravity-accent' : 'gravity-word';
+                wordElement.setAttribute('aria-hidden', 'true');
+                for (const letterText of wordText) {
+                    const letterElement = document.createElement('span');
+                    letterElement.className = 'gravity-letter';
+                    letterElement.textContent = letterText;
+                    letterElement.style.setProperty('--letter-index', String(letterIndex));
+                    letterElement.style.setProperty('--scatter-x', ((Math.random() - 0.5) * 3).toFixed(2) + 'em');
+                    letterElement.style.setProperty('--scatter-rotate', Math.round((Math.random() - 0.5) * 140) + 'deg');
+                    wordElement.append(letterElement);
+                    letterIndex += 1;
+                }
+                headlineElement.append(wordElement);
+            });
+            return () => {
+                headlineElement.textContent = originalText;
+                headlineElement.removeAttribute('aria-label');
+            };
+        }
+        function mount(root, options) {
+            const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const headlineElement = root.querySelector('[data-gravity-text]');
+            const replayButton = root.querySelector('[data-replay-button]');
+            const modeButtons = [...root.querySelectorAll('[data-mode-button]')];
+            const restoreHeadline = splitHeadlineLetters(headlineElement);
+            root.style.setProperty('--gravity-stagger', options.staggerMs + 'ms');
+            let hasPlayed = false;
+            function playMotion() {
+                if (isReducedMotion)
+                    return;
+                root.dataset.gravityPlay = 'idle';
+                void root.offsetWidth;
+                root.dataset.gravityPlay = 'run';
+                hasPlayed = true;
+            }
+            function handleModeClick(clickEvent) {
+                const modeButton = clickEvent.currentTarget;
+                root.dataset.gravityMode = modeButton.dataset.modeButton;
+                modeButtons.forEach((otherButton) => otherButton.setAttribute('aria-pressed', String(otherButton === modeButton)));
+                playMotion();
+            }
+            const visibilityObserver = options.autoPlay && 'IntersectionObserver' in window
+                ? new IntersectionObserver((entryList) => {
+                    if (!hasPlayed && entryList.some((entry) => entry.isIntersecting)) {
+                        playMotion();
+                        visibilityObserver?.disconnect();
+                    }
+                }, { threshold: 0.5 })
+                : null;
+            visibilityObserver?.observe(root);
+            replayButton.addEventListener('click', playMotion);
+            modeButtons.forEach((modeButton) => modeButton.addEventListener('click', handleModeClick));
+            return () => {
+                visibilityObserver?.disconnect();
+                replayButton.removeEventListener('click', playMotion);
+                modeButtons.forEach((modeButton) => modeButton.removeEventListener('click', handleModeClick));
+                restoreHeadline();
+            };
+        }
+
+        mount(document.querySelector('[data-tessera-root]'), {staggerMs: 45,autoPlay: true})
+      })()
+    </script>
+  </body>
+</html>

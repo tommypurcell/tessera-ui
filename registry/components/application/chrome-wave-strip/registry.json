@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "name": "application-chrome-wave-strip",
+  "title": "Chrome Wave Strip",
+  "description": "A hero band of liquid-chrome columns drawn by one WebGL shader: every column holds the same wave at a phase offset, so the strip reads as one rippling metal surface that swells toward the pointer and ripples where you tap, under a headline and two actions.",
+  "category": "application/effects",
+  "section": "motion-and-effects",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "chrome",
+    "liquid",
+    "wave",
+    "shader",
+    "webgl",
+    "hero",
+    "metal",
+    "pointer",
+    "ripple"
+  ],
+  "useWhen": [
+    "A launch or product page wants a striking hero strip that feels physical and reacts to the cursor without loading a 3D library.",
+    "You need a branded motion band under a headline whose colors come from six hex values on the root element.",
+    "The visual must keep working on phones (fewer, wider columns) and fall back to a static CSS band when WebGL is blocked."
+  ],
+  "avoidWhen": [
+    "You want a full-bleed shader behind the whole hero text; use `marketing-shader-hero`.",
+    "The page is a calm dashboard or a form; constant motion there competes with the task.",
+    "You need a content carousel or a marquee of logos; this band carries no content of its own."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The band fills the card width at 208 px tall (240 px from sm up); under 420 px wide it cuts the surface into about 60 percent as many columns so each tube stays readable, and the canvas resizes with a ResizeObserver at up to 2x pixel ratio.",
+  "accessibility": [
+    "The canvas is decorative and aria-hidden; the headline, text and actions are ordinary HTML.",
+    "A Pause motion button (aria-pressed) stops the wave; Reduce Motion starts paused on a still frame and skips the tap ripple.",
+    "Drawing stops when the band is off screen or the tab is hidden, and a static CSS band replaces the canvas without WebGL."
+  ],
+  "compatibleWith": [
+    "marketing-shader-hero",
+    "application-shader-spinners",
+    "application-edge-crawler"
+  ],
+  "variants": [
+    {
+      "id": "chrome-wave-strip-1",
+      "title": "Liquid chrome hero band",
+      "description": "Silver and periwinkle chrome columns with a warm fringe at the surface, under a headline on a gray-50 card.",
+      "source": {
+        "html": "../../../../public/examples/application/chrome-wave-strip/1.html",
+        "tsx": "tsx/ChromeWaveStripVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "idle-wave",
+        "pointer-lift",
+        "tap-ripple",
+        "paused",
+        "reduced-motion",
+        "no-webgl-fallback"
+      ],
+      "accessibility": [
+        "Headline and body text sit on a solid gray-50 area above the band, so contrast never depends on the shader."
+      ]
+    },
+    {
+      "id": "chrome-wave-strip-1-dark",
+      "title": "Liquid chrome hero band (Dark)",
+      "description": "Deep indigo and violet chrome with white highlights on a gray-950 card, designed for dark pages rather than inverted.",
+      "source": {
+        "html": "../../../../public/examples/application/chrome-wave-strip/1-dark.html",
+        "tsx": "tsx/ChromeWaveStripVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "idle-wave",
+        "pointer-lift",
+        "tap-ripple",
+        "paused",
+        "reduced-motion",
+        "no-webgl-fallback"
+      ],
+      "accessibility": [
+        "White and gray-400 text on gray-950 keep AA contrast; focus rings offset against the dark card."
+      ]
+    }
+  ]
+}

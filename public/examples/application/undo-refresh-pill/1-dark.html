@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en" class="dark bg-gray-950 font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Undo Refresh Pill (dark)</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-xl bg-gray-950 p-6">
+    <section data-tessera-root class="mx-auto w-full max-w-sm overflow-hidden rounded-2xl border border-gray-800 bg-gray-900" aria-label="Feed with undo refresh pill">
+      <header class="flex items-center justify-between gap-3 border-b border-gray-800 px-4 py-3">
+        <div class="min-w-0">
+          <h2 class="text-sm font-medium text-gray-100">Team journal</h2>
+          <p data-updated-label class="mt-0.5 text-xs text-gray-400">Updated 12 min ago</p>
+        </div>
+        <button type="button" data-refresh-button data-refreshing="false" aria-label="Refresh feed" class="group grid size-8 shrink-0 place-items-center rounded-lg border border-gray-800 text-gray-400 hover:bg-gray-800 hover:text-gray-100 focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 focus-visible:outline-none">
+          <svg class="size-4 group-data-[refreshing=true]:animate-spin motion-reduce:animate-none" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 8A5.5 5.5 0 1 1 11.8 4" /><path d="M13.5 2.5V5h-2.5" /></svg>
+        </button>
+      </header>
+      <div class="relative">
+        <div data-pull-indicator class="pointer-events-none absolute inset-x-0 top-0 flex h-12 items-center justify-center gap-2 text-xs font-medium text-gray-400" style="opacity: 0" aria-hidden="true">
+          <span data-pull-arrow class="transition-transform duration-200 motion-reduce:transition-none"><svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v10M4 9l4 4 4-4" /></svg></span>
+          <span data-pull-spinner hidden><svg class="size-4 animate-spin text-blue-400 motion-reduce:animate-none" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-opacity="0.25" stroke-width="2" /><path d="M14 8a6 6 0 0 0-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg></span>
+          <span data-pull-label>Pull to refresh</span>
+        </div>
+        <div data-feed-scroller tabindex="0" aria-label="Journal posts" class="relative h-[460px] overflow-y-auto overscroll-contain [overflow-anchor:none] focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:outline-none focus-visible:ring-inset">
+          <ul data-feed-list class="relative divide-y divide-gray-800 bg-gray-900">
+            <li data-is-new="false" class="flex gap-3 px-4 py-3.5 data-[is-new=true]:bg-blue-400/[0.06]">
+              <span data-post-avatar class="grid size-9 shrink-0 place-items-center rounded-full text-xs font-semibold bg-amber-400/15 text-amber-200" aria-hidden="true">MC</span>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-2">
+                  <p class="min-w-0 truncate text-xs text-gray-400"><span data-post-author class="font-medium text-gray-200">Maya Chen</span> · <span data-post-team>Studio</span></p>
+                  <p class="flex shrink-0 items-center gap-1.5 text-xs text-gray-500"><span data-new-badge hidden class="rounded-full bg-blue-400/15 px-1.5 py-px text-[10px] font-semibold text-blue-200">New</span><span data-post-time class="tabular-nums">18m</span></p>
+                </div>
+                <p data-post-title class="mt-0.5 text-sm font-medium text-gray-100">Kiln batch 14 came out even</p>
+                <p data-post-snippet class="mt-0.5 line-clamp-2 text-xs/5 text-gray-400">Every shelf within ten degrees this time. The new shelf layout is worth keeping.</p>
+              </div>
+            </li>
+            <li data-is-new="false" class="flex gap-3 px-4 py-3.5 data-[is-new=true]:bg-blue-400/[0.06]">
+              <span data-post-avatar class="grid size-9 shrink-0 place-items-center rounded-full text-xs font-semibold bg-sky-400/15 text-sky-200" aria-hidden="true">DW</span>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-2">
+                  <p class="min-w-0 truncate text-xs text-gray-400"><span data-post-author class="font-medium text-gray-200">Dev Walker</span> · <span data-post-team>Ops</span></p>
+                  <p class="flex shrink-0 items-center gap-1.5 text-xs text-gray-500"><span data-new-badge hidden class="rounded-full bg-blue-400/15 px-1.5 py-px text-[10px] font-semibold text-blue-200">New</span><span data-post-time class="tabular-nums">34m</span></p>
+                </div>
+                <p data-post-title class="mt-0.5 text-sm font-medium text-gray-100">Loading dock closed until 2 pm</p>
+                <p data-post-snippet class="mt-0.5 line-clamp-2 text-xs/5 text-gray-400">The door sensor is being replaced. Deliveries go to the side entrance meanwhile.</p>
+              </div>
+            </li>
+            <li data-is-new="false" class="flex gap-3 px-4 py-3.5 data-[is-new=true]:bg-blue-400/[0.06]">
+              <span data-post-avatar class="grid size-9 shrink-0 place-items-center rounded-full text-xs font-semibold bg-emerald-400/15 text-emerald-200" aria-hidden="true">AH</span>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-2">
+                  <p class="min-w-0 truncate text-xs text-gray-400"><span data-post-author class="font-medium text-gray-200">Aisha Hassan</span> · <span data-post-team>Design</span></p>
+                  <p class="flex shrink-0 items-center gap-1.5 text-xs text-gray-500"><span data-new-badge hidden class="rounded-full bg-blue-400/15 px-1.5 py-px text-[10px] font-semibold text-blue-200">New</span><span data-post-time class="tabular-nums">1h</span></p>
+                </div>
+                <p data-post-title class="mt-0.5 text-sm font-medium text-gray-100">Client picked option B</p>
+                <p data-post-snippet class="mt-0.5 line-clamp-2 text-xs/5 text-gray-400">They loved the warmer palette. I will send the final files over this afternoon.</p>
+              </div>
+            </li>
+            <li data-is-new="false" class="flex gap-3 px-4 py-3.5 data-[is-new=true]:bg-blue-400/[0.06]">
+              <span data-post-avatar class="grid size-9 shrink-0 place-items-center rounded-full text-xs font-semibold bg-rose-400/15 text-rose-200" aria-hidden="true">PL</span>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-2">
+                  <p class="min-w-0 truncate text-xs text-gray-400"><span data-post-author class="font-medium text-gray-200">Priya Lal</span> · <span data-post-team>Field</span></p>
+                  <p class="flex shrink-0 items-center gap-1.5 text-xs text-gray-500"><span data-new-badge hidden class="rounded-full bg-blue-400/15 px-1.5 py-px text-[10px] font-semibold text-blue-200">New</span><span data-post-time class="tabular-nums">1h</span></p>
+                </div>
+                <p data-post-title class="mt-0.5 text-sm font-medium text-gray-100">Soil samples sent to the lab</p>
+                <p data-post-snippet class="mt-0.5 line-clamp-2 text-xs/5 text-gray-400">Twelve samples from the east plot. Results should be back early next week.</p>
+              </div>
+            </li>
+            <li data-is-new="false" class="flex gap-3 px-4 py-3.5 data-[is-new=true]:bg-blue-400/[0.06]">
+              <span data-post-avatar class="grid size-9 shrink-0 place-items-center rounded-full text-xs font-semibold bg-violet-400/15 text-violet-200" aria-hidden="true">SB</span>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-2">
+                  <p class="min-w-0 truncate text-xs text-gray-400"><span data-post-author class="font-medium text-gray-200">Sam Brooks</span> · <span data-post-team>Finance</span></p>
+                  <p class="flex shrink-0 items-center gap-1.5 text-xs text-gray-500"><span data-new-badge hidden class="rounded-full bg-blue-400/15 px-1.5 py-px text-[10px] font-semibold text-blue-200">New</span><span data-post-time class="tabular-nums">2h</span></p>
+                </div>
+                <p data-post-title class="mt-0.5 text-sm font-medium text-gray-100">Q3 budget review notes</p>
+                <p data-post-snippet class="mt-0.5 line-clamp-2 text-xs/5 text-gray-400">Travel came in under plan. Tooling is slightly over; details are in the sheet.</p>
+              </div>
+            </li>
+            <li data-is-new="false" class="flex gap-3 px-4 py-3.5 data-[is-new=true]:bg-blue-400/[0.06]">
+              <span data-post-avatar class="grid size-9 shrink-0 place-items-center rounded-full text-xs font-semibold bg-gray-700/60 text-gray-200" aria-hidden="true">NO</span>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-2">
+                  <p class="min-w-0 truncate text-xs text-gray-400"><span data-post-author class="font-medium text-gray-200">Nora Okafor</span> · <span data-post-team>People</span></p>
+                  <p class="flex shrink-0 items-center gap-1.5 text-xs text-gray-500"><span data-new-badge hidden class="rounded-full bg-blue-400/15 px-1.5 py-px text-[10px] font-semibold text-blue-200">New</span><span data-post-time class="tabular-nums">2h</span></p>
+                </div>
+                <p data-post-title class="mt-0.5 text-sm font-medium text-gray-100">Team lunch on Friday</p>
+                <p data-post-snippet class="mt-0.5 line-clamp-2 text-xs/5 text-gray-400">We are booking the long table at the corner cafe. Reply with any allergies.</p>
+              </div>
+            </li>
+            <li data-is-new="false" class="flex gap-3 px-4 py-3.5 data-[is-new=true]:bg-blue-400/[0.06]">
+              <span data-post-avatar class="grid size-9 shrink-0 place-items-center rounded-full text-xs font-semibold bg-amber-400/15 text-amber-200" aria-hidden="true">KT</span>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-2">
+                  <p class="min-w-0 truncate text-xs text-gray-400"><span data-post-author class="font-medium text-gray-200">Kai Tanaka</span> · <span data-post-team>Studio</span></p>
+                  <p class="flex shrink-0 items-center gap-1.5 text-xs text-gray-500"><span data-new-badge hidden class="rounded-full bg-blue-400/15 px-1.5 py-px text-[10px] font-semibold text-blue-200">New</span><span data-post-time class="tabular-nums">3h</span></p>
+                </div>
+                <p data-post-title class="mt-0.5 text-sm font-medium text-gray-100">Wheel 3 needs a new belt</p>
+                <p data-post-snippet class="mt-0.5 line-clamp-2 text-xs/5 text-gray-400">It slips under load. A spare is on order; please use wheels 1 and 2 for now.</p>
+              </div>
+            </li>
+            <li data-is-new="false" class="flex gap-3 px-4 py-3.5 data-[is-new=true]:bg-blue-400/[0.06]">
+              <span data-post-avatar class="grid size-9 shrink-0 place-items-center rounded-full text-xs font-semibold bg-sky-400/15 text-sky-200" aria-hidden="true">EM</span>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-2">
+                  <p class="min-w-0 truncate text-xs text-gray-400"><span data-post-author class="font-medium text-gray-200">Elena Marsh</span> · <span data-post-team>Field</span></p>
+                  <p class="flex shrink-0 items-center gap-1.5 text-xs text-gray-500"><span data-new-badge hidden class="rounded-full bg-blue-400/15 px-1.5 py-px text-[10px] font-semibold text-blue-200">New</span><span data-post-time class="tabular-nums">3h</span></p>
+                </div>
+                <p data-post-title class="mt-0.5 text-sm font-medium text-gray-100">Fence line survey done</p>
+                <p data-post-snippet class="mt-0.5 line-clamp-2 text-xs/5 text-gray-400">The west fence has two weak posts near the creek. Marked both with orange tape.</p>
+              </div>
+            </li>
+            <li data-is-new="false" class="flex gap-3 px-4 py-3.5 data-[is-new=true]:bg-blue-400/[0.06]">
+              <span data-post-avatar class="grid size-9 shrink-0 place-items-center rounded-full text-xs font-semibold bg-emerald-400/15 text-emerald-200" aria-hidden="true">BR</span>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-2">
+                  <p class="min-w-0 truncate text-xs text-gray-400"><span data-post-author class="font-medium text-gray-200">Ben Ruiz</span> · <span data-post-team>Ops</span></p>
+                  <p class="flex shrink-0 items-center gap-1.5 text-xs text-gray-500"><span data-new-badge hidden class="rounded-full bg-blue-400/15 px-1.5 py-px text-[10px] font-semibold text-blue-200">New</span><span data-post-time class="tabular-nums">4h</span></p>
+                </div>
+                <p data-post-title class="mt-0.5 text-sm font-medium text-gray-100">Forklift training slots open</p>
+                <p data-post-snippet class="mt-0.5 line-clamp-2 text-xs/5 text-gray-400">Sessions run Tuesday and Thursday mornings. Four seats left in each.</p>
+              </div>
+            </li>
+            <li data-is-new="false" class="flex gap-3 px-4 py-3.5 data-[is-new=true]:bg-blue-400/[0.06]">
+              <span data-post-avatar class="grid size-9 shrink-0 place-items-center rounded-full text-xs font-semibold bg-rose-400/15 text-rose-200" aria-hidden="true">HY</span>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-2">
+                  <p class="min-w-0 truncate text-xs text-gray-400"><span data-post-author class="font-medium text-gray-200">Hana Yusuf</span> · <span data-post-team>Design</span></p>
+                  <p class="flex shrink-0 items-center gap-1.5 text-xs text-gray-500"><span data-new-badge hidden class="rounded-full bg-blue-400/15 px-1.5 py-px text-[10px] font-semibold text-blue-200">New</span><span data-post-time class="tabular-nums">5h</span></p>
+                </div>
+                <p data-post-title class="mt-0.5 text-sm font-medium text-gray-100">Photo shoot moved indoors</p>
+                <p data-post-snippet class="mt-0.5 line-clamp-2 text-xs/5 text-gray-400">Wind forecast is too strong for the roof. We will use the north studio instead.</p>
+              </div>
+            </li>
+            <li data-is-new="false" class="flex gap-3 px-4 py-3.5 data-[is-new=true]:bg-blue-400/[0.06]">
+              <span data-post-avatar class="grid size-9 shrink-0 place-items-center rounded-full text-xs font-semibold bg-violet-400/15 text-violet-200" aria-hidden="true">GF</span>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-2">
+                  <p class="min-w-0 truncate text-xs text-gray-400"><span data-post-author class="font-medium text-gray-200">Gus Fischer</span> · <span data-post-team>Finance</span></p>
+                  <p class="flex shrink-0 items-center gap-1.5 text-xs text-gray-500"><span data-new-badge hidden class="rounded-full bg-blue-400/15 px-1.5 py-px text-[10px] font-semibold text-blue-200">New</span><span data-post-time class="tabular-nums">6h</span></p>
+                </div>
+                <p data-post-title class="mt-0.5 text-sm font-medium text-gray-100">Vendor invoices approved</p>
+                <p data-post-snippet class="mt-0.5 line-clamp-2 text-xs/5 text-gray-400">All six invoices from last week are approved and scheduled for Friday.</p>
+              </div>
+            </li>
+            <li data-is-new="false" class="flex gap-3 px-4 py-3.5 data-[is-new=true]:bg-blue-400/[0.06]">
+              <span data-post-avatar class="grid size-9 shrink-0 place-items-center rounded-full text-xs font-semibold bg-gray-700/60 text-gray-200" aria-hidden="true">IV</span>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-2">
+                  <p class="min-w-0 truncate text-xs text-gray-400"><span data-post-author class="font-medium text-gray-200">Iris Vance</span> · <span data-post-team>People</span></p>
+                  <p class="flex shrink-0 items-center gap-1.5 text-xs text-gray-500"><span data-new-badge hidden class="rounded-full bg-blue-400/15 px-1.5 py-px text-[10px] font-semibold text-blue-200">New</span><span data-post-time class="tabular-nums">8h</span></p>
+                </div>
+                <p data-post-title class="mt-0.5 text-sm font-medium text-gray-100">Desk moves this weekend</p>
+                <p data-post-snippet class="mt-0.5 line-clamp-2 text-xs/5 text-gray-400">If your desk is moving, please pack personal items into the blue crates.</p>
+              </div>
+            </li>
+            <li data-is-new="false" class="flex gap-3 px-4 py-3.5 data-[is-new=true]:bg-blue-400/[0.06]">
+              <span data-post-avatar class="grid size-9 shrink-0 place-items-center rounded-full text-xs font-semibold bg-amber-400/15 text-amber-200" aria-hidden="true">CL</span>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-2">
+                  <p class="min-w-0 truncate text-xs text-gray-400"><span data-post-author class="font-medium text-gray-200">Cole Lin</span> · <span data-post-team>Studio</span></p>
+                  <p class="flex shrink-0 items-center gap-1.5 text-xs text-gray-500"><span data-new-badge hidden class="rounded-full bg-blue-400/15 px-1.5 py-px text-[10px] font-semibold text-blue-200">New</span><span data-post-time class="tabular-nums">9h</span></p>
+                </div>
+                <p data-post-title class="mt-0.5 text-sm font-medium text-gray-100">Clay delivery arrived</p>
+                <p data-post-snippet class="mt-0.5 line-clamp-2 text-xs/5 text-gray-400">Forty bags of stoneware are stacked by the slab roller. Mind the pallet.</p>
+              </div>
+            </li>
+            <li data-is-new="false" class="flex gap-3 px-4 py-3.5 data-[is-new=true]:bg-blue-400/[0.06]">
+              <span data-post-avatar class="grid size-9 shrink-0 place-items-center rounded-full text-xs font-semibold bg-sky-400/15 text-sky-200" aria-hidden="true">WA</span>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-2">
+                  <p class="min-w-0 truncate text-xs text-gray-400"><span data-post-author class="font-medium text-gray-200">Wren Abbott</span> · <span data-post-team>Field</span></p>
+                  <p class="flex shrink-0 items-center gap-1.5 text-xs text-gray-500"><span data-new-badge hidden class="rounded-full bg-blue-400/15 px-1.5 py-px text-[10px] font-semibold text-blue-200">New</span><span data-post-time class="tabular-nums">1d</span></p>
+                </div>
+                <p data-post-title class="mt-0.5 text-sm font-medium text-gray-100">Trail camera footage</p>
+                <p data-post-snippet class="mt-0.5 line-clamp-2 text-xs/5 text-gray-400">Two foxes and a heron overnight. Clips are in the field folder.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="pointer-events-none absolute inset-x-0 top-3 flex justify-center px-4">
+          <button type="button" data-back-pill hidden class="pointer-events-auto inline-flex items-center gap-2 rounded-full bg-white py-1.5 pr-4 pl-1.5 text-xs font-medium whitespace-nowrap text-gray-900 shadow-lg shadow-black/50 hover:bg-gray-200 focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 focus-visible:outline-none">
+            <span class="relative grid size-6 place-items-center rounded-full bg-gray-900/5" aria-hidden="true">
+              <svg class="absolute inset-0 size-full -rotate-90" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" class="stroke-gray-900/10" stroke-width="2" /><circle data-countdown-ring cx="12" cy="12" r="10" class="stroke-gray-900" stroke-width="2" stroke-linecap="round" stroke-dasharray="62.83" stroke-dashoffset="0" /></svg>
+              <svg class="relative size-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4 3 7l3 3" /><path d="M3 7h6.5a3.5 3.5 0 0 1 0 7H8" /></svg>
+            </span>
+            Back to where you were
+          </button>
+        </div>
+      </div>
+      <p data-status class="sr-only" aria-live="polite"></p>
+    </section>
+
+    <script>
+      ;(function () {
+        "use strict";
+        const PULL_THRESHOLD = 64;
+        const PULL_HOLD_HEIGHT = 48;
+        const PULL_MAX = 120;
+        const PULL_RESISTANCE = 160;
+        const COUNTDOWN_CIRCUMFERENCE = 62.83;
+        const NEW_POSTS_PER_REFRESH = 3;
+        // Swap these for the posts your API returns on refresh.
+        const INCOMING_POSTS = [
+            { initials: 'RA', author: 'Rafael Alves', team: 'Field', title: 'Site walk moved to Thursday', snippet: 'Rain is due Wednesday, so the north lot walk shifts a day. Same time, same gate.', time: 'now' },
+            { initials: 'JK', author: 'June Kim', team: 'Design', title: 'New signage proofs are up', snippet: 'Three options for the lobby wayfinding. Comments by Friday, please.', time: '1m' },
+            { initials: 'OB', author: 'Omar Bello', team: 'Ops', title: 'Van 2 is back from service', snippet: 'Brakes and tyres done. It is parked in bay four with the keys at the desk.', time: '2m' },
+            { initials: 'LS', author: 'Lena Sato', team: 'Studio', title: 'Glaze test results', snippet: 'The matte white held up at cone 6. Photos of every tile are in the shared folder.', time: 'now' },
+            { initials: 'TP', author: 'Theo Park', team: 'Finance', title: 'Receipts due Monday', snippet: 'Please upload this month’s receipts before Monday noon so payroll can close.', time: '1m' },
+            { initials: 'MN', author: 'Mia Novak', team: 'People', title: 'Welcome, Ines', snippet: 'Ines joins the field team today. Say hi in the kitchen at 10.', time: '3m' },
+        ];
+        function mount(root, options) {
+            var _a;
+            const scrollerElement = root.querySelector('[data-feed-scroller]');
+            const listElement = root.querySelector('[data-feed-list]');
+            const refreshButton = root.querySelector('[data-refresh-button]');
+            const updatedLabel = root.querySelector('[data-updated-label]');
+            const pullIndicator = root.querySelector('[data-pull-indicator]');
+            const pullArrow = root.querySelector('[data-pull-arrow]');
+            const pullSpinner = root.querySelector('[data-pull-spinner]');
+            const pullLabel = root.querySelector('[data-pull-label]');
+            const backPill = root.querySelector('[data-back-pill]');
+            const countdownRing = root.querySelector('[data-countdown-ring]');
+            const statusElement = root.querySelector('[data-status]');
+            const isReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let pullDistance = 0;
+            let isPullArmed = false;
+            let isPulling = false;
+            let pullPointerId = -1;
+            let pullStartY = 0;
+            let isRefreshing = false;
+            let refreshTimerId = 0;
+            let savedAnchor = null;
+            let pillTimerId = 0;
+            let pillRemainingMs = 0;
+            let pillStartedAt = 0;
+            let isPillHovered = false;
+            let isPillFocused = false;
+            let countdownAnimation = null;
+            let isProgrammaticScroll = false;
+            let programmaticTargetTop = 0;
+            let programmaticTimerId = 0;
+            let incomingPostIndex = 0;
+            function announce(message) {
+                statusElement.textContent = message;
+            }
+            function listRows() {
+                return Array.from(listElement.querySelectorAll(':scope > li'));
+            }
+            function renderPull(distance, isAnimated) {
+                pullDistance = distance;
+                listElement.style.transition = isAnimated && !isReducedMotion() ? 'transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1)' : 'none';
+                listElement.style.transform = distance > 0 ? `translateY(${distance.toFixed(1)}px)` : '';
+                pullIndicator.style.opacity = String(Math.min(1, distance / 40));
+                const isPastThreshold = distance >= PULL_THRESHOLD;
+                pullArrow.style.transform = isPastThreshold ? 'rotate(180deg)' : '';
+                pullArrow.hidden = isRefreshing;
+                pullSpinner.hidden = !isRefreshing;
+                pullLabel.textContent = isRefreshing ? 'Refreshing…' : isPastThreshold ? 'Release to refresh' : 'Pull to refresh';
+            }
+            function jumpScroll(targetTop, isSmooth) {
+                isProgrammaticScroll = true;
+                programmaticTargetTop = Math.max(0, Math.min(targetTop, scrollerElement.scrollHeight - scrollerElement.clientHeight));
+                window.clearTimeout(programmaticTimerId);
+                programmaticTimerId = window.setTimeout(() => { isProgrammaticScroll = false; }, 1200);
+                scrollerElement.scrollTo({ top: programmaticTargetTop, behavior: isSmooth && !isReducedMotion() ? 'smooth' : 'auto' });
+            }
+            // The row the reader is looking at: the first one whose bottom is still below the top edge.
+            function findReadingAnchor() {
+                const scrollTop = scrollerElement.scrollTop;
+                const readingRow = listRows().find((rowElement) => rowElement.offsetTop + rowElement.offsetHeight > scrollTop + 1);
+                return readingRow ? { rowElement: readingRow, offset: readingRow.offsetTop - scrollTop } : null;
+            }
+            function buildPostRow(post, rowIndex) {
+                const templateRow = listRows()[0];
+                const rowElement = templateRow.cloneNode(true);
+                const avatarSource = listRows()[rowIndex % listRows().length].querySelector('[data-post-avatar]');
+                const avatarElement = rowElement.querySelector('[data-post-avatar]');
+                if (avatarSource)
+                    avatarElement.className = avatarSource.className;
+                avatarElement.textContent = post.initials;
+                rowElement.querySelector('[data-post-author]').textContent = post.author;
+                rowElement.querySelector('[data-post-team]').textContent = post.team;
+                rowElement.querySelector('[data-post-title]').textContent = post.title;
+                rowElement.querySelector('[data-post-snippet]').textContent = post.snippet;
+                rowElement.querySelector('[data-post-time]').textContent = post.time;
+                rowElement.querySelector('[data-new-badge]').hidden = false;
+                rowElement.dataset.isNew = 'true';
+                return rowElement;
+            }
+            function insertIncomingPosts() {
+                listRows().forEach((rowElement) => {
+                    rowElement.dataset.isNew = 'false';
+                    rowElement.querySelector('[data-new-badge]').hidden = true;
+                });
+                const newRows = [];
+                for (let postIndex = 0; postIndex < NEW_POSTS_PER_REFRESH; postIndex += 1) {
+                    const post = INCOMING_POSTS[incomingPostIndex % INCOMING_POSTS.length];
+                    newRows.push(buildPostRow(post, incomingPostIndex + 2));
+                    incomingPostIndex += 1;
+                }
+                listElement.prepend(...newRows);
+                return newRows.length;
+            }
+            function stopCountdown() {
+                window.clearTimeout(pillTimerId);
+                pillTimerId = 0;
+                countdownAnimation === null || countdownAnimation === void 0 ? void 0 : countdownAnimation.pause();
+            }
+            function resumeCountdown() {
+                if (backPill.hidden || isPillHovered || isPillFocused || pillRemainingMs <= 0)
+                    return;
+                pillStartedAt = performance.now();
+                window.clearTimeout(pillTimerId);
+                pillTimerId = window.setTimeout(() => dismissPill(), pillRemainingMs);
+                countdownAnimation === null || countdownAnimation === void 0 ? void 0 : countdownAnimation.play();
+            }
+            function pauseCountdown() {
+                if (!pillTimerId)
+                    return;
+                pillRemainingMs -= performance.now() - pillStartedAt;
+                stopCountdown();
+            }
+            function showPill() {
+                backPill.hidden = false;
+                pillRemainingMs = options.pillDurationMs;
+                countdownAnimation === null || countdownAnimation === void 0 ? void 0 : countdownAnimation.cancel();
+                countdownAnimation = typeof countdownRing.animate === 'function'
+                    ? countdownRing.animate([{ strokeDashoffset: 0 }, { strokeDashoffset: COUNTDOWN_CIRCUMFERENCE }], { duration: options.pillDurationMs, fill: 'forwards' })
+                    : null;
+                if (!isReducedMotion() && typeof backPill.animate === 'function') {
+                    backPill.animate([{ opacity: 0, transform: 'translateY(-14px) scale(0.96)' }, { opacity: 1, transform: 'translateY(0) scale(1)' }], { duration: 260, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' });
+                }
+                resumeCountdown();
+            }
+            function dismissPill() {
+                stopCountdown();
+                savedAnchor = null;
+                if (backPill.hidden)
+                    return;
+                const wasFocused = document.activeElement === backPill;
+                isPillHovered = false;
+                isPillFocused = false;
+                if (!isReducedMotion() && typeof backPill.animate === 'function') {
+                    const exitAnimation = backPill.animate([{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(-10px)' }], { duration: 180, easing: 'ease-in' });
+                    exitAnimation.onfinish = () => { if (!savedAnchor)
+                        backPill.hidden = true; };
+                }
+                else {
+                    backPill.hidden = true;
+                }
+                if (wasFocused)
+                    scrollerElement.focus({ preventScroll: true });
+            }
+            function runRefresh() {
+                if (isRefreshing)
+                    return;
+                isRefreshing = true;
+                dismissPill();
+                const anchor = scrollerElement.scrollTop > 24 ? findReadingAnchor() : null;
+                refreshButton.dataset.refreshing = 'true';
+                refreshButton.setAttribute('aria-busy', 'true');
+                renderPull(scrollerElement.scrollTop <= 0 ? PULL_HOLD_HEIGHT : 0, true);
+                announce('Refreshing posts.');
+                refreshTimerId = window.setTimeout(() => {
+                    const insertedCount = insertIncomingPosts();
+                    isRefreshing = false;
+                    refreshButton.dataset.refreshing = 'false';
+                    refreshButton.removeAttribute('aria-busy');
+                    updatedLabel.textContent = 'Updated just now';
+                    renderPull(0, true);
+                    jumpScroll(0, false);
+                    if (anchor) {
+                        savedAnchor = anchor;
+                        showPill();
+                    }
+                    announce(`${insertedCount} new posts at the top.${anchor ? ' Use Back to where you were to return to your place.' : ''}`);
+                }, options.refreshDelayMs);
+            }
+            const handleRefreshClick = () => runRefresh();
+            const handlePillClick = () => {
+                var _a;
+                const anchor = savedAnchor;
+                dismissPill();
+                scrollerElement.focus({ preventScroll: true });
+                if (!anchor || !anchor.rowElement.isConnected)
+                    return;
+                jumpScroll(anchor.rowElement.offsetTop - anchor.offset, true);
+                const anchorTitle = ((_a = anchor.rowElement.querySelector('[data-post-title]')) === null || _a === void 0 ? void 0 : _a.textContent) || 'your post';
+                announce(`Back to ${anchorTitle}.`);
+            };
+            const handlePillEnter = () => { isPillHovered = true; pauseCountdown(); };
+            const handlePillLeave = () => { isPillHovered = false; resumeCountdown(); };
+            const handlePillFocus = () => { isPillFocused = true; pauseCountdown(); };
+            const handlePillBlur = () => { isPillFocused = false; resumeCountdown(); };
+            const handleScroll = () => {
+                const scrollTop = scrollerElement.scrollTop;
+                scrollerElement.style.touchAction = scrollTop <= 0 ? 'pan-x pan-down' : 'pan-y';
+                if (isProgrammaticScroll) {
+                    if (Math.abs(scrollTop - programmaticTargetTop) < 2) {
+                        isProgrammaticScroll = false;
+                        window.clearTimeout(programmaticTimerId);
+                    }
+                    return;
+                }
+                if (!backPill.hidden && savedAnchor)
+                    dismissPill();
+            };
+            const handlePointerDown = (pointerEvent) => {
+                if (isRefreshing || scrollerElement.scrollTop > 0 || pointerEvent.button !== 0)
+                    return;
+                isPullArmed = true;
+                pullPointerId = pointerEvent.pointerId;
+                pullStartY = pointerEvent.clientY;
+            };
+            const handlePointerMove = (pointerEvent) => {
+                var _a;
+                if (!isPullArmed || pointerEvent.pointerId !== pullPointerId)
+                    return;
+                const dragDistance = pointerEvent.clientY - pullStartY;
+                if (!isPulling) {
+                    if (dragDistance < -4 || scrollerElement.scrollTop > 0) {
+                        isPullArmed = false;
+                        return;
+                    }
+                    if (dragDistance < 6)
+                        return;
+                    isPulling = true;
+                    try {
+                        scrollerElement.setPointerCapture(pointerEvent.pointerId);
+                    }
+                    catch (_b) {
+                        // Synthetic or already released pointers cannot be captured; the drag still works without capture.
+                    }
+                    scrollerElement.style.userSelect = 'none';
+                    (_a = window.getSelection()) === null || _a === void 0 ? void 0 : _a.removeAllRanges();
+                }
+                pointerEvent.preventDefault();
+                renderPull(PULL_MAX * (1 - Math.exp(-Math.max(0, dragDistance) / PULL_RESISTANCE)), false);
+            };
+            const handlePointerEnd = (pointerEvent) => {
+                if (pointerEvent.pointerId !== pullPointerId)
+                    return;
+                isPullArmed = false;
+                if (!isPulling)
+                    return;
+                isPulling = false;
+                scrollerElement.style.userSelect = '';
+                if (scrollerElement.hasPointerCapture(pointerEvent.pointerId))
+                    scrollerElement.releasePointerCapture(pointerEvent.pointerId);
+                if (pullDistance >= PULL_THRESHOLD && pointerEvent.type === 'pointerup')
+                    runRefresh();
+                else
+                    renderPull(0, true);
+            };
+            refreshButton.addEventListener('click', handleRefreshClick);
+            backPill.addEventListener('click', handlePillClick);
+            backPill.addEventListener('pointerenter', handlePillEnter);
+            backPill.addEventListener('pointerleave', handlePillLeave);
+            backPill.addEventListener('focus', handlePillFocus);
+            backPill.addEventListener('blur', handlePillBlur);
+            scrollerElement.addEventListener('scroll', handleScroll, { passive: true });
+            scrollerElement.addEventListener('pointerdown', handlePointerDown);
+            scrollerElement.addEventListener('pointermove', handlePointerMove);
+            scrollerElement.addEventListener('pointerup', handlePointerEnd);
+            scrollerElement.addEventListener('pointercancel', handlePointerEnd);
+            // Start partway down the feed so the jump back is obvious.
+            let isMounted = true;
+            function scrollToStartRow() {
+                const startRow = listRows()[options.startRowIndex];
+                if (startRow)
+                    scrollerElement.scrollTop = startRow.offsetTop;
+                scrollerElement.style.touchAction = scrollerElement.scrollTop <= 0 ? 'pan-x pan-down' : 'pan-y';
+            }
+            scrollToStartRow();
+            const initialScrollTop = scrollerElement.scrollTop;
+            // Web fonts can change row heights after the first layout; re-align if the reader has not moved yet.
+            (_a = document.fonts) === null || _a === void 0 ? void 0 : _a.ready.then(() => {
+                if (isMounted && scrollerElement.scrollTop === initialScrollTop && !savedAnchor)
+                    scrollToStartRow();
+            });
+            renderPull(0, false);
+            return () => {
+                isMounted = false;
+                window.clearTimeout(refreshTimerId);
+                window.clearTimeout(programmaticTimerId);
+                stopCountdown();
+                countdownAnimation === null || countdownAnimation === void 0 ? void 0 : countdownAnimation.cancel();
+                refreshButton.removeEventListener('click', handleRefreshClick);
+                backPill.removeEventListener('click', handlePillClick);
+                backPill.removeEventListener('pointerenter', handlePillEnter);
+                backPill.removeEventListener('pointerleave', handlePillLeave);
+                backPill.removeEventListener('focus', handlePillFocus);
+                backPill.removeEventListener('blur', handlePillBlur);
+                scrollerElement.removeEventListener('scroll', handleScroll);
+                scrollerElement.removeEventListener('pointerdown', handlePointerDown);
+                scrollerElement.removeEventListener('pointermove', handlePointerMove);
+                scrollerElement.removeEventListener('pointerup', handlePointerEnd);
+                scrollerElement.removeEventListener('pointercancel', handlePointerEnd);
+            };
+        }
+
+        mount(document.querySelector('[data-tessera-root]'), { pillDurationMs: 6000, refreshDelayMs: 900, startRowIndex: 5 })
+      })()
+    </script>
+  </body>
+</html>

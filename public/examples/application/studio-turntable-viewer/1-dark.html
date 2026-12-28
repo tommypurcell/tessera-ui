@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="en" class="dark bg-gray-950 font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Studio Turntable Viewer (dark)</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-xl bg-gray-950 p-6">
+    <section data-tessera-root class="w-full overflow-hidden rounded-2xl border border-gray-800 bg-[radial-gradient(120%_60%_at_50%_0%,#1b1214_0%,#0d0d10_60%)] text-left" aria-label="Product turntable viewer">
+      <header class="flex items-start justify-between gap-3 px-5 pb-3 pt-4">
+        <div class="min-w-0">
+          <h3 class="truncate text-sm font-semibold text-white">Ruby drupe cluster</h3>
+          <p class="mt-0.5 text-xs text-gray-400">Procedural study, drag to turn</p>
+        </div>
+        <p class="shrink-0 rounded-full px-2 py-0.5 font-mono text-xs tabular-nums ring-1 bg-black/55 text-gray-200 ring-white/15"><span class="sr-only">Zoom </span><span data-zoom-label>1.0×</span></p>
+      </header>
+      <div class="relative mx-4">
+        <div data-viewer tabindex="0" role="group" aria-label="3D viewer. Drag to rotate. Arrow keys turn the object, plus and minus zoom, Home resets." class="relative aspect-[10/9] w-full cursor-grab touch-none select-none overflow-hidden rounded-xl active:cursor-grabbing focus-visible:outline-2 focus-visible:outline-offset-2 ring-1 ring-white/10 focus-visible:outline-rose-300">
+          <canvas data-canvas class="absolute inset-0 size-full" aria-hidden="true"></canvas>
+          <canvas data-fallback-canvas hidden class="absolute inset-0 size-full" aria-hidden="true"></canvas>
+        </div>
+        <div class="pointer-events-none absolute right-2 top-2 flex flex-col gap-1.5">
+          <button type="button" data-zoom-in aria-label="Zoom in" class="pointer-events-auto flex size-8 items-center justify-center rounded-full text-lg font-medium leading-none ring-1 backdrop-blur transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 bg-black/55 text-gray-100 ring-white/20 hover:bg-black/75 disabled:opacity-40 focus-visible:outline-rose-300"><span aria-hidden="true">+</span></button>
+          <button type="button" data-zoom-out aria-label="Zoom out" class="pointer-events-auto flex size-8 items-center justify-center rounded-full text-lg font-medium leading-none ring-1 backdrop-blur transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 bg-black/55 text-gray-100 ring-white/20 hover:bg-black/75 disabled:opacity-40 focus-visible:outline-rose-300"><span aria-hidden="true">&minus;</span></button>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-1 px-3 pb-4 pt-3" role="radiogroup" aria-label="Backdrop">
+        <button type="button" role="radio" aria-checked="false" tabindex="-1" data-backdrop="white" class="inline-flex items-center gap-1.5 rounded-full border py-1 pl-1 pr-2 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 border-gray-700 bg-gray-900/60 text-gray-300 hover:border-gray-500 hover:text-white aria-checked:border-rose-300 aria-checked:bg-rose-300 aria-checked:text-gray-950 focus-visible:outline-rose-300"><span class="size-3.5 rounded-full ring-1 bg-[#f4f4f6] ring-white/30" aria-hidden="true"></span>Studio white</button>
+        <button type="button" role="radio" aria-checked="true" tabindex="0" data-backdrop="charcoal" class="inline-flex items-center gap-1.5 rounded-full border py-1 pl-1 pr-2 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 border-gray-700 bg-gray-900/60 text-gray-300 hover:border-gray-500 hover:text-white aria-checked:border-rose-300 aria-checked:bg-rose-300 aria-checked:text-gray-950 focus-visible:outline-rose-300"><span class="size-3.5 rounded-full ring-1 bg-[#17181b] ring-white/30" aria-hidden="true"></span>Charcoal</button>
+        <button type="button" role="radio" aria-checked="false" tabindex="-1" data-backdrop="slate" class="inline-flex items-center gap-1.5 rounded-full border py-1 pl-1 pr-2 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 border-gray-700 bg-gray-900/60 text-gray-300 hover:border-gray-500 hover:text-white aria-checked:border-rose-300 aria-checked:bg-rose-300 aria-checked:text-gray-950 focus-visible:outline-rose-300"><span class="size-3.5 rounded-full ring-1 bg-[#2b3544] ring-white/30" aria-hidden="true"></span>Slate</button>
+      </div>
+      <p data-status class="sr-only" aria-live="polite"></p>
+    </section>
+
+    <script>
+      ;(function () {
+        "use strict";
+        const BEAD_RADIUS = 0.212;
+        const TAPER_AMOUNT = 0.14;
+        const HORIZONTAL_SCALE = 0.9;
+        const VERTICAL_SCALE = 1.1;
+        const CENTER_LIFT = 0.15;
+        const MIN_DISTANCE = 1.95;
+        const MAX_DISTANCE = 4.6;
+        const FOCAL_LENGTH = 2.4;
+        const MIN_PITCH = -0.12;
+        const MAX_PITCH = 0.9;
+        const IDLE_RESUME_DELAY_MS = 1800;
+        const KEY_TURN_RADIANS = 0.2;
+        const ZOOM_BUTTON_STEP = 0.25;
+        // Polar angle from the top and the number of drupelets in each ring; the bottom stays open like a berry.
+        const BEAD_RINGS = [
+            { polar: 0, count: 1 },
+            { polar: 0.44, count: 6 },
+            { polar: 0.86, count: 11 },
+            { polar: 1.27, count: 14 },
+            { polar: 1.66, count: 15 },
+            { polar: 2.04, count: 14 },
+            { polar: 2.4, count: 10 },
+        ];
+        const BACKDROP_PRESETS = {
+            white: { label: 'Studio white', background: [0.957, 0.957, 0.965], environmentBase: 0.95, keyStrength: 2.3, rimStrength: 0.5, rimTint: [1, 0.9, 0.9], shadowStrength: 0.55, poolStrength: 0 },
+            charcoal: { label: 'Charcoal', background: [0.085, 0.09, 0.1], environmentBase: 0.1, keyStrength: 3.8, rimStrength: 3.6, rimTint: [1, 0.55, 0.5], shadowStrength: 0.9, poolStrength: 0.1 },
+            slate: { label: 'Slate', background: [0.17, 0.21, 0.27], environmentBase: 0.35, keyStrength: 2.9, rimStrength: 1.9, rimTint: [0.7, 0.85, 1], shadowStrength: 0.75, poolStrength: 0.09 },
+        };
+        function clampNumber(value, lowest, highest) {
+            return Math.max(lowest, Math.min(highest, value));
+        }
+        function easeInOut(progressValue) {
+            return progressValue * progressValue * (3 - 2 * progressValue);
+        }
+        function formatFloat(value) {
+            return Number.isInteger(value) ? value.toFixed(1) : String(value);
+        }
+        function smoothStep(edgeStart, edgeEnd, value) {
+            const progressValue = clampNumber((value - edgeStart) / (edgeEnd - edgeStart), 0, 1);
+            return progressValue * progressValue * (3 - 2 * progressValue);
+        }
+        function listBeadCenters() {
+            const centerList = [];
+            BEAD_RINGS.forEach(({ polar, count }, ringIndex) => {
+                for (let beadIndex = 0; beadIndex < count; beadIndex++) {
+                    const beadAngle = ((beadIndex + (ringIndex % 2) * 0.5) / count) * Math.PI * 2;
+                    centerList.push({
+                        x: Math.sin(polar) * Math.cos(beadAngle) * HORIZONTAL_SCALE * (1 - TAPER_AMOUNT * smoothStep(1.3, 2.5, polar)),
+                        y: Math.cos(polar) * VERTICAL_SCALE - CENTER_LIFT,
+                        z: Math.sin(polar) * Math.sin(beadAngle) * HORIZONTAL_SCALE * (1 - TAPER_AMOUNT * smoothStep(1.3, 2.5, polar)),
+                    });
+                }
+            });
+            return centerList;
+        }
+        function buildFragmentSource() {
+            const ringLines = BEAD_RINGS.slice(1)
+                .map(({ polar, count }, ringIndex) => `  sceneDistance = smoothMin(sceneDistance, ringBeads(point, angle, ${formatFloat(polar)}, ${formatFloat(count)}, ${ringIndex % 2 === 0 ? '0.5' : '0.0'}), 0.06);`)
+                .join('\n');
+            return `
+        #ifdef GL_FRAGMENT_PRECISION_HIGH
+        precision highp float;
+        #else
+        precision mediump float;
+        #endif
+        uniform vec2 uResolution;
+        uniform float uYaw;
+        uniform float uPitch;
+        uniform float uDistance;
+        uniform vec3 uBackground;
+        uniform vec3 uRimTint;
+        uniform float uEnvironmentBase;
+        uniform float uKeyStrength;
+        uniform float uRimStrength;
+        uniform float uShadowStrength;
+        uniform float uPoolStrength;
+        const float BEAD_RADIUS = ${BEAD_RADIUS};
+        const float TAU = 6.2831853;
+        const float FLOOR_HEIGHT = -1.22;
+        const vec3 KEY_DIRECTION = vec3(-0.4111, 0.6247, 0.6638);
+        const vec3 RIM_DIRECTION = vec3(0.5121, 0.4268, -0.7439);
+        vec3 rotateY(vec3 vector, float angle) {
+          float cosine = cos(angle);
+          float sine = sin(angle);
+          return vec3(cosine * vector.x + sine * vector.z, vector.y, -sine * vector.x + cosine * vector.z);
+        }
+        float smoothMin(float first, float second, float smoothness) {
+          float blend = clamp(0.5 + 0.5 * (second - first) / smoothness, 0.0, 1.0);
+          return mix(second, first, blend) - smoothness * blend * (1.0 - blend);
+        }
+        float ringBeads(vec3 point, float angle, float polar, float count, float phase) {
+          float cell = TAU / count;
+          float cellIndex = floor(angle / cell - phase);
+          float best = 1e5;
+          float ringWidth = ${HORIZONTAL_SCALE} * (1.0 - ${TAPER_AMOUNT} * smoothstep(1.3, 2.5, polar));
+          for (int offsetIndex = 0; offsetIndex < 2; offsetIndex++) {
+            float beadAngle = (cellIndex + float(offsetIndex) + phase) * cell;
+            vec3 center = vec3(sin(polar) * cos(beadAngle) * ringWidth, cos(polar) * ${VERTICAL_SCALE} - ${CENTER_LIFT}, sin(polar) * sin(beadAngle) * ringWidth);
+            best = min(best, length(point - center) - BEAD_RADIUS);
+          }
+          return best;
+        }
+        float mapScene(vec3 point) {
+          float angle = atan(point.z, point.x);
+          float sceneDistance = length(point - vec3(0.0, ${VERTICAL_SCALE - CENTER_LIFT}, 0.0)) - BEAD_RADIUS;
+        ${ringLines}
+          return sceneDistance;
+        }
+        vec3 estimateNormal(vec3 point) {
+          vec2 offsetPair = vec2(1.0, -1.0) * 0.5773 * 0.0011;
+          return normalize(offsetPair.xyy * mapScene(point + offsetPair.xyy) + offsetPair.yyx * mapScene(point + offsetPair.yyx) + offsetPair.yxy * mapScene(point + offsetPair.yxy) + offsetPair.xxx * mapScene(point + offsetPair.xxx));
+        }
+        float estimateOcclusion(vec3 point, vec3 normal) {
+          float occlusion = 0.0;
+          float weight = 1.0;
+          for (int sampleIndex = 0; sampleIndex < 4; sampleIndex++) {
+            float height = 0.02 + 0.07 * float(sampleIndex);
+            occlusion += (height - mapScene(point + normal * height)) * weight;
+            weight *= 0.8;
+          }
+          return clamp(1.0 - 3.4 * occlusion, 0.0, 1.0);
+        }
+        vec3 sampleEnvironment(vec3 direction) {
+          float upness = direction.y * 0.5 + 0.5;
+          vec3 color = uBackground * uEnvironmentBase * (0.35 + 0.65 * upness);
+          color += vec3(1.0, 0.97, 0.92) * smoothstep(0.8, 0.93, dot(direction, KEY_DIRECTION)) * uKeyStrength * 1.2;
+          color += vec3(0.8, 0.9, 1.0) * smoothstep(0.9, 0.97, dot(direction, normalize(vec3(0.9, 0.25, 0.2)))) * uKeyStrength * 0.5;
+          color += uRimTint * smoothstep(0.85, 0.95, dot(direction, RIM_DIRECTION)) * uRimStrength * 1.5;
+          return color * mix(0.55, 1.0, smoothstep(-0.4, 0.2, direction.y));
+        }
+        void main() {
+          vec2 uv = (gl_FragCoord.xy - 0.5 * uResolution) / (0.5 * uResolution.y);
+          vec3 cameraOrigin = uDistance * vec3(0.0, sin(uPitch), cos(uPitch));
+          vec3 forward = normalize(-cameraOrigin);
+          vec3 right = normalize(cross(forward, vec3(0.0, 1.0, 0.0)));
+          vec3 up = cross(right, forward);
+          vec3 rayDirection = normalize(forward * ${FOCAL_LENGTH} + right * uv.x + up * uv.y);
+          // Backdrop with a contact shadow and a soft pool of light on the floor.
+          vec3 backdrop = uBackground * (1.0 - 0.2 * dot(uv, uv) * 0.5);
+          if (rayDirection.y < -0.0001) {
+            float floorDistance = (FLOOR_HEIGHT - cameraOrigin.y) / rayDirection.y;
+            vec2 floorPoint = (cameraOrigin + rayDirection * floorDistance).xz;
+            float shadow = exp(-dot(floorPoint, floorPoint) * 1.5) * 0.65 + exp(-dot(floorPoint, floorPoint) * 6.0) * 0.35;
+            float fade = 1.0 - smoothstep(6.0, 16.0, floorDistance);
+            backdrop *= 1.0 - shadow * uShadowStrength * fade;
+            backdrop += vec3(0.9, 0.95, 1.0) * uPoolStrength * exp(-dot(floorPoint - vec2(-0.6, 0.5), floorPoint - vec2(-0.6, 0.5)) * 0.22) * fade;
+          }
+          vec3 color = backdrop;
+          float boundB = dot(cameraOrigin, rayDirection);
+          float boundDiscriminant = boundB * boundB - (dot(cameraOrigin, cameraOrigin) - 2.25);
+          if (boundDiscriminant > 0.0) {
+            float rayDistance = max(0.0, -boundB - sqrt(boundDiscriminant));
+            float farDistance = -boundB + sqrt(boundDiscriminant);
+            vec3 objectOrigin = rotateY(cameraOrigin, -uYaw);
+            vec3 objectDirection = rotateY(rayDirection, -uYaw);
+            bool isHit = false;
+            for (int stepIndex = 0; stepIndex < 80; stepIndex++) {
+              float stepDistance = mapScene(objectOrigin + objectDirection * rayDistance);
+              if (stepDistance < 0.0006) { isHit = true; break; }
+              rayDistance += stepDistance * 0.92;
+              if (rayDistance > farDistance) break;
+            }
+            if (isHit) {
+              vec3 hitPoint = objectOrigin + objectDirection * rayDistance;
+              vec3 normal = estimateNormal(hitPoint);
+              // A fine, fuzzy micro surface that only shows up in macro.
+              normal = normalize(normal + 0.03 * vec3(sin(hitPoint.y * 83.0 + hitPoint.z * 47.0), sin(hitPoint.z * 79.0 + hitPoint.x * 61.0), sin(hitPoint.x * 91.0 + hitPoint.y * 57.0)));
+              float occlusion = estimateOcclusion(hitPoint, normal);
+              vec3 worldNormal = rotateY(normal, uYaw);
+              vec3 viewDirection = -rayDirection;
+              float facing = clamp(dot(worldNormal, viewDirection), 0.0, 1.0);
+              vec3 backdropLinear = pow(uBackground, vec3(2.2));
+              vec3 albedo = vec3(0.34, 0.002, 0.022);
+              float keyWrap = clamp((dot(worldNormal, KEY_DIRECTION) + 0.5) / 1.5, 0.0, 1.0);
+              float fillWrap = clamp(dot(worldNormal, normalize(vec3(0.9, 0.1, 0.4))) * 0.5 + 0.5, 0.0, 1.0);
+              vec3 diffuse = albedo * (backdropLinear * uEnvironmentBase * 0.7 * (0.55 + 0.45 * worldNormal.y) + vec3(1.0, 0.96, 0.9) * keyWrap * keyWrap * uKeyStrength * 0.5 + vec3(0.7, 0.8, 1.0) * fillWrap * fillWrap * 0.12) * occlusion;
+              // Subsurface style glow: light bleeding through the flesh toward the rim and from behind.
+              float translucency = pow(clamp(dot(rayDirection, RIM_DIRECTION), 0.0, 1.0), 2.0) * (1.0 - facing * 0.6) * uRimStrength * 0.7;
+              vec3 scatter = vec3(1.0, 0.04, 0.03) * (pow(keyWrap, 1.6) * uKeyStrength * 0.05 + translucency * 0.7 + pow(1.0 - facing, 2.2) * 0.07) * (0.35 + 0.65 * occlusion);
+              float fresnel = 0.05 + 0.95 * pow(1.0 - facing, 5.0);
+              vec3 specular = sampleEnvironment(reflect(rayDirection, worldNormal)) * fresnel * (0.4 + 0.6 * occlusion);
+              vec3 rimLight = uRimTint * uRimStrength * pow(1.0 - facing, 2.5) * clamp(dot(worldNormal, RIM_DIRECTION) * 0.5 + 0.5, 0.0, 1.0);
+              vec3 linearColor = diffuse + scatter + specular + rimLight;
+              color = pow(1.0 - exp(-linearColor * 1.1), vec3(1.0 / 2.2));
+            }
+          }
+          float dither = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5;
+          gl_FragColor = vec4(color + dither / 255.0, 1.0);
+        }
+        `;
+        }
+        const VERTEX_SOURCE = 'attribute vec2 aPosition; void main() { gl_Position = vec4(aPosition, 0.0, 1.0); }';
+        const UNIFORM_NAME_LIST = ['uResolution', 'uYaw', 'uPitch', 'uDistance', 'uBackground', 'uRimTint', 'uEnvironmentBase', 'uKeyStrength', 'uRimStrength', 'uShadowStrength', 'uPoolStrength'];
+        function mount(root, options) {
+            var _a;
+            const viewerElement = root.querySelector('[data-viewer]');
+            const glCanvas = root.querySelector('[data-canvas]');
+            const fallbackCanvas = root.querySelector('[data-fallback-canvas]');
+            const zoomInButton = root.querySelector('[data-zoom-in]');
+            const zoomOutButton = root.querySelector('[data-zoom-out]');
+            const zoomLabel = root.querySelector('[data-zoom-label]');
+            const statusDisplay = root.querySelector('[data-status]');
+            const backdropButtonList = Array.from(root.querySelectorAll('[data-backdrop]'));
+            const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+            const isReducedMotion = () => motionQuery.matches;
+            const beadCenterList = listBeadCenters();
+            const activePointerMap = new Map();
+            let glContext = null;
+            let shaderProgram = null;
+            let vertexBuffer = null;
+            const uniformMap = {};
+            let fallbackContext = null;
+            let renderScale = Math.min(window.devicePixelRatio || 1, 2);
+            let canvasWidth = 1;
+            let canvasHeight = 1;
+            let yawAngle = 0.6;
+            let pitchAngle = 0.3;
+            let yawVelocity = 0;
+            let zoomLevel = 0;
+            let zoomTarget = 0;
+            let isDragging = false;
+            let lastInteractionTime = 0;
+            let lastPointerX = 0;
+            let lastPointerY = 0;
+            let lastMoveTime = 0;
+            let lastPinchDistance = 0;
+            let isVisible = true;
+            let frameId = 0;
+            let lastFrameTime = performance.now();
+            let slowFrameCount = 0;
+            let activeBackdropKey = ((_a = backdropButtonList.find((button) => button.getAttribute('aria-checked') === 'true')) === null || _a === void 0 ? void 0 : _a.dataset.backdrop) || 'white';
+            let currentPreset = JSON.parse(JSON.stringify(BACKDROP_PRESETS[activeBackdropKey]));
+            function compileShader(shaderType, sourceText) {
+                const shaderObject = glContext.createShader(shaderType);
+                glContext.shaderSource(shaderObject, sourceText);
+                glContext.compileShader(shaderObject);
+                if (!glContext.getShaderParameter(shaderObject, glContext.COMPILE_STATUS))
+                    return null;
+                return shaderObject;
+            }
+            function setUpWebGl() {
+                glContext = glCanvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' });
+                if (!glContext)
+                    return false;
+                const vertexShader = compileShader(glContext.VERTEX_SHADER, VERTEX_SOURCE);
+                const fragmentShader = compileShader(glContext.FRAGMENT_SHADER, buildFragmentSource());
+                if (!vertexShader || !fragmentShader)
+                    return false;
+                shaderProgram = glContext.createProgram();
+                glContext.attachShader(shaderProgram, vertexShader);
+                glContext.attachShader(shaderProgram, fragmentShader);
+                glContext.linkProgram(shaderProgram);
+                if (!glContext.getProgramParameter(shaderProgram, glContext.LINK_STATUS))
+                    return false;
+                glContext.useProgram(shaderProgram);
+                vertexBuffer = glContext.createBuffer();
+                glContext.bindBuffer(glContext.ARRAY_BUFFER, vertexBuffer);
+                glContext.bufferData(glContext.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), glContext.STATIC_DRAW);
+                const positionLocation = glContext.getAttribLocation(shaderProgram, 'aPosition');
+                glContext.enableVertexAttribArray(positionLocation);
+                glContext.vertexAttribPointer(positionLocation, 2, glContext.FLOAT, false, 0, 0);
+                UNIFORM_NAME_LIST.forEach((uniformName) => {
+                    uniformMap[uniformName] = glContext.getUniformLocation(shaderProgram, uniformName);
+                });
+                return true;
+            }
+            function switchToFallback() {
+                glContext = null;
+                glCanvas.hidden = true;
+                fallbackCanvas.hidden = false;
+                fallbackContext = fallbackCanvas.getContext('2d');
+                resizeCanvas();
+            }
+            function resizeCanvas() {
+                const viewerBox = viewerElement.getBoundingClientRect();
+                canvasWidth = Math.max(1, viewerBox.width);
+                canvasHeight = Math.max(1, viewerBox.height);
+                const targetCanvas = glContext ? glCanvas : fallbackCanvas;
+                targetCanvas.width = Math.round(canvasWidth * renderScale);
+                targetCanvas.height = Math.round(canvasHeight * renderScale);
+                if (glContext)
+                    glContext.viewport(0, 0, targetCanvas.width, targetCanvas.height);
+            }
+            function getDistance() {
+                return MAX_DISTANCE - (MAX_DISTANCE - MIN_DISTANCE) * easeInOut(zoomLevel);
+            }
+            function updateZoomLabel() {
+                const magnification = (MAX_DISTANCE - 1.15) / (getDistance() - 1.15);
+                zoomLabel.textContent = magnification.toFixed(1) + '×';
+                zoomInButton.disabled = zoomTarget >= 0.999;
+                zoomOutButton.disabled = zoomTarget <= 0.001;
+            }
+            function drawWebGl() {
+                const gl = glContext;
+                gl.uniform2f(uniformMap.uResolution, glCanvas.width, glCanvas.height);
+                gl.uniform1f(uniformMap.uYaw, yawAngle);
+                gl.uniform1f(uniformMap.uPitch, pitchAngle);
+                gl.uniform1f(uniformMap.uDistance, getDistance());
+                gl.uniform3fv(uniformMap.uBackground, currentPreset.background);
+                gl.uniform3fv(uniformMap.uRimTint, currentPreset.rimTint);
+                gl.uniform1f(uniformMap.uEnvironmentBase, currentPreset.environmentBase);
+                gl.uniform1f(uniformMap.uKeyStrength, currentPreset.keyStrength);
+                gl.uniform1f(uniformMap.uRimStrength, currentPreset.rimStrength);
+                gl.uniform1f(uniformMap.uShadowStrength, currentPreset.shadowStrength);
+                gl.uniform1f(uniformMap.uPoolStrength, currentPreset.poolStrength);
+                gl.drawArrays(gl.TRIANGLES, 0, 3);
+            }
+            function toCssColor(rgbFraction, brightness) {
+                return 'rgb(' + rgbFraction.map((channel) => Math.round(clampNumber(channel * brightness, 0, 1) * 255)).join(',') + ')';
+            }
+            // Fallback: the same beads as shaded 2D spheres, sorted far to near.
+            function drawFallback() {
+                const context = fallbackContext;
+                const width = fallbackCanvas.width;
+                const height = fallbackCanvas.height;
+                const backgroundColor = currentPreset.background;
+                const backdropGradient = context.createRadialGradient(width / 2, height * 0.45, 0, width / 2, height * 0.45, Math.max(width, height) * 0.75);
+                backdropGradient.addColorStop(0, toCssColor(backgroundColor, 1.08));
+                backdropGradient.addColorStop(1, toCssColor(backgroundColor, 0.8));
+                context.fillStyle = backdropGradient;
+                context.fillRect(0, 0, width, height);
+                const distance = getDistance();
+                const pixelsPerUnit = height / 2;
+                const yawCosine = Math.cos(yawAngle);
+                const yawSine = Math.sin(yawAngle);
+                const pitchCosine = Math.cos(pitchAngle);
+                const pitchSine = Math.sin(pitchAngle);
+                const projectedList = beadCenterList.map((beadCenter) => {
+                    const worldX = yawCosine * beadCenter.x + yawSine * beadCenter.z;
+                    const worldZ = -yawSine * beadCenter.x + yawCosine * beadCenter.z;
+                    const cameraY = beadCenter.y * pitchCosine - worldZ * pitchSine;
+                    const cameraZ = beadCenter.y * pitchSine + worldZ * pitchCosine;
+                    const depth = distance - cameraZ;
+                    const scale = (FOCAL_LENGTH * pixelsPerUnit) / depth;
+                    return { screenX: width / 2 + worldX * scale, screenY: height / 2 - cameraY * scale, radius: BEAD_RADIUS * scale, depth };
+                });
+                const shadowScale = (FOCAL_LENGTH * pixelsPerUnit) / distance;
+                context.fillStyle = 'rgba(0,0,0,' + (0.28 * currentPreset.shadowStrength).toFixed(3) + ')';
+                context.beginPath();
+                context.ellipse(width / 2, height / 2 + shadowScale * 1.2 * Math.max(0.35, pitchSine + 0.3), shadowScale * 0.95, shadowScale * 0.22, 0, 0, Math.PI * 2);
+                context.fill();
+                projectedList.sort((first, second) => second.depth - first.depth);
+                const lightBoost = 0.7 + currentPreset.keyStrength * 0.12;
+                for (const projectedBead of projectedList) {
+                    const sphereGradient = context.createRadialGradient(projectedBead.screenX - projectedBead.radius * 0.35, projectedBead.screenY - projectedBead.radius * 0.4, projectedBead.radius * 0.05, projectedBead.screenX, projectedBead.screenY, projectedBead.radius);
+                    sphereGradient.addColorStop(0, 'rgb(255,214,220)');
+                    sphereGradient.addColorStop(0.18, toCssColor([0.9, 0.12, 0.2], lightBoost));
+                    sphereGradient.addColorStop(0.7, toCssColor([0.55, 0.03, 0.09], lightBoost));
+                    sphereGradient.addColorStop(1, toCssColor([0.2, 0.0, 0.03], 1));
+                    context.fillStyle = sphereGradient;
+                    context.beginPath();
+                    context.arc(projectedBead.screenX, projectedBead.screenY, projectedBead.radius, 0, Math.PI * 2);
+                    context.fill();
+                }
+            }
+            function renderScene() {
+                if (glContext)
+                    drawWebGl();
+                else if (fallbackContext)
+                    drawFallback();
+            }
+            function blendPreset(deltaScale) {
+                const targetPreset = BACKDROP_PRESETS[activeBackdropKey];
+                const blendAmount = isReducedMotion() ? 1 : Math.min(1, 0.12 * deltaScale);
+                let isSettled = true;
+                const blendList = (currentList, targetList) => {
+                    targetList.forEach((targetValue, valueIndex) => {
+                        currentList[valueIndex] += (targetValue - currentList[valueIndex]) * blendAmount;
+                        if (Math.abs(targetValue - currentList[valueIndex]) > 0.002)
+                            isSettled = false;
+                    });
+                };
+                blendList(currentPreset.background, targetPreset.background);
+                blendList(currentPreset.rimTint, targetPreset.rimTint);
+                const scalarKeyList = ['environmentBase', 'keyStrength', 'rimStrength', 'shadowStrength', 'poolStrength'];
+                scalarKeyList.forEach((scalarKey) => {
+                    currentPreset[scalarKey] += (targetPreset[scalarKey] - currentPreset[scalarKey]) * blendAmount;
+                    if (Math.abs(targetPreset[scalarKey] - currentPreset[scalarKey]) > 0.002)
+                        isSettled = false;
+                });
+                return isSettled;
+            }
+            function runFrame(frameTime) {
+                frameId = 0;
+                const deltaSeconds = Math.min(0.05, (frameTime - lastFrameTime) / 1000);
+                const deltaScale = deltaSeconds * 60;
+                lastFrameTime = frameTime;
+                const isStill = isReducedMotion();
+                const isPresetSettled = blendPreset(deltaScale);
+                const zoomGap = zoomTarget - zoomLevel;
+                zoomLevel = isStill || Math.abs(zoomGap) < 0.0005 ? zoomTarget : zoomLevel + zoomGap * Math.min(1, 0.14 * deltaScale);
+                let isMoving = Math.abs(zoomGap) > 0.0005 || !isPresetSettled || isDragging;
+                if (!isStill && !isDragging) {
+                    const isIdle = options.isIdleSpinning && frameTime - lastInteractionTime > IDLE_RESUME_DELAY_MS;
+                    const restingVelocity = isIdle ? options.idleSpinSpeed : 0;
+                    yawVelocity += (restingVelocity - yawVelocity) * Math.min(1, 0.035 * deltaScale);
+                    yawAngle += yawVelocity * deltaSeconds;
+                    if (isIdle || Math.abs(yawVelocity) > 0.002)
+                        isMoving = true;
+                }
+                updateZoomLabel();
+                renderScene();
+                // Step the render resolution down if the device is struggling.
+                if (glContext && deltaSeconds > 0.04)
+                    slowFrameCount += 1;
+                else
+                    slowFrameCount = Math.max(0, slowFrameCount - 1);
+                if (slowFrameCount > 24 && renderScale > 0.6) {
+                    slowFrameCount = 0;
+                    renderScale *= 0.8;
+                    resizeCanvas();
+                }
+                if (isVisible && isMoving && !isStill)
+                    frameId = requestAnimationFrame(runFrame);
+            }
+            function requestFrame() {
+                if (!frameId && isVisible) {
+                    lastFrameTime = performance.now();
+                    frameId = requestAnimationFrame(runFrame);
+                }
+            }
+            function noteInteraction() {
+                lastInteractionTime = performance.now();
+            }
+            function announceStatus(message) {
+                statusDisplay.textContent = message;
+            }
+            function turnBy(yawChange, pitchChange) {
+                yawAngle += yawChange;
+                pitchAngle = clampNumber(pitchAngle + pitchChange, MIN_PITCH, MAX_PITCH);
+                noteInteraction();
+                requestFrame();
+            }
+            function changeZoom(zoomChange) {
+                zoomTarget = clampNumber(zoomTarget + zoomChange, 0, 1);
+                noteInteraction();
+                updateZoomLabel();
+                requestFrame();
+            }
+            function selectBackdrop(nextBackdropKey) {
+                activeBackdropKey = nextBackdropKey;
+                backdropButtonList.forEach((backdropButton) => {
+                    const isActive = backdropButton.dataset.backdrop === nextBackdropKey;
+                    backdropButton.setAttribute('aria-checked', String(isActive));
+                    backdropButton.tabIndex = isActive ? 0 : -1;
+                });
+                announceStatus('Backdrop: ' + BACKDROP_PRESETS[nextBackdropKey].label + '.');
+                requestFrame();
+            }
+            const handlePointerDown = (pointerEvent) => {
+                activePointerMap.set(pointerEvent.pointerId, { x: pointerEvent.clientX, y: pointerEvent.clientY });
+                viewerElement.setPointerCapture(pointerEvent.pointerId);
+                isDragging = activePointerMap.size === 1;
+                lastPointerX = pointerEvent.clientX;
+                lastPointerY = pointerEvent.clientY;
+                lastMoveTime = performance.now();
+                yawVelocity = 0;
+                if (activePointerMap.size === 2) {
+                    const [firstPointer, secondPointer] = Array.from(activePointerMap.values());
+                    lastPinchDistance = Math.hypot(firstPointer.x - secondPointer.x, firstPointer.y - secondPointer.y);
+                }
+                viewerElement.dataset.isDragging = 'true';
+                noteInteraction();
+                requestFrame();
+            };
+            const handlePointerMove = (pointerEvent) => {
+                if (!activePointerMap.has(pointerEvent.pointerId))
+                    return;
+                activePointerMap.set(pointerEvent.pointerId, { x: pointerEvent.clientX, y: pointerEvent.clientY });
+                if (activePointerMap.size === 2) {
+                    const [firstPointer, secondPointer] = Array.from(activePointerMap.values());
+                    const pinchDistance = Math.hypot(firstPointer.x - secondPointer.x, firstPointer.y - secondPointer.y);
+                    changeZoom((pinchDistance - lastPinchDistance) * 0.004);
+                    lastPinchDistance = pinchDistance;
+                    return;
+                }
+                const nowTime = performance.now();
+                const moveX = pointerEvent.clientX - lastPointerX;
+                const moveY = pointerEvent.clientY - lastPointerY;
+                const zoomSlowdown = 1 - zoomLevel * 0.6;
+                yawAngle += moveX * 0.012 * zoomSlowdown;
+                pitchAngle = clampNumber(pitchAngle + moveY * 0.006, MIN_PITCH, MAX_PITCH);
+                const elapsedSeconds = Math.max(0.008, (nowTime - lastMoveTime) / 1000);
+                yawVelocity = clampNumber(yawVelocity * 0.5 + ((moveX * 0.012 * zoomSlowdown) / elapsedSeconds) * 0.5, -9, 9);
+                lastPointerX = pointerEvent.clientX;
+                lastPointerY = pointerEvent.clientY;
+                lastMoveTime = nowTime;
+                noteInteraction();
+                requestFrame();
+            };
+            const handlePointerEnd = (pointerEvent) => {
+                activePointerMap.delete(pointerEvent.pointerId);
+                isDragging = false;
+                if (performance.now() - lastMoveTime > 90)
+                    yawVelocity = 0;
+                if (activePointerMap.size === 0)
+                    viewerElement.dataset.isDragging = 'false';
+                noteInteraction();
+                requestFrame();
+            };
+            const handleWheel = (wheelEvent) => {
+                // Plain scrolling keeps scrolling the page; Ctrl, pinch or a focused viewer zooms.
+                const canZoom = wheelEvent.ctrlKey || document.activeElement === viewerElement;
+                if (!canZoom)
+                    return;
+                wheelEvent.preventDefault();
+                changeZoom(-wheelEvent.deltaY * (wheelEvent.ctrlKey ? 0.01 : 0.0015));
+            };
+            const handleViewerKeyDown = (keyEvent) => {
+                const isHandled = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', '+', '=', '-', '_', 'Home'].includes(keyEvent.key);
+                if (!isHandled)
+                    return;
+                keyEvent.preventDefault();
+                if (keyEvent.key === 'ArrowLeft')
+                    turnBy(-KEY_TURN_RADIANS, 0);
+                else if (keyEvent.key === 'ArrowRight')
+                    turnBy(KEY_TURN_RADIANS, 0);
+                else if (keyEvent.key === 'ArrowUp')
+                    turnBy(0, -0.08);
+                else if (keyEvent.key === 'ArrowDown')
+                    turnBy(0, 0.08);
+                else if (keyEvent.key === '+' || keyEvent.key === '=')
+                    changeZoom(ZOOM_BUTTON_STEP);
+                else if (keyEvent.key === '-' || keyEvent.key === '_')
+                    changeZoom(-ZOOM_BUTTON_STEP);
+                else {
+                    zoomTarget = 0;
+                    pitchAngle = 0.3;
+                    turnBy(0, 0);
+                }
+            };
+            const handleZoomInClick = () => {
+                changeZoom(ZOOM_BUTTON_STEP);
+                announceStatus('Zoom ' + zoomLabel.textContent + '.');
+            };
+            const handleZoomOutClick = () => {
+                changeZoom(-ZOOM_BUTTON_STEP);
+                announceStatus('Zoom ' + zoomLabel.textContent + '.');
+            };
+            const handleBackdropClick = (clickEvent) => {
+                const clickedButton = clickEvent.target.closest('[data-backdrop]');
+                if (clickedButton)
+                    selectBackdrop(clickedButton.dataset.backdrop || 'white');
+            };
+            const handleBackdropKeyDown = (keyEvent) => {
+                const keyOffsetMap = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+                const activeIndex = backdropButtonList.findIndex((button) => button.dataset.backdrop === activeBackdropKey);
+                let nextIndex = activeIndex;
+                if (keyEvent.key in keyOffsetMap)
+                    nextIndex = (activeIndex + keyOffsetMap[keyEvent.key] + backdropButtonList.length) % backdropButtonList.length;
+                else if (keyEvent.key === 'Home')
+                    nextIndex = 0;
+                else if (keyEvent.key === 'End')
+                    nextIndex = backdropButtonList.length - 1;
+                else
+                    return;
+                keyEvent.preventDefault();
+                selectBackdrop(backdropButtonList[nextIndex].dataset.backdrop || 'white');
+                backdropButtonList[nextIndex].focus();
+            };
+            const handleContextLost = (lostEvent) => {
+                lostEvent.preventDefault();
+                switchToFallback();
+                requestFrame();
+            };
+            const handleMotionChange = () => {
+                if (isReducedMotion())
+                    yawVelocity = 0;
+                requestFrame();
+            };
+            const resizeObserver = new ResizeObserver(() => {
+                resizeCanvas();
+                renderScene();
+                requestFrame();
+            });
+            const visibilityObserver = 'IntersectionObserver' in window
+                ? new IntersectionObserver((entryList) => {
+                    isVisible = entryList[entryList.length - 1].isIntersecting;
+                    if (isVisible)
+                        requestFrame();
+                })
+                : null;
+            if (!setUpWebGl())
+                switchToFallback();
+            zoomTarget = zoomLevel;
+            resizeCanvas();
+            updateZoomLabel();
+            selectBackdrop(activeBackdropKey);
+            announceStatus('');
+            viewerElement.addEventListener('pointerdown', handlePointerDown);
+            viewerElement.addEventListener('pointermove', handlePointerMove);
+            viewerElement.addEventListener('pointerup', handlePointerEnd);
+            viewerElement.addEventListener('pointercancel', handlePointerEnd);
+            viewerElement.addEventListener('wheel', handleWheel, { passive: false });
+            viewerElement.addEventListener('keydown', handleViewerKeyDown);
+            glCanvas.addEventListener('webglcontextlost', handleContextLost);
+            zoomInButton.addEventListener('click', handleZoomInClick);
+            zoomOutButton.addEventListener('click', handleZoomOutClick);
+            backdropButtonList.forEach((backdropButton) => {
+                backdropButton.addEventListener('click', handleBackdropClick);
+                backdropButton.addEventListener('keydown', handleBackdropKeyDown);
+            });
+            motionQuery.addEventListener('change', handleMotionChange);
+            resizeObserver.observe(viewerElement);
+            visibilityObserver === null || visibilityObserver === void 0 ? void 0 : visibilityObserver.observe(root);
+            renderScene();
+            requestFrame();
+            return () => {
+                var _a;
+                cancelAnimationFrame(frameId);
+                resizeObserver.disconnect();
+                visibilityObserver === null || visibilityObserver === void 0 ? void 0 : visibilityObserver.disconnect();
+                motionQuery.removeEventListener('change', handleMotionChange);
+                viewerElement.removeEventListener('pointerdown', handlePointerDown);
+                viewerElement.removeEventListener('pointermove', handlePointerMove);
+                viewerElement.removeEventListener('pointerup', handlePointerEnd);
+                viewerElement.removeEventListener('pointercancel', handlePointerEnd);
+                viewerElement.removeEventListener('wheel', handleWheel);
+                viewerElement.removeEventListener('keydown', handleViewerKeyDown);
+                glCanvas.removeEventListener('webglcontextlost', handleContextLost);
+                zoomInButton.removeEventListener('click', handleZoomInClick);
+                zoomOutButton.removeEventListener('click', handleZoomOutClick);
+                backdropButtonList.forEach((backdropButton) => {
+                    backdropButton.removeEventListener('click', handleBackdropClick);
+                    backdropButton.removeEventListener('keydown', handleBackdropKeyDown);
+                });
+                (_a = glContext === null || glContext === void 0 ? void 0 : glContext.getExtension('WEBGL_lose_context')) === null || _a === void 0 ? void 0 : _a.loseContext();
+            };
+        }
+
+        mount(document.querySelector('[data-tessera-root]'), { isIdleSpinning: true, idleSpinSpeed: 0.3 })
+      })()
+    </script>
+  </body>
+</html>

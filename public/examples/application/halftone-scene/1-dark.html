@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en" class="dark bg-gray-950 font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Halftone Scene (dark)</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+    <style>
+      .halftone-stage canvas { display: block; width: 100%; height: 100%; }
+      .halftone-range { accent-color: var(--halftone-accent); }
+    </style>
+  </head>
+  <body class="mx-auto max-w-2xl bg-gray-950 p-4 sm:p-6">
+    <section data-tessera-root class="w-full overflow-hidden rounded-2xl border border-gray-800 bg-gray-900 [--halftone-accent:#fb7185]" data-paper="#030304" data-print-mode="off" aria-labelledby="halftone-title">
+      <div class="flex items-center justify-between gap-3 px-4 pt-4">
+        <div class="min-w-0">
+          <h2 id="halftone-title" class="text-sm font-medium text-gray-100">Halftone scene</h2>
+          <p class="mt-0.5 text-xs text-gray-400">One living scene, re-printed in four looks.</p>
+        </div>
+        <button type="button" data-pause-button aria-pressed="false" class="inline-flex h-7 shrink-0 items-center rounded-md border px-2.5 text-xs font-medium border-gray-700 text-gray-200 hover:bg-gray-800 focus-visible:ring-rose-400 focus-visible:ring-offset-gray-900 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"><span data-pause-label>Pause</span></button>
+      </div>
+      <div class="halftone-stage relative mx-4 mt-3 aspect-[16/9] overflow-hidden rounded-xl bg-black ring-1 ring-white/5" data-halftone-stage role="img" aria-label="Aurora scene printed as halftone dots">
+        <canvas data-halftone-canvas aria-hidden="true"></canvas>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 px-4 py-3">
+          <div class="inline-flex flex-wrap rounded-lg p-0.5 bg-gray-950" role="group" aria-label="Look">
+            <button type="button" data-look-button="dots" aria-pressed="true" class="rounded-md px-2.5 py-1 text-xs font-medium text-gray-400 aria-pressed:bg-gray-800 aria-pressed:text-gray-50 focus-visible:ring-rose-400 focus-visible:ring-offset-gray-950 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none">Dots</button>
+            <button type="button" data-look-button="ascii" aria-pressed="false" class="rounded-md px-2.5 py-1 text-xs font-medium text-gray-400 aria-pressed:bg-gray-800 aria-pressed:text-gray-50 focus-visible:ring-rose-400 focus-visible:ring-offset-gray-950 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none">ASCII</button>
+            <button type="button" data-look-button="dither" aria-pressed="false" class="rounded-md px-2.5 py-1 text-xs font-medium text-gray-400 aria-pressed:bg-gray-800 aria-pressed:text-gray-50 focus-visible:ring-rose-400 focus-visible:ring-offset-gray-950 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none">Dither</button>
+            <button type="button" data-look-button="blocks" aria-pressed="false" class="rounded-md px-2.5 py-1 text-xs font-medium text-gray-400 aria-pressed:bg-gray-800 aria-pressed:text-gray-50 focus-visible:ring-rose-400 focus-visible:ring-offset-gray-950 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none">Blocks</button>
+          </div>
+          <div class="inline-flex flex-wrap rounded-lg p-0.5 bg-gray-950" role="group" aria-label="Scene">
+            <button type="button" data-scene-button="aurora" aria-pressed="true" class="rounded-md px-2.5 py-1 text-xs font-medium text-gray-400 aria-pressed:bg-gray-800 aria-pressed:text-gray-50 focus-visible:ring-rose-400 focus-visible:ring-offset-gray-950 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none">Aurora</button>
+            <button type="button" data-scene-button="candle" aria-pressed="false" class="rounded-md px-2.5 py-1 text-xs font-medium text-gray-400 aria-pressed:bg-gray-800 aria-pressed:text-gray-50 focus-visible:ring-rose-400 focus-visible:ring-offset-gray-950 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none">Candle</button>
+            <button type="button" data-scene-button="orbit" aria-pressed="false" class="rounded-md px-2.5 py-1 text-xs font-medium text-gray-400 aria-pressed:bg-gray-800 aria-pressed:text-gray-50 focus-visible:ring-rose-400 focus-visible:ring-offset-gray-950 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none">Orbit</button>
+          </div>
+        <label class="ml-auto flex min-w-40 flex-1 items-center gap-2 text-xs font-medium sm:flex-none text-gray-100">Cell<input type="range" min="4" max="12" step="1" value="6" data-cell-input class="halftone-range w-full sm:w-28" aria-label="Cell size" /></label>
+      </div>
+    </section>
+
+    <script>
+      ;(function () {
+        'use strict'
+        const ASCII_RAMP = ' .:-=+*#%@';
+        const BAYER_MATRIX = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+        function paintAurora(sceneContext, width, height, time) {
+            const skyGradient = sceneContext.createLinearGradient(0, 0, 0, height);
+            skyGradient.addColorStop(0, '#03040c');
+            skyGradient.addColorStop(0.62, '#0d1b33');
+            skyGradient.addColorStop(0.8, '#2f6274');
+            sceneContext.fillStyle = skyGradient;
+            sceneContext.fillRect(0, 0, width, height);
+            for (let starIndex = 0; starIndex < 50; starIndex += 1) {
+                const starX = Math.abs(Math.sin(starIndex * 12.9898) * 43758.5453) % 1 * width;
+                const starY = Math.abs(Math.sin(starIndex * 78.233) * 12345.678) % 1 * height * 0.55;
+                const twinkle = 0.5 + 0.5 * Math.sin(time * 2.2 + starIndex * 1.7);
+                sceneContext.fillStyle = 'rgba(255,255,255,' + (0.35 + twinkle * 0.65) + ')';
+                sceneContext.fillRect(Math.floor(starX), Math.floor(starY), 1, 1);
+            }
+            sceneContext.globalCompositeOperation = 'lighter';
+            for (let ribbonIndex = 0; ribbonIndex < 2; ribbonIndex += 1) {
+                for (let columnX = 0; columnX < width; columnX += 1) {
+                    const progressX = columnX / width;
+                    const ribbonY = height * (0.42 + ribbonIndex * 0.1) + Math.sin(progressX * 6 + time * (0.5 + ribbonIndex * 0.3) + ribbonIndex * 2) * height * 0.12 + Math.sin(progressX * 15 - time * 0.9) * height * 0.03;
+                    const curtainHeight = height * (0.22 + 0.14 * (0.5 + 0.5 * Math.sin(progressX * 23 + time * 1.7 + ribbonIndex)));
+                    const rayStrength = 0.55 + 0.45 * Math.sin(progressX * 47 - time * 2.3 + ribbonIndex * 3);
+                    const curtainGradient = sceneContext.createLinearGradient(0, ribbonY - curtainHeight, 0, ribbonY);
+                    curtainGradient.addColorStop(0, 'rgba(150,70,255,0)');
+                    curtainGradient.addColorStop(0.55, ribbonIndex === 0 ? 'rgba(70,200,255,' + 0.35 * rayStrength + ')' : 'rgba(190,90,255,' + 0.3 * rayStrength + ')');
+                    curtainGradient.addColorStop(0.92, 'rgba(90,255,170,' + 0.85 * rayStrength + ')');
+                    curtainGradient.addColorStop(1, 'rgba(90,255,170,0)');
+                    sceneContext.fillStyle = curtainGradient;
+                    sceneContext.fillRect(columnX, ribbonY - curtainHeight, 1, curtainHeight);
+                }
+            }
+            sceneContext.globalCompositeOperation = 'source-over';
+            sceneContext.fillStyle = '#020306';
+            sceneContext.beginPath();
+            sceneContext.moveTo(0, height);
+            for (let columnX = 0; columnX <= width; columnX += 1) {
+                const progressX = columnX / width;
+                sceneContext.lineTo(columnX, height * 0.8 - Math.abs(Math.sin(progressX * 5.5 + 1.3)) * height * 0.2 - Math.abs(Math.sin(progressX * 17)) * height * 0.04);
+            }
+            sceneContext.lineTo(width, height);
+            sceneContext.fill();
+            for (let rowY = Math.floor(height * 0.86); rowY < height; rowY += 1) {
+                const shimmer = 0.5 + 0.5 * Math.sin(rowY * 2.1 + time * 3);
+                sceneContext.fillStyle = 'rgba(80,240,170,' + 0.16 * shimmer + ')';
+                sceneContext.fillRect(width * 0.08 + Math.sin(rowY + time) * 2, rowY, width * 0.84, 1);
+            }
+        }
+        function paintCandle(sceneContext, width, height, time) {
+            sceneContext.fillStyle = '#07050a';
+            sceneContext.fillRect(0, 0, width, height);
+            const flicker = 0.85 + Math.sin(time * 13) * 0.05 + Math.sin(time * 7.3) * 0.07;
+            const flameX = width * 0.5 + Math.sin(time * 5.1) * width * 0.006;
+            const flameY = height * 0.36;
+            const glowGradient = sceneContext.createRadialGradient(flameX, flameY, 0, flameX, flameY, height * 0.7 * flicker);
+            glowGradient.addColorStop(0, 'rgba(255,190,90,0.85)');
+            glowGradient.addColorStop(0.4, 'rgba(255,120,40,0.28)');
+            glowGradient.addColorStop(1, 'rgba(0,0,0,0)');
+            sceneContext.fillStyle = glowGradient;
+            sceneContext.fillRect(0, 0, width, height);
+            const waxGradient = sceneContext.createLinearGradient(width * 0.42, 0, width * 0.58, 0);
+            waxGradient.addColorStop(0, '#b99a78');
+            waxGradient.addColorStop(0.45, '#fff1d6');
+            waxGradient.addColorStop(1, '#8c6f52');
+            sceneContext.fillStyle = waxGradient;
+            sceneContext.fillRect(width * 0.43, height * 0.5, width * 0.14, height * 0.44);
+            sceneContext.fillStyle = '#2b2018';
+            sceneContext.fillRect(width * 0.497, height * 0.44, width * 0.006, height * 0.07);
+            sceneContext.save();
+            sceneContext.translate(flameX, flameY + height * 0.08);
+            sceneContext.scale(1, flicker);
+            const flameGradient = sceneContext.createRadialGradient(0, -height * 0.04, 0, 0, -height * 0.08, height * 0.2);
+            flameGradient.addColorStop(0, '#ffffff');
+            flameGradient.addColorStop(0.35, '#ffd27a');
+            flameGradient.addColorStop(1, 'rgba(255,90,20,0)');
+            sceneContext.fillStyle = flameGradient;
+            sceneContext.beginPath();
+            sceneContext.moveTo(0, -height * 0.3);
+            sceneContext.quadraticCurveTo(width * 0.08, -height * 0.02, 0, height * 0.03);
+            sceneContext.quadraticCurveTo(-width * 0.08, -height * 0.02, 0, -height * 0.3);
+            sceneContext.fill();
+            sceneContext.restore();
+            for (let emberIndex = 0; emberIndex < 8; emberIndex += 1) {
+                const emberProgress = (time * 0.25 + emberIndex / 8) % 1;
+                sceneContext.fillStyle = 'rgba(255,170,80,' + (1 - emberProgress) * 0.8 + ')';
+                sceneContext.fillRect(flameX + Math.sin(emberIndex * 3 + time * 2) * width * 0.04, flameY - emberProgress * height * 0.35, 1.5, 1.5);
+            }
+        }
+        function paintOrbit(sceneContext, width, height, time) {
+            sceneContext.fillStyle = '#04040a';
+            sceneContext.fillRect(0, 0, width, height);
+            for (let starIndex = 0; starIndex < 70; starIndex += 1) {
+                sceneContext.fillStyle = 'rgba(200,210,255,' + (0.2 + ((starIndex * 37) % 10) / 14) + ')';
+                sceneContext.fillRect((starIndex * 71.7 + time * 2) % width, (starIndex * 29.3) % height, 1, 1);
+            }
+            const planetX = width * 0.5;
+            const planetY = height * 0.52;
+            const planetRadius = height * 0.26;
+            const drawRing = (isFrontHalf) => {
+                sceneContext.save();
+                sceneContext.translate(planetX, planetY);
+                sceneContext.rotate(-0.32);
+                sceneContext.scale(1, 0.28);
+                sceneContext.strokeStyle = 'rgba(190,170,255,0.75)';
+                sceneContext.lineWidth = planetRadius * 0.22;
+                sceneContext.beginPath();
+                sceneContext.arc(0, 0, planetRadius * 1.75, isFrontHalf ? 0 : Math.PI, isFrontHalf ? Math.PI : Math.PI * 2);
+                sceneContext.stroke();
+                sceneContext.restore();
+            };
+            drawRing(false);
+            const planetGradient = sceneContext.createRadialGradient(planetX - planetRadius * 0.4, planetY - planetRadius * 0.45, planetRadius * 0.1, planetX, planetY, planetRadius);
+            planetGradient.addColorStop(0, '#d7f6ff');
+            planetGradient.addColorStop(0.45, '#4fb6e0');
+            planetGradient.addColorStop(1, '#0b1c40');
+            sceneContext.fillStyle = planetGradient;
+            sceneContext.beginPath();
+            sceneContext.arc(planetX, planetY, planetRadius, 0, Math.PI * 2);
+            sceneContext.fill();
+            drawRing(true);
+            for (let moonIndex = 0; moonIndex < 3; moonIndex += 1) {
+                const moonAngle = time * (0.5 + moonIndex * 0.25) + moonIndex * 2.1;
+                const moonX = planetX + Math.cos(moonAngle) * planetRadius * (2.2 + moonIndex * 0.35);
+                const moonY = planetY + Math.sin(moonAngle) * planetRadius * (0.6 + moonIndex * 0.1);
+                sceneContext.fillStyle = ['#ffd6a5', '#fda4af', '#e9d5ff'][moonIndex];
+                sceneContext.beginPath();
+                sceneContext.arc(moonX, moonY, planetRadius * (0.12 - moonIndex * 0.02), 0, Math.PI * 2);
+                sceneContext.fill();
+            }
+        }
+        const SCENE_PAINTERS = { aurora: paintAurora, candle: paintCandle, orbit: paintOrbit };
+        const SCENE_NAMES = { aurora: 'Aurora', candle: 'Candle', orbit: 'Orbit' };
+        const LOOK_NAMES = { dots: 'halftone dots', ascii: 'ASCII characters', dither: 'ordered dither', blocks: 'pixel blocks' };
+        function mount(root, options) {
+            const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const stageElement = root.querySelector('[data-halftone-stage]');
+            const canvasElement = root.querySelector('[data-halftone-canvas]');
+            const pauseButton = root.querySelector('[data-pause-button]');
+            const pauseLabel = root.querySelector('[data-pause-label]');
+            const cellInput = root.querySelector('[data-cell-input]');
+            const lookButtons = [...root.querySelectorAll('[data-look-button]')];
+            const sceneButtons = [...root.querySelectorAll('[data-scene-button]')];
+            const drawingContext = canvasElement.getContext('2d');
+            const sceneCanvas = document.createElement('canvas');
+            const sceneContext = sceneCanvas.getContext('2d', { willReadFrequently: true });
+            if (!drawingContext || !sceneContext)
+                return () => { };
+            const paperColor = root.dataset.paper || '#000000';
+            const isPrintMode = root.dataset.printMode === 'on';
+            const fontFamily = 'ui-monospace, SFMono-Regular, Menlo, monospace';
+            let activeLook = 'dots';
+            let activeScene = 'aurora';
+            let cellSize = Number(cellInput.value);
+            let stageWidth = 0;
+            let stageHeight = 0;
+            let sceneTime = 1.2;
+            let lastFrameTime = 0;
+            let lastDrawTime = 0;
+            let frameId = 0;
+            let isPaused = isReducedMotion;
+            let isVisible = true;
+            function resizeCanvas() {
+                const stageBox = stageElement.getBoundingClientRect();
+                const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+                stageWidth = stageBox.width;
+                stageHeight = stageBox.height;
+                canvasElement.width = Math.round(stageWidth * pixelRatio);
+                canvasElement.height = Math.round(stageHeight * pixelRatio);
+                drawingContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+            }
+            function drawFrame() {
+                const columnCount = Math.max(8, Math.floor(stageWidth / cellSize));
+                const rowCount = Math.max(6, Math.floor(stageHeight / cellSize));
+                sceneCanvas.width = columnCount;
+                sceneCanvas.height = rowCount;
+                SCENE_PAINTERS[activeScene](sceneContext, columnCount, rowCount, sceneTime);
+                const pixelData = sceneContext.getImageData(0, 0, columnCount, rowCount).data;
+                const cellWidth = stageWidth / columnCount;
+                const cellHeight = stageHeight / rowCount;
+                drawingContext.fillStyle = paperColor;
+                drawingContext.fillRect(0, 0, stageWidth, stageHeight);
+                drawingContext.font = '600 ' + Math.round(cellHeight * 1.05) + 'px ' + fontFamily;
+                drawingContext.textAlign = 'center';
+                drawingContext.textBaseline = 'middle';
+                for (let rowIndex = 0; rowIndex < rowCount; rowIndex += 1) {
+                    for (let columnIndex = 0; columnIndex < columnCount; columnIndex += 1) {
+                        const pixelOffset = (rowIndex * columnCount + columnIndex) * 4;
+                        let red = pixelData[pixelOffset];
+                        let green = pixelData[pixelOffset + 1];
+                        let blue = pixelData[pixelOffset + 2];
+                        const luminance = Math.max(0, ((red * 0.299 + green * 0.587 + blue * 0.114) / 255 - 0.1) / 0.9);
+                        if (isPrintMode) {
+                            // Paper print: bright light becomes dense ink, so the scene reads as a two-ink poster.
+                            const brightestChannel = Math.max(red, green, blue, 1);
+                            const darkestChannel = Math.min(red, green, blue);
+                            if (brightestChannel - darkestChannel < 50) {
+                                red = 31;
+                                green = 31;
+                                blue = 36;
+                            }
+                            else {
+                                red = Math.round((red / brightestChannel) * 150);
+                                green = Math.round((green / brightestChannel) * 150);
+                                blue = Math.round((blue / brightestChannel) * 165);
+                            }
+                        }
+                        const cellColor = 'rgb(' + red + ',' + green + ',' + blue + ')';
+                        const centerX = columnIndex * cellWidth + cellWidth / 2;
+                        const centerY = rowIndex * cellHeight + cellHeight / 2;
+                        if (activeLook === 'dots') {
+                            const dotRadius = Math.sqrt(luminance) * cellWidth * 0.62;
+                            if (dotRadius < 0.35)
+                                continue;
+                            drawingContext.fillStyle = cellColor;
+                            drawingContext.beginPath();
+                            drawingContext.arc(centerX, centerY, dotRadius, 0, Math.PI * 2);
+                            drawingContext.fill();
+                        }
+                        else if (activeLook === 'ascii') {
+                            const rampIndex = Math.min(ASCII_RAMP.length - 1, Math.floor(luminance * 1.35 * ASCII_RAMP.length));
+                            if (rampIndex === 0)
+                                continue;
+                            drawingContext.fillStyle = cellColor;
+                            drawingContext.fillText(ASCII_RAMP[rampIndex], centerX, centerY);
+                        }
+                        else if (activeLook === 'dither') {
+                            const thresholdLevel = (BAYER_MATRIX[(rowIndex % 4) * 4 + (columnIndex % 4)] + 0.5) / 16;
+                            if (luminance * 1.25 < thresholdLevel)
+                                continue;
+                            const brightest = Math.max(red, green, blue, 1);
+                            drawingContext.fillStyle = 'rgb(' + Math.round((red / brightest) * 255 * (isPrintMode ? 0.55 : 1)) + ',' + Math.round((green / brightest) * 255 * (isPrintMode ? 0.55 : 1)) + ',' + Math.round((blue / brightest) * 255 * (isPrintMode ? 0.6 : 1)) + ')';
+                            drawingContext.fillRect(columnIndex * cellWidth, rowIndex * cellHeight, Math.ceil(cellWidth), Math.ceil(cellHeight));
+                        }
+                        else {
+                            if (luminance < 0.04)
+                                continue;
+                            drawingContext.fillStyle = cellColor;
+                            drawingContext.fillRect(columnIndex * cellWidth + 0.5, rowIndex * cellHeight + 0.5, cellWidth - 1, cellHeight - 1);
+                        }
+                    }
+                }
+            }
+            function refreshLabel() {
+                stageElement.setAttribute('aria-label', SCENE_NAMES[activeScene] + ' scene printed as ' + LOOK_NAMES[activeLook]);
+            }
+            function runFrame(now) {
+                frameId = requestAnimationFrame(runFrame);
+                sceneTime += Math.min(0.05, (now - (lastFrameTime || now)) / 1000);
+                lastFrameTime = now;
+                if (now - lastDrawTime < options.frameIntervalMs)
+                    return;
+                lastDrawTime = now;
+                drawFrame();
+            }
+            function refreshLoop() {
+                cancelAnimationFrame(frameId);
+                lastFrameTime = 0;
+                if (!isPaused && isVisible && !document.hidden)
+                    frameId = requestAnimationFrame(runFrame);
+            }
+            function refreshPauseButton() {
+                pauseButton.setAttribute('aria-pressed', String(isPaused));
+                pauseLabel.textContent = isPaused ? 'Play' : 'Pause';
+            }
+            function handlePauseClick() {
+                isPaused = !isPaused;
+                refreshPauseButton();
+                refreshLoop();
+            }
+            function handleLookClick(clickEvent) {
+                const lookButton = clickEvent.currentTarget;
+                activeLook = lookButton.dataset.lookButton || 'dots';
+                lookButtons.forEach((otherButton) => otherButton.setAttribute('aria-pressed', String(otherButton === lookButton)));
+                refreshLabel();
+                drawFrame();
+            }
+            function handleSceneClick(clickEvent) {
+                const sceneButton = clickEvent.currentTarget;
+                activeScene = sceneButton.dataset.sceneButton || 'aurora';
+                sceneButtons.forEach((otherButton) => otherButton.setAttribute('aria-pressed', String(otherButton === sceneButton)));
+                refreshLabel();
+                drawFrame();
+            }
+            function handleCellInput() {
+                cellSize = Number(cellInput.value);
+                drawFrame();
+            }
+            function handleResize() {
+                resizeCanvas();
+                drawFrame();
+            }
+            resizeCanvas();
+            drawFrame();
+            const resizeObserver = 'ResizeObserver' in window ? new ResizeObserver(handleResize) : null;
+            resizeObserver?.observe(stageElement);
+            const visibilityObserver = 'IntersectionObserver' in window
+                ? new IntersectionObserver((entryList) => {
+                    isVisible = entryList.some((entry) => entry.isIntersecting);
+                    refreshLoop();
+                })
+                : null;
+            visibilityObserver?.observe(root);
+            document.addEventListener('visibilitychange', refreshLoop);
+            pauseButton.addEventListener('click', handlePauseClick);
+            cellInput.addEventListener('input', handleCellInput);
+            lookButtons.forEach((lookButton) => lookButton.addEventListener('click', handleLookClick));
+            sceneButtons.forEach((sceneButton) => sceneButton.addEventListener('click', handleSceneClick));
+            refreshPauseButton();
+            refreshLoop();
+            return () => {
+                cancelAnimationFrame(frameId);
+                resizeObserver?.disconnect();
+                visibilityObserver?.disconnect();
+                document.removeEventListener('visibilitychange', refreshLoop);
+                pauseButton.removeEventListener('click', handlePauseClick);
+                cellInput.removeEventListener('input', handleCellInput);
+                lookButtons.forEach((lookButton) => lookButton.removeEventListener('click', handleLookClick));
+                sceneButtons.forEach((sceneButton) => sceneButton.removeEventListener('click', handleSceneClick));
+            };
+        }
+
+        mount(document.querySelector('[data-tessera-root]'), {frameIntervalMs: 40})
+      })()
+    </script>
+  </body>
+</html>
