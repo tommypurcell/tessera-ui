@@ -148,10 +148,18 @@ const stripComponentTile = ({ lw, h, ...rest }) => ({ ...rest, lw, h, w: Math.ro
 export const heroStrip = [
   stripComponentTile({ path: 'application/agent-swarm', lw: 388, h: 437, float: 7.2 }),
   { ios: 'parallax-carousel', w: STRIP_PHONE_WIDTH, float: 8.2 },
+  stripComponentTile({ path: 'application/halftone-scene', lw: 360, h: 401, float: 7.0 }),
+  { ios: 'glitter-foil-sticker', w: STRIP_PHONE_WIDTH, float: 7.8 },
   stripComponentTile({ path: 'application/usage-forecast', lw: 360, h: 417, float: 8.4 }),
   { ios: 'koi', w: STRIP_PHONE_WIDTH, float: 6.9 },
-  stripComponentTile({ path: 'application/pipeline-flow', lw: 360, h: 364, float: 6.6 }),
+  stripComponentTile({ path: 'application/live-vitals-monitor', lw: 360, h: 375, float: 7.4 }),
+  { ios: 'swipe-dial-duration', w: STRIP_PHONE_WIDTH, float: 7.1 },
+  stripComponentTile({ path: 'application/water-style-shader', lw: 360, h: 440, float: 8.0 }),
   { ios: 'thinking-orb', w: STRIP_PHONE_WIDTH, float: 7.4 },
+  stripComponentTile({ path: 'application/card-tunnel-gallery', lw: 360, h: 411, float: 6.8 }),
+  { ios: 'voice-mood-capsule', w: STRIP_PHONE_WIDTH, float: 7.6 },
+  stripComponentTile({ path: 'application/pipeline-flow', lw: 360, h: 364, float: 6.6 }),
+  { ios: 'now-playing-expand', w: STRIP_PHONE_WIDTH, float: 8.1 },
 ]
 
 // Layout width for grid card previews. Cards show the component at its real

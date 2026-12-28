@@ -53,7 +53,8 @@ function buildDocsLines(siteUrl) {
   return [
     '## Docs',
     '',
-    ...docs.map(({ slug, title, description }) => `- [${title}](${siteUrl}/docs/${slug}/markdown.md): ${description}`),
+    // The introduction is the /docs index page, so its Markdown sits at /docs/markdown.md.
+    ...docs.map(({ slug, title, description }) => `- [${title}](${siteUrl}/docs/${slug === 'introduction' ? '' : `${slug}/`}markdown.md): ${description}`),
     `- [Agent map](${siteUrl}/docs/agents): how these files are organised.`,
     '',
   ]
