@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "name": "application-trace-sankey",
+  "title": "Trace Sankey",
+  "description": "A sankey of visitors from source to page to outcome with gradient ribbons sized by volume and particles drifting along each ribbon in proportion to its traffic. Hover or focus any node or ribbon to trace its share through the whole journey: the traced part pours through as a bright band, the rest dims, and the readout gives the outcome split. A period switch morphs every ribbon.",
+  "category": "application/sankey-flow-diagram",
+  "section": "charts",
+  "tier": "pro",
+  "frameworks": ["html", "react"],
+  "styling": "tailwind",
+  "tags": ["sankey", "flow", "funnel", "journey", "attribution", "analytics", "ribbons", "particles", "chart"],
+  "useWhen": [
+    "Showing how traffic or users split across two or more steps (source, landing page, outcome) where volume matters.",
+    "People need to ask 'where do visitors from X end up?' or 'where did these sign-ups come from?' by pointing at one node.",
+    "Comparing two periods of the same journey, where seeing ribbons grow and shrink tells the story."
+  ],
+  "avoidWhen": [
+    "You need a plain static sankey for a report or print; use the free `application-sankey-flow-diagram`.",
+    "The flow is a live system of services and packets rather than user volume; use `application-pipeline-flow`.",
+    "There is a single linear funnel with no branching; use `application-funnel-chart`."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The chart is drawn in pixels from its measured width, so ribbons, nodes and 11 px labels stay readable from 300 px up instead of shrinking with a viewBox; a ResizeObserver relayouts it, and the period switch wraps under the readout on narrow cards.",
+  "accessibility": [
+    "Every node is a focusable button with its name and visitor count; focusing it traces it, and Esc clears the trace.",
+    "The readout updates in a polite live region, and a visually hidden summary lists every flow and its value for the chosen period.",
+    "The period switch is a group of aria-pressed buttons.",
+    "Under prefers-reduced-motion particles are off and period changes apply at once."
+  ],
+  "compatibleWith": ["application-sankey-flow-diagram", "application-funnel-chart", "application-analytics-dashboard"],
+  "variants": [
+    {
+      "id": "trace-sankey-1",
+      "title": "Visitor journey sankey with tracing",
+      "description": "A white card with four sources, three pages and three outcomes in soft gradient ribbons, a 7 / 30 day switch and a readout.",
+      "source": {
+        "html": "../../../../public/examples/application/trace-sankey/1.html",
+        "tsx": "tsx/TraceSankeyVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": ["default", "tracing-node", "tracing-ribbon", "period-morph", "focus-visible"],
+      "accessibility": ["Labels have a halo so they read over ribbons."]
+    },
+    {
+      "id": "trace-sankey-1-dark",
+      "title": "Visitor journey sankey with tracing (Dark)",
+      "description": "The same chart on gray-900 where ribbons glow and particles use screen blending.",
+      "source": {
+        "html": "../../../../public/examples/application/trace-sankey/1-dark.html",
+        "tsx": "tsx/TraceSankeyVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": ["default", "tracing-node", "tracing-ribbon", "period-morph", "focus-visible"],
+      "accessibility": ["Label halos switch to gray-900 for contrast."]
+    }
+  ]
+}

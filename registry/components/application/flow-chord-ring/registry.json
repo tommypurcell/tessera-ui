@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "name": "application-flow-chord-ring",
+  "title": "Flow Chord Ring",
+  "description": "A chord diagram of handoffs between six teams: arcs around a ring sized by volume, gradient ribbons between every pair with particles riding both ways, hover or focus a team to isolate its ribbons and read its top partners, hover a ribbon for both directions, and a period switch that morphs every arc and ribbon. While idle the ring highlights one team after another.",
+  "category": "application/charts",
+  "section": "charts",
+  "tier": "pro",
+  "frameworks": ["html", "react"],
+  "styling": "tailwind",
+  "tags": ["chord diagram", "chart", "relationships", "matrix", "flows", "network", "ribbons", "analytics"],
+  "useWhen": [
+    "Showing two-way volume between a handful of groups (teams, regions, products, currencies) where who-talks-to-whom is the story.",
+    "A dashboard card where people will point at one group to see its biggest partners.",
+    "Comparing the same relationships across two periods, so changing ribbon widths stand out."
+  ],
+  "avoidWhen": [
+    "The flow runs one way through ordered stages; use `application-trace-sankey` or `application-sankey-flow-diagram`.",
+    "You have more than about ten groups; the ring gets crowded, so use a heatmap or `application-roles-permissions-matrix` style grid.",
+    "Exact values must be read at a glance; use a table or bar chart."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The ring is drawn in pixels at the card width up to 340 px, with labels placed outside each arc and anchored by side, so it stays legible on a 320 px phone; a ResizeObserver redraws it and the period switch wraps under the readout on narrow cards.",
+  "accessibility": [
+    "Each team arc is a focusable button with its name and volume; arrow keys move between teams, focus isolates the team, and Esc clears it.",
+    "The readout updates in a polite live region, and a visually hidden summary lists every handoff for the chosen period.",
+    "The period switch is a group of aria-pressed buttons.",
+    "Under prefers-reduced-motion particles and the idle highlight are off and period changes apply at once."
+  ],
+  "compatibleWith": ["application-trace-sankey", "application-analytics-dashboard", "application-heatmap-calendar"],
+  "variants": [
+    {
+      "id": "flow-chord-ring-1",
+      "title": "Team handoff chord ring",
+      "description": "A white card with six colored team arcs, multiplied gradient ribbons, a Q1 / Q2 switch and a live readout.",
+      "source": {
+        "html": "../../../../public/examples/application/flow-chord-ring/1.html",
+        "tsx": "tsx/FlowChordRingVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": ["default", "idle-cycle", "group-focus", "ribbon-hover", "period-morph", "focus-visible"],
+      "accessibility": ["Isolation dims unrelated ribbons and labels, not only color."]
+    },
+    {
+      "id": "flow-chord-ring-1-dark",
+      "title": "Team handoff chord ring (Dark)",
+      "description": "The same ring on gray-900 with screen-blended glowing ribbons and a soft indigo halo.",
+      "source": {
+        "html": "../../../../public/examples/application/flow-chord-ring/1-dark.html",
+        "tsx": "tsx/FlowChordRingVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": ["default", "idle-cycle", "group-focus", "ribbon-hover", "period-morph", "focus-visible"],
+      "accessibility": ["Labels use gray-200 on gray-900."]
+    }
+  ]
+}

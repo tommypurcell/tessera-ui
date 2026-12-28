@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="en" class="font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fuse Confirm Popover</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-xl bg-white p-6">
+    <section
+      data-tessera-root=""
+      aria-labelledby="fuse-confirm-heading"
+      class="relative w-full rounded-3xl border border-gray-200 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
+    >
+      <div class="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl" aria-hidden="true">
+        <div
+          class="absolute inset-0 bg-[radial-gradient(260px_circle_at_var(--spot-x,85%)_var(--spot-y,0%),rgba(244,63,94,0.07),transparent_70%)]"
+        ></div>
+      </div>
+      <header class="relative flex items-center justify-between gap-3 px-5 pt-5 pb-3">
+        <div class="min-w-0">
+          <h2 id="fuse-confirm-heading" class="text-sm font-semibold text-gray-900">Danger zone</h2>
+          <p class="mt-0.5 truncate text-xs text-gray-500">Atlas workspace · changes apply to everyone</p>
+        </div>
+        <label class="flex shrink-0 cursor-pointer items-center gap-2 text-xs text-gray-500"
+          ><span class="hidden sm:inline">Simulate failure</span><span class="sm:hidden">Fail</span
+          ><span class="relative inline-flex"
+            ><input
+              type="checkbox"
+              data-failure-switch="true"
+              class="peer sr-only"
+              aria-label="Simulate failure" /><span
+              class="h-5 w-9 rounded-full transition-colors bg-gray-200 peer-checked:bg-rose-500 peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-rose-500 peer-focus-visible:ring-offset-white"
+              aria-hidden="true"
+            ></span
+            ><span
+              class="absolute top-0.5 left-0.5 size-4 rounded-full bg-white shadow-sm transition-transform peer-checked:translate-x-4"
+              aria-hidden="true"
+            ></span></span
+        ></label>
+      </header>
+      <ul class="relative px-2 pb-2">
+        <li data-row="true" class="flex items-center gap-3 rounded-2xl px-3 py-3 hover:bg-gray-50">
+          <span
+            class="grid size-9 shrink-0 place-items-center rounded-xl bg-rose-50 text-rose-600 ring-1 ring-rose-100"
+            aria-hidden="true"
+            ><svg
+              viewBox="0 0 20 20"
+              class="size-[18px]"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M2.5 6.5a2 2 0 0 1 2-2h3.2l1.6 1.8h6.2a2 2 0 0 1 2 2v6.7a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2Z"
+              ></path></svg
+          ></span>
+          <div class="min-w-0 flex-1">
+            <p class="truncate text-sm font-medium text-gray-900">Delete project</p>
+            <p class="truncate text-xs text-gray-500">atlas-web · 14 deployments</p>
+          </div>
+          <button
+            type="button"
+            data-trigger="delete-project"
+            aria-haspopup="dialog"
+            aria-expanded="false"
+            class="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition-[opacity,background-color] duration-150 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none border-rose-200 bg-white text-rose-600 hover:bg-rose-50 focus-visible:ring-rose-500 focus-visible:ring-offset-white"
+          >
+            Delete
+          </button>
+        </li>
+        <li data-row="true" class="flex items-center gap-3 rounded-2xl px-3 py-3 hover:bg-gray-50">
+          <span
+            class="grid size-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-amber-300 to-rose-400 text-xs font-semibold text-white"
+            aria-hidden="true"
+            >MO</span
+          >
+          <div class="min-w-0 flex-1">
+            <p class="truncate text-sm font-medium text-gray-900">Mara Okafor</p>
+            <p class="truncate text-xs text-gray-500">Admin · active 2 h ago</p>
+          </div>
+          <button
+            type="button"
+            data-trigger="remove-member"
+            aria-haspopup="dialog"
+            aria-expanded="false"
+            class="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition-[opacity,background-color] duration-150 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none border-rose-200 bg-white text-rose-600 hover:bg-rose-50 focus-visible:ring-rose-500 focus-visible:ring-offset-white"
+          >
+            Remove
+          </button>
+        </li>
+        <li data-row="true" class="flex items-center gap-3 rounded-2xl px-3 py-3 hover:bg-gray-50">
+          <span
+            class="grid size-9 shrink-0 place-items-center rounded-xl bg-rose-50 text-rose-600 ring-1 ring-rose-100"
+            aria-hidden="true"
+            ><svg
+              viewBox="0 0 20 20"
+              class="size-[18px]"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            >
+              <circle cx="7" cy="10" r="3.5"></circle>
+              <path d="M10.5 10h7M15 10v2.5M17.5 10v2"></path></svg
+          ></span>
+          <div class="min-w-0 flex-1">
+            <p class="truncate text-sm font-medium text-gray-900">Revoke API keys</p>
+            <p class="truncate text-xs text-gray-500">6 keys · last used 4 min ago</p>
+          </div>
+          <button
+            type="button"
+            data-trigger="revoke-keys"
+            aria-haspopup="dialog"
+            aria-expanded="false"
+            class="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition-[opacity,background-color] duration-150 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none border-rose-200 bg-white text-rose-600 hover:bg-rose-50 focus-visible:ring-rose-500 focus-visible:ring-offset-white"
+          >
+            Revoke
+          </button>
+        </li>
+      </ul>
+      <div
+        data-status="true"
+        hidden=""
+        class="relative mx-4 mb-4 flex items-center justify-between gap-3 rounded-xl px-3 py-2 text-xs bg-gray-900 text-white"
+        role="status"
+        aria-live="polite"
+      >
+        <span data-status-text="true" class="min-w-0 truncate"></span
+        ><button
+          type="button"
+          data-undo="true"
+          class="shrink-0 rounded-md px-2 py-1 font-semibold underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:outline-none text-amber-300 focus-visible:ring-amber-300"
+        >
+          Undo
+        </button>
+      </div>
+      <div class="relative border-t px-5 pt-4 pb-5 border-gray-100">
+        <p class="text-[11px] font-medium tracking-wide uppercase text-gray-500">Recent changes</p>
+        <ul class="mt-2.5 space-y-2.5">
+          <li class="flex items-center gap-2.5 text-xs">
+            <span class="size-1.5 shrink-0 rounded-full bg-rose-400" aria-hidden="true"></span
+            ><span class="min-w-0 flex-1 truncate text-gray-700">Lena archived atlas-docs</span
+            ><span class="shrink-0 tabular-nums text-gray-500">2d</span>
+          </li>
+          <li class="flex items-center gap-2.5 text-xs">
+            <span class="size-1.5 shrink-0 rounded-full bg-gray-300" aria-hidden="true"></span
+            ><span class="min-w-0 flex-1 truncate text-gray-700">Deploy key rotated by Omar</span
+            ><span class="shrink-0 tabular-nums text-gray-500">5d</span>
+          </li>
+          <li class="flex items-center gap-2.5 text-xs">
+            <span class="size-1.5 shrink-0 rounded-full bg-rose-400" aria-hidden="true"></span
+            ><span class="min-w-0 flex-1 truncate text-gray-700">Preview branches pruned (38)</span
+            ><span class="shrink-0 tabular-nums text-gray-500">1w</span>
+          </li>
+          <li class="flex items-center gap-2.5 text-xs">
+            <span class="size-1.5 shrink-0 rounded-full bg-gray-300" aria-hidden="true"></span
+            ><span class="min-w-0 flex-1 truncate text-gray-700">SSO enforced for all members</span
+            ><span class="shrink-0 tabular-nums text-gray-500">2w</span>
+          </li>
+        </ul>
+      </div>
+      <div
+        data-popover="true"
+        hidden=""
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="fuse-confirm-title"
+        class="absolute z-20 w-[min(19.5rem,calc(100%-1rem))] origin-top-left rounded-[18px] border p-4 will-change-transform border-gray-200 bg-white shadow-[0_24px_60px_-20px_rgba(15,15,20,0.35),0_2px_6px_rgba(0,0,0,0.06)]"
+      >
+        <div data-popover-content="true">
+          <div class="flex items-start gap-3">
+            <span
+              class="grid size-8 shrink-0 place-items-center rounded-full bg-rose-100 text-rose-600"
+              aria-hidden="true"
+              ><svg
+                viewBox="0 0 20 20"
+                class="size-4"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M10 3.5 2.8 16h14.4L10 3.5ZM10 8.5v3.2M10 14h.01"></path></svg
+            ></span>
+            <div class="min-w-0">
+              <h3 id="fuse-confirm-title" data-popover-title="true" class="text-sm font-semibold text-gray-900">
+                Delete atlas-web?
+              </h3>
+              <p class="mt-0.5 text-xs text-gray-500">This can’t be undone after 30 seconds.</p>
+            </div>
+          </div>
+          <ul data-consequence-list="true" class="mt-3 space-y-1.5 text-xs text-gray-700"></ul>
+          <div data-type-confirm="true" class="mt-3">
+            <label for="fuse-confirm-input" class="block text-xs text-gray-500"
+              >Type <span data-confirm-target="true" class="font-mono font-semibold">atlas-web</span> to confirm</label
+            ><input
+              id="fuse-confirm-input"
+              data-confirm-input="true"
+              type="text"
+              autocomplete="off"
+              spellcheck="false"
+              class="mt-1.5 h-9 w-full rounded-lg border px-3 font-mono text-sm focus:outline-none focus-visible:ring-2 border-gray-300 bg-white text-gray-900 focus-visible:border-rose-400 focus-visible:ring-rose-500/30"
+            />
+          </div>
+          <p
+            data-error="true"
+            hidden=""
+            role="alert"
+            class="mt-3 rounded-lg px-2.5 py-2 text-xs font-medium bg-rose-50 text-rose-700 ring-1 ring-rose-200 ring-inset"
+          ></p>
+          <div data-popover-actions="true" class="mt-4 flex items-center gap-2">
+            <button
+              type="button"
+              data-cancel="true"
+              class="h-10 rounded-full px-4 text-sm font-medium focus-visible:ring-2 focus-visible:outline-none text-gray-700 hover:bg-gray-100 focus-visible:ring-gray-400"
+            >
+              Cancel</button
+            ><button
+              type="button"
+              data-hold="true"
+              class="group/hold relative h-10 flex-1 touch-none overflow-hidden rounded-full text-sm font-semibold select-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed bg-gray-900 text-white focus-visible:ring-rose-500 focus-visible:ring-offset-white disabled:opacity-40"
+            >
+              <span
+                data-heat="true"
+                class="absolute inset-0 origin-left bg-gradient-to-r from-amber-500/90 via-orange-500 to-rose-600"
+                style="transform: scaleX(0)"
+                aria-hidden="true"
+              ></span
+              ><svg
+                data-fuse-svg="true"
+                class="pointer-events-none absolute inset-0 size-full overflow-visible"
+                aria-hidden="true"
+              >
+                <rect data-fuse-track="true" fill="none" stroke-width="2" class="stroke-white/15"></rect>
+                <rect
+                  data-fuse-burn="true"
+                  fill="none"
+                  stroke="#fb923c"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                ></rect>
+                <g data-embers="true"></g>
+                <circle
+                  data-spark="true"
+                  r="3.2"
+                  fill="#fff7ed"
+                  opacity="0"
+                  style="filter: drop-shadow(0 0 4px #f97316) drop-shadow(0 0 8px #fbbf24)"
+                ></circle></svg
+              ><span data-hold-label="true" class="relative">Hold to delete</span>
+            </button>
+          </div>
+          <div data-done="true" hidden="" class="mt-4 flex items-center gap-2 text-sm font-semibold text-gray-900">
+            <svg viewBox="0 0 24 24" class="size-6" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" class="fill-emerald-500"></circle>
+              <path
+                d="m7.5 12.5 3 3 6-6.5"
+                stroke="white"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                pathLength="1"
+                class="[stroke-dasharray:1] [animation:fuse-confirm-draw_0.45s_0.1s_ease-out_both] motion-reduce:animate-none"
+              ></path></svg
+            ><span data-done-label="true">Project deleted</span>
+          </div>
+        </div>
+      </div>
+      <style>
+        @keyframes fuse-confirm-draw {
+          from {
+            stroke-dashoffset: 1;
+          }
+          to {
+            stroke-dashoffset: 0;
+          }
+        }
+      </style>
+    </section>
+    <script>
+      ;(function () {
+        'use strict'
+        const DESTRUCTIVE_ACTIONS = [
+          {
+            id: 'delete-project',
+            rowTitle: 'Delete project',
+            rowDetail: 'atlas-web · 14 deployments',
+            buttonLabel: 'Delete',
+            popoverTitle: 'Delete atlas-web?',
+            consequences: [
+              '14 deployments and their preview links',
+              '3 custom domains stop resolving',
+              '62 GB of build cache and logs',
+            ],
+            confirmText: 'atlas-web',
+            holdLabel: 'Hold to delete',
+            doneLabel: 'Project deleted',
+            undoLabel: 'atlas-web deleted.',
+          },
+          {
+            id: 'remove-member',
+            rowTitle: 'Mara Okafor',
+            rowDetail: 'Admin · active 2 h ago',
+            buttonLabel: 'Remove',
+            popoverTitle: 'Remove Mara from Atlas?',
+            consequences: ['Loses access to 9 projects', 'Her 4 open reviews move to you'],
+            confirmText: null,
+            holdLabel: 'Hold to remove',
+            doneLabel: 'Mara removed',
+            undoLabel: 'Mara Okafor removed.',
+          },
+          {
+            id: 'revoke-keys',
+            rowTitle: 'Revoke API keys',
+            rowDetail: '6 keys · last used 4 min ago',
+            buttonLabel: 'Revoke',
+            popoverTitle: 'Revoke all 6 keys?',
+            consequences: ['2 production services start getting 401s', 'Signed webhooks stop verifying'],
+            confirmText: null,
+            holdLabel: 'Hold to revoke',
+            doneLabel: 'Keys revoked',
+            undoLabel: 'All 6 API keys revoked.',
+          },
+        ]
+        const FUSE_COLOR = '#fb923c'
+        const EMBER_COLORS = ['#fbbf24', '#f97316', '#ef4444', '#fde68a']
+        const EMBER_LIFETIME_MS = 620
+        const WORKING_DURATION_MS = 750
+        function mount(root, options) {
+          const popoverElement = root.querySelector('[data-popover]')
+          const popoverContent = root.querySelector('[data-popover-content]')
+          const popoverTitle = root.querySelector('[data-popover-title]')
+          const consequenceList = root.querySelector('[data-consequence-list]')
+          const typeConfirmElement = root.querySelector('[data-type-confirm]')
+          const confirmTargetDisplay = root.querySelector('[data-confirm-target]')
+          const confirmInput = root.querySelector('[data-confirm-input]')
+          const errorDisplay = root.querySelector('[data-error]')
+          const actionsElement = root.querySelector('[data-popover-actions]')
+          const doneElement = root.querySelector('[data-done]')
+          const doneLabelDisplay = root.querySelector('[data-done-label]')
+          const cancelButton = root.querySelector('[data-cancel]')
+          const holdButton = root.querySelector('[data-hold]')
+          const holdLabelDisplay = root.querySelector('[data-hold-label]')
+          const heatElement = root.querySelector('[data-heat]')
+          const fuseSvg = root.querySelector('[data-fuse-svg]')
+          const fuseTrack = root.querySelector('[data-fuse-track]')
+          const fuseBurn = root.querySelector('[data-fuse-burn]')
+          const sparkElement = root.querySelector('[data-spark]')
+          const emberGroup = root.querySelector('[data-embers]')
+          const failureSwitch = root.querySelector('[data-failure-switch]')
+          const statusElement = root.querySelector('[data-status]')
+          const statusText = root.querySelector('[data-status-text]')
+          const undoButton = root.querySelector('[data-undo]')
+          const triggerButtons = Array.from(root.querySelectorAll('[data-trigger]'))
+          const isReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          let activeAction = null
+          let activeTrigger = null
+          let holdProgress = 0
+          let isHolding = false
+          let isBusy = false
+          let holdFrameId = 0
+          let lastHoldTime = 0
+          let fuseLength = 0
+          let embers = []
+          let lastRemovedRow = null
+          let timerIds = []
+          function later(callback, delayMs) {
+            timerIds.push(window.setTimeout(callback, delayMs))
+          }
+          function findAction(actionId) {
+            return DESTRUCTIVE_ACTIONS.find(({ id }) => id === actionId) ?? null
+          }
+          function isConfirmTextMatched() {
+            return !activeAction?.confirmText || confirmInput.value.trim() === activeAction.confirmText
+          }
+          function renderConfirmTarget() {
+            const targetText = activeAction?.confirmText ?? ''
+            const typedText = confirmInput.value
+            confirmTargetDisplay.replaceChildren(
+              ...Array.from(targetText).map((targetCharacter, characterIndex) => {
+                const characterElement = document.createElement('span')
+                characterElement.textContent = targetCharacter
+                const typedCharacter = typedText[characterIndex]
+                characterElement.className =
+                  typedCharacter === undefined
+                    ? 'text-gray-400'
+                    : typedCharacter === targetCharacter
+                      ? 'text-emerald-600'
+                      : 'text-rose-600 underline decoration-wavy'
+                return characterElement
+              }),
+            )
+            holdButton.disabled = !isConfirmTextMatched() || isBusy
+          }
+          function measureFuse() {
+            const buttonWidth = holdButton.offsetWidth
+            const buttonHeight = holdButton.offsetHeight
+            fuseSvg.setAttribute('viewBox', `0 0 ${buttonWidth} ${buttonHeight}`)
+            for (const rectElement of [fuseTrack, fuseBurn]) {
+              rectElement.setAttribute('x', '1')
+              rectElement.setAttribute('y', '1')
+              rectElement.setAttribute('width', String(Math.max(0, buttonWidth - 2)))
+              rectElement.setAttribute('height', String(Math.max(0, buttonHeight - 2)))
+              rectElement.setAttribute('rx', String(Math.max(0, buttonHeight / 2 - 1)))
+            }
+            fuseLength = fuseBurn.getTotalLength()
+            fuseBurn.style.strokeDasharray = `${fuseLength} ${fuseLength}`
+            renderHoldProgress()
+          }
+          function renderHoldProgress() {
+            fuseBurn.style.strokeDashoffset = String(fuseLength * (1 - holdProgress))
+            heatElement.style.transform = `scaleX(${holdProgress})`
+            fuseBurn.style.opacity = holdProgress > 0.001 ? '1' : '0'
+            const isLit = holdProgress > 0.001 && holdProgress < 0.999
+            sparkElement.style.opacity = isLit ? '1' : '0'
+            if (isLit && fuseLength > 0) {
+              const sparkPoint = fuseBurn.getPointAtLength(fuseLength * holdProgress)
+              sparkElement.setAttribute('cx', sparkPoint.x.toFixed(1))
+              sparkElement.setAttribute('cy', sparkPoint.y.toFixed(1))
+              if (isHolding && !isReducedMotion() && Math.random() < 0.7) spawnEmber(sparkPoint.x, sparkPoint.y)
+            }
+          }
+          function spawnEmber(x, y) {
+            const emberElement = document.createElementNS('http://www.w3.org/2000/svg', 'circle')
+            emberElement.setAttribute('r', (0.8 + Math.random() * 1.4).toFixed(1))
+            emberElement.setAttribute('fill', EMBER_COLORS[Math.floor(Math.random() * EMBER_COLORS.length)])
+            emberGroup.appendChild(emberElement)
+            embers.push({
+              x,
+              y,
+              velocityX: (Math.random() - 0.5) * 1.6,
+              velocityY: -0.6 - Math.random() * 1.4,
+              bornAt: performance.now(),
+              element: emberElement,
+            })
+          }
+          function stepEmbers(now) {
+            embers = embers.filter((ember) => {
+              const ageMs = now - ember.bornAt
+              if (ageMs > EMBER_LIFETIME_MS) {
+                ember.element.remove()
+                return false
+              }
+              ember.velocityY += 0.05
+              ember.x += ember.velocityX
+              ember.y += ember.velocityY
+              ember.element.setAttribute('cx', ember.x.toFixed(1))
+              ember.element.setAttribute('cy', ember.y.toFixed(1))
+              ember.element.setAttribute('opacity', (1 - ageMs / EMBER_LIFETIME_MS).toFixed(2))
+              return true
+            })
+          }
+          function stepHold(now) {
+            holdFrameId = 0
+            const elapsedMs = lastHoldTime ? Math.min(64, now - lastHoldTime) : 16
+            lastHoldTime = now
+            if (isHolding) holdProgress = Math.min(1, holdProgress + elapsedMs / options.holdDurationMs)
+            else holdProgress = Math.max(0, holdProgress - elapsedMs / 260)
+            renderHoldProgress()
+            stepEmbers(now)
+            if (holdProgress >= 1 && isHolding) {
+              isHolding = false
+              runConfirm()
+            }
+            if (isHolding || holdProgress > 0 || embers.length > 0) holdFrameId = requestAnimationFrame(stepHold)
+            else lastHoldTime = 0
+          }
+          function startHold() {
+            if (holdButton.disabled || isBusy || isHolding) return
+            isHolding = true
+            holdButton.dataset.holding = 'true'
+            if (!holdFrameId) holdFrameId = requestAnimationFrame(stepHold)
+          }
+          function stopHold() {
+            if (!isHolding) return
+            isHolding = false
+            delete holdButton.dataset.holding
+            if (!holdFrameId) holdFrameId = requestAnimationFrame(stepHold)
+          }
+          function resetHold() {
+            isHolding = false
+            holdProgress = 0
+            delete holdButton.dataset.holding
+            renderHoldProgress()
+          }
+          function positionPopover() {
+            if (!activeTrigger) return
+            const rootBox = root.getBoundingClientRect()
+            const triggerBox = activeTrigger.getBoundingClientRect()
+            const popoverWidth = popoverElement.offsetWidth
+            const rightEdge = triggerBox.right - rootBox.left
+            const left = Math.max(8, Math.min(rightEdge - popoverWidth, root.clientWidth - popoverWidth - 8))
+            const popoverHeight = popoverElement.offsetHeight
+            const belowTop = triggerBox.bottom - rootBox.top + 8
+            // Always open under the trigger; the card grows to hold the popover so it never clips or covers the row.
+            root.style.minHeight = ''
+            const neededHeight = belowTop + popoverHeight + 12
+            if (neededHeight > root.offsetHeight) root.style.minHeight = `${Math.ceil(neededHeight)}px`
+            popoverElement.style.left = `${left}px`
+            popoverElement.style.top = `${belowTop}px`
+          }
+          // FLIP: the popover starts exactly on the trigger's box, then grows into place.
+          function animateFromTrigger(isOpening) {
+            if (!activeTrigger || isReducedMotion()) return Promise.resolve()
+            const popoverBox = popoverElement.getBoundingClientRect()
+            const triggerBox = activeTrigger.getBoundingClientRect()
+            const collapsedTransform = `translate(${triggerBox.left - popoverBox.left}px, ${triggerBox.top - popoverBox.top}px) scale(${triggerBox.width / popoverBox.width}, ${triggerBox.height / popoverBox.height})`
+            const keyframes = [
+              { transform: collapsedTransform, borderRadius: '999px', opacity: 0.6 },
+              { transform: 'translate(0, 0) scale(1, 1)', borderRadius: '18px', opacity: 1 },
+            ]
+            const shellAnimation = popoverElement.animate(isOpening ? keyframes : keyframes.slice().reverse(), {
+              duration: isOpening ? 460 : 320,
+              easing: isOpening ? 'cubic-bezier(.2,1.25,.35,1)' : 'cubic-bezier(.5,0,.75,0)',
+            })
+            popoverContent.animate(
+              isOpening
+                ? [{ opacity: 0 }, { opacity: 0, offset: 0.35 }, { opacity: 1 }]
+                : [{ opacity: 1 }, { opacity: 0, offset: 0.4 }, { opacity: 0 }],
+              {
+                duration: isOpening ? 460 : 320,
+                easing: 'ease-out',
+              },
+            )
+            return shellAnimation.finished.catch(() => undefined)
+          }
+          function fillPopover(action) {
+            popoverTitle.textContent = action.popoverTitle
+            consequenceList.replaceChildren(
+              ...action.consequences.map((consequenceText) => {
+                const itemElement = document.createElement('li')
+                itemElement.className = 'flex items-start gap-2'
+                const dotElement = document.createElement('span')
+                dotElement.className = 'mt-1.5 size-1.5 shrink-0 rounded-full bg-rose-500'
+                dotElement.setAttribute('aria-hidden', 'true')
+                const textElement = document.createElement('span')
+                textElement.textContent = consequenceText
+                itemElement.append(dotElement, textElement)
+                return itemElement
+              }),
+            )
+            typeConfirmElement.hidden = !action.confirmText
+            confirmInput.value = ''
+            holdLabelDisplay.textContent = action.holdLabel
+            errorDisplay.hidden = true
+            doneElement.hidden = true
+            actionsElement.hidden = false
+            renderConfirmTarget()
+          }
+          function openPopover(trigger, shouldMoveFocus) {
+            const action = findAction(trigger.dataset.trigger ?? '')
+            if (!action || isBusy) return
+            if (activeTrigger && activeTrigger !== trigger) closePopover(false, true)
+            activeAction = action
+            activeTrigger = trigger
+            fillPopover(action)
+            popoverElement.hidden = false
+            positionPopover()
+            measureFuse()
+            trigger.setAttribute('aria-expanded', 'true')
+            trigger.style.opacity = '0'
+            animateFromTrigger(true)
+            if (shouldMoveFocus) (action.confirmText ? confirmInput : holdButton).focus({ preventScroll: true })
+          }
+          function closePopover(shouldReturnFocus, isInstant = false) {
+            if (!activeTrigger) return
+            const closingTrigger = activeTrigger
+            resetHold()
+            closingTrigger.setAttribute('aria-expanded', 'false')
+            const finishClose = () => {
+              popoverElement.hidden = true
+              closingTrigger.style.opacity = ''
+              root.style.minHeight = ''
+            }
+            if (isInstant) finishClose()
+            else animateFromTrigger(false).then(finishClose)
+            activeTrigger = null
+            activeAction = null
+            if (shouldReturnFocus && closingTrigger.isConnected) closingTrigger.focus({ preventScroll: true })
+          }
+          function shakePopover() {
+            if (isReducedMotion()) return
+            popoverElement.animate(
+              [
+                { transform: 'translateX(0)' },
+                { transform: 'translateX(-9px)' },
+                { transform: 'translateX(8px)' },
+                { transform: 'translateX(-5px)' },
+                { transform: 'translateX(3px)' },
+                { transform: 'translateX(0)' },
+              ],
+              { duration: 420, easing: 'ease-out' },
+            )
+          }
+          function dissolveRow(rowElement) {
+            lastRemovedRow = rowElement
+            const finishHide = () => {
+              rowElement.hidden = true
+            }
+            if (isReducedMotion()) return finishHide()
+            rowElement.style.overflow = 'hidden'
+            rowElement
+              .animate(
+                [
+                  {
+                    opacity: 1,
+                    filter: 'blur(0px)',
+                    transform: 'translateX(0)',
+                    height: `${rowElement.offsetHeight}px`,
+                  },
+                  {
+                    opacity: 0,
+                    filter: 'blur(8px)',
+                    transform: 'translateX(14px)',
+                    height: `${rowElement.offsetHeight}px`,
+                    offset: 0.55,
+                  },
+                  {
+                    opacity: 0,
+                    filter: 'blur(8px)',
+                    transform: 'translateX(14px)',
+                    height: '0px',
+                    paddingTop: '0px',
+                    paddingBottom: '0px',
+                  },
+                ],
+                { duration: 640, easing: 'cubic-bezier(.4,0,.2,1)' },
+              )
+              .finished.then(finishHide, finishHide)
+          }
+          async function runConfirm() {
+            if (!activeAction || !activeTrigger) return
+            const confirmedAction = activeAction
+            const confirmedTrigger = activeTrigger
+            isBusy = true
+            holdButton.disabled = true
+            holdLabelDisplay.textContent = 'Working…'
+            holdButton.setAttribute('aria-busy', 'true')
+            let hasFailed = failureSwitch.checked
+            try {
+              await Promise.all([
+                options.onConfirm?.(confirmedAction.id),
+                new Promise((resolve) => later(() => resolve(null), WORKING_DURATION_MS)),
+              ])
+            } catch {
+              hasFailed = true
+            }
+            isBusy = false
+            holdButton.removeAttribute('aria-busy')
+            if (activeAction !== confirmedAction) return
+            if (hasFailed) {
+              resetHold()
+              holdLabelDisplay.textContent = 'Hold to retry'
+              errorDisplay.hidden = false
+              errorDisplay.textContent = 'Could not reach the server. Nothing was changed.'
+              renderConfirmTarget()
+              shakePopover()
+              holdButton.focus({ preventScroll: true })
+              return
+            }
+            actionsElement.hidden = true
+            typeConfirmElement.hidden = true
+            errorDisplay.hidden = true
+            doneLabelDisplay.textContent = confirmedAction.doneLabel
+            doneElement.hidden = false
+            later(
+              () => {
+                const rowElement = confirmedTrigger.closest('[data-row]')
+                closePopover(false)
+                later(
+                  () => {
+                    if (rowElement) dissolveRow(rowElement)
+                    statusText.textContent = confirmedAction.undoLabel
+                    statusElement.hidden = false
+                    undoButton.focus({ preventScroll: true })
+                  },
+                  isReducedMotion() ? 0 : 280,
+                )
+              },
+              isReducedMotion() ? 400 : 900,
+            )
+          }
+          function handleTriggerClick(clickEvent) {
+            const trigger = clickEvent.currentTarget
+            if (activeTrigger === trigger) closePopover(true)
+            else openPopover(trigger, true)
+          }
+          function handleUndo() {
+            if (lastRemovedRow) {
+              const restoredRow = lastRemovedRow
+              restoredRow.hidden = false
+              restoredRow.style.overflow = ''
+              if (!isReducedMotion())
+                restoredRow.animate(
+                  [
+                    { opacity: 0, filter: 'blur(8px)', transform: 'translateX(14px)' },
+                    { opacity: 1, filter: 'blur(0)', transform: 'translateX(0)' },
+                  ],
+                  { duration: 420, easing: 'cubic-bezier(.2,1,.3,1)' },
+                )
+              restoredRow.querySelector('[data-trigger]')?.focus({ preventScroll: true })
+              lastRemovedRow = null
+            }
+            statusElement.hidden = true
+          }
+          function handleKeydown(keyEvent) {
+            if (!activeTrigger || popoverElement.hidden) return
+            if (keyEvent.key === 'Escape') {
+              keyEvent.preventDefault()
+              closePopover(true)
+              return
+            }
+            if (keyEvent.key === 'Tab' && popoverElement.contains(document.activeElement)) {
+              const focusableElements = Array.from(popoverElement.querySelectorAll('input, button')).filter(
+                (focusableElement) => !focusableElement.closest('[hidden]') && !focusableElement.disabled,
+              )
+              const firstElement = focusableElements[0]
+              const lastElement = focusableElements[focusableElements.length - 1]
+              if (keyEvent.shiftKey && document.activeElement === firstElement) {
+                keyEvent.preventDefault()
+                lastElement.focus()
+              } else if (!keyEvent.shiftKey && document.activeElement === lastElement) {
+                keyEvent.preventDefault()
+                firstElement.focus()
+              }
+            }
+          }
+          function handleDocumentPointerDown(pointerEvent) {
+            if (!activeTrigger || isBusy) return
+            const clickTarget = pointerEvent.target
+            if (popoverElement.contains(clickTarget) || activeTrigger.contains(clickTarget)) return
+            closePopover(false)
+          }
+          function handleHoldKeyDown(keyEvent) {
+            if ((keyEvent.key === ' ' || keyEvent.key === 'Enter') && !keyEvent.repeat) {
+              keyEvent.preventDefault()
+              startHold()
+            }
+          }
+          function handleHoldKeyUp(keyEvent) {
+            if (keyEvent.key === ' ' || keyEvent.key === 'Enter') stopHold()
+          }
+          function handleHoldPointerDown(pointerEvent) {
+            if (pointerEvent.button !== 0) return
+            holdButton.setPointerCapture?.(pointerEvent.pointerId)
+            startHold()
+          }
+          function handlePointerMove(pointerEvent) {
+            const rootBox = root.getBoundingClientRect()
+            root.style.setProperty('--spot-x', `${Math.round(pointerEvent.clientX - rootBox.left)}px`)
+            root.style.setProperty('--spot-y', `${Math.round(pointerEvent.clientY - rootBox.top)}px`)
+          }
+          const handleConfirmInput = () => renderConfirmTarget()
+          const handleCancelClick = () => closePopover(true)
+          const handleResize = () => {
+            if (!activeTrigger) return
+            positionPopover()
+            measureFuse()
+          }
+          triggerButtons.forEach((triggerButton) => triggerButton.addEventListener('click', handleTriggerClick))
+          cancelButton.addEventListener('click', handleCancelClick)
+          confirmInput.addEventListener('input', handleConfirmInput)
+          holdButton.addEventListener('pointerdown', handleHoldPointerDown)
+          holdButton.addEventListener('pointerup', stopHold)
+          holdButton.addEventListener('pointercancel', stopHold)
+          holdButton.addEventListener('lostpointercapture', stopHold)
+          holdButton.addEventListener('keydown', handleHoldKeyDown)
+          holdButton.addEventListener('keyup', handleHoldKeyUp)
+          holdButton.addEventListener('blur', stopHold)
+          undoButton.addEventListener('click', handleUndo)
+          root.addEventListener('pointermove', handlePointerMove)
+          document.addEventListener('keydown', handleKeydown)
+          document.addEventListener('pointerdown', handleDocumentPointerDown)
+          const resizeObserver = 'ResizeObserver' in window ? new ResizeObserver(handleResize) : null
+          resizeObserver?.observe(root)
+          resizeObserver?.observe(popoverElement)
+          const previewTrigger = triggerButtons.find(
+            (triggerButton) => triggerButton.dataset.trigger === options.previewActionId,
+          )
+          if (previewTrigger) openPopover(previewTrigger, false)
+          return () => {
+            if (holdFrameId) cancelAnimationFrame(holdFrameId)
+            timerIds.forEach((timerId) => window.clearTimeout(timerId))
+            timerIds = []
+            resizeObserver?.disconnect()
+            triggerButtons.forEach((triggerButton) => triggerButton.removeEventListener('click', handleTriggerClick))
+            cancelButton.removeEventListener('click', handleCancelClick)
+            confirmInput.removeEventListener('input', handleConfirmInput)
+            holdButton.removeEventListener('pointerdown', handleHoldPointerDown)
+            holdButton.removeEventListener('pointerup', stopHold)
+            holdButton.removeEventListener('pointercancel', stopHold)
+            holdButton.removeEventListener('lostpointercapture', stopHold)
+            holdButton.removeEventListener('keydown', handleHoldKeyDown)
+            holdButton.removeEventListener('keyup', handleHoldKeyUp)
+            holdButton.removeEventListener('blur', stopHold)
+            undoButton.removeEventListener('click', handleUndo)
+            root.removeEventListener('pointermove', handlePointerMove)
+            document.removeEventListener('keydown', handleKeydown)
+            document.removeEventListener('pointerdown', handleDocumentPointerDown)
+          }
+        }
+        const RECENT_CHANGES = [
+          { text: 'Lena archived atlas-docs', time: '2d', isDestructive: true },
+          { text: 'Deploy key rotated by Omar', time: '5d', isDestructive: false },
+          { text: 'Preview branches pruned (38)', time: '1w', isDestructive: true },
+          { text: 'SSO enforced for all members', time: '2w', isDestructive: false },
+        ]
+        const DEFAULT_OPTIONS = { holdDurationMs: 1100, previewActionId: 'delete-project' }
+
+        mount(document.querySelector('[data-tessera-root]'), DEFAULT_OPTIONS)
+      })()
+    </script>
+  </body>
+</html>

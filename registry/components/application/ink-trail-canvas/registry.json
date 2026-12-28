@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "name": "application-ink-trail-canvas",
+  "title": "Ink Trail Canvas",
+  "description": "A small whiteboard where pen strokes are smoothed and change width with pressure (or speed when there is none), a laser pointer leaves a glowing trail that fades, and rough circles, boxes, triangles and lines snap to clean shapes with a short morph. Toolbar with pen, laser, three colors, a snap toggle, undo and clear; an idle demo draws a doodle until someone draws.",
+  "category": "application/motion",
+  "section": "motion-and-effects",
+  "tier": "pro",
+  "frameworks": ["html", "react"],
+  "styling": "tailwind",
+  "tags": ["whiteboard", "drawing", "canvas", "pen", "laser pointer", "shape recognition", "sketch", "annotation"],
+  "useWhen": [
+    "A product page or onboarding step should let people scribble, point and sketch to feel a collaboration or design tool.",
+    "You need a lightweight annotation surface over a call, review or lesson, with a laser pointer for presenting.",
+    "Rough shapes should come out clean (diagram tools, wireframing, teaching geometry)."
+  ],
+  "avoidWhen": [
+    "You need to capture a legal signature; use `application-signature-pad`.",
+    "You need layers, export, text tools or multiplayer; this is a demo-sized board, not a full editor.",
+    "The page is read-only content; the idle doodle draws attention and a static illustration fits better."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The canvas matches the board's measured size at device pixel ratio up to 2 and rescales saved strokes when the card resizes; the demo doodle is laid out from the board's width and height, and the toolbar drops the Snap text label below 640 px so it stays on one row at 320 px.",
+  "accessibility": [
+    "The toolbar has role toolbar; pen and laser, the colors and Snap are aria-pressed buttons with labels, plus Undo (also Cmd or Ctrl Z) and Clear.",
+    "The board is an image region with an instruction label, and a polite status announces tool changes, snapped shapes, undo and clear.",
+    "Touch scrolling is disabled on the board only, so drawing on phones does not scroll the page.",
+    "Under prefers-reduced-motion the demo does not animate and a finished doodle with snapped shapes is drawn once; snapping applies without the morph."
+  ],
+  "compatibleWith": ["application-signature-pad", "application-presence-cursor-layer", "application-shared-doc-agent-cursor"],
+  "variants": [
+    {
+      "id": "ink-trail-canvas-1",
+      "title": "Whiteboard with laser and shape snap",
+      "description": "A warm off-white dotted board with charcoal, blue and coral inks and a red glowing laser.",
+      "source": {
+        "html": "../../../../public/examples/application/ink-trail-canvas/1.html",
+        "tsx": "tsx/InkTrailCanvasVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": ["demo", "drawing", "snapping", "laser", "focus-visible"],
+      "accessibility": ["Tool state is shown by the pressed button style and announced, not only by color."]
+    },
+    {
+      "id": "ink-trail-canvas-1-dark",
+      "title": "Whiteboard with laser and shape snap (Dark)",
+      "description": "A near-black dotted board with white, sky and rose inks; the laser glow reads like light on a dark slate.",
+      "source": {
+        "html": "../../../../public/examples/application/ink-trail-canvas/1-dark.html",
+        "tsx": "tsx/InkTrailCanvasVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": ["demo", "drawing", "snapping", "laser", "focus-visible"],
+      "accessibility": ["Ink colors are re-picked for the dark board, not inverted."]
+    }
+  ]
+}

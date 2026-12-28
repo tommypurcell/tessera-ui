@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="en" class="font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Molten Tab Bar</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-xl bg-white p-6">
+    <div
+      data-tessera-root=""
+      class="relative isolate w-full overflow-hidden rounded-3xl border border-gray-200 bg-white"
+    >
+      <style>
+        @keyframes molten-panel-in {
+          from {
+            opacity: 0;
+            transform: translateY(6px);
+          }
+          to {
+            opacity: 1;
+            transform: none;
+          }
+        }
+        [data-molten-panel]:not([hidden]) {
+          animation: molten-panel-in 380ms cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        @media (prefers-reduced-motion: reduce) {
+          [data-molten-panel]:not([hidden]) {
+            animation: none;
+          }
+        }
+      </style>
+      <div
+        class="pointer-events-none absolute inset-0 bg-[radial-gradient(90%_60%_at_50%_100%,rgba(139,92,246,0.10),transparent_70%)]"
+        aria-hidden="true"
+      ></div>
+      <div class="relative h-52 px-5 pt-5 sm:px-6">
+        <section data-molten-panel="true" id="molten-panel-home" role="tabpanel" aria-labelledby="molten-tab-home">
+          <p class="text-lg font-semibold tracking-tight text-gray-900">Good morning, Ava</p>
+          <p class="mt-0.5 text-sm text-gray-500">Three things moved since yesterday.</p>
+          <ul class="mt-4 space-y-2">
+            <li
+              class="flex items-center justify-between gap-3 rounded-2xl px-3.5 py-3 bg-gray-50 ring-1 ring-gray-200/70 ring-inset"
+            >
+              <span class="truncate text-sm font-medium text-gray-900">Roadmap review</span
+              ><span class="shrink-0 text-xs text-gray-500">Today · 10:30</span>
+            </li>
+            <li
+              class="flex items-center justify-between gap-3 rounded-2xl px-3.5 py-3 bg-gray-50 ring-1 ring-gray-200/70 ring-inset"
+            >
+              <span class="truncate text-sm font-medium text-gray-900">Design crit moved</span
+              ><span class="shrink-0 text-xs text-gray-500">Thu · 14:00</span>
+            </li>
+          </ul>
+        </section>
+        <section
+          data-molten-panel="true"
+          id="molten-panel-explore"
+          role="tabpanel"
+          aria-labelledby="molten-tab-explore"
+          hidden=""
+        >
+          <p class="text-lg font-semibold tracking-tight text-gray-900">Trending this week</p>
+          <p class="mt-0.5 text-sm text-gray-500">Picked from teams you follow.</p>
+          <ul class="mt-4 space-y-2">
+            <li
+              class="flex items-center justify-between gap-3 rounded-2xl px-3.5 py-3 bg-gray-50 ring-1 ring-gray-200/70 ring-inset"
+            >
+              <span class="truncate text-sm font-medium text-gray-900">Motion tokens v2</span
+              ><span class="shrink-0 text-xs text-gray-500">1.2k views</span>
+            </li>
+            <li
+              class="flex items-center justify-between gap-3 rounded-2xl px-3.5 py-3 bg-gray-50 ring-1 ring-gray-200/70 ring-inset"
+            >
+              <span class="truncate text-sm font-medium text-gray-900">Grid audit notes</span
+              ><span class="shrink-0 text-xs text-gray-500">860 views</span>
+            </li>
+          </ul>
+        </section>
+        <section
+          data-molten-panel="true"
+          id="molten-panel-inbox"
+          role="tabpanel"
+          aria-labelledby="molten-tab-inbox"
+          hidden=""
+        >
+          <p class="text-lg font-semibold tracking-tight text-gray-900">3 unread messages</p>
+          <p class="mt-0.5 text-sm text-gray-500">Jun replied to your comment.</p>
+          <ul class="mt-4 space-y-2">
+            <li
+              class="flex items-center justify-between gap-3 rounded-2xl px-3.5 py-3 bg-gray-50 ring-1 ring-gray-200/70 ring-inset"
+            >
+              <span class="truncate text-sm font-medium text-gray-900">Jun Park</span
+              ><span class="shrink-0 text-xs text-gray-500">Love the new spacing</span>
+            </li>
+            <li
+              class="flex items-center justify-between gap-3 rounded-2xl px-3.5 py-3 bg-gray-50 ring-1 ring-gray-200/70 ring-inset"
+            >
+              <span class="truncate text-sm font-medium text-gray-900">Mara Ito</span
+              ><span class="shrink-0 text-xs text-gray-500">Can we ship Friday?</span>
+            </li>
+          </ul>
+        </section>
+        <section
+          data-molten-panel="true"
+          id="molten-panel-profile"
+          role="tabpanel"
+          aria-labelledby="molten-tab-profile"
+          hidden=""
+        >
+          <p class="text-lg font-semibold tracking-tight text-gray-900">Ava Lindqvist</p>
+          <p class="mt-0.5 text-sm text-gray-500">Product designer · Stockholm</p>
+          <ul class="mt-4 space-y-2">
+            <li
+              class="flex items-center justify-between gap-3 rounded-2xl px-3.5 py-3 bg-gray-50 ring-1 ring-gray-200/70 ring-inset"
+            >
+              <span class="truncate text-sm font-medium text-gray-900">Projects</span
+              ><span class="shrink-0 text-xs text-gray-500">12 active</span>
+            </li>
+            <li
+              class="flex items-center justify-between gap-3 rounded-2xl px-3.5 py-3 bg-gray-50 ring-1 ring-gray-200/70 ring-inset"
+            >
+              <span class="truncate text-sm font-medium text-gray-900">Streak</span
+              ><span class="shrink-0 text-xs text-gray-500">21 days</span>
+            </li>
+          </ul>
+        </section>
+      </div>
+      <div class="relative px-4 pt-2 pb-5 sm:px-6">
+        <div
+          data-tab-bar="true"
+          role="tablist"
+          aria-label="Main"
+          class="relative flex h-16 items-stretch rounded-full p-1.5 bg-gray-100 shadow-[inset_0_1px_2px_rgba(0,0,0,0.06)] ring-1 ring-gray-200"
+        >
+          <svg data-blob-svg="true" class="pointer-events-none absolute inset-0 overflow-visible" aria-hidden="true">
+            <defs>
+              <filter id="molten-goo" x="-20%" y="-60%" width="140%" height="220%">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blurred"></feGaussianBlur>
+                <feColorMatrix
+                  in="blurred"
+                  values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9"
+                  result="goo"
+                ></feColorMatrix>
+                <feComposite in="SourceGraphic" in2="goo" operator="atop"></feComposite>
+              </filter>
+              <linearGradient id="molten-fill" gradientUnits="userSpaceOnUse" x1="0" y1="4" x2="0" y2="60">
+                <stop offset="0" stop-color="#8b5cf6"></stop>
+                <stop offset="1" stop-color="#6d28d9"></stop>
+              </linearGradient>
+              <filter id="molten-glow" x="-50%" y="-200%" width="200%" height="500%">
+                <feGaussianBlur stdDeviation="8"></feGaussianBlur>
+              </filter>
+              <linearGradient id="molten-shine" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ffffff" stop-opacity="0.55"></stop>
+                <stop offset="1" stop-color="#ffffff" stop-opacity="0"></stop>
+              </linearGradient>
+            </defs>
+            <ellipse
+              data-blob-glow="true"
+              cx="0"
+              cy="0"
+              rx="0"
+              ry="0"
+              fill="#8b5cf6"
+              opacity="0.45"
+              filter="url(#molten-glow)"
+            ></ellipse>
+            <g filter="url(#molten-goo)" fill="url(#molten-fill)">
+              <rect data-blob-head="true" x="0" y="6" width="0" height="0"></rect>
+              <circle data-blob-tail="true" cx="0" cy="0" r="0"></circle>
+              <circle data-blob-feeler="true" cx="0" cy="0" r="0"></circle>
+              <circle data-blob-bead="true" cx="0" cy="0" r="0"></circle>
+              <circle data-blob-lobe="true" cx="0" cy="0" r="0"></circle>
+              <circle data-blob-lobe="true" cx="0" cy="0" r="0"></circle>
+              <circle data-blob-lobe="true" cx="0" cy="0" r="0"></circle>
+              <g data-blob-droplets="true"></g>
+            </g>
+            <rect data-blob-shine="true" x="0" y="0" width="0" height="0" fill="url(#molten-shine)"></rect></svg
+          ><button
+            type="button"
+            role="tab"
+            id="molten-tab-home"
+            data-tab-id="home"
+            aria-controls="molten-panel-home"
+            aria-selected="true"
+            tabindex="0"
+            class="group/tab relative z-10 flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-full text-sm font-semibold transition-[flex-grow] duration-500 ease-[cubic-bezier(.3,1.4,.5,1)] aria-selected:flex-[2.1] focus-visible:outline-none focus-visible:ring-2 motion-reduce:transition-none focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-100"
+          >
+            <span class="relative size-6 shrink-0"
+              ><svg
+                viewBox="0 0 24 24"
+                class="absolute inset-0 size-6 opacity-[calc(1-var(--fill,0))] text-gray-500"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"></path></svg
+              ><svg
+                viewBox="0 0 24 24"
+                class="absolute inset-0 size-6 scale-[calc(0.8+var(--fill,0)*0.2)] text-white opacity-[var(--fill,0)]"
+                fill="currentColor"
+                fill-opacity="0.28"
+                stroke="currentColor"
+                stroke-width="1.9"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"></path></svg></span
+            ><span
+              class="max-w-0 overflow-hidden whitespace-nowrap text-white opacity-[var(--fill,0)] transition-[max-width] duration-300 group-aria-selected/tab:max-w-20 motion-reduce:transition-none"
+              >Home</span
+            ></button
+          ><button
+            type="button"
+            role="tab"
+            id="molten-tab-explore"
+            data-tab-id="explore"
+            aria-controls="molten-panel-explore"
+            aria-selected="false"
+            tabindex="-1"
+            class="group/tab relative z-10 flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-full text-sm font-semibold transition-[flex-grow] duration-500 ease-[cubic-bezier(.3,1.4,.5,1)] aria-selected:flex-[2.1] focus-visible:outline-none focus-visible:ring-2 motion-reduce:transition-none focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-100"
+          >
+            <span class="relative size-6 shrink-0"
+              ><svg
+                viewBox="0 0 24 24"
+                class="absolute inset-0 size-6 opacity-[calc(1-var(--fill,0))] text-gray-500"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17Zm3.6 4.9-2.1 5.1-5.1 2.1 2.1-5.1z"></path></svg
+              ><svg
+                viewBox="0 0 24 24"
+                class="absolute inset-0 size-6 scale-[calc(0.8+var(--fill,0)*0.2)] text-white opacity-[var(--fill,0)]"
+                fill="currentColor"
+                fill-opacity="0.28"
+                stroke="currentColor"
+                stroke-width="1.9"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17Zm3.6 4.9-2.1 5.1-5.1 2.1 2.1-5.1z"
+                ></path></svg></span
+            ><span
+              class="max-w-0 overflow-hidden whitespace-nowrap text-white opacity-[var(--fill,0)] transition-[max-width] duration-300 group-aria-selected/tab:max-w-20 motion-reduce:transition-none"
+              >Explore</span
+            ></button
+          ><button
+            type="button"
+            role="tab"
+            id="molten-tab-inbox"
+            data-tab-id="inbox"
+            aria-controls="molten-panel-inbox"
+            aria-selected="false"
+            tabindex="-1"
+            class="group/tab relative z-10 flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-full text-sm font-semibold transition-[flex-grow] duration-500 ease-[cubic-bezier(.3,1.4,.5,1)] aria-selected:flex-[2.1] focus-visible:outline-none focus-visible:ring-2 motion-reduce:transition-none focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-100"
+          >
+            <span class="relative size-6 shrink-0"
+              ><svg
+                viewBox="0 0 24 24"
+                class="absolute inset-0 size-6 opacity-[calc(1-var(--fill,0))] text-gray-500"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M4 6.5A1.5 1.5 0 0 1 5.5 5h13A1.5 1.5 0 0 1 20 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5zm0 1 8 5.5 8-5.5"
+                ></path></svg
+              ><svg
+                viewBox="0 0 24 24"
+                class="absolute inset-0 size-6 scale-[calc(0.8+var(--fill,0)*0.2)] text-white opacity-[var(--fill,0)]"
+                fill="currentColor"
+                fill-opacity="0.28"
+                stroke="currentColor"
+                stroke-width="1.9"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M4 6.5A1.5 1.5 0 0 1 5.5 5h13A1.5 1.5 0 0 1 20 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5zm0 1 8 5.5 8-5.5"
+                ></path></svg
+              ><span
+                class="absolute -top-1.5 -right-2 grid h-4 min-w-4 place-items-center rounded-full bg-rose-500 px-1 text-[10px] leading-none font-bold text-white ring-2 ring-gray-100"
+                aria-label="3 unread"
+                >3</span
+              ></span
+            ><span
+              class="max-w-0 overflow-hidden whitespace-nowrap text-white opacity-[var(--fill,0)] transition-[max-width] duration-300 group-aria-selected/tab:max-w-20 motion-reduce:transition-none"
+              >Inbox</span
+            ></button
+          ><button
+            type="button"
+            role="tab"
+            id="molten-tab-profile"
+            data-tab-id="profile"
+            aria-controls="molten-panel-profile"
+            aria-selected="false"
+            tabindex="-1"
+            class="group/tab relative z-10 flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-full text-sm font-semibold transition-[flex-grow] duration-500 ease-[cubic-bezier(.3,1.4,.5,1)] aria-selected:flex-[2.1] focus-visible:outline-none focus-visible:ring-2 motion-reduce:transition-none focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-100"
+          >
+            <span class="relative size-6 shrink-0"
+              ><svg
+                viewBox="0 0 24 24"
+                class="absolute inset-0 size-6 opacity-[calc(1-var(--fill,0))] text-gray-500"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0z"></path></svg
+              ><svg
+                viewBox="0 0 24 24"
+                class="absolute inset-0 size-6 scale-[calc(0.8+var(--fill,0)*0.2)] text-white opacity-[var(--fill,0)]"
+                fill="currentColor"
+                fill-opacity="0.28"
+                stroke="currentColor"
+                stroke-width="1.9"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0z"></path></svg></span
+            ><span
+              class="max-w-0 overflow-hidden whitespace-nowrap text-white opacity-[var(--fill,0)] transition-[max-width] duration-300 group-aria-selected/tab:max-w-20 motion-reduce:transition-none"
+              >Profile</span
+            >
+          </button>
+        </div>
+      </div>
+    </div>
+    <script>
+      ;(function () {
+        'use strict'
+        const HEAD_STIFFNESS = 240
+        const HEAD_DAMPING = 21
+        const TAIL_STIFFNESS = 70
+        const TAIL_DAMPING = 11
+        const WIDTH_STIFFNESS = 320
+        const WIDTH_DAMPING = 15
+        const DROPLET_SPAWN_SPEED = 700
+        const DROPLET_SPAWN_GAP_MS = 45
+        const MAX_DROPLETS = 7
+        const SVG_NAMESPACE = 'http://www.w3.org/2000/svg'
+        function clampNumber(value, lowest, highest) {
+          return Math.min(highest, Math.max(lowest, value))
+        }
+        function stepSpring(spring, target, stiffness, damping, elapsedSeconds) {
+          const acceleration = stiffness * (target - spring.position) - damping * spring.velocity
+          spring.velocity += acceleration * elapsedSeconds
+          spring.position += spring.velocity * elapsedSeconds
+        }
+        function mount(root, options) {
+          const barElement = root.querySelector('[data-tab-bar]')
+          const svgElement = root.querySelector('[data-blob-svg]')
+          const headElement = root.querySelector('[data-blob-head]')
+          const tailElement = root.querySelector('[data-blob-tail]')
+          const feelerElement = root.querySelector('[data-blob-feeler]')
+          const dropletGroup = root.querySelector('[data-blob-droplets]')
+          const shineElement = root.querySelector('[data-blob-shine]')
+          const glowElement = root.querySelector('[data-blob-glow]')
+          const beadElement = root.querySelector('[data-blob-bead]')
+          const lobeElements = Array.from(root.querySelectorAll('[data-blob-lobe]'))
+          const tabButtons = Array.from(root.querySelectorAll('[role="tab"]'))
+          const panelElements = Array.from(root.querySelectorAll('[role="tabpanel"]'))
+          const isReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          let activeTabIndex = clampNumber(options.defaultTabIndex, 0, tabButtons.length - 1)
+          const head = { position: 0, velocity: 0 }
+          const tail = { position: 0, velocity: 0 }
+          const headWidth = { position: 0, velocity: 0 }
+          const feeler = { position: 0, velocity: 0 }
+          let feelerRadius = 0
+          let pointerX = null
+          let droplets = []
+          let lastDropletTime = 0
+          let barHeight = 0
+          let frameId = 0
+          let lastFrameTime = 0
+          let isVisible = true
+          let hasInteracted = false
+          let autoPlayTimerId = 0
+          let hasPlaced = false
+          function readTabTarget(tabIndex) {
+            const barBox = barElement.getBoundingClientRect()
+            const tabBox = tabButtons[tabIndex].getBoundingClientRect()
+            return { center: tabBox.left - barBox.left + tabBox.width / 2, width: tabBox.width - 4 }
+          }
+          function resizeSvg() {
+            barHeight = barElement.clientHeight
+            svgElement.setAttribute('width', String(barElement.clientWidth))
+            svgElement.setAttribute('height', String(barHeight))
+            svgElement.setAttribute('viewBox', `0 0 ${barElement.clientWidth} ${barHeight}`)
+          }
+          function placeBlobAtRest() {
+            const target = readTabTarget(activeTabIndex)
+            head.position = tail.position = feeler.position = target.center
+            head.velocity = tail.velocity = feeler.velocity = 0
+            headWidth.position = target.width
+            headWidth.velocity = 0
+            hasPlaced = true
+            drawBlob(0)
+          }
+          function drawBlob(now) {
+            const blobHeight = barHeight - 12
+            const centerY = barHeight / 2
+            const speed = Math.abs(head.velocity)
+            const stretch = 1 + Math.min(speed / 2600, 0.32)
+            const breathe = isReducedMotion() ? 0 : Math.sin(now / 900) * 1.2
+            const barWidth = barElement.clientWidth
+            // Width overshoot squashes the height, so the blob jiggles like liquid when it lands.
+            const squash = clampNumber(headWidth.velocity / 2400, -0.12, 0.12)
+            const height = (blobHeight / (1 + (stretch - 1) * 0.7)) * (1 - squash) + breathe * 0.5
+            const rawLeft = head.position - (headWidth.position * stretch + breathe) / 2
+            const rawRight = head.position + (headWidth.position * stretch + breathe) / 2
+            const left = Math.max(5, rawLeft)
+            const width = Math.max(height, Math.min(barWidth - 5, rawRight) - left)
+            headElement.setAttribute('x', left.toFixed(2))
+            headElement.setAttribute('y', (centerY - height / 2).toFixed(2))
+            headElement.setAttribute('width', width.toFixed(2))
+            headElement.setAttribute('height', height.toFixed(2))
+            headElement.setAttribute('rx', (height / 2).toFixed(2))
+            shineElement.setAttribute('x', (left + 8).toFixed(2))
+            shineElement.setAttribute('y', (centerY - height / 2 + 3).toFixed(2))
+            shineElement.setAttribute('width', Math.max(0, width - 16).toFixed(2))
+            shineElement.setAttribute('height', (height * 0.42).toFixed(2))
+            shineElement.setAttribute('rx', (height * 0.21).toFixed(2))
+            glowElement.setAttribute('cx', (left + width / 2).toFixed(2))
+            glowElement.setAttribute('cy', (centerY + height * 0.42).toFixed(2))
+            glowElement.setAttribute('rx', (width * 0.5).toFixed(2))
+            glowElement.setAttribute('ry', (height * 0.32).toFixed(2))
+            // A bead of molten glass clings to the trailing end and breathes in and out, held by surface tension.
+            const roomOnRight = barWidth - (left + width)
+            const roomOnLeft = left
+            const beadSide = roomOnRight < 24 ? -1 : roomOnLeft < 24 ? 1 : head.velocity < -40 ? -1 : 1
+            const beadPulse = isReducedMotion() ? 0.55 : 0.5 + Math.sin(now / 620) * 0.5
+            const beadRadius = height * 0.17
+            const beadX =
+              beadSide > 0
+                ? left + width + beadRadius * (0.2 + beadPulse * 0.9)
+                : left - beadRadius * (0.2 + beadPulse * 0.9)
+            beadElement.setAttribute('cx', clampNumber(beadX, 8, barWidth - 8).toFixed(2))
+            beadElement.setAttribute('cy', (centerY + height * 0.16).toFixed(2))
+            beadElement.setAttribute('r', (beadRadius * (1 - Math.min(speed / 1400, 0.8))).toFixed(2))
+            tailElement.setAttribute('cx', clampNumber(tail.position, 16, barWidth - 16).toFixed(2))
+            tailElement.setAttribute('cy', centerY.toFixed(2))
+            tailElement.setAttribute(
+              'r',
+              Math.min(height * 0.42, 4 + Math.abs(head.position - tail.position) * 0.4).toFixed(2),
+            )
+            // Lobes roll inside the blob and push soft bulges through its edge, so it never looks like a flat pill.
+            const isStill = isReducedMotion()
+            lobeElements.forEach((lobeElement, lobeIndex) => {
+              const lobePhase = now / (700 + lobeIndex * 230) + lobeIndex * 2.1
+              const lobeAlong = (lobeIndex - (lobeElements.length - 1) / 2) * (width / (lobeElements.length + 0.6))
+              lobeElement.setAttribute(
+                'cx',
+                (left + width / 2 + lobeAlong + (isStill ? 0 : Math.cos(lobePhase) * 4)).toFixed(2),
+              )
+              lobeElement.setAttribute(
+                'cy',
+                (centerY + (isStill ? 0 : Math.sin(lobePhase) * (3.5 + speed / 500))).toFixed(2),
+              )
+              lobeElement.setAttribute('r', (height * 0.44).toFixed(2))
+            })
+            feelerElement.setAttribute('cx', feeler.position.toFixed(2))
+            feelerElement.setAttribute('cy', centerY.toFixed(2))
+            feelerElement.setAttribute('r', feelerRadius.toFixed(2))
+            // Icons fill as the blob passes over them.
+            for (const tabButton of tabButtons) {
+              const iconCenter = tabButton.offsetLeft + tabButton.offsetWidth / 2
+              const proximity = clampNumber(1 - Math.abs(iconCenter - head.position) / (width / 2 + 6), 0, 1)
+              tabButton.style.setProperty('--fill', proximity.toFixed(3))
+            }
+          }
+          function spawnDroplet() {
+            if (droplets.length >= MAX_DROPLETS) return
+            const dropletElement = document.createElementNS(SVG_NAMESPACE, 'circle')
+            const radius = 4 + Math.random() * 6
+            dropletElement.setAttribute('r', radius.toFixed(2))
+            dropletGroup.appendChild(dropletElement)
+            droplets.push({
+              x: tail.position,
+              y: barHeight / 2 + (Math.random() - 0.5) * 8,
+              velocityX: -Math.sign(head.velocity) * (30 + Math.random() * 60),
+              velocityY: (Math.random() < 0.5 ? -1 : 1) * (60 + Math.random() * 90),
+              radius,
+              element: dropletElement,
+            })
+          }
+          function stepDroplets(elapsedSeconds) {
+            const centerY = barHeight / 2
+            droplets = droplets.filter((droplet) => {
+              droplet.velocityX +=
+                (head.position - droplet.x) * 38 * elapsedSeconds - droplet.velocityX * 3.5 * elapsedSeconds
+              droplet.velocityY += (centerY - droplet.y) * 60 * elapsedSeconds - droplet.velocityY * 4 * elapsedSeconds
+              droplet.x += droplet.velocityX * elapsedSeconds
+              droplet.y += droplet.velocityY * elapsedSeconds
+              const distanceToHead = Math.abs(droplet.x - head.position)
+              if (distanceToHead < headWidth.position * 0.3 && Math.abs(droplet.y - centerY) < 6) {
+                droplet.element.remove()
+                return false
+              }
+              droplet.element.setAttribute('cx', droplet.x.toFixed(2))
+              droplet.element.setAttribute('cy', droplet.y.toFixed(2))
+              return true
+            })
+          }
+          function stepFrame(now) {
+            frameId = 0
+            const elapsedSeconds = lastFrameTime ? Math.min(0.034, (now - lastFrameTime) / 1000) : 0.016
+            lastFrameTime = now
+            const target = readTabTarget(activeTabIndex)
+            stepSpring(head, target.center, HEAD_STIFFNESS, HEAD_DAMPING, elapsedSeconds)
+            stepSpring(tail, head.position, TAIL_STIFFNESS, TAIL_DAMPING, elapsedSeconds)
+            stepSpring(headWidth, target.width, WIDTH_STIFFNESS, WIDTH_DAMPING, elapsedSeconds)
+            const reach = headWidth.position / 2 + 22
+            const feelerTarget =
+              pointerX === null
+                ? head.position
+                : clampNumber(
+                    pointerX,
+                    Math.max(18, head.position - reach),
+                    Math.min(barElement.clientWidth - 18, head.position + reach),
+                  )
+            stepSpring(feeler, feelerTarget, 180, 16, elapsedSeconds)
+            const feelerRadiusTarget =
+              pointerX === null ? 0 : clampNumber(Math.abs(feeler.position - head.position) * 0.32, 6, 15)
+            feelerRadius += (feelerRadiusTarget - feelerRadius) * Math.min(1, elapsedSeconds * 10)
+            if (Math.abs(head.velocity) > DROPLET_SPAWN_SPEED && now - lastDropletTime > DROPLET_SPAWN_GAP_MS) {
+              lastDropletTime = now
+              spawnDroplet()
+            }
+            stepDroplets(elapsedSeconds)
+            drawBlob(now)
+            requestFrame()
+          }
+          function requestFrame() {
+            if (!frameId && isVisible && !isReducedMotion()) frameId = requestAnimationFrame(stepFrame)
+          }
+          function selectTab(tabIndex, shouldFocus) {
+            activeTabIndex = (tabIndex + tabButtons.length) % tabButtons.length
+            tabButtons.forEach((tabButton, buttonIndex) => {
+              const isActive = buttonIndex === activeTabIndex
+              tabButton.setAttribute('aria-selected', String(isActive))
+              tabButton.tabIndex = isActive ? 0 : -1
+            })
+            panelElements.forEach((panelElement, panelIndex) => {
+              panelElement.hidden = panelIndex !== activeTabIndex
+            })
+            if (shouldFocus) tabButtons[activeTabIndex].focus()
+            options.onTabChange?.(tabButtons[activeTabIndex].dataset.tabId ?? String(activeTabIndex))
+            if (isReducedMotion()) {
+              // The active tab grows with a CSS transition; place the blob once that has settled.
+              window.setTimeout(placeBlobAtRest, 0)
+              window.setTimeout(placeBlobAtRest, 420)
+            } else requestFrame()
+          }
+          function stopAutoPlay() {
+            hasInteracted = true
+            window.clearInterval(autoPlayTimerId)
+          }
+          const clickHandlers = tabButtons.map((tabButton, buttonIndex) => () => {
+            stopAutoPlay()
+            selectTab(buttonIndex, false)
+          })
+          function handleKeyDown(keyEvent) {
+            const keyMap = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }
+            if (keyEvent.key in keyMap) selectTab(activeTabIndex + keyMap[keyEvent.key], true)
+            else if (keyEvent.key === 'Home') selectTab(0, true)
+            else if (keyEvent.key === 'End') selectTab(tabButtons.length - 1, true)
+            else return
+            keyEvent.preventDefault()
+            stopAutoPlay()
+          }
+          function handlePointerMove(pointerEvent) {
+            const barBox = barElement.getBoundingClientRect()
+            const isNearBar = pointerEvent.clientY > barBox.top - 30 && pointerEvent.clientY < barBox.bottom + 30
+            pointerX = isNearBar ? pointerEvent.clientX - barBox.left : null
+            requestFrame()
+          }
+          function handlePointerLeave() {
+            pointerX = null
+          }
+          tabButtons.forEach((tabButton, buttonIndex) =>
+            tabButton.addEventListener('click', clickHandlers[buttonIndex]),
+          )
+          barElement.addEventListener('keydown', handleKeyDown)
+          root.addEventListener('pointermove', handlePointerMove)
+          root.addEventListener('pointerleave', handlePointerLeave)
+          root.addEventListener('pointerdown', stopAutoPlay)
+          const visibilityObserver =
+            'IntersectionObserver' in window
+              ? new IntersectionObserver(([entry]) => {
+                  isVisible = entry.isIntersecting
+                  if (isVisible) requestFrame()
+                  else if (frameId) {
+                    cancelAnimationFrame(frameId)
+                    frameId = 0
+                    lastFrameTime = 0
+                  }
+                })
+              : null
+          visibilityObserver?.observe(root)
+          const resizeObserver =
+            'ResizeObserver' in window
+              ? new ResizeObserver(() => {
+                  resizeSvg()
+                  if (!hasPlaced || isReducedMotion()) placeBlobAtRest()
+                })
+              : null
+          resizeObserver?.observe(barElement)
+          resizeSvg()
+          selectTab(activeTabIndex, false)
+          placeBlobAtRest()
+          requestFrame()
+          if (options.autoPlayMs > 0 && !isReducedMotion()) {
+            autoPlayTimerId = window.setInterval(() => {
+              if (!hasInteracted && isVisible) selectTab(activeTabIndex + 1, false)
+            }, options.autoPlayMs)
+          }
+          return () => {
+            if (frameId) cancelAnimationFrame(frameId)
+            window.clearInterval(autoPlayTimerId)
+            visibilityObserver?.disconnect()
+            resizeObserver?.disconnect()
+            tabButtons.forEach((tabButton, buttonIndex) =>
+              tabButton.removeEventListener('click', clickHandlers[buttonIndex]),
+            )
+            barElement.removeEventListener('keydown', handleKeyDown)
+            root.removeEventListener('pointermove', handlePointerMove)
+            root.removeEventListener('pointerleave', handlePointerLeave)
+            root.removeEventListener('pointerdown', stopAutoPlay)
+            droplets.forEach((droplet) => droplet.element.remove())
+          }
+        }
+        const DEFAULT_OPTIONS = { defaultTabIndex: 0, autoPlayMs: 3200 }
+        const MOLTEN_TABS = [
+          {
+            id: 'home',
+            label: 'Home',
+            outline: 'M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z',
+            badge: '',
+            heading: 'Good morning, Ava',
+            detail: 'Three things moved since yesterday.',
+            rows: [
+              ['Roadmap review', 'Today · 10:30'],
+              ['Design crit moved', 'Thu · 14:00'],
+            ],
+          },
+          {
+            id: 'explore',
+            label: 'Explore',
+            outline: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17Zm3.6 4.9-2.1 5.1-5.1 2.1 2.1-5.1z',
+            badge: '',
+            heading: 'Trending this week',
+            detail: 'Picked from teams you follow.',
+            rows: [
+              ['Motion tokens v2', '1.2k views'],
+              ['Grid audit notes', '860 views'],
+            ],
+          },
+          {
+            id: 'inbox',
+            label: 'Inbox',
+            outline:
+              'M4 6.5A1.5 1.5 0 0 1 5.5 5h13A1.5 1.5 0 0 1 20 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5zm0 1 8 5.5 8-5.5',
+            badge: '3',
+            heading: '3 unread messages',
+            detail: 'Jun replied to your comment.',
+            rows: [
+              ['Jun Park', 'Love the new spacing'],
+              ['Mara Ito', 'Can we ship Friday?'],
+            ],
+          },
+          {
+            id: 'profile',
+            label: 'Profile',
+            outline: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0z',
+            badge: '',
+            heading: 'Ava Lindqvist',
+            detail: 'Product designer · Stockholm',
+            rows: [
+              ['Projects', '12 active'],
+              ['Streak', '21 days'],
+            ],
+          },
+        ]
+
+        mount(document.querySelector('[data-tessera-root]'), DEFAULT_OPTIONS)
+      })()
+    </script>
+  </body>
+</html>

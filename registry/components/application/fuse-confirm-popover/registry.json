@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "name": "application-fuse-confirm-popover",
+  "title": "Fuse Confirm Popover",
+  "description": "Danger-zone actions whose button grows into an anchored confirmation popover: it lists the real consequences, asks you to type the name for the riskiest action, and confirms with a hold button that fills with heat while a fuse burns around its border throwing embers. Success draws a check, folds back and dissolves the row with an Undo; failure shakes and offers a retry.",
+  "category": "application/popover",
+  "section": "overlays",
+  "tier": "pro",
+  "frameworks": ["html", "react"],
+  "styling": "tailwind",
+  "tags": ["confirm", "popover", "destructive", "danger-zone", "delete", "hold-to-confirm", "type-to-confirm", "undo", "settings"],
+  "useWhen": [
+    "Settings or admin screens with destructive actions (delete a project, remove a member, revoke keys) that need a deliberate second step without a full modal.",
+    "The consequences differ per action and should be spelled out with real counts right next to the button.",
+    "The riskiest action needs type-to-confirm while lighter ones only need a hold, and failures must be recoverable with a retry and an Undo."
+  ],
+  "avoidWhen": [
+    "The action is cheap to undo; act immediately and offer `application-undo-toast` instead of asking first.",
+    "You only need the hold gesture on a single button; use `application-hold-to-confirm-button`.",
+    "You need a neutral anchored panel for help or details, not a confirmation; use `application-popover`."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The popover is anchored under its trigger and right-aligned to it, clamped 8 px inside the card; under 340 px it takes the full card width, and the card grows its minimum height while the popover is open so it never clips or covers the row it belongs to.",
+  "accessibility": [
+    "The popover is a modal dialog with a labelled title; focus moves into it, Tab is trapped, Esc or an outside click cancels and focus returns to the trigger.",
+    "The hold button works with Space or Enter held down as well as a pointer, exposes aria-busy while working, and errors use role alert; the Undo bar is a polite status.",
+    "Under prefers-reduced-motion the hold still works but the morph, embers, shake and row dissolve are skipped."
+  ],
+  "compatibleWith": ["application-hold-to-confirm-button", "application-confirmation-input", "application-popover"],
+  "variants": [
+    {
+      "id": "fuse-confirm-popover-1",
+      "title": "Fuse confirm popover",
+      "description": "A white danger-zone card with three rose action buttons; the delete popover is open with its consequences, a type-to-confirm field and a dark hold button.",
+      "source": {
+        "html": "../../../../public/examples/application/fuse-confirm-popover/1.html",
+        "tsx": "tsx/FuseConfirmPopoverVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": ["closed", "open", "typing", "holding", "working", "done", "failed", "undo"],
+      "accessibility": ["Typed characters turn green or wavy-underlined red, so mistakes are not shown by color alone."]
+    },
+    {
+      "id": "fuse-confirm-popover-1-dark",
+      "title": "Fuse confirm popover (Dark)",
+      "description": "The same card on gray-900 with a gray-800 popover, a faint rose glow and a glassy hold button that fills with amber-to-rose heat.",
+      "source": {
+        "html": "../../../../public/examples/application/fuse-confirm-popover/1-dark.html",
+        "tsx": "tsx/FuseConfirmPopoverVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": ["closed", "open", "typing", "holding", "working", "done", "failed", "undo"],
+      "accessibility": ["Rose-300 text on rose-500/10 surfaces keeps AA contrast on the dark card."]
+    }
+  ]
+}

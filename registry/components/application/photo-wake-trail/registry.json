@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "name": "application-photo-wake-trail",
+  "title": "Photo Wake Trail",
+  "description": "A hero stage where moving the pointer leaves a wake of photos: one pops in with an overshooting spring every few dozen pixels, leans into the direction of travel, drifts and then drops away and fades. With no pointer an automatic figure eight keeps the trail going; a toggle turns it off, and Reduce Motion shows a still scatter.",
+  "category": "application/motion",
+  "section": "motion-and-effects",
+  "tier": "pro",
+  "frameworks": ["html", "react"],
+  "styling": "tailwind",
+  "tags": ["image trail", "cursor", "pointer", "photos", "hero", "portfolio", "spring", "playful"],
+  "useWhen": [
+    "A portfolio, travel, photography or studio hero where the work itself should spill out as people move around.",
+    "You want an interactive first impression that still reads as a normal hero: headline, line of copy and one call to action.",
+    "The page has a pool of ten or more strong photos that look good small and tilted."
+  ],
+  "avoidWhen": [
+    "People need to look at a specific photo; the trail is fleeting, so pair it with or use `application-image-gallery-lightbox`.",
+    "The hero must carry dense copy or a form; the photos pass over the stage and compete with it. Use `application-kinetic-type-hero` for type-led motion.",
+    "Photos are product shots that need exact framing; trail photos are cropped to 4:5 and rotated."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The stage is 400 px tall (420 px from 640 px up) and fills the card width; photo cards are 22 percent of the width between 84 and 128 px, spawn spacing shrinks on narrow stages, the headline sits bottom-left and the automatic path stays in the upper part so it rarely crosses the copy; vertical page scroll still works over it.",
+  "accessibility": [
+    "Trail photos are decorative and aria-hidden; the headline, copy, link and toggle are normal content in reading order.",
+    "The Trail toggle is a button with aria-pressed so anyone can stop the motion; turning it off clears every photo at once.",
+    "Under prefers-reduced-motion no photos spawn or move and a still, hand-placed scatter of five photos shows instead."
+  ],
+  "compatibleWith": ["application-image-gallery-lightbox", "application-kinetic-type-hero", "application-parallax-cover-flow"],
+  "variants": [
+    {
+      "id": "photo-wake-trail-1",
+      "title": "Travel archive hero with a photo trail",
+      "description": "A warm off-white stage with a headline bottom-left and white-framed landscape photos trailing along the path.",
+      "source": {
+        "html": "../../../../public/examples/application/photo-wake-trail/1.html",
+        "tsx": "tsx/PhotoWakeTrailVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": ["autopilot", "following-pointer", "trail-off", "reduced-motion-scatter"],
+      "accessibility": ["The toggle shows its state as text (Trail on or off) as well as the dot colour."]
+    },
+    {
+      "id": "photo-wake-trail-1-dark",
+      "title": "Travel archive hero with a photo trail (Dark)",
+      "description": "The same hero on gray-900 with amber and pink corner glows, gray-800 photo frames and deep shadows.",
+      "source": {
+        "html": "../../../../public/examples/application/photo-wake-trail/1-dark.html",
+        "tsx": "tsx/PhotoWakeTrailVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": ["autopilot", "following-pointer", "trail-off", "reduced-motion-scatter"],
+      "accessibility": ["Copy uses white and gray-300 on gray-900 for AA contrast."]
+    }
+  ]
+}

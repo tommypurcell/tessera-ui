@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "name": "application-loupe-range-slider",
+  "title": "Loupe Range Slider",
+  "description": "A dual-thumb range on a fine ruler whose ticks are a histogram of the data: ticks swell with a fisheye under each thumb and under the pointer, a glass loupe rides above the dragged thumb with the ruler magnified four times, presets at real percentiles pull the thumbs in magnetically, and the two value bubbles melt into one gooey bubble when the thumbs get close.",
+  "category": "application/range-inputs",
+  "section": "form-inputs",
+  "tier": "pro",
+  "frameworks": ["html", "react"],
+  "styling": "tailwind",
+  "tags": ["range", "slider", "dual-thumb", "histogram", "filter", "salary", "price", "magnifier", "goo"],
+  "useWhen": [
+    "Filtering by a numeric band where the shape of the data matters, such as salaries, prices or durations, and users should see how many results fall inside.",
+    "Precision matters on a wide scale: the loupe lets people land on exact values while dragging without a tiny step size.",
+    "Common anchors exist (entry, median, top quarter) and the thumbs should snap to them."
+  ],
+  "avoidWhen": [
+    "You need a plain single value; use `application-range-inputs`.",
+    "Users will type exact numbers more than drag; use `application-range-dual-input` with paired fields.",
+    "You want the histogram as the main visual with a quieter control; use `application-slider-range-histogram`."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The ruler and its 73 ticks spread across the card width and are re-measured with a ResizeObserver; the loupe stays clamped inside the track, the header wraps the pay-period switch under the title below about 360 px, and the bubbles fuse earlier on narrow tracks because the threshold is in pixels.",
+  "accessibility": [
+    "Two native range inputs carry the values with labels and aria-valuetext such as \"€68k per year\", so arrows, Page Up/Down and Home/End work.",
+    "The keyboard-focused thumb gets a visible ring; presets and the pay-period switch are toggle buttons with aria-pressed.",
+    "The share of offers in range is a polite live region; under prefers-reduced-motion the fisheye, bubbles and loupe change without springs."
+  ],
+  "compatibleWith": ["application-slider-range-histogram", "application-range-dual-input", "application-range-inputs"],
+  "variants": [
+    {
+      "id": "loupe-range-slider-1",
+      "title": "Salary band with a loupe",
+      "description": "A white card with gray histogram ticks that turn indigo inside the range, two white thumbs, indigo value bubbles and percentile presets.",
+      "source": {
+        "html": "../../../../public/examples/application/loupe-range-slider/1.html",
+        "tsx": "tsx/LoupeRangeSliderVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": ["resting", "hover", "dragging", "fused", "snapped", "focus-visible"],
+      "accessibility": ["Ticks inside the range change height and color, and the value is always shown as text in the bubbles."]
+    },
+    {
+      "id": "loupe-range-slider-1-dark",
+      "title": "Salary band with a loupe (Dark)",
+      "description": "The same card on gray-900 with gray-700 ticks, indigo-400 range, glowing thumbs and a smoked glass loupe.",
+      "source": {
+        "html": "../../../../public/examples/application/loupe-range-slider/1-dark.html",
+        "tsx": "tsx/LoupeRangeSliderVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": ["resting", "hover", "dragging", "fused", "snapped", "focus-visible"],
+      "accessibility": ["Indigo-400 on gray-900 keeps the range and focus ring visible at AA contrast."]
+    }
+  ]
+}

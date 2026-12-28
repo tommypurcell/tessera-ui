@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "name": "application-goo-radial-menu",
+  "title": "Goo Radial Menu",
+  "description": "A floating create button whose actions bud off like liquid along an arc and merge back in when it closes: each action is a spring body that stretches along its path, an SVG goo filter makes them neck and fuse, and crisp icons ride on top. Actions lean toward the pointer, swell on hover or focus, and a droplet buds off the closed button now and then.",
+  "category": "application/floating-action-menu",
+  "section": "actions",
+  "tier": "pro",
+  "frameworks": ["html", "react"],
+  "styling": "tailwind",
+  "tags": ["fab", "floating action button", "radial menu", "gooey", "metaball", "spring", "speed dial", "create"],
+  "useWhen": [
+    "A mobile-first or canvas app needs one create button that fans out to four to six quick actions.",
+    "The product has a playful or creative brand and the menu opening should feel physical, not like a dropdown.",
+    "You want the actions reachable by keyboard as a real menu, with arrows, Home, End and Esc."
+  ],
+  "avoidWhen": [
+    "There are more than six actions or they need text labels at all times; use `application-floating-action-menu` or a dropdown.",
+    "The page is dense and calm (tables, settings); the liquid motion will feel out of place, so use `application-buttons`.",
+    "The menu must sit inside a scrolling list; the arc needs about 130 px of free space above the button."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The button is centered near the bottom of its container and the arc spans 104 px either side (set by radiusPixels), so it fits a 320 px wide phone; the goo layer and icons scale with the arc, and tooltips sit above each action.",
+  "accessibility": [
+    "The main button has aria-expanded, aria-controls and a label that switches between open and close; actions are role menuitem with labels and a visible tooltip on hover and focus.",
+    "Arrow keys, Home and End move between actions, Esc closes the menu and returns focus to the button, and a polite status announces open, close and the chosen action.",
+    "Closed actions leave the tab order; the goo layer and droplet are aria-hidden.",
+    "Under prefers-reduced-motion actions snap to their places with no spring, stretch or droplet."
+  ],
+  "compatibleWith": ["application-floating-action-menu", "application-tab-bar-mobile", "application-buttons"],
+  "variants": [
+    {
+      "id": "goo-radial-menu-1",
+      "title": "Liquid create menu",
+      "description": "A notes app screen on gray-50 with a fuchsia-to-rose create button and five actions out on an arc.",
+      "source": {
+        "html": "../../../../public/examples/application/goo-radial-menu/1.html",
+        "tsx": "tsx/GooRadialMenuVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": ["open", "closed", "opening", "hover", "focus-visible", "chosen"],
+      "accessibility": ["Open and closed differ by the rotated icon and the actions themselves, not only by color."]
+    },
+    {
+      "id": "goo-radial-menu-1-dark",
+      "title": "Liquid create menu (Dark)",
+      "description": "The same screen on gray-900 with a brighter fuchsia goo and a soft glow under the button instead of a drop shadow.",
+      "source": {
+        "html": "../../../../public/examples/application/goo-radial-menu/1-dark.html",
+        "tsx": "tsx/GooRadialMenuVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": ["open", "closed", "opening", "hover", "focus-visible", "chosen"],
+      "accessibility": ["Tooltips flip to white on gray-900 for contrast."]
+    }
+  ]
+}

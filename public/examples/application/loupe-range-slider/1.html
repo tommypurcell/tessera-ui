@@ -1,0 +1,1052 @@
+<!doctype html>
+<html lang="en" class="font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Loupe Range Slider</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-xl bg-white p-6">
+    <div data-tessera-root="" class="relative w-full rounded-3xl border p-5 sm:p-6 border-gray-200 bg-white">
+      <style>
+        [data-range-input] {
+          -webkit-appearance: none;
+          appearance: none;
+          background: transparent;
+          pointer-events: none;
+        }
+        [data-range-input]::-webkit-slider-thumb {
+          -webkit-appearance: none;
+          appearance: none;
+          width: 34px;
+          height: 34px;
+          border-radius: 999px;
+          background: transparent;
+          pointer-events: auto;
+          cursor: grab;
+        }
+        [data-range-input]::-moz-range-thumb {
+          width: 34px;
+          height: 34px;
+          border: 0;
+          border-radius: 999px;
+          background: transparent;
+          pointer-events: auto;
+          cursor: grab;
+        }
+        [data-range-input]::-webkit-slider-runnable-track {
+          background: transparent;
+        }
+        [data-range-input]::-moz-range-track {
+          background: transparent;
+        }
+        [data-loupe] {
+          opacity: 0;
+          scale: 0.6;
+          translate: 0 12px;
+          transition:
+            opacity 160ms ease,
+            scale 260ms cubic-bezier(0.3, 1.5, 0.5, 1),
+            translate 260ms cubic-bezier(0.3, 1.5, 0.5, 1);
+        }
+        [data-loupe][data-open='true'] {
+          opacity: 1;
+          scale: 1;
+          translate: 0 0;
+        }
+        [data-tick] {
+          transition: background-color 200ms ease;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          [data-loupe],
+          [data-tick] {
+            transition: none;
+          }
+        }
+      </style>
+      <div class="flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
+        <div class="min-w-[10rem] flex-1">
+          <p class="truncate text-sm font-semibold text-gray-900">Senior product designer</p>
+          <p class="truncate text-xs text-gray-500">Lisbon · hybrid · 412 offers</p>
+        </div>
+        <div
+          class="flex shrink-0 rounded-full p-0.5 text-xs font-medium bg-gray-100 ring-1 ring-gray-200/80 ring-inset"
+          role="group"
+          aria-label="Pay period"
+        >
+          <button
+            type="button"
+            data-period="yearly"
+            aria-pressed="true"
+            class="rounded-full px-2.5 py-1 focus-visible:ring-2 focus-visible:outline-none text-gray-600 aria-pressed:bg-white aria-pressed:text-indigo-700 aria-pressed:shadow-sm focus-visible:ring-indigo-500"
+          >
+            Yearly</button
+          ><button
+            type="button"
+            data-period="monthly"
+            aria-pressed="false"
+            class="rounded-full px-2.5 py-1 focus-visible:ring-2 focus-visible:outline-none text-gray-600 aria-pressed:bg-white aria-pressed:text-indigo-700 aria-pressed:shadow-sm focus-visible:ring-indigo-500"
+          >
+            Monthly
+          </button>
+        </div>
+      </div>
+      <p id="loupe-range-label" class="mt-5 text-xs font-medium text-gray-500">Salary range</p>
+      <div class="relative mx-3 mt-2">
+        <div class="relative h-9">
+          <svg
+            data-goo-svg="true"
+            class="pointer-events-none absolute -inset-x-6 inset-y-0 h-9 w-[calc(100%+3rem)] overflow-visible"
+            aria-hidden="true"
+          >
+            <defs>
+              <filter id="loupe-range-goo" x="-20%" y="-50%" width="140%" height="200%">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blurred"></feGaussianBlur>
+                <feColorMatrix in="blurred" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -8"></feColorMatrix>
+              </filter>
+            </defs>
+            <g filter="url(#loupe-range-goo)" class="fill-indigo-600">
+              <rect data-low-blob="true" x="0" y="2" width="54" height="28" rx="14"></rect>
+              <rect data-high-blob="true" x="0" y="2" width="54" height="28" rx="14"></rect>
+            </g></svg
+          ><span
+            data-low-label="true"
+            class="pointer-events-none absolute top-[9px] left-0 text-xs font-semibold whitespace-nowrap tabular-nums text-white"
+            >€68k</span
+          ><span
+            data-high-label="true"
+            class="pointer-events-none absolute top-[9px] left-0 text-xs font-semibold whitespace-nowrap tabular-nums text-white"
+            >€112k</span
+          ><span
+            data-fused-label="true"
+            class="pointer-events-none absolute top-[9px] left-0 text-xs font-semibold whitespace-nowrap tabular-nums opacity-0 text-white"
+            >€68k – €112k</span
+          >
+        </div>
+        <div class="flex h-14 items-end justify-between" aria-hidden="true">
+          <span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span
+          ><span
+            data-tick="true"
+            data-in-range="false"
+            class="block w-[2px] shrink-0 origin-bottom rounded-full bg-gray-300 data-[in-range=true]:bg-indigo-500"
+            style="height: 8px"
+          ></span>
+        </div>
+        <div data-track="true" class="relative mt-2 h-1.5 rounded-full bg-gray-200">
+          <span data-fill="true" class="absolute inset-y-0 rounded-full bg-indigo-500"></span
+          ><span
+            data-preset-marker="true"
+            data-active="false"
+            class="absolute top-1/2 size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gray-400 data-[active=true]:bg-white data-[active=true]:ring-2 data-[active=true]:ring-indigo-500"
+            aria-hidden="true"
+          ></span
+          ><span
+            data-preset-marker="true"
+            data-active="false"
+            class="absolute top-1/2 size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gray-400 data-[active=true]:bg-white data-[active=true]:ring-2 data-[active=true]:ring-indigo-500"
+            aria-hidden="true"
+          ></span
+          ><span
+            data-preset-marker="true"
+            data-active="false"
+            class="absolute top-1/2 size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gray-400 data-[active=true]:bg-white data-[active=true]:ring-2 data-[active=true]:ring-indigo-500"
+            aria-hidden="true"
+          ></span
+          ><span
+            data-low-thumb="true"
+            class="pointer-events-none absolute top-1/2 left-0 -mt-[11px] -ml-[11px] size-[22px] rounded-full bg-white shadow-[0_2px_8px_rgba(15,23,42,0.25),0_0_0_1px_rgba(15,23,42,0.06)] data-[focused=true]:ring-4 data-[focused=true]:ring-indigo-500/40"
+            aria-hidden="true"
+          ></span
+          ><span
+            data-high-thumb="true"
+            class="pointer-events-none absolute top-1/2 left-0 -mt-[11px] -ml-[11px] size-[22px] rounded-full bg-white shadow-[0_2px_8px_rgba(15,23,42,0.25),0_0_0_1px_rgba(15,23,42,0.06)] data-[focused=true]:ring-4 data-[focused=true]:ring-indigo-500/40"
+            aria-hidden="true"
+          ></span
+          ><input
+            data-range-input="true"
+            data-low-input="true"
+            type="range"
+            min="20000"
+            max="200000"
+            step="1000"
+            aria-label="Lowest salary"
+            aria-describedby="loupe-range-label"
+            class="absolute -inset-x-[17px] top-1/2 z-[3] h-9 -translate-y-1/2 cursor-pointer focus-visible:outline-none"
+            value="68000"
+          /><input
+            data-range-input="true"
+            data-high-input="true"
+            type="range"
+            min="20000"
+            max="200000"
+            step="1000"
+            aria-label="Highest salary"
+            aria-describedby="loupe-range-label"
+            class="absolute -inset-x-[17px] top-1/2 z-[2] h-9 -translate-y-1/2 cursor-pointer focus-visible:outline-none"
+            value="112000"
+          />
+          <div
+            data-loupe="true"
+            data-open="false"
+            class="pointer-events-none absolute bottom-6 left-0 z-10 size-[92px] overflow-hidden rounded-full bg-white/80 text-gray-900 shadow-[0_14px_34px_-10px_rgba(49,46,129,0.45),inset_0_0_0_1px_rgba(255,255,255,0.9),0_0_0_1px_rgba(99,102,241,0.25)] backdrop-blur-md"
+            aria-hidden="true"
+          >
+            <div
+              class="absolute inset-x-0 top-3 text-center text-sm font-semibold tabular-nums"
+              data-loupe-value="true"
+            >
+              €68k
+            </div>
+            <div class="absolute inset-x-0 bottom-3 h-12">
+              <div data-loupe-strip="true" class="absolute top-0 bottom-0 left-1/2"></div>
+            </div>
+            <span class="absolute top-8 bottom-3 left-1/2 w-px -translate-x-1/2 bg-indigo-500"></span
+            ><span
+              class="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_30%_22%,rgba(255,255,255,0.65),transparent_42%)]"
+            ></span>
+          </div>
+        </div>
+      </div>
+      <div class="mt-4 flex flex-wrap justify-center gap-1.5" role="group" aria-label="Snap to a percentile">
+        <button
+          type="button"
+          data-preset="true"
+          aria-pressed="false"
+          class="rounded-full px-2.5 py-1 text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none text-gray-600 ring-1 ring-gray-200 ring-inset hover:bg-gray-50 aria-pressed:bg-indigo-50 aria-pressed:text-indigo-700 aria-pressed:ring-indigo-200 focus-visible:ring-2 focus-visible:ring-indigo-500"
+        >
+          Entry</button
+        ><button
+          type="button"
+          data-preset="true"
+          aria-pressed="false"
+          class="rounded-full px-2.5 py-1 text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none text-gray-600 ring-1 ring-gray-200 ring-inset hover:bg-gray-50 aria-pressed:bg-indigo-50 aria-pressed:text-indigo-700 aria-pressed:ring-indigo-200 focus-visible:ring-2 focus-visible:ring-indigo-500"
+        >
+          Median</button
+        ><button
+          type="button"
+          data-preset="true"
+          aria-pressed="false"
+          class="rounded-full px-2.5 py-1 text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none text-gray-600 ring-1 ring-gray-200 ring-inset hover:bg-gray-50 aria-pressed:bg-indigo-50 aria-pressed:text-indigo-700 aria-pressed:ring-indigo-200 focus-visible:ring-2 focus-visible:ring-indigo-500"
+        >
+          Top quarter
+        </button>
+      </div>
+      <p class="mt-4 border-t pt-3 text-xs text-gray-500 border-gray-100" aria-live="polite">
+        Includes <span data-share="true" class="font-semibold tabular-nums text-gray-900">48%</span> of offers in this
+        range
+      </p>
+    </div>
+    <script>
+      ;(function () {
+        'use strict'
+        const TICK_COUNT = 73
+        const SNAP_DISTANCE_RATIO = 0.022
+        const FUSE_DISTANCE_PX = 86
+        const FISHEYE_SIGMA_PX = 20
+        const LOUPE_ZOOM = 4
+        const PRESET_PERCENTILES = [
+          { percentile: 0.25, label: 'Entry' },
+          { percentile: 0.5, label: 'Median' },
+          { percentile: 0.75, label: 'Top quarter' },
+        ]
+        function clampNumber(value, lowest, highest) {
+          return Math.min(highest, Math.max(lowest, value))
+        }
+        // A skewed bell of offers with a second bump for senior roles, so the histogram reads like real data.
+        function buildDistribution(tickCount) {
+          const densities = []
+          for (let tickIndex = 0; tickIndex < tickCount; tickIndex++) {
+            const along = tickIndex / (tickCount - 1)
+            const mainBump = Math.exp(-Math.pow((Math.log(along * 3 + 0.35) - Math.log(1.25)) / 0.32, 2) / 2)
+            const seniorBump = 0.38 * Math.exp(-Math.pow((along - 0.72) / 0.07, 2) / 2)
+            const texture = 0.06 * Math.sin(tickIndex * 1.7) + 0.04 * Math.cos(tickIndex * 0.9)
+            densities.push(Math.max(0.03, mainBump + seniorBump + texture))
+          }
+          const highestDensity = Math.max(...densities)
+          return densities.map((density) => density / highestDensity)
+        }
+        function mount(root, options) {
+          const trackElement = root.querySelector('[data-track]')
+          const fillElement = root.querySelector('[data-fill]')
+          const tickElements = Array.from(root.querySelectorAll('[data-tick]'))
+          const lowInput = root.querySelector('[data-low-input]')
+          const highInput = root.querySelector('[data-high-input]')
+          const lowThumb = root.querySelector('[data-low-thumb]')
+          const highThumb = root.querySelector('[data-high-thumb]')
+          const lowBlob = root.querySelector('[data-low-blob]')
+          const highBlob = root.querySelector('[data-high-blob]')
+          const gooSvg = root.querySelector('[data-goo-svg]')
+          const lowLabel = root.querySelector('[data-low-label]')
+          const highLabel = root.querySelector('[data-high-label]')
+          const fusedLabel = root.querySelector('[data-fused-label]')
+          const loupeElement = root.querySelector('[data-loupe]')
+          const loupeStrip = root.querySelector('[data-loupe-strip]')
+          const loupeValue = root.querySelector('[data-loupe-value]')
+          const presetButtons = Array.from(root.querySelectorAll('[data-preset]'))
+          const presetMarkers = Array.from(root.querySelectorAll('[data-preset-marker]'))
+          const shareDisplay = root.querySelector('[data-share]')
+          const periodButtons = Array.from(root.querySelectorAll('[data-period]'))
+          const isReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          const valueSpan = options.maximumValue - options.minimumValue
+          const densities = buildDistribution(TICK_COUNT)
+          const totalDensity = densities.reduce((runningTotal, density) => runningTotal + density, 0)
+          const cumulative = densities.reduce(
+            (runningList, density) => [
+              ...runningList,
+              (runningList[runningList.length - 1] ?? 0) + density / totalDensity,
+            ],
+            [],
+          )
+          const presetValues = PRESET_PERCENTILES.map(({ percentile }) => {
+            const tickIndex = cumulative.findIndex((cumulativeShare) => cumulativeShare >= percentile)
+            return Math.round((options.minimumValue + (tickIndex / (TICK_COUNT - 1)) * valueSpan) / 1000) * 1000
+          })
+          let lowValue = options.defaultRange[0]
+          let highValue = options.defaultRange[1]
+          let isMonthly = false
+          let activeThumb = null
+          let pointerFocusX = null
+          let trackWidth = 0
+          let frameId = 0
+          let lastFrameTime = 0
+          let isVisible = true
+          let fuseAmount = 0
+          const focusSprings = {
+            low: { position: 0, velocity: 0, strength: 1 },
+            high: { position: 0, velocity: 0, strength: 1 },
+            pointer: { position: 0, velocity: 0, strength: 0 },
+          }
+          function valueToX(value) {
+            return ((value - options.minimumValue) / valueSpan) * trackWidth
+          }
+          function formatValue(yearlyValue) {
+            if (isMonthly) return `€${(yearlyValue / 12 / 1000).toFixed(1)}k`
+            return `€${Math.round(yearlyValue / 1000)}k`
+          }
+          function measureTrack() {
+            trackWidth = trackElement.clientWidth
+            gooSvg.setAttribute('viewBox', `0 0 ${gooSvg.clientWidth} ${gooSvg.clientHeight}`)
+            buildLoupeStrip()
+          }
+          // The loupe shows the same ruler at LOUPE_ZOOM times the spacing, with a label every 10k.
+          function buildLoupeStrip() {
+            loupeStrip.replaceChildren()
+            const stripWidth = trackWidth * LOUPE_ZOOM
+            loupeStrip.style.width = `${stripWidth}px`
+            for (let stepValue = options.minimumValue; stepValue <= options.maximumValue; stepValue += 1000) {
+              const markElement = document.createElement('span')
+              const isMajor = stepValue % 10000 === 0
+              const isMiddle = !isMajor && stepValue % 5000 === 0
+              markElement.className = `absolute bottom-5 w-px bg-current ${isMajor ? 'h-4 opacity-75' : isMiddle ? 'h-3 opacity-50' : 'h-2 opacity-30'}`
+              markElement.style.left = `${((stepValue - options.minimumValue) / valueSpan) * stripWidth}px`
+              loupeStrip.appendChild(markElement)
+              if (isMajor) {
+                const numberElement = document.createElement('span')
+                numberElement.className =
+                  'absolute bottom-0 -translate-x-1/2 text-[10px] font-medium tabular-nums opacity-60'
+                numberElement.style.left = markElement.style.left
+                numberElement.textContent = isMonthly ? `${(stepValue / 12000).toFixed(1)}` : `${stepValue / 1000}`
+                loupeStrip.appendChild(numberElement)
+              }
+            }
+          }
+          function snapToPreset(value) {
+            for (const presetValue of presetValues) {
+              if (Math.abs(value - presetValue) < valueSpan * SNAP_DISTANCE_RATIO) return presetValue
+            }
+            return value
+          }
+          function refreshLabels() {
+            lowLabel.textContent = formatValue(lowValue)
+            highLabel.textContent = formatValue(highValue)
+            fusedLabel.textContent = `${formatValue(lowValue)} – ${formatValue(highValue)}`
+            lowInput.setAttribute('aria-valuetext', `${formatValue(lowValue)} ${isMonthly ? 'per month' : 'per year'}`)
+            highInput.setAttribute(
+              'aria-valuetext',
+              `${formatValue(highValue)} ${isMonthly ? 'per month' : 'per year'}`,
+            )
+            const lowTickIndex = Math.round(((lowValue - options.minimumValue) / valueSpan) * (TICK_COUNT - 1))
+            const highTickIndex = Math.round(((highValue - options.minimumValue) / valueSpan) * (TICK_COUNT - 1))
+            const share = (cumulative[highTickIndex] ?? 1) - (cumulative[lowTickIndex - 1] ?? 0)
+            shareDisplay.textContent = `${Math.round(share * 100)}%`
+            presetButtons.forEach((presetButton, presetIndex) => {
+              const isOnPreset = presetValues[presetIndex] === lowValue || presetValues[presetIndex] === highValue
+              presetButton.setAttribute('aria-pressed', String(isOnPreset))
+              presetMarkers[presetIndex].dataset.active = String(isOnPreset)
+            })
+            options.onRangeChange?.(lowValue, highValue)
+          }
+          function renderFrame(elapsedSeconds) {
+            const lowX = valueToX(lowValue)
+            const highX = valueToX(highValue)
+            fillElement.style.left = `${lowX}px`
+            fillElement.style.width = `${Math.max(0, highX - lowX)}px`
+            lowThumb.style.transform = `translateX(${lowX}px)`
+            highThumb.style.transform = `translateX(${highX}px)`
+            // Fisheye: every tick swells by a gaussian of its distance to each focus point.
+            const isStill = isReducedMotion()
+            const springTargets = { low: lowX, high: highX, pointer: pointerFocusX ?? focusSprings.pointer.position }
+            for (const focusKey of ['low', 'high', 'pointer']) {
+              const focusSpring = focusSprings[focusKey]
+              if (isStill || elapsedSeconds === 0) {
+                focusSpring.position = springTargets[focusKey]
+                focusSpring.velocity = 0
+              } else {
+                const acceleration = 260 * (springTargets[focusKey] - focusSpring.position) - 22 * focusSpring.velocity
+                focusSpring.velocity += acceleration * elapsedSeconds
+                focusSpring.position += focusSpring.velocity * elapsedSeconds
+              }
+            }
+            const pointerStrengthTarget = pointerFocusX === null ? 0 : 1
+            focusSprings.pointer.strength +=
+              (pointerStrengthTarget - focusSprings.pointer.strength) * (isStill ? 1 : Math.min(1, elapsedSeconds * 8))
+            focusSprings.low.strength = activeThumb === 'low' ? 1.35 : 1
+            focusSprings.high.strength = activeThumb === 'high' ? 1.35 : 1
+            tickElements.forEach((tickElement, tickIndex) => {
+              const tickX = (tickIndex / (TICK_COUNT - 1)) * trackWidth
+              let swell = 0
+              for (const focusSpring of Object.values(focusSprings)) {
+                const distance = tickX - focusSpring.position
+                swell = Math.max(
+                  swell,
+                  focusSpring.strength * Math.exp(-(distance * distance) / (2 * FISHEYE_SIGMA_PX * FISHEYE_SIGMA_PX)),
+                )
+              }
+              const baseHeight = 6 + densities[tickIndex] * 22
+              tickElement.style.height = `${(baseHeight * (1 + swell * 0.85)).toFixed(1)}px`
+              tickElement.style.transform = `scaleX(${(1 + swell * 0.4).toFixed(2)})`
+              const tickValue = options.minimumValue + (tickIndex / (TICK_COUNT - 1)) * valueSpan
+              tickElement.dataset.inRange = String(tickValue >= lowValue - 1 && tickValue <= highValue + 1)
+            })
+            // Value bubbles: two goo blobs that slide together and melt into one when the thumbs get close.
+            const fuseTarget = highX - lowX < FUSE_DISTANCE_PX ? 1 : 0
+            fuseAmount += (fuseTarget - fuseAmount) * (isStill ? 1 : Math.min(1, elapsedSeconds * 9))
+            const middleX = (lowX + highX) / 2
+            const fusedWidth = Math.max(120, highX - lowX + 40)
+            const singleWidth = 54
+            const blobHeight = 28
+            const lowCenter = lowX + (middleX - fusedWidth / 4 - lowX) * fuseAmount
+            const highCenter = highX + (middleX + fusedWidth / 4 - highX) * fuseAmount
+            const blobWidth = singleWidth + (fusedWidth / 2 + 6 - singleWidth) * fuseAmount
+            const svgOffset = (gooSvg.clientWidth - trackWidth) / 2
+            // The dragged thumb's bubble tucks away while the loupe stands in for it.
+            const isLoupeReplacingBubble = activeThumb !== null && fuseAmount < 0.5
+            for (const [blobElement, centerX, thumbKey] of [
+              [lowBlob, lowCenter, 'low'],
+              [highBlob, highCenter, 'high'],
+            ]) {
+              const isHidden = isLoupeReplacingBubble && activeThumb === thumbKey
+              const shownWidth = isHidden ? 0 : blobWidth
+              blobElement.setAttribute('x', (svgOffset + centerX - shownWidth / 2).toFixed(1))
+              blobElement.setAttribute('width', shownWidth.toFixed(1))
+              blobElement.setAttribute('height', String(blobHeight))
+              blobElement.setAttribute('rx', String(blobHeight / 2))
+            }
+            lowLabel.style.transform = `translateX(${lowX}px) translateX(-50%)`
+            highLabel.style.transform = `translateX(${highX}px) translateX(-50%)`
+            fusedLabel.style.transform = `translateX(${middleX}px) translateX(-50%)`
+            const separateOpacity = Math.max(0, 1 - fuseAmount * 1.6)
+            lowLabel.style.opacity = String(isLoupeReplacingBubble && activeThumb === 'low' ? 0 : separateOpacity)
+            highLabel.style.opacity = String(isLoupeReplacingBubble && activeThumb === 'high' ? 0 : separateOpacity)
+            fusedLabel.style.opacity = String(Math.max(0, fuseAmount * 1.6 - 0.6))
+            // Loupe rides above the active thumb and slides the zoomed ruler under its crosshair.
+            if (activeThumb) {
+              const activeX = activeThumb === 'low' ? lowX : highX
+              const activeValue = activeThumb === 'low' ? lowValue : highValue
+              loupeElement.style.transform = `translateX(${clampNumber(activeX, 40, trackWidth - 40)}px) translateX(-50%)`
+              loupeStrip.style.transform = `translateX(${-((activeValue - options.minimumValue) / valueSpan) * trackWidth * LOUPE_ZOOM}px)`
+              loupeValue.textContent = formatValue(activeValue)
+            }
+            loupeElement.dataset.open = String(activeThumb !== null)
+            const isSettling =
+              Object.values(focusSprings).some((focusSpring) => Math.abs(focusSpring.velocity) > 1) ||
+              Math.abs(fuseAmount - fuseTarget) > 0.01
+            return isSettling
+          }
+          function stepFrame(now) {
+            frameId = 0
+            const elapsedSeconds = lastFrameTime ? Math.min(0.034, (now - lastFrameTime) / 1000) : 0.016
+            lastFrameTime = now
+            const isSettling = renderFrame(elapsedSeconds)
+            if (isSettling && isVisible) requestFrame()
+            else lastFrameTime = 0
+          }
+          function requestFrame() {
+            if (isReducedMotion()) {
+              renderFrame(0)
+              return
+            }
+            if (!frameId) frameId = requestAnimationFrame(stepFrame)
+          }
+          function syncInputs() {
+            lowInput.value = String(lowValue)
+            highInput.value = String(highValue)
+          }
+          function handleLowInput() {
+            lowValue = Math.min(snapToPreset(Number(lowInput.value)), highValue - 2000)
+            activeThumb = 'low'
+            syncInputs()
+            refreshLabels()
+            requestFrame()
+          }
+          function handleHighInput() {
+            highValue = Math.max(snapToPreset(Number(highInput.value)), lowValue + 2000)
+            activeThumb = 'high'
+            syncInputs()
+            refreshLabels()
+            requestFrame()
+          }
+          function releaseThumb() {
+            activeThumb = null
+            requestFrame()
+          }
+          function handleInputFocus(focusEvent) {
+            const focusedInput = focusEvent.currentTarget
+            activeThumb = focusedInput === lowInput ? 'low' : 'high'
+            const thumbElement = focusedInput === lowInput ? lowThumb : highThumb
+            thumbElement.dataset.focused = String(focusedInput.matches(':focus-visible'))
+            requestFrame()
+          }
+          function handleInputBlur() {
+            lowThumb.dataset.focused = 'false'
+            highThumb.dataset.focused = 'false'
+            releaseThumb()
+          }
+          // Both inputs span the track; whichever thumb is closer to the press takes the pointer.
+          function handleTrackPointerDown(pointerEvent) {
+            const trackBox = trackElement.getBoundingClientRect()
+            const pressX = pointerEvent.clientX - trackBox.left
+            const isLowCloser = Math.abs(pressX - valueToX(lowValue)) <= Math.abs(pressX - valueToX(highValue))
+            lowInput.style.zIndex = isLowCloser ? '3' : '2'
+            highInput.style.zIndex = isLowCloser ? '2' : '3'
+          }
+          function handlePointerMove(pointerEvent) {
+            const trackBox = trackElement.getBoundingClientRect()
+            const isOverScale = pointerEvent.clientY > trackBox.top - 70 && pointerEvent.clientY < trackBox.bottom + 24
+            pointerFocusX = isOverScale ? clampNumber(pointerEvent.clientX - trackBox.left, 0, trackWidth) : null
+            handleTrackPointerDown(pointerEvent)
+            requestFrame()
+          }
+          function handlePointerLeave() {
+            pointerFocusX = null
+            requestFrame()
+          }
+          const presetHandlers = presetButtons.map((presetButton, presetIndex) => () => {
+            const presetValue = presetValues[presetIndex]
+            // Move whichever end is nearer to the preset, keeping the range valid.
+            if (Math.abs(presetValue - lowValue) <= Math.abs(presetValue - highValue) && presetValue < highValue - 2000)
+              lowValue = presetValue
+            else if (presetValue > lowValue + 2000) highValue = presetValue
+            syncInputs()
+            refreshLabels()
+            requestFrame()
+          })
+          const periodHandlers = periodButtons.map((periodButton) => () => {
+            isMonthly = periodButton.dataset.period === 'monthly'
+            periodButtons.forEach((otherButton) =>
+              otherButton.setAttribute('aria-pressed', String(otherButton === periodButton)),
+            )
+            buildLoupeStrip()
+            refreshLabels()
+            requestFrame()
+          })
+          lowInput.addEventListener('input', handleLowInput)
+          highInput.addEventListener('input', handleHighInput)
+          for (const rangeInput of [lowInput, highInput]) {
+            rangeInput.addEventListener('focus', handleInputFocus)
+            rangeInput.addEventListener('blur', handleInputBlur)
+            rangeInput.addEventListener('pointerup', releaseThumb)
+          }
+          trackElement.addEventListener('pointerdown', handleTrackPointerDown)
+          root.addEventListener('pointermove', handlePointerMove)
+          root.addEventListener('pointerleave', handlePointerLeave)
+          presetButtons.forEach((presetButton, presetIndex) =>
+            presetButton.addEventListener('click', presetHandlers[presetIndex]),
+          )
+          periodButtons.forEach((periodButton, periodIndex) =>
+            periodButton.addEventListener('click', periodHandlers[periodIndex]),
+          )
+          const resizeObserver =
+            'ResizeObserver' in window
+              ? new ResizeObserver(() => {
+                  measureTrack()
+                  renderFrame(0)
+                })
+              : null
+          resizeObserver?.observe(trackElement)
+          const visibilityObserver =
+            'IntersectionObserver' in window
+              ? new IntersectionObserver(([visibilityEntry]) => {
+                  isVisible = visibilityEntry.isIntersecting
+                  if (isVisible) requestFrame()
+                })
+              : null
+          visibilityObserver?.observe(root)
+          presetMarkers.forEach((presetMarker, presetIndex) => {
+            presetMarker.style.left = `${((presetValues[presetIndex] - options.minimumValue) / valueSpan) * 100}%`
+          })
+          measureTrack()
+          syncInputs()
+          refreshLabels()
+          renderFrame(0)
+          return () => {
+            if (frameId) cancelAnimationFrame(frameId)
+            resizeObserver?.disconnect()
+            visibilityObserver?.disconnect()
+            lowInput.removeEventListener('input', handleLowInput)
+            highInput.removeEventListener('input', handleHighInput)
+            for (const rangeInput of [lowInput, highInput]) {
+              rangeInput.removeEventListener('focus', handleInputFocus)
+              rangeInput.removeEventListener('blur', handleInputBlur)
+              rangeInput.removeEventListener('pointerup', releaseThumb)
+            }
+            trackElement.removeEventListener('pointerdown', handleTrackPointerDown)
+            root.removeEventListener('pointermove', handlePointerMove)
+            root.removeEventListener('pointerleave', handlePointerLeave)
+            presetButtons.forEach((presetButton, presetIndex) =>
+              presetButton.removeEventListener('click', presetHandlers[presetIndex]),
+            )
+            periodButtons.forEach((periodButton, periodIndex) =>
+              periodButton.removeEventListener('click', periodHandlers[periodIndex]),
+            )
+          }
+        }
+        const DEFAULT_OPTIONS = { minimumValue: 20000, maximumValue: 200000, defaultRange: [68000, 112000] }
+
+        mount(document.querySelector('[data-tessera-root]'), DEFAULT_OPTIONS)
+      })()
+    </script>
+  </body>
+</html>

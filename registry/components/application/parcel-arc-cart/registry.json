@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "name": "application-parcel-arc-cart",
+  "title": "Parcel Arc Cart",
+  "description": "A small shop where Add lifts a copy of the product photo and throws it along an arc into the cart: it tilts and shrinks as it flies and drags a glowing trail, the cart squashes to catch it, the count rolls up and a bag tray pops in the new thumbnail with the running subtotal. Product cards tilt toward the pointer with a glare.",
+  "category": "application/commerce",
+  "section": "commerce",
+  "tier": "pro",
+  "frameworks": ["html", "react"],
+  "styling": "tailwind",
+  "tags": ["add to cart", "cart", "shop", "product card", "fly to cart", "animation", "ecommerce", "bag"],
+  "useWhen": [
+    "A product grid or quick-shop strip where adding to cart should feel rewarding and clearly show where the item went.",
+    "The cart lives in the header or a corner and users need feedback without a toast or a drawer opening.",
+    "A storefront demo, drop page or merch shop where playful motion fits the brand."
+  ],
+  "avoidWhen": [
+    "You need to edit quantities or remove items; pair it with `application-cart-line-item` or `application-order-cart-drawer`.",
+    "The catalog is a dense table or B2B order form; a quiet `application-product-card` with a plain button is clearer.",
+    "Products have required options (size, color) that must be chosen before adding; open a picker first."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "Three product cards share the row at every width (names truncate below 640 px), the cart stays pinned top right, and flight paths are measured live from the real image and cart positions so the arc always stays inside the frame; the trail canvas resizes with a ResizeObserver.",
+  "accessibility": [
+    "Each Add is a native button labelled with the product name, and it shows Added with a check for a moment after a press.",
+    "The cart button label states the current count, and a polite status announces each added item and the new total.",
+    "The flying clone, trail canvas, rolling digits and bag thumbnails are aria-hidden decoration.",
+    "Under prefers-reduced-motion there is no flight, squash or tilt: the count and tray update at once."
+  ],
+  "compatibleWith": ["application-cart-line-item", "application-order-cart-drawer", "application-product-card"],
+  "variants": [
+    {
+      "id": "parcel-arc-cart-1",
+      "title": "Shop strip with fly-to-cart",
+      "description": "A white shop card with three products, a black cart button with an orange count and a warm bag tray along the bottom.",
+      "source": {
+        "html": "../../../../public/examples/application/parcel-arc-cart/1.html",
+        "tsx": "tsx/ParcelArcCartVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": ["idle", "flying", "caught", "added", "hover", "focus-visible"],
+      "accessibility": ["The count badge pairs orange with white text at AA contrast."]
+    },
+    {
+      "id": "parcel-arc-cart-1-dark",
+      "title": "Shop strip with fly-to-cart (Dark)",
+      "description": "The same shop on gray-900 with translucent cards, a white cart button with an orange glow and an additive light trail.",
+      "source": {
+        "html": "../../../../public/examples/application/parcel-arc-cart/1-dark.html",
+        "tsx": "tsx/ParcelArcCartVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": ["idle", "flying", "caught", "added", "hover", "focus-visible"],
+      "accessibility": ["Dark text on the orange checkout button keeps AA contrast."]
+    }
+  ]
+}
