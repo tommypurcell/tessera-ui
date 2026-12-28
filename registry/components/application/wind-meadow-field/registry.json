@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "name": "application-wind-meadow-field",
+  "title": "Wind Meadow Field",
+  "description": "A painted canvas meadow under mountains and drifting clouds: thousands of grass blades and small flowers sway in rolling wind waves that light the crests, the pointer parts the grass as it passes, and a button sends one gust sweeping across, behind a frosted empty-state card.",
+  "category": "application/motion",
+  "section": "motion-and-effects",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "meadow",
+    "grass",
+    "wind",
+    "canvas",
+    "empty state",
+    "hero",
+    "nature",
+    "pointer effect",
+    "illustration"
+  ],
+  "useWhen": [
+    "An empty state, inbox zero or all-done screen should feel calm and rewarding instead of blank.",
+    "A wellness, outdoors, travel or journaling product needs a living landscape band behind a short message.",
+    "You want a hover effect people play with: dragging across the meadow parts the grass under the pointer."
+  ],
+  "avoidWhen": [
+    "You need a lighting change across times of day with a cabin and creek; use `application-time-of-day-scene`.",
+    "The space is a dense dashboard tile where motion would distract from data; use a static empty state from the feedback section.",
+    "The page already runs another full-bleed canvas or shader; two animated scenes compete and cost battery."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The scene fills its container at 20 rem tall (22 rem from sm up) and redraws on resize with a blade count that scales with width, so a 340 px card keeps the same density. The card text drops its description line below sm so the meadow stays visible.",
+  "accessibility": [
+    "The canvas is decorative and aria-hidden; the message, the button and a polite live readout of the wind state are real HTML.",
+    "Under Reduce Motion the meadow is drawn once, still, and the gust button changes only the readout; the loop also stops while the scene is off screen.",
+    "Card text sits on a frosted panel so it keeps contrast over both the bright day sky and the night sky."
+  ],
+  "compatibleWith": [
+    "application-time-of-day-scene",
+    "application-empty-states",
+    "marketing-shader-hero"
+  ],
+  "integration": {
+    "note": "Swap the card copy for your own empty state. `windStrength` (0 to 2) sets how hard the grass moves and `isPointerParting` turns off the pointer effect. Colors live in MEADOW_PALETTES at the top of the script."
+  },
+  "variants": [
+    {
+      "id": "wind-meadow-field-1",
+      "title": "Meadow with an empty-state card",
+      "description": "A daytime meadow: teal sky, snowy ridges, a pine tree line and bright green grass with white and yellow flowers, behind a white frosted card.",
+      "source": {
+        "html": "../../../../public/examples/application/wind-meadow-field/1.html",
+        "tsx": "tsx/WindMeadowFieldVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "idle",
+        "pointer-parting",
+        "gust",
+        "reduced-motion"
+      ],
+      "accessibility": [
+        "Gray-900 text on a white/70 frosted card keeps WCAG AA over the sky."
+      ]
+    },
+    {
+      "id": "wind-meadow-field-1-dark",
+      "title": "Meadow with an empty-state card (Dark)",
+      "description": "A moonlit version with stars, indigo ridges, blue-green grass, pale glowing flowers and drifting fireflies behind a dark frosted card; colors are chosen for night, not inverted.",
+      "source": {
+        "html": "../../../../public/examples/application/wind-meadow-field/1-dark.html",
+        "tsx": "tsx/WindMeadowFieldVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "idle",
+        "pointer-parting",
+        "gust",
+        "reduced-motion"
+      ],
+      "accessibility": [
+        "White and gray-300 text on a gray-950/55 card keeps WCAG AA over the night sky."
+      ]
+    }
+  ]
+}

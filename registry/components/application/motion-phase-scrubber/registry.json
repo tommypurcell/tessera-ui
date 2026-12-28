@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "name": "application-motion-phase-scrubber",
+  "title": "Motion Phase Scrubber",
+  "description": "A movement explainer: an articulated SVG figure performs a squat jump while callouts on leader lines track the working muscles with live effort bars, Skin, Muscle and Bones layers restyle the body (Muscle heats each limb by how hard it works), and a phase timeline with variable-width segments (Run-up, Take-off, Flight, Landing), a playhead, play/pause and 1x, half and quarter speed lets people scrub through it.",
+  "category": "application/sports",
+  "section": "industry",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "fitness",
+    "exercise",
+    "anatomy",
+    "muscles",
+    "timeline",
+    "scrubber",
+    "phases",
+    "sports",
+    "svg",
+    "education"
+  ],
+  "useWhen": [
+    "A fitness, coaching or physio app teaches how a movement works, phase by phase, and which muscles carry each part.",
+    "A sports-science or education page needs an animated diagram people can slow down and scrub.",
+    "Any process with named phases of different lengths, where a segmented scrub bar reads better than a plain slider."
+  ],
+  "avoidWhen": [
+    "You need a body-stats summary card (weight, body fat, trend); use `application-body-metrics-card`.",
+    "You need a media playhead for real video or audio; use `application-timeline-scrubber`.",
+    "Medical diagnosis or exact biomechanics; the figure and effort values are illustrative."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The figure, callouts and floor are one SVG with a fixed viewBox that scales to the card, so labels keep their positions relative to the body at any width. Below sm the Verified badge and the speed chips hide and the phase labels shrink so the header and timeline fit a 340 px card.",
+  "accessibility": [
+    "The timeline is a focusable role=\"slider\" with value text naming the percent and phase; arrows step, Page Up/Down jump between phases, Home and End go to the ends.",
+    "Layer and speed are radiogroups of buttons, play/pause swaps its label, and the phase name and note are a polite live region.",
+    "Under Reduce Motion the figure does not auto-play; it starts on Take-off and moves only when scrubbed. The drawing is aria-hidden because the note carries the same meaning."
+  ],
+  "compatibleWith": [
+    "application-bilateral-load-bars",
+    "application-body-metrics-card",
+    "application-timeline-scrubber"
+  ],
+  "integration": {
+    "note": "Poses, muscle activations and phases are data at the top of the script (MOTION_POSES, MOTION_PHASES); add keyframes for your own move. `isAutoPlayEnabled` turns off the loop."
+  },
+  "variants": [
+    {
+      "id": "motion-phase-scrubber-1",
+      "title": "Squat jump with phase timeline",
+      "description": "A white card with a peach-to-orange heated figure on a soft lavender floor glow, white callout labels and a gray phase bar with an orange playhead.",
+      "source": {
+        "html": "../../../../public/examples/application/motion-phase-scrubber/1.html",
+        "tsx": "tsx/MotionPhaseScrubberVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "playing",
+        "paused",
+        "scrubbing",
+        "skin",
+        "muscle",
+        "bones",
+        "reduced-motion"
+      ],
+      "accessibility": [
+        "Labels and the phase note use gray-900 and gray-600 for WCAG AA on white."
+      ]
+    },
+    {
+      "id": "motion-phase-scrubber-1-dark",
+      "title": "Squat jump with phase timeline (Dark)",
+      "description": "A gray-900 card with the same heat scale starting from a muted plum, gray-900 callouts on gray-700 borders and an indigo floor glow, tuned for dark rather than inverted.",
+      "source": {
+        "html": "../../../../public/examples/application/motion-phase-scrubber/1-dark.html",
+        "tsx": "tsx/MotionPhaseScrubberVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "playing",
+        "paused",
+        "scrubbing",
+        "skin",
+        "muscle",
+        "bones",
+        "reduced-motion"
+      ],
+      "accessibility": [
+        "Labels and the phase note use white and gray-400 for WCAG AA on gray-900."
+      ]
+    }
+  ]
+}

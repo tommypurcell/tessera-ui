@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "name": "application-chrome-blob-toggle",
+  "title": "Chrome Blob Toggle",
+  "description": "Switches with a liquid chrome knob: toggling stretches the polished ball into a metaball that pulls a droplet behind it across the track before it snaps back round, a violet fill pours in under it, the knob can be dragged, and it leans toward a hovering pointer.",
+  "category": "application/forms",
+  "section": "form-inputs",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "toggle",
+    "switch",
+    "chrome",
+    "metaball",
+    "liquid",
+    "gooey",
+    "settings",
+    "spring",
+    "skeuomorphic"
+  ],
+  "useWhen": [
+    "A settings screen or control center should feel tactile and premium, with one hero switch and a few smaller ones.",
+    "You want the change of state itself to be the delight: a goo stretch and spring rather than a plain slide.",
+    "Focus or Do Not Disturb style modes where a status line under the switch explains the current state."
+  ],
+  "avoidWhen": [
+    "A long list of preferences where twenty animated switches would be noisy; use `application-toggles` or `application-preference-toggle-row`.",
+    "You need a light/dark theme picker with sun and moon icons; use `application-theme-toggle-switch`.",
+    "The surrounding UI is flat and minimal; the chrome material will look out of place."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "Switches draw in a 112 x 56 viewBox, so the hero switch (144 px) and row switches (64 px) scale crisply at any size. Rows keep labels on the left with min-w-0 so long text wraps instead of pushing the switch off a 340 px screen.",
+  "accessibility": [
+    "Each control is a native button with role=\"switch\" and aria-checked, named by its visible label through aria-labelledby, so Space and Enter toggle it and screen readers announce on or off.",
+    "The hero switch updates a polite live status line; state is also shown by knob position and fill, never by color alone.",
+    "Under Reduce Motion the knob moves straight to its new place with no goo or spring; the visible focus ring sits outside the track."
+  ],
+  "compatibleWith": [
+    "application-toggles",
+    "application-preference-toggle-row",
+    "application-notification-preferences-grid"
+  ],
+  "integration": {
+    "note": "Copy one button with role=\"switch\" per setting and keep the shared SVG defs once on the page. Read the state from aria-checked or listen for click. The TSX takes `isHoverLeanEnabled` to turn off the hover lean."
+  },
+  "variants": [
+    {
+      "id": "chrome-blob-toggle-1",
+      "title": "Do Not Disturb with chrome switches",
+      "description": "A soft gray card with a large chrome switch for Do Not Disturb above a white list of two smaller switches; on state pours a violet-600 fill into the track.",
+      "source": {
+        "html": "../../../../public/examples/application/chrome-blob-toggle/1.html",
+        "tsx": "tsx/ChromeBlobToggleVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "off",
+        "on",
+        "dragging",
+        "hover",
+        "focus-visible"
+      ],
+      "accessibility": [
+        "Labels in gray-900 and status in gray-500 meet WCAG AA on the light card."
+      ]
+    },
+    {
+      "id": "chrome-blob-toggle-1-dark",
+      "title": "Do Not Disturb with chrome switches (Dark)",
+      "description": "The same controls on a gray-900 to gray-950 card with near-black inset tracks and a brighter violet fill, so the chrome reads as lit metal at night.",
+      "source": {
+        "html": "../../../../public/examples/application/chrome-blob-toggle/1-dark.html",
+        "tsx": "tsx/ChromeBlobToggleVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "off",
+        "on",
+        "dragging",
+        "hover",
+        "focus-visible"
+      ],
+      "accessibility": [
+        "White labels and gray-400 status meet WCAG AA on gray-900."
+      ]
+    }
+  ]
+}

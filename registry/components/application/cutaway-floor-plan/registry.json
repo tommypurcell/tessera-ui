@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "name": "application-cutaway-floor-plan",
+  "title": "Cutaway Floor Plan",
+  "description": "An isometric dollhouse cutaway of an apartment drawn in SVG: five furnished rooms with low walls and windows, rooms lift and show a label on hover or focus, a Day/Evening switch relights the whole unit (sun patches by day, dim floors and warm lamp glows by night), and tapping a room or its chip toggles that room's lights.",
+  "category": "application/real-estate",
+  "section": "industry",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "floor plan",
+    "isometric",
+    "apartment",
+    "real estate",
+    "smart home",
+    "lights",
+    "rooms",
+    "svg",
+    "cutaway"
+  ],
+  "useWhen": [
+    "A smart-home app shows which rooms have lights on and lets people switch them from a plan of the home.",
+    "A real-estate or rental listing wants an interactive overview of the layout with room names and sizes.",
+    "A property, hotel or co-living landing page needs a charming hero object that responds to hover."
+  ],
+  "avoidWhen": [
+    "You need a to-scale architectural drawing with dimensions; this plan is illustrative.",
+    "You need to book rooms by date; use `application-room-availability-grid`.",
+    "The home has many floors or more than about eight rooms; the cutaway gets crowded."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The plan is one SVG with a fixed viewBox that scales to its card width, so it stays whole at 340 px; the header keeps the lighting switch on the right and truncates the room line, and the room chips wrap to a second row.",
+  "accessibility": [
+    "Every room has a real toggle button (aria-pressed) with its name, area and light state, so keyboard and screen-reader users can switch lights without the drawing.",
+    "Day and Evening are a role=\"radiogroup\" of radio buttons; the selected room and its light state are announced in a polite live line.",
+    "The SVG has role=\"img\" and a text label; under Reduce Motion rooms highlight without the spring lift."
+  ],
+  "compatibleWith": [
+    "application-device-toggle-tile",
+    "application-room-availability-grid",
+    "application-procedural-city-block"
+  ],
+  "integration": {
+    "note": "Rooms, furniture boxes, partitions and windows are plain data at the top of the script (grid units). Keep one chip per room id. `initialMode` sets Day, Evening or auto (from the theme)."
+  },
+  "variants": [
+    {
+      "id": "cutaway-floor-plan-1",
+      "title": "Apartment cutaway with room lights",
+      "description": "A daylight cutaway on a pale slate card: warm wood and tile floors, sky-blue windows, sunlight patches and white chips that turn amber when a room's lights are on.",
+      "source": {
+        "html": "../../../../public/examples/application/cutaway-floor-plan/1.html",
+        "tsx": "tsx/CutawayFloorPlanVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "day",
+        "evening",
+        "room-hover",
+        "lights-on",
+        "lights-off",
+        "focus-visible"
+      ],
+      "accessibility": [
+        "Gray-900 title and gray-600 detail text meet WCAG AA on the slate card."
+      ]
+    },
+    {
+      "id": "cutaway-floor-plan-1-dark",
+      "title": "Apartment cutaway with room lights (Dark)",
+      "description": "An evening cutaway on a near-black card: dim floors, indigo windows and amber lamp glows in lit rooms, with translucent chips; the scene is relit, not inverted.",
+      "source": {
+        "html": "../../../../public/examples/application/cutaway-floor-plan/1-dark.html",
+        "tsx": "tsx/CutawayFloorPlanVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "day",
+        "evening",
+        "room-hover",
+        "lights-on",
+        "lights-off",
+        "focus-visible"
+      ],
+      "accessibility": [
+        "White title and gray-400 detail text meet WCAG AA on the dark card."
+      ]
+    }
+  ]
+}

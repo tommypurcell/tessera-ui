@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en" class="dark bg-gray-950 font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sky Light Probe (dark)</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-2xl bg-gray-950 p-6">
+    <section data-tessera-root class="w-full overflow-hidden rounded-2xl border p-2.5 sm:p-3 border-gray-800 bg-gray-900 shadow-[0_20px_40px_-24px_rgba(0,0,0,0.9)]" aria-label="Sky light probe">
+      <div data-stage class="relative aspect-[4/3] w-full cursor-crosshair touch-none overflow-hidden rounded-xl bg-[#6f8fb8] sm:aspect-[16/10]">
+        <canvas data-sky-canvas class="absolute inset-0 size-full" aria-hidden="true"></canvas>
+        <p class="pointer-events-none absolute top-2.5 left-2.5 rounded-md bg-black/35 px-2 py-1 text-[10px] font-medium text-white/90 backdrop-blur-sm">Drag the sky to move the sun</p>
+        <div class="pointer-events-none absolute right-2.5 bottom-2.5 flex gap-1.5">
+          <span class="flex items-center gap-1.5 rounded-md bg-black/45 py-1 pr-2 pl-1 backdrop-blur-sm"><span data-swatch="sun" class="size-3.5 rounded-sm ring-1 ring-white/30" style="background-color: #ffd9a8"></span><span data-swatch-text="sun" class="font-mono text-[10px] text-white/90">#FFD9A8</span></span>
+          <span class="hidden items-center gap-1.5 rounded-md bg-black/45 py-1 pr-2 pl-1 backdrop-blur-sm sm:flex"><span data-swatch="sky" class="size-3.5 rounded-sm ring-1 ring-white/30" style="background-color: #5578b8"></span><span data-swatch-text="sky" class="font-mono text-[10px] text-white/90">#5578B8</span></span>
+        </div>
+      </div>
+      <div class="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 px-1 pb-1">
+        <label class="min-w-0">
+          <span class="flex justify-between text-[11px] font-medium text-gray-300">Sun height <span data-height-readout class="font-mono tabular-nums text-gray-400">18°</span></span>
+          <input type="range" data-height-input min="-6" max="70" value="18" class="mt-1 w-full accent-violet-400" />
+        </label>
+        <label class="min-w-0">
+          <span class="flex justify-between text-[11px] font-medium text-gray-300">Sun direction <span data-direction-readout class="font-mono tabular-nums text-gray-400">20°</span></span>
+          <input type="range" data-direction-input min="-60" max="60" value="20" class="mt-1 w-full accent-violet-400" />
+        </label>
+      </div>
+    </section>
+
+    <script>
+      ;(function () {
+        "use strict";
+        const PROBE_VERTEX_SHADER = `
+        attribute vec2 aPosition;
+        void main() { gl_Position = vec4(aPosition, 0.0, 1.0); }
+        `;
+        const PROBE_FRAGMENT_SHADER = `
+        precision highp float;
+        uniform vec2 uResolution;
+        uniform float uTime;
+        uniform vec3 uSunDirection;
+        uniform vec3 uSunColor;
+        uniform vec3 uZenith;
+        uniform vec3 uHorizon;
+        uniform vec2 uLook;
+
+        float hashValue(vec2 point) {
+          point = fract(point * vec2(127.1, 311.7));
+          point += dot(point, point + 34.23);
+          return fract(point.x * point.y);
+        }
+        float valueNoise(vec2 point) {
+          vec2 cell = floor(point);
+          vec2 local = fract(point);
+          vec2 blend = local * local * (3.0 - 2.0 * local);
+          return mix(mix(hashValue(cell), hashValue(cell + vec2(1.0, 0.0)), blend.x), mix(hashValue(cell + vec2(0.0, 1.0)), hashValue(cell + vec2(1.0, 1.0)), blend.x), blend.y);
+        }
+        float fractalNoise(vec2 point) {
+          float total = 0.0;
+          float amplitude = 0.5;
+          for (int octave = 0; octave < 5; octave++) {
+            total += amplitude * valueNoise(point);
+            point = point * 2.02 + vec2(5.3, 1.1);
+            amplitude *= 0.5;
+          }
+          return total;
+        }
+        float cloudHeight(vec2 point) {
+          vec2 drift = vec2(uTime * 0.05, uTime * 0.02);
+          float billow = fractalNoise(point * 0.55 + drift);
+          return smoothstep(0.35, 0.8, billow);
+        }
+        vec3 skyColor(vec3 direction) {
+          float upness = clamp(direction.y, 0.0, 1.0);
+          vec3 sky = mix(uHorizon, uZenith, pow(upness, 0.55));
+          float sunAmount = max(dot(direction, uSunDirection), 0.0);
+          sky += uSunColor * pow(sunAmount, 900.0) * 18.0;
+          sky += uSunColor * pow(sunAmount, 12.0) * 0.45;
+          sky += uHorizon * pow(1.0 - upness, 8.0) * 0.25;
+          return sky;
+        }
+        vec3 sceneColor(vec3 direction) {
+          if (direction.y > -0.015) return skyColor(direction);
+          float travel = -1.0 / direction.y;
+          vec3 hitPoint = direction * travel;
+          vec2 cloudPoint = hitPoint.xz;
+          float height = cloudHeight(cloudPoint);
+          float heightX = cloudHeight(cloudPoint + vec2(0.08, 0.0));
+          float heightZ = cloudHeight(cloudPoint + vec2(0.0, 0.08));
+          vec3 normal = normalize(vec3(height - heightX, 0.12, height - heightZ));
+          float lit = clamp(dot(normal, uSunDirection) * 0.8 + 0.35, 0.0, 1.0);
+          float sunLow = 1.0 - clamp(uSunDirection.y * 2.5, 0.0, 1.0);
+          vec3 cloudShadow = mix(uZenith * 0.55, vec3(0.42, 0.46, 0.58), 0.35);
+          vec3 cloudLit = mix(vec3(1.0), uSunColor, 0.35 + sunLow * 0.4);
+          vec3 cloud = mix(cloudShadow, cloudLit, lit);
+          float rim = pow(clamp(1.0 - normal.y, 0.0, 1.0), 2.0) * max(dot(direction * vec3(-1.0, 0.0, -1.0), uSunDirection), 0.0);
+          cloud += uSunColor * rim * 0.6;
+          vec3 sea = mix(uZenith * 0.25, uHorizon * 0.3, 0.4);
+          vec3 surface = mix(sea, cloud, smoothstep(0.05, 0.35, height));
+          float haze = 1.0 - exp(-travel * 0.06);
+          return mix(surface, skyColor(vec3(direction.x, 0.02, direction.z)), haze);
+        }
+        float sphereHit(vec3 origin, vec3 direction, vec3 center, float radius) {
+          vec3 offset = origin - center;
+          float halfB = dot(offset, direction);
+          float c = dot(offset, offset) - radius * radius;
+          float discriminant = halfB * halfB - c;
+          if (discriminant < 0.0) return -1.0;
+          return -halfB - sqrt(discriminant);
+        }
+        void main() {
+          vec2 uv = (gl_FragCoord.xy - 0.5 * uResolution) / uResolution.y;
+          vec3 forward = normalize(vec3(uLook.x, -0.05 + uLook.y, 1.0));
+          vec3 right = normalize(cross(vec3(0.0, 1.0, 0.0), forward));
+          vec3 up = cross(forward, right);
+          vec3 direction = normalize(forward + uv.x * right * 1.1 + uv.y * up * 1.1);
+          vec3 origin = vec3(0.0);
+          vec3 color = sceneColor(direction);
+          vec3 centers[3];
+          centers[0] = vec3(-0.95, -0.26, 3.4);
+          centers[1] = vec3(0.0, -0.18, 3.1);
+          centers[2] = vec3(0.95, -0.26, 3.4);
+          float radii[3];
+          radii[0] = 0.33;
+          radii[1] = 0.42;
+          radii[2] = 0.33;
+          float nearest = 1e9;
+          for (int sphereIndex = 0; sphereIndex < 3; sphereIndex++) {
+            float hitDistance = sphereHit(origin, direction, centers[sphereIndex], radii[sphereIndex]);
+            if (hitDistance > 0.0 && hitDistance < nearest) {
+              nearest = hitDistance;
+              vec3 hitPoint = direction * hitDistance;
+              vec3 normal = normalize(hitPoint - centers[sphereIndex]);
+              vec3 reflected = reflect(direction, normal);
+              float fresnel = 0.04 + 0.96 * pow(1.0 - max(dot(-direction, normal), 0.0), 5.0);
+              if (sphereIndex == 1) {
+                color = sceneColor(reflected) * 0.92;
+              } else if (sphereIndex == 0) {
+                vec3 blurred = mix(sceneColor(reflected), sceneColor(normalize(reflected + normal * 0.6)), 0.55);
+                color = blurred * 0.75 + vec3(0.08) * (1.0 - fresnel);
+              } else {
+                float diffuse = max(dot(normal, uSunDirection), 0.0);
+                vec3 ambient = mix(uHorizon * 0.55, uZenith * 0.8, normal.y * 0.5 + 0.5);
+                color = vec3(0.72) * (uSunColor * diffuse * 0.95 + ambient * 0.95) + skyColor(reflected) * fresnel * 0.25;
+              }
+            }
+          }
+          vec2 screenUv = gl_FragCoord.xy / uResolution;
+          float vignette = 1.0 - 0.25 * pow(length(screenUv - 0.5) * 1.3, 2.0);
+          color = color / (color + vec3(0.85)) * 1.6;
+          gl_FragColor = vec4(pow(color * vignette, vec3(0.95)), 1.0);
+        }
+        `;
+        function mixChannels(from, to, amount) {
+            return from.map((channel, channelIndex) => channel + (to[channelIndex] - channel) * amount);
+        }
+        function computeSkyColors(heightDegrees) {
+            const elevation = heightDegrees / 70;
+            const dayAmount = Math.min(1, Math.max(0, elevation / 0.55));
+            const nightAmount = Math.min(1, Math.max(0, -heightDegrees / 6));
+            const sun = mixChannels([1.0, 0.42, 0.18], [1.0, 0.95, 0.86], dayAmount);
+            let zenith = mixChannels([0.16, 0.18, 0.4], [0.16, 0.38, 0.82], dayAmount);
+            let horizon = mixChannels([1.0, 0.52, 0.32], [0.74, 0.86, 1.0], dayAmount);
+            zenith = mixChannels(zenith, [0.03, 0.04, 0.1], nightAmount);
+            horizon = mixChannels(horizon, [0.25, 0.14, 0.2], nightAmount);
+            return { sun: mixChannels(sun, [0.45, 0.2, 0.15], nightAmount), zenith, horizon };
+        }
+        function toHexColor(color) {
+            return '#' + color.map((channel) => Math.round(Math.min(1, Math.max(0, channel)) * 255).toString(16).padStart(2, '0')).join('').toUpperCase();
+        }
+        function compileProbeShader(gl, shaderType, source) {
+            const shader = gl.createShader(shaderType);
+            gl.shaderSource(shader, source);
+            gl.compileShader(shader);
+            if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS))
+                throw new Error(gl.getShaderInfoLog(shader) ?? 'Shader failed to compile');
+            return shader;
+        }
+        function mount(root, options) {
+            const stageElement = root.querySelector('[data-stage]');
+            const canvasElement = root.querySelector('[data-sky-canvas]');
+            const heightInput = root.querySelector('[data-height-input]');
+            const directionInput = root.querySelector('[data-direction-input]');
+            const heightReadout = root.querySelector('[data-height-readout]');
+            const directionReadout = root.querySelector('[data-direction-readout]');
+            const sunSwatch = root.querySelector('[data-swatch="sun"]');
+            const sunSwatchText = root.querySelector('[data-swatch-text="sun"]');
+            const skySwatch = root.querySelector('[data-swatch="sky"]');
+            const skySwatchText = root.querySelector('[data-swatch-text="sky"]');
+            const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+            const gl = canvasElement.getContext('webgl', { antialias: true });
+            let heightDegrees = Number(heightInput.value);
+            let directionDegrees = Number(directionInput.value);
+            let lookX = 0;
+            let lookY = 0;
+            let lookTargetX = 0;
+            let lookTargetY = 0;
+            let isDragging = false;
+            let isVisible = true;
+            let frameId = 0;
+            const startTime = performance.now();
+            function paintReadouts() {
+                const colors = computeSkyColors(heightDegrees);
+                heightReadout.textContent = `${Math.round(heightDegrees)}°`;
+                directionReadout.textContent = `${Math.round(directionDegrees)}°`;
+                const sunHex = toHexColor(colors.sun.map((channel) => channel * 0.95));
+                const skyHex = toHexColor(colors.zenith);
+                sunSwatch.style.backgroundColor = sunHex;
+                sunSwatchText.textContent = sunHex;
+                skySwatch.style.backgroundColor = skyHex;
+                skySwatchText.textContent = skyHex;
+                heightInput.value = String(Math.round(heightDegrees));
+                directionInput.value = String(Math.round(directionDegrees));
+                return colors;
+            }
+            if (!gl) {
+                stageElement.style.background = 'linear-gradient(#5578b8,#f2c9a8)';
+                paintReadouts();
+                return () => undefined;
+            }
+            const webgl = gl;
+            const program = webgl.createProgram();
+            webgl.attachShader(program, compileProbeShader(webgl, webgl.VERTEX_SHADER, PROBE_VERTEX_SHADER));
+            webgl.attachShader(program, compileProbeShader(webgl, webgl.FRAGMENT_SHADER, PROBE_FRAGMENT_SHADER));
+            webgl.linkProgram(program);
+            webgl.useProgram(program);
+            const vertexBuffer = webgl.createBuffer();
+            webgl.bindBuffer(webgl.ARRAY_BUFFER, vertexBuffer);
+            webgl.bufferData(webgl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), webgl.STATIC_DRAW);
+            const positionLocation = webgl.getAttribLocation(program, 'aPosition');
+            webgl.enableVertexAttribArray(positionLocation);
+            webgl.vertexAttribPointer(positionLocation, 2, webgl.FLOAT, false, 0, 0);
+            const uniformLocations = {
+                resolution: webgl.getUniformLocation(program, 'uResolution'),
+                time: webgl.getUniformLocation(program, 'uTime'),
+                sunDirection: webgl.getUniformLocation(program, 'uSunDirection'),
+                sunColor: webgl.getUniformLocation(program, 'uSunColor'),
+                zenith: webgl.getUniformLocation(program, 'uZenith'),
+                horizon: webgl.getUniformLocation(program, 'uHorizon'),
+                look: webgl.getUniformLocation(program, 'uLook'),
+            };
+            function resizeCanvas() {
+                const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+                canvasElement.width = Math.max(1, Math.round(stageElement.clientWidth * pixelRatio));
+                canvasElement.height = Math.max(1, Math.round(stageElement.clientHeight * pixelRatio));
+                webgl.viewport(0, 0, canvasElement.width, canvasElement.height);
+            }
+            function paintFrame(frameTime) {
+                const colors = paintReadouts();
+                const isDrifting = options.isCloudDriftEnabled && !reducedMotionQuery.matches;
+                lookX += (lookTargetX - lookX) * (reducedMotionQuery.matches ? 1 : 0.07);
+                lookY += (lookTargetY - lookY) * (reducedMotionQuery.matches ? 1 : 0.07);
+                const heightRadians = (heightDegrees * Math.PI) / 180;
+                const directionRadians = (directionDegrees * Math.PI) / 180;
+                webgl.uniform2f(uniformLocations.resolution, canvasElement.width, canvasElement.height);
+                webgl.uniform1f(uniformLocations.time, isDrifting ? (frameTime - startTime) / 1000 : 4);
+                webgl.uniform3f(uniformLocations.sunDirection, Math.sin(directionRadians) * Math.cos(heightRadians), Math.sin(heightRadians), Math.cos(directionRadians) * Math.cos(heightRadians));
+                webgl.uniform3f(uniformLocations.sunColor, colors.sun[0], colors.sun[1], colors.sun[2]);
+                webgl.uniform3f(uniformLocations.zenith, colors.zenith[0], colors.zenith[1], colors.zenith[2]);
+                webgl.uniform3f(uniformLocations.horizon, colors.horizon[0], colors.horizon[1], colors.horizon[2]);
+                webgl.uniform2f(uniformLocations.look, lookX, lookY);
+                webgl.drawArrays(webgl.TRIANGLES, 0, 6);
+            }
+            function runFrame(frameTime) {
+                frameId = 0;
+                paintFrame(frameTime);
+                const isDrifting = options.isCloudDriftEnabled && !reducedMotionQuery.matches;
+                if (isVisible && (isDrifting || Math.abs(lookTargetX - lookX) > 0.0005 || Math.abs(lookTargetY - lookY) > 0.0005))
+                    frameId = requestAnimationFrame(runFrame);
+            }
+            function requestPaint() {
+                if (!frameId && isVisible)
+                    frameId = requestAnimationFrame(runFrame);
+            }
+            function setSunFromPointer(pointerEvent) {
+                const stageBounds = stageElement.getBoundingClientRect();
+                const relativeX = (pointerEvent.clientX - stageBounds.left) / stageBounds.width;
+                const relativeY = (pointerEvent.clientY - stageBounds.top) / stageBounds.height;
+                directionDegrees = Math.max(-60, Math.min(60, (relativeX - 0.5) * 110));
+                heightDegrees = Math.max(-6, Math.min(70, (0.62 - relativeY) * 120));
+                requestPaint();
+            }
+            const handleStagePointerDown = (pointerEvent) => {
+                isDragging = true;
+                stageElement.setPointerCapture(pointerEvent.pointerId);
+                setSunFromPointer(pointerEvent);
+            };
+            const handleStagePointerMove = (pointerEvent) => {
+                if (isDragging) {
+                    setSunFromPointer(pointerEvent);
+                    return;
+                }
+                const stageBounds = stageElement.getBoundingClientRect();
+                lookTargetX = ((pointerEvent.clientX - stageBounds.left) / stageBounds.width - 0.5) * 0.12;
+                lookTargetY = (0.5 - (pointerEvent.clientY - stageBounds.top) / stageBounds.height) * 0.06;
+                requestPaint();
+            };
+            const handleStagePointerEnd = () => {
+                isDragging = false;
+            };
+            const handleStagePointerLeave = () => {
+                lookTargetX = 0;
+                lookTargetY = 0;
+                requestPaint();
+            };
+            const handleHeightInput = () => {
+                heightDegrees = Number(heightInput.value);
+                requestPaint();
+            };
+            const handleDirectionInput = () => {
+                directionDegrees = Number(directionInput.value);
+                requestPaint();
+            };
+            resizeCanvas();
+            const resizeObserver = new ResizeObserver(() => {
+                resizeCanvas();
+                requestPaint();
+            });
+            resizeObserver.observe(stageElement);
+            const visibilityObserver = new IntersectionObserver((entryList) => {
+                isVisible = entryList[entryList.length - 1].isIntersecting;
+                if (isVisible)
+                    requestPaint();
+            });
+            visibilityObserver.observe(root);
+            stageElement.addEventListener('pointerdown', handleStagePointerDown);
+            stageElement.addEventListener('pointermove', handleStagePointerMove);
+            stageElement.addEventListener('pointerup', handleStagePointerEnd);
+            stageElement.addEventListener('pointercancel', handleStagePointerEnd);
+            stageElement.addEventListener('pointerleave', handleStagePointerLeave);
+            heightInput.addEventListener('input', handleHeightInput);
+            directionInput.addEventListener('input', handleDirectionInput);
+            reducedMotionQuery.addEventListener('change', requestPaint);
+            requestPaint();
+            return () => {
+                cancelAnimationFrame(frameId);
+                resizeObserver.disconnect();
+                visibilityObserver.disconnect();
+                stageElement.removeEventListener('pointerdown', handleStagePointerDown);
+                stageElement.removeEventListener('pointermove', handleStagePointerMove);
+                stageElement.removeEventListener('pointerup', handleStagePointerEnd);
+                stageElement.removeEventListener('pointercancel', handleStagePointerEnd);
+                stageElement.removeEventListener('pointerleave', handleStagePointerLeave);
+                heightInput.removeEventListener('input', handleHeightInput);
+                directionInput.removeEventListener('input', handleDirectionInput);
+                reducedMotionQuery.removeEventListener('change', requestPaint);
+                webgl.getExtension('WEBGL_lose_context')?.loseContext();
+            };
+        }
+
+        mount(document.querySelector('[data-tessera-root]'), {isCloudDriftEnabled: true, theme: "dark"})
+      })()
+    </script>
+  </body>
+</html>

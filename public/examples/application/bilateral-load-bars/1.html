@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en" class="font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bilateral Load Bars</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-md bg-white p-6">
+    <section data-tessera-root class="w-full overflow-hidden rounded-2xl border p-4 sm:p-5 border-gray-200 bg-white" aria-label="Muscle effort by side">
+      <div class="flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <h3 class="text-sm font-semibold text-gray-900">Muscle effort</h3>
+          <p class="text-xs text-gray-500">Live, per side, through the step</p>
+        </div>
+        <div role="radiogroup" aria-label="Gait" class="flex shrink-0 rounded-lg p-0.5 text-[11px] font-medium bg-gray-100">
+          <button type="button" role="radio" aria-checked="true" data-gait-button="walk" class="rounded-md px-2 py-1 focus-visible:outline-none focus-visible:ring-2 text-gray-500 aria-checked:bg-white aria-checked:text-gray-900 aria-checked:shadow-sm focus-visible:ring-violet-600">Walk</button>
+          <button type="button" role="radio" aria-checked="false" data-gait-button="run" class="rounded-md px-2 py-1 focus-visible:outline-none focus-visible:ring-2 text-gray-500 aria-checked:bg-white aria-checked:text-gray-900 aria-checked:shadow-sm focus-visible:ring-violet-600">Run</button>
+        </div>
+      </div>
+      <div class="mt-3 grid grid-cols-[1fr_5.75rem_1fr] items-end gap-2 px-1 sm:grid-cols-[1fr_6.75rem_1fr]">
+        <div class="flex items-center justify-end gap-1.5 text-[11px] font-semibold text-gray-700"><span data-foot-left class="h-3.5 w-2 rounded-full bg-gray-200" aria-hidden="true"></span>Left</div>
+        <div class="text-center"><span data-cycle-display class="font-mono text-[10px] tabular-nums text-gray-500">0%</span></div>
+        <div class="flex items-center gap-1.5 text-[11px] font-semibold text-gray-700">Right<span data-foot-right class="h-3.5 w-2 rounded-full bg-gray-200" aria-hidden="true"></span></div>
+      </div>
+      <ul class="mt-1">
+            <li class="pt-2 pb-0.5 text-[10px] font-semibold tracking-wider uppercase text-gray-400" aria-hidden="true">Hip</li>
+            <li data-muscle-row="hip-flexors" tabindex="0" class="grid grid-cols-[1fr_5.75rem_1fr] items-center gap-2 rounded-md px-1 py-[3px] focus-visible:outline-none focus-visible:ring-2 sm:grid-cols-[1fr_6.75rem_1fr] hover:bg-gray-50 focus-visible:ring-violet-600">
+              <span class="flex h-3 justify-end overflow-hidden rounded-full bg-gray-100"><span data-bar-left class="h-full w-[10%] rounded-full"></span></span>
+              <span class="truncate text-center text-[11px] font-medium text-gray-800">Hip flexors</span>
+              <span class="flex h-3 overflow-hidden rounded-full bg-gray-100"><span data-bar-right class="h-full w-[10%] rounded-full"></span></span>
+            </li>
+            <li data-muscle-row="glute-max" tabindex="0" class="grid grid-cols-[1fr_5.75rem_1fr] items-center gap-2 rounded-md px-1 py-[3px] focus-visible:outline-none focus-visible:ring-2 sm:grid-cols-[1fr_6.75rem_1fr] hover:bg-gray-50 focus-visible:ring-violet-600">
+              <span class="flex h-3 justify-end overflow-hidden rounded-full bg-gray-100"><span data-bar-left class="h-full w-[10%] rounded-full"></span></span>
+              <span class="truncate text-center text-[11px] font-medium text-gray-800">Glute max</span>
+              <span class="flex h-3 overflow-hidden rounded-full bg-gray-100"><span data-bar-right class="h-full w-[10%] rounded-full"></span></span>
+            </li>
+            <li data-muscle-row="glute-med" tabindex="0" class="grid grid-cols-[1fr_5.75rem_1fr] items-center gap-2 rounded-md px-1 py-[3px] focus-visible:outline-none focus-visible:ring-2 sm:grid-cols-[1fr_6.75rem_1fr] hover:bg-gray-50 focus-visible:ring-violet-600">
+              <span class="flex h-3 justify-end overflow-hidden rounded-full bg-gray-100"><span data-bar-left class="h-full w-[10%] rounded-full"></span></span>
+              <span class="truncate text-center text-[11px] font-medium text-gray-800">Glute med</span>
+              <span class="flex h-3 overflow-hidden rounded-full bg-gray-100"><span data-bar-right class="h-full w-[10%] rounded-full"></span></span>
+            </li>
+            <li class="pt-2 pb-0.5 text-[10px] font-semibold tracking-wider uppercase text-gray-400" aria-hidden="true">Thigh</li>
+            <li data-muscle-row="quads" tabindex="0" class="grid grid-cols-[1fr_5.75rem_1fr] items-center gap-2 rounded-md px-1 py-[3px] focus-visible:outline-none focus-visible:ring-2 sm:grid-cols-[1fr_6.75rem_1fr] hover:bg-gray-50 focus-visible:ring-violet-600">
+              <span class="flex h-3 justify-end overflow-hidden rounded-full bg-gray-100"><span data-bar-left class="h-full w-[10%] rounded-full"></span></span>
+              <span class="truncate text-center text-[11px] font-medium text-gray-800">Quads</span>
+              <span class="flex h-3 overflow-hidden rounded-full bg-gray-100"><span data-bar-right class="h-full w-[10%] rounded-full"></span></span>
+            </li>
+            <li data-muscle-row="hamstrings" tabindex="0" class="grid grid-cols-[1fr_5.75rem_1fr] items-center gap-2 rounded-md px-1 py-[3px] focus-visible:outline-none focus-visible:ring-2 sm:grid-cols-[1fr_6.75rem_1fr] hover:bg-gray-50 focus-visible:ring-violet-600">
+              <span class="flex h-3 justify-end overflow-hidden rounded-full bg-gray-100"><span data-bar-left class="h-full w-[10%] rounded-full"></span></span>
+              <span class="truncate text-center text-[11px] font-medium text-gray-800">Hamstrings</span>
+              <span class="flex h-3 overflow-hidden rounded-full bg-gray-100"><span data-bar-right class="h-full w-[10%] rounded-full"></span></span>
+            </li>
+            <li data-muscle-row="adductors" tabindex="0" class="grid grid-cols-[1fr_5.75rem_1fr] items-center gap-2 rounded-md px-1 py-[3px] focus-visible:outline-none focus-visible:ring-2 sm:grid-cols-[1fr_6.75rem_1fr] hover:bg-gray-50 focus-visible:ring-violet-600">
+              <span class="flex h-3 justify-end overflow-hidden rounded-full bg-gray-100"><span data-bar-left class="h-full w-[10%] rounded-full"></span></span>
+              <span class="truncate text-center text-[11px] font-medium text-gray-800">Adductors</span>
+              <span class="flex h-3 overflow-hidden rounded-full bg-gray-100"><span data-bar-right class="h-full w-[10%] rounded-full"></span></span>
+            </li>
+            <li class="pt-2 pb-0.5 text-[10px] font-semibold tracking-wider uppercase text-gray-400" aria-hidden="true">Lower leg</li>
+            <li data-muscle-row="calves" tabindex="0" class="grid grid-cols-[1fr_5.75rem_1fr] items-center gap-2 rounded-md px-1 py-[3px] focus-visible:outline-none focus-visible:ring-2 sm:grid-cols-[1fr_6.75rem_1fr] hover:bg-gray-50 focus-visible:ring-violet-600">
+              <span class="flex h-3 justify-end overflow-hidden rounded-full bg-gray-100"><span data-bar-left class="h-full w-[10%] rounded-full"></span></span>
+              <span class="truncate text-center text-[11px] font-medium text-gray-800">Calves</span>
+              <span class="flex h-3 overflow-hidden rounded-full bg-gray-100"><span data-bar-right class="h-full w-[10%] rounded-full"></span></span>
+            </li>
+            <li data-muscle-row="shin" tabindex="0" class="grid grid-cols-[1fr_5.75rem_1fr] items-center gap-2 rounded-md px-1 py-[3px] focus-visible:outline-none focus-visible:ring-2 sm:grid-cols-[1fr_6.75rem_1fr] hover:bg-gray-50 focus-visible:ring-violet-600">
+              <span class="flex h-3 justify-end overflow-hidden rounded-full bg-gray-100"><span data-bar-left class="h-full w-[10%] rounded-full"></span></span>
+              <span class="truncate text-center text-[11px] font-medium text-gray-800">Shin</span>
+              <span class="flex h-3 overflow-hidden rounded-full bg-gray-100"><span data-bar-right class="h-full w-[10%] rounded-full"></span></span>
+            </li>
+      </ul>
+      <div class="mt-3 flex items-center justify-between gap-3 border-t pt-3 text-xs border-gray-100">
+        <span class="text-gray-500">Balance</span>
+        <span class="flex items-center gap-2">
+          <span class="relative h-1.5 w-24 overflow-hidden rounded-full bg-gray-100"><span class="absolute inset-y-0 left-1/2 w-px bg-gray-300"></span><span data-balance-marker class="absolute top-0 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-orange-500" style="left: 50%"></span></span>
+          <span data-balance-text class="font-mono text-[11px] tabular-nums text-gray-800">L 50 · R 50</span>
+        </span>
+      </div>
+    </section>
+
+    <script>
+      ;(function () {
+        "use strict";
+        const MUSCLE_CURVES = {
+            'hip-flexors': [[0.62, 0.1, 0.7], [0.0, 0.06, 0.2]],
+            'glute-max': [[0.04, 0.08, 0.85], [0.96, 0.05, 0.4]],
+            'glute-med': [[0.12, 0.12, 0.75], [0.45, 0.06, 0.25]],
+            quads: [[0.08, 0.08, 0.9], [0.92, 0.06, 0.5]],
+            hamstrings: [[0.9, 0.08, 0.85], [0.05, 0.06, 0.5]],
+            adductors: [[0.55, 0.1, 0.5], [0.02, 0.05, 0.35]],
+            calves: [[0.42, 0.09, 1.0]],
+            shin: [[0.02, 0.06, 0.65], [0.7, 0.1, 0.45]],
+        };
+        const GAIT_CYCLE_SECONDS = { walk: 1.15, run: 0.72 };
+        const GAIT_INTENSITY = { walk: 0.78, run: 1.15 };
+        function readActivation(muscleId, cyclePhase, gaitName) {
+            let activation = 0.06;
+            for (const [peakPhase, peakWidth, peakAmount] of MUSCLE_CURVES[muscleId] ?? []) {
+                let phaseGap = Math.abs(cyclePhase - peakPhase);
+                phaseGap = Math.min(phaseGap, 1 - phaseGap);
+                activation += peakAmount * Math.exp(-Math.pow(phaseGap / peakWidth, 2));
+            }
+            return Math.min(1, activation * GAIT_INTENSITY[gaitName]);
+        }
+        function heatFill(activation, theme) {
+            const lowColor = theme === 'dark' ? [124, 45, 18] : [253, 186, 116];
+            const midColor = [249, 115, 22];
+            const peakColor = [250, 204, 21];
+            const lowAmount = Math.min(1, activation / 0.7);
+            const peakAmount = Math.max(0, (activation - 0.7) / 0.3);
+            const mixed = lowColor.map((channel, channelIndex) => channel + (midColor[channelIndex] - channel) * lowAmount);
+            return `rgb(${mixed.map((channel, channelIndex) => Math.round(channel + (peakColor[channelIndex] - channel) * peakAmount)).join(', ')})`;
+        }
+        function mount(root, options) {
+            const rowElements = Array.from(root.querySelectorAll('[data-muscle-row]'));
+            const rowParts = rowElements.map((rowElement) => ({
+                muscleId: rowElement.dataset.muscleRow ?? '',
+                leftBar: rowElement.querySelector('[data-bar-left]'),
+                rightBar: rowElement.querySelector('[data-bar-right]'),
+                rowElement,
+                muscleName: rowElement.querySelector('.truncate')?.textContent ?? '',
+            }));
+            const gaitButtons = Array.from(root.querySelectorAll('[data-gait-button]'));
+            const cycleDisplay = root.querySelector('[data-cycle-display]');
+            const leftFoot = root.querySelector('[data-foot-left]');
+            const rightFoot = root.querySelector('[data-foot-right]');
+            const balanceMarker = root.querySelector('[data-balance-marker]');
+            const balanceText = root.querySelector('[data-balance-text]');
+            const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+            let gaitName = 'walk';
+            let cyclePhase = 0.1;
+            let scrubPhase = null;
+            let isVisible = true;
+            let frameId = 0;
+            let lastFrameTime = performance.now();
+            let runningLeftSum = 0;
+            let runningRightSum = 0;
+            function paintBars() {
+                const shownPhase = scrubPhase ?? cyclePhase;
+                const rightPhase = (shownPhase + 0.5) % 1;
+                let frameLeftSum = 0;
+                let frameRightSum = 0;
+                for (const rowPart of rowParts) {
+                    const leftActivation = Math.min(1, readActivation(rowPart.muscleId, shownPhase, gaitName) * (1 + options.leftBias));
+                    const rightActivation = readActivation(rowPart.muscleId, rightPhase, gaitName);
+                    frameLeftSum += leftActivation;
+                    frameRightSum += rightActivation;
+                    rowPart.leftBar.style.width = `${(leftActivation * 100).toFixed(1)}%`;
+                    rowPart.rightBar.style.width = `${(rightActivation * 100).toFixed(1)}%`;
+                    rowPart.leftBar.style.backgroundColor = heatFill(leftActivation, options.theme);
+                    rowPart.rightBar.style.backgroundColor = heatFill(rightActivation, options.theme);
+                    rowPart.rowElement.setAttribute('aria-label', `${rowPart.muscleName}: left ${Math.round(leftActivation * 100)} percent, right ${Math.round(rightActivation * 100)} percent`);
+                }
+                runningLeftSum = runningLeftSum * 0.985 + frameLeftSum * 0.015;
+                runningRightSum = runningRightSum * 0.985 + frameRightSum * 0.015;
+                const leftShare = runningLeftSum + runningRightSum > 0 ? runningLeftSum / (runningLeftSum + runningRightSum) : 0.5;
+                balanceMarker.style.left = `${Math.min(96, Math.max(4, 50 - (leftShare - 0.5) * 400)).toFixed(1)}%`;
+                balanceText.textContent = `L ${Math.round(leftShare * 100)} · R ${100 - Math.round(leftShare * 100)}`;
+                cycleDisplay.textContent = `${Math.round(shownPhase * 100)}%`;
+                const isLeftStance = shownPhase < 0.6;
+                const isRightStance = rightPhase < 0.6;
+                leftFoot.style.backgroundColor = isLeftStance ? '#f97316' : '';
+                rightFoot.style.backgroundColor = isRightStance ? '#f97316' : '';
+            }
+            function runFrame(frameTime) {
+                frameId = 0;
+                const deltaSeconds = Math.min(0.05, (frameTime - lastFrameTime) / 1000);
+                lastFrameTime = frameTime;
+                if (scrubPhase === null && !reducedMotionQuery.matches)
+                    cyclePhase = (cyclePhase + deltaSeconds / GAIT_CYCLE_SECONDS[gaitName]) % 1;
+                paintBars();
+                if (isVisible && scrubPhase === null && !reducedMotionQuery.matches)
+                    frameId = requestAnimationFrame(runFrame);
+            }
+            function requestFrame() {
+                if (!frameId && isVisible) {
+                    lastFrameTime = performance.now();
+                    frameId = requestAnimationFrame(runFrame);
+                }
+            }
+            const handlePointerMove = (pointerEvent) => {
+                if (!options.isPointerScrubEnabled)
+                    return;
+                const rootBounds = root.getBoundingClientRect();
+                scrubPhase = Math.min(0.999, Math.max(0, (pointerEvent.clientX - rootBounds.left) / rootBounds.width));
+                cyclePhase = scrubPhase;
+                requestFrame();
+            };
+            const handlePointerLeave = () => {
+                scrubPhase = null;
+                requestFrame();
+            };
+            const gaitCleanupList = gaitButtons.map((gaitButton) => {
+                const handleGaitClick = () => {
+                    gaitName = gaitButton.dataset.gaitButton ?? 'walk';
+                    gaitButtons.forEach((otherButton) => otherButton.setAttribute('aria-checked', String(otherButton === gaitButton)));
+                    requestFrame();
+                };
+                gaitButton.addEventListener('click', handleGaitClick);
+                return () => gaitButton.removeEventListener('click', handleGaitClick);
+            });
+            for (let warmStep = 0; warmStep < 240; warmStep += 1) {
+                cyclePhase = (cyclePhase + 1 / 60 / GAIT_CYCLE_SECONDS[gaitName]) % 1;
+                paintBars();
+            }
+            cyclePhase = 0.1;
+            const visibilityObserver = new IntersectionObserver((entryList) => {
+                isVisible = entryList[entryList.length - 1].isIntersecting;
+                if (isVisible)
+                    requestFrame();
+            });
+            visibilityObserver.observe(root);
+            root.addEventListener('pointermove', handlePointerMove);
+            root.addEventListener('pointerleave', handlePointerLeave);
+            reducedMotionQuery.addEventListener('change', requestFrame);
+            paintBars();
+            requestFrame();
+            return () => {
+                cancelAnimationFrame(frameId);
+                visibilityObserver.disconnect();
+                root.removeEventListener('pointermove', handlePointerMove);
+                root.removeEventListener('pointerleave', handlePointerLeave);
+                reducedMotionQuery.removeEventListener('change', requestFrame);
+                gaitCleanupList.forEach((cleanup) => cleanup());
+            };
+        }
+
+        mount(document.querySelector('[data-tessera-root]'), {leftBias: 0.05, isPointerScrubEnabled: true, theme: "light"})
+      })()
+    </script>
+  </body>
+</html>
