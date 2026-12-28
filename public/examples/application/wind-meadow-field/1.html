@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en" class="font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wind Meadow Field</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-3xl bg-white p-6">
+    <section data-tessera-root class="relative isolate h-[20rem] w-full overflow-hidden rounded-2xl bg-sky-300 sm:h-[22rem]" aria-label="Wind meadow">
+      <canvas data-meadow-canvas class="absolute inset-0 size-full" aria-hidden="true"></canvas>
+      <div class="relative m-3 max-w-[15.5rem] rounded-xl border p-3 sm:p-4 backdrop-blur-md border-white/60 bg-white/70 shadow-[0_10px_30px_-12px_rgba(15,60,80,0.45)] sm:m-6">
+        <p class="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-medium bg-emerald-600/10 text-emerald-800"><span class="size-1.5 rounded-full bg-emerald-600" aria-hidden="true"></span>Inbox zero</p>
+        <h3 class="mt-2 text-base font-semibold tracking-tight text-gray-900">All caught up</h3>
+        <p class="mt-1 hidden text-xs leading-relaxed sm:block text-gray-600">Nothing needs you right now. New messages will land here.</p>
+        <div class="mt-3 flex items-center gap-2">
+          <button type="button" data-gust-button class="rounded-lg px-3 py-1.5 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 bg-gray-900 text-white hover:bg-gray-700 focus-visible:ring-gray-900 focus-visible:ring-offset-white">Check again</button>
+          <span data-wind-readout class="text-[11px] tabular-nums text-gray-500" aria-live="polite">Light breeze</span>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      ;(function () {
+        "use strict";
+        const MEADOW_PALETTES = {
+            light: {
+                sky: ['#5fb3c9', '#8fd0dc', '#d6eee9'],
+                haze: 'rgba(214, 238, 233, 0.55)',
+                mountain: '#7d93b5',
+                mountainShade: '#6a7fa3',
+                snow: '#f4f1ea',
+                treeFar: '#4f7c63',
+                treeNear: '#2f5d43',
+                ground: ['#8cbf52', '#4f8a2c'],
+                grassShadow: [72, 128, 40],
+                grassMid: [112, 168, 58],
+                grassLight: [168, 205, 92],
+                cloud: '#ffffff',
+                cloudShade: '#d9ecf0',
+                flowers: ['#ffffff', '#fff6c2', '#ffd23f', '#ff9f43', '#ffffff'],
+            },
+            dark: {
+                sky: ['#070b1f', '#151c46', '#2c2f6b'],
+                haze: 'rgba(60, 58, 120, 0.45)',
+                mountain: '#262b5c',
+                mountainShade: '#1d2150',
+                snow: '#9aa3d8',
+                treeFar: '#182a3e',
+                treeNear: '#0e1c2b',
+                ground: ['#1f3a3a', '#0c1f22'],
+                grassShadow: [14, 40, 44],
+                grassMid: [26, 70, 68],
+                grassLight: [70, 132, 120],
+                cloud: '#3a3f7a',
+                cloudShade: '#2a2e63',
+                flowers: ['#e9e4ff', '#c4f5ff', '#fff1a8', '#ffc6e6', '#e9e4ff'],
+            },
+        };
+        const MEADOW_BAND_COUNT = 6;
+        const MEADOW_PART_RADIUS = 96;
+        function createSeededRandom(seed) {
+            let state = seed >>> 0;
+            return () => {
+                state = (state + 0x6d2b79f5) >>> 0;
+                let mixed = Math.imul(state ^ (state >>> 15), 1 | state);
+                mixed = (mixed + Math.imul(mixed ^ (mixed >>> 7), 61 | mixed)) ^ mixed;
+                return ((mixed ^ (mixed >>> 14)) >>> 0) / 4294967296;
+            };
+        }
+        function mixChannel(from, to, amount) {
+            return Math.round(from + (to - from) * amount);
+        }
+        function mount(root, options) {
+            const canvasElement = root.querySelector('[data-meadow-canvas]');
+            const gustButton = root.querySelector('[data-gust-button]');
+            const windReadout = root.querySelector('[data-wind-readout]');
+            const context = canvasElement.getContext('2d');
+            const palette = MEADOW_PALETTES[options.theme];
+            const isDark = options.theme === 'dark';
+            const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+            const backdropCanvas = document.createElement('canvas');
+            const backdropContext = backdropCanvas.getContext('2d');
+            let canvasWidth = 0;
+            let canvasHeight = 0;
+            let pixelRatio = 1;
+            let horizonY = 0;
+            let bladeList = [];
+            let fireflyList = [];
+            let pointerX = -9999;
+            let pointerY = -9999;
+            let hasPointer = false;
+            let isVisible = true;
+            let frameId = 0;
+            let gustStartTime = -9999;
+            let lastReadout = '';
+            const startTime = performance.now();
+            function drawCloud(targetContext, centerX, centerY, scale) {
+                const puffList = [[-46, 6, 22], [-22, -8, 28], [8, -14, 32], [38, -4, 26], [62, 8, 18], [-4, 10, 26], [28, 12, 22]];
+                targetContext.fillStyle = palette.cloudShade;
+                for (const [offsetX, offsetY, radius] of puffList) {
+                    targetContext.beginPath();
+                    targetContext.arc(centerX + offsetX * scale, centerY + (offsetY + 5) * scale, radius * scale, 0, Math.PI * 2);
+                    targetContext.fill();
+                }
+                targetContext.fillStyle = palette.cloud;
+                for (const [offsetX, offsetY, radius] of puffList) {
+                    targetContext.beginPath();
+                    targetContext.arc(centerX + offsetX * scale, centerY + offsetY * scale, radius * scale * 0.94, 0, Math.PI * 2);
+                    targetContext.fill();
+                }
+            }
+            function drawConifer(targetContext, baseX, baseY, treeHeight, random) {
+                const layerCount = 7;
+                for (let layerIndex = 0; layerIndex < layerCount; layerIndex += 1) {
+                    const layerProgress = layerIndex / layerCount;
+                    const layerY = baseY - treeHeight * layerProgress;
+                    const layerWidth = treeHeight * 0.34 * (1 - layerProgress * 0.82);
+                    targetContext.beginPath();
+                    targetContext.moveTo(baseX - layerWidth, layerY);
+                    targetContext.lineTo(baseX + (random() - 0.5) * 3, layerY - treeHeight * 0.26);
+                    targetContext.lineTo(baseX + layerWidth, layerY);
+                    targetContext.closePath();
+                    targetContext.fill();
+                }
+            }
+            function paintBackdrop() {
+                const random = createSeededRandom(7);
+                backdropCanvas.width = Math.round(canvasWidth * pixelRatio);
+                backdropCanvas.height = Math.round(canvasHeight * pixelRatio);
+                backdropContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+                const skyGradient = backdropContext.createLinearGradient(0, 0, 0, horizonY + 20);
+                skyGradient.addColorStop(0, palette.sky[0]);
+                skyGradient.addColorStop(0.6, palette.sky[1]);
+                skyGradient.addColorStop(1, palette.sky[2]);
+                backdropContext.fillStyle = skyGradient;
+                backdropContext.fillRect(0, 0, canvasWidth, horizonY + 40);
+                if (isDark) {
+                    for (let starIndex = 0; starIndex < 90; starIndex += 1) {
+                        const starX = random() * canvasWidth;
+                        const starY = random() * horizonY * 0.8;
+                        backdropContext.fillStyle = `rgba(230, 230, 255, ${(0.25 + random() * 0.6).toFixed(2)})`;
+                        backdropContext.fillRect(starX, starY, random() < 0.1 ? 2 : 1, random() < 0.1 ? 2 : 1);
+                    }
+                    const moonX = canvasWidth * 0.82;
+                    const moonY = horizonY * 0.28;
+                    const moonGlow = backdropContext.createRadialGradient(moonX, moonY, 4, moonX, moonY, 90);
+                    moonGlow.addColorStop(0, 'rgba(220, 220, 255, 0.45)');
+                    moonGlow.addColorStop(1, 'rgba(220, 220, 255, 0)');
+                    backdropContext.fillStyle = moonGlow;
+                    backdropContext.fillRect(moonX - 90, moonY - 90, 180, 180);
+                    backdropContext.fillStyle = '#f1efff';
+                    backdropContext.beginPath();
+                    backdropContext.arc(moonX, moonY, 13, 0, Math.PI * 2);
+                    backdropContext.fill();
+                }
+                const ridgeLayerList = [
+                    { baseHeight: 0.42, roughness: 0.5, seed: 3, color: palette.mountain, shade: palette.mountainShade },
+                    { baseHeight: 0.24, roughness: 0.32, seed: 9, color: palette.mountainShade, shade: palette.mountainShade },
+                ];
+                for (const ridgeLayer of ridgeLayerList) {
+                    const ridgeRandom = createSeededRandom(ridgeLayer.seed);
+                    const pointCount = 64;
+                    const ridgeHeights = [];
+                    const peakOffset = ridgeRandom() * 6.28;
+                    for (let pointIndex = 0; pointIndex <= pointCount; pointIndex += 1) {
+                        const progress = pointIndex / pointCount;
+                        const broadShape = 0.55 + 0.45 * Math.sin(progress * 5.2 + peakOffset) * Math.sin(progress * 2.1 + 1);
+                        const jagged = (ridgeRandom() - 0.5) * ridgeLayer.roughness * 0.35;
+                        ridgeHeights.push(Math.max(0.05, broadShape + jagged));
+                    }
+                    const traceRidge = () => {
+                        backdropContext.beginPath();
+                        backdropContext.moveTo(0, horizonY + 10);
+                        ridgeHeights.forEach((ridgeHeight, pointIndex) => {
+                            backdropContext.lineTo((pointIndex / pointCount) * canvasWidth, horizonY - horizonY * ridgeLayer.baseHeight * ridgeHeight * 1.5);
+                        });
+                        backdropContext.lineTo(canvasWidth, horizonY + 10);
+                        backdropContext.closePath();
+                    };
+                    traceRidge();
+                    backdropContext.fillStyle = ridgeLayer.color;
+                    backdropContext.fill();
+                    if (ridgeLayer.seed === 3) {
+                        backdropContext.save();
+                        traceRidge();
+                        backdropContext.clip();
+                        backdropContext.fillStyle = palette.snow;
+                        backdropContext.fillRect(0, 0, canvasWidth, horizonY - horizonY * 0.5);
+                        backdropContext.fillStyle = palette.mountainShade;
+                        backdropContext.globalAlpha = 0.5;
+                        for (let streakIndex = 0; streakIndex < 26; streakIndex += 1) {
+                            const streakX = ridgeRandom() * canvasWidth;
+                            backdropContext.beginPath();
+                            backdropContext.moveTo(streakX, horizonY * 0.3);
+                            backdropContext.lineTo(streakX + 18 + ridgeRandom() * 30, horizonY);
+                            backdropContext.lineTo(streakX + 40 + ridgeRandom() * 30, horizonY);
+                            backdropContext.closePath();
+                            backdropContext.fill();
+                        }
+                        backdropContext.restore();
+                    }
+                }
+                const hazeGradient = backdropContext.createLinearGradient(0, horizonY * 0.55, 0, horizonY + 12);
+                hazeGradient.addColorStop(0, 'rgba(0, 0, 0, 0)');
+                hazeGradient.addColorStop(1, palette.haze);
+                backdropContext.fillStyle = hazeGradient;
+                backdropContext.fillRect(0, horizonY * 0.55, canvasWidth, horizonY * 0.45 + 12);
+                backdropContext.fillStyle = palette.treeFar;
+                for (let treeX = -10; treeX < canvasWidth + 20; treeX += 7 + random() * 9) {
+                    drawConifer(backdropContext, treeX, horizonY + 6, 22 + random() * 26, random);
+                }
+                backdropContext.fillStyle = palette.treeNear;
+                const groveList = [{ fromX: -20, toX: canvasWidth * 0.2 }, { fromX: canvasWidth * 0.8, toX: canvasWidth + 30 }];
+                for (const grove of groveList) {
+                    for (let treeX = grove.fromX; treeX < grove.toX; treeX += 12 + random() * 14) {
+                        drawConifer(backdropContext, treeX, horizonY + 14, 54 + random() * 50, random);
+                    }
+                }
+                const groundGradient = backdropContext.createLinearGradient(0, horizonY, 0, canvasHeight);
+                groundGradient.addColorStop(0, palette.ground[0]);
+                groundGradient.addColorStop(1, palette.ground[1]);
+                backdropContext.fillStyle = groundGradient;
+                backdropContext.beginPath();
+                backdropContext.moveTo(0, horizonY + 8);
+                for (let groundX = 0; groundX <= canvasWidth; groundX += 24) {
+                    backdropContext.lineTo(groundX, horizonY + 6 + Math.sin(groundX * 0.011) * 5);
+                }
+                backdropContext.lineTo(canvasWidth, canvasHeight);
+                backdropContext.lineTo(0, canvasHeight);
+                backdropContext.closePath();
+                backdropContext.fill();
+            }
+            function buildBlades() {
+                const random = createSeededRandom(42);
+                const bladeCount = Math.round(Math.min(2400, canvasWidth * 2.6));
+                bladeList = [];
+                for (let bladeIndex = 0; bladeIndex < bladeCount; bladeIndex += 1) {
+                    const depth = Math.pow(random(), 0.75);
+                    const baseY = horizonY + 4 + depth * (canvasHeight - horizonY + 16);
+                    const hasFlower = depth > 0.3 && random() < 0.05;
+                    bladeList.push({
+                        baseX: random() * (canvasWidth + 40) - 20,
+                        baseY,
+                        height: (10 + depth * 58) * (0.65 + random() * 0.7),
+                        width: 1 + depth * 3.4 * (0.7 + random() * 0.6),
+                        depth,
+                        hueShift: random(),
+                        lean: (random() - 0.5) * 0.5,
+                        flowerColor: hasFlower ? palette.flowers[Math.floor(random() * palette.flowers.length)] : '',
+                        flowerSize: 0.8 + depth * 2.8,
+                        push: 0,
+                        bend: 0,
+                    });
+                }
+                bladeList.sort((first, second) => first.baseY - second.baseY);
+                fireflyList = Array.from({ length: isDark ? 16 : 0 }, () => ({ x: random() * canvasWidth, y: horizonY + random() * (canvasHeight - horizonY) * 0.8, phase: random() * 6.28, speed: 0.4 + random() * 0.6 }));
+            }
+            function resizeCanvas() {
+                const bounds = root.getBoundingClientRect();
+                canvasWidth = Math.max(1, Math.round(bounds.width));
+                canvasHeight = Math.max(1, Math.round(bounds.height));
+                pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+                canvasElement.width = Math.round(canvasWidth * pixelRatio);
+                canvasElement.height = Math.round(canvasHeight * pixelRatio);
+                horizonY = Math.round(canvasHeight * 0.5);
+                paintBackdrop();
+                buildBlades();
+            }
+            function windAt(positionX, seconds) {
+                const strength = options.windStrength;
+                const rolling = Math.sin(positionX * 0.011 - seconds * 1.5) * 0.5 + Math.sin(positionX * 0.029 - seconds * 2.6 + 1.3) * 0.22 + Math.sin(seconds * 0.37) * 0.28;
+                const gustAge = seconds - gustStartTime;
+                const gustFront = gustAge * 420 - 40;
+                const gustPulse = gustAge > 0 && gustAge < 3 ? Math.exp(-Math.pow((positionX - gustFront) / 90, 2)) * 1.6 * (1 - gustAge / 3) : 0;
+                return (rolling + gustPulse) * strength;
+            }
+            function paintFrame(frameTime) {
+                const seconds = reducedMotionQuery.matches ? 2.2 : (frameTime - startTime) / 1000;
+                context.setTransform(1, 0, 0, 1, 0, 0);
+                context.drawImage(backdropCanvas, 0, 0);
+                context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+                const cloudDrift = reducedMotionQuery.matches ? 0 : seconds * 6;
+                drawCloud(context, ((canvasWidth * 0.28 + cloudDrift) % (canvasWidth + 260)) - 80, horizonY * 0.3, 0.8);
+                drawCloud(context, ((canvasWidth * 0.86 + cloudDrift * 0.7) % (canvasWidth + 260)) - 80, horizonY * 0.55, 0.55);
+                const bandBuckets = Array.from({ length: MEADOW_BAND_COUNT }, () => [[], [], []]);
+                for (const blade of bladeList) {
+                    const wind = windAt(blade.baseX, seconds);
+                    let targetPush = 0;
+                    if (hasPointer && options.isPointerParting) {
+                        const offsetX = blade.baseX - pointerX;
+                        const offsetY = blade.baseY - pointerY;
+                        if (Math.abs(offsetX) < MEADOW_PART_RADIUS && offsetY > -24 && offsetY < blade.height + 40) {
+                            targetPush = Math.sign(offsetX || 1) * Math.pow(1 - Math.abs(offsetX) / MEADOW_PART_RADIUS, 1.4) * 1.15;
+                        }
+                    }
+                    blade.push += (targetPush - blade.push) * (reducedMotionQuery.matches ? 1 : 0.14);
+                    blade.bend = 0.14 + blade.lean * 0.4 + wind * (0.22 + blade.depth * 0.18) + blade.push;
+                    const toneIndex = wind > 0.55 ? 2 : wind < -0.05 ? 0 : 1;
+                    const bandIndex = Math.min(MEADOW_BAND_COUNT - 1, Math.floor(blade.depth * MEADOW_BAND_COUNT));
+                    bandBuckets[bandIndex][toneIndex].push(blade);
+                }
+                for (let bandIndex = 0; bandIndex < MEADOW_BAND_COUNT; bandIndex += 1) {
+                    const bandDepth = (bandIndex + 0.5) / MEADOW_BAND_COUNT;
+                    const hazeAmount = (1 - bandDepth) * 0.45;
+                    const flowerBlades = [];
+                    for (let toneIndex = 0; toneIndex < 3; toneIndex += 1) {
+                        const toneColor = [palette.grassShadow, palette.grassMid, palette.grassLight][toneIndex];
+                        const hazeColor = isDark ? [44, 50, 100] : [200, 228, 214];
+                        const shadeAmount = Math.max(0, bandDepth - 0.55) * 0.55;
+                        const shadedChannel = (channelIndex) => Math.round(mixChannel(toneColor[channelIndex], hazeColor[channelIndex], hazeAmount) * (1 - shadeAmount));
+                        context.fillStyle = `rgb(${shadedChannel(0)}, ${shadedChannel(1)}, ${shadedChannel(2)})`;
+                        context.beginPath();
+                        for (const blade of bandBuckets[bandIndex][toneIndex]) {
+                            const bend = blade.bend;
+                            const tipX = blade.baseX + Math.sin(bend) * blade.height;
+                            const tipY = blade.baseY - Math.cos(bend) * blade.height;
+                            const controlX = blade.baseX + Math.sin(bend * 0.45) * blade.height * 0.55;
+                            const controlY = blade.baseY - blade.height * 0.62;
+                            context.moveTo(blade.baseX - blade.width, blade.baseY);
+                            context.quadraticCurveTo(controlX - blade.width * 0.4, controlY, tipX, tipY);
+                            context.quadraticCurveTo(controlX + blade.width * 0.6, controlY, blade.baseX + blade.width, blade.baseY);
+                            if (blade.flowerColor)
+                                flowerBlades.push({ blade, tipX, tipY });
+                        }
+                        context.fill();
+                    }
+                    for (const flower of flowerBlades) {
+                        context.fillStyle = flower.blade.flowerColor;
+                        context.beginPath();
+                        context.arc(flower.tipX, flower.tipY, flower.blade.flowerSize, 0, Math.PI * 2);
+                        context.fill();
+                        if (flower.blade.depth > 0.6) {
+                            context.fillStyle = isDark ? 'rgba(255, 240, 160, 0.9)' : '#f2b705';
+                            context.beginPath();
+                            context.arc(flower.tipX, flower.tipY, flower.blade.flowerSize * 0.38, 0, Math.PI * 2);
+                            context.fill();
+                        }
+                    }
+                }
+                for (const firefly of fireflyList) {
+                    const glowX = firefly.x + Math.sin(seconds * firefly.speed + firefly.phase) * 18;
+                    const glowY = firefly.y + Math.cos(seconds * firefly.speed * 1.3 + firefly.phase) * 10;
+                    const glowAlpha = 0.35 + 0.65 * Math.max(0, Math.sin(seconds * 1.7 + firefly.phase * 3));
+                    const glow = context.createRadialGradient(glowX, glowY, 0, glowX, glowY, 9);
+                    glow.addColorStop(0, `rgba(255, 244, 170, ${glowAlpha.toFixed(2)})`);
+                    glow.addColorStop(1, 'rgba(255, 244, 170, 0)');
+                    context.fillStyle = glow;
+                    context.fillRect(glowX - 9, glowY - 9, 18, 18);
+                }
+                const readoutText = gustStartTime > 0 && seconds - gustStartTime < 2.4 ? 'Gust passing' : options.windStrength > 1.4 ? 'Strong wind' : 'Light breeze';
+                if (windReadout && readoutText !== lastReadout) {
+                    windReadout.textContent = readoutText;
+                    lastReadout = readoutText;
+                }
+            }
+            function runFrame(frameTime) {
+                frameId = 0;
+                paintFrame(frameTime);
+                if (isVisible && !reducedMotionQuery.matches)
+                    frameId = requestAnimationFrame(runFrame);
+            }
+            function requestPaint() {
+                if (!frameId && isVisible)
+                    frameId = requestAnimationFrame(runFrame);
+            }
+            const handlePointerMove = (pointerEvent) => {
+                const bounds = root.getBoundingClientRect();
+                pointerX = pointerEvent.clientX - bounds.left;
+                pointerY = pointerEvent.clientY - bounds.top;
+                hasPointer = true;
+                requestPaint();
+            };
+            const handlePointerLeave = () => {
+                hasPointer = false;
+                requestPaint();
+            };
+            const handleGustClick = () => {
+                gustStartTime = (performance.now() - startTime) / 1000;
+                requestPaint();
+            };
+            resizeCanvas();
+            const resizeObserver = new ResizeObserver(() => {
+                resizeCanvas();
+                requestPaint();
+            });
+            resizeObserver.observe(root);
+            const visibilityObserver = new IntersectionObserver((entryList) => {
+                isVisible = entryList[entryList.length - 1].isIntersecting;
+                if (isVisible)
+                    requestPaint();
+            });
+            visibilityObserver.observe(root);
+            root.addEventListener('pointermove', handlePointerMove);
+            root.addEventListener('pointerleave', handlePointerLeave);
+            gustButton?.addEventListener('click', handleGustClick);
+            reducedMotionQuery.addEventListener('change', requestPaint);
+            requestPaint();
+            return () => {
+                cancelAnimationFrame(frameId);
+                resizeObserver.disconnect();
+                visibilityObserver.disconnect();
+                root.removeEventListener('pointermove', handlePointerMove);
+                root.removeEventListener('pointerleave', handlePointerLeave);
+                gustButton?.removeEventListener('click', handleGustClick);
+                reducedMotionQuery.removeEventListener('change', requestPaint);
+            };
+        }
+
+        mount(document.querySelector('[data-tessera-root]'), {windStrength: 1, isPointerParting: true, theme: "light"})
+      })()
+    </script>
+  </body>
+</html>
