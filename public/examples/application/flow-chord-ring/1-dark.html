@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en" class="dark bg-gray-950 font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flow Chord Ring (dark)</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-xl bg-gray-950 p-6">
+    <section
+      data-tessera-root=""
+      aria-label="Team handoffs"
+      class="relative w-full overflow-hidden rounded-3xl border p-5 border-gray-800 bg-gray-900 [--ring-label:#e5e5e6] [--ring-blend:screen]"
+    >
+      <div
+        class="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_45%_at_50%_62%,rgba(129,140,248,0.16),transparent_70%)]"
+        aria-hidden="true"
+      ></div>
+      <div class="relative flex flex-wrap items-start justify-between gap-3">
+        <div class="min-w-0">
+          <p class="text-xs font-medium text-gray-400">Team handoffs</p>
+          <p
+            data-readout-title="true"
+            aria-live="polite"
+            class="mt-0.5 text-lg font-semibold tabular-nums text-gray-50"
+          >
+            Handoffs a week
+          </p>
+          <p data-readout-detail="true" class="text-xs tabular-nums text-gray-400">
+            Hover or focus a team to isolate it
+          </p>
+        </div>
+        <div class="inline-flex shrink-0 rounded-lg p-0.5 bg-white/[0.06]" role="group" aria-label="Period">
+          <button
+            type="button"
+            data-period-button="true"
+            aria-pressed="true"
+            class="rounded-md px-2.5 py-1 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 text-gray-400 aria-pressed:bg-white/10 aria-pressed:text-white focus-visible:ring-indigo-400"
+          >
+            Q1</button
+          ><button
+            type="button"
+            data-period-button="true"
+            aria-pressed="false"
+            class="rounded-md px-2.5 py-1 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 text-gray-400 aria-pressed:bg-white/10 aria-pressed:text-white focus-visible:ring-indigo-400"
+          >
+            Q2
+          </button>
+        </div>
+      </div>
+      <div data-ring-stage="true" class="relative mt-2 flex w-full justify-center">
+        <svg
+          data-ring-svg="true"
+          class="block overflow-visible"
+          width="300"
+          height="300"
+          role="group"
+          aria-label="Teams around the ring; focus one to isolate its handoffs"
+        ></svg>
+      </div>
+      <p data-summary="true" class="sr-only"></p>
+    </section>
+    <script>
+      ;(function () {
+        'use strict'
+        const CHORD_GROUPS = [
+          { id: 'design', label: 'Design', color: '#ec4899' },
+          { id: 'product', label: 'Product', color: '#8b5cf6' },
+          { id: 'engineering', label: 'Engineering', color: '#6366f1' },
+          { id: 'data', label: 'Data', color: '#0ea5e9' },
+          { id: 'support', label: 'Support', color: '#14b8a6' },
+          { id: 'sales', label: 'Sales', color: '#f59e0b' },
+        ]
+        // Handoffs per week from row group to column group, for each period.
+        const PERIOD_MATRICES = [
+          [
+            [0, 34, 52, 6, 4, 10],
+            [28, 0, 61, 22, 9, 18],
+            [30, 40, 0, 26, 21, 5],
+            [4, 24, 30, 0, 8, 16],
+            [6, 14, 38, 10, 0, 12],
+            [12, 30, 8, 14, 20, 0],
+          ],
+          [
+            [0, 22, 30, 12, 10, 24],
+            [18, 0, 36, 30, 20, 40],
+            [16, 26, 0, 44, 34, 10],
+            [10, 34, 46, 0, 12, 30],
+            [12, 24, 50, 14, 0, 26],
+            [30, 52, 12, 26, 32, 0],
+          ],
+        ]
+        const GROUP_PADDING_RADIANS = 0.05
+        const MORPH_DURATION_MS = 750
+        const ARC_THICKNESS = 12
+        function polarPoint(radius, angle) {
+          return { x: Math.sin(angle) * radius, y: -Math.cos(angle) * radius }
+        }
+        function buildArcPath(innerRadius, outerRadius, startAngle, endAngle) {
+          const isLarge = endAngle - startAngle > Math.PI ? 1 : 0
+          const outerStart = polarPoint(outerRadius, startAngle)
+          const outerEnd = polarPoint(outerRadius, endAngle)
+          const innerEnd = polarPoint(innerRadius, endAngle)
+          const innerStart = polarPoint(innerRadius, startAngle)
+          return `M${outerStart.x} ${outerStart.y}A${outerRadius} ${outerRadius} 0 ${isLarge} 1 ${outerEnd.x} ${outerEnd.y}L${innerEnd.x} ${innerEnd.y}A${innerRadius} ${innerRadius} 0 ${isLarge} 0 ${innerStart.x} ${innerStart.y}Z`
+        }
+        function buildRibbonPath(radius, ribbon) {
+          const sourceStart = polarPoint(radius, ribbon.sourceStart)
+          const sourceEnd = polarPoint(radius, ribbon.sourceEnd)
+          const targetStart = polarPoint(radius, ribbon.targetStart)
+          const targetEnd = polarPoint(radius, ribbon.targetEnd)
+          const sourceLarge = ribbon.sourceEnd - ribbon.sourceStart > Math.PI ? 1 : 0
+          const targetLarge = ribbon.targetEnd - ribbon.targetStart > Math.PI ? 1 : 0
+          return `M${sourceStart.x} ${sourceStart.y}A${radius} ${radius} 0 ${sourceLarge} 1 ${sourceEnd.x} ${sourceEnd.y}Q0 0 ${targetStart.x} ${targetStart.y}A${radius} ${radius} 0 ${targetLarge} 1 ${targetEnd.x} ${targetEnd.y}Q0 0 ${sourceStart.x} ${sourceStart.y}Z`
+        }
+        function mount(root, options) {
+          const stageElement = root.querySelector('[data-ring-stage]')
+          const svgElement = root.querySelector('[data-ring-svg]')
+          const periodButtons = Array.from(root.querySelectorAll('[data-period-button]'))
+          const readoutTitle = root.querySelector('[data-readout-title]')
+          const readoutDetail = root.querySelector('[data-readout-detail]')
+          const summaryElement = root.querySelector('[data-summary]')
+          const isReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          const svgNamespace = 'http://www.w3.org/2000/svg'
+          const labelColor = getComputedStyle(root).getPropertyValue('--ring-label').trim() || '#151516'
+          const groupCount = CHORD_GROUPS.length
+          let periodIndex = options.initialPeriodIndex
+          let shownMatrix = PERIOD_MATRICES[periodIndex].map((row) => row.slice())
+          let morphFrom = shownMatrix
+          let morphStartedAt = 0
+          let isMorphing = false
+          let focus = null
+          let isPointerInside = false
+          let idleGroupIndex = 0
+          let lastIdleSwitch = 0
+          let sideLength = 300
+          let ringRadius = 110
+          let groupArcs = []
+          let ribbons = []
+          let frameId = 0
+          let isVisible = true
+          let particlePhase = 0
+          let lastFrameTime = 0
+          const defsElement = document.createElementNS(svgNamespace, 'defs')
+          const sceneGroup = document.createElementNS(svgNamespace, 'g')
+          const ribbonGroup = document.createElementNS(svgNamespace, 'g')
+          const particleGroup = document.createElementNS(svgNamespace, 'g')
+          const arcGroup = document.createElementNS(svgNamespace, 'g')
+          const labelGroup = document.createElementNS(svgNamespace, 'g')
+          particleGroup.style.pointerEvents = 'none'
+          sceneGroup.append(ribbonGroup, particleGroup, arcGroup, labelGroup)
+          svgElement.append(defsElement, sceneGroup)
+          const ribbonKeys = []
+          for (let sourceIndex = 0; sourceIndex < groupCount; sourceIndex++) {
+            for (let targetIndex = sourceIndex + 1; targetIndex < groupCount; targetIndex++)
+              ribbonKeys.push(`${sourceIndex}-${targetIndex}`)
+          }
+          const ribbonElements = new Map(
+            ribbonKeys.map((ribbonKey) => {
+              const [sourceIndex, targetIndex] = ribbonKey.split('-').map(Number)
+              const gradientElement = document.createElementNS(svgNamespace, 'linearGradient')
+              gradientElement.id = `flow-chord-ring-${ribbonKey}-${Math.random().toString(36).slice(2, 7)}`
+              gradientElement.setAttribute('gradientUnits', 'userSpaceOnUse')
+              const sourceStop = document.createElementNS(svgNamespace, 'stop')
+              sourceStop.setAttribute('offset', '0%')
+              sourceStop.setAttribute('stop-color', CHORD_GROUPS[sourceIndex].color)
+              const targetStop = document.createElementNS(svgNamespace, 'stop')
+              targetStop.setAttribute('offset', '100%')
+              targetStop.setAttribute('stop-color', CHORD_GROUPS[targetIndex].color)
+              gradientElement.append(sourceStop, targetStop)
+              defsElement.append(gradientElement)
+              const ribbonPath = document.createElementNS(svgNamespace, 'path')
+              ribbonPath.setAttribute('fill', `url(#${gradientElement.id})`)
+              ribbonPath.dataset.ribbonKey = ribbonKey
+              ribbonPath.style.transition = 'opacity 280ms ease'
+              ribbonPath.style.mixBlendMode = 'var(--ring-blend)'
+              ribbonGroup.append(ribbonPath)
+              const particleElements = [0, 1, 2].map(() => {
+                const particleCircle = document.createElementNS(svgNamespace, 'circle')
+                particleCircle.setAttribute('r', '1.8')
+                particleCircle.setAttribute('fill', 'white')
+                particleGroup.append(particleCircle)
+                return particleCircle
+              })
+              return [ribbonKey, { ribbonPath, gradientElement, particleElements }]
+            }),
+          )
+          const arcElements = CHORD_GROUPS.map((chordGroup, groupIndex) => {
+            const arcPath = document.createElementNS(svgNamespace, 'path')
+            arcPath.setAttribute('fill', chordGroup.color)
+            arcPath.setAttribute('tabindex', '0')
+            arcPath.setAttribute('role', 'button')
+            arcPath.dataset.groupIndex = String(groupIndex)
+            arcPath.style.outline = 'none'
+            arcPath.style.cursor = 'pointer'
+            arcPath.style.transition = 'opacity 280ms ease'
+            arcGroup.append(arcPath)
+            const labelText = document.createElementNS(svgNamespace, 'text')
+            labelText.setAttribute('font-size', '11')
+            labelText.setAttribute('font-weight', '600')
+            labelText.setAttribute('fill', labelColor)
+            labelText.setAttribute('dominant-baseline', 'middle')
+            labelText.textContent = chordGroup.label
+            labelText.style.pointerEvents = 'none'
+            labelText.style.transition = 'opacity 280ms ease'
+            labelGroup.append(labelText)
+            return { arcPath, labelText }
+          })
+          function computeLayout() {
+            const rowTotals = shownMatrix.map((row) => row.reduce((total, value) => total + value, 0))
+            const grandTotal = rowTotals.reduce((total, value) => total + value, 0)
+            const availableRadians = Math.PI * 2 - GROUP_PADDING_RADIANS * groupCount
+            let cursorAngle = GROUP_PADDING_RADIANS / 2
+            const subgroupStarts = []
+            groupArcs = rowTotals.map((rowTotal, groupIndex) => {
+              const startAngle = cursorAngle
+              const radiansPerUnit = availableRadians / grandTotal
+              subgroupStarts[groupIndex] = []
+              // Subgroups run from the nearest neighbour outward so ribbons cross less.
+              let subCursor = startAngle
+              for (let offset = 1; offset < groupCount; offset++) {
+                const partnerIndex = (groupIndex + offset) % groupCount
+                subgroupStarts[groupIndex][partnerIndex] = subCursor
+                subCursor += shownMatrix[groupIndex][partnerIndex] * radiansPerUnit
+              }
+              cursorAngle += rowTotal * radiansPerUnit + GROUP_PADDING_RADIANS
+              return { startAngle, endAngle: startAngle + rowTotal * radiansPerUnit, total: rowTotal }
+            })
+            const radiansPerUnit = availableRadians / grandTotal
+            ribbons = ribbonKeys.map((ribbonKey) => {
+              const [sourceIndex, targetIndex] = ribbonKey.split('-').map(Number)
+              const sourceStart = subgroupStarts[sourceIndex][targetIndex]
+              const targetStart = subgroupStarts[targetIndex][sourceIndex]
+              return {
+                sourceIndex,
+                targetIndex,
+                sourceStart,
+                sourceEnd: sourceStart + shownMatrix[sourceIndex][targetIndex] * radiansPerUnit,
+                targetStart,
+                targetEnd: targetStart + shownMatrix[targetIndex][sourceIndex] * radiansPerUnit,
+                value: shownMatrix[sourceIndex][targetIndex],
+                reverseValue: shownMatrix[targetIndex][sourceIndex],
+              }
+            })
+          }
+          function readFocusedGroupIndex() {
+            if (focus?.kind === 'group') return focus.groupIndex
+            if (!focus && !isPointerInside && options.idleCycleMs > 0 && !isReducedMotion()) return idleGroupIndex
+            return -1
+          }
+          function renderRing() {
+            computeLayout()
+            const innerRadius = ringRadius - ARC_THICKNESS
+            const focusedGroupIndex = readFocusedGroupIndex()
+            const focusedRibbonKey = focus?.kind === 'ribbon' ? focus.ribbonKey : null
+            ribbons.forEach((ribbon) => {
+              const ribbonKey = `${ribbon.sourceIndex}-${ribbon.targetIndex}`
+              const { ribbonPath, gradientElement } = ribbonElements.get(ribbonKey)
+              ribbonPath.setAttribute('d', buildRibbonPath(innerRadius - 2, ribbon))
+              const sourceMiddle = polarPoint(innerRadius, (ribbon.sourceStart + ribbon.sourceEnd) / 2)
+              const targetMiddle = polarPoint(innerRadius, (ribbon.targetStart + ribbon.targetEnd) / 2)
+              gradientElement.setAttribute('x1', sourceMiddle.x.toFixed(1))
+              gradientElement.setAttribute('y1', sourceMiddle.y.toFixed(1))
+              gradientElement.setAttribute('x2', targetMiddle.x.toFixed(1))
+              gradientElement.setAttribute('y2', targetMiddle.y.toFixed(1))
+              const isLinked =
+                focusedGroupIndex === -1
+                  ? !focusedRibbonKey || focusedRibbonKey === ribbonKey
+                  : ribbon.sourceIndex === focusedGroupIndex || ribbon.targetIndex === focusedGroupIndex
+              ribbonPath.style.opacity =
+                focusedGroupIndex === -1 && !focusedRibbonKey ? '0.55' : isLinked ? '0.85' : '0.06'
+            })
+            groupArcs.forEach((groupArc, groupIndex) => {
+              const { arcPath, labelText } = arcElements[groupIndex]
+              const isFocused = groupIndex === focusedGroupIndex
+              const popOut = isFocused ? 5 : 0
+              arcPath.setAttribute(
+                'd',
+                buildArcPath(innerRadius + popOut, ringRadius + popOut, groupArc.startAngle, groupArc.endAngle),
+              )
+              arcPath.setAttribute(
+                'aria-label',
+                `${CHORD_GROUPS[groupIndex].label}, ${Math.round(groupArc.total)} handoffs out`,
+              )
+              arcPath.style.opacity = focusedGroupIndex === -1 || isFocused ? '1' : '0.45'
+              const middleAngle = (groupArc.startAngle + groupArc.endAngle) / 2
+              const labelPoint = polarPoint(ringRadius + 10 + popOut, middleAngle)
+              labelText.setAttribute('x', labelPoint.x.toFixed(1))
+              labelText.setAttribute('y', labelPoint.y.toFixed(1))
+              const sine = Math.sin(middleAngle)
+              labelText.setAttribute('text-anchor', Math.abs(sine) < 0.25 ? 'middle' : sine > 0 ? 'start' : 'end')
+              labelText.style.opacity = focusedGroupIndex === -1 || isFocused ? '1' : '0.5'
+            })
+            describeFocus(focusedGroupIndex, focusedRibbonKey)
+          }
+          function describeFocus(focusedGroupIndex, focusedRibbonKey) {
+            if (focusedRibbonKey) {
+              const ribbon = ribbons.find(
+                (ribbonItem) => `${ribbonItem.sourceIndex}-${ribbonItem.targetIndex}` === focusedRibbonKey,
+              )
+              readoutTitle.textContent = `${CHORD_GROUPS[ribbon.sourceIndex].label} ⇄ ${CHORD_GROUPS[ribbon.targetIndex].label}`
+              readoutDetail.textContent = `${Math.round(ribbon.value)} out · ${Math.round(ribbon.reverseValue)} back per week`
+              return
+            }
+            if (focusedGroupIndex > -1) {
+              const partners = CHORD_GROUPS.map((chordGroup, partnerIndex) => ({
+                label: chordGroup.label,
+                value:
+                  partnerIndex === focusedGroupIndex
+                    ? -1
+                    : shownMatrix[focusedGroupIndex][partnerIndex] + shownMatrix[partnerIndex][focusedGroupIndex],
+              })).sort((first, second) => second.value - first.value)
+              readoutTitle.textContent = `${CHORD_GROUPS[focusedGroupIndex].label} · ${Math.round(groupArcs[focusedGroupIndex].total)} out`
+              readoutDetail.textContent = `Most with ${partners[0].label} (${Math.round(partners[0].value)}) and ${partners[1].label} (${Math.round(partners[1].value)})`
+              return
+            }
+            const grandTotal = groupArcs.reduce((total, groupArc) => total + groupArc.total, 0)
+            readoutTitle.textContent = `${Math.round(grandTotal)} handoffs a week`
+            readoutDetail.textContent = 'Hover or focus a team to isolate it'
+          }
+          function moveParticles(elapsedSeconds) {
+            particlePhase += elapsedSeconds * 0.32
+            const innerRadius = ringRadius - ARC_THICKNESS - 2
+            const focusedGroupIndex = readFocusedGroupIndex()
+            ribbons.forEach((ribbon) => {
+              const ribbonKey = `${ribbon.sourceIndex}-${ribbon.targetIndex}`
+              const { particleElements } = ribbonElements.get(ribbonKey)
+              const isLinked =
+                focusedGroupIndex === -1 ||
+                ribbon.sourceIndex === focusedGroupIndex ||
+                ribbon.targetIndex === focusedGroupIndex
+              const sourcePoint = polarPoint(innerRadius, (ribbon.sourceStart + ribbon.sourceEnd) / 2)
+              const targetPoint = polarPoint(innerRadius, (ribbon.targetStart + ribbon.targetEnd) / 2)
+              const shownCount = Math.min(3, Math.max(1, Math.round((ribbon.value + ribbon.reverseValue) / 30)))
+              particleElements.forEach((particleCircle, particleIndex) => {
+                if (particleIndex >= shownCount || !isLinked) {
+                  particleCircle.setAttribute('opacity', '0')
+                  return
+                }
+                // Particles ride the ribbon's spine, a quadratic curve through the center, both ways.
+                const isReverse = particleIndex % 2 === 1
+                const rawProgress =
+                  (particlePhase +
+                    particleIndex / shownCount +
+                    (ribbon.sourceIndex * 0.13 + ribbon.targetIndex * 0.07)) %
+                  1
+                const progress = isReverse ? 1 - rawProgress : rawProgress
+                const inverse = 1 - progress
+                const x = inverse * inverse * sourcePoint.x + progress * progress * targetPoint.x
+                const y = inverse * inverse * sourcePoint.y + progress * progress * targetPoint.y
+                particleCircle.setAttribute('cx', x.toFixed(1))
+                particleCircle.setAttribute('cy', y.toFixed(1))
+                particleCircle.setAttribute('opacity', (Math.sin(progress * Math.PI) * 0.9).toFixed(2))
+              })
+            })
+          }
+          function stepFrame(now) {
+            frameId = 0
+            const elapsedSeconds = lastFrameTime ? Math.min(0.05, (now - lastFrameTime) / 1000) : 1 / 60
+            lastFrameTime = now
+            let needsRender = false
+            if (isMorphing) {
+              const morphProgress = Math.min(1, (now - morphStartedAt) / MORPH_DURATION_MS)
+              const easedProgress = 1 - Math.pow(1 - morphProgress, 3)
+              const targetMatrix = PERIOD_MATRICES[periodIndex]
+              shownMatrix = morphFrom.map((row, rowIndex) =>
+                row.map((value, columnIndex) => value + (targetMatrix[rowIndex][columnIndex] - value) * easedProgress),
+              )
+              if (morphProgress >= 1) isMorphing = false
+              needsRender = true
+            }
+            if (!focus && !isPointerInside && options.idleCycleMs > 0 && now - lastIdleSwitch > options.idleCycleMs) {
+              lastIdleSwitch = now
+              idleGroupIndex = (idleGroupIndex + 1) % groupCount
+              needsRender = true
+            }
+            if (needsRender) renderRing()
+            moveParticles(elapsedSeconds)
+            if (isVisible) requestFrame()
+            else lastFrameTime = 0
+          }
+          function requestFrame() {
+            if (isReducedMotion()) {
+              particleGroup.style.display = 'none'
+              return
+            }
+            if (!frameId && isVisible) frameId = requestAnimationFrame(stepFrame)
+          }
+          function resizeRing() {
+            sideLength = Math.max(240, Math.min(stageElement.clientWidth, 340))
+            ringRadius = sideLength / 2 - 46
+            svgElement.setAttribute('viewBox', `${-sideLength / 2} ${-sideLength / 2} ${sideLength} ${sideLength}`)
+            svgElement.style.width = `${sideLength}px`
+            svgElement.style.height = `${sideLength}px`
+            renderRing()
+          }
+          function writeSummary() {
+            const matrix = PERIOD_MATRICES[periodIndex]
+            summaryElement.textContent = CHORD_GROUPS.map(
+              (chordGroup, rowIndex) =>
+                `${chordGroup.label} hands off ${matrix[rowIndex]
+                  .map((value, columnIndex) =>
+                    columnIndex === rowIndex ? '' : `${value} to ${CHORD_GROUPS[columnIndex].label}`,
+                  )
+                  .filter(Boolean)
+                  .join(', ')}`,
+            ).join('. ')
+          }
+          function selectPeriod(nextPeriodIndex) {
+            if (nextPeriodIndex === periodIndex) return
+            periodIndex = nextPeriodIndex
+            periodButtons.forEach((periodButton, buttonIndex) =>
+              periodButton.setAttribute('aria-pressed', String(buttonIndex === periodIndex)),
+            )
+            writeSummary()
+            if (isReducedMotion()) {
+              shownMatrix = PERIOD_MATRICES[periodIndex].map((row) => row.slice())
+              renderRing()
+              return
+            }
+            morphFrom = shownMatrix.map((row) => row.slice())
+            morphStartedAt = performance.now()
+            isMorphing = true
+            requestFrame()
+          }
+          function setFocus(nextFocus) {
+            focus = nextFocus
+            renderRing()
+          }
+          function handlePointerOver(pointerEvent) {
+            const hoveredElement = pointerEvent.target
+            const groupIndexText = hoveredElement.getAttribute('data-group-index')
+            const ribbonKey = hoveredElement.getAttribute('data-ribbon-key')
+            if (groupIndexText !== null) setFocus({ kind: 'group', groupIndex: Number(groupIndexText) })
+            else if (ribbonKey) setFocus({ kind: 'ribbon', ribbonKey })
+          }
+          function handlePointerEnter() {
+            isPointerInside = true
+            renderRing()
+          }
+          function handlePointerLeave() {
+            isPointerInside = false
+            if (!stageElement.contains(document.activeElement)) setFocus(null)
+          }
+          function handleFocusIn(focusEvent) {
+            const groupIndexText = focusEvent.target.getAttribute('data-group-index')
+            if (groupIndexText !== null) setFocus({ kind: 'group', groupIndex: Number(groupIndexText) })
+          }
+          function handleFocusOut(focusEvent) {
+            if (!stageElement.contains(focusEvent.relatedTarget)) setFocus(null)
+          }
+          function handleKeyDown(keyEvent) {
+            const focusedIndexText = document.activeElement?.getAttribute('data-group-index')
+            if (keyEvent.key === 'Escape') {
+              document.activeElement?.blur()
+              setFocus(null)
+              return
+            }
+            if (focusedIndexText === null || focusedIndexText === undefined) return
+            const step =
+              keyEvent.key === 'ArrowRight' || keyEvent.key === 'ArrowDown'
+                ? 1
+                : keyEvent.key === 'ArrowLeft' || keyEvent.key === 'ArrowUp'
+                  ? -1
+                  : 0
+            if (!step) return
+            keyEvent.preventDefault()
+            const nextIndex = (Number(focusedIndexText) + step + groupCount) % groupCount
+            arcElements[nextIndex].arcPath.focus()
+          }
+          const periodHandlers = periodButtons.map((_, buttonIndex) => () => selectPeriod(buttonIndex))
+          periodButtons.forEach((periodButton, buttonIndex) =>
+            periodButton.addEventListener('click', periodHandlers[buttonIndex]),
+          )
+          stageElement.addEventListener('pointerover', handlePointerOver)
+          stageElement.addEventListener('pointerenter', handlePointerEnter)
+          stageElement.addEventListener('pointerleave', handlePointerLeave)
+          stageElement.addEventListener('focusin', handleFocusIn)
+          stageElement.addEventListener('focusout', handleFocusOut)
+          stageElement.addEventListener('keydown', handleKeyDown)
+          const resizeObserver = 'ResizeObserver' in window ? new ResizeObserver(resizeRing) : null
+          resizeObserver?.observe(stageElement)
+          const visibilityObserver =
+            'IntersectionObserver' in window
+              ? new IntersectionObserver(([visibilityEntry]) => {
+                  isVisible = visibilityEntry.isIntersecting
+                  if (isVisible) requestFrame()
+                })
+              : null
+          visibilityObserver?.observe(root)
+          periodButtons.forEach((periodButton, buttonIndex) =>
+            periodButton.setAttribute('aria-pressed', String(buttonIndex === periodIndex)),
+          )
+          writeSummary()
+          lastIdleSwitch = performance.now()
+          resizeRing()
+          requestFrame()
+          return () => {
+            if (frameId) cancelAnimationFrame(frameId)
+            resizeObserver?.disconnect()
+            visibilityObserver?.disconnect()
+            periodButtons.forEach((periodButton, buttonIndex) =>
+              periodButton.removeEventListener('click', periodHandlers[buttonIndex]),
+            )
+            stageElement.removeEventListener('pointerover', handlePointerOver)
+            stageElement.removeEventListener('pointerenter', handlePointerEnter)
+            stageElement.removeEventListener('pointerleave', handlePointerLeave)
+            stageElement.removeEventListener('focusin', handleFocusIn)
+            stageElement.removeEventListener('focusout', handleFocusOut)
+            stageElement.removeEventListener('keydown', handleKeyDown)
+            defsElement.remove()
+            sceneGroup.remove()
+          }
+        }
+        const DEFAULT_OPTIONS = { initialPeriodIndex: 0, idleCycleMs: 2600 }
+
+        mount(document.querySelector('[data-tessera-root]'), DEFAULT_OPTIONS)
+      })()
+    </script>
+  </body>
+</html>
