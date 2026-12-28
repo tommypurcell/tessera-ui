@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="en" class="font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-xl bg-white p-6">
+    <section id="sunrise-progress-card-1" data-sunrise class="mx-auto w-full max-w-sm overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-xl shadow-gray-900/5">
+      <div data-sunrise-scene class="relative h-44 touch-none overflow-hidden bg-slate-900 select-none">
+        <canvas data-sunrise-canvas class="absolute inset-0 size-full" aria-hidden="true"></canvas>
+        <span data-sunrise-percent class="absolute top-3 left-3 rounded-full bg-black/30 px-2.5 py-1 text-[11px] font-semibold text-white tabular-nums backdrop-blur-sm" aria-hidden="true">0%</span>
+      </div>
+      <div class="p-5">
+        <div class="flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <p data-sunrise-title class="text-sm font-semibold text-gray-900">Backing up Photos</p>
+            <p data-sunrise-detail class="mt-0.5 text-xs tabular-nums text-gray-500">Starting</p>
+          </div>
+          <button type="button" data-sunrise-toggle class="shrink-0 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors outline-offset-2 focus-visible:outline-2 motion-reduce:transition-none border-gray-200 bg-white text-gray-700 hover:bg-gray-50 focus-visible:outline-gray-900">Pause</button>
+        </div>
+        <div data-sunrise-bar role="progressbar" aria-label="Backing up Photos" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" class="mt-4 h-1.5 overflow-hidden rounded-full bg-gray-100"><div data-sunrise-fill class="h-full w-0 rounded-full"></div></div>
+        <p data-sunrise-status class="sr-only" role="status"></p>
+      </div>
+    </section>
+    <script>
+      ;(function () {
+      "use strict";
+      const RIPPLE_LIFETIME_SECONDS = 2.6;
+      const REFLECTION_ROW_PIXELS = 2;
+      const NIGHT_PALETTE = {
+          skyTop: [7, 10, 26],
+          skyHorizon: [26, 34, 66],
+          mountainFar: [24, 30, 52],
+          mountainNear: [9, 12, 22],
+          mist: [70, 82, 120],
+          sunCore: [236, 240, 255],
+          sunGlow: [150, 170, 230],
+          water: [4, 7, 18],
+      };
+      const BLUE_HOUR_PALETTE = {
+          skyTop: [34, 46, 96],
+          skyHorizon: [156, 124, 150],
+          mountainFar: [62, 64, 96],
+          mountainNear: [28, 28, 46],
+          mist: [176, 160, 190],
+          sunCore: [255, 196, 150],
+          sunGlow: [255, 140, 110],
+          water: [16, 18, 40],
+      };
+      const GOLDEN_PALETTE = {
+          skyTop: [78, 118, 178],
+          skyHorizon: [255, 192, 128],
+          mountainFar: [128, 110, 124],
+          mountainNear: [54, 44, 54],
+          mist: [255, 220, 180],
+          sunCore: [255, 236, 190],
+          sunGlow: [255, 178, 96],
+          water: [24, 32, 56],
+      };
+      const DAY_PALETTE = {
+          skyTop: [64, 138, 222],
+          skyHorizon: [200, 226, 248],
+          mountainFar: [126, 154, 184],
+          mountainNear: [52, 72, 92],
+          mist: [236, 244, 252],
+          sunCore: [255, 253, 240],
+          sunGlow: [255, 244, 210],
+          water: [22, 52, 86],
+      };
+      const ECLIPSE_PALETTE = {
+          skyTop: [6, 8, 20],
+          skyHorizon: [92, 70, 82],
+          mountainFar: [26, 26, 42],
+          mountainNear: [8, 9, 16],
+          mist: [70, 66, 92],
+          sunCore: [255, 255, 255],
+          sunGlow: [200, 214, 255],
+          water: [3, 5, 14],
+      };
+      const SKY_KEYFRAMES = [
+          { elevation: -0.25, palette: NIGHT_PALETTE },
+          { elevation: -0.04, palette: BLUE_HOUR_PALETTE },
+          { elevation: 0.12, palette: GOLDEN_PALETTE },
+          { elevation: 0.6, palette: DAY_PALETTE },
+      ];
+      const NEAR_PEAKS = [
+          { center: -0.02, height: 0.92, width: 0.15 },
+          { center: 0.1, height: 0.7, width: 0.13 },
+          { center: 0.24, height: 0.46, width: 0.11 },
+          { center: 0.7, height: 0.5, width: 0.1 },
+          { center: 0.84, height: 0.98, width: 0.12 },
+          { center: 1.02, height: 0.74, width: 0.14 },
+      ];
+      const FAR_PEAKS = [
+          { center: 0.06, height: 0.42, width: 0.2 },
+          { center: 0.3, height: 0.36, width: 0.16 },
+          { center: 0.46, height: 0.3, width: 0.14 },
+          { center: 0.6, height: 0.4, width: 0.18 },
+          { center: 0.78, height: 0.34, width: 0.16 },
+          { center: 0.96, height: 0.44, width: 0.2 },
+      ];
+      function clampNumber(value, minimum, maximum) {
+          return Math.min(maximum, Math.max(minimum, value));
+      }
+      function smoothStep(edgeStart, edgeEnd, value) {
+          const progress = clampNumber((value - edgeStart) / (edgeEnd - edgeStart), 0, 1);
+          return progress * progress * (3 - 2 * progress);
+      }
+      function hashNumber(seedValue) {
+          const sineValue = Math.sin(seedValue * 127.1 + 311.7) * 43758.5453;
+          return sineValue - Math.floor(sineValue);
+      }
+      function mixColor(fromColor, toColor, amount) {
+          return [
+              fromColor[0] + (toColor[0] - fromColor[0]) * amount,
+              fromColor[1] + (toColor[1] - fromColor[1]) * amount,
+              fromColor[2] + (toColor[2] - fromColor[2]) * amount,
+          ];
+      }
+      function toRgba(color, alpha) {
+          return `rgba(${Math.round(color[0])},${Math.round(color[1])},${Math.round(color[2])},${clampNumber(alpha, 0, 1).toFixed(3)})`;
+      }
+      function blendPalettes(fromPalette, toPalette, amount) {
+          return {
+              skyTop: mixColor(fromPalette.skyTop, toPalette.skyTop, amount),
+              skyHorizon: mixColor(fromPalette.skyHorizon, toPalette.skyHorizon, amount),
+              mountainFar: mixColor(fromPalette.mountainFar, toPalette.mountainFar, amount),
+              mountainNear: mixColor(fromPalette.mountainNear, toPalette.mountainNear, amount),
+              mist: mixColor(fromPalette.mist, toPalette.mist, amount),
+              sunCore: mixColor(fromPalette.sunCore, toPalette.sunCore, amount),
+              sunGlow: mixColor(fromPalette.sunGlow, toPalette.sunGlow, amount),
+              water: mixColor(fromPalette.water, toPalette.water, amount),
+          };
+      }
+      function paletteForElevation(sunElevation) {
+          if (sunElevation <= SKY_KEYFRAMES[0].elevation)
+              return SKY_KEYFRAMES[0].palette;
+          for (let keyframeIndex = 1; keyframeIndex < SKY_KEYFRAMES.length; keyframeIndex++) {
+              const upperKeyframe = SKY_KEYFRAMES[keyframeIndex];
+              const lowerKeyframe = SKY_KEYFRAMES[keyframeIndex - 1];
+              if (sunElevation <= upperKeyframe.elevation) {
+                  const blendAmount = (sunElevation - lowerKeyframe.elevation) / (upperKeyframe.elevation - lowerKeyframe.elevation);
+                  return blendPalettes(lowerKeyframe.palette, upperKeyframe.palette, smoothStep(0, 1, blendAmount));
+              }
+          }
+          return SKY_KEYFRAMES[SKY_KEYFRAMES.length - 1].palette;
+      }
+      function measurePeakHeight(peaks, normalizedX, roughness) {
+          let ridgeHeight = 0;
+          for (const peakItem of peaks) {
+              const distance = Math.abs(normalizedX - peakItem.center) / peakItem.width;
+              if (distance < 1)
+                  ridgeHeight = Math.max(ridgeHeight, peakItem.height * Math.pow(1 - distance, 1.35));
+          }
+          const gridIndex = Math.floor(normalizedX * 140);
+          const jitter = (hashNumber(gridIndex) - 0.5) * roughness + Math.sin(normalizedX * 61) * roughness * 0.35;
+          return Math.max(0, ridgeHeight + jitter * ridgeHeight);
+      }
+      function createLakeScene(canvasElement, horizonRatio) {
+          const drawingContext = canvasElement.getContext('2d');
+          const skyCanvas = document.createElement('canvas');
+          const skyContext = skyCanvas.getContext('2d');
+          const starField = [];
+          for (let starIndex = 0; starIndex < 90; starIndex++) {
+              starField.push({
+                  x: hashNumber(starIndex * 3.1),
+                  y: hashNumber(starIndex * 7.7) * 0.85,
+                  size: 0.4 + hashNumber(starIndex * 1.9) * 1.1,
+                  phase: hashNumber(starIndex * 5.3) * Math.PI * 2,
+              });
+          }
+          let width = 1;
+          let height = 1;
+          let horizonY = 1;
+          let pixelRatio = 1;
+          const resizeScene = () => {
+              const boundingBox = canvasElement.getBoundingClientRect();
+              pixelRatio = Math.min(2, window.devicePixelRatio || 1);
+              width = Math.max(1, boundingBox.width);
+              height = Math.max(1, boundingBox.height);
+              horizonY = Math.round(height * horizonRatio);
+              canvasElement.width = Math.round(width * pixelRatio);
+              canvasElement.height = Math.round(height * pixelRatio);
+              skyCanvas.width = canvasElement.width;
+              skyCanvas.height = Math.max(1, Math.round(horizonY * pixelRatio) + 2);
+          };
+          const traceRidge = (context, peaks, heightScale, roughness, shiftX) => {
+              context.beginPath();
+              context.moveTo(-20, horizonY + 1);
+              for (let pixelX = -20; pixelX <= width + 20; pixelX += 3) {
+                  const normalizedX = (pixelX - shiftX) / width;
+                  context.lineTo(pixelX, horizonY + 1 - measurePeakHeight(peaks, normalizedX, roughness) * horizonY * heightScale);
+              }
+              context.lineTo(width + 20, horizonY + 1);
+              context.closePath();
+          };
+          const drawSky = (frame) => {
+              const { palette } = frame;
+              const context = skyContext;
+              context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+              const skyGradient = context.createLinearGradient(0, 0, 0, horizonY);
+              skyGradient.addColorStop(0, toRgba(palette.skyTop, 1));
+              skyGradient.addColorStop(1, toRgba(palette.skyHorizon, 1));
+              context.fillStyle = skyGradient;
+              context.fillRect(0, 0, width, horizonY + 2);
+              if (frame.starAmount > 0.01) {
+                  for (const starItem of starField) {
+                      const twinkle = 0.6 + 0.4 * Math.sin(frame.timeSeconds * 1.6 + starItem.phase);
+                      context.fillStyle = `rgba(255,255,255,${(frame.starAmount * twinkle * (1 - starItem.y * 0.7)).toFixed(3)})`;
+                      context.fillRect(starItem.x * width, starItem.y * horizonY, starItem.size, starItem.size);
+                  }
+              }
+              if (frame.sunAlpha > 0.01) {
+                  const haloRadius = Math.max(width, height) * 0.85;
+                  const haloGradient = context.createRadialGradient(frame.sunX, frame.sunY, 0, frame.sunX, frame.sunY, haloRadius);
+                  haloGradient.addColorStop(0, toRgba(palette.sunGlow, 0.55 * frame.sunAlpha));
+                  haloGradient.addColorStop(0.18, toRgba(palette.sunGlow, 0.22 * frame.sunAlpha));
+                  haloGradient.addColorStop(1, toRgba(palette.sunGlow, 0));
+                  context.fillStyle = haloGradient;
+                  context.fillRect(0, 0, width, horizonY + 2);
+                  const coreGradient = context.createRadialGradient(frame.sunX, frame.sunY, 0, frame.sunX, frame.sunY, frame.sunRadius * 1.25);
+                  coreGradient.addColorStop(0, toRgba([255, 255, 255], frame.sunAlpha));
+                  coreGradient.addColorStop(0.7, toRgba(palette.sunCore, frame.sunAlpha));
+                  coreGradient.addColorStop(1, toRgba(palette.sunCore, 0));
+                  context.fillStyle = coreGradient;
+                  context.beginPath();
+                  context.arc(frame.sunX, frame.sunY, frame.sunRadius * 1.25, 0, Math.PI * 2);
+                  context.fill();
+              }
+              if (frame.coronaAmount > 0.01) {
+                  const coronaRadius = frame.sunRadius;
+                  const ringGradient = context.createRadialGradient(frame.sunX, frame.sunY, coronaRadius * 0.9, frame.sunX, frame.sunY, coronaRadius * 4.2);
+                  ringGradient.addColorStop(0, `rgba(255,255,255,${(0.9 * frame.coronaAmount).toFixed(3)})`);
+                  ringGradient.addColorStop(0.25, `rgba(210,222,255,${(0.3 * frame.coronaAmount).toFixed(3)})`);
+                  ringGradient.addColorStop(1, 'rgba(180,200,255,0)');
+                  context.fillStyle = ringGradient;
+                  context.beginPath();
+                  context.arc(frame.sunX, frame.sunY, coronaRadius * 4.2, 0, Math.PI * 2);
+                  context.fill();
+                  context.lineCap = 'round';
+                  for (let streakIndex = 0; streakIndex < 56; streakIndex++) {
+                      const streakAngle = (streakIndex / 56) * Math.PI * 2 + frame.timeSeconds * 0.02 + hashNumber(streakIndex) * 0.2;
+                      const streakLength = coronaRadius * (1.4 + hashNumber(streakIndex * 2.3) * 2.6);
+                      context.strokeStyle = `rgba(235,240,255,${(frame.coronaAmount * (0.12 + hashNumber(streakIndex * 4.1) * 0.22)).toFixed(3)})`;
+                      context.lineWidth = 0.6 + hashNumber(streakIndex * 8.2);
+                      context.beginPath();
+                      context.moveTo(frame.sunX + Math.cos(streakAngle) * coronaRadius, frame.sunY + Math.sin(streakAngle) * coronaRadius);
+                      context.lineTo(frame.sunX + Math.cos(streakAngle) * streakLength, frame.sunY + Math.sin(streakAngle) * streakLength);
+                      context.stroke();
+                  }
+              }
+              if (frame.moon && frame.moon.alpha > 0.01) {
+                  const { moon } = frame;
+                  if (moon.isCovering) {
+                      context.fillStyle = toRgba(mixColor(palette.skyTop, [4, 5, 10], 0.6), moon.alpha);
+                      context.beginPath();
+                      context.arc(moon.x, moon.y, moon.radius, 0, Math.PI * 2);
+                      context.fill();
+                  }
+                  else {
+                      const moonGradient = context.createRadialGradient(moon.x - moon.radius * 0.3, moon.y - moon.radius * 0.3, 0, moon.x, moon.y, moon.radius);
+                      moonGradient.addColorStop(0, toRgba([250, 251, 255], moon.alpha));
+                      moonGradient.addColorStop(1, toRgba([206, 212, 228], moon.alpha));
+                      context.fillStyle = moonGradient;
+                      context.beginPath();
+                      context.arc(moon.x, moon.y, moon.radius, 0, Math.PI * 2);
+                      context.fill();
+                      context.fillStyle = toRgba([170, 178, 198], moon.alpha * 0.5);
+                      context.beginPath();
+                      context.arc(moon.x + moon.radius * 0.25, moon.y - moon.radius * 0.1, moon.radius * 0.22, 0, Math.PI * 2);
+                      context.arc(moon.x - moon.radius * 0.3, moon.y + moon.radius * 0.3, moon.radius * 0.15, 0, Math.PI * 2);
+                      context.fill();
+                  }
+              }
+              if (frame.diamondAmount > 0.01 && frame.moon) {
+                  const offsetX = frame.sunX - frame.moon.x;
+                  const offsetY = frame.sunY - frame.moon.y;
+                  const offsetLength = Math.max(0.001, Math.hypot(offsetX, offsetY));
+                  const beadX = frame.sunX + (offsetX / offsetLength) * frame.sunRadius * 0.92;
+                  const beadY = frame.sunY + (offsetY / offsetLength) * frame.sunRadius * 0.92;
+                  const beadGradient = context.createRadialGradient(beadX, beadY, 0, beadX, beadY, frame.sunRadius * 2.2);
+                  beadGradient.addColorStop(0, `rgba(255,255,255,${frame.diamondAmount.toFixed(3)})`);
+                  beadGradient.addColorStop(0.2, `rgba(255,250,235,${(0.5 * frame.diamondAmount).toFixed(3)})`);
+                  beadGradient.addColorStop(1, 'rgba(255,250,235,0)');
+                  context.fillStyle = beadGradient;
+                  context.beginPath();
+                  context.arc(beadX, beadY, frame.sunRadius * 2.2, 0, Math.PI * 2);
+                  context.fill();
+              }
+              const lowSunAmount = 1 - smoothStep(0, horizonY * 0.9, horizonY - frame.sunY);
+              const farShift = frame.pointerOffset * 5;
+              traceRidge(context, FAR_PEAKS, 0.85, 0.12, farShift);
+              const farGradient = context.createLinearGradient(0, horizonY * 0.4, 0, horizonY);
+              farGradient.addColorStop(0, toRgba(mixColor(palette.mountainFar, palette.sunGlow, 0.18 * frame.sunAlpha * lowSunAmount), 1));
+              farGradient.addColorStop(1, toRgba(mixColor(palette.mountainFar, palette.mist, 0.45), 1));
+              context.fillStyle = farGradient;
+              context.fill();
+              const nearShift = frame.pointerOffset * 12;
+              traceRidge(context, NEAR_PEAKS, 0.86, 0.3, nearShift);
+              const sunSide = clampNumber(frame.sunX / width, 0, 1);
+              const nearGradient = context.createLinearGradient(0, 0, width, 0);
+              const litNear = mixColor(palette.mountainNear, palette.sunGlow, 0.32 * frame.sunAlpha * (0.4 + lowSunAmount * 0.6));
+              const shadowNear = mixColor(palette.mountainNear, [0, 0, 0], 0.35);
+              nearGradient.addColorStop(0, toRgba(sunSide < 0.5 ? litNear : shadowNear, 1));
+              nearGradient.addColorStop(clampNumber(sunSide, 0.01, 0.99), toRgba(mixColor(litNear, palette.mountainNear, 0.4), 1));
+              nearGradient.addColorStop(1, toRgba(sunSide >= 0.5 ? litNear : shadowNear, 1));
+              context.fillStyle = nearGradient;
+              context.fill();
+              context.strokeStyle = toRgba(palette.sunCore, 0.4 * frame.sunAlpha * lowSunAmount);
+              context.lineWidth = 1.1;
+              context.stroke();
+          };
+          const drawScene = (frame) => {
+              drawSky(frame);
+              const context = drawingContext;
+              const { palette } = frame;
+              context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+              context.clearRect(0, 0, width, height);
+              context.drawImage(skyCanvas, 0, 0, skyCanvas.width, horizonY * pixelRatio, 0, 0, width, horizonY);
+              context.fillStyle = toRgba(palette.water, 1);
+              context.fillRect(0, horizonY, width, height - horizonY);
+              const timeSeconds = frame.timeSeconds;
+              for (let rowY = horizonY; rowY < height; rowY += REFLECTION_ROW_PIXELS) {
+                  const depth = rowY - horizonY;
+                  const sourceY = clampNumber(horizonY - depth * 1.05 - REFLECTION_ROW_PIXELS, 0, horizonY - REFLECTION_ROW_PIXELS);
+                  let offsetX = frame.waveAmount *
+                      (Math.sin(rowY * 0.16 + timeSeconds * 1.8) * 0.5 + Math.sin(rowY * 0.067 - timeSeconds * 1.1)) *
+                      (0.5 + depth * 0.028);
+                  for (const rippleItem of frame.ripples) {
+                      const rippleAge = timeSeconds - rippleItem.startSeconds;
+                      if (rippleAge < 0 || rippleAge > RIPPLE_LIFETIME_SECONDS)
+                          continue;
+                      const ringRadius = rippleAge * 70;
+                      const verticalDistance = Math.abs(rowY - rippleItem.y) * 3.4;
+                      const ringDistance = verticalDistance - ringRadius;
+                      if (Math.abs(ringDistance) < 26) {
+                          offsetX += Math.sin(ringDistance * 0.35) * rippleItem.strength * 7 * (1 - rippleAge / RIPPLE_LIFETIME_SECONDS);
+                      }
+                  }
+                  context.drawImage(skyCanvas, 0, sourceY * pixelRatio, skyCanvas.width, REFLECTION_ROW_PIXELS * pixelRatio, offsetX - 12, rowY, width + 24, REFLECTION_ROW_PIXELS + 0.5);
+              }
+              const waterGradient = context.createLinearGradient(0, horizonY, 0, height);
+              waterGradient.addColorStop(0, toRgba(palette.water, 0.18));
+              waterGradient.addColorStop(1, toRgba(palette.water, 0.72));
+              context.fillStyle = waterGradient;
+              context.fillRect(0, horizonY, width, height - horizonY);
+              if (frame.glitterAmount > 0.01 && frame.sunAlpha > 0.01) {
+                  const glitterTick = Math.floor(timeSeconds * 9);
+                  for (let glitterIndex = 0; glitterIndex < 46; glitterIndex++) {
+                      const depthAmount = Math.pow(glitterIndex / 46, 1.5);
+                      const glitterY = horizonY + 2 + depthAmount * (height - horizonY - 4);
+                      const sparkleSeed = hashNumber(glitterIndex * 13.7 + glitterTick * 0.37);
+                      if (sparkleSeed < 0.35)
+                          continue;
+                      const spread = 6 + depthAmount * 46;
+                      const glitterX = frame.sunX + (hashNumber(glitterIndex * 3.3 + glitterTick) - 0.5) * spread * 2;
+                      context.fillStyle = toRgba(mixColor(palette.sunCore, [255, 255, 255], 0.4), frame.glitterAmount * frame.sunAlpha * sparkleSeed);
+                      context.fillRect(glitterX, glitterY, 3 + sparkleSeed * 10 * (0.4 + depthAmount), 1.2);
+                  }
+              }
+              for (const rippleItem of frame.ripples) {
+                  const rippleAge = timeSeconds - rippleItem.startSeconds;
+                  if (rippleAge < 0 || rippleAge > RIPPLE_LIFETIME_SECONDS)
+                      continue;
+                  const fadeAmount = 1 - rippleAge / RIPPLE_LIFETIME_SECONDS;
+                  for (let ringIndex = 0; ringIndex < 2; ringIndex++) {
+                      const ringRadius = Math.max(1, rippleAge * 70 - ringIndex * 12);
+                      context.strokeStyle = toRgba(mixColor(palette.sunCore, [255, 255, 255], 0.5), 0.32 * fadeAmount * rippleItem.strength);
+                      context.lineWidth = 1;
+                      context.beginPath();
+                      context.ellipse(rippleItem.x, rippleItem.y, ringRadius, ringRadius * 0.26, 0, 0, Math.PI * 2);
+                      context.stroke();
+                  }
+              }
+              context.fillStyle = toRgba(palette.sunCore, 0.18 * frame.sunAlpha + 0.05);
+              context.fillRect(0, horizonY, width, 1);
+              if (frame.mistAmount > 0.01) {
+                  const mistHeight = height * 0.2;
+                  const mistGradient = context.createLinearGradient(0, horizonY - mistHeight, 0, horizonY + mistHeight * 0.8);
+                  mistGradient.addColorStop(0, toRgba(palette.mist, 0));
+                  mistGradient.addColorStop(0.55, toRgba(palette.mist, 0.62 * frame.mistAmount));
+                  mistGradient.addColorStop(1, toRgba(palette.mist, 0));
+                  context.fillStyle = mistGradient;
+                  context.fillRect(0, horizonY - mistHeight, width, mistHeight * 1.8);
+                  for (let blobIndex = 0; blobIndex < 5; blobIndex++) {
+                      const travelWidth = width + 240;
+                      const blobX = ((hashNumber(blobIndex * 9.1) * travelWidth + timeSeconds * (6 + blobIndex * 3)) % travelWidth) - 120;
+                      const blobY = horizonY + (hashNumber(blobIndex * 2.7) - 0.6) * mistHeight * 0.7;
+                      context.save();
+                      context.translate(blobX, blobY);
+                      context.scale(1, 0.22);
+                      const blobGradient = context.createRadialGradient(0, 0, 0, 0, 0, 110);
+                      blobGradient.addColorStop(0, toRgba(palette.mist, 0.5 * frame.mistAmount));
+                      blobGradient.addColorStop(1, toRgba(palette.mist, 0));
+                      context.fillStyle = blobGradient;
+                      context.fillRect(-110, -110, 220, 220);
+                      context.restore();
+                  }
+              }
+          };
+          resizeScene();
+          return { resizeScene, drawScene, getSize: () => ({ width, height, horizonY }) };
+      }
+      const SUNRISE_DEMO_ITEMS_PER_SECOND = 240;
+      const SUNRISE_DEMO_RESTART_MS = 6000;
+      function formatRemainingTime(remainingSeconds) {
+          if (remainingSeconds < 60)
+              return `about ${Math.max(1, Math.ceil(remainingSeconds))} sec left`;
+          return `about ${Math.ceil(remainingSeconds / 60)} min left`;
+      }
+      function mountSunriseProgressCard(rootElement, options) {
+          const canvasElement = rootElement.querySelector('[data-sunrise-canvas]');
+          const sceneElement = rootElement.querySelector('[data-sunrise-scene]');
+          const titleDisplay = rootElement.querySelector('[data-sunrise-title]');
+          const detailDisplay = rootElement.querySelector('[data-sunrise-detail]');
+          const percentDisplay = rootElement.querySelector('[data-sunrise-percent]');
+          const progressBarElement = rootElement.querySelector('[data-sunrise-bar]');
+          const progressFillElement = rootElement.querySelector('[data-sunrise-fill]');
+          const toggleButton = rootElement.querySelector('[data-sunrise-toggle]');
+          const statusDisplay = rootElement.querySelector('[data-sunrise-status]');
+          const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+          const lakeScene = createLakeScene(canvasElement, 0.64);
+          let targetProgress = clampNumber(options.initialProgress, 0, 1);
+          let shownProgress = targetProgress;
+          let isPaused = false;
+          let isComplete = targetProgress >= 1;
+          let completedAt = isComplete ? performance.now() : 0;
+          let flareAmount = 0;
+          let lastAnnouncedQuarter = Math.floor(targetProgress * 4);
+          let pointerOffset = 0;
+          let targetPointerOffset = 0;
+          let lastRippleX = -999;
+          let lastRippleY = -999;
+          let isOnScreen = true;
+          let animationFrameId = 0;
+          let previousTimestamp = performance.now();
+          const ripples = [];
+          const addRipple = (rippleX, rippleY, strength) => {
+              if (reducedMotionQuery.matches)
+                  return;
+              ripples.push({ x: rippleX, y: rippleY, startSeconds: performance.now() / 1000, strength });
+              if (ripples.length > 8)
+                  ripples.shift();
+          };
+          const updateText = () => {
+              const percentValue = Math.round(shownProgress * 100);
+              const finishedItems = Math.round(shownProgress * options.totalItems);
+              percentDisplay.textContent = isComplete ? 'Done' : `${percentValue}%`;
+              progressBarElement.setAttribute('aria-valuenow', String(Math.round(targetProgress * 100)));
+              progressFillElement.style.width = `${(shownProgress * 100).toFixed(2)}%`;
+              if (isComplete) {
+                  titleDisplay.textContent = options.completeTitle;
+                  detailDisplay.textContent = `${options.totalItems.toLocaleString('en-US')} ${options.itemLabel} safe`;
+                  toggleButton.textContent = 'Back up again';
+              }
+              else {
+                  titleDisplay.textContent = options.runningTitle;
+                  const remainingSeconds = ((1 - targetProgress) * options.totalItems) / SUNRISE_DEMO_ITEMS_PER_SECOND;
+                  const timeNote = isPaused ? 'paused' : options.isDemo ? formatRemainingTime(remainingSeconds) : `${percentValue}%`;
+                  detailDisplay.textContent = `${finishedItems.toLocaleString('en-US')} of ${options.totalItems.toLocaleString('en-US')} ${options.itemLabel} · ${timeNote}`;
+                  toggleButton.textContent = isPaused ? 'Resume' : 'Pause';
+              }
+          };
+          const markComplete = () => {
+              isComplete = true;
+              completedAt = performance.now();
+              flareAmount = reducedMotionQuery.matches ? 0 : 1;
+              statusDisplay.textContent = `${options.completeTitle}. ${options.totalItems.toLocaleString('en-US')} ${options.itemLabel} backed up.`;
+              const { width, horizonY } = lakeScene.getSize();
+              addRipple(width * 0.5, horizonY + 18, 1.6);
+              if (options.onComplete)
+                  options.onComplete();
+          };
+          const setProgress = (requestedProgress) => {
+              targetProgress = clampNumber(requestedProgress, 0, 1);
+              if (targetProgress < 1 && isComplete)
+                  isComplete = false;
+              const currentQuarter = Math.floor(targetProgress * 4);
+              if (currentQuarter > lastAnnouncedQuarter && targetProgress < 1)
+                  statusDisplay.textContent = `${currentQuarter * 25}% backed up`;
+              lastAnnouncedQuarter = currentQuarter;
+              if (targetProgress >= 1 && !isComplete)
+                  markComplete();
+              requestFrame();
+          };
+          const restartBackup = () => {
+              isComplete = false;
+              isPaused = false;
+              lastAnnouncedQuarter = 0;
+              targetProgress = 0;
+              shownProgress = reducedMotionQuery.matches ? 0 : shownProgress;
+              statusDisplay.textContent = 'Backup started';
+              requestFrame();
+          };
+          const renderFrame = (timestamp) => {
+              animationFrameId = 0;
+              const deltaSeconds = Math.min(0.05, (timestamp - previousTimestamp) / 1000);
+              previousTimestamp = timestamp;
+              const isReducedMotion = reducedMotionQuery.matches;
+              if (options.isDemo && !isPaused && !isComplete) {
+                  const wobble = 0.55 + 0.9 * Math.abs(Math.sin(timestamp / 900));
+                  setProgress(targetProgress + (SUNRISE_DEMO_ITEMS_PER_SECOND * wobble * deltaSeconds) / options.totalItems);
+              }
+              if (options.isDemo && isComplete && timestamp - completedAt > SUNRISE_DEMO_RESTART_MS)
+                  restartBackup();
+              if (isReducedMotion)
+                  shownProgress = targetProgress;
+              else
+                  shownProgress += (targetProgress - shownProgress) * Math.min(1, deltaSeconds * (targetProgress < shownProgress ? 2.2 : 6));
+              if (Math.abs(targetProgress - shownProgress) < 0.0005)
+                  shownProgress = targetProgress;
+              flareAmount = Math.max(0, flareAmount - deltaSeconds * 0.6);
+              pointerOffset += (targetPointerOffset - pointerOffset) * Math.min(1, deltaSeconds * 5);
+              const { width, horizonY } = lakeScene.getSize();
+              const easedProgress = 1 - Math.pow(1 - shownProgress, 1.6);
+              const sunElevation = -0.2 + 0.72 * easedProgress;
+              const sunRadius = clampNumber(horizonY * 0.13, 11, 18) * (1 + flareAmount * 0.25);
+              const sunX = width * (0.44 + 0.1 * easedProgress);
+              const sunY = horizonY - sunElevation * horizonY * 1.05;
+              const timeSeconds = isReducedMotion ? 0 : timestamp / 1000;
+              const palette = options.isMoonrise
+                  ? blendPalettes(NIGHT_PALETTE, BLUE_HOUR_PALETTE, 0.12 + 0.3 * easedProgress)
+                  : paletteForElevation(sunElevation);
+              const moonPalette = options.isMoonrise
+                  ? Object.assign(Object.assign({}, palette), { sunCore: [226, 232, 255], sunGlow: [140, 160, 230] }) : palette;
+              lakeScene.drawScene({
+                  timeSeconds,
+                  sunX,
+                  sunY,
+                  sunRadius,
+                  sunAlpha: options.isMoonrise ? 0.55 + flareAmount * 0.4 : smoothStep(-0.24, 0.04, sunElevation),
+                  moon: options.isMoonrise ? { x: sunX, y: sunY, radius: sunRadius, alpha: 1, isCovering: false } : null,
+                  coronaAmount: 0,
+                  diamondAmount: 0,
+                  mistAmount: 0.06 + 0.86 * Math.pow(1 - shownProgress, 1.3),
+                  starAmount: options.isMoonrise ? 1 - 0.35 * easedProgress : smoothStep(0.02, -0.18, sunElevation),
+                  glitterAmount: (options.isMoonrise ? 0.55 : 0.8) * smoothStep(-0.08, 0.06, sunElevation) + flareAmount * 0.6,
+                  waveAmount: isReducedMotion ? 0.4 : 1,
+                  ripples,
+                  pointerOffset,
+                  palette: moonPalette,
+              });
+              const barStartColor = options.isMoonrise ? [129, 140, 248] : mixColor(palette.skyTop, [59, 130, 246], 0.4);
+              const barEndColor = options.isMoonrise ? [226, 232, 255] : mixColor(palette.sunGlow, [249, 115, 22], 0.45);
+              progressFillElement.style.backgroundImage = `linear-gradient(90deg, ${toRgba(barStartColor, 1)}, ${toRgba(barEndColor, 1)})`;
+              updateText();
+              const isSettled = shownProgress === targetProgress && flareAmount === 0 && Math.abs(pointerOffset - targetPointerOffset) < 0.001;
+              const isDemoRunning = options.isDemo && (!isPaused || isComplete);
+              if (isOnScreen && (!isReducedMotion || !isSettled || isDemoRunning))
+                  requestFrame();
+          };
+          function requestFrame() {
+              if (!animationFrameId)
+                  animationFrameId = requestAnimationFrame(renderFrame);
+          }
+          const handleToggleClick = () => {
+              if (isComplete) {
+                  restartBackup();
+                  return;
+              }
+              isPaused = !isPaused;
+              statusDisplay.textContent = isPaused ? 'Backup paused' : 'Backup resumed';
+              if (options.onPauseChange)
+                  options.onPauseChange(isPaused);
+              requestFrame();
+          };
+          const handleScenePointerMove = (pointerEvent) => {
+              const boundingBox = sceneElement.getBoundingClientRect();
+              const sceneX = pointerEvent.clientX - boundingBox.left;
+              const sceneY = pointerEvent.clientY - boundingBox.top;
+              targetPointerOffset = clampNumber(sceneX / boundingBox.width - 0.5, -0.5, 0.5);
+              const { horizonY } = lakeScene.getSize();
+              if (sceneY > horizonY + 4 && Math.hypot(sceneX - lastRippleX, sceneY - lastRippleY) > 26) {
+                  lastRippleX = sceneX;
+                  lastRippleY = sceneY;
+                  addRipple(sceneX, sceneY, pointerEvent.type === 'pointerdown' ? 1.4 : 0.8);
+              }
+              requestFrame();
+          };
+          const handleScenePointerLeave = () => {
+              targetPointerOffset = 0;
+              requestFrame();
+          };
+          const handleMotionPreferenceChange = () => requestFrame();
+          toggleButton.addEventListener('click', handleToggleClick);
+          sceneElement.addEventListener('pointermove', handleScenePointerMove);
+          sceneElement.addEventListener('pointerdown', handleScenePointerMove);
+          sceneElement.addEventListener('pointerleave', handleScenePointerLeave);
+          reducedMotionQuery.addEventListener('change', handleMotionPreferenceChange);
+          const resizeObserver = new ResizeObserver(() => {
+              lakeScene.resizeScene();
+              requestFrame();
+          });
+          resizeObserver.observe(sceneElement);
+          const intersectionObserver = new IntersectionObserver((observedEntries) => {
+              isOnScreen = observedEntries.some((observedEntry) => observedEntry.isIntersecting);
+              if (isOnScreen)
+                  requestFrame();
+          });
+          intersectionObserver.observe(rootElement);
+          updateText();
+          requestFrame();
+          return {
+              setProgress,
+              destroyCard: () => {
+                  cancelAnimationFrame(animationFrameId);
+                  resizeObserver.disconnect();
+                  intersectionObserver.disconnect();
+                  reducedMotionQuery.removeEventListener('change', handleMotionPreferenceChange);
+                  toggleButton.removeEventListener('click', handleToggleClick);
+                  sceneElement.removeEventListener('pointermove', handleScenePointerMove);
+                  sceneElement.removeEventListener('pointerdown', handleScenePointerMove);
+                  sceneElement.removeEventListener('pointerleave', handleScenePointerLeave);
+              },
+          };
+      }
+        mountSunriseProgressCard(document.getElementById('sunrise-progress-card-1'), {"totalItems": 3200, "itemLabel": "photos", "runningTitle": "Backing up Photos", "completeTitle": "Backup complete", "isMoonrise": false, "isDemo": true, "initialProgress": 0.38})
+      })()
+    </script>
+  </body>
+</html>

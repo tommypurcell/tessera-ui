@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="en" class="dark bg-gray-950 font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-xl bg-gray-950 p-6">
+    <section id="circadian-light-control-1" data-circadian class="relative mx-auto w-full max-w-sm overflow-hidden rounded-3xl border border-white/10 bg-gray-900 shadow-2xl shadow-black/40">
+      <div data-circadian-glow class="pointer-events-none absolute inset-x-0 top-0 h-40" aria-hidden="true"></div>
+      <div class="relative flex items-center justify-between gap-3 px-5 pt-5 pb-3">
+        <div class="min-w-0">
+          <p id="circadian-light-control-1-label" class="text-sm font-semibold text-gray-50">Living room light</p>
+          <p class="mt-0.5 text-xs text-gray-400">Drag the sun to set the light</p>
+        </div>
+        <span data-circadian-swatch class="grid size-9 shrink-0 place-items-center rounded-full ring-1 bg-white/5 ring-white/10" aria-hidden="true"><svg class="size-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5a6.75 6.75 0 0 0-4 12.19V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.31A6.75 6.75 0 0 0 12 2.5Z" /><path d="M9.5 19.5h5a.75.75 0 0 1 0 1.5h-5a.75.75 0 0 1 0-1.5Z" opacity=".55" /></svg></span>
+      </div>
+      <div data-circadian-scene class="relative mx-3 h-44 cursor-pointer touch-none overflow-hidden rounded-2xl bg-slate-900 select-none">
+        <canvas data-circadian-canvas class="absolute inset-0 size-full" aria-hidden="true"></canvas>
+        <button type="button" role="slider" aria-labelledby="circadian-light-control-1-label" aria-valuemin="300" aria-valuemax="1290" aria-valuenow="1215" data-circadian-sun class="absolute top-0 left-0 size-11 cursor-grab rounded-full outline-none focus-visible:ring-2 focus-visible:ring-white/90 data-[dragging=true]:cursor-grabbing"></button>
+      </div>
+      <dl class="relative grid grid-cols-3 gap-3 px-5 pt-4">
+        <div class="min-w-0">
+          <dt class="text-[11px] font-medium tracking-wide uppercase text-gray-400">Warmth</dt>
+          <dd data-circadian-kelvin class="mt-0.5 truncate text-base font-semibold tabular-nums text-gray-50">5,000 K</dd>
+          <div class="relative mt-1 h-1 rounded-full bg-gradient-to-r from-orange-400 via-amber-100 to-sky-200" aria-hidden="true"><span data-circadian-kelvin-marker class="absolute top-1/2 left-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-gray-950"></span></div>
+        </div>
+        <div class="min-w-0">
+          <dt class="text-[11px] font-medium tracking-wide uppercase text-gray-400">Brightness</dt>
+          <dd data-circadian-brightness class="mt-0.5 text-base font-semibold tabular-nums text-gray-50">80%</dd>
+          <div class="mt-1 h-1 overflow-hidden rounded-full bg-white/10" aria-hidden="true"><div data-circadian-brightness-fill class="h-full w-0 rounded-full bg-amber-300"></div></div>
+        </div>
+        <div class="min-w-0">
+          <dt class="text-[11px] font-medium tracking-wide uppercase text-gray-400">Feels like</dt>
+          <dd data-circadian-time class="mt-0.5 truncate text-base font-semibold tabular-nums text-gray-50">2:30 PM</dd>
+        </div>
+      </dl>
+      <div class="relative flex flex-wrap gap-1.5 px-5 pt-4 pb-5" role="group" aria-label="Light presets">
+        <button type="button" data-circadian-preset="390" aria-pressed="false" class="rounded-full border px-3 py-1 text-xs font-medium transition-colors outline-offset-2 focus-visible:outline-2 motion-reduce:transition-none border-white/10 text-gray-300 hover:bg-white/5 aria-pressed:border-amber-300/50 aria-pressed:bg-amber-300/15 aria-pressed:text-amber-100 focus-visible:outline-amber-200">Sunrise</button>
+        <button type="button" data-circadian-preset="660" aria-pressed="false" class="rounded-full border px-3 py-1 text-xs font-medium transition-colors outline-offset-2 focus-visible:outline-2 motion-reduce:transition-none border-white/10 text-gray-300 hover:bg-white/5 aria-pressed:border-amber-300/50 aria-pressed:bg-amber-300/15 aria-pressed:text-amber-100 focus-visible:outline-amber-200">Focus</button>
+        <button type="button" data-circadian-preset="1065" aria-pressed="false" class="rounded-full border px-3 py-1 text-xs font-medium transition-colors outline-offset-2 focus-visible:outline-2 motion-reduce:transition-none border-white/10 text-gray-300 hover:bg-white/5 aria-pressed:border-amber-300/50 aria-pressed:bg-amber-300/15 aria-pressed:text-amber-100 focus-visible:outline-amber-200">Golden hour</button>
+        <button type="button" data-circadian-preset="1215" aria-pressed="false" class="rounded-full border px-3 py-1 text-xs font-medium transition-colors outline-offset-2 focus-visible:outline-2 motion-reduce:transition-none border-white/10 text-gray-300 hover:bg-white/5 aria-pressed:border-amber-300/50 aria-pressed:bg-amber-300/15 aria-pressed:text-amber-100 focus-visible:outline-amber-200">Wind down</button>
+      </div>
+    </section>
+    <script>
+      ;(function () {
+      "use strict";
+      const RIPPLE_LIFETIME_SECONDS = 2.6;
+      const REFLECTION_ROW_PIXELS = 2;
+      const NIGHT_PALETTE = {
+          skyTop: [7, 10, 26],
+          skyHorizon: [26, 34, 66],
+          mountainFar: [24, 30, 52],
+          mountainNear: [9, 12, 22],
+          mist: [70, 82, 120],
+          sunCore: [236, 240, 255],
+          sunGlow: [150, 170, 230],
+          water: [4, 7, 18],
+      };
+      const BLUE_HOUR_PALETTE = {
+          skyTop: [34, 46, 96],
+          skyHorizon: [156, 124, 150],
+          mountainFar: [62, 64, 96],
+          mountainNear: [28, 28, 46],
+          mist: [176, 160, 190],
+          sunCore: [255, 196, 150],
+          sunGlow: [255, 140, 110],
+          water: [16, 18, 40],
+      };
+      const GOLDEN_PALETTE = {
+          skyTop: [78, 118, 178],
+          skyHorizon: [255, 192, 128],
+          mountainFar: [128, 110, 124],
+          mountainNear: [54, 44, 54],
+          mist: [255, 220, 180],
+          sunCore: [255, 236, 190],
+          sunGlow: [255, 178, 96],
+          water: [24, 32, 56],
+      };
+      const DAY_PALETTE = {
+          skyTop: [64, 138, 222],
+          skyHorizon: [200, 226, 248],
+          mountainFar: [126, 154, 184],
+          mountainNear: [52, 72, 92],
+          mist: [236, 244, 252],
+          sunCore: [255, 253, 240],
+          sunGlow: [255, 244, 210],
+          water: [22, 52, 86],
+      };
+      const ECLIPSE_PALETTE = {
+          skyTop: [6, 8, 20],
+          skyHorizon: [92, 70, 82],
+          mountainFar: [26, 26, 42],
+          mountainNear: [8, 9, 16],
+          mist: [70, 66, 92],
+          sunCore: [255, 255, 255],
+          sunGlow: [200, 214, 255],
+          water: [3, 5, 14],
+      };
+      const SKY_KEYFRAMES = [
+          { elevation: -0.25, palette: NIGHT_PALETTE },
+          { elevation: -0.04, palette: BLUE_HOUR_PALETTE },
+          { elevation: 0.12, palette: GOLDEN_PALETTE },
+          { elevation: 0.6, palette: DAY_PALETTE },
+      ];
+      const NEAR_PEAKS = [
+          { center: -0.02, height: 0.92, width: 0.15 },
+          { center: 0.1, height: 0.7, width: 0.13 },
+          { center: 0.24, height: 0.46, width: 0.11 },
+          { center: 0.7, height: 0.5, width: 0.1 },
+          { center: 0.84, height: 0.98, width: 0.12 },
+          { center: 1.02, height: 0.74, width: 0.14 },
+      ];
+      const FAR_PEAKS = [
+          { center: 0.06, height: 0.42, width: 0.2 },
+          { center: 0.3, height: 0.36, width: 0.16 },
+          { center: 0.46, height: 0.3, width: 0.14 },
+          { center: 0.6, height: 0.4, width: 0.18 },
+          { center: 0.78, height: 0.34, width: 0.16 },
+          { center: 0.96, height: 0.44, width: 0.2 },
+      ];
+      function clampNumber(value, minimum, maximum) {
+          return Math.min(maximum, Math.max(minimum, value));
+      }
+      function smoothStep(edgeStart, edgeEnd, value) {
+          const progress = clampNumber((value - edgeStart) / (edgeEnd - edgeStart), 0, 1);
+          return progress * progress * (3 - 2 * progress);
+      }
+      function hashNumber(seedValue) {
+          const sineValue = Math.sin(seedValue * 127.1 + 311.7) * 43758.5453;
+          return sineValue - Math.floor(sineValue);
+      }
+      function mixColor(fromColor, toColor, amount) {
+          return [
+              fromColor[0] + (toColor[0] - fromColor[0]) * amount,
+              fromColor[1] + (toColor[1] - fromColor[1]) * amount,
+              fromColor[2] + (toColor[2] - fromColor[2]) * amount,
+          ];
+      }
+      function toRgba(color, alpha) {
+          return `rgba(${Math.round(color[0])},${Math.round(color[1])},${Math.round(color[2])},${clampNumber(alpha, 0, 1).toFixed(3)})`;
+      }
+      function blendPalettes(fromPalette, toPalette, amount) {
+          return {
+              skyTop: mixColor(fromPalette.skyTop, toPalette.skyTop, amount),
+              skyHorizon: mixColor(fromPalette.skyHorizon, toPalette.skyHorizon, amount),
+              mountainFar: mixColor(fromPalette.mountainFar, toPalette.mountainFar, amount),
+              mountainNear: mixColor(fromPalette.mountainNear, toPalette.mountainNear, amount),
+              mist: mixColor(fromPalette.mist, toPalette.mist, amount),
+              sunCore: mixColor(fromPalette.sunCore, toPalette.sunCore, amount),
+              sunGlow: mixColor(fromPalette.sunGlow, toPalette.sunGlow, amount),
+              water: mixColor(fromPalette.water, toPalette.water, amount),
+          };
+      }
+      function paletteForElevation(sunElevation) {
+          if (sunElevation <= SKY_KEYFRAMES[0].elevation)
+              return SKY_KEYFRAMES[0].palette;
+          for (let keyframeIndex = 1; keyframeIndex < SKY_KEYFRAMES.length; keyframeIndex++) {
+              const upperKeyframe = SKY_KEYFRAMES[keyframeIndex];
+              const lowerKeyframe = SKY_KEYFRAMES[keyframeIndex - 1];
+              if (sunElevation <= upperKeyframe.elevation) {
+                  const blendAmount = (sunElevation - lowerKeyframe.elevation) / (upperKeyframe.elevation - lowerKeyframe.elevation);
+                  return blendPalettes(lowerKeyframe.palette, upperKeyframe.palette, smoothStep(0, 1, blendAmount));
+              }
+          }
+          return SKY_KEYFRAMES[SKY_KEYFRAMES.length - 1].palette;
+      }
+      function measurePeakHeight(peaks, normalizedX, roughness) {
+          let ridgeHeight = 0;
+          for (const peakItem of peaks) {
+              const distance = Math.abs(normalizedX - peakItem.center) / peakItem.width;
+              if (distance < 1)
+                  ridgeHeight = Math.max(ridgeHeight, peakItem.height * Math.pow(1 - distance, 1.35));
+          }
+          const gridIndex = Math.floor(normalizedX * 140);
+          const jitter = (hashNumber(gridIndex) - 0.5) * roughness + Math.sin(normalizedX * 61) * roughness * 0.35;
+          return Math.max(0, ridgeHeight + jitter * ridgeHeight);
+      }
+      function createLakeScene(canvasElement, horizonRatio) {
+          const drawingContext = canvasElement.getContext('2d');
+          const skyCanvas = document.createElement('canvas');
+          const skyContext = skyCanvas.getContext('2d');
+          const starField = [];
+          for (let starIndex = 0; starIndex < 90; starIndex++) {
+              starField.push({
+                  x: hashNumber(starIndex * 3.1),
+                  y: hashNumber(starIndex * 7.7) * 0.85,
+                  size: 0.4 + hashNumber(starIndex * 1.9) * 1.1,
+                  phase: hashNumber(starIndex * 5.3) * Math.PI * 2,
+              });
+          }
+          let width = 1;
+          let height = 1;
+          let horizonY = 1;
+          let pixelRatio = 1;
+          const resizeScene = () => {
+              const boundingBox = canvasElement.getBoundingClientRect();
+              pixelRatio = Math.min(2, window.devicePixelRatio || 1);
+              width = Math.max(1, boundingBox.width);
+              height = Math.max(1, boundingBox.height);
+              horizonY = Math.round(height * horizonRatio);
+              canvasElement.width = Math.round(width * pixelRatio);
+              canvasElement.height = Math.round(height * pixelRatio);
+              skyCanvas.width = canvasElement.width;
+              skyCanvas.height = Math.max(1, Math.round(horizonY * pixelRatio) + 2);
+          };
+          const traceRidge = (context, peaks, heightScale, roughness, shiftX) => {
+              context.beginPath();
+              context.moveTo(-20, horizonY + 1);
+              for (let pixelX = -20; pixelX <= width + 20; pixelX += 3) {
+                  const normalizedX = (pixelX - shiftX) / width;
+                  context.lineTo(pixelX, horizonY + 1 - measurePeakHeight(peaks, normalizedX, roughness) * horizonY * heightScale);
+              }
+              context.lineTo(width + 20, horizonY + 1);
+              context.closePath();
+          };
+          const drawSky = (frame) => {
+              const { palette } = frame;
+              const context = skyContext;
+              context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+              const skyGradient = context.createLinearGradient(0, 0, 0, horizonY);
+              skyGradient.addColorStop(0, toRgba(palette.skyTop, 1));
+              skyGradient.addColorStop(1, toRgba(palette.skyHorizon, 1));
+              context.fillStyle = skyGradient;
+              context.fillRect(0, 0, width, horizonY + 2);
+              if (frame.starAmount > 0.01) {
+                  for (const starItem of starField) {
+                      const twinkle = 0.6 + 0.4 * Math.sin(frame.timeSeconds * 1.6 + starItem.phase);
+                      context.fillStyle = `rgba(255,255,255,${(frame.starAmount * twinkle * (1 - starItem.y * 0.7)).toFixed(3)})`;
+                      context.fillRect(starItem.x * width, starItem.y * horizonY, starItem.size, starItem.size);
+                  }
+              }
+              if (frame.sunAlpha > 0.01) {
+                  const haloRadius = Math.max(width, height) * 0.85;
+                  const haloGradient = context.createRadialGradient(frame.sunX, frame.sunY, 0, frame.sunX, frame.sunY, haloRadius);
+                  haloGradient.addColorStop(0, toRgba(palette.sunGlow, 0.55 * frame.sunAlpha));
+                  haloGradient.addColorStop(0.18, toRgba(palette.sunGlow, 0.22 * frame.sunAlpha));
+                  haloGradient.addColorStop(1, toRgba(palette.sunGlow, 0));
+                  context.fillStyle = haloGradient;
+                  context.fillRect(0, 0, width, horizonY + 2);
+                  const coreGradient = context.createRadialGradient(frame.sunX, frame.sunY, 0, frame.sunX, frame.sunY, frame.sunRadius * 1.25);
+                  coreGradient.addColorStop(0, toRgba([255, 255, 255], frame.sunAlpha));
+                  coreGradient.addColorStop(0.7, toRgba(palette.sunCore, frame.sunAlpha));
+                  coreGradient.addColorStop(1, toRgba(palette.sunCore, 0));
+                  context.fillStyle = coreGradient;
+                  context.beginPath();
+                  context.arc(frame.sunX, frame.sunY, frame.sunRadius * 1.25, 0, Math.PI * 2);
+                  context.fill();
+              }
+              if (frame.coronaAmount > 0.01) {
+                  const coronaRadius = frame.sunRadius;
+                  const ringGradient = context.createRadialGradient(frame.sunX, frame.sunY, coronaRadius * 0.9, frame.sunX, frame.sunY, coronaRadius * 4.2);
+                  ringGradient.addColorStop(0, `rgba(255,255,255,${(0.9 * frame.coronaAmount).toFixed(3)})`);
+                  ringGradient.addColorStop(0.25, `rgba(210,222,255,${(0.3 * frame.coronaAmount).toFixed(3)})`);
+                  ringGradient.addColorStop(1, 'rgba(180,200,255,0)');
+                  context.fillStyle = ringGradient;
+                  context.beginPath();
+                  context.arc(frame.sunX, frame.sunY, coronaRadius * 4.2, 0, Math.PI * 2);
+                  context.fill();
+                  context.lineCap = 'round';
+                  for (let streakIndex = 0; streakIndex < 56; streakIndex++) {
+                      const streakAngle = (streakIndex / 56) * Math.PI * 2 + frame.timeSeconds * 0.02 + hashNumber(streakIndex) * 0.2;
+                      const streakLength = coronaRadius * (1.4 + hashNumber(streakIndex * 2.3) * 2.6);
+                      context.strokeStyle = `rgba(235,240,255,${(frame.coronaAmount * (0.12 + hashNumber(streakIndex * 4.1) * 0.22)).toFixed(3)})`;
+                      context.lineWidth = 0.6 + hashNumber(streakIndex * 8.2);
+                      context.beginPath();
+                      context.moveTo(frame.sunX + Math.cos(streakAngle) * coronaRadius, frame.sunY + Math.sin(streakAngle) * coronaRadius);
+                      context.lineTo(frame.sunX + Math.cos(streakAngle) * streakLength, frame.sunY + Math.sin(streakAngle) * streakLength);
+                      context.stroke();
+                  }
+              }
+              if (frame.moon && frame.moon.alpha > 0.01) {
+                  const { moon } = frame;
+                  if (moon.isCovering) {
+                      context.fillStyle = toRgba(mixColor(palette.skyTop, [4, 5, 10], 0.6), moon.alpha);
+                      context.beginPath();
+                      context.arc(moon.x, moon.y, moon.radius, 0, Math.PI * 2);
+                      context.fill();
+                  }
+                  else {
+                      const moonGradient = context.createRadialGradient(moon.x - moon.radius * 0.3, moon.y - moon.radius * 0.3, 0, moon.x, moon.y, moon.radius);
+                      moonGradient.addColorStop(0, toRgba([250, 251, 255], moon.alpha));
+                      moonGradient.addColorStop(1, toRgba([206, 212, 228], moon.alpha));
+                      context.fillStyle = moonGradient;
+                      context.beginPath();
+                      context.arc(moon.x, moon.y, moon.radius, 0, Math.PI * 2);
+                      context.fill();
+                      context.fillStyle = toRgba([170, 178, 198], moon.alpha * 0.5);
+                      context.beginPath();
+                      context.arc(moon.x + moon.radius * 0.25, moon.y - moon.radius * 0.1, moon.radius * 0.22, 0, Math.PI * 2);
+                      context.arc(moon.x - moon.radius * 0.3, moon.y + moon.radius * 0.3, moon.radius * 0.15, 0, Math.PI * 2);
+                      context.fill();
+                  }
+              }
+              if (frame.diamondAmount > 0.01 && frame.moon) {
+                  const offsetX = frame.sunX - frame.moon.x;
+                  const offsetY = frame.sunY - frame.moon.y;
+                  const offsetLength = Math.max(0.001, Math.hypot(offsetX, offsetY));
+                  const beadX = frame.sunX + (offsetX / offsetLength) * frame.sunRadius * 0.92;
+                  const beadY = frame.sunY + (offsetY / offsetLength) * frame.sunRadius * 0.92;
+                  const beadGradient = context.createRadialGradient(beadX, beadY, 0, beadX, beadY, frame.sunRadius * 2.2);
+                  beadGradient.addColorStop(0, `rgba(255,255,255,${frame.diamondAmount.toFixed(3)})`);
+                  beadGradient.addColorStop(0.2, `rgba(255,250,235,${(0.5 * frame.diamondAmount).toFixed(3)})`);
+                  beadGradient.addColorStop(1, 'rgba(255,250,235,0)');
+                  context.fillStyle = beadGradient;
+                  context.beginPath();
+                  context.arc(beadX, beadY, frame.sunRadius * 2.2, 0, Math.PI * 2);
+                  context.fill();
+              }
+              const lowSunAmount = 1 - smoothStep(0, horizonY * 0.9, horizonY - frame.sunY);
+              const farShift = frame.pointerOffset * 5;
+              traceRidge(context, FAR_PEAKS, 0.85, 0.12, farShift);
+              const farGradient = context.createLinearGradient(0, horizonY * 0.4, 0, horizonY);
+              farGradient.addColorStop(0, toRgba(mixColor(palette.mountainFar, palette.sunGlow, 0.18 * frame.sunAlpha * lowSunAmount), 1));
+              farGradient.addColorStop(1, toRgba(mixColor(palette.mountainFar, palette.mist, 0.45), 1));
+              context.fillStyle = farGradient;
+              context.fill();
+              const nearShift = frame.pointerOffset * 12;
+              traceRidge(context, NEAR_PEAKS, 0.86, 0.3, nearShift);
+              const sunSide = clampNumber(frame.sunX / width, 0, 1);
+              const nearGradient = context.createLinearGradient(0, 0, width, 0);
+              const litNear = mixColor(palette.mountainNear, palette.sunGlow, 0.32 * frame.sunAlpha * (0.4 + lowSunAmount * 0.6));
+              const shadowNear = mixColor(palette.mountainNear, [0, 0, 0], 0.35);
+              nearGradient.addColorStop(0, toRgba(sunSide < 0.5 ? litNear : shadowNear, 1));
+              nearGradient.addColorStop(clampNumber(sunSide, 0.01, 0.99), toRgba(mixColor(litNear, palette.mountainNear, 0.4), 1));
+              nearGradient.addColorStop(1, toRgba(sunSide >= 0.5 ? litNear : shadowNear, 1));
+              context.fillStyle = nearGradient;
+              context.fill();
+              context.strokeStyle = toRgba(palette.sunCore, 0.4 * frame.sunAlpha * lowSunAmount);
+              context.lineWidth = 1.1;
+              context.stroke();
+          };
+          const drawScene = (frame) => {
+              drawSky(frame);
+              const context = drawingContext;
+              const { palette } = frame;
+              context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+              context.clearRect(0, 0, width, height);
+              context.drawImage(skyCanvas, 0, 0, skyCanvas.width, horizonY * pixelRatio, 0, 0, width, horizonY);
+              context.fillStyle = toRgba(palette.water, 1);
+              context.fillRect(0, horizonY, width, height - horizonY);
+              const timeSeconds = frame.timeSeconds;
+              for (let rowY = horizonY; rowY < height; rowY += REFLECTION_ROW_PIXELS) {
+                  const depth = rowY - horizonY;
+                  const sourceY = clampNumber(horizonY - depth * 1.05 - REFLECTION_ROW_PIXELS, 0, horizonY - REFLECTION_ROW_PIXELS);
+                  let offsetX = frame.waveAmount *
+                      (Math.sin(rowY * 0.16 + timeSeconds * 1.8) * 0.5 + Math.sin(rowY * 0.067 - timeSeconds * 1.1)) *
+                      (0.5 + depth * 0.028);
+                  for (const rippleItem of frame.ripples) {
+                      const rippleAge = timeSeconds - rippleItem.startSeconds;
+                      if (rippleAge < 0 || rippleAge > RIPPLE_LIFETIME_SECONDS)
+                          continue;
+                      const ringRadius = rippleAge * 70;
+                      const verticalDistance = Math.abs(rowY - rippleItem.y) * 3.4;
+                      const ringDistance = verticalDistance - ringRadius;
+                      if (Math.abs(ringDistance) < 26) {
+                          offsetX += Math.sin(ringDistance * 0.35) * rippleItem.strength * 7 * (1 - rippleAge / RIPPLE_LIFETIME_SECONDS);
+                      }
+                  }
+                  context.drawImage(skyCanvas, 0, sourceY * pixelRatio, skyCanvas.width, REFLECTION_ROW_PIXELS * pixelRatio, offsetX - 12, rowY, width + 24, REFLECTION_ROW_PIXELS + 0.5);
+              }
+              const waterGradient = context.createLinearGradient(0, horizonY, 0, height);
+              waterGradient.addColorStop(0, toRgba(palette.water, 0.18));
+              waterGradient.addColorStop(1, toRgba(palette.water, 0.72));
+              context.fillStyle = waterGradient;
+              context.fillRect(0, horizonY, width, height - horizonY);
+              if (frame.glitterAmount > 0.01 && frame.sunAlpha > 0.01) {
+                  const glitterTick = Math.floor(timeSeconds * 9);
+                  for (let glitterIndex = 0; glitterIndex < 46; glitterIndex++) {
+                      const depthAmount = Math.pow(glitterIndex / 46, 1.5);
+                      const glitterY = horizonY + 2 + depthAmount * (height - horizonY - 4);
+                      const sparkleSeed = hashNumber(glitterIndex * 13.7 + glitterTick * 0.37);
+                      if (sparkleSeed < 0.35)
+                          continue;
+                      const spread = 6 + depthAmount * 46;
+                      const glitterX = frame.sunX + (hashNumber(glitterIndex * 3.3 + glitterTick) - 0.5) * spread * 2;
+                      context.fillStyle = toRgba(mixColor(palette.sunCore, [255, 255, 255], 0.4), frame.glitterAmount * frame.sunAlpha * sparkleSeed);
+                      context.fillRect(glitterX, glitterY, 3 + sparkleSeed * 10 * (0.4 + depthAmount), 1.2);
+                  }
+              }
+              for (const rippleItem of frame.ripples) {
+                  const rippleAge = timeSeconds - rippleItem.startSeconds;
+                  if (rippleAge < 0 || rippleAge > RIPPLE_LIFETIME_SECONDS)
+                      continue;
+                  const fadeAmount = 1 - rippleAge / RIPPLE_LIFETIME_SECONDS;
+                  for (let ringIndex = 0; ringIndex < 2; ringIndex++) {
+                      const ringRadius = Math.max(1, rippleAge * 70 - ringIndex * 12);
+                      context.strokeStyle = toRgba(mixColor(palette.sunCore, [255, 255, 255], 0.5), 0.32 * fadeAmount * rippleItem.strength);
+                      context.lineWidth = 1;
+                      context.beginPath();
+                      context.ellipse(rippleItem.x, rippleItem.y, ringRadius, ringRadius * 0.26, 0, 0, Math.PI * 2);
+                      context.stroke();
+                  }
+              }
+              context.fillStyle = toRgba(palette.sunCore, 0.18 * frame.sunAlpha + 0.05);
+              context.fillRect(0, horizonY, width, 1);
+              if (frame.mistAmount > 0.01) {
+                  const mistHeight = height * 0.2;
+                  const mistGradient = context.createLinearGradient(0, horizonY - mistHeight, 0, horizonY + mistHeight * 0.8);
+                  mistGradient.addColorStop(0, toRgba(palette.mist, 0));
+                  mistGradient.addColorStop(0.55, toRgba(palette.mist, 0.62 * frame.mistAmount));
+                  mistGradient.addColorStop(1, toRgba(palette.mist, 0));
+                  context.fillStyle = mistGradient;
+                  context.fillRect(0, horizonY - mistHeight, width, mistHeight * 1.8);
+                  for (let blobIndex = 0; blobIndex < 5; blobIndex++) {
+                      const travelWidth = width + 240;
+                      const blobX = ((hashNumber(blobIndex * 9.1) * travelWidth + timeSeconds * (6 + blobIndex * 3)) % travelWidth) - 120;
+                      const blobY = horizonY + (hashNumber(blobIndex * 2.7) - 0.6) * mistHeight * 0.7;
+                      context.save();
+                      context.translate(blobX, blobY);
+                      context.scale(1, 0.22);
+                      const blobGradient = context.createRadialGradient(0, 0, 0, 0, 0, 110);
+                      blobGradient.addColorStop(0, toRgba(palette.mist, 0.5 * frame.mistAmount));
+                      blobGradient.addColorStop(1, toRgba(palette.mist, 0));
+                      context.fillStyle = blobGradient;
+                      context.fillRect(-110, -110, 220, 220);
+                      context.restore();
+                  }
+              }
+          };
+          resizeScene();
+          return { resizeScene, drawScene, getSize: () => ({ width, height, horizonY }) };
+      }
+      const CIRCADIAN_FIRST_MINUTE = 300;
+      const CIRCADIAN_LAST_MINUTE = 1290;
+      const CIRCADIAN_KEY_STEP_MINUTES = 15;
+      const CIRCADIAN_PAGE_STEP_MINUTES = 60;
+      function formatClockTime(totalMinutes) {
+          const roundedMinutes = Math.round(totalMinutes);
+          const hourOfDay = Math.floor(roundedMinutes / 60);
+          const minuteOfHour = roundedMinutes % 60;
+          const displayHour = hourOfDay % 12 === 0 ? 12 : hourOfDay % 12;
+          return `${displayHour}:${minuteOfHour < 10 ? '0' : ''}${minuteOfHour} ${hourOfDay < 12 ? 'AM' : 'PM'}`;
+      }
+      function kelvinToColor(kelvin) {
+          const temperature = kelvin / 100;
+          const red = temperature <= 66 ? 255 : 329.7 * Math.pow(temperature - 60, -0.1332);
+          const green = temperature <= 66 ? 99.47 * Math.log(temperature) - 161.12 : 288.12 * Math.pow(temperature - 60, -0.0755);
+          const blue = temperature >= 66 ? 255 : temperature <= 19 ? 0 : 138.52 * Math.log(temperature - 10) - 305.04;
+          return [clampNumber(red, 0, 255), clampNumber(green, 0, 255), clampNumber(blue, 0, 255)];
+      }
+      function measureSunElevation(minutes) {
+          const dayFraction = (minutes - CIRCADIAN_FIRST_MINUTE) / (CIRCADIAN_LAST_MINUTE - CIRCADIAN_FIRST_MINUTE);
+          return Math.sin(Math.PI * (dayFraction * 1.1 - 0.05));
+      }
+      function measureLightValue(minutes) {
+          const daylightAmount = clampNumber((measureSunElevation(minutes) + 0.1) / 1.1, 0, 1);
+          return {
+              minutes: Math.round(minutes),
+              kelvin: Math.round((1800 + 4700 * Math.pow(daylightAmount, 2.4)) / 50) * 50,
+              brightness: Math.round(10 + 90 * Math.pow(daylightAmount, 0.6)),
+          };
+      }
+      function mountCircadianLightControl(rootElement, options) {
+          const canvasElement = rootElement.querySelector('[data-circadian-canvas]');
+          const sceneElement = rootElement.querySelector('[data-circadian-scene]');
+          const sunThumb = rootElement.querySelector('[data-circadian-sun]');
+          const kelvinDisplay = rootElement.querySelector('[data-circadian-kelvin]');
+          const brightnessDisplay = rootElement.querySelector('[data-circadian-brightness]');
+          const brightnessFillElement = rootElement.querySelector('[data-circadian-brightness-fill]');
+          const kelvinMarkerElement = rootElement.querySelector('[data-circadian-kelvin-marker]');
+          const timeDisplay = rootElement.querySelector('[data-circadian-time]');
+          const swatchElement = rootElement.querySelector('[data-circadian-swatch]');
+          const glowElement = rootElement.querySelector('[data-circadian-glow]');
+          const presetButtons = Array.from(rootElement.querySelectorAll('[data-circadian-preset]'));
+          const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+          const lakeScene = createLakeScene(canvasElement, 0.66);
+          const drawingContext = canvasElement.getContext('2d');
+          let currentMinutes = clampNumber(options.initialMinutes, CIRCADIAN_FIRST_MINUTE, CIRCADIAN_LAST_MINUTE);
+          let targetMinutes = currentMinutes;
+          let hoverMinutes = null;
+          let isDragging = false;
+          let pointerOffset = 0;
+          let targetPointerOffset = 0;
+          let lastRippleX = -999;
+          let lastRippleY = -999;
+          let lastReportedMinutes = -1;
+          let isOnScreen = true;
+          let animationFrameId = 0;
+          let previousTimestamp = performance.now();
+          const ripples = [];
+          const measureArcPoint = (minutes) => {
+              const { width, height, horizonY } = lakeScene.getSize();
+              const dayFraction = (minutes - CIRCADIAN_FIRST_MINUTE) / (CIRCADIAN_LAST_MINUTE - CIRCADIAN_FIRST_MINUTE);
+              const arcHeight = horizonY - height * 0.17;
+              return {
+                  x: width * (0.1 + 0.8 * dayFraction),
+                  y: horizonY - measureSunElevation(minutes) * arcHeight,
+                  radius: clampNumber(height * 0.075, 11, 17),
+              };
+          };
+          const minutesFromSceneX = (sceneX) => {
+              const { width } = lakeScene.getSize();
+              const dayFraction = clampNumber((sceneX / width - 0.1) / 0.8, 0, 1);
+              return CIRCADIAN_FIRST_MINUTE + dayFraction * (CIRCADIAN_LAST_MINUTE - CIRCADIAN_FIRST_MINUTE);
+          };
+          const updateReadouts = () => {
+              const lightValue = measureLightValue(currentMinutes);
+              const lightColor = kelvinToColor(lightValue.kelvin);
+              kelvinDisplay.textContent = `${lightValue.kelvin.toLocaleString('en-US')} K`;
+              brightnessDisplay.textContent = `${lightValue.brightness}%`;
+              brightnessFillElement.style.width = `${lightValue.brightness}%`;
+              kelvinMarkerElement.style.left = `${(((lightValue.kelvin - 1800) / 4700) * 100).toFixed(1)}%`;
+              kelvinMarkerElement.style.backgroundColor = toRgba(lightColor, 1);
+              timeDisplay.textContent = formatClockTime(lightValue.minutes);
+              swatchElement.style.color = toRgba(lightColor, 1);
+              swatchElement.style.boxShadow = `inset 0 0 12px ${toRgba(lightColor, 0.35)}, 0 0 ${6 + lightValue.brightness * 0.16}px ${toRgba(lightColor, 0.55)}`;
+              glowElement.style.background = `radial-gradient(120% 100% at 50% 0%, ${toRgba(lightColor, 0.18 + lightValue.brightness * 0.0022)}, transparent 70%)`;
+              const roundedTarget = Math.round(targetMinutes);
+              sunThumb.setAttribute('aria-valuenow', String(roundedTarget));
+              const targetLight = measureLightValue(roundedTarget);
+              sunThumb.setAttribute('aria-valuetext', `${formatClockTime(roundedTarget)}, ${targetLight.kelvin.toLocaleString('en-US')} kelvin, ${targetLight.brightness}% brightness`);
+              for (const presetButton of presetButtons) {
+                  presetButton.setAttribute('aria-pressed', String(Math.abs(Number(presetButton.dataset.circadianPreset) - roundedTarget) < 8));
+              }
+              if (lightValue.minutes !== lastReportedMinutes && Math.abs(currentMinutes - targetMinutes) < 0.5) {
+                  lastReportedMinutes = lightValue.minutes;
+                  if (options.onLightChange)
+                      options.onLightChange(lightValue);
+              }
+          };
+          const setMinutes = (requestedMinutes) => {
+              targetMinutes = clampNumber(requestedMinutes, CIRCADIAN_FIRST_MINUTE, CIRCADIAN_LAST_MINUTE);
+              if (reducedMotionQuery.matches || isDragging)
+                  currentMinutes = targetMinutes;
+              requestFrame();
+          };
+          const addRipple = (rippleX, rippleY, strength) => {
+              if (reducedMotionQuery.matches)
+                  return;
+              ripples.push({ x: rippleX, y: rippleY, startSeconds: performance.now() / 1000, strength });
+              if (ripples.length > 8)
+                  ripples.shift();
+          };
+          const drawArcGuide = () => {
+              const { horizonY } = lakeScene.getSize();
+              drawingContext.save();
+              drawingContext.beginPath();
+              drawingContext.rect(0, 0, lakeScene.getSize().width, horizonY);
+              drawingContext.clip();
+              for (let dotIndex = 0; dotIndex <= 44; dotIndex++) {
+                  const dotMinutes = CIRCADIAN_FIRST_MINUTE + (dotIndex / 44) * (CIRCADIAN_LAST_MINUTE - CIRCADIAN_FIRST_MINUTE);
+                  const dotPoint = measureArcPoint(dotMinutes);
+                  const isPassed = dotMinutes <= currentMinutes;
+                  drawingContext.fillStyle = `rgba(255,255,255,${isPassed ? 0.55 : 0.28})`;
+                  drawingContext.beginPath();
+                  drawingContext.arc(dotPoint.x, dotPoint.y, isPassed ? 1.3 : 1, 0, Math.PI * 2);
+                  drawingContext.fill();
+              }
+              if (hoverMinutes !== null && !isDragging && Math.abs(hoverMinutes - currentMinutes) > 20) {
+                  const ghostPoint = measureArcPoint(hoverMinutes);
+                  drawingContext.strokeStyle = 'rgba(255,255,255,0.7)';
+                  drawingContext.setLineDash([3, 3]);
+                  drawingContext.lineWidth = 1.2;
+                  drawingContext.beginPath();
+                  drawingContext.arc(ghostPoint.x, ghostPoint.y, ghostPoint.radius, 0, Math.PI * 2);
+                  drawingContext.stroke();
+                  drawingContext.setLineDash([]);
+                  drawingContext.fillStyle = 'rgba(255,255,255,0.85)';
+                  drawingContext.font = '600 10px ui-sans-serif, system-ui, sans-serif';
+                  drawingContext.textAlign = 'center';
+                  drawingContext.fillText(formatClockTime(Math.round(hoverMinutes / 15) * 15), ghostPoint.x, ghostPoint.y - ghostPoint.radius - 6);
+              }
+              drawingContext.restore();
+          };
+          const renderFrame = (timestamp) => {
+              animationFrameId = 0;
+              const deltaSeconds = Math.min(0.05, (timestamp - previousTimestamp) / 1000);
+              previousTimestamp = timestamp;
+              const isReducedMotion = reducedMotionQuery.matches;
+              if (isReducedMotion)
+                  currentMinutes = targetMinutes;
+              else
+                  currentMinutes += (targetMinutes - currentMinutes) * Math.min(1, deltaSeconds * 7);
+              if (Math.abs(targetMinutes - currentMinutes) < 0.3)
+                  currentMinutes = targetMinutes;
+              pointerOffset += (targetPointerOffset - pointerOffset) * Math.min(1, deltaSeconds * 5);
+              const sunPoint = measureArcPoint(currentMinutes);
+              const sunElevation = measureSunElevation(currentMinutes);
+              const timeSeconds = isReducedMotion ? 0 : timestamp / 1000;
+              lakeScene.drawScene({
+                  timeSeconds,
+                  sunX: sunPoint.x,
+                  sunY: sunPoint.y,
+                  sunRadius: sunPoint.radius,
+                  sunAlpha: smoothStep(-0.2, 0.02, sunElevation),
+                  moon: null,
+                  coronaAmount: 0,
+                  diamondAmount: 0,
+                  mistAmount: 0.22 + 0.5 * (1 - smoothStep(0, 0.45, sunElevation)),
+                  starAmount: smoothStep(0.06, -0.18, sunElevation),
+                  glitterAmount: 0.9 * smoothStep(-0.06, 0.08, sunElevation),
+                  waveAmount: isReducedMotion ? 0.4 : 1,
+                  ripples,
+                  pointerOffset,
+                  palette: paletteForElevation(sunElevation * 0.55),
+              });
+              drawArcGuide();
+              sunThumb.style.transform = `translate(${(sunPoint.x - 22).toFixed(1)}px, ${(sunPoint.y - 22).toFixed(1)}px)`;
+              updateReadouts();
+              const isSettled = currentMinutes === targetMinutes && Math.abs(pointerOffset - targetPointerOffset) < 0.001;
+              if (isOnScreen && (!isReducedMotion || !isSettled))
+                  requestFrame();
+          };
+          function requestFrame() {
+              if (!animationFrameId)
+                  animationFrameId = requestAnimationFrame(renderFrame);
+          }
+          const readScenePoint = (pointerEvent) => {
+              const boundingBox = sceneElement.getBoundingClientRect();
+              return { x: pointerEvent.clientX - boundingBox.left, y: pointerEvent.clientY - boundingBox.top, width: boundingBox.width };
+          };
+          const handleScenePointerDown = (pointerEvent) => {
+              if (pointerEvent.button !== 0)
+                  return;
+              const scenePoint = readScenePoint(pointerEvent);
+              const { horizonY } = lakeScene.getSize();
+              if (scenePoint.y > horizonY + 10 && pointerEvent.target !== sunThumb) {
+                  addRipple(scenePoint.x, scenePoint.y, 1.3);
+                  requestFrame();
+                  return;
+              }
+              isDragging = true;
+              sceneElement.setPointerCapture(pointerEvent.pointerId);
+              sunThumb.dataset.dragging = 'true';
+              sunThumb.focus({ preventScroll: true });
+              setMinutes(minutesFromSceneX(scenePoint.x));
+          };
+          const handleScenePointerMove = (pointerEvent) => {
+              const scenePoint = readScenePoint(pointerEvent);
+              targetPointerOffset = clampNumber(scenePoint.x / scenePoint.width - 0.5, -0.5, 0.5);
+              const { horizonY } = lakeScene.getSize();
+              if (isDragging) {
+                  setMinutes(minutesFromSceneX(scenePoint.x));
+              }
+              else if (scenePoint.y <= horizonY) {
+                  hoverMinutes = minutesFromSceneX(scenePoint.x);
+              }
+              else {
+                  hoverMinutes = null;
+                  if (Math.hypot(scenePoint.x - lastRippleX, scenePoint.y - lastRippleY) > 26) {
+                      lastRippleX = scenePoint.x;
+                      lastRippleY = scenePoint.y;
+                      addRipple(scenePoint.x, scenePoint.y, 0.8);
+                  }
+              }
+              requestFrame();
+          };
+          const handleScenePointerUp = (pointerEvent) => {
+              if (!isDragging)
+                  return;
+              isDragging = false;
+              delete sunThumb.dataset.dragging;
+              if (sceneElement.hasPointerCapture(pointerEvent.pointerId))
+                  sceneElement.releasePointerCapture(pointerEvent.pointerId);
+              setMinutes(Math.round(targetMinutes / 5) * 5);
+          };
+          const handleScenePointerLeave = () => {
+              hoverMinutes = null;
+              targetPointerOffset = 0;
+              requestFrame();
+          };
+          const handleThumbKeyDown = (keyboardEvent) => {
+              const keyStepMap = {
+                  ArrowRight: CIRCADIAN_KEY_STEP_MINUTES,
+                  ArrowUp: CIRCADIAN_KEY_STEP_MINUTES,
+                  ArrowLeft: -CIRCADIAN_KEY_STEP_MINUTES,
+                  ArrowDown: -CIRCADIAN_KEY_STEP_MINUTES,
+                  PageUp: CIRCADIAN_PAGE_STEP_MINUTES,
+                  PageDown: -CIRCADIAN_PAGE_STEP_MINUTES,
+              };
+              if (keyboardEvent.key === 'Home')
+                  setMinutes(CIRCADIAN_FIRST_MINUTE);
+              else if (keyboardEvent.key === 'End')
+                  setMinutes(CIRCADIAN_LAST_MINUTE);
+              else if (keyStepMap[keyboardEvent.key] !== undefined)
+                  setMinutes(Math.round(targetMinutes) + keyStepMap[keyboardEvent.key]);
+              else
+                  return;
+              keyboardEvent.preventDefault();
+          };
+          const presetClickHandlers = presetButtons.map((presetButton) => {
+              const handlePresetClick = () => setMinutes(Number(presetButton.dataset.circadianPreset));
+              presetButton.addEventListener('click', handlePresetClick);
+              return { presetButton, handlePresetClick };
+          });
+          const handleMotionPreferenceChange = () => requestFrame();
+          sceneElement.addEventListener('pointerdown', handleScenePointerDown);
+          sceneElement.addEventListener('pointermove', handleScenePointerMove);
+          sceneElement.addEventListener('pointerup', handleScenePointerUp);
+          sceneElement.addEventListener('pointercancel', handleScenePointerUp);
+          sceneElement.addEventListener('pointerleave', handleScenePointerLeave);
+          sunThumb.addEventListener('keydown', handleThumbKeyDown);
+          reducedMotionQuery.addEventListener('change', handleMotionPreferenceChange);
+          const resizeObserver = new ResizeObserver(() => {
+              lakeScene.resizeScene();
+              requestFrame();
+          });
+          resizeObserver.observe(sceneElement);
+          const intersectionObserver = new IntersectionObserver((observedEntries) => {
+              isOnScreen = observedEntries.some((observedEntry) => observedEntry.isIntersecting);
+              if (isOnScreen)
+                  requestFrame();
+          });
+          intersectionObserver.observe(rootElement);
+          requestFrame();
+          return {
+              setMinutes,
+              destroyControl: () => {
+                  cancelAnimationFrame(animationFrameId);
+                  resizeObserver.disconnect();
+                  intersectionObserver.disconnect();
+                  reducedMotionQuery.removeEventListener('change', handleMotionPreferenceChange);
+                  sceneElement.removeEventListener('pointerdown', handleScenePointerDown);
+                  sceneElement.removeEventListener('pointermove', handleScenePointerMove);
+                  sceneElement.removeEventListener('pointerup', handleScenePointerUp);
+                  sceneElement.removeEventListener('pointercancel', handleScenePointerUp);
+                  sceneElement.removeEventListener('pointerleave', handleScenePointerLeave);
+                  sunThumb.removeEventListener('keydown', handleThumbKeyDown);
+                  for (const { presetButton, handlePresetClick } of presetClickHandlers)
+                      presetButton.removeEventListener('click', handlePresetClick);
+              },
+          };
+      }
+        mountCircadianLightControl(document.getElementById('circadian-light-control-1'), { initialMinutes: 1215 })
+      })()
+    </script>
+  </body>
+</html>
