@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "name": "application-ripple-glass-player",
+  "title": "Ripple Glass Player",
+  "description": "A glass now-playing card floating on a pebble pond drawn by one WebGL shader: the water stays still until you act, then the pointer leaves a faint wake, a tap sends one thin ring, and play, skip and volume each send a single soft ring from the control you pressed, gently bending the pebbles under the glass.",
+  "category": "application/media",
+  "section": "media",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "music",
+    "player",
+    "now-playing",
+    "webgl",
+    "water",
+    "ripple",
+    "refraction",
+    "glass",
+    "audio"
+  ],
+  "useWhen": [
+    "A music, podcast or meditation app wants one hero player card that feels calm but answers every touch with real water.",
+    "A landing page needs a playable demo of an audio product where pressing play itself is the moment of delight.",
+    "You want a media control whose feedback is spatial but quiet: one soft ring starts from the exact button that was pressed."
+  ],
+  "avoidWhen": [
+    "The player docks at the bottom of an app shell; use `application-now-playing-bar`.",
+    "You need a waveform scrubber for spoken audio; use `application-audio-player`.",
+    "The page already has a busy animated background; two moving surfaces fight for attention."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The 460 px pond fills its container; the glass card spans the width minus 12 px gutters on phones and docks to the lower right at 340 px wide from sm up. The canvas and an 84-column wave grid resize with a ResizeObserver at up to 1.5x pixel ratio.",
+  "accessibility": [
+    "Native buttons with aria-labels for previous, play and next; play exposes aria-pressed and switches its label between Play and Pause.",
+    "Playback position and volume are native range inputs with labels and an aria-valuetext time, so arrow keys work.",
+    "The water stays flat under prefers-reduced-motion, sleeps once it settles and pauses off screen; without WebGL a static gradient shows."
+  ],
+  "compatibleWith": [
+    "application-now-playing-bar",
+    "application-queue-list",
+    "application-track-list-row",
+    "application-playback-speed-menu"
+  ],
+  "variants": [
+    {
+      "id": "ripple-glass-player-1",
+      "title": "Daylight pond",
+      "description": "Sandy pebbles under clear turquoise water with lily pads and a white frosted player card.",
+      "source": {
+        "html": "../../../../public/examples/application/ripple-glass-player/1.html",
+        "tsx": "tsx/RippleGlassPlayerVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "idle",
+        "playing",
+        "paused",
+        "rippling",
+        "reduced-motion"
+      ],
+      "accessibility": [
+        "Slate-950 and slate-700 text on the white frosted card keep AA contrast."
+      ]
+    },
+    {
+      "id": "ripple-glass-player-1-dark",
+      "title": "Night pond (Dark)",
+      "description": "Dark stones lit by a warm underwater lamp, moonlit highlights and a smoked-glass card with amber accents.",
+      "source": {
+        "html": "../../../../public/examples/application/ripple-glass-player/1-dark.html",
+        "tsx": "tsx/RippleGlassPlayerVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "idle",
+        "playing",
+        "paused",
+        "rippling",
+        "reduced-motion"
+      ],
+      "accessibility": [
+        "White and slate-300 text on the slate-950/55 smoked card keep AA contrast over the dark pond."
+      ]
+    }
+  ]
+}
