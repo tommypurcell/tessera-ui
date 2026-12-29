@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "name": "application-letter-dive-transition",
+  "title": "Letter Dive Transition",
+  "description": "A section transition through a giant letter: pressing Dive in zooms the camera into the stroke of one letter until its colour fills the frame and becomes the next section, whose content rises in; Back out or Escape reverses it.",
+  "category": "application/motion",
+  "section": "motion-and-effects",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "transition",
+    "typography",
+    "zoom",
+    "headline",
+    "hero",
+    "text-animation",
+    "section",
+    "reveal"
+  ],
+  "useWhen": [
+    "A landing page wants a bold hand-off from a one-word brand hero into the first product section.",
+    "You want a reveal that is driven by a button, so it is reversible and works without scroll hijacking.",
+    "The next section uses the headline colour as its background, so the zoom reads as one continuous move."
+  ],
+  "avoidWhen": [
+    "The headline is long or thin; the dive needs a heavy letter to land on.",
+    "You want a scroll-scrubbed sequence; use `application-scroll-mosaic-sequence` or `application-clip-reveal-showcase`.",
+    "Content must stay visible together; this swaps one view for the other."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The 420 px card fills its container; the headline uses clamp(2.75rem, 15vw, 5.5rem) so it stays on one line from 320 px up, and the landing point is re-measured from the glyph at the moment of the dive.",
+  "accessibility": [
+    "Dive in and Back out are buttons; focus moves to the next heading after the dive and back to Dive in after returning; Escape also returns.",
+    "The hidden view is inert, so Tab never reaches it.",
+    "Under prefers-reduced-motion the zoom becomes a crossfade."
+  ],
+  "compatibleWith": [
+    "application-kinetic-type-hero",
+    "application-clip-reveal-showcase",
+    "application-acronym-collapse-title"
+  ],
+  "variants": [
+    {
+      "id": "letter-dive-transition-1",
+      "title": "Indigo ink on pale blue",
+      "description": "Pale blue hero with an indigo-950 headline; the dive lands in indigo and opens a dark panel with a rose accent.",
+      "source": {
+        "html": "../../../../public/examples/application/letter-dive-transition/1.html",
+        "tsx": "tsx/LetterDiveTransitionVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "front",
+        "diving",
+        "inside",
+        "returning",
+        "reduced-motion"
+      ],
+      "accessibility": [
+        "Indigo-950 on the pale hero and white on indigo-950 keep AA contrast."
+      ]
+    },
+    {
+      "id": "letter-dive-transition-1-dark",
+      "title": "Violet ink on charcoal (Dark)",
+      "description": "Charcoal hero with a violet-300 headline; the dive lands in violet and opens a light violet panel with violet-950 text.",
+      "source": {
+        "html": "../../../../public/examples/application/letter-dive-transition/1-dark.html",
+        "tsx": "tsx/LetterDiveTransitionVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "front",
+        "diving",
+        "inside",
+        "returning",
+        "reduced-motion"
+      ],
+      "accessibility": [
+        "Violet-300 on gray-950 and violet-950 on violet-300 keep AA contrast."
+      ]
+    }
+  ]
+}

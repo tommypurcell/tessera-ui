@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en" class="font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Elastic Type Headline</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-xl bg-white p-6">
+    <section data-tessera-root class="relative isolate flex h-[440px] w-full touch-pan-y flex-col overflow-hidden rounded-3xl bg-[#f6f3ec] p-5" aria-labelledby="elastic-title">
+      <p class="text-[11px] leading-snug font-medium tracking-wide uppercase text-stone-600">Training plans built around your week, not the other way round</p>
+      <h2 id="elastic-title" aria-label="Every crew runs its own pace." class="relative mt-4 h-[290px] w-full" data-elastic-box>
+        <span data-elastic-word data-row="0" class="absolute top-0 left-0 origin-top-left cursor-default text-[100px] leading-[0.74] font-black tracking-tight whitespace-nowrap uppercase select-none will-change-transform text-stone-950">Every</span>
+        <span data-elastic-word data-row="0" class="absolute top-0 left-0 origin-top-left cursor-default text-[100px] leading-[0.74] font-black tracking-tight whitespace-nowrap uppercase select-none will-change-transform text-stone-950">crew</span>
+        <span data-elastic-word data-row="1" class="absolute top-0 left-0 origin-top-left cursor-default text-[100px] leading-[0.74] font-black tracking-tight whitespace-nowrap uppercase select-none will-change-transform text-stone-950">runs</span>
+        <span data-elastic-word data-row="1" class="absolute top-0 left-0 origin-top-left cursor-default text-[100px] leading-[0.74] font-black tracking-tight whitespace-nowrap uppercase select-none will-change-transform text-stone-950">its</span>
+        <span data-elastic-word data-row="1" class="absolute top-0 left-0 origin-top-left cursor-default text-[100px] leading-[0.74] font-black tracking-tight whitespace-nowrap uppercase select-none will-change-transform text-orange-600">own</span>
+        <span data-elastic-word data-row="2" class="absolute top-0 left-0 origin-top-left cursor-default text-[100px] leading-[0.74] font-black tracking-tight whitespace-nowrap uppercase select-none will-change-transform text-stone-950">pace.</span>
+      </h2>
+      <div class="mt-auto flex items-center justify-between gap-3">
+        <span class="rounded-md px-2 py-1 text-[11px] font-bold tracking-wider uppercase bg-stone-950 text-[#f6f3ec]">Pace club</span>
+        <a href="#" class="rounded-full px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors bg-orange-600 text-white hover:bg-orange-700 focus-visible:outline-orange-600 focus-visible:outline-2 focus-visible:outline-offset-2">Find your crew</a>
+      </div>
+    </section>
+    <script>
+      ;(function () {
+        'use strict'
+        const ELASTIC_STIFFNESS = 140;
+        function mount(root, options) {
+            const boxElement = root.querySelector('[data-elastic-box]');
+            const wordElements = Array.from(boxElement.querySelectorAll('[data-elastic-word]'));
+            const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+            let words = [];
+            let rowCount = 1;
+            let boxWidth = 1;
+            let boxHeight = 1;
+            let pointerX = null;
+            let pointerY = null;
+            let frameId = 0;
+            let lastFrameTime = 0;
+            function measureWords() {
+                const boxBounds = boxElement.getBoundingClientRect();
+                boxWidth = Math.max(1, boxBounds.width);
+                boxHeight = Math.max(1, boxBounds.height);
+                rowCount = Math.max(...wordElements.map((wordElement) => Number(wordElement.dataset.row ?? 0))) + 1;
+                words = wordElements.map((wordElement) => {
+                    wordElement.style.transform = 'none';
+                    const wordBounds = wordElement.getBoundingClientRect();
+                    const emptyBox = { x: 0, y: 0, width: 0, height: 0 };
+                    return {
+                        element: wordElement,
+                        rowIndex: Number(wordElement.dataset.row ?? 0),
+                        naturalWidth: Math.max(1, wordBounds.width),
+                        naturalHeight: Math.max(1, wordBounds.height),
+                        current: { ...emptyBox },
+                        velocity: { ...emptyBox },
+                        target: { ...emptyBox },
+                        restCentreX: 0,
+                        boost: 0,
+                    };
+                });
+                computeTargets(true);
+                for (const word of words) {
+                    word.restCentreX = word.target.x + word.target.width / 2;
+                    word.current = { ...word.target };
+                }
+                computeTargets(false);
+                for (const word of words)
+                    word.current = { ...word.target };
+                paintWords();
+            }
+            function readGaussian(distance, spread) {
+                return Math.exp(-(distance * distance) / (2 * spread * spread));
+            }
+            function computeTargets(isRestLayout) {
+                const hasPointer = !isRestLayout && pointerX !== null && pointerY !== null && !reducedMotionQuery.matches;
+                const rowWeights = [];
+                for (let rowIndex = 0; rowIndex < rowCount; rowIndex++) {
+                    const rowCentreY = ((rowIndex + 0.5) / rowCount) * boxHeight;
+                    const rowBoost = Math.max(0, ...words.filter((word) => word.rowIndex === rowIndex).map((word) => word.boost));
+                    rowWeights.push(1 + (hasPointer ? options.stretch * readGaussian(pointerY - rowCentreY, boxHeight / 4.5) : 0) + rowBoost * 0.6);
+                }
+                const rowWeightTotal = rowWeights.reduce((total, rowWeight) => total + rowWeight, 0);
+                const usableHeight = boxHeight - options.gap * (rowCount - 1);
+                let rowTop = 0;
+                for (let rowIndex = 0; rowIndex < rowCount; rowIndex++) {
+                    const rowHeight = (usableHeight * rowWeights[rowIndex]) / rowWeightTotal;
+                    const rowWords = words.filter((word) => word.rowIndex === rowIndex);
+                    const wordWeights = rowWords.map((word) => word.naturalWidth * (1 + (hasPointer ? options.stretch * 1.4 * readGaussian(pointerX - word.restCentreX, boxWidth / 5) : 0) + word.boost));
+                    const wordWeightTotal = wordWeights.reduce((total, wordWeight) => total + wordWeight, 0);
+                    const usableWidth = boxWidth - options.gap * (rowWords.length - 1);
+                    let wordLeft = 0;
+                    rowWords.forEach((word, wordIndex) => {
+                        const wordWidth = (usableWidth * wordWeights[wordIndex]) / wordWeightTotal;
+                        word.target = { x: wordLeft, y: rowTop, width: wordWidth, height: rowHeight };
+                        wordLeft += wordWidth + options.gap;
+                    });
+                    rowTop += rowHeight + options.gap;
+                }
+            }
+            function paintWords() {
+                for (const word of words) {
+                    const scaleX = word.current.width / word.naturalWidth;
+                    const scaleY = word.current.height / word.naturalHeight;
+                    word.element.style.transform = `translate3d(${word.current.x.toFixed(2)}px, ${word.current.y.toFixed(2)}px, 0) scale(${scaleX.toFixed(4)}, ${scaleY.toFixed(4)})`;
+                }
+            }
+            function stepFrame(now) {
+                frameId = 0;
+                const elapsedSeconds = lastFrameTime ? Math.min(0.032, (now - lastFrameTime) / 1000) : 0.016;
+                lastFrameTime = now;
+                let hasBoost = false;
+                for (const word of words) {
+                    if (word.boost > 0) {
+                        word.boost = Math.max(0, word.boost - elapsedSeconds * 1.6);
+                        hasBoost = true;
+                    }
+                }
+                computeTargets(false);
+                const damping = 2 * Math.sqrt(ELASTIC_STIFFNESS);
+                let largestGap = 0;
+                for (const word of words) {
+                    for (const boxKey of ['x', 'y', 'width', 'height']) {
+                        const gap = word.target[boxKey] - word.current[boxKey];
+                        word.velocity[boxKey] += (ELASTIC_STIFFNESS * gap - damping * word.velocity[boxKey]) * elapsedSeconds;
+                        word.current[boxKey] += word.velocity[boxKey] * elapsedSeconds;
+                        largestGap = Math.max(largestGap, Math.abs(gap), Math.abs(word.velocity[boxKey]) * 0.05);
+                    }
+                }
+                paintWords();
+                if (largestGap > 0.05 || hasBoost) {
+                    frameId = requestAnimationFrame(stepFrame);
+                    return;
+                }
+                lastFrameTime = 0;
+            }
+            function requestFrame() {
+                if (reducedMotionQuery.matches) {
+                    computeTargets(false);
+                    for (const word of words)
+                        word.current = { ...word.target };
+                    paintWords();
+                    return;
+                }
+                if (!frameId)
+                    frameId = requestAnimationFrame(stepFrame);
+            }
+            function handlePointerMove(pointerEvent) {
+                const boxBounds = boxElement.getBoundingClientRect();
+                pointerX = pointerEvent.clientX - boxBounds.left;
+                pointerY = pointerEvent.clientY - boxBounds.top;
+                requestFrame();
+            }
+            function handlePointerLeave() {
+                pointerX = null;
+                pointerY = null;
+                requestFrame();
+            }
+            function handlePointerDown(pointerEvent) {
+                const pressedWord = words.find((word) => word.element === pointerEvent.target.closest('[data-elastic-word]'));
+                if (!pressedWord || reducedMotionQuery.matches)
+                    return;
+                pressedWord.boost = 1;
+                requestFrame();
+            }
+            measureWords();
+            const resizeObserver = 'ResizeObserver' in window ? new ResizeObserver(measureWords) : null;
+            resizeObserver?.observe(boxElement);
+            if (document.fonts?.ready)
+                document.fonts.ready.then(measureWords).catch(() => { });
+            root.addEventListener('pointermove', handlePointerMove);
+            root.addEventListener('pointerleave', handlePointerLeave);
+            root.addEventListener('pointerdown', handlePointerDown);
+            reducedMotionQuery.addEventListener('change', requestFrame);
+            return () => {
+                if (frameId)
+                    cancelAnimationFrame(frameId);
+                resizeObserver?.disconnect();
+                root.removeEventListener('pointermove', handlePointerMove);
+                root.removeEventListener('pointerleave', handlePointerLeave);
+                root.removeEventListener('pointerdown', handlePointerDown);
+                reducedMotionQuery.removeEventListener('change', requestFrame);
+            };
+        }
+
+        mount(document.querySelector('[data-tessera-root]'), {"stretch":1.1,"gap":6})
+      })()
+    </script>
+  </body>
+</html>
