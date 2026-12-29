@@ -46,8 +46,8 @@
     <script>
       ;(function () {
       "use strict";
-      const RIPPLE_LIFETIME_SECONDS = 2.6;
-      const REFLECTION_ROW_PIXELS = 2;
+      const RIPPLE_LIFETIME_SECONDS = 1.3;
+      const REFLECTION_SOFTEN_FACTOR = 3;
       const NIGHT_PALETTE = {
           skyTop: [7, 10, 26],
           skyHorizon: [26, 34, 66],
@@ -181,6 +181,15 @@
           const drawingContext = canvasElement.getContext('2d');
           const skyCanvas = document.createElement('canvas');
           const skyContext = skyCanvas.getContext('2d');
+          const softCanvas = document.createElement('canvas');
+          const softContext = softCanvas.getContext('2d');
+          const mirrorCanvas = document.createElement('canvas');
+          const mirrorContext = mirrorCanvas.getContext('2d');
+          const canFilterCanvas = typeof mirrorContext.filter === 'string';
+          const glintCanvas = document.createElement('canvas');
+          glintCanvas.width = 64;
+          glintCanvas.height = 1;
+          const glintContext = glintCanvas.getContext('2d');
           const starField = [];
           for (let starIndex = 0; starIndex < 90; starIndex++) {
               starField.push({
@@ -204,6 +213,10 @@
               canvasElement.height = Math.round(height * pixelRatio);
               skyCanvas.width = canvasElement.width;
               skyCanvas.height = Math.max(1, Math.round(horizonY * pixelRatio) + 2);
+              mirrorCanvas.width = canvasElement.width;
+              mirrorCanvas.height = Math.max(1, Math.round((height - horizonY) * pixelRatio));
+              softCanvas.width = Math.max(1, Math.round(mirrorCanvas.width / REFLECTION_SOFTEN_FACTOR));
+              softCanvas.height = Math.max(1, Math.round(mirrorCanvas.height / REFLECTION_SOFTEN_FACTOR));
           };
           const traceRidge = (context, peaks, heightScale, roughness, shiftX) => {
               context.beginPath();
@@ -338,62 +351,99 @@
               context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
               context.clearRect(0, 0, width, height);
               context.drawImage(skyCanvas, 0, 0, skyCanvas.width, horizonY * pixelRatio, 0, 0, width, horizonY);
-              context.fillStyle = toRgba(palette.water, 1);
-              context.fillRect(0, horizonY, width, height - horizonY);
+              const waterHeight = height - horizonY;
               const timeSeconds = frame.timeSeconds;
-              for (let rowY = horizonY; rowY < height; rowY += REFLECTION_ROW_PIXELS) {
-                  const depth = rowY - horizonY;
-                  const sourceY = clampNumber(horizonY - depth * 1.05 - REFLECTION_ROW_PIXELS, 0, horizonY - REFLECTION_ROW_PIXELS);
-                  let offsetX = frame.waveAmount *
-                      (Math.sin(rowY * 0.16 + timeSeconds * 1.8) * 0.5 + Math.sin(rowY * 0.067 - timeSeconds * 1.1)) *
-                      (0.5 + depth * 0.028);
-                  for (const rippleItem of frame.ripples) {
-                      const rippleAge = timeSeconds - rippleItem.startSeconds;
-                      if (rippleAge < 0 || rippleAge > RIPPLE_LIFETIME_SECONDS)
-                          continue;
-                      const ringRadius = rippleAge * 70;
-                      const verticalDistance = Math.abs(rowY - rippleItem.y) * 3.4;
-                      const ringDistance = verticalDistance - ringRadius;
-                      if (Math.abs(ringDistance) < 26) {
-                          offsetX += Math.sin(ringDistance * 0.35) * rippleItem.strength * 7 * (1 - rippleAge / RIPPLE_LIFETIME_SECONDS);
-                      }
-                  }
-                  context.drawImage(skyCanvas, 0, sourceY * pixelRatio, skyCanvas.width, REFLECTION_ROW_PIXELS * pixelRatio, offsetX - 12, rowY, width + 24, REFLECTION_ROW_PIXELS + 0.5);
+              const sourceHeight = Math.min(horizonY, waterHeight * 1.05);
+              mirrorContext.setTransform(1, 0, 0, 1, 0, 0);
+              mirrorContext.clearRect(0, 0, mirrorCanvas.width, mirrorCanvas.height);
+              const sourceTop = (horizonY - sourceHeight) * pixelRatio;
+              const sourceRows = sourceHeight * pixelRatio;
+              if (canFilterCanvas) {
+                  mirrorContext.save();
+                  mirrorContext.filter = `blur(${(1.1 * pixelRatio).toFixed(2)}px)`;
+                  mirrorContext.translate(0, mirrorCanvas.height);
+                  mirrorContext.scale(1, -1);
+                  mirrorContext.drawImage(skyCanvas, 0, sourceTop, skyCanvas.width, sourceRows, -8, -8, mirrorCanvas.width + 16, mirrorCanvas.height + 16);
+                  mirrorContext.restore();
               }
+              else {
+                  softContext.setTransform(1, 0, 0, 1, 0, 0);
+                  softContext.clearRect(0, 0, softCanvas.width, softCanvas.height);
+                  softContext.save();
+                  softContext.translate(0, softCanvas.height);
+                  softContext.scale(1, -1);
+                  softContext.drawImage(skyCanvas, 0, sourceTop, skyCanvas.width, sourceRows, 0, 0, softCanvas.width, softCanvas.height);
+                  softContext.restore();
+                  mirrorContext.imageSmoothingEnabled = true;
+                  mirrorContext.imageSmoothingQuality = 'high';
+                  mirrorContext.drawImage(softCanvas, 0, 0, mirrorCanvas.width, mirrorCanvas.height);
+              }
+              context.fillStyle = toRgba(palette.water, 1);
+              context.fillRect(0, horizonY, width, waterHeight);
+              context.setTransform(1, 0, 0, 1, 0, 0);
+              const horizonPixel = Math.round(horizonY * pixelRatio);
+              const waterPixels = canvasElement.height - horizonPixel;
+              for (let pixelRow = 0; pixelRow < waterPixels; pixelRow++) {
+                  const rowIndex = pixelRow / pixelRatio;
+                  const depthAmount = pixelRow / Math.max(1, waterPixels);
+                  const offsetX = frame.waveAmount *
+                      pixelRatio *
+                      (Math.sin(rowIndex * 0.11 + timeSeconds * 0.9) * 0.6 + Math.sin(rowIndex * 0.043 - timeSeconds * 0.55) * 0.9) *
+                      (0.25 + depthAmount * 1.1);
+                  const sourceRow = Math.min(mirrorCanvas.height - 1, Math.floor((pixelRow / Math.max(1, waterPixels)) * mirrorCanvas.height));
+                  context.drawImage(mirrorCanvas, 0, sourceRow, mirrorCanvas.width, 1, offsetX - 8, horizonPixel + pixelRow, canvasElement.width + 16, 1);
+              }
+              context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
               const waterGradient = context.createLinearGradient(0, horizonY, 0, height);
-              waterGradient.addColorStop(0, toRgba(palette.water, 0.18));
-              waterGradient.addColorStop(1, toRgba(palette.water, 0.72));
+              waterGradient.addColorStop(0, toRgba(palette.water, 0.14));
+              waterGradient.addColorStop(1, toRgba(palette.water, 0.62));
               context.fillStyle = waterGradient;
-              context.fillRect(0, horizonY, width, height - horizonY);
-              if (frame.glitterAmount > 0.01 && frame.sunAlpha > 0.01) {
-                  const glitterTick = Math.floor(timeSeconds * 9);
-                  for (let glitterIndex = 0; glitterIndex < 46; glitterIndex++) {
-                      const depthAmount = Math.pow(glitterIndex / 46, 1.5);
-                      const glitterY = horizonY + 2 + depthAmount * (height - horizonY - 4);
-                      const sparkleSeed = hashNumber(glitterIndex * 13.7 + glitterTick * 0.37);
-                      if (sparkleSeed < 0.35)
-                          continue;
-                      const spread = 6 + depthAmount * 46;
-                      const glitterX = frame.sunX + (hashNumber(glitterIndex * 3.3 + glitterTick) - 0.5) * spread * 2;
-                      context.fillStyle = toRgba(mixColor(palette.sunCore, [255, 255, 255], 0.4), frame.glitterAmount * frame.sunAlpha * sparkleSeed);
-                      context.fillRect(glitterX, glitterY, 3 + sparkleSeed * 10 * (0.4 + depthAmount), 1.2);
+              context.fillRect(0, horizonY, width, waterHeight);
+              if (frame.glitterAmount > 0.01 && frame.sunAlpha > 0.01 && frame.sunY < horizonY + frame.sunRadius) {
+                  const glintColor = mixColor(palette.sunCore, [255, 255, 255], 0.25);
+                  const glintStrength = frame.glitterAmount * frame.sunAlpha;
+                  glintContext.clearRect(0, 0, glintCanvas.width, 1);
+                  const spriteGradient = glintContext.createLinearGradient(0, 0, glintCanvas.width, 0);
+                  spriteGradient.addColorStop(0, toRgba(glintColor, 0));
+                  spriteGradient.addColorStop(0.5, toRgba(glintColor, 1));
+                  spriteGradient.addColorStop(1, toRgba(glintColor, 0));
+                  glintContext.fillStyle = spriteGradient;
+                  glintContext.fillRect(0, 0, glintCanvas.width, 1);
+                  context.save();
+                  context.setTransform(1, 0, 0, 1, 0, 0);
+                  context.globalCompositeOperation = 'screen';
+                  const horizonPixel = Math.round(horizonY * pixelRatio);
+                  const waterPixels = canvasElement.height - horizonPixel;
+                  for (let pixelRow = 0; pixelRow < waterPixels; pixelRow++) {
+                      const rowIndex = pixelRow / pixelRatio;
+                      const depthAmount = pixelRow / Math.max(1, waterPixels);
+                      const halfWidth = frame.sunRadius * pixelRatio * (0.55 + depthAmount * 2.2);
+                      const shimmer = 0.72 + 0.28 * Math.sin(rowIndex * 0.19 - timeSeconds * 1.3) * Math.sin(rowIndex * 0.05 + timeSeconds * 0.4);
+                      const drift = Math.sin(rowIndex * 0.08 + timeSeconds * 0.8) * depthAmount * 2.5 * pixelRatio;
+                      context.globalAlpha = clampNumber(0.22 * glintStrength * shimmer * (1 - depthAmount * 0.5), 0, 1);
+                      context.drawImage(glintCanvas, 0, 0, glintCanvas.width, 1, frame.sunX * pixelRatio + drift - halfWidth, horizonPixel + pixelRow, halfWidth * 2, 1);
                   }
+                  context.restore();
               }
               for (const rippleItem of frame.ripples) {
                   const rippleAge = timeSeconds - rippleItem.startSeconds;
                   if (rippleAge < 0 || rippleAge > RIPPLE_LIFETIME_SECONDS)
                       continue;
-                  const fadeAmount = 1 - rippleAge / RIPPLE_LIFETIME_SECONDS;
+                  const lifeAmount = rippleAge / RIPPLE_LIFETIME_SECONDS;
+                  const fadeAmount = (1 - lifeAmount) * (1 - lifeAmount);
+                  const ringColor = mixColor(palette.skyHorizon, [255, 255, 255], 0.6);
                   for (let ringIndex = 0; ringIndex < 2; ringIndex++) {
-                      const ringRadius = Math.max(1, rippleAge * 70 - ringIndex * 12);
-                      context.strokeStyle = toRgba(mixColor(palette.sunCore, [255, 255, 255], 0.5), 0.32 * fadeAmount * rippleItem.strength);
-                      context.lineWidth = 1;
+                      const ringRadius = 3 + rippleAge * 34 - ringIndex * 7;
+                      if (ringRadius <= 1)
+                          continue;
+                      context.strokeStyle = toRgba(ringColor, (ringIndex === 0 ? 0.2 : 0.1) * fadeAmount * rippleItem.strength);
+                      context.lineWidth = 0.75;
                       context.beginPath();
-                      context.ellipse(rippleItem.x, rippleItem.y, ringRadius, ringRadius * 0.26, 0, 0, Math.PI * 2);
+                      context.ellipse(rippleItem.x, rippleItem.y, ringRadius, ringRadius * 0.24, 0, 0, Math.PI * 2);
                       context.stroke();
                   }
               }
-              context.fillStyle = toRgba(palette.sunCore, 0.18 * frame.sunAlpha + 0.05);
+              context.fillStyle = toRgba(palette.sunCore, 0.12 * frame.sunAlpha + 0.04);
               context.fillRect(0, horizonY, width, 1);
               if (frame.mistAmount > 0.01) {
                   const mistHeight = height * 0.2;
@@ -530,7 +580,7 @@
               if (reducedMotionQuery.matches)
                   return;
               ripples.push({ x: rippleX, y: rippleY, startSeconds: performance.now() / 1000, strength });
-              if (ripples.length > 8)
+              if (ripples.length > 4)
                   ripples.shift();
           };
           const drawArcGuide = () => {
@@ -617,7 +667,7 @@
               const scenePoint = readScenePoint(pointerEvent);
               const { horizonY } = lakeScene.getSize();
               if (scenePoint.y > horizonY + 10 && pointerEvent.target !== sunThumb) {
-                  addRipple(scenePoint.x, scenePoint.y, 1.3);
+                  addRipple(scenePoint.x, scenePoint.y, 1);
                   requestFrame();
                   return;
               }
@@ -639,10 +689,10 @@
               }
               else {
                   hoverMinutes = null;
-                  if (Math.hypot(scenePoint.x - lastRippleX, scenePoint.y - lastRippleY) > 26) {
+                  if (Math.hypot(scenePoint.x - lastRippleX, scenePoint.y - lastRippleY) > 48) {
                       lastRippleX = scenePoint.x;
                       lastRippleY = scenePoint.y;
-                      addRipple(scenePoint.x, scenePoint.y, 0.8);
+                      addRipple(scenePoint.x, scenePoint.y, 0.6);
                   }
               }
               requestFrame();
