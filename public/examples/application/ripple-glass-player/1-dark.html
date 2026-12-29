@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="en" class="dark bg-gray-950 font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ripple Glass Player (dark)</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-xl bg-gray-950 p-6">
+    <section data-tessera-root class="group/player relative isolate h-[460px] w-full touch-pan-y overflow-hidden rounded-3xl bg-gradient-to-b from-slate-900 via-slate-950 to-black" aria-labelledby="ripple-player-title">
+      <canvas data-ripple-canvas class="absolute inset-0 size-full" aria-hidden="true"></canvas>
+      <p class="pointer-events-none absolute top-4 right-4 rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-medium text-teal-100 ring-1 ring-white/15 backdrop-blur-sm">Touch the water</p>
+      <div class="absolute inset-x-3 bottom-3 overflow-hidden rounded-[22px] bg-slate-950/55 p-4 shadow-[0_24px_48px_-20px_rgba(0,0,0,0.8)] ring-1 ring-white/15 backdrop-blur-[4px] backdrop-saturate-150 sm:inset-x-auto sm:right-4 sm:bottom-4 sm:w-[340px]">
+        <div class="pointer-events-none absolute inset-0 rounded-[22px] bg-gradient-to-br from-white/15 via-white/0 to-teal-300/5" aria-hidden="true"></div>
+        <div class="relative flex items-center gap-3">
+          <div class="grid size-12 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-amber-300 via-orange-500 to-rose-800 shadow-inner ring-1 ring-white/10" aria-hidden="true">
+            <span class="flex h-4 items-end gap-[3px]">
+              <span class="h-1.5 w-[3px] origin-bottom rounded-full bg-white/90 group-data-[playing]/player:animate-[pulse_0.9s_ease-in-out_infinite] group-data-[playing]/player:h-4 motion-reduce:animate-none"></span>
+              <span class="h-3 w-[3px] origin-bottom rounded-full bg-white/90 group-data-[playing]/player:animate-[pulse_0.7s_ease-in-out_infinite] motion-reduce:animate-none"></span>
+              <span class="h-2 w-[3px] origin-bottom rounded-full bg-white/90 group-data-[playing]/player:animate-[pulse_1.1s_ease-in-out_infinite] group-data-[playing]/player:h-3.5 motion-reduce:animate-none"></span>
+            </span>
+          </div>
+          <div class="min-w-0">
+            <p class="text-[11px] font-semibold tracking-wider text-amber-200/80 uppercase">Now playing</p>
+            <h2 id="ripple-player-title" data-title class="truncate text-base font-semibold text-white">Still Water Hours</h2>
+            <p data-artist class="truncate text-xs text-slate-300">Lumen Reed · Shoreline Sessions</p>
+          </div>
+        </div>
+        <div class="relative mt-4">
+          <label for="ripple-player-progress" class="sr-only">Playback position</label>
+          <input id="ripple-player-progress" data-progress type="range" min="0" max="228" value="72" class="block h-1.5 w-full cursor-pointer appearance-none rounded-full bg-[linear-gradient(to_right,var(--color-white)_var(--fill),rgb(255_255_255/0.18)_var(--fill))] [--fill:31.6%] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300 [&::-moz-range-thumb]:size-3.5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-white [&::-webkit-slider-thumb]:size-3.5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:shadow" />
+          <div class="mt-1.5 flex justify-between text-[11px] text-slate-300 tabular-nums">
+            <span data-elapsed>1:12</span>
+            <span data-remaining>-2:36</span>
+          </div>
+        </div>
+        <div class="relative mt-1 flex items-center justify-center gap-6">
+          <button type="button" data-previous aria-label="Previous track" class="grid size-10 place-items-center rounded-full text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-amber-300">
+            <svg class="size-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 4.5a.75.75 0 0 1 .75.75v3.6l7.6-4.6A.75.75 0 0 1 14.5 4.9v10.2a.75.75 0 0 1-1.15.64l-7.6-4.6v3.6a.75.75 0 0 1-1.5 0v-9.5A.75.75 0 0 1 5 4.5Z" /></svg>
+          </button>
+          <button type="button" data-play aria-pressed="false" aria-label="Play" class="group/play grid size-14 place-items-center rounded-full bg-white text-slate-950 shadow-lg shadow-black/40 transition-transform hover:scale-105 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300 motion-reduce:transition-none">
+            <svg class="size-6 translate-x-px group-aria-pressed/play:hidden" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.6v12.8a1 1 0 0 0 1.52.85l10.2-6.4a1 1 0 0 0 0-1.7L9.52 4.75A1 1 0 0 0 8 5.6Z" /></svg>
+            <svg class="hidden size-6 group-aria-pressed/play:block" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2" /><rect x="13.5" y="5" width="4" height="14" rx="1.2" /></svg>
+          </button>
+          <button type="button" data-next aria-label="Next track" class="grid size-10 place-items-center rounded-full text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-amber-300">
+            <svg class="size-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M15 4.5a.75.75 0 0 0-.75.75v3.6l-7.6-4.6A.75.75 0 0 0 5.5 4.9v10.2a.75.75 0 0 0 1.15.64l7.6-4.6v3.6a.75.75 0 0 0 1.5 0v-9.5A.75.75 0 0 0 15 4.5Z" /></svg>
+          </button>
+        </div>
+        <div class="relative mt-3 flex items-center gap-2.5">
+          <svg class="size-4 shrink-0 text-slate-300" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.4 3.7a.75.75 0 0 1 1.1.66v11.28a.75.75 0 0 1-1.1.66L5.6 14H3.75A.75.75 0 0 1 3 13.25v-6.5A.75.75 0 0 1 3.75 6H5.6l3.8-2.3ZM13.6 6.4a.75.75 0 0 1 1.06 0 5 5 0 0 1 0 7.2.75.75 0 1 1-1.06-1.06 3.5 3.5 0 0 0 0-5.08.75.75 0 0 1 0-1.06Z" /></svg>
+          <label for="ripple-player-volume" class="sr-only">Volume</label>
+          <input id="ripple-player-volume" data-volume type="range" min="0" max="100" value="58" class="block h-1 min-w-0 flex-1 cursor-pointer appearance-none rounded-full bg-[linear-gradient(to_right,var(--color-amber-300)_var(--fill),rgb(255_255_255/0.18)_var(--fill))] [--fill:58%] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300 [&::-moz-range-thumb]:size-3 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-amber-300 [&::-webkit-slider-thumb]:size-3 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-amber-300" />
+          <span data-volume-value class="w-8 text-right text-[11px] text-slate-300 tabular-nums">58%</span>
+        </div>
+        <div class="relative mt-3 border-t border-white/10 pt-2.5">
+          <p class="text-[11px] font-semibold tracking-wider text-amber-200/80 uppercase">Up next</p>
+          <ul class="mt-1.5 space-y-1 text-xs">
+            <li data-up-next class="flex items-center justify-between gap-3 text-slate-200"><span data-up-next-title class="truncate">Stone, Then Current</span><span data-up-next-duration class="text-slate-400 tabular-nums">4:06</span></li>
+            <li data-up-next class="flex items-center justify-between gap-3 text-slate-200"><span data-up-next-title class="truncate">Moss at Dusk</span><span data-up-next-duration class="text-slate-400 tabular-nums">3:18</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <script>
+      ;(function () {
+        'use strict'
+        const RIPPLE_GRID_COLUMNS = 84;
+        const RIPPLE_DAMPING = 0.983;
+        const RIPPLE_REST_THRESHOLD = 0.004;
+        const RIPPLE_VERTEX_SHADER = `
+        attribute vec2 aPosition;
+        varying vec2 vUv;
+        void main() {
+          vUv = aPosition * 0.5 + 0.5;
+          gl_Position = vec4(aPosition, 0.0, 1.0);
+        }`;
+        const RIPPLE_FRAGMENT_SHADER = `
+        precision mediump float;
+        varying vec2 vUv;
+        uniform sampler2D uNormalMap;
+        uniform vec2 uResolution;
+        uniform vec3 uPebbleLight;
+        uniform vec3 uPebbleDark;
+        uniform vec3 uGrout;
+        uniform vec3 uWaterTint;
+        uniform float uTintStrength;
+        uniform vec3 uDeepColor;
+        uniform vec3 uSpecularColor;
+        uniform vec3 uLampColor;
+        uniform vec2 uLampPosition;
+        uniform float uLampStrength;
+        uniform vec3 uPadColor;
+        uniform vec3 uPadVeinColor;
+
+        vec2 hashCell(vec2 cell) {
+          cell = vec2(dot(cell, vec2(127.1, 311.7)), dot(cell, vec2(269.5, 183.3)));
+          return fract(sin(cell) * 43758.5453);
+        }
+
+        // xy: offset from the nearest pebble centre in pebble radii, z: that distance (under 1 is stone), w: pebble id.
+        vec4 readPebbles(vec2 position) {
+          vec2 cell = floor(position);
+          vec2 local = fract(position);
+          vec4 nearestPebble = vec4(0.0, 0.0, 9.0, 0.0);
+          for (int rowOffset = -1; rowOffset <= 1; rowOffset++) {
+            for (int columnOffset = -1; columnOffset <= 1; columnOffset++) {
+              vec2 neighbour = vec2(float(columnOffset), float(rowOffset));
+              vec2 jitter = hashCell(cell + neighbour);
+              float pebbleRadius = 0.3 + 0.17 * hashCell(cell + neighbour + 3.7).y;
+              vec2 fromCentre = (local - neighbour - 0.5 - (jitter - 0.5) * 0.55) / pebbleRadius;
+              fromCentre.x *= 0.86 + 0.28 * jitter.y;
+              float normalizedDistance = length(fromCentre);
+              if (normalizedDistance < nearestPebble.z) {
+                nearestPebble = vec4(fromCentre, normalizedDistance, hashCell(cell + neighbour + 7.31).x);
+              }
+            }
+          }
+          return nearestPebble;
+        }
+
+        vec3 shadeFloor(vec2 pixel) {
+          vec4 pebble = readPebbles(pixel / 34.0);
+          float grain = fract(sin(dot(floor(pixel), vec2(12.9898, 78.233))) * 43758.5453);
+          vec3 sandColor = uGrout * (0.92 + grain * 0.14);
+          // Contact shadow on the sand just outside each stone, heavier on the lower right.
+          float contactShadow = (1.0 - smoothstep(1.0, 1.45, pebble.z)) * (0.55 + 0.45 * clamp(dot(normalize(pebble.xy + 0.0001), vec2(0.6, 0.8)), 0.0, 1.0));
+          sandColor *= 1.0 - 0.35 * contactShadow;
+          float dome = sqrt(max(0.0, 1.0 - min(pebble.z, 1.0) * min(pebble.z, 1.0)));
+          vec3 stoneNormal = normalize(vec3(pebble.xy * 0.9, dome + 0.15));
+          float lambert = clamp(dot(stoneNormal, normalize(vec3(-0.5, -0.6, 0.65))), 0.0, 1.0);
+          vec3 stoneColor = mix(uPebbleDark, uPebbleLight, pebble.w);
+          stoneColor *= 0.55 + 0.6 * lambert;
+          stoneColor += pow(lambert, 12.0) * 0.12;
+          float stoneMask = 1.0 - smoothstep(0.9, 1.0, pebble.z);
+          return mix(sandColor, stoneColor, stoneMask);
+        }
+
+        vec3 drawPad(vec3 color, vec2 pixel, vec2 centre, float radius, float notchAngle) {
+          vec2 toPixel = pixel - centre;
+          float distanceToCentre = length(toPixel);
+          float angle = atan(toPixel.y, toPixel.x);
+          float notchDelta = abs(mod(angle - notchAngle + 3.14159, 6.28318) - 3.14159);
+          float isNotch = step(notchDelta, 0.32) * step(radius * 0.12, distanceToCentre);
+          // Soft shadow on the pebbles below, offset down and right.
+          float shadowDistance = length(pixel - centre - vec2(7.0, 9.0));
+          color *= 1.0 - 0.32 * (1.0 - smoothstep(radius * 0.8, radius * 1.35, shadowDistance));
+          float padMask = (1.0 - smoothstep(radius - 1.2, radius, distanceToCentre)) * (1.0 - isNotch);
+          float vein = 0.5 * smoothstep(0.93, 1.0, abs(cos(angle * 6.0 - notchAngle * 6.0))) * smoothstep(radius * 0.15, radius * 0.5, distanceToCentre);
+          vec3 padShade = uPadColor * (0.82 + 0.28 * (1.0 - distanceToCentre / radius));
+          padShade = mix(padShade, uPadVeinColor, vein * 0.55);
+          padShade = mix(padShade, uPadColor * 0.6, smoothstep(radius - 3.5, radius - 0.5, distanceToCentre));
+          return mix(color, padShade, padMask);
+        }
+
+        void main() {
+          vec2 textureUv = vec2(vUv.x, 1.0 - vUv.y);
+          vec4 packedNormal = texture2D(uNormalMap, textureUv);
+          vec2 surfaceSlope = packedNormal.xy * 2.0 - 1.0;
+          float surfaceHeight = packedNormal.z * 2.0 - 1.0;
+          vec2 pixel = textureUv * uResolution;
+          vec2 refractedPixel = pixel + surfaceSlope * 26.0;
+
+          vec3 color = shadeFloor(refractedPixel);
+          float depth = smoothstep(-0.1, 1.1, textureUv.y);
+          color = mix(color, uWaterTint, uTintStrength * (0.75 + 0.5 * depth));
+          vec2 lampPixel = uLampPosition * uResolution;
+          float lampDistance = distance(refractedPixel, lampPixel) / max(uResolution.x, uResolution.y);
+          color += uLampColor * uLampStrength * exp(-lampDistance * lampDistance * 7.0);
+          float vignette = smoothstep(0.45, 1.15, length((textureUv - 0.5) * vec2(1.1, 1.0)) * 1.35);
+          color = mix(color, uDeepColor, vignette * 0.55);
+          // Light gathers on crests and thins in troughs, like caustics on the bottom.
+          color *= 1.0 + surfaceHeight * 0.22;
+
+          vec3 surfaceNormal = normalize(vec3(-surfaceSlope * 2.4, 1.0));
+          vec3 halfVector = normalize(normalize(vec3(-0.45, 0.55, 0.7)) + vec3(0.0, 0.0, 1.0));
+          float specular = pow(max(dot(surfaceNormal, halfVector), 0.0), 36.0) * 0.55;
+          color += uSpecularColor * specular;
+
+          vec2 padPixel = pixel + surfaceSlope * 5.0;
+          color = drawPad(color, padPixel, vec2(0.13, 0.1) * uResolution + vec2(0.0, 8.0), 30.0, 0.7);
+          color = drawPad(color, padPixel, vec2(0.88, 0.16) * uResolution, 21.0, 2.6);
+          color = drawPad(color, padPixel, vec2(0.62, 0.05) * uResolution, 14.0, 4.2);
+          gl_FragColor = vec4(color, 1.0);
+        }`;
+        function formatPlaybackTime(totalSeconds) {
+            const wholeSeconds = Math.max(0, Math.round(totalSeconds));
+            return `${Math.floor(wholeSeconds / 60)}:${String(wholeSeconds % 60).padStart(2, '0')}`;
+        }
+        function mount(root, options) {
+            const canvasElement = root.querySelector('[data-ripple-canvas]');
+            const playButton = root.querySelector('[data-play]');
+            const previousButton = root.querySelector('[data-previous]');
+            const nextButton = root.querySelector('[data-next]');
+            const progressInput = root.querySelector('[data-progress]');
+            const volumeInput = root.querySelector('[data-volume]');
+            const elapsedDisplay = root.querySelector('[data-elapsed]');
+            const remainingDisplay = root.querySelector('[data-remaining]');
+            const titleDisplay = root.querySelector('[data-title]');
+            const artistDisplay = root.querySelector('[data-artist]');
+            const volumeDisplay = root.querySelector('[data-volume-value]');
+            const upNextDisplays = Array.from(root.querySelectorAll('[data-up-next]'));
+            const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+            const tracks = options.tracks;
+            const rippleStrength = options.rippleStrength;
+            let trackIndex = 0;
+            let isPlaying = false;
+            let playbackTimerId = 0;
+            let elapsedSeconds = Number(progressInput.value);
+            function paintRangeFill(rangeInput) {
+                const fillPercent = ((Number(rangeInput.value) - Number(rangeInput.min)) / (Number(rangeInput.max) - Number(rangeInput.min))) * 100;
+                rangeInput.style.setProperty('--fill', `${fillPercent.toFixed(1)}%`);
+            }
+            function renderPlayback() {
+                const activeTrack = tracks[trackIndex];
+                progressInput.max = String(activeTrack.durationSeconds);
+                progressInput.value = String(Math.round(elapsedSeconds));
+                progressInput.setAttribute('aria-valuetext', `${formatPlaybackTime(elapsedSeconds)} of ${formatPlaybackTime(activeTrack.durationSeconds)}`);
+                elapsedDisplay.textContent = formatPlaybackTime(elapsedSeconds);
+                remainingDisplay.textContent = `-${formatPlaybackTime(activeTrack.durationSeconds - elapsedSeconds)}`;
+                paintRangeFill(progressInput);
+            }
+            function renderTrack() {
+                const activeTrack = tracks[trackIndex];
+                titleDisplay.textContent = activeTrack.title;
+                artistDisplay.textContent = activeTrack.artist;
+                upNextDisplays.forEach((upNextDisplay, upNextIndex) => {
+                    const upcomingTrack = tracks[(trackIndex + upNextIndex + 1) % tracks.length];
+                    const upNextTitle = upNextDisplay.querySelector('[data-up-next-title]');
+                    const upNextDuration = upNextDisplay.querySelector('[data-up-next-duration]');
+                    if (upNextTitle)
+                        upNextTitle.textContent = upcomingTrack.title;
+                    if (upNextDuration)
+                        upNextDuration.textContent = formatPlaybackTime(upcomingTrack.durationSeconds);
+                });
+                renderPlayback();
+            }
+            function setPlaying(shouldPlay) {
+                isPlaying = shouldPlay;
+                root.toggleAttribute('data-playing', isPlaying);
+                playButton.setAttribute('aria-pressed', String(isPlaying));
+                playButton.setAttribute('aria-label', isPlaying ? 'Pause' : 'Play');
+                window.clearInterval(playbackTimerId);
+                playbackTimerId = 0;
+                if (!isPlaying)
+                    return;
+                playbackTimerId = window.setInterval(() => {
+                    elapsedSeconds += 1;
+                    if (elapsedSeconds >= tracks[trackIndex].durationSeconds) {
+                        trackIndex = (trackIndex + 1) % tracks.length;
+                        elapsedSeconds = 0;
+                        renderTrack();
+                        return;
+                    }
+                    renderPlayback();
+                }, 1000);
+            }
+            // ---- Water surface -------------------------------------------------------
+            const gl = canvasElement.getContext('webgl', { antialias: false, premultipliedAlpha: false, preserveDrawingBuffer: false });
+            let gridColumns = RIPPLE_GRID_COLUMNS;
+            let gridRows = 1;
+            let currentHeights = new Float32Array(1);
+            let previousHeights = new Float32Array(1);
+            let packedNormals = new Uint8Array(4);
+            let canvasWidth = 1;
+            let canvasHeight = 1;
+            let frameId = 0;
+            let isVisible = true;
+            let quietFrameCount = 0;
+            let lastPointer = null;
+            let drawSurface = () => { };
+            function disturbWater(pointX, pointY, amount, radiusInCells) {
+                if (!gl || reducedMotionQuery.matches)
+                    return;
+                const centreColumn = (pointX / canvasWidth) * gridColumns;
+                const centreRow = (pointY / canvasHeight) * gridRows;
+                const reach = Math.ceil(radiusInCells);
+                for (let rowOffset = -reach; rowOffset <= reach; rowOffset++) {
+                    for (let columnOffset = -reach; columnOffset <= reach; columnOffset++) {
+                        const column = Math.round(centreColumn) + columnOffset;
+                        const row = Math.round(centreRow) + rowOffset;
+                        if (column < 1 || row < 1 || column >= gridColumns - 1 || row >= gridRows - 1)
+                            continue;
+                        const cellDistance = Math.hypot(column - centreColumn, row - centreRow);
+                        if (cellDistance > radiusInCells)
+                            continue;
+                        currentHeights[row * gridColumns + column] -= amount * 0.5 * (Math.cos((cellDistance / radiusInCells) * Math.PI) + 1);
+                    }
+                }
+                quietFrameCount = 0;
+                requestFrame();
+            }
+            function disturbAtElement(targetElement, amount) {
+                const rootBounds = root.getBoundingClientRect();
+                const targetBounds = targetElement.getBoundingClientRect();
+                disturbWater(targetBounds.left + targetBounds.width / 2 - rootBounds.left, targetBounds.top + targetBounds.height / 2 - rootBounds.top, amount, 4);
+            }
+            function stepWater() {
+                let largestHeight = 0;
+                for (let row = 1; row < gridRows - 1; row++) {
+                    for (let column = 1; column < gridColumns - 1; column++) {
+                        const cellIndex = row * gridColumns + column;
+                        const neighbourSum = currentHeights[cellIndex - 1] + currentHeights[cellIndex + 1] + currentHeights[cellIndex - gridColumns] + currentHeights[cellIndex + gridColumns];
+                        const nextHeight = (neighbourSum * 0.5 - previousHeights[cellIndex]) * RIPPLE_DAMPING;
+                        previousHeights[cellIndex] = nextHeight;
+                        const absoluteHeight = nextHeight < 0 ? -nextHeight : nextHeight;
+                        if (absoluteHeight > largestHeight)
+                            largestHeight = absoluteHeight;
+                    }
+                }
+                const swapHeights = currentHeights;
+                currentHeights = previousHeights;
+                previousHeights = swapHeights;
+                return largestHeight;
+            }
+            function packSurface() {
+                for (let row = 0; row < gridRows; row++) {
+                    for (let column = 0; column < gridColumns; column++) {
+                        const cellIndex = row * gridColumns + column;
+                        const leftHeight = currentHeights[column > 0 ? cellIndex - 1 : cellIndex];
+                        const rightHeight = currentHeights[column < gridColumns - 1 ? cellIndex + 1 : cellIndex];
+                        const upHeight = currentHeights[row > 0 ? cellIndex - gridColumns : cellIndex];
+                        const downHeight = currentHeights[row < gridRows - 1 ? cellIndex + gridColumns : cellIndex];
+                        const slopeX = Math.max(-1, Math.min(1, (rightHeight - leftHeight) * 0.9));
+                        const slopeY = Math.max(-1, Math.min(1, (downHeight - upHeight) * 0.9));
+                        const height = Math.max(-1, Math.min(1, currentHeights[cellIndex] * 0.8));
+                        packedNormals[cellIndex * 4] = Math.round((slopeX * 0.5 + 0.5) * 255);
+                        packedNormals[cellIndex * 4 + 1] = Math.round((slopeY * 0.5 + 0.5) * 255);
+                        packedNormals[cellIndex * 4 + 2] = Math.round((height * 0.5 + 0.5) * 255);
+                        packedNormals[cellIndex * 4 + 3] = 255;
+                    }
+                }
+            }
+            if (gl) {
+                const compileShader = (shaderType, shaderSource) => {
+                    const shader = gl.createShader(shaderType);
+                    gl.shaderSource(shader, shaderSource);
+                    gl.compileShader(shader);
+                    return shader;
+                };
+                const program = gl.createProgram();
+                gl.attachShader(program, compileShader(gl.VERTEX_SHADER, RIPPLE_VERTEX_SHADER));
+                gl.attachShader(program, compileShader(gl.FRAGMENT_SHADER, RIPPLE_FRAGMENT_SHADER));
+                gl.linkProgram(program);
+                if (gl.getProgramParameter(program, gl.LINK_STATUS)) {
+                    gl.useProgram(program);
+                    const positionBuffer = gl.createBuffer();
+                    gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+                    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+                    const positionLocation = gl.getAttribLocation(program, 'aPosition');
+                    gl.enableVertexAttribArray(positionLocation);
+                    gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
+                    const normalTexture = gl.createTexture();
+                    gl.bindTexture(gl.TEXTURE_2D, normalTexture);
+                    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+                    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+                    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+                    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+                    const uniformLocation = (uniformName) => gl.getUniformLocation(program, uniformName);
+                    const palette = options.palette;
+                    gl.uniform3fv(uniformLocation('uPebbleLight'), palette.pebbleLight);
+                    gl.uniform3fv(uniformLocation('uPebbleDark'), palette.pebbleDark);
+                    gl.uniform3fv(uniformLocation('uGrout'), palette.grout);
+                    gl.uniform3fv(uniformLocation('uWaterTint'), palette.waterTint);
+                    gl.uniform1f(uniformLocation('uTintStrength'), palette.tintStrength);
+                    gl.uniform3fv(uniformLocation('uDeepColor'), palette.deepColor);
+                    gl.uniform3fv(uniformLocation('uSpecularColor'), palette.specularColor);
+                    gl.uniform3fv(uniformLocation('uLampColor'), palette.lampColor);
+                    gl.uniform2fv(uniformLocation('uLampPosition'), palette.lampPosition);
+                    gl.uniform1f(uniformLocation('uLampStrength'), palette.lampStrength);
+                    gl.uniform3fv(uniformLocation('uPadColor'), palette.padColor);
+                    gl.uniform3fv(uniformLocation('uPadVeinColor'), palette.padVeinColor);
+                    const resolutionLocation = uniformLocation('uResolution');
+                    drawSurface = () => {
+                        packSurface();
+                        gl.bindTexture(gl.TEXTURE_2D, normalTexture);
+                        gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+                        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gridColumns, gridRows, 0, gl.RGBA, gl.UNSIGNED_BYTE, packedNormals);
+                        gl.viewport(0, 0, canvasElement.width, canvasElement.height);
+                        gl.uniform2f(resolutionLocation, canvasWidth, canvasHeight);
+                        gl.drawArrays(gl.TRIANGLES, 0, 3);
+                    };
+                    root.setAttribute('data-water-ready', '');
+                }
+            }
+            function resizeSurface() {
+                const bounds = root.getBoundingClientRect();
+                canvasWidth = Math.max(1, bounds.width);
+                canvasHeight = Math.max(1, bounds.height);
+                const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+                canvasElement.width = Math.round(canvasWidth * pixelRatio);
+                canvasElement.height = Math.round(canvasHeight * pixelRatio);
+                gridColumns = RIPPLE_GRID_COLUMNS;
+                gridRows = Math.max(8, Math.round((RIPPLE_GRID_COLUMNS * canvasHeight) / canvasWidth));
+                currentHeights = new Float32Array(gridColumns * gridRows);
+                previousHeights = new Float32Array(gridColumns * gridRows);
+                packedNormals = new Uint8Array(gridColumns * gridRows * 4);
+                drawSurface();
+            }
+            function stepFrame() {
+                frameId = 0;
+                const largestHeight = Math.max(stepWater(), stepWater());
+                drawSurface();
+                quietFrameCount = largestHeight < RIPPLE_REST_THRESHOLD ? quietFrameCount + 1 : 0;
+                if (quietFrameCount > 20) {
+                    // The pond has settled: flatten it exactly and stop drawing until the next touch.
+                    currentHeights.fill(0);
+                    previousHeights.fill(0);
+                    drawSurface();
+                    return;
+                }
+                requestFrame();
+            }
+            function requestFrame() {
+                if (frameId || !isVisible || !gl || reducedMotionQuery.matches)
+                    return;
+                frameId = requestAnimationFrame(stepFrame);
+            }
+            function handlePointerMove(pointerEvent) {
+                const bounds = root.getBoundingClientRect();
+                const pointerX = pointerEvent.clientX - bounds.left;
+                const pointerY = pointerEvent.clientY - bounds.top;
+                const now = performance.now();
+                if (lastPointer) {
+                    const travel = Math.hypot(pointerX - lastPointer.x, pointerY - lastPointer.y);
+                    const speed = travel / Math.max(8, now - lastPointer.time);
+                    const stepCount = Math.min(6, Math.max(1, Math.ceil(travel / 10)));
+                    const amount = Math.min(1.6, 0.3 + speed * 0.6) * rippleStrength;
+                    for (let stepIndex = 1; stepIndex <= stepCount; stepIndex++) {
+                        const stepX = lastPointer.x + ((pointerX - lastPointer.x) * stepIndex) / stepCount;
+                        const stepY = lastPointer.y + ((pointerY - lastPointer.y) * stepIndex) / stepCount;
+                        disturbWater(stepX, stepY, amount / stepCount, 3);
+                    }
+                }
+                lastPointer = { x: pointerX, y: pointerY, time: now };
+            }
+            function handlePointerDown(pointerEvent) {
+                const bounds = root.getBoundingClientRect();
+                disturbWater(pointerEvent.clientX - bounds.left, pointerEvent.clientY - bounds.top, 1.6 * rippleStrength, 3.4);
+            }
+            function handlePointerLeave() {
+                lastPointer = null;
+            }
+            function handlePlayClick() {
+                setPlaying(!isPlaying);
+                disturbAtElement(playButton, 2.2 * rippleStrength);
+            }
+            function changeTrack(trackStep, sourceButton) {
+                trackIndex = (trackIndex + trackStep + tracks.length) % tracks.length;
+                elapsedSeconds = 0;
+                renderTrack();
+                disturbAtElement(sourceButton, 1.4 * rippleStrength);
+            }
+            function handlePreviousClick() {
+                if (elapsedSeconds > 3) {
+                    elapsedSeconds = 0;
+                    renderPlayback();
+                    disturbAtElement(previousButton, 1.1 * rippleStrength);
+                    return;
+                }
+                changeTrack(-1, previousButton);
+            }
+            function handleNextClick() {
+                changeTrack(1, nextButton);
+            }
+            function handleProgressInput() {
+                elapsedSeconds = Number(progressInput.value);
+                renderPlayback();
+            }
+            function handleVolumeInput() {
+                volumeDisplay.textContent = `${volumeInput.value}%`;
+                paintRangeFill(volumeInput);
+                const rootBounds = root.getBoundingClientRect();
+                const volumeBounds = volumeInput.getBoundingClientRect();
+                const thumbX = volumeBounds.left - rootBounds.left + (volumeBounds.width * Number(volumeInput.value)) / 100;
+                disturbWater(thumbX, volumeBounds.top - rootBounds.top + volumeBounds.height / 2, (0.25 + Number(volumeInput.value) / 140) * rippleStrength, 2.2);
+            }
+            function handleReducedMotionChange() {
+                if (frameId)
+                    cancelAnimationFrame(frameId);
+                frameId = 0;
+                currentHeights.fill(0);
+                previousHeights.fill(0);
+                drawSurface();
+            }
+            renderTrack();
+            paintRangeFill(volumeInput);
+            resizeSurface();
+            const resizeObserver = 'ResizeObserver' in window ? new ResizeObserver(resizeSurface) : null;
+            resizeObserver?.observe(root);
+            const visibilityObserver = 'IntersectionObserver' in window
+                ? new IntersectionObserver(([visibilityEntry]) => {
+                    isVisible = visibilityEntry.isIntersecting;
+                    if (!isVisible && frameId) {
+                        cancelAnimationFrame(frameId);
+                        frameId = 0;
+                    }
+                    else if (isVisible && quietFrameCount <= 20)
+                        requestFrame();
+                })
+                : null;
+            visibilityObserver?.observe(root);
+            root.addEventListener('pointermove', handlePointerMove);
+            root.addEventListener('pointerdown', handlePointerDown);
+            root.addEventListener('pointerleave', handlePointerLeave);
+            playButton.addEventListener('click', handlePlayClick);
+            previousButton.addEventListener('click', handlePreviousClick);
+            nextButton.addEventListener('click', handleNextClick);
+            progressInput.addEventListener('input', handleProgressInput);
+            volumeInput.addEventListener('input', handleVolumeInput);
+            reducedMotionQuery.addEventListener('change', handleReducedMotionChange);
+            return () => {
+                if (frameId)
+                    cancelAnimationFrame(frameId);
+                window.clearInterval(playbackTimerId);
+                resizeObserver?.disconnect();
+                visibilityObserver?.disconnect();
+                root.removeEventListener('pointermove', handlePointerMove);
+                root.removeEventListener('pointerdown', handlePointerDown);
+                root.removeEventListener('pointerleave', handlePointerLeave);
+                playButton.removeEventListener('click', handlePlayClick);
+                previousButton.removeEventListener('click', handlePreviousClick);
+                nextButton.removeEventListener('click', handleNextClick);
+                progressInput.removeEventListener('input', handleProgressInput);
+                volumeInput.removeEventListener('input', handleVolumeInput);
+                reducedMotionQuery.removeEventListener('change', handleReducedMotionChange);
+            };
+        }
+
+        mount(document.querySelector('[data-tessera-root]'), {"rippleStrength":1,"tracks":[{"title":"Still Water Hours","artist":"Lumen Reed · Shoreline Sessions","durationSeconds":228},{"title":"Stone, Then Current","artist":"Lumen Reed · Shoreline Sessions","durationSeconds":246},{"title":"Moss at Dusk","artist":"Halde & Fen · Low Tide","durationSeconds":198},{"title":"Lantern Under Glass","artist":"Halde & Fen · Low Tide","durationSeconds":211}],"palette":{"pebbleLight":[0.42,0.4,0.38],"pebbleDark":[0.13,0.13,0.15],"grout":[0.14,0.12,0.1],"waterTint":[0.03,0.12,0.16],"tintStrength":0.45,"deepColor":[0,0.02,0.04],"specularColor":[0.85,0.9,1],"lampColor":[1,0.62,0.25],"lampPosition":[0.24,0.22],"lampStrength":0.75,"padColor":[0.12,0.24,0.16],"padVeinColor":[0.3,0.45,0.28]}})
+      })()
+    </script>
+  </body>
+</html>
