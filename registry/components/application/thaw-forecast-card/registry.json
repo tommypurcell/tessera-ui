@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "name": "application-thaw-forecast-card",
+  "title": "Thaw Forecast Card",
+  "description": "A frost forecast card behind a frozen pane: scrubbing the hour thaws or refreezes the glass to match that hour's temperature, melting from the sunny side first and leaving beads of melt water at the edge, while the pointer warms a clear patch that frosts back over.",
+  "category": "application/weather",
+  "section": "data-display",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "weather",
+    "frost",
+    "forecast",
+    "temperature",
+    "chart",
+    "scrubber",
+    "canvas",
+    "glass",
+    "garden"
+  ],
+  "useWhen": [
+    "A weather, gardening, farming or road-conditions app needs to show when frost clears, and scrubbing time should make the answer visible.",
+    "A forecast card wants a temperature line with a scrubber whose state is felt in the backdrop, not only read in the numbers.",
+    "You want a cold-weather hero card with a touch toy that never moves on its own."
+  ],
+  "avoidWhen": [
+    "You need several days or many metrics at once; use `application-weather-widget` or `application-weather-forecast-row`.",
+    "The weather is rain; use `application-rain-glass-panel`.",
+    "The frost metaphor does not fit the data, such as a warm-season forecast."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The 460 px card fills its container; the chart panel spans the width minus 12 px gutters and its SVG line stretches with it while the marker stays round. The frost mask is computed at half resolution and every canvas resizes with a ResizeObserver.",
+  "accessibility": [
+    "The forecast time is a native range input with a label and an aria-valuetext of time and temperature; the advice line is aria-live polite.",
+    "The canvas is decorative and aria-hidden; every number it implies is in text.",
+    "Under prefers-reduced-motion the glass jumps to the new coverage with no easing and the pointer does not melt it."
+  ],
+  "compatibleWith": [
+    "application-weather-widget",
+    "application-weather-forecast-row",
+    "application-rain-glass-panel",
+    "application-sensor-reading-card"
+  ],
+  "variants": [
+    {
+      "id": "thaw-forecast-card-1",
+      "title": "Morning frost",
+      "description": "Dawn garden behind a white frosted pane with fern-like ice feathers and a white chart panel.",
+      "source": {
+        "html": "../../../../public/examples/application/thaw-forecast-card/1.html",
+        "tsx": "tsx/ThawForecastCardVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "frozen",
+        "thawing",
+        "clear",
+        "warming",
+        "reduced-motion"
+      ],
+      "accessibility": [
+        "Slate-950 and slate-600 text keep AA contrast on the white haze and the white/65 panel."
+      ]
+    },
+    {
+      "id": "thaw-forecast-card-1-dark",
+      "title": "Night frost (Dark)",
+      "description": "Indigo night behind blue-white ice feathers, a faint ember sunrise and a smoked chart panel with sky-300 data.",
+      "source": {
+        "html": "../../../../public/examples/application/thaw-forecast-card/1-dark.html",
+        "tsx": "tsx/ThawForecastCardVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "frozen",
+        "thawing",
+        "clear",
+        "warming",
+        "reduced-motion"
+      ],
+      "accessibility": [
+        "White and slate-300 text on slate-950/60 keep AA contrast; the sky-300 line is bright enough on the dark panel."
+      ]
+    }
+  ]
+}
