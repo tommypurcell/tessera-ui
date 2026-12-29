@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "name": "application-upgrade-unlock-moment",
+  "title": "Upgrade Unlock Moment",
+  "description": "A post-purchase unlock panel: the plan name sits as a big hollow wordmark until unlocking floods it with violet liquid that rises on a settling wave, one sheen crosses the letters, feature chips flip from locked to unlocked in turn and the button becomes the next step.",
+  "category": "application/commerce",
+  "section": "commerce",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "upgrade",
+    "unlock",
+    "paywall",
+    "post-purchase",
+    "plan",
+    "wordmark",
+    "liquid",
+    "pricing",
+    "success",
+    "svg"
+  ],
+  "useWhen": [
+    "The screen people land on right after checkout or a trial upgrade, where the plan name should feel earned (set autoPlay).",
+    "An in-app upgrade sheet where pressing the button should turn into a short, celebratory confirmation without a modal stack.",
+    "You want a brand moment built from your plan name and four feature names, with no images or video to ship."
+  ],
+  "avoidWhen": [
+    "You are comparing plans before purchase; use `application-plan-comparison-row` or a pricing section.",
+    "The checkout itself (payment fields, totals); use `application-checkout-order-summary`.",
+    "Plan names longer than one or two short words, which make the wordmark too small to read."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The panel is fluid up to 400 px; the wordmark viewBox is fitted to the real letters so any plan name fills the width, chips stay in a two-column grid down to 300 px with truncation, and the button is full width.",
+  "accessibility": [
+    "The wordmark is an SVG with role img and the plan name as its label; chip back faces are aria-hidden so each feature is read once.",
+    "Unlocking announces the plan and its features in a polite live region and moves focus to the new primary button, since the unlock button goes away.",
+    "Reduce Motion fills the letters and flips the chips instantly; the replay button is only focusable once unlocked."
+  ],
+  "compatibleWith": [
+    "application-plan-billing-card",
+    "application-plan-comparison-row",
+    "application-checkout-order-summary"
+  ],
+  "variants": [
+    {
+      "id": "upgrade-unlock-moment-1",
+      "title": "Upgrade Unlock Moment",
+      "description": "A white panel with a hollow Studio wordmark, four locked feature chips and a violet Unlock Studio button with a $12/mo pill.",
+      "source": {
+        "html": "../../../../public/examples/application/upgrade-unlock-moment/1.html",
+        "tsx": "tsx/UpgradeUnlockMomentVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "locked",
+        "unlocking",
+        "unlocked",
+        "hover",
+        "focus-visible"
+      ],
+      "accessibility": [
+        "Locked and unlocked chips differ by icon (lock or check) as well as color."
+      ]
+    },
+    {
+      "id": "upgrade-unlock-moment-1-dark",
+      "title": "Upgrade Unlock Moment (Dark)",
+      "description": "A charcoal panel on the #0e0e0f page; the liquid runs lavender to deep violet and the next-step button turns white.",
+      "source": {
+        "html": "../../../../public/examples/application/upgrade-unlock-moment/1-dark.html",
+        "tsx": "tsx/UpgradeUnlockMomentVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "locked",
+        "unlocking",
+        "unlocked",
+        "hover",
+        "focus-visible"
+      ],
+      "accessibility": [
+        "Violet-300 text on the tinted chips keeps AA contrast on gray-900."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en" class="dark bg-gray-950 font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Upgrade Unlock Moment (dark)</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-xl bg-gray-950 px-4 py-6 sm:p-8">
+    <section data-tessera-root data-state="locked" class="uum relative mx-auto w-full max-w-[400px] overflow-hidden rounded-[28px] px-5 pt-5 pb-5 sm:px-6 sm:pt-6" aria-label="Upgrade">
+      <style>.uum{background:#151516;box-shadow:0 0 0 1px rgba(255,255,255,0.02), 0 30px 60px -28px rgba(0,0,0,0.9),inset 0 0 0 1px rgba(255,255,255,0.08)}
+    .uum-halo{background:radial-gradient(120% 70% at 50% 0%, rgba(139,92,246,0.22), rgba(139,92,246,0) 62%);opacity:0;transition:opacity 900ms ease}
+    .uum[data-state=unlocked] .uum-halo{opacity:1}
+    .uum-swap{display:grid}
+    .uum-swap>*{grid-area:1/1;transition:opacity 380ms ease,transform 520ms cubic-bezier(.2,.8,.2,1),filter 380ms ease}
+    .uum [data-when=unlocked]{opacity:0;transform:translateY(6px);filter:blur(3px);pointer-events:none}
+    .uum[data-state=unlocked] [data-when=unlocked]{opacity:1;transform:none;filter:none;pointer-events:auto}
+    .uum[data-state=unlocked] [data-when=locked]{opacity:0;transform:translateY(-6px);filter:blur(3px);pointer-events:none}
+    .uum-chip{perspective:600px}
+    .uum-chip-inner{position:relative;display:block;height:40px;transform-style:preserve-3d;transition:transform 640ms cubic-bezier(.3,1.35,.5,1)}
+    .uum-chip[data-unlocked] .uum-chip-inner{transform:rotateX(180deg)}
+    .uum-face{position:absolute;inset:0;display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:12px;font-size:12.5px;font-weight:500;white-space:nowrap;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+    .uum-front{background:#1c1c1f;color:#77777d;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.07)}
+    .uum-back{background:rgba(139,92,246,0.14);color:#c4b5fd;box-shadow:inset 0 0 0 1px rgba(167,139,250,0.35);transform:rotateX(180deg)}
+    .uum-glow{transition:opacity 420ms ease}
+    @media (prefers-reduced-motion:reduce){.uum-chip-inner,.uum-swap>*,.uum-halo{transition:none}}</style>
+      <div class="uum-halo pointer-events-none absolute inset-0" aria-hidden="true"></div>
+      <div class="relative flex items-center justify-between">
+        <div class="uum-swap text-[12px] font-semibold tracking-wide uppercase">
+          <p data-when="locked" class="flex items-center gap-1.5 text-gray-400"><svg class="size-3.5 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.8" /><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7" /></svg><span data-plan-eyebrow>Studio plan</span></p>
+          <p data-when="unlocked" class="flex items-center gap-1.5 text-violet-300"><span class="grid size-4 place-items-center rounded-full bg-violet-400 text-gray-950"><svg class="size-2.5" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 6.3 2.2 2.2 4.8-5" /></svg></span>Unlocked</p>
+        </div>
+        <button type="button" data-replay class="grid size-8 place-items-center rounded-full opacity-0 pointer-events-none transition-opacity text-gray-500 hover:bg-white/10 hover:text-gray-200 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-violet-400" aria-label="Replay unlock" tabindex="-1"><svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.6-3.7M3 3v2.8h2.8" /></svg></button>
+      </div>
+      <svg data-wordmark class="relative mt-3 block h-auto w-full overflow-visible" viewBox="0 0 400 130" role="img" aria-label="Studio">
+        <defs>
+          <clipPath id="uum-letters"><text data-word x="200" y="104" text-anchor="middle" font-size="124" font-weight="800" letter-spacing="-1.5" font-family="Google Sans Flex, ui-sans-serif, system-ui, sans-serif">Studio</text></clipPath>
+          <linearGradient id="uum-liquid" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f5f3ff" />
+            <stop offset="0.16" stop-color="#a78bfa" />
+            <stop offset="0.6" stop-color="#6d28d9" />
+            <stop offset="1" stop-color="#2a1460" />
+          </linearGradient>
+          <linearGradient id="uum-sheen" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#ffffff" stop-opacity="0" />
+            <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.85" />
+            <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="uum-hollow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2b31" /><stop offset="1" stop-color="#202025" /></linearGradient>
+          <filter id="uum-soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14" /></filter>
+        </defs>
+        <text data-word class="uum-hollow" fill="url(#uum-hollow)" x="200" y="104" text-anchor="middle" font-size="124" font-weight="800" letter-spacing="-1.5" font-family="Google Sans Flex, ui-sans-serif, system-ui, sans-serif">Studio</text>
+        <g clip-path="url(#uum-letters)">
+          <path data-liquid fill="url(#uum-liquid)" d="M0 0" />
+          <ellipse data-glow class="uum-glow" cx="200" cy="40" rx="62" ry="42" fill="#ffffff" opacity="0" filter="url(#uum-soft)" />
+          <rect data-sheen x="-140" y="-20" width="110" height="180" fill="url(#uum-sheen)" opacity="0" />
+        </g>
+      </svg>
+      <div class="uum-swap relative mt-3">
+        <div data-when="locked">
+          <p class="text-[16px] leading-snug font-medium tracking-[-0.01em] text-gray-50">Everything you make, without limits.</p>
+          <p class="mt-1 text-[13px] text-gray-400">Cancel anytime. Your work stays yours.</p>
+        </div>
+        <div data-when="unlocked">
+          <p class="text-[16px] leading-snug font-medium tracking-[-0.01em] text-gray-50"><span data-plan-welcome>Studio</span> is yours. Go make something.</p>
+          <p class="mt-1 text-[13px] text-gray-400">A receipt is on its way to your inbox.</p>
+        </div>
+      </div>
+      <ul data-chip-list class="relative mt-4 grid grid-cols-2 gap-2" aria-label="Plan features"><li class="uum-chip" data-chip><span class="uum-chip-inner"><span class="uum-face uum-front"><svg class="size-3.5 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.8" /><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7" /></svg><span data-chip-label class="truncate">No limits</span></span><span class="uum-face uum-back" aria-hidden="true"><svg class="size-3.5 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg><span data-chip-label class="truncate">No limits</span></span></span></li><li class="uum-chip" data-chip><span class="uum-chip-inner"><span class="uum-face uum-front"><svg class="size-3.5 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.8" /><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7" /></svg><span data-chip-label class="truncate">4K export</span></span><span class="uum-face uum-back" aria-hidden="true"><svg class="size-3.5 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg><span data-chip-label class="truncate">4K export</span></span></span></li><li class="uum-chip" data-chip><span class="uum-chip-inner"><span class="uum-face uum-front"><svg class="size-3.5 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.8" /><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7" /></svg><span data-chip-label class="truncate">Full history</span></span><span class="uum-face uum-back" aria-hidden="true"><svg class="size-3.5 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg><span data-chip-label class="truncate">Full history</span></span></span></li><li class="uum-chip" data-chip><span class="uum-chip-inner"><span class="uum-face uum-front"><svg class="size-3.5 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.8" /><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7" /></svg><span data-chip-label class="truncate">Priority help</span></span><span class="uum-face uum-back" aria-hidden="true"><svg class="size-3.5 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg><span data-chip-label class="truncate">Priority help</span></span></span></li></ul>
+      <div class="uum-swap relative mt-5">
+        <button type="button" data-unlock-button data-when="locked" class="flex h-12 w-full items-center justify-center gap-2 rounded-2xl text-[15px] font-semibold transition-[background-color,transform] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 bg-violet-500 text-white hover:bg-violet-400 focus-visible:outline-violet-400 shadow-[0_10px_30px_-12px_rgba(139,92,246,0.8)]"><span data-unlock-label>Unlock Studio</span><span class="rounded-full bg-white/15 px-2 py-0.5 text-[12px] font-medium tabular-nums" data-price-label>$12/mo</span></button>
+        <button type="button" data-continue-button data-when="unlocked" class="flex h-12 w-full items-center justify-center gap-2 rounded-2xl text-[15px] font-semibold transition-[background-color,transform] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 bg-white text-gray-950 hover:bg-gray-200 focus-visible:outline-white" tabindex="-1">Start creating<svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8h9M8.5 4l4 4-4 4" /></svg></button>
+      </div>
+      <p data-live-region class="sr-only" aria-live="polite"></p>
+    </section>
+    <script>
+      ;(function () {
+        "use strict";
+        const DEFAULT_FEATURES = ['No limits', '4K export', 'Full history', 'Priority help'];
+        const LIQUID_RISE_MS = 1500;
+        const SHEEN_START_MS = 1150;
+        const SHEEN_DURATION_MS = 900;
+        const CHIP_START_MS = 620;
+        const CHIP_STAGGER_MS = 150;
+        const TIMELINE_END_MS = 2150;
+        const CONFIRM_DELAY_MS = 380;
+        function mount(root, options) {
+            const wordmarkElement = root.querySelector('[data-wordmark]');
+            const wordElements = Array.from(root.querySelectorAll('[data-word]'));
+            const hollowWord = root.querySelector('text.uum-hollow');
+            const liquidPath = root.querySelector('[data-liquid]');
+            const glowEllipse = root.querySelector('[data-glow]');
+            const sheenRect = root.querySelector('[data-sheen]');
+            const chipElements = Array.from(root.querySelectorAll('[data-chip]'));
+            const unlockButton = root.querySelector('[data-unlock-button]');
+            const unlockLabel = root.querySelector('[data-unlock-label]');
+            const continueButton = root.querySelector('[data-continue-button]');
+            const replayButton = root.querySelector('[data-replay]');
+            const liveRegion = root.querySelector('[data-live-region]');
+            const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let letterBounds = { left: 0, right: 400, top: 10, bottom: 110 };
+            let timelineFrameId = 0;
+            let glowFrameId = 0;
+            let confirmTimerId = 0;
+            let isUnlocked = false;
+            let isPlaying = false;
+            let isDisposed = false;
+            const glowTarget = { x: 200, y: 50 };
+            const glowCurrent = { x: 200, y: 50 };
+            // Give every SVG id a per-instance suffix so two panels on one page never share a gradient.
+            const idSuffix = Math.random().toString(36).slice(2, 7);
+            root.querySelectorAll('[id]').forEach((idElement) => {
+                const originalId = idElement.id;
+                idElement.id = `${originalId}-${idSuffix}`;
+                root.querySelectorAll('[fill], [clip-path], [filter]').forEach((referencingElement) => {
+                    for (const attributeName of ['fill', 'clip-path', 'filter']) {
+                        if (referencingElement.getAttribute(attributeName) === `url(#${originalId})`)
+                            referencingElement.setAttribute(attributeName, `url(#${originalId}-${idSuffix})`);
+                    }
+                });
+            });
+            const shownFeatures = options.features.slice(0, chipElements.length);
+            chipElements.forEach((chipElement, chipIndex) => {
+                chipElement.hidden = chipIndex >= shownFeatures.length;
+                chipElement.querySelectorAll('[data-chip-label]').forEach((labelElement) => { labelElement.textContent = shownFeatures[chipIndex] || ''; });
+            });
+            wordElements.forEach((wordElement) => { wordElement.textContent = options.planName; });
+            wordmarkElement.setAttribute('aria-label', options.planName);
+            root.querySelector('[data-plan-eyebrow]').textContent = `${options.planName} plan`;
+            root.querySelector('[data-plan-welcome]').textContent = options.planName;
+            root.querySelector('[data-price-label]').textContent = options.priceLabel;
+            unlockLabel.textContent = `Unlock ${options.planName}`;
+            // Frame the viewBox around the real letters, so any plan name fills the width.
+            function fitWordmark() {
+                try {
+                    const box = hollowWord.getBBox();
+                    if (!box.width)
+                        return;
+                    const padding = 6;
+                    wordmarkElement.setAttribute('viewBox', `${box.x - padding} ${box.y - padding} ${box.width + padding * 2} ${box.height + padding * 2}`);
+                    letterBounds = { left: box.x - padding, right: box.x + box.width + padding, top: box.y, bottom: box.y + box.height };
+                    glowCurrent.x = glowTarget.x = (letterBounds.left + letterBounds.right) / 2;
+                    glowCurrent.y = glowTarget.y = letterBounds.top + 20;
+                    sheenRect.setAttribute('y', String(letterBounds.top - 30));
+                    sheenRect.setAttribute('height', String(letterBounds.bottom - letterBounds.top + 60));
+                    if (isUnlocked)
+                        liquidPath.setAttribute('d', buildLiquidPath(letterBounds.top - 20, 0, 0));
+                }
+                catch (measureError) {
+                    // getBBox throws while the SVG is not rendered (display: none); the default viewBox still works.
+                }
+            }
+            function buildLiquidPath(levelY, amplitude, phase) {
+                const startX = letterBounds.left - 40;
+                const endX = letterBounds.right + 40;
+                const floorY = letterBounds.bottom + 40;
+                let pathData = `M${startX} ${floorY} L${startX} ${levelY}`;
+                for (let pointX = startX; pointX <= endX; pointX += 6) {
+                    const waveY = levelY + Math.sin(pointX / 26 + phase) * amplitude + Math.sin(pointX / 11 - phase * 1.6) * amplitude * 0.35;
+                    pathData += ` L${pointX.toFixed(1)} ${waveY.toFixed(2)}`;
+                }
+                return `${pathData} L${endX} ${floorY} Z`;
+            }
+            function easeOutCubic(progress) {
+                return 1 - Math.pow(1 - progress, 3);
+            }
+            function easeInOutSine(progress) {
+                return -(Math.cos(Math.PI * progress) - 1) / 2;
+            }
+            function setChipsUnlocked(unlockedCount) {
+                chipElements.forEach((chipElement, chipIndex) => {
+                    chipElement.toggleAttribute('data-unlocked', chipIndex < unlockedCount);
+                });
+            }
+            function showUnlockedControls() {
+                root.dataset.state = 'unlocked';
+                unlockButton.tabIndex = -1;
+                continueButton.tabIndex = 0;
+                replayButton.tabIndex = 0;
+                replayButton.style.opacity = '1';
+                replayButton.style.pointerEvents = 'auto';
+            }
+            function finishUnlock() {
+                isPlaying = false;
+                liquidPath.setAttribute('d', buildLiquidPath(letterBounds.top - 20, 0, 0));
+                sheenRect.setAttribute('opacity', '0');
+                setChipsUnlocked(chipElements.length);
+                showUnlockedControls();
+                liveRegion.textContent = `${options.planName} unlocked. ${shownFeatures.join(', ')} are now on.`;
+                if (root.contains(document.activeElement) || document.activeElement === document.body)
+                    continueButton.focus({ preventScroll: true });
+            }
+            // One timeline: the liquid rises with a wave that settles flat, the chips flip in turn, one sheen crosses.
+            function playUnlock() {
+                if (isUnlocked || isPlaying)
+                    return;
+                isUnlocked = true;
+                isPlaying = true;
+                unlockLabel.textContent = 'Unlocking…';
+                unlockButton.disabled = true;
+                confirmTimerId = window.setTimeout(() => {
+                    unlockButton.disabled = false;
+                    unlockLabel.textContent = `Unlock ${options.planName}`;
+                    if (isReducedMotion) {
+                        finishUnlock();
+                        return;
+                    }
+                    const startTime = performance.now();
+                    const renderFrame = (frameTime) => {
+                        if (isDisposed)
+                            return;
+                        const elapsed = frameTime - startTime;
+                        const riseProgress = Math.min(1, elapsed / LIQUID_RISE_MS);
+                        const levelY = letterBounds.bottom + 12 + (letterBounds.top - 20 - (letterBounds.bottom + 12)) * easeOutCubic(riseProgress);
+                        const amplitude = 8 * Math.pow(1 - riseProgress, 1.4);
+                        liquidPath.setAttribute('d', buildLiquidPath(levelY, amplitude, elapsed * 0.0068));
+                        if (elapsed > 320 && root.dataset.state !== 'unlocked')
+                            showUnlockedControls();
+                        setChipsUnlocked(Math.max(0, Math.floor((elapsed - CHIP_START_MS) / CHIP_STAGGER_MS) + 1));
+                        const sheenProgress = (elapsed - SHEEN_START_MS) / SHEEN_DURATION_MS;
+                        if (sheenProgress > 0 && sheenProgress < 1) {
+                            const sheenX = letterBounds.left - 150 + (letterBounds.right - letterBounds.left + 200) * easeInOutSine(sheenProgress);
+                            sheenRect.setAttribute('x', sheenX.toFixed(1));
+                            sheenRect.setAttribute('transform', `skewX(-16)`);
+                            sheenRect.setAttribute('opacity', (Math.sin(sheenProgress * Math.PI) * 0.75).toFixed(3));
+                        }
+                        if (elapsed >= TIMELINE_END_MS) {
+                            finishUnlock();
+                            return;
+                        }
+                        timelineFrameId = requestAnimationFrame(renderFrame);
+                    };
+                    timelineFrameId = requestAnimationFrame(renderFrame);
+                }, isReducedMotion ? 0 : CONFIRM_DELAY_MS);
+            }
+            // Replay drains the letters and flips the chips back, so the moment can be seen again.
+            function resetToLocked() {
+                if (isPlaying)
+                    return;
+                isUnlocked = false;
+                root.dataset.state = 'locked';
+                setChipsUnlocked(0);
+                replayButton.style.opacity = '0';
+                replayButton.style.pointerEvents = 'none';
+                replayButton.tabIndex = -1;
+                continueButton.tabIndex = -1;
+                unlockButton.tabIndex = 0;
+                liveRegion.textContent = '';
+                unlockButton.focus({ preventScroll: true });
+                if (isReducedMotion) {
+                    liquidPath.setAttribute('d', 'M0 0');
+                    return;
+                }
+                const startTime = performance.now();
+                const drainFrame = (frameTime) => {
+                    if (isDisposed)
+                        return;
+                    const drainProgress = Math.min(1, (frameTime - startTime) / 620);
+                    const levelY = letterBounds.top - 20 + (letterBounds.bottom + 14 - (letterBounds.top - 20)) * easeInOutSine(drainProgress);
+                    liquidPath.setAttribute('d', buildLiquidPath(levelY, 4 * Math.sin(drainProgress * Math.PI), frameTime * 0.006));
+                    if (drainProgress < 1)
+                        timelineFrameId = requestAnimationFrame(drainFrame);
+                    else
+                        liquidPath.setAttribute('d', 'M0 0');
+                };
+                timelineFrameId = requestAnimationFrame(drainFrame);
+            }
+            // A soft light inside the letters eases toward the pointer and stops when it arrives.
+            function stepGlow() {
+                glowCurrent.x += (glowTarget.x - glowCurrent.x) * 0.14;
+                glowCurrent.y += (glowTarget.y - glowCurrent.y) * 0.14;
+                glowEllipse.setAttribute('cx', glowCurrent.x.toFixed(1));
+                glowEllipse.setAttribute('cy', glowCurrent.y.toFixed(1));
+                if (Math.abs(glowTarget.x - glowCurrent.x) + Math.abs(glowTarget.y - glowCurrent.y) > 0.4)
+                    glowFrameId = requestAnimationFrame(stepGlow);
+                else
+                    glowFrameId = 0;
+            }
+            function handlePointerMove(pointerEvent) {
+                if (isReducedMotion)
+                    return;
+                const screenMatrix = wordmarkElement.getScreenCTM();
+                if (!screenMatrix)
+                    return;
+                const svgPoint = new DOMPoint(pointerEvent.clientX, pointerEvent.clientY).matrixTransform(screenMatrix.inverse());
+                glowTarget.x = svgPoint.x;
+                glowTarget.y = Math.max(letterBounds.top - 10, Math.min(letterBounds.bottom + 10, svgPoint.y));
+                glowEllipse.setAttribute('opacity', isUnlocked ? '0.6' : '0.4');
+                if (!glowFrameId)
+                    glowFrameId = requestAnimationFrame(stepGlow);
+            }
+            function handlePointerLeave() {
+                glowEllipse.setAttribute('opacity', '0');
+            }
+            const handleUnlockClick = () => playUnlock();
+            const handleReplayClick = () => resetToLocked();
+            fitWordmark();
+            if (document.fonts && document.fonts.ready)
+                document.fonts.ready.then(() => { if (!isDisposed)
+                    fitWordmark(); });
+            unlockButton.addEventListener('click', handleUnlockClick);
+            replayButton.addEventListener('click', handleReplayClick);
+            root.addEventListener('pointermove', handlePointerMove);
+            root.addEventListener('pointerleave', handlePointerLeave);
+            if (options.autoPlay)
+                playUnlock();
+            return () => {
+                isDisposed = true;
+                cancelAnimationFrame(timelineFrameId);
+                cancelAnimationFrame(glowFrameId);
+                window.clearTimeout(confirmTimerId);
+                unlockButton.removeEventListener('click', handleUnlockClick);
+                replayButton.removeEventListener('click', handleReplayClick);
+                root.removeEventListener('pointermove', handlePointerMove);
+                root.removeEventListener('pointerleave', handlePointerLeave);
+            };
+        }
+        document.querySelectorAll('[data-tessera-root]').forEach(function (rootElement) { mount(rootElement, { planName: "Studio", priceLabel: "$12/mo", features: DEFAULT_FEATURES, autoPlay: false }) });
+      })()
+    </script>
+  </body>
+</html>
