@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "name": "application-bridge-tab-sidebar",
+  "title": "Bridge Tab Sidebar",
+  "description": "An app sidebar whose active item is a tab that bridges into a side rail through inverted corners: choosing a row glides the tab there on a critically damped spring, the rail swaps in that section's quick actions and vertical label, and collapsing narrows it to icons while the tab keeps bridging.",
+  "category": "application/navigation",
+  "section": "navigation",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "sidebar",
+    "navigation",
+    "rail",
+    "tab",
+    "collapse",
+    "inverted-corner",
+    "spring",
+    "app-shell"
+  ],
+  "useWhen": [
+    "A creative or studio app wants a sidebar whose selection feels physically joined to the tools for that section.",
+    "Each section has two or three quick actions you want next to the navigation, not in a header.",
+    "You need a collapsible icon rail that keeps the same active highlight in both states."
+  ],
+  "avoidWhen": [
+    "You need a full app frame with a top bar and content area; use `application-sidebar-layout-shell` or `application-steady-shell-sidebar`.",
+    "The navigation is a phone bottom bar; use `application-molten-tab-bar`.",
+    "Sections do not have quick actions; the rail would sit empty, so use `application-dashboard-sidebar`."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The sidebar is 256 px wide (212 px panel plus a 44 px rail) and centres in its container, so it fits at 320 px; collapsed it is 104 px. The tab re-measures on resize and follows the 500 ms width transition frame by frame.",
+  "accessibility": [
+    "Rows are real links in a nav with aria-current=\"page\" on the active one; Up, Down, Home and End move focus between rows.",
+    "The collapse button has aria-expanded, aria-controls and a label that switches between Collapse and Expand; collapsed rows keep their text for screen readers and a title tooltip.",
+    "Rail actions are labelled buttons and the section label is aria-live polite; under prefers-reduced-motion the tab jumps without gliding."
+  ],
+  "compatibleWith": [
+    "application-steady-shell-sidebar",
+    "application-dashboard-sidebar",
+    "application-command",
+    "application-molten-tab-bar"
+  ],
+  "variants": [
+    {
+      "id": "bridge-tab-sidebar-1",
+      "title": "Violet sidebar with white rail",
+      "description": "Violet-to-indigo sidebar on a lavender page with soft bokeh; the active tab and rail are white.",
+      "source": {
+        "html": "../../../../public/examples/application/bridge-tab-sidebar/1.html",
+        "tsx": "tsx/BridgeTabSidebarVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "expanded",
+        "collapsed",
+        "active",
+        "gliding",
+        "hover",
+        "focus-visible",
+        "reduced-motion"
+      ],
+      "accessibility": [
+        "White and violet-100 labels on violet-600 to indigo-700 and violet-700 on white keep AA contrast."
+      ]
+    },
+    {
+      "id": "bridge-tab-sidebar-1-dark",
+      "title": "Charcoal sidebar with violet rail (Dark)",
+      "description": "Charcoal sidebar on a near-black page with dim bokeh; the active tab and rail are violet-500 with white text.",
+      "source": {
+        "html": "../../../../public/examples/application/bridge-tab-sidebar/1-dark.html",
+        "tsx": "tsx/BridgeTabSidebarVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "expanded",
+        "collapsed",
+        "active",
+        "gliding",
+        "hover",
+        "focus-visible",
+        "reduced-motion"
+      ],
+      "accessibility": [
+        "Gray-300 labels on gray-900 and white on violet-500 keep AA contrast."
+      ]
+    }
+  ]
+}
