@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en" class="dark bg-gray-950 font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Acronym Collapse Title (dark)</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-xl bg-gray-950 p-6">
+    <section data-tessera-root class="relative isolate flex h-[420px] w-full flex-col overflow-hidden rounded-3xl bg-[#06140f] p-6" aria-labelledby="acronym-title">
+      <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgb(167_243_208/0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgb(167_243_208/0.05)_1px,transparent_1px)] bg-[size:28px_28px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" aria-hidden="true"></div>
+      <div class="relative flex items-center justify-between gap-3">
+        <p class="text-[11px] font-semibold tracking-[0.18em] uppercase text-emerald-300">Introducing</p>
+        <button type="button" data-acronym-toggle aria-pressed="false" class="rounded-full px-3 py-1 text-xs font-medium ring-1 transition-colors ring-white/15 text-emerald-50 hover:bg-white/5 aria-pressed:bg-emerald-300 aria-pressed:text-emerald-950 aria-pressed:ring-emerald-300 focus-visible:outline-emerald-300 focus-visible:outline-2 focus-visible:outline-offset-2">Short name</button>
+      </div>
+      <div data-acronym-stage class="relative flex flex-1 cursor-default items-center justify-center">
+        <h2 id="acronym-title" aria-label="Open Research Bench, ORB" class="whitespace-nowrap text-center"><span data-acronym-title aria-hidden="true" class="inline-block origin-center text-5xl font-semibold tracking-tight text-emerald-50 sm:text-6xl"><span data-letter data-initial data-word="0" data-index="0" class="relative inline-block text-emerald-300">O</span><span data-letter data-word="0" data-index="1" class="inline-block overflow-hidden align-bottom">p</span><span data-letter data-word="0" data-index="2" class="inline-block overflow-hidden align-bottom">e</span><span data-letter data-word="0" data-index="3" class="inline-block overflow-hidden align-bottom">n</span><span data-letter data-word="0" data-index="4" class="inline-block overflow-hidden align-bottom">&nbsp;</span><span data-letter data-initial data-word="1" data-index="0" class="relative inline-block text-emerald-300">R</span><span data-letter data-word="1" data-index="1" class="inline-block overflow-hidden align-bottom">e</span><span data-letter data-word="1" data-index="2" class="inline-block overflow-hidden align-bottom">s</span><span data-letter data-word="1" data-index="3" class="inline-block overflow-hidden align-bottom">e</span><span data-letter data-word="1" data-index="4" class="inline-block overflow-hidden align-bottom">a</span><span data-letter data-word="1" data-index="5" class="inline-block overflow-hidden align-bottom">r</span><span data-letter data-word="1" data-index="6" class="inline-block overflow-hidden align-bottom">c</span><span data-letter data-word="1" data-index="7" class="inline-block overflow-hidden align-bottom">h</span><span data-letter data-word="1" data-index="8" class="inline-block overflow-hidden align-bottom">&nbsp;</span><span data-letter data-initial data-word="2" data-index="0" class="relative inline-block text-emerald-300">B</span><span data-letter data-word="2" data-index="1" class="inline-block overflow-hidden align-bottom">e</span><span data-letter data-word="2" data-index="2" class="inline-block overflow-hidden align-bottom">n</span><span data-letter data-word="2" data-index="3" class="inline-block overflow-hidden align-bottom">c</span><span data-letter data-word="2" data-index="4" class="inline-block overflow-hidden align-bottom">h</span></span></h2>
+      </div>
+      <div class="relative flex flex-col items-center gap-4 text-center">
+        <p class="max-w-xs text-sm text-emerald-100/70">One bench for every experiment: notes, samples and results in one shared record.</p>
+        <div class="flex items-center gap-3">
+          <a href="#" class="whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-colors bg-emerald-300 text-emerald-950 hover:bg-emerald-200 focus-visible:outline-emerald-300 focus-visible:outline-2 focus-visible:outline-offset-2">Book a demo</a>
+          <span class="whitespace-nowrap rounded-full px-3 py-1 text-[11px] ring-1 bg-white/5 ring-white/10 text-emerald-100/80">Hover the name</span>
+        </div>
+      </div>
+    </section>
+    <script>
+      ;(function () {
+        'use strict'
+        function mount(root, options) {
+            const stageElement = root.querySelector('[data-acronym-stage]');
+            const titleElement = root.querySelector('[data-acronym-title]');
+            const toggleButton = root.querySelector('[data-acronym-toggle]');
+            const markElement = root.querySelector('[data-acronym-mark]');
+            const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+            const letterElements = Array.from(titleElement.querySelectorAll('[data-letter]'));
+            let letters = [];
+            let progress = 0;
+            let velocity = 0;
+            let isPinned = false;
+            let isHovering = false;
+            let frameId = 0;
+            let lastFrameTime = 0;
+            let pointerOffsetX = 0;
+            let pointerOffsetY = 0;
+            let displayedOffsetX = 0;
+            let displayedOffsetY = 0;
+            function measureLetters() {
+                for (const letterElement of letterElements) {
+                    letterElement.style.width = '';
+                    letterElement.style.opacity = '';
+                    letterElement.style.filter = '';
+                    letterElement.style.transform = '';
+                }
+                titleElement.style.fontSize = '';
+                // Fit the full name on one line in the stage.
+                const availableWidth = stageElement.clientWidth;
+                const naturalWidth = titleElement.scrollWidth;
+                const computedFontSize = parseFloat(getComputedStyle(titleElement).fontSize);
+                if (naturalWidth > availableWidth)
+                    titleElement.style.fontSize = `${Math.floor((computedFontSize * availableWidth) / naturalWidth) - 1}px`;
+                // Letters leave from the end of each word toward its initial.
+                const wordLengths = [];
+                letterElements.forEach((letterElement) => {
+                    const wordIndex = Number(letterElement.dataset.word ?? 0);
+                    wordLengths[wordIndex] = Math.max(wordLengths[wordIndex] ?? 0, Number(letterElement.dataset.index ?? 0) + 1);
+                });
+                letters = letterElements.map((letterElement) => {
+                    const wordIndex = Number(letterElement.dataset.word ?? 0);
+                    const indexInWord = Number(letterElement.dataset.index ?? 0);
+                    const wordLength = wordLengths[wordIndex] || 1;
+                    return {
+                        element: letterElement,
+                        naturalWidth: letterElement.getBoundingClientRect().width,
+                        isInitial: letterElement.hasAttribute('data-initial'),
+                        collapseOrder: 1 - indexInWord / wordLength,
+                    };
+                });
+            }
+            function easeSegment(value, start, length) {
+                const local = Math.max(0, Math.min(1, (value - start) / length));
+                return local * local * (3 - 2 * local);
+            }
+            function paintLetters() {
+                const collapse = Math.max(0, Math.min(1, progress));
+                for (const letter of letters) {
+                    if (letter.isInitial) {
+                        const lean = (1 - collapse * 0.4) * 1;
+                        letter.element.style.transform = `translate3d(${(displayedOffsetX * 6 * lean).toFixed(2)}px, ${(displayedOffsetY * 4 * lean).toFixed(2)}px, 0)`;
+                        continue;
+                    }
+                    // Fade and blur first, then give the space back so the initials slide together.
+                    const fade = easeSegment(collapse, letter.collapseOrder * 0.35, 0.35);
+                    const squeeze = easeSegment(collapse, 0.2 + letter.collapseOrder * 0.3, 0.5);
+                    letter.element.style.opacity = (1 - fade).toFixed(3);
+                    letter.element.style.filter = fade > 0.01 && fade < 0.99 ? `blur(${(fade * 6).toFixed(2)}px)` : fade >= 0.99 ? 'blur(6px)' : '';
+                    letter.element.style.width = `${(letter.naturalWidth * (1 - squeeze)).toFixed(2)}px`;
+                    letter.element.style.transform = `translate3d(${(displayedOffsetX * 3).toFixed(2)}px, ${(fade * -6 + displayedOffsetY * 2).toFixed(2)}px, 0)`;
+                }
+                const settle = easeSegment(collapse, 0.6, 0.4);
+                titleElement.style.letterSpacing = `${(settle * 0.04).toFixed(3)}em`;
+                titleElement.style.transform = `scale(${(1 + settle * 0.7).toFixed(4)})`;
+                if (markElement) {
+                    markElement.style.opacity = settle.toFixed(3);
+                    markElement.style.transform = `translate3d(0, ${((1 - settle) * 6).toFixed(2)}px, 0)`;
+                }
+            }
+            function readTarget() {
+                return isPinned || isHovering ? 1 : 0;
+            }
+            function stepFrame(now) {
+                frameId = 0;
+                const elapsedSeconds = lastFrameTime ? Math.min(0.032, (now - lastFrameTime) / 1000) : 0.016;
+                lastFrameTime = now;
+                const target = readTarget();
+                const damping = 2 * Math.sqrt(options.stiffness);
+                velocity += (options.stiffness * (target - progress) - damping * velocity) * elapsedSeconds;
+                progress += velocity * elapsedSeconds;
+                displayedOffsetX += (pointerOffsetX - displayedOffsetX) * 0.12;
+                displayedOffsetY += (pointerOffsetY - displayedOffsetY) * 0.12;
+                paintLetters();
+                const isSettled = Math.abs(target - progress) < 0.001 && Math.abs(velocity) < 0.001 && Math.abs(pointerOffsetX - displayedOffsetX) < 0.002 && Math.abs(pointerOffsetY - displayedOffsetY) < 0.002;
+                if (isSettled) {
+                    progress = target;
+                    displayedOffsetX = pointerOffsetX;
+                    displayedOffsetY = pointerOffsetY;
+                    paintLetters();
+                    lastFrameTime = 0;
+                    return;
+                }
+                requestFrame();
+            }
+            function requestFrame() {
+                if (reducedMotionQuery.matches) {
+                    progress = readTarget();
+                    velocity = 0;
+                    displayedOffsetX = displayedOffsetY = pointerOffsetX = pointerOffsetY = 0;
+                    paintLetters();
+                    return;
+                }
+                if (!frameId)
+                    frameId = requestAnimationFrame(stepFrame);
+            }
+            function setPinned(shouldPin) {
+                isPinned = shouldPin;
+                toggleButton.setAttribute('aria-pressed', String(isPinned));
+                root.toggleAttribute('data-collapsed', isPinned);
+                requestFrame();
+            }
+            function handleToggleClick() {
+                setPinned(!isPinned);
+            }
+            function handleStageEnter(pointerEvent) {
+                if (pointerEvent.pointerType !== 'mouse')
+                    return;
+                isHovering = true;
+                requestFrame();
+            }
+            function handleStageLeave() {
+                isHovering = false;
+                pointerOffsetX = 0;
+                pointerOffsetY = 0;
+                requestFrame();
+            }
+            function handleStageMove(pointerEvent) {
+                if (pointerEvent.pointerType !== 'mouse')
+                    return;
+                const stageBounds = stageElement.getBoundingClientRect();
+                pointerOffsetX = ((pointerEvent.clientX - stageBounds.left) / stageBounds.width - 0.5) * 2;
+                pointerOffsetY = ((pointerEvent.clientY - stageBounds.top) / stageBounds.height - 0.5) * 2;
+                requestFrame();
+            }
+            function handleResize() {
+                measureLetters();
+                paintLetters();
+            }
+            measureLetters();
+            paintLetters();
+            const resizeObserver = 'ResizeObserver' in window ? new ResizeObserver(handleResize) : null;
+            resizeObserver?.observe(stageElement);
+            if (document.fonts?.ready)
+                document.fonts.ready.then(handleResize).catch(() => { });
+            toggleButton.addEventListener('click', handleToggleClick);
+            stageElement.addEventListener('pointerenter', handleStageEnter);
+            stageElement.addEventListener('pointerleave', handleStageLeave);
+            stageElement.addEventListener('pointermove', handleStageMove);
+            reducedMotionQuery.addEventListener('change', requestFrame);
+            return () => {
+                if (frameId)
+                    cancelAnimationFrame(frameId);
+                resizeObserver?.disconnect();
+                toggleButton.removeEventListener('click', handleToggleClick);
+                stageElement.removeEventListener('pointerenter', handleStageEnter);
+                stageElement.removeEventListener('pointerleave', handleStageLeave);
+                stageElement.removeEventListener('pointermove', handleStageMove);
+                reducedMotionQuery.removeEventListener('change', requestFrame);
+            };
+        }
+
+        mount(document.querySelector('[data-tessera-root]'), {"stiffness":60})
+      })()
+    </script>
+  </body>
+</html>

@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "name": "application-eclipse-theme-switch",
+  "title": "Eclipse Theme Switch",
+  "description": "A light/dark mode switch drawn as a mountain lake: drag the sun across the sky behind the moon and an eclipse darkens the scene and the whole card, with a corona, stars and a dark reflection. Drag it back out for day. Click, Space, Enter and the arrow keys flip it too, and the lake ripples under the pointer.",
+  "category": "application/forms",
+  "section": "form-inputs",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "theme",
+    "dark mode",
+    "switch",
+    "toggle",
+    "eclipse",
+    "sun",
+    "moon",
+    "canvas",
+    "appearance",
+    "settings"
+  ],
+  "useWhen": [
+    "A settings or onboarding screen where picking light or dark mode should feel like a moment, not a checkbox.",
+    "A personal site or app with a playful voice that wants one memorable control, still announced as a real switch.",
+    "You need a theme switch that previews the change on its own card before the app restyles itself through onThemeChange."
+  ],
+  "avoidWhen": [
+    "You need Light, Dark and System as three options; use `application-theme-toggle-switch`.",
+    "A dense settings list with many switches; a plain `application-toggles` row keeps the page calm.",
+    "The control has to fit in a nav bar or toolbar; this needs a card about 340 px tall."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The card is full width up to 24 rem and the canvas scene redraws at its real size on resize, so the sun, moon and mountains keep their proportions from 300 px phones up; the sun travels across 34 % of the scene width, which stays a comfortable drag on touch screens.",
+  "accessibility": [
+    "The sun is a native button with role=\"switch\" and aria-checked, labelled by the card title plus \"Dark mode\"; Space, Enter or a tap flips it, Right Arrow turns dark mode on and Left Arrow turns it off.",
+    "A polite status line announces \"Dark mode on\" or \"Light mode on\"; the canvas is aria-hidden because the switch carries the state.",
+    "Under prefers-reduced-motion the sun jumps to its place, the water stops moving and no ripples are drawn."
+  ],
+  "compatibleWith": [
+    "application-theme-toggle-switch",
+    "application-preference-toggle-row",
+    "application-time-of-day-scene"
+  ],
+  "variants": [
+    {
+      "id": "eclipse-theme-switch-1",
+      "title": "Lake eclipse switch",
+      "description": "A white card in light mode: the sun sits over a sunny mountain lake beside a pale daytime moon, and the Light chip and an empty amber track show the state.",
+      "source": {
+        "html": "../../../../public/examples/application/eclipse-theme-switch/1.html",
+        "tsx": "tsx/EclipseThemeSwitchVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "off",
+        "on",
+        "dragging",
+        "hover",
+        "focus-visible"
+      ],
+      "accessibility": [
+        "The focus ring is drawn around the sun itself, so keyboard focus is shown where the drag starts."
+      ]
+    },
+    {
+      "id": "eclipse-theme-switch-1-dark",
+      "title": "Lake eclipse switch (Dark)",
+      "description": "Starts in dark mode: the sun is hidden behind the moon, with a white corona, stars over a dusky horizon and the eclipse reflected in a black lake on a near-black card.",
+      "source": {
+        "html": "../../../../public/examples/application/eclipse-theme-switch/1-dark.html",
+        "tsx": "tsx/EclipseThemeSwitchVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "off",
+        "on",
+        "dragging",
+        "hover",
+        "focus-visible"
+      ],
+      "accessibility": [
+        "The card text moves to gray-50 on a #0d0e16 surface as the eclipse closes, so contrast stays AA throughout."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "name": "application-sunrise-progress-card",
+  "title": "Sunrise Progress Card",
+  "description": "A progress card for a long job such as a photo backup: as it fills, the sun rises over a mountain lake, the mist burns off and the reflection brightens, and at 100 % the water flares and ripples. It shows a count, a time estimate, Pause/Resume and a real progressbar; the dark version raises a moon over a night lake.",
+  "category": "application/feedback",
+  "section": "feedback",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "progress",
+    "backup",
+    "upload",
+    "sync",
+    "loader",
+    "sunrise",
+    "moon",
+    "canvas",
+    "status"
+  ],
+  "useWhen": [
+    "A backup, sync, import or upload that takes from several seconds to minutes, where the waiting itself should feel calm and rewarding.",
+    "A hero card on a dashboard or onboarding step that shows one long job with a count, an estimate and a Pause button.",
+    "An overnight or scheduled job, where the moonrise dark variant sets the mood."
+  ],
+  "avoidWhen": [
+    "Several jobs run at once; use a list of plain progress rows.",
+    "The wait is under a couple of seconds; a spinner or `application-loaders` is enough.",
+    "The progress is unknown; this card needs a real 0 to 1 value to move the sun."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The card is full width up to 24 rem; the scene canvas redraws at its real size so the sun path and mist stay in proportion, and the detail line wraps under the title on narrow phones while the Pause button keeps its size.",
+  "accessibility": [
+    "The bar is a div with role=\"progressbar\", aria-valuemin/max and aria-valuenow, labelled with the job title; the canvas and percent badge are aria-hidden.",
+    "A polite status line announces every 25 %, pause, resume and completion instead of every tick.",
+    "Under prefers-reduced-motion the sun and bar jump to the current value, the water stops moving and the completion flare is skipped."
+  ],
+  "compatibleWith": [
+    "application-progress-bars",
+    "application-toasts",
+    "application-file-uploaders"
+  ],
+  "variants": [
+    {
+      "id": "sunrise-progress-card-1",
+      "title": "Sunrise backup card",
+      "description": "A white card part way through backing up 3,200 photos: the sun just over the peaks in a golden sky, mist thinning on the lake, and a blue-to-orange bar.",
+      "source": {
+        "html": "../../../../public/examples/application/sunrise-progress-card/1.html",
+        "tsx": "tsx/SunriseProgressCardVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "running",
+        "paused",
+        "complete"
+      ],
+      "accessibility": [
+        "The Pause/Resume button changes its label, so its state is read out without relying on an icon."
+      ]
+    },
+    {
+      "id": "sunrise-progress-card-1-dark",
+      "title": "Sunrise backup card (Dark)",
+      "description": "Overnight backup on a gray-900 card: a full moon rises over a starry night lake as the indigo-to-silver bar fills.",
+      "source": {
+        "html": "../../../../public/examples/application/sunrise-progress-card/1-dark.html",
+        "tsx": "tsx/SunriseProgressCardVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "running",
+        "paused",
+        "complete"
+      ],
+      "accessibility": [
+        "The detail text uses gray-400 on gray-900 and the bar is indigo-400 to near-white, both readable on the dark track."
+      ]
+    }
+  ]
+}

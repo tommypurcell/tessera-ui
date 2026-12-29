@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en" class="font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Letter Dive Transition</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-xl bg-white p-6">
+    <section data-tessera-root class="relative isolate h-[420px] w-full overflow-hidden rounded-3xl bg-[#eef1fb]" aria-label="Northbound landing">
+      <div data-dive-next class="invisible absolute inset-0 flex flex-col p-6 opacity-0 bg-indigo-950">
+        <p class="text-[11px] font-semibold tracking-[0.18em] uppercase text-indigo-200/80 [transform:translateY(calc((1-var(--dive-reveal,0))*18px))]">Inside Northbound</p>
+        <h3 data-dive-next-heading tabindex="-1" class="mt-2 max-w-sm text-2xl font-semibold tracking-tight outline-none text-white [transform:translateY(calc((1-var(--dive-reveal,0))*18px))]">Every shipment, planned on one board.</h3>
+        <p class="mt-2 max-w-sm text-sm text-indigo-200/80 [transform:translateY(calc((1-var(--dive-reveal,0))*18px))]">Routes, docks and carriers in one live view, so the plan changes before the truck does.</p>
+        <div class="mt-5 flex flex-1 items-end gap-1.5 rounded-2xl p-4 ring-1 bg-white/[0.06] ring-white/10 [transform:translateY(calc((1-var(--dive-reveal,0))*18px))]" aria-hidden="true"><span class="h-[34%] w-full rounded-t-sm bg-indigo-400/40"></span><span class="h-[52%] w-full rounded-t-sm bg-indigo-400/40"></span><span class="h-[41%] w-full rounded-t-sm bg-indigo-400/40"></span><span class="h-[66%] w-full rounded-t-sm bg-indigo-400/40"></span><span class="h-[58%] w-full rounded-t-sm bg-indigo-400/40"></span><span class="h-[74%] w-full rounded-t-sm bg-indigo-400/40"></span><span class="h-[92%] w-full rounded-t-sm bg-rose-400"></span><span class="h-[70%] w-full rounded-t-sm bg-indigo-400/40"></span></div>
+        <button type="button" data-dive-back class="mt-4 self-start rounded-full px-4 py-2 text-sm font-medium ring-1 transition-colors bg-white/10 text-white ring-white/20 hover:bg-white/15 focus-visible:outline-white focus-visible:outline-2 focus-visible:outline-offset-2">Back out</button>
+      </div>
+      <div data-dive-front class="absolute inset-0 flex flex-col p-6 will-change-transform bg-[#eef1fb]">
+        <div class="flex items-center justify-between gap-3">
+          <span class="rounded-full px-3 py-1 text-xs font-semibold ring-1 bg-white/70 ring-indigo-950/10 text-indigo-950">Northbound</span>
+          <span class="text-xs text-indigo-950/60">Freight planning</span>
+        </div>
+        <div class="flex flex-1 items-center justify-center">
+          <h2 data-dive-headline class="text-center text-[clamp(2.75rem,15vw,5.5rem)] leading-none font-black tracking-tight whitespace-nowrap text-indigo-950">N<span data-dive-target class="inline-block">o</span>rth<span class="text-rose-500">.</span></h2>
+        </div>
+        <div class="flex flex-col items-center gap-3 text-center">
+          <p class="max-w-xs text-sm text-indigo-950/60">Plan freight the way you read a map. Step inside the letter.</p>
+          <button type="button" data-dive-enter class="rounded-full px-5 py-2.5 text-sm font-medium whitespace-nowrap transition-colors bg-indigo-950 text-white hover:bg-indigo-900 focus-visible:outline-indigo-950 focus-visible:outline-2 focus-visible:outline-offset-2">Dive in</button>
+        </div>
+      </div>
+    </section>
+    <script>
+      ;(function () {
+        'use strict'
+        function mount(root, options) {
+            const frontLayer = root.querySelector('[data-dive-front]');
+            const nextLayer = root.querySelector('[data-dive-next]');
+            const targetLetter = root.querySelector('[data-dive-target]');
+            const headlineElement = root.querySelector('[data-dive-headline]');
+            const enterButton = root.querySelector('[data-dive-enter]');
+            const backButton = root.querySelector('[data-dive-back]');
+            const nextHeading = root.querySelector('[data-dive-next-heading]');
+            const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+            let diveProgress = 0;
+            let isDived = false;
+            let animationId = 0;
+            let parallaxX = 0;
+            let parallaxY = 0;
+            let originX = 0;
+            let originY = 0;
+            // Find a point inside the letter's stroke by drawing it on a canvas: the camera has to land
+            // on ink, not on the counter, so the screen fills with the letter colour.
+            function measureStrokeOrigin() {
+                const frontBounds = frontLayer.getBoundingClientRect();
+                const letterBounds = targetLetter.getBoundingClientRect();
+                const letterStyle = getComputedStyle(targetLetter);
+                const measureCanvas = document.createElement('canvas');
+                const measureContext = measureCanvas.getContext('2d');
+                let strokeX = letterBounds.width * 0.14;
+                let strokeY = letterBounds.height * 0.62;
+                if (measureContext) {
+                    measureCanvas.width = Math.ceil(letterBounds.width) + 4;
+                    measureCanvas.height = Math.ceil(letterBounds.height) + 4;
+                    measureContext.font = `${letterStyle.fontStyle} ${letterStyle.fontWeight} ${letterStyle.fontSize} ${letterStyle.fontFamily}`;
+                    measureContext.textBaseline = 'alphabetic';
+                    const metrics = measureContext.measureText(targetLetter.textContent ?? 'o');
+                    const baselineY = (letterBounds.height + metrics.actualBoundingBoxAscent - metrics.actualBoundingBoxDescent) / 2;
+                    measureContext.fillStyle = '#000';
+                    measureContext.fillText(targetLetter.textContent ?? 'o', 0, baselineY);
+                    const scanY = Math.round(baselineY - (metrics.actualBoundingBoxAscent - metrics.actualBoundingBoxDescent) / 2);
+                    const rowPixels = measureContext.getImageData(0, Math.max(0, scanY), measureCanvas.width, 1).data;
+                    let runStart = -1;
+                    for (let pixelX = 0; pixelX < measureCanvas.width; pixelX++) {
+                        const isInk = rowPixels[pixelX * 4 + 3] > 200;
+                        if (isInk && runStart === -1)
+                            runStart = pixelX;
+                        if (!isInk && runStart !== -1) {
+                            strokeX = (runStart + pixelX) / 2;
+                            strokeY = scanY;
+                            break;
+                        }
+                    }
+                }
+                originX = letterBounds.left - frontBounds.left + strokeX;
+                originY = letterBounds.top - frontBounds.top + strokeY;
+            }
+            function easeInOutCubic(value) {
+                return value < 0.5 ? 4 * value * value * value : 1 - Math.pow(-2 * value + 2, 3) / 2;
+            }
+            function paintDive() {
+                const zoomProgress = Math.min(1, diveProgress / 0.85);
+                // Exponential zoom feels like constant speed toward the letter.
+                const scale = Math.pow(options.maxScale, easeInOutCubic(zoomProgress));
+                frontLayer.style.transformOrigin = `${originX.toFixed(2)}px ${originY.toFixed(2)}px`;
+                frontLayer.style.transform = diveProgress > 0 ? `scale(${scale.toFixed(4)})` : '';
+                const revealProgress = Math.max(0, Math.min(1, (diveProgress - 0.72) / 0.28));
+                nextLayer.style.opacity = revealProgress.toFixed(3);
+                nextLayer.style.visibility = revealProgress > 0 ? 'visible' : 'hidden';
+                frontLayer.style.visibility = diveProgress >= 1 ? 'hidden' : 'visible';
+                root.style.setProperty('--dive-reveal', revealProgress.toFixed(3));
+            }
+            function runDive(towardDived) {
+                cancelAnimationFrame(animationId);
+                isDived = towardDived;
+                frontLayer.toggleAttribute('inert', towardDived);
+                nextLayer.toggleAttribute('inert', !towardDived);
+                root.toggleAttribute('data-dived', towardDived);
+                if (towardDived)
+                    measureStrokeOrigin();
+                const target = towardDived ? 1 : 0;
+                if (reducedMotionQuery.matches) {
+                    diveProgress = target;
+                    frontLayer.style.transform = '';
+                    nextLayer.style.opacity = String(target);
+                    nextLayer.style.visibility = target ? 'visible' : 'hidden';
+                    frontLayer.style.visibility = target ? 'hidden' : 'visible';
+                    (towardDived ? nextHeading : enterButton).focus({ preventScroll: true });
+                    return;
+                }
+                const startProgress = diveProgress;
+                const startTime = performance.now();
+                const duration = options.durationMs * Math.abs(target - startProgress) || 1;
+                const stepAnimation = (now) => {
+                    const timeFraction = Math.min(1, (now - startTime) / duration);
+                    diveProgress = startProgress + (target - startProgress) * timeFraction;
+                    paintDive();
+                    if (timeFraction < 1) {
+                        animationId = requestAnimationFrame(stepAnimation);
+                        return;
+                    }
+                    ;
+                    (towardDived ? nextHeading : enterButton).focus({ preventScroll: true });
+                };
+                animationId = requestAnimationFrame(stepAnimation);
+            }
+            function handleEnterClick() {
+                runDive(true);
+            }
+            function handleBackClick() {
+                runDive(false);
+            }
+            function handlePointerMove(pointerEvent) {
+                if (isDived || diveProgress > 0 || reducedMotionQuery.matches || pointerEvent.pointerType !== 'mouse')
+                    return;
+                const rootBounds = root.getBoundingClientRect();
+                parallaxX = ((pointerEvent.clientX - rootBounds.left) / rootBounds.width - 0.5) * -10;
+                parallaxY = ((pointerEvent.clientY - rootBounds.top) / rootBounds.height - 0.5) * -6;
+                headlineElement.style.transform = `translate3d(${parallaxX.toFixed(2)}px, ${parallaxY.toFixed(2)}px, 0)`;
+            }
+            function handlePointerLeave() {
+                parallaxX = 0;
+                parallaxY = 0;
+                headlineElement.style.transform = '';
+            }
+            function handleKeydown(keyEvent) {
+                if (keyEvent.key === 'Escape' && isDived)
+                    runDive(false);
+            }
+            nextLayer.setAttribute('inert', '');
+            paintDive();
+            enterButton.addEventListener('click', handleEnterClick);
+            backButton.addEventListener('click', handleBackClick);
+            root.addEventListener('pointermove', handlePointerMove);
+            root.addEventListener('pointerleave', handlePointerLeave);
+            root.addEventListener('keydown', handleKeydown);
+            return () => {
+                cancelAnimationFrame(animationId);
+                enterButton.removeEventListener('click', handleEnterClick);
+                backButton.removeEventListener('click', handleBackClick);
+                root.removeEventListener('pointermove', handlePointerMove);
+                root.removeEventListener('pointerleave', handlePointerLeave);
+                root.removeEventListener('keydown', handleKeydown);
+            };
+        }
+
+        mount(document.querySelector('[data-tessera-root]'), {"durationMs":1300,"maxScale":90})
+      })()
+    </script>
+  </body>
+</html>

@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "name": "application-circadian-light-control",
+  "title": "Circadian Light Control",
+  "description": "A smart-light control where you drag the sun along its arc over a mountain lake: the sky, mist, stars and reflection follow it, and the color temperature (1,800 to 6,500 K), brightness and the card glow change with it. Presets jump to Sunrise, Focus, Golden hour and Wind down.",
+  "category": "application/forms-and-layout",
+  "section": "industry",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "smart home",
+    "lighting",
+    "color temperature",
+    "kelvin",
+    "slider",
+    "circadian",
+    "sun",
+    "canvas",
+    "iot"
+  ],
+  "useWhen": [
+    "A smart-home app where one light or room follows a day-shaped lighting curve and the user picks the moment of day instead of raw numbers.",
+    "A wellness or sleep app that sets a warm wind-down light or a bright focus light and should show what that will feel like.",
+    "You want a single slider that reads as a scene, with Kelvin and brightness readouts and presets beside it."
+  ],
+  "avoidWhen": [
+    "The user needs separate exact Kelvin and brightness sliders; use two plain `application-range-inputs`.",
+    "You need to set a clock time for an alarm or a booking; use `application-time-picker`.",
+    "The light is colored RGB, not white; a hue wheel or swatch picker fits better."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The card is full width up to 24 rem; the scene canvas redraws at its real size so the arc spans 80 % of the width at every size, the three readouts share a three-column grid, and the preset chips wrap onto a second line on narrow phones.",
+  "accessibility": [
+    "The sun is a native button with role=\"slider\" (aria-valuemin 300, aria-valuemax 1290 minutes after midnight) whose aria-valuetext reads the time, Kelvin and brightness; Arrow keys move 15 minutes, Page Up/Down an hour, Home and End go to dawn and night.",
+    "Presets are real buttons with aria-pressed, and the readouts are a dl so each value has a label.",
+    "Under prefers-reduced-motion the sun jumps to the new value and the water and mist stop moving."
+  ],
+  "compatibleWith": [
+    "application-device-toggle-tile",
+    "application-time-of-day-scene",
+    "application-preference-toggle-row"
+  ],
+  "variants": [
+    {
+      "id": "circadian-light-control-1",
+      "title": "Sun-arc light control",
+      "description": "A white card at 2:30 PM: a high sun over a blue lake, 6,500 K cool light at full brightness, and a bulb icon on a dark chip tinted to match.",
+      "source": {
+        "html": "../../../../public/examples/application/circadian-light-control/1.html",
+        "tsx": "tsx/CircadianLightControlVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "default",
+        "dragging",
+        "hover-preview",
+        "focus-visible",
+        "preset-selected"
+      ],
+      "accessibility": [
+        "The Kelvin readout has a warm-to-cool gradient track with a marker, so warmth is shown by position as well as by color."
+      ]
+    },
+    {
+      "id": "circadian-light-control-1-dark",
+      "title": "Sun-arc light control (Dark)",
+      "description": "A gray-900 card at 8:15 PM, Wind down selected: the sun low over a dusky lake with rising mist, 1,850 K warm light at low brightness and an amber glow across the top of the card.",
+      "source": {
+        "html": "../../../../public/examples/application/circadian-light-control/1-dark.html",
+        "tsx": "tsx/CircadianLightControlVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "default",
+        "dragging",
+        "hover-preview",
+        "focus-visible",
+        "preset-selected"
+      ],
+      "accessibility": [
+        "Pressed presets use amber-100 on an amber-300/15 tint with a visible border, not just a color change."
+      ]
+    }
+  ]
+}
