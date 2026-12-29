@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "name": "application-spiral-month-flip",
+  "title": "Spiral Month Flip",
+  "description": "A spiral-bound month page for dated items such as bills, renewals or shifts: busy days carry violet glyph chips with count badges, the month total rolls digit by digit, next and previous lift the page over metal rings with a 3D curl, and a busy day opens a stacked day sheet that grows from its cell.",
+  "category": "application/event-calendar",
+  "section": "scheduling",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "calendar",
+    "month",
+    "subscriptions",
+    "bills",
+    "renewals",
+    "schedule",
+    "page-flip",
+    "3d",
+    "rolling-number",
+    "day-sheet"
+  ],
+  "useWhen": [
+    "A subscriptions, bills or payouts screen where people care about which days money leaves and how much is due this month.",
+    "A content or shift calendar where each day holds a few dated items and the month total or count matters more than times of day.",
+    "You want month changes to feel physical (a page lifting over rings) while staying keyboard and swipe operable."
+  ],
+  "avoidWhen": [
+    "You need times of day, drag to reschedule or a week view; use `application-event-calendar` or `application-calendar-app`.",
+    "You only need to pick a date in a form; use `application-calendar` or a date picker.",
+    "Days hold many items each (more than five or six), because the chip shows one glyph plus a count and the sheet is sized for a short list."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The pad fills its column up to 380 px; at 340 px the seven columns shrink to about 40 px each with the chip and badge kept inside the cell, the header stacks total and arrows on one line, and the 3D flip is clipped sideways so it never adds horizontal scroll.",
+  "accessibility": [
+    "Busy days are real buttons with a full label (date, item count, total) and open a labelled dialog; Escape or Close returns focus to the day.",
+    "The total is a status live region with an aria-label holding the whole amount, so screen readers hear one number, not rolling digits.",
+    "Previous and Next are labelled buttons, Page Up and Page Down flip months, horizontal swipes flip on touch, and Reduce Motion swaps pages and digits instantly."
+  ],
+  "compatibleWith": [
+    "application-plan-billing-card",
+    "application-event-calendar",
+    "application-checkout-order-summary"
+  ],
+  "variants": [
+    {
+      "id": "spiral-month-flip-1",
+      "title": "Spiral Month Flip",
+      "description": "December on a white pad under twelve metal rings, a $113.47 total above, violet chips on five days and a 3 badge on the 24th.",
+      "source": {
+        "html": "../../../../public/examples/application/spiral-month-flip/1.html",
+        "tsx": "tsx/SpiralMonthFlipVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "rest",
+        "page-flip-forward",
+        "page-flip-back",
+        "day-sheet-open",
+        "hover",
+        "focus-visible"
+      ],
+      "accessibility": [
+        "Chips pair a glyph with a count badge and the button label, so busy days never rely on color alone."
+      ]
+    },
+    {
+      "id": "spiral-month-flip-1-dark",
+      "title": "Spiral Month Flip (Dark)",
+      "description": "The same pad in charcoal on the #0e0e0f page, lavender chips and badges, rings re-lit for a dark desk.",
+      "source": {
+        "html": "../../../../public/examples/application/spiral-month-flip/1-dark.html",
+        "tsx": "tsx/SpiralMonthFlipVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "rest",
+        "page-flip-forward",
+        "page-flip-back",
+        "day-sheet-open",
+        "hover",
+        "focus-visible"
+      ],
+      "accessibility": [
+        "Violet-400 chips and badge text are rebalanced for contrast on gray-900."
+      ]
+    }
+  ]
+}
