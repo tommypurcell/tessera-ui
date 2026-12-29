@@ -135,51 +135,104 @@
           aria-label="Main"
           class="relative flex h-16 touch-pan-y items-stretch rounded-full p-1.5 bg-gray-100 shadow-[inset_0_1px_2px_rgba(0,0,0,0.06)] ring-1 ring-gray-200"
         >
-          <svg data-blob-svg="true" class="pointer-events-none absolute inset-0 overflow-visible" aria-hidden="true">
-            <defs>
-              <filter id="molten-goo" x="-20%" y="-60%" width="140%" height="220%">
-                <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blurred"></feGaussianBlur>
-                <feColorMatrix
-                  in="blurred"
-                  values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9"
-                  result="goo"
-                ></feColorMatrix>
-                <feComposite in="SourceGraphic" in2="goo" operator="atop"></feComposite>
-              </filter>
-              <linearGradient id="molten-fill" gradientUnits="userSpaceOnUse" x1="0" y1="4" x2="0" y2="60">
-                <stop offset="0" stop-color="#8b5cf6"></stop>
-                <stop offset="1" stop-color="#6d28d9"></stop>
-              </linearGradient>
-              <filter id="molten-glow" x="-50%" y="-200%" width="200%" height="500%">
-                <feGaussianBlur stdDeviation="8"></feGaussianBlur>
-              </filter>
-              <linearGradient id="molten-shine" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#ffffff" stop-opacity="0.55"></stop>
-                <stop offset="1" stop-color="#ffffff" stop-opacity="0"></stop>
-              </linearGradient>
-            </defs>
-            <ellipse
-              data-blob-glow="true"
-              cx="0"
-              cy="0"
-              rx="0"
-              ry="0"
-              fill="#8b5cf6"
-              opacity="0.45"
-              filter="url(#molten-glow)"
-            ></ellipse>
-            <g filter="url(#molten-goo)" fill="url(#molten-fill)">
-              <rect data-blob-head="true" x="0" y="6" width="0" height="0"></rect>
-              <circle data-blob-tail="true" cx="0" cy="0" r="0"></circle>
-              <circle data-blob-feeler="true" cx="0" cy="0" r="0"></circle>
-              <circle data-blob-bead="true" cx="0" cy="0" r="0"></circle>
-              <circle data-blob-lobe="true" cx="0" cy="0" r="0"></circle>
-              <circle data-blob-lobe="true" cx="0" cy="0" r="0"></circle>
-              <circle data-blob-lobe="true" cx="0" cy="0" r="0"></circle>
-              <g data-blob-droplets="true"></g>
-            </g>
-            <rect data-blob-shine="true" x="0" y="0" width="0" height="0" fill="url(#molten-shine)"></rect></svg
-          ><button
+          <div class="pointer-events-none absolute inset-0 overflow-hidden rounded-full" aria-hidden="true">
+            <svg data-goo-svg="true" class="absolute inset-0">
+              <defs>
+                <filter
+                  id="molten-goo"
+                  data-goo-region="true"
+                  filterUnits="userSpaceOnUse"
+                  x="-40"
+                  y="-40"
+                  width="600"
+                  height="144"
+                  color-interpolation-filters="sRGB"
+                >
+                  <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blurred"></feGaussianBlur>
+                  <feColorMatrix in="blurred" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -8"></feColorMatrix>
+                </filter>
+                <filter
+                  id="molten-rim"
+                  data-goo-region="true"
+                  filterUnits="userSpaceOnUse"
+                  x="-40"
+                  y="-40"
+                  width="600"
+                  height="144"
+                  color-interpolation-filters="sRGB"
+                >
+                  <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blurred"></feGaussianBlur>
+                  <feColorMatrix
+                    in="blurred"
+                    values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -8"
+                    result="goo"
+                  ></feColorMatrix>
+                  <feOffset in="goo" dy="3" result="lowered"></feOffset>
+                  <feComposite in="goo" in2="lowered" operator="out" result="topEdge"></feComposite>
+                  <feGaussianBlur in="topEdge" stdDeviation="1.2" result="softTopEdge"></feGaussianBlur>
+                  <feColorMatrix
+                    in="softTopEdge"
+                    values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.55 0"
+                    result="highlight"
+                  ></feColorMatrix>
+                  <feOffset in="goo" dy="-4" result="raised"></feOffset>
+                  <feComposite in="goo" in2="raised" operator="out" result="bottomEdge"></feComposite>
+                  <feGaussianBlur in="bottomEdge" stdDeviation="2" result="softBottomEdge"></feGaussianBlur>
+                  <feColorMatrix in="softBottomEdge" values="0 0 0 0 0.25  0 0 0 0 0.06  0 0 0 0 0.55  0 0 0 0.3 0" result="shade"></feColorMatrix>
+                  <feMerge>
+                    <feMergeNode in="shade"></feMergeNode>
+                    <feMergeNode in="highlight"></feMergeNode>
+                  </feMerge>
+                </filter>
+                <filter
+                  id="molten-glow"
+                  data-goo-region="true"
+                  filterUnits="userSpaceOnUse"
+                  x="-40"
+                  y="-40"
+                  width="600"
+                  height="144"
+                  color-interpolation-filters="sRGB"
+                >
+                  <feGaussianBlur in="SourceGraphic" stdDeviation="8"></feGaussianBlur>
+                  <feOffset dy="4"></feOffset>
+                  <feColorMatrix values="0 0 0 0 0.545  0 0 0 0 0.361  0 0 0 0 0.965  0 0 0 0.38 0"></feColorMatrix>
+                </filter>
+                <linearGradient id="molten-fill" gradientUnits="userSpaceOnUse" x1="0" y1="6" x2="0" y2="58">
+                  <stop offset="0" stop-color="#8b5cf6"></stop>
+                  <stop offset="1" stop-color="#6d28d9"></stop>
+                </linearGradient>
+                <linearGradient id="molten-sheen" gradientUnits="userSpaceOnUse" x1="0" y1="6" x2="0" y2="34">
+                  <stop offset="0" stop-color="#ffffff" stop-opacity="0.4"></stop>
+                  <stop offset="1" stop-color="#ffffff" stop-opacity="0"></stop>
+                </linearGradient>
+                <g id="molten-shapes" fill="#ffffff">
+                  <rect data-goo-source="true" x="0" y="0" width="0" height="0"></rect>
+                  <path data-goo-neck="true" d=""></path>
+                  <circle data-goo-tip="true" cx="0" cy="32" r="0"></circle>
+                  <rect data-goo-target="true" x="0" y="0" width="0" height="0"></rect>
+                </g>
+                <mask
+                  id="molten-mask"
+                  data-goo-region="true"
+                  maskUnits="userSpaceOnUse"
+                  x="-40"
+                  y="-40"
+                  width="600"
+                  height="144"
+                >
+                  <use href="#molten-shapes" filter="url(#molten-goo)"></use>
+                </mask>
+              </defs>
+              <use href="#molten-shapes" filter="url(#molten-glow)"></use>
+              <g mask="url(#molten-mask)">
+                <rect width="100%" height="100%" fill="url(#molten-fill)"></rect>
+                <rect width="100%" height="100%" fill="url(#molten-sheen)"></rect>
+                <use href="#molten-shapes" filter="url(#molten-rim)"></use>
+              </g>
+            </svg>
+          </div>
+          <button
             type="button"
             role="tab"
             id="molten-tab-home"
@@ -214,7 +267,7 @@
               >
                 <path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"></path></svg></span
             ><span
-              class="max-w-0 overflow-hidden whitespace-nowrap text-white opacity-[var(--fill,0)] transition-[max-width] duration-300 group-aria-selected/tab:max-w-20 motion-reduce:transition-none"
+              class="max-w-0 overflow-hidden whitespace-nowrap text-white opacity-[var(--label,0)] transition-[max-width] duration-300 group-aria-selected/tab:max-w-20 motion-reduce:transition-none"
               >Home</span
             ></button
           ><button
@@ -254,7 +307,7 @@
                   d="M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17Zm3.6 4.9-2.1 5.1-5.1 2.1 2.1-5.1z"
                 ></path></svg></span
             ><span
-              class="max-w-0 overflow-hidden whitespace-nowrap text-white opacity-[var(--fill,0)] transition-[max-width] duration-300 group-aria-selected/tab:max-w-20 motion-reduce:transition-none"
+              class="max-w-0 overflow-hidden whitespace-nowrap text-white opacity-[var(--label,0)] transition-[max-width] duration-300 group-aria-selected/tab:max-w-20 motion-reduce:transition-none"
               >Explore</span
             ></button
           ><button
@@ -301,7 +354,7 @@
                 >3</span
               ></span
             ><span
-              class="max-w-0 overflow-hidden whitespace-nowrap text-white opacity-[var(--fill,0)] transition-[max-width] duration-300 group-aria-selected/tab:max-w-20 motion-reduce:transition-none"
+              class="max-w-0 overflow-hidden whitespace-nowrap text-white opacity-[var(--label,0)] transition-[max-width] duration-300 group-aria-selected/tab:max-w-20 motion-reduce:transition-none"
               >Inbox</span
             ></button
           ><button
@@ -339,7 +392,7 @@
               >
                 <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0z"></path></svg></span
             ><span
-              class="max-w-0 overflow-hidden whitespace-nowrap text-white opacity-[var(--fill,0)] transition-[max-width] duration-300 group-aria-selected/tab:max-w-20 motion-reduce:transition-none"
+              class="max-w-0 overflow-hidden whitespace-nowrap text-white opacity-[var(--label,0)] transition-[max-width] duration-300 group-aria-selected/tab:max-w-20 motion-reduce:transition-none"
               >Profile</span
             >
           </button>
@@ -349,263 +402,382 @@
     <script>
       ;(function () {
         'use strict'
-        const HEAD_STIFFNESS = 240
-        const HEAD_DAMPING = 21
+        const REST_INSET = 6
+        const WALL_INSET = 4
+        const BASE_DURATION_MS = 470
+        const LONG_JUMP_EXTRA_MS = 170
+        const NECK_SAMPLE_COUNT = 20
+        const NECK_BREAK_POINT = 0.42
+        const DRAG_HEAD_STIFFNESS = 420
+        const DRAG_HEAD_DAMPING = 34
+        const SETTLE_HEAD_STIFFNESS = 230
+        const SETTLE_HEAD_DAMPING = 22
         const TAIL_STIFFNESS = 70
-        const TAIL_DAMPING = 11
-        const WIDTH_STIFFNESS = 320
-        const WIDTH_DAMPING = 15
-        const DROPLET_SPAWN_SPEED = 700
-        const DROPLET_SPAWN_GAP_MS = 45
-        const MAX_DROPLETS = 7
-        const SVG_NAMESPACE = 'http://www.w3.org/2000/svg'
+        const TAIL_DAMPING = 14
+        const WIDTH_STIFFNESS = 300
+        const WIDTH_DAMPING = 20
+        const STABLE_REST_FRAME_COUNT = 3
+        const LABEL_FADE_SECONDS = 0.07
+        const LABEL_DELAY_SECONDS = 0.16
+        const LABEL_RISE_SECONDS = 0.14
         function clampNumber(value, lowest, highest) {
           return Math.min(highest, Math.max(lowest, value))
+        }
+        function clampUnit(value) {
+          return clampNumber(value, 0, 1)
+        }
+        function mixNumber(fromValue, toValue, amount) {
+          return fromValue + (toValue - fromValue) * amount
+        }
+        function easeInOutSine(progress) {
+          return 0.5 - Math.cos(Math.PI * progress) / 2
+        }
+        function easeOutCubic(progress) {
+          return 1 - (1 - progress) ** 3
+        }
+        function easeInQuad(progress) {
+          return progress * progress
         }
         function stepSpring(spring, target, stiffness, damping, elapsedSeconds) {
           const acceleration = stiffness * (target - spring.position) - damping * spring.velocity
           spring.velocity += acceleration * elapsedSeconds
           spring.position += spring.velocity * elapsedSeconds
         }
+        // A blob's height for how much liquid it holds: it never collapses to a sliver, it shrinks to a drop and vanishes.
+        function readBlobHeight(amount, restHeight) {
+          if (amount <= 0.002) return 0
+          return restHeight * (0.42 + 0.58 * amount) * Math.min(1, amount * 8)
+        }
         function mount(root, options) {
           const barElement = root.querySelector('[data-tab-bar]')
-          const svgElement = root.querySelector('[data-blob-svg]')
-          const headElement = root.querySelector('[data-blob-head]')
-          const tailElement = root.querySelector('[data-blob-tail]')
-          const feelerElement = root.querySelector('[data-blob-feeler]')
-          const dropletGroup = root.querySelector('[data-blob-droplets]')
-          const shineElement = root.querySelector('[data-blob-shine]')
-          const glowElement = root.querySelector('[data-blob-glow]')
-          const beadElement = root.querySelector('[data-blob-bead]')
-          const lobeElements = Array.from(root.querySelectorAll('[data-blob-lobe]'))
+          const svgElement = root.querySelector('[data-goo-svg]')
+          const sourceElement = root.querySelector('[data-goo-source]')
+          const targetElement = root.querySelector('[data-goo-target]')
+          const neckElement = root.querySelector('[data-goo-neck]')
+          const tipElement = root.querySelector('[data-goo-tip]')
+          const regionElements = Array.from(root.querySelectorAll('[data-goo-region]'))
           const tabButtons = Array.from(root.querySelectorAll('[role="tab"]'))
           const panelElements = Array.from(root.querySelectorAll('[role="tabpanel"]'))
           const isReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
           let activeTabIndex = clampNumber(options.defaultTabIndex, 0, tabButtons.length - 1)
+          // rest: one still pill. transition: a click or key pours the liquid to a tab. spring: a drag and its settle.
+          let motionMode = 'rest'
+          let transition = null
+          // Liquid per tab (for interrupting a pour) and the blobs as last drawn (for icons and for starting a drag).
+          let liquidMasses = []
+          let drawnMasses = []
+          const labelLevels = tabButtons.map(() => 0)
+          let activeLabelSeconds = 0
           const head = { position: 0, velocity: 0 }
           const tail = { position: 0, velocity: 0 }
-          const headWidth = { position: 0, velocity: 0 }
-          const feeler = { position: 0, velocity: 0 }
-          let feelerRadius = 0
-          let pointerX = null
-          let droplets = []
-          let lastDropletTime = 0
+          const springWidth = { position: 0, velocity: 0 }
+          let barWidth = 0
           let barHeight = 0
           let frameId = 0
           let lastFrameTime = 0
+          let lastRestBoxKey = ''
+          let stableRestFrameCount = 0
           let isVisible = true
           let hasInteracted = false
           let autoPlayTimerId = 0
-          let hasPlaced = false
-          // Drag: press on the bar and slide; the blob follows the finger and lands on the nearest tab.
           let dragStartX = null
           let dragPointerX = null
           let isDragging = false
           let isClickSuppressed = false
-          function readTabTarget(tabIndex) {
+          function readTabBox(tabIndex) {
             const barBox = barElement.getBoundingClientRect()
             const tabBox = tabButtons[tabIndex].getBoundingClientRect()
-            return { center: tabBox.left - barBox.left + tabBox.width / 2, width: tabBox.width - 4 }
+            return { center: tabBox.left - barBox.left + tabBox.width / 2, width: tabBox.width }
+          }
+          function readRestHeight() {
+            return barHeight - REST_INSET * 2
           }
           function resizeSvg() {
+            barWidth = barElement.clientWidth
             barHeight = barElement.clientHeight
-            svgElement.setAttribute('width', String(barElement.clientWidth))
+            svgElement.setAttribute('width', String(barWidth))
             svgElement.setAttribute('height', String(barHeight))
-            svgElement.setAttribute('viewBox', `0 0 ${barElement.clientWidth} ${barHeight}`)
-          }
-          function placeBlobAtRest() {
-            const target = readTabTarget(activeTabIndex)
-            head.position = tail.position = feeler.position = target.center
-            head.velocity = tail.velocity = feeler.velocity = 0
-            headWidth.position = target.width
-            headWidth.velocity = 0
-            hasPlaced = true
-            drawBlob(0)
-          }
-          function readMotionAmount() {
-            const travel =
-              Math.abs(head.velocity) / 500 +
-              Math.abs(headWidth.velocity) / 900 +
-              Math.abs(head.position - tail.position) / 30
-            return clampNumber(isDragging ? Math.max(travel, 0.6) : travel, 0, 1)
-          }
-          function readDragTarget() {
-            const barWidth = barElement.clientWidth
-            const halfWidth = headWidth.position / 2
-            return clampNumber(dragPointerX, halfWidth + 6, barWidth - halfWidth - 6)
-          }
-          function findNearestTabIndex(barX) {
-            let nearestIndex = activeTabIndex
-            let nearestDistance = Infinity
-            tabButtons.forEach((tabButton, buttonIndex) => {
-              const tabCenter = tabButton.offsetLeft + tabButton.offsetWidth / 2
-              const distanceToTab = Math.abs(tabCenter - barX)
-              if (distanceToTab < nearestDistance) {
-                nearestDistance = distanceToTab
-                nearestIndex = buttonIndex
-              }
-            })
-            return nearestIndex
-          }
-          function isBlobSettled(target) {
-            return (
-              !isDragging &&
-              droplets.length === 0 &&
-              feelerRadius < 0.2 &&
-              Math.abs(head.velocity) < 2 &&
-              Math.abs(tail.velocity) < 2 &&
-              Math.abs(headWidth.velocity) < 2 &&
-              Math.abs(head.position - target.center) < 0.3 &&
-              Math.abs(tail.position - target.center) < 0.3 &&
-              Math.abs(headWidth.position - target.width) < 0.3
-            )
-          }
-          function drawBlob(now) {
-            const blobHeight = barHeight - 12
-            const centerY = barHeight / 2
-            const speed = Math.abs(head.velocity)
-            // 0 at rest, 1 while travelling: every molten effect scales with it, so a resting pill is calm and round.
-            const motionAmount = readMotionAmount()
-            const stretch = 1 + Math.min(speed / 2600, 0.32)
-            const barWidth = barElement.clientWidth
-            // Width overshoot squashes the height, so the blob jiggles like liquid when it lands.
-            const squash = clampNumber(headWidth.velocity / 2400, -0.12, 0.12)
-            const height = (blobHeight / (1 + (stretch - 1) * 0.7)) * (1 - squash)
-            const rawLeft = head.position - (headWidth.position * stretch) / 2
-            const rawRight = head.position + (headWidth.position * stretch) / 2
-            const left = Math.max(5, rawLeft)
-            const width = Math.max(height, Math.min(barWidth - 5, rawRight) - left)
-            headElement.setAttribute('x', left.toFixed(2))
-            headElement.setAttribute('y', (centerY - height / 2).toFixed(2))
-            headElement.setAttribute('width', width.toFixed(2))
-            headElement.setAttribute('height', height.toFixed(2))
-            headElement.setAttribute('rx', (height / 2).toFixed(2))
-            shineElement.setAttribute('x', (left + 8).toFixed(2))
-            shineElement.setAttribute('y', (centerY - height / 2 + 3).toFixed(2))
-            shineElement.setAttribute('width', Math.max(0, width - 16).toFixed(2))
-            shineElement.setAttribute('height', (height * 0.42).toFixed(2))
-            shineElement.setAttribute('rx', (height * 0.21).toFixed(2))
-            glowElement.setAttribute('cx', (left + width / 2).toFixed(2))
-            glowElement.setAttribute('cy', (centerY + height * 0.42).toFixed(2))
-            glowElement.setAttribute('rx', (width * 0.5).toFixed(2))
-            glowElement.setAttribute('ry', (height * 0.32).toFixed(2))
-            // A bead of molten glass trails behind while the blob travels and is pulled back in as it lands.
-            const roomOnRight = barWidth - (left + width)
-            const roomOnLeft = left
-            const beadSide = roomOnRight < 24 ? -1 : roomOnLeft < 24 ? 1 : head.velocity < -40 ? 1 : -1
-            const beadPulse = 0.5 + Math.sin(now / 620) * 0.5
-            const beadRadius = height * 0.17 * motionAmount
-            const beadX =
-              beadSide > 0
-                ? left + width + beadRadius * (0.2 + beadPulse * 0.9)
-                : left - beadRadius * (0.2 + beadPulse * 0.9)
-            beadElement.setAttribute('cx', clampNumber(beadX, 8, barWidth - 8).toFixed(2))
-            beadElement.setAttribute('cy', (centerY + height * 0.16).toFixed(2))
-            beadElement.setAttribute('r', (beadRadius * (1 - Math.min(speed / 1400, 0.8))).toFixed(2))
-            tailElement.setAttribute('cx', clampNumber(tail.position, 16, barWidth - 16).toFixed(2))
-            tailElement.setAttribute('cy', centerY.toFixed(2))
-            tailElement.setAttribute(
-              'r',
-              Math.min(height * 0.42, 4 + Math.abs(head.position - tail.position) * 0.4).toFixed(2),
-            )
-            // Lobes roll inside the blob and push soft bulges through its edge while it moves; at rest they sit still inside it.
-            lobeElements.forEach((lobeElement, lobeIndex) => {
-              const lobePhase = now / (700 + lobeIndex * 230) + lobeIndex * 2.1
-              const lobeAlong = (lobeIndex - (lobeElements.length - 1) / 2) * (width / (lobeElements.length + 0.6))
-              lobeElement.setAttribute(
-                'cx',
-                (left + width / 2 + lobeAlong + Math.cos(lobePhase) * 4 * motionAmount).toFixed(2),
-              )
-              lobeElement.setAttribute(
-                'cy',
-                (centerY + Math.sin(lobePhase) * (3.5 + speed / 500) * motionAmount).toFixed(2),
-              )
-              lobeElement.setAttribute('r', (height * 0.44).toFixed(2))
-            })
-            feelerElement.setAttribute('cx', feeler.position.toFixed(2))
-            feelerElement.setAttribute('cy', centerY.toFixed(2))
-            feelerElement.setAttribute('r', feelerRadius.toFixed(2))
-            // Icons fill as the blob passes over them.
-            for (const tabButton of tabButtons) {
-              const iconCenter = tabButton.offsetLeft + tabButton.offsetWidth / 2
-              const proximity = clampNumber(1 - Math.abs(iconCenter - head.position) / (width / 2 + 6), 0, 1)
-              tabButton.style.setProperty('--fill', proximity.toFixed(3))
+            svgElement.setAttribute('viewBox', `0 0 ${barWidth} ${barHeight}`)
+            for (const regionElement of regionElements) {
+              regionElement.setAttribute('x', '-40')
+              regionElement.setAttribute('y', '-40')
+              regionElement.setAttribute('width', String(barWidth + 80))
+              regionElement.setAttribute('height', String(barHeight + 80))
             }
           }
-          function spawnDroplet() {
-            if (droplets.length >= MAX_DROPLETS) return
-            const dropletElement = document.createElementNS(SVG_NAMESPACE, 'circle')
-            const radius = 4 + Math.random() * 6
-            dropletElement.setAttribute('r', radius.toFixed(2))
-            dropletGroup.appendChild(dropletElement)
-            droplets.push({
-              x: tail.position,
-              y: barHeight / 2 + (Math.random() - 0.5) * 8,
-              velocityX: -Math.sign(head.velocity) * (30 + Math.random() * 60),
-              velocityY: (Math.random() < 0.5 ? -1 : 1) * (60 + Math.random() * 90),
-              radius,
-              element: dropletElement,
+          function drawPill(pillElement, center, width, height) {
+            if (height < 0.5 || width < 0.5) {
+              pillElement.setAttribute('width', '0')
+              pillElement.setAttribute('height', '0')
+              return
+            }
+            const pillWidth = Math.max(width, height)
+            const left = Math.max(WALL_INSET, center - pillWidth / 2)
+            const right = Math.min(barWidth - WALL_INSET, center + pillWidth / 2)
+            const drawnWidth = Math.max(0, right - left)
+            const drawnHeight = Math.min(height, barHeight - WALL_INSET * 2)
+            pillElement.setAttribute('x', left.toFixed(2))
+            pillElement.setAttribute('y', ((barHeight - drawnHeight) / 2).toFixed(2))
+            pillElement.setAttribute('width', drawnWidth.toFixed(2))
+            pillElement.setAttribute('height', drawnHeight.toFixed(2))
+            pillElement.setAttribute('rx', (Math.min(drawnWidth, drawnHeight) / 2).toFixed(2))
+          }
+          function drawCircle(circleElement, centerX, radius) {
+            circleElement.setAttribute('cx', centerX.toFixed(2))
+            circleElement.setAttribute('cy', (barHeight / 2).toFixed(2))
+            circleElement.setAttribute('r', Math.max(0, radius).toFixed(2))
+          }
+          // The neck is a filled outline sampled along the line between two blobs; the goo filter rounds it into liquid.
+          function drawNeck(startX, endX, readHalfWidth, segments) {
+            const centerY = barHeight / 2
+            let pathData = ''
+            for (const [segmentStart, segmentEnd] of segments) {
+              if (segmentEnd - segmentStart < 0.005) continue
+              const topPoints = []
+              const bottomPoints = []
+              for (let sampleIndex = 0; sampleIndex <= NECK_SAMPLE_COUNT; sampleIndex++) {
+                const along = mixNumber(segmentStart, segmentEnd, sampleIndex / NECK_SAMPLE_COUNT)
+                const sampleX = mixNumber(startX, endX, along).toFixed(2)
+                const halfWidth = Math.max(0, readHalfWidth(along))
+                topPoints.push(`${sampleX},${(centerY - halfWidth).toFixed(2)}`)
+                bottomPoints.unshift(`${sampleX},${(centerY + halfWidth).toFixed(2)}`)
+              }
+              pathData += `M${topPoints.join('L')}L${bottomPoints.join('L')}Z`
+            }
+            neckElement.setAttribute('d', pathData)
+          }
+          // Icons fill as liquid gathers under them.
+          function fillIcons(elapsedSeconds) {
+            activeLabelSeconds += elapsedSeconds
+            const activeLabelReveal = clampUnit((activeLabelSeconds - LABEL_DELAY_SECONDS) / LABEL_RISE_SECONDS)
+            tabButtons.forEach((tabButton, buttonIndex) => {
+              const barBox = barElement.getBoundingClientRect()
+              const tabBox = tabButton.getBoundingClientRect()
+              const iconCenter = tabBox.left - barBox.left + tabBox.width / 2
+              let fillAmount = 0
+              for (const { center, width, amount } of drawnMasses) {
+                const proximity = clampUnit(1 - Math.abs(iconCenter - center) / (width / 2 + 6))
+                fillAmount = Math.max(fillAmount, proximity * amount)
+              }
+              tabButton.style.setProperty('--fill', fillAmount.toFixed(3))
+              // The chosen tab's label fades in once its width has grown to fit; the label on the tab being left is
+              // gone within a few frames, before its width collapses. Neither is ever seen half clipped.
+              const isActive = tabButton.getAttribute('aria-selected') === 'true'
+              labelLevels[buttonIndex] = isActive
+                ? fillAmount ** 2 * activeLabelReveal
+                : Math.max(0, Math.min(fillAmount, labelLevels[buttonIndex] - elapsedSeconds / LABEL_FADE_SECONDS))
+              tabButton.style.setProperty('--label', labelLevels[buttonIndex].toFixed(3))
             })
           }
-          function stepDroplets(elapsedSeconds) {
-            const centerY = barHeight / 2
-            droplets = droplets.filter((droplet) => {
-              droplet.velocityX +=
-                (head.position - droplet.x) * 38 * elapsedSeconds - droplet.velocityX * 3.5 * elapsedSeconds
-              droplet.velocityY += (centerY - droplet.y) * 60 * elapsedSeconds - droplet.velocityY * 4 * elapsedSeconds
-              droplet.x += droplet.velocityX * elapsedSeconds
-              droplet.y += droplet.velocityY * elapsedSeconds
-              const distanceToHead = Math.abs(droplet.x - head.position)
-              if (distanceToHead < headWidth.position * 0.3 && Math.abs(droplet.y - centerY) < 6) {
-                droplet.element.remove()
-                return false
-              }
-              droplet.element.setAttribute('cx', droplet.x.toFixed(2))
-              droplet.element.setAttribute('cy', droplet.y.toFixed(2))
-              return true
-            })
+          function drawRest(elapsedSeconds = 1) {
+            const restBox = readTabBox(activeTabIndex)
+            drawPill(targetElement, restBox.center, restBox.width, readRestHeight())
+            drawPill(sourceElement, 0, 0, 0)
+            drawCircle(tipElement, 0, 0)
+            neckElement.setAttribute('d', '')
+            liquidMasses = [{ tabIndex: activeTabIndex, center: restBox.center, width: restBox.width, amount: 1 }]
+            drawnMasses = [{ center: restBox.center, width: restBox.width, amount: 1 }]
+            fillIcons(elapsedSeconds)
+            return `${restBox.center.toFixed(2)}:${restBox.width.toFixed(2)}`
+          }
+          function drawTransition(now, elapsedSeconds) {
+            if (transition.startTime === null) transition.startTime = now
+            const { from, toTabIndex, toStartAmount, startTime, durationMs, jumpAmount } = transition
+            const progress = clampUnit((now - startTime) / durationMs)
+            const fromBox = from.tabIndex === null ? { center: from.center, width: from.width } : readTabBox(from.tabIndex)
+            const toBox = readTabBox(toTabIndex)
+            const restHeight = readRestHeight()
+            const direction = toBox.center >= fromBox.center ? 1 : -1
+            const snapAt = 0.55 + 0.06 * jumpAmount
+            // 1. The new blob swells where the neck lands, then centers on its tab.
+            const swellStart = 0.16 + 0.1 * jumpAmount
+            const swellProgress = easeOutCubic(clampUnit((progress - swellStart) / 0.5))
+            const targetAmount = mixNumber(toStartAmount, 1, swellProgress)
+            // 2. Surface tension: one squash and stretch on landing that has died out by the end, so the pill rests still.
+            const wobbleTime = clampUnit((progress - 0.62) / 0.38)
+            const wobble = (0.06 + 0.05 * jumpAmount) * Math.sin(wobbleTime * Math.PI * 2) * (1 - wobbleTime) ** 2
+            const targetHeight = readBlobHeight(targetAmount, restHeight) * (1 - wobble * 0.6)
+            const targetWidth = toBox.width * targetAmount * (1 + wobble)
+            // 3. The old pill drains through the neck, drifting toward the pull. After the snap, what is left of it
+            // is a droplet: it hangs back for a moment, then is pulled into the new blob and reabsorbed.
+            const drainProgress = easeInQuad(clampUnit((progress - 0.06) / (snapAt - 0.06)))
+            const catchUp = easeInQuad(clampUnit((progress - snapAt) / (0.94 - snapAt)))
+            const sourceAmount = catchUp >= 1 ? 0 : from.amount * (1 - 0.86 * drainProgress) * (1 - 0.35 * catchUp)
+            const sourceHeight = readBlobHeight(sourceAmount, restHeight)
+            const sourceWidth = fromBox.width * sourceAmount
+            const sourceCenter = mixNumber(
+              fromBox.center + direction * drainProgress * fromBox.width * 0.3,
+              toBox.center - direction * targetWidth * 0.25,
+              catchUp,
+            )
+            // 4. A neck of liquid pulls out of its leading edge and reaches for the target; longer jumps reach longer.
+            const reachEnd = 0.3 + 0.08 * jumpAmount
+            const reachProgress = easeInOutSine(clampUnit(progress / reachEnd))
+            const neckStart = sourceCenter + direction * Math.max(0, Math.max(sourceWidth, sourceHeight) / 2 - sourceHeight / 2)
+            const neckEnd = mixNumber(neckStart, toBox.center, reachProgress)
+            const targetCenter = mixNumber(
+              mixNumber(neckEnd, toBox.center, toStartAmount),
+              toBox.center,
+              easeOutCubic(swellProgress),
+            )
+            // 5. The neck thins at its waist, snaps, and each half springs back into its own blob.
+            const thinning = clampUnit(progress / snapAt)
+            const neckRadius =
+              restHeight *
+              (0.27 - 0.07 * jumpAmount) *
+              (1 - 0.45 * thinning) *
+              clampUnit(from.amount * 2.5) *
+              (0.6 + 0.4 * from.amount)
+            const waistDepth = 0.15 + 0.8 * thinning ** 1.6
+            const recoil = easeOutCubic(clampUnit((progress - snapAt) / 0.14))
+            const sourceSideEnd = NECK_BREAK_POINT * (1 - recoil)
+            const targetSideStart = NECK_BREAK_POINT + (1 - NECK_BREAK_POINT) * recoil
+            const readWaist = (along) => 1 - waistDepth * Math.exp(-(((along - NECK_BREAK_POINT) / 0.24) ** 2))
+            const readNeckHalfWidth = (along) => {
+              if (progress < snapAt) return neckRadius * readWaist(along)
+              if (recoil >= 1) return 0
+              // Each half keeps its shape as it shortens, so the snap is continuous.
+              const shapeAlong = along <= sourceSideEnd ? along / (1 - recoil) : 1 - (1 - along) / (1 - recoil)
+              return neckRadius * readWaist(shapeAlong) * (1 - recoil * 0.7)
+            }
+            drawNeck(
+              neckStart,
+              neckEnd,
+              readNeckHalfWidth,
+              progress < snapAt
+                ? [[0, 1]]
+                : [
+                    [0, sourceSideEnd],
+                    [targetSideStart, 1],
+                  ],
+            )
+            // The rounded front of the neck, which the new blob grows out of.
+            drawCircle(
+              tipElement,
+              neckEnd,
+              restHeight * 0.25 * (1 - swellProgress) * clampUnit(reachProgress * 8) * clampUnit(from.amount * 2.5),
+            )
+            drawPill(sourceElement, sourceCenter, sourceWidth, sourceHeight)
+            drawPill(targetElement, targetCenter, targetWidth, targetHeight)
+            liquidMasses = [
+              { tabIndex: from.tabIndex, center: fromBox.center, width: fromBox.width, amount: sourceAmount },
+              { tabIndex: toTabIndex, center: toBox.center, width: toBox.width, amount: targetAmount },
+            ]
+            drawnMasses = [
+              { center: sourceCenter, width: Math.max(sourceWidth, sourceHeight), amount: sourceAmount },
+              { center: targetCenter, width: Math.max(targetWidth, targetHeight), amount: targetAmount },
+            ]
+            fillIcons(elapsedSeconds)
+            return progress >= 1
+          }
+          // Drag: the head follows the finger, a tail lags behind, and a neck of liquid stretches between them.
+          function stepSpringBlob(elapsedSeconds) {
+            const toBox = readTabBox(activeTabIndex)
+            const restHeight = readRestHeight()
+            const widthTarget = isDragging ? restHeight * 1.5 : toBox.width
+            const halfWidth = springWidth.position / 2
+            const headTarget =
+              isDragging && dragPointerX !== null
+                ? clampNumber(dragPointerX, REST_INSET + halfWidth, barWidth - REST_INSET - halfWidth)
+                : toBox.center
+            stepSpring(
+              head,
+              headTarget,
+              isDragging ? DRAG_HEAD_STIFFNESS : SETTLE_HEAD_STIFFNESS,
+              isDragging ? DRAG_HEAD_DAMPING : SETTLE_HEAD_DAMPING,
+              elapsedSeconds,
+            )
+            stepSpring(tail, head.position, TAIL_STIFFNESS, TAIL_DAMPING, elapsedSeconds)
+            stepSpring(springWidth, widthTarget, WIDTH_STIFFNESS, WIDTH_DAMPING, elapsedSeconds)
+            return (
+              !isDragging &&
+              Math.abs(head.velocity) < 2 &&
+              Math.abs(tail.velocity) < 2 &&
+              Math.abs(springWidth.velocity) < 2 &&
+              Math.abs(head.position - toBox.center) < 0.3 &&
+              Math.abs(tail.position - toBox.center) < 0.3 &&
+              Math.abs(springWidth.position - toBox.width) < 0.3
+            )
+          }
+          function drawSpringBlob(elapsedSeconds) {
+            const restHeight = readRestHeight()
+            const speed = Math.abs(head.velocity)
+            const stretch = 1 + Math.min(speed / 2200, 0.28)
+            const squash = clampNumber(springWidth.velocity / 2600, -0.08, 0.08)
+            const headHeight = (restHeight / (1 + (stretch - 1) * 0.6)) * (1 - squash)
+            const headWidth = springWidth.position * stretch
+            const separation = Math.abs(head.position - tail.position)
+            const tailAmount = clampUnit(separation / 14)
+            const tailSize = restHeight * mixNumber(0.72, 0.4, clampUnit(separation / 220)) * tailAmount
+            const neckRadius = restHeight * mixNumber(0.24, 0.1, clampUnit(separation / 260)) * tailAmount
+            drawPill(targetElement, head.position, headWidth, headHeight)
+            drawPill(sourceElement, tail.position, tailSize, tailSize)
+            drawNeck(tail.position, head.position, (along) => neckRadius * (1 - 0.35 * Math.sin(Math.PI * along)), [[0, 1]])
+            drawCircle(tipElement, 0, 0)
+            drawnMasses = [{ center: head.position, width: Math.max(headWidth, headHeight), amount: 1 }]
+            fillIcons(elapsedSeconds)
           }
           function stepFrame(now) {
             frameId = 0
             const elapsedSeconds = lastFrameTime ? Math.min(0.034, (now - lastFrameTime) / 1000) : 0.016
             lastFrameTime = now
-            const target = readTabTarget(activeTabIndex)
-            const headTarget = isDragging ? readDragTarget() : target.center
-            stepSpring(head, headTarget, HEAD_STIFFNESS, HEAD_DAMPING, elapsedSeconds)
-            stepSpring(tail, head.position, TAIL_STIFFNESS, TAIL_DAMPING, elapsedSeconds)
-            stepSpring(headWidth, target.width, WIDTH_STIFFNESS, WIDTH_DAMPING, elapsedSeconds)
-            const reach = headWidth.position / 2 + 22
-            const feelerTarget =
-              pointerX === null
-                ? head.position
-                : clampNumber(
-                    pointerX,
-                    Math.max(18, head.position - reach),
-                    Math.min(barElement.clientWidth - 18, head.position + reach),
-                  )
-            stepSpring(feeler, feelerTarget, 180, 16, elapsedSeconds)
-            const feelerRadiusTarget =
-              pointerX === null ? 0 : clampNumber(Math.abs(feeler.position - head.position) * 0.32, 6, 15)
-            feelerRadius += (feelerRadiusTarget - feelerRadius) * Math.min(1, elapsedSeconds * 10)
-            if (Math.abs(head.velocity) > DROPLET_SPAWN_SPEED && now - lastDropletTime > DROPLET_SPAWN_GAP_MS) {
-              lastDropletTime = now
-              spawnDroplet()
+            if (motionMode === 'transition') {
+              if (drawTransition(now, elapsedSeconds)) motionMode = 'rest'
+            } else if (motionMode === 'spring') {
+              if (stepSpringBlob(elapsedSeconds)) motionMode = 'rest'
+              else drawSpringBlob(elapsedSeconds)
             }
-            stepDroplets(elapsedSeconds)
-            if (isBlobSettled(target)) {
-              // Snap the last fraction of a pixel and stop the loop: nothing moves until the next selection.
-              placeBlobAtRest()
-              lastFrameTime = 0
-              return
+            if (motionMode === 'rest') {
+              // At rest the pill sits still; keep tracking only while the tab widths finish their CSS transition.
+              transition = null
+              const restBoxKey = drawRest(elapsedSeconds)
+              stableRestFrameCount = restBoxKey === lastRestBoxKey ? stableRestFrameCount + 1 : 0
+              lastRestBoxKey = restBoxKey
+              if (stableRestFrameCount >= STABLE_REST_FRAME_COUNT) {
+                lastFrameTime = 0
+                return
+              }
             }
-            drawBlob(now)
             requestFrame()
           }
           function requestFrame() {
             if (!frameId && isVisible && !isReducedMotion()) frameId = requestAnimationFrame(stepFrame)
           }
-          function selectTab(tabIndex, shouldFocus) {
-            activeTabIndex = (tabIndex + tabButtons.length) % tabButtons.length
+          function startTransition(nextTabIndex) {
+            let fromMass = null
+            let toStartAmount = 0
+            if (motionMode === 'spring') {
+              fromMass = { tabIndex: null, center: head.position, width: springWidth.position, amount: 1 }
+            } else {
+              const matchingMass = liquidMasses.find(({ tabIndex }) => tabIndex === nextTabIndex)
+              toStartAmount = matchingMass ? matchingMass.amount : 0
+              for (const massItem of liquidMasses) {
+                if (massItem.tabIndex === nextTabIndex) continue
+                if (!fromMass || massItem.amount > fromMass.amount) fromMass = massItem
+              }
+            }
+            if (!fromMass && toStartAmount >= 0.999) return
+            const toBox = readTabBox(nextTabIndex)
+            const from = fromMass ?? { tabIndex: null, center: toBox.center, width: 0, amount: 0 }
+            const fromCenter = from.tabIndex === null ? from.center : readTabBox(from.tabIndex).center
+            const jumpAmount = from.amount > 0 ? clampUnit(Math.abs(toBox.center - fromCenter) / (barWidth * 0.62)) : 0
+            transition = {
+              from,
+              toTabIndex: nextTabIndex,
+              toStartAmount,
+              startTime: null,
+              durationMs: BASE_DURATION_MS + LONG_JUMP_EXTRA_MS * jumpAmount,
+              jumpAmount,
+            }
+            motionMode = 'transition'
+            stableRestFrameCount = 0
+            lastRestBoxKey = ''
+          }
+          function selectTab(tabIndex, shouldFocus, isDragRelease) {
+            const nextTabIndex = (tabIndex + tabButtons.length) % tabButtons.length
+            const isSameTab = nextTabIndex === activeTabIndex
+            if (!isSameTab) activeLabelSeconds = 0
+            activeTabIndex = nextTabIndex
             tabButtons.forEach((tabButton, buttonIndex) => {
               const isActive = buttonIndex === activeTabIndex
               tabButton.setAttribute('aria-selected', String(isActive))
@@ -617,10 +789,17 @@
             if (shouldFocus) tabButtons[activeTabIndex].focus()
             options.onTabChange?.(tabButtons[activeTabIndex].dataset.tabId ?? String(activeTabIndex))
             if (isReducedMotion()) {
-              // The active tab grows with a CSS transition; place the blob once that has settled.
-              window.setTimeout(placeBlobAtRest, 0)
-              window.setTimeout(placeBlobAtRest, 420)
-            } else requestFrame()
+              // Reduced motion: switch instantly. Tabs snap to size, so the pill is placed at once.
+              motionMode = 'rest'
+              transition = null
+              drawRest()
+              window.setTimeout(drawRest, 0)
+              return
+            }
+            // A released drag settles on springs; a click or key pours the liquid across.
+            if (!isDragRelease && !isSameTab) startTransition(nextTabIndex)
+            stableRestFrameCount = 0
+            requestFrame()
           }
           function stopAutoPlay() {
             hasInteracted = true
@@ -629,16 +808,41 @@
           const clickHandlers = tabButtons.map((tabButton, buttonIndex) => () => {
             stopAutoPlay()
             if (isClickSuppressed) return
-            selectTab(buttonIndex, false)
+            selectTab(buttonIndex, false, false)
           })
           function handleKeyDown(keyEvent) {
             const keyMap = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }
-            if (keyEvent.key in keyMap) selectTab(activeTabIndex + keyMap[keyEvent.key], true)
-            else if (keyEvent.key === 'Home') selectTab(0, true)
-            else if (keyEvent.key === 'End') selectTab(tabButtons.length - 1, true)
+            if (keyEvent.key in keyMap) selectTab(activeTabIndex + keyMap[keyEvent.key], true, false)
+            else if (keyEvent.key === 'Home') selectTab(0, true, false)
+            else if (keyEvent.key === 'End') selectTab(tabButtons.length - 1, true, false)
             else return
             keyEvent.preventDefault()
             stopAutoPlay()
+          }
+          function findNearestTabIndex(barX) {
+            let nearestIndex = activeTabIndex
+            let nearestDistance = Infinity
+            tabButtons.forEach((tabButton, buttonIndex) => {
+              const distanceToTab = Math.abs(readTabBox(buttonIndex).center - barX)
+              if (distanceToTab < nearestDistance) {
+                nearestDistance = distanceToTab
+                nearestIndex = buttonIndex
+              }
+            })
+            return nearestIndex
+          }
+          function beginDrag(pointerEvent) {
+            isDragging = true
+            barElement.setPointerCapture?.(pointerEvent.pointerId)
+            // Pick up the liquid wherever most of it is right now.
+            let largestMass = drawnMasses[0]
+            for (const massItem of drawnMasses) if (massItem.amount > largestMass.amount) largestMass = massItem
+            head.position = tail.position = largestMass.center
+            head.velocity = tail.velocity = 0
+            springWidth.position = largestMass.width
+            springWidth.velocity = 0
+            transition = null
+            motionMode = 'spring'
           }
           function handlePointerDown(pointerEvent) {
             stopAutoPlay()
@@ -647,16 +851,11 @@
             isClickSuppressed = false
           }
           function handlePointerMove(pointerEvent) {
-            if (dragStartX === null) return
+            if (dragStartX === null || isReducedMotion()) return
             const barX = pointerEvent.clientX - barElement.getBoundingClientRect().left
-            if (!isDragging && Math.abs(barX - dragStartX) > 6) {
-              isDragging = true
-              barElement.setPointerCapture?.(pointerEvent.pointerId)
-            }
+            if (!isDragging && Math.abs(barX - dragStartX) > 6) beginDrag(pointerEvent)
             if (!isDragging) return
-            // The feeler reaches toward the finger, and the blob is pulled along behind it.
             dragPointerX = barX
-            pointerX = barX
             requestFrame()
           }
           function handlePointerUp(pointerEvent) {
@@ -668,10 +867,12 @@
               }, 0)
               isDragging = false
               dragPointerX = null
-              pointerX = null
-              selectTab(findNearestTabIndex(barX), false)
+              selectTab(findNearestTabIndex(barX), false, true)
             }
             dragStartX = null
+          }
+          function handleTabTransitionEnd() {
+            if (motionMode === 'rest' && !frameId) drawRest()
           }
           tabButtons.forEach((tabButton, buttonIndex) =>
             tabButton.addEventListener('click', clickHandlers[buttonIndex]),
@@ -681,6 +882,7 @@
           barElement.addEventListener('pointermove', handlePointerMove)
           barElement.addEventListener('pointerup', handlePointerUp)
           barElement.addEventListener('pointercancel', handlePointerUp)
+          barElement.addEventListener('transitionend', handleTabTransitionEnd)
           root.addEventListener('pointerdown', stopAutoPlay)
           const visibilityObserver =
             'IntersectionObserver' in window
@@ -699,18 +901,18 @@
             'ResizeObserver' in window
               ? new ResizeObserver(() => {
                   resizeSvg()
-                  if (!hasPlaced || isReducedMotion()) placeBlobAtRest()
-                  else requestFrame()
+                  if (motionMode === 'rest') drawRest()
+                  requestFrame()
                 })
               : null
           resizeObserver?.observe(barElement)
           resizeSvg()
-          selectTab(activeTabIndex, false)
-          placeBlobAtRest()
+          selectTab(activeTabIndex, false, false)
+          drawRest()
           requestFrame()
           if (options.autoPlayMs > 0 && !isReducedMotion()) {
             autoPlayTimerId = window.setInterval(() => {
-              if (!hasInteracted && isVisible) selectTab(activeTabIndex + 1, false)
+              if (!hasInteracted && isVisible) selectTab(activeTabIndex + 1, false, false)
             }, options.autoPlayMs)
           }
           return () => {
@@ -726,8 +928,8 @@
             barElement.removeEventListener('pointermove', handlePointerMove)
             barElement.removeEventListener('pointerup', handlePointerUp)
             barElement.removeEventListener('pointercancel', handlePointerUp)
+            barElement.removeEventListener('transitionend', handleTabTransitionEnd)
             root.removeEventListener('pointerdown', stopAutoPlay)
-            droplets.forEach((droplet) => droplet.element.remove())
           }
         }
         const DEFAULT_OPTIONS = { defaultTabIndex: 0, autoPlayMs: 0 }
