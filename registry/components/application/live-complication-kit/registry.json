@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "name": "application-live-complication-kit",
+  "title": "Live Complication Kit",
+  "description": "A 3 by 3 kit of watch-style complications with one data shape: rings sit still at rest, and a tap or Sync rolls the digits column by column, springs each arc to its new value with a little overshoot and carries a glyph along the arc tip.",
+  "category": "application/data-display",
+  "section": "data-display",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "complication",
+    "ring",
+    "gauge",
+    "widget",
+    "dashboard",
+    "rolling digits",
+    "watch",
+    "metrics",
+    "spring"
+  ],
+  "useWhen": [
+    "A glanceable panel of six to nine live numbers (health, weather, focus, commute) where each reading has a natural min and max.",
+    "You want watch-face polish on a dashboard: values roll and arcs refill only when the data changes or the user asks for a refresh.",
+    "Different readings need different dial styles (ring, gauge, segmented scale, compass, dotted track) but should share one data shape."
+  ],
+  "avoidWhen": [
+    "You need axes, history or comparisons over time; use `application-gauge-chart` or a line chart instead.",
+    "There are only one to three goals to close each day; `application-activity-ring-trio` reads better for that.",
+    "Values change many times a second (live telemetry); the roll and spring would never settle."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "Always a three-column grid of square tiles; digits, units and labels size with container query units, so the rings read the same from a 300 px phone card to a 448 px panel, and long readings (4+ characters) step the digit size down.",
+  "accessibility": [
+    "Each ring is a native button whose aria-label speaks the reading, unit and that pressing gives the next reading; the rolling digit strips are aria-hidden.",
+    "Sync announces the refresh through a polite live region, and every tile has a visible violet focus ring.",
+    "Under prefers-reduced-motion values change instantly with no roll, spring or glare."
+  ],
+  "compatibleWith": [
+    "application-gauge-chart",
+    "application-progress-ring-cluster",
+    "application-activity-ring-trio",
+    "application-weather-widget"
+  ],
+  "variants": [
+    {
+      "id": "live-complication-kit-1",
+      "title": "Nine live rings",
+      "description": "A white Today card with nine complications: focus ring, UV scale, humidity gauge with a droplet rider, wind compass, sunset countdown, sleep, steps, a dotted commute track and heart rate.",
+      "source": {
+        "html": "../../../../public/examples/application/live-complication-kit/1.html",
+        "tsx": "tsx/LiveComplicationKitVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "rest",
+        "rolling",
+        "hover",
+        "focus-visible"
+      ],
+      "accessibility": [
+        "Ring color is never the only signal: every reading is also printed as a number with its unit and label."
+      ]
+    },
+    {
+      "id": "live-complication-kit-1-dark",
+      "title": "Nine live rings (Dark)",
+      "description": "The same kit on a gray-900 card over the #0e0e0f ground, with brighter tone gradients and a soft glow on each arc.",
+      "source": {
+        "html": "../../../../public/examples/application/live-complication-kit/1-dark.html",
+        "tsx": "tsx/LiveComplicationKitVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "rest",
+        "rolling",
+        "hover",
+        "focus-visible"
+      ],
+      "accessibility": [
+        "Ring color is never the only signal: every reading is also printed as a number with its unit and label."
+      ]
+    }
+  ]
+}
