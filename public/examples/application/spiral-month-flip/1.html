@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en" class="bg-white font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spiral Month Flip</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-xl bg-white px-4 py-6 sm:p-8">
+    <section data-tessera-root class="smf relative mx-auto w-full max-w-[380px] select-none [overflow-x:clip] [touch-action:pan-y]" aria-label="Billing calendar">
+      <style>.smf{--smf-ink:#0e0e0f;--smf-muted:#737374;--smf-faint:#a1a1a2;--smf-hairline:#ececed;--smf-page:#ffffff;--smf-page-back:#f3f2f6;--smf-violet:#7c3aed;--smf-violet-soft:#f1ecfe;--smf-violet-ring:#ddd0fc;--smf-badge-text:#ffffff;--smf-hover:#f5f3fa;--smf-ghost:#f4f2f9}
+    .smf-pad{transform:rotateX(var(--smf-tilt-x,0deg)) rotateY(var(--smf-tilt-y,0deg));transition:transform 500ms cubic-bezier(.2,.8,.2,1);box-shadow:0 1px 0 rgba(0,0,0,0.04), 0 24px 48px -24px rgba(32,20,70,0.28), 0 8px 18px -10px rgba(32,20,70,0.14);background:var(--smf-page)}
+    .smf-ring{position:relative;width:7px;height:26px;border-radius:4px;background:linear-gradient(90deg,#7d7d84,#f7f7f9 46%,#5d5d63);box-shadow:0 2px 3px -1px rgba(0,0,0,0.35)}
+    .smf-hole{width:11px;height:9px;border-radius:999px;background:radial-gradient(circle at 50% 35%, #d9d9dc, #f4f4f5 70%);box-shadow:inset 0 1px 2px rgba(0,0,0,0.35)}
+    .smf-page{background:var(--smf-page);border-radius:0 0 22px 22px}
+    .smf-day{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;height:46px;padding-top:6px;border-radius:12px;font-size:12px;line-height:16px;color:var(--smf-ink);font-variant-numeric:tabular-nums}
+    .smf-day[data-outside]{color:var(--smf-faint);opacity:.55}
+    .smf-day-number{display:grid;place-items:center;width:20px;height:20px;border-radius:999px}
+    .smf-day[data-today] .smf-day-number{background:#0e0e0f;color:#ffffff;font-weight:600}
+    button.smf-day{cursor:pointer;transition:background-color 160ms ease,transform 160ms ease}
+    button.smf-day:hover{background:var(--smf-hover)}
+    button.smf-day:active{transform:scale(.94)}
+    button.smf-day:focus-visible{outline:2px solid var(--smf-violet);outline-offset:1px}
+    .smf-chip{position:relative;display:grid;place-items:center;width:20px;height:16px;border-radius:6px;background:var(--smf-violet-soft);color:var(--smf-violet);box-shadow:inset 0 0 0 1px var(--smf-violet-ring)}
+    .smf-chip[data-stacked]::before{content:"";position:absolute;inset:0;border-radius:6px;background:var(--smf-violet-soft);box-shadow:inset 0 0 0 1px var(--smf-violet-ring);transform:translate(3px,-3px);z-index:-1;opacity:.8}
+    .smf-badge{position:absolute;top:-7px;right:-9px;min-width:14px;height:14px;padding:0 3px;border-radius:999px;background:var(--smf-violet);color:var(--smf-badge-text);font-size:9px;font-weight:700;line-height:14px;text-align:center;box-shadow:0 0 0 2px var(--smf-page)}
+    .smf-digit{display:inline-block;height:1em;overflow:hidden;vertical-align:top}
+    .smf-strip{display:flex;flex-direction:column;transition:transform 760ms cubic-bezier(.16,1,.3,1)}
+    .smf-strip>span{height:1em;line-height:1em}
+    .smf-flip-sheet{position:absolute;left:0;right:0;top:0;transform-origin:50% 0;transform-style:preserve-3d;z-index:20;pointer-events:none}
+    .smf-face{backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:0 0 22px 22px;overflow:hidden}
+    .smf-face-back{position:absolute;inset:0;transform:rotateX(180deg);background:linear-gradient(180deg,var(--smf-page-back),var(--smf-page) 80%)}
+    .smf-face-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(0,0,0,0.22),rgba(0,0,0,0) 65%);opacity:0}
+    .smf-under-shadow{position:absolute;inset:0;pointer-events:none;border-radius:0 0 22px 22px;background:linear-gradient(180deg,rgba(0,0,0,0.28),rgba(0,0,0,0) 70%);opacity:0;z-index:10}
+    .smf-scrim{position:absolute;inset:0;border-radius:22px;background:rgba(255,255,255,0.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;transition:opacity 260ms ease;z-index:30}
+    .smf-sheet{position:absolute;left:14px;right:14px;z-index:31;border-radius:18px;background:var(--smf-page);box-shadow:0 22px 44px -18px rgba(32,20,70,0.35), 0 0 0 1px rgba(15,15,20,0.06)}
+    .smf-ghost{position:absolute;left:0;right:0;height:18px;border-radius:16px 16px 0 0;background:var(--smf-ghost);box-shadow:0 0 0 1px var(--smf-hairline)}
+    .smf-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--smf-hairline)}
+    .smf-row-icon{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--smf-violet-soft);color:var(--smf-violet);box-shadow:inset 0 0 0 1px var(--smf-violet-ring)}
+    @media (prefers-reduced-motion:reduce){.smf-pad,.smf-strip,.smf-scrim{transition:none}}</style>
+      <header class="flex items-end justify-between gap-3 px-1 pb-6">
+        <div class="min-w-0">
+          <p data-total-caption class="text-[13px] font-medium text-gray-500">Due in December</p>
+          <p class="mt-1.5 text-[44px] leading-none font-semibold tracking-[-0.035em] text-gray-950"><span data-rolling-total class="inline-flex tabular-nums" role="status" aria-live="polite">$0.00</span></p>
+          <p data-summary class="mt-2.5 truncate text-[13px] text-gray-500">&nbsp;</p>
+        </div>
+        <div class="flex shrink-0 items-center gap-1 pb-0.5">
+          <button type="button" data-previous-month class="grid size-8 place-items-center rounded-full text-gray-600 hover:bg-gray-100 hover:text-gray-950 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600" aria-label="Previous month"><svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m10 3.5-4.5 4.5 4.5 4.5" /></svg></button>
+          <button type="button" data-next-month class="grid size-8 place-items-center rounded-full text-gray-600 hover:bg-gray-100 hover:text-gray-950 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600" aria-label="Next month"><svg class="size-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 3.5 4.5 4.5-4.5 4.5" /></svg></button>
+        </div>
+      </header>
+      <div class="relative [perspective:1600px]">
+        <div data-pad class="smf-pad relative rounded-[22px]">
+          <div class="pointer-events-none absolute inset-x-5 -top-[12px] z-40 flex justify-between" aria-hidden="true"><span class="smf-ring"></span><span class="smf-ring"></span><span class="smf-ring"></span><span class="smf-ring"></span><span class="smf-ring"></span><span class="smf-ring"></span><span class="smf-ring"></span><span class="smf-ring"></span><span class="smf-ring"></span><span class="smf-ring"></span><span class="smf-ring"></span><span class="smf-ring"></span></div>
+          <div class="relative flex h-7 items-start justify-between rounded-t-[22px] border-b px-[18px] pt-[9px] border-gray-100 bg-gray-50/70" aria-hidden="true"><span class="smf-hole"></span><span class="smf-hole"></span><span class="smf-hole"></span><span class="smf-hole"></span><span class="smf-hole"></span><span class="smf-hole"></span><span class="smf-hole"></span><span class="smf-hole"></span><span class="smf-hole"></span><span class="smf-hole"></span><span class="smf-hole"></span><span class="smf-hole"></span></div>
+          <div data-page-holder class="relative [perspective:1400px] [perspective-origin:50%_0%]">
+            <div data-page class="smf-page relative min-h-[340px] px-3 pt-3 pb-3"></div>
+          </div>
+          <div data-scrim class="smf-scrim" hidden></div>
+          <div data-day-sheet class="smf-sheet" role="dialog" aria-modal="false" aria-labelledby="smf-sheet-title" hidden></div>
+        </div>
+      </div>
+    </section>
+    <script>
+      ;(function () {
+        "use strict";
+        const DEFAULT_ITEMS = [
+            { name: 'Cloud storage', amount: 2.99, day: 3, glyph: 'cloud' },
+            { name: 'Music', amount: 10.99, day: 7, glyph: 'music' },
+            { name: 'Design suite', amount: 16, day: 12, glyph: 'pen' },
+            { name: 'Phone plan', amount: 25, day: 18, glyph: 'phone' },
+            { name: 'Gym', amount: 39, day: 24, glyph: 'dumbbell' },
+            { name: 'Video', amount: 15.49, day: 24, glyph: 'play' },
+            { name: 'Newsletter', amount: 4, day: 24, glyph: 'paper' },
+            { name: 'Domain', amount: 14, day: 9, glyph: 'globe', months: [1] },
+            { name: 'Home insurance', amount: 48, day: 28, glyph: 'shield', months: [1, 4, 7, 10] },
+            { name: 'Password vault', amount: 36, day: 15, glyph: 'key', months: [2] },
+        ];
+        const GLYPH_PATHS = {
+            cloud: 'M4.5 11.5h7a2.5 2.5 0 0 0 .3-5A3.5 3.5 0 0 0 5 6.2a2.7 2.7 0 0 0-.5 5.3Z',
+            music: 'M6 11.5V4.2l6-1.4v7.2M6 11.5a1.6 1.6 0 1 1-3.2 0 1.6 1.6 0 0 1 3.2 0Zm6-1.5a1.6 1.6 0 1 1-3.2 0 1.6 1.6 0 0 1 3.2 0Z',
+            pen: 'm10.2 3.3 2.5 2.5-6.6 6.6-3.1.6.6-3.1 6.6-6.6Z',
+            phone: 'M5.5 2.5h5a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1ZM7 11.5h2',
+            dumbbell: 'M2.5 6.5v3M4.5 4.5v7M11.5 4.5v7M13.5 6.5v3M4.5 8h7',
+            play: 'M5.5 3.8v8.4L12 8 5.5 3.8Z',
+            paper: 'M4 2.8h6l2 2v8.4H4V2.8ZM6 7h4M6 9.5h4',
+            globe: 'M8 2.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11ZM2.5 8h11M8 2.5c1.6 1.6 2.2 3.5 2.2 5.5S9.6 11.9 8 13.5C6.4 11.9 5.8 10 5.8 8S6.4 4.1 8 2.5Z',
+            shield: 'M8 2.5 12.5 4v4c0 2.8-2 4.6-4.5 5.5C5.5 12.6 3.5 10.8 3.5 8V4L8 2.5Z',
+            key: 'M9.8 6.2a2.7 2.7 0 1 0-3.6 3.6L3 13h2v-1.5h1.5V10l.7-.7a2.7 2.7 0 0 0 2.6-3.1Z',
+            dot: 'M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z',
+        };
+        const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+        const WEEKDAY_LETTERS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+        const FLIP_DURATION_MS = 760;
+        function mount(root, options) {
+            const padElement = root.querySelector('[data-pad]');
+            const pageHolder = root.querySelector('[data-page-holder]');
+            const totalDisplay = root.querySelector('[data-rolling-total]');
+            const captionDisplay = root.querySelector('[data-total-caption]');
+            const summaryDisplay = root.querySelector('[data-summary]');
+            const scrimElement = root.querySelector('[data-scrim]');
+            const sheetElement = root.querySelector('[data-day-sheet]');
+            const previousButton = root.querySelector('[data-previous-month]');
+            const nextButton = root.querySelector('[data-next-month]');
+            const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const instanceSuffix = Math.random().toString(36).slice(2, 7);
+            const sheetTitleId = `smf-sheet-title-${instanceSuffix}`;
+            sheetElement.setAttribute('aria-labelledby', sheetTitleId);
+            const [initialYearText, initialMonthText] = options.initialMonth.split('-');
+            let shownYear = Number(initialYearText) || new Date().getFullYear();
+            let shownMonthIndex = (Number(initialMonthText) || new Date().getMonth() + 1) - 1;
+            let pageElement = root.querySelector('[data-page]');
+            let isFlipping = false;
+            let openDayButton = null;
+            let swipeStartX = 0;
+            let swipeStartY = 0;
+            let isSwipeTracking = false;
+            let pressedDayButton = null;
+            const cleanupTimers = [];
+            function formatAmount(amount) {
+                return `${options.currencySymbol}${amount.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`;
+            }
+            function itemsForDay(year, monthIndex, dayNumber) {
+                const lastDay = new Date(year, monthIndex + 1, 0).getDate();
+                return options.items.filter(({ day, months }) => {
+                    const placedDay = Math.min(day, lastDay);
+                    return placedDay === dayNumber && (!months || months.includes(monthIndex + 1));
+                });
+            }
+            function monthItems(year, monthIndex) {
+                const lastDay = new Date(year, monthIndex + 1, 0).getDate();
+                const dayGroups = [];
+                for (let dayNumber = 1; dayNumber <= lastDay; dayNumber++) {
+                    const dayItems = itemsForDay(year, monthIndex, dayNumber);
+                    if (dayItems.length)
+                        dayGroups.push({ dayNumber, dayItems });
+                }
+                return dayGroups;
+            }
+            function glyphSvg(glyph, sizeClass) {
+                return `<svg class="${sizeClass}" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${GLYPH_PATHS[glyph || 'dot']}"/></svg>`;
+            }
+            function escapeText(text) {
+                return text.replace(/[&<>"]/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[character] || character);
+            }
+            function buildPage(year, monthIndex) {
+                const page = document.createElement('div');
+                page.className = 'smf-page relative min-h-[340px] px-3 pt-3 pb-3';
+                page.setAttribute('data-page', '');
+                const firstWeekday = (new Date(year, monthIndex, 1).getDay() + 6) % 7;
+                const lastDay = new Date(year, monthIndex + 1, 0).getDate();
+                const previousLastDay = new Date(year, monthIndex, 0).getDate();
+                const today = new Date();
+                let cellsMarkup = '';
+                for (let cellIndex = 0; cellIndex < 42; cellIndex++) {
+                    const dayNumber = cellIndex - firstWeekday + 1;
+                    if (dayNumber < 1 || dayNumber > lastDay) {
+                        const outsideNumber = dayNumber < 1 ? previousLastDay + dayNumber : dayNumber - lastDay;
+                        cellsMarkup += `<span class="smf-day" data-outside aria-hidden="true"><span class="smf-day-number">${outsideNumber}</span></span>`;
+                        continue;
+                    }
+                    const isToday = today.getFullYear() === year && today.getMonth() === monthIndex && today.getDate() === dayNumber;
+                    const dayItems = itemsForDay(year, monthIndex, dayNumber);
+                    const todayAttribute = isToday ? ' data-today' : '';
+                    if (!dayItems.length) {
+                        cellsMarkup += `<span class="smf-day"${todayAttribute}><span class="smf-day-number">${dayNumber}</span></span>`;
+                        continue;
+                    }
+                    const dayTotal = dayItems.reduce((runningTotal, { amount }) => runningTotal + amount, 0);
+                    const label = `${MONTH_NAMES[monthIndex]} ${dayNumber}: ${dayItems.length} ${dayItems.length === 1 ? options.itemNoun : options.itemNoun + 's'}, ${formatAmount(dayTotal)}`;
+                    const badge = dayItems.length > 1 ? `<span class="smf-badge">${dayItems.length}</span>` : '';
+                    cellsMarkup += `<button type="button" class="smf-day" data-day="${dayNumber}"${todayAttribute} aria-label="${escapeText(label)}" aria-haspopup="dialog"><span class="smf-day-number">${dayNumber}</span><span class="smf-chip"${dayItems.length > 1 ? ' data-stacked' : ''}>${glyphSvg(dayItems[0].glyph, 'size-3')}${badge}</span></button>`;
+                }
+                page.innerHTML = `<div class="flex items-baseline justify-between px-1.5 pb-2.5"><p class="text-[15px] font-semibold tracking-[-0.01em]" style="color:var(--smf-ink)">${MONTH_NAMES[monthIndex]} <span style="color:var(--smf-faint);font-weight:500">${year}</span></p><p class="text-[11px] font-medium tabular-nums" style="color:var(--smf-muted)">${monthItems(year, monthIndex).length} busy days</p></div><div class="grid grid-cols-7 pb-1 text-center text-[10px] font-medium tracking-wide uppercase" style="color:var(--smf-faint)" aria-hidden="true">${WEEKDAY_LETTERS.map((weekdayLabel) => `<span>${weekdayLabel}</span>`).join('')}</div><div class="grid grid-cols-7 gap-y-0.5">${cellsMarkup}</div>`;
+                return page;
+            }
+            // Rolling total: one vertical strip of digits per numeral, so each column rolls on its own.
+            function renderTotal(amount, shouldAnimate) {
+                const text = formatAmount(amount);
+                totalDisplay.setAttribute('aria-label', text);
+                const existingColumns = Array.from(totalDisplay.children);
+                const isSameShape = existingColumns.length === text.length && existingColumns.every((columnElement, columnIndex) => (columnElement.dataset.digit !== undefined) === /\d/.test(text[columnIndex]));
+                if (!isSameShape) {
+                    totalDisplay.innerHTML = text
+                        .split('')
+                        .map((character) => (/\d/.test(character) ? `<span class="smf-digit" data-digit="0" aria-hidden="true"><span class="smf-strip">${'0123456789'.split('').map((digit) => `<span>${digit}</span>`).join('')}</span></span>` : `<span aria-hidden="true">${character}</span>`))
+                        .join('');
+                }
+                const columns = Array.from(totalDisplay.children);
+                columns.forEach((columnElement, columnIndex) => {
+                    if (columnElement.dataset.digit === undefined) {
+                        columnElement.textContent = text[columnIndex];
+                        return;
+                    }
+                    const stripElement = columnElement.firstElementChild;
+                    const digitValue = Number(text[columnIndex]);
+                    const fromRight = columns.length - columnIndex;
+                    stripElement.style.transitionDelay = shouldAnimate && !isReducedMotion ? `${fromRight * 34}ms` : '0ms';
+                    if (!shouldAnimate || isReducedMotion)
+                        stripElement.style.transition = 'none';
+                    stripElement.style.transform = `translateY(${-digitValue}em)`;
+                    if (!shouldAnimate || isReducedMotion) {
+                        void stripElement.offsetHeight;
+                        stripElement.style.transition = '';
+                    }
+                    columnElement.dataset.digit = String(digitValue);
+                });
+            }
+            function refreshHeader(shouldAnimate) {
+                const dayGroups = monthItems(shownYear, shownMonthIndex);
+                const monthTotal = dayGroups.reduce((runningTotal, { dayItems }) => runningTotal + dayItems.reduce((dayTotal, { amount }) => dayTotal + amount, 0), 0);
+                const itemCount = dayGroups.reduce((runningCount, { dayItems }) => runningCount + dayItems.length, 0);
+                const busiestGroup = dayGroups.slice().sort((groupA, groupB) => groupB.dayItems.length - groupA.dayItems.length)[0];
+                captionDisplay.textContent = `Due in ${MONTH_NAMES[shownMonthIndex]}`;
+                summaryDisplay.textContent = itemCount
+                    ? `${itemCount} ${itemCount === 1 ? options.itemNoun : options.itemNoun + 's'} · busiest ${MONTH_NAMES[shownMonthIndex].slice(0, 3)} ${busiestGroup.dayNumber}`
+                    : `Nothing due`;
+                renderTotal(monthTotal, shouldAnimate);
+            }
+            function makeFlipSheet(fromPage) {
+                const sheet = document.createElement('div');
+                sheet.className = 'smf-flip-sheet';
+                const front = document.createElement('div');
+                front.className = 'smf-face relative';
+                front.appendChild(fromPage);
+                const shade = document.createElement('div');
+                shade.className = 'smf-face-shade';
+                front.appendChild(shade);
+                const back = document.createElement('div');
+                back.className = 'smf-face smf-face-back';
+                sheet.append(front, back);
+                return { sheet, shade, back };
+            }
+            // Lift the top page over the rings (forward) or bring the previous page down onto the pad (backward).
+            function flipMonth(direction) {
+                if (isFlipping)
+                    return;
+                closeDaySheet(false);
+                shownMonthIndex += direction;
+                if (shownMonthIndex > 11) {
+                    shownMonthIndex = 0;
+                    shownYear++;
+                }
+                if (shownMonthIndex < 0) {
+                    shownMonthIndex = 11;
+                    shownYear--;
+                }
+                const incomingPage = buildPage(shownYear, shownMonthIndex);
+                refreshHeader(true);
+                if (isReducedMotion) {
+                    pageElement.replaceWith(incomingPage);
+                    pageElement = incomingPage;
+                    return;
+                }
+                isFlipping = true;
+                const underShadow = document.createElement('div');
+                underShadow.className = 'smf-under-shadow';
+                const easing = 'cubic-bezier(.5,.05,.2,1)';
+                if (direction === 1) {
+                    const outgoingPage = pageElement;
+                    pageHolder.insertBefore(incomingPage, outgoingPage);
+                    const { sheet, shade, back } = makeFlipSheet(outgoingPage);
+                    pageHolder.append(sheet, underShadow);
+                    back.animate([{ opacity: 1 }, { opacity: 1, offset: 0.5 }, { opacity: 0, offset: 0.82 }, { opacity: 0 }], { duration: FLIP_DURATION_MS, easing: 'linear', fill: 'forwards' });
+                    sheet.animate([
+                        { transform: 'rotateX(0deg)', offset: 0 },
+                        { transform: 'rotateX(74deg) scaleY(1.03)', offset: 0.45 },
+                        { transform: 'rotateX(178deg)', offset: 1 },
+                    ], { duration: FLIP_DURATION_MS, easing });
+                    shade.animate([{ opacity: 0 }, { opacity: 1, offset: 0.4 }, { opacity: 0.4 }], { duration: FLIP_DURATION_MS * 0.5, easing, fill: 'forwards' });
+                    underShadow.animate([{ opacity: 1 }, { opacity: 0.55, offset: 0.4 }, { opacity: 0 }], { duration: FLIP_DURATION_MS, easing: 'ease-out', fill: 'forwards' });
+                    cleanupTimers.push(window.setTimeout(() => { sheet.remove(); underShadow.remove(); isFlipping = false; }, FLIP_DURATION_MS));
+                    pageElement = incomingPage;
+                }
+                else {
+                    const outgoingPage = pageElement;
+                    const { sheet, shade, back } = makeFlipSheet(incomingPage);
+                    pageHolder.append(underShadow, sheet);
+                    back.animate([{ opacity: 0 }, { opacity: 0, offset: 0.18 }, { opacity: 1, offset: 0.5 }, { opacity: 1 }], { duration: FLIP_DURATION_MS, easing: 'linear' });
+                    underShadow.animate([{ opacity: 0 }, { opacity: 0.7, offset: 0.7 }, { opacity: 0 }], { duration: FLIP_DURATION_MS, easing: 'ease-in' });
+                    shade.animate([{ opacity: 0.4 }, { opacity: 1, offset: 0.6 }, { opacity: 0 }], { duration: FLIP_DURATION_MS, easing });
+                    sheet.animate([
+                        { transform: 'rotateX(178deg)', offset: 0 },
+                        { transform: 'rotateX(74deg) scaleY(1.03)', offset: 0.55 },
+                        { transform: 'rotateX(0deg)', offset: 1 },
+                    ], { duration: FLIP_DURATION_MS, easing });
+                    cleanupTimers.push(window.setTimeout(() => {
+                        const settledPage = incomingPage;
+                        sheet.remove();
+                        underShadow.remove();
+                        outgoingPage.replaceWith(settledPage);
+                        isFlipping = false;
+                    }, FLIP_DURATION_MS));
+                    pageElement = incomingPage;
+                }
+            }
+            function openDaySheet(dayButton) {
+                const dayNumber = Number(dayButton.dataset.day);
+                const dayItems = itemsForDay(shownYear, shownMonthIndex, dayNumber);
+                const dayTotal = dayItems.reduce((runningTotal, { amount }) => runningTotal + amount, 0);
+                const weekdayName = new Date(shownYear, shownMonthIndex, dayNumber).toLocaleDateString('en-US', { weekday: 'long' });
+                openDayButton = dayButton;
+                const ghostCount = Math.min(dayItems.length - 1, 2);
+                const ghosts = Array.from({ length: ghostCount }, (unusedValue, ghostIndex) => `<span class="smf-ghost" style="top:${-7 * (ghostIndex + 1)}px;transform:scaleX(${1 - 0.05 * (ghostIndex + 1)});z-index:${-1 - ghostIndex};opacity:${0.9 - ghostIndex * 0.25}" aria-hidden="true"></span>`).join('');
+                sheetElement.innerHTML = `${ghosts}<div class="relative rounded-[18px] px-4 pt-3.5 pb-2" style="background:var(--smf-page)"><div class="flex items-start justify-between gap-3 pb-2.5"><div><p id="${sheetTitleId}" class="text-[15px] font-semibold tracking-[-0.01em]" style="color:var(--smf-ink)">${weekdayName}, ${MONTH_NAMES[shownMonthIndex].slice(0, 3)} ${dayNumber}</p><p class="mt-0.5 text-xs" style="color:var(--smf-muted)">${dayItems.length} ${dayItems.length === 1 ? options.itemNoun : options.itemNoun + 's'}</p></div><div class="flex items-center gap-2"><p class="text-[15px] font-semibold tabular-nums" style="color:var(--smf-ink)">${formatAmount(dayTotal)}</p><button type="button" data-close-sheet class="grid size-7 place-items-center rounded-full transition-colors hover:bg-[var(--smf-hover)] focus-visible:outline-2 focus-visible:outline-offset-1" style="color:var(--smf-muted);outline-color:var(--smf-violet)" aria-label="Close"><svg class="size-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m4 4 8 8M12 4l-8 8"/></svg></button></div></div>${dayItems
+                    .map(({ name, amount, glyph }) => `<div class="smf-row" data-sheet-row><span class="smf-row-icon">${glyphSvg(glyph, 'size-4')}</span><span class="min-w-0 flex-1 truncate text-[13px] font-medium" style="color:var(--smf-ink)">${escapeText(name)}</span><span class="text-[13px] tabular-nums" style="color:var(--smf-muted)">${formatAmount(amount)}</span></div>`)
+                    .join('')}</div>`;
+                sheetElement.hidden = false;
+                scrimElement.hidden = false;
+                const padRect = padElement.getBoundingClientRect();
+                const cellRect = dayButton.getBoundingClientRect();
+                const sheetHeight = sheetElement.offsetHeight;
+                const preferredTop = cellRect.top - padRect.top - sheetHeight / 2 + cellRect.height / 2;
+                const sheetTop = Math.max(40, Math.min(preferredTop, padRect.height - sheetHeight - 14));
+                sheetElement.style.top = `${sheetTop}px`;
+                const originX = cellRect.left + cellRect.width / 2 - padRect.left - 14;
+                const originY = cellRect.top + cellRect.height / 2 - padRect.top - sheetTop;
+                sheetElement.style.transformOrigin = `${originX}px ${originY}px`;
+                requestAnimationFrame(() => { scrimElement.style.opacity = '1'; });
+                if (!isReducedMotion) {
+                    sheetElement.animate([{ transform: 'scale(0.12)', opacity: 0 }, { transform: 'scale(1.015)', opacity: 1, offset: 0.7 }, { transform: 'scale(1)', opacity: 1 }], { duration: 460, easing: 'cubic-bezier(.2,.9,.3,1)' });
+                    sheetElement.querySelectorAll('[data-sheet-row]').forEach((rowElement, rowIndex) => {
+                        rowElement.animate([{ transform: 'translateY(8px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 360, delay: 140 + rowIndex * 55, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
+                    });
+                }
+                sheetElement.querySelector('[data-close-sheet]').focus({ preventScroll: true });
+            }
+            function closeDaySheet(shouldRestoreFocus) {
+                if (sheetElement.hidden)
+                    return;
+                const returningButton = openDayButton;
+                openDayButton = null;
+                scrimElement.style.opacity = '0';
+                const hideSheet = () => {
+                    sheetElement.hidden = true;
+                    scrimElement.hidden = true;
+                };
+                if (isReducedMotion)
+                    hideSheet();
+                else {
+                    const closeAnimation = sheetElement.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(0.2)', opacity: 0 }], { duration: 240, easing: 'cubic-bezier(.4,0,.8,.4)' });
+                    closeAnimation.onfinish = hideSheet;
+                }
+                if (shouldRestoreFocus && returningButton && returningButton.isConnected)
+                    returningButton.focus({ preventScroll: true });
+            }
+            function handleRootClick(clickEvent) {
+                const clickTarget = clickEvent.target;
+                if (clickTarget.closest('[data-close-sheet]') || clickTarget === scrimElement) {
+                    closeDaySheet(true);
+                    return;
+                }
+                // The pad tilts toward the pointer, so a press can end a pixel off the cell; trust where it started.
+                const dayButton = clickTarget.closest('button[data-day]') || pressedDayButton;
+                pressedDayButton = null;
+                if (dayButton && pageHolder.contains(dayButton) && !isFlipping)
+                    openDaySheet(dayButton);
+            }
+            function handleKeydown(keyEvent) {
+                if (keyEvent.key === 'Escape')
+                    closeDaySheet(true);
+                if (keyEvent.key === 'PageDown') {
+                    keyEvent.preventDefault();
+                    flipMonth(1);
+                }
+                if (keyEvent.key === 'PageUp') {
+                    keyEvent.preventDefault();
+                    flipMonth(-1);
+                }
+            }
+            // A small tilt toward the pointer makes the pad feel like paper on a desk.
+            function handlePointerMove(pointerEvent) {
+                if (isReducedMotion || pointerEvent.pointerType === 'touch')
+                    return;
+                const padRect = padElement.getBoundingClientRect();
+                const relativeX = (pointerEvent.clientX - (padRect.left + padRect.width / 2)) / padRect.width;
+                const relativeY = (pointerEvent.clientY - (padRect.top + padRect.height / 2)) / padRect.height;
+                padElement.style.setProperty('--smf-tilt-y', `${Math.max(-1, Math.min(1, relativeX)) * 2.4}deg`);
+                padElement.style.setProperty('--smf-tilt-x', `${Math.max(-1, Math.min(1, -relativeY)) * 2}deg`);
+            }
+            function handlePointerLeave() {
+                padElement.style.setProperty('--smf-tilt-y', '0deg');
+                padElement.style.setProperty('--smf-tilt-x', '0deg');
+            }
+            function handlePointerDown(pointerEvent) {
+                pressedDayButton = pointerEvent.target.closest('button[data-day]');
+                if (pointerEvent.pointerType !== 'touch')
+                    return;
+                swipeStartX = pointerEvent.clientX;
+                swipeStartY = pointerEvent.clientY;
+                isSwipeTracking = true;
+            }
+            function handlePointerUp(pointerEvent) {
+                if (!isSwipeTracking)
+                    return;
+                isSwipeTracking = false;
+                const deltaX = pointerEvent.clientX - swipeStartX;
+                const deltaY = pointerEvent.clientY - swipeStartY;
+                if (Math.abs(deltaX) > 48 && Math.abs(deltaX) > Math.abs(deltaY) * 1.4)
+                    flipMonth(deltaX < 0 ? 1 : -1);
+            }
+            const handleNextClick = () => flipMonth(1);
+            const handlePreviousClick = () => flipMonth(-1);
+            pageElement.replaceWith((pageElement = buildPage(shownYear, shownMonthIndex)));
+            refreshHeader(false);
+            root.addEventListener('click', handleRootClick);
+            root.addEventListener('keydown', handleKeydown);
+            root.addEventListener('pointermove', handlePointerMove);
+            root.addEventListener('pointerleave', handlePointerLeave);
+            padElement.addEventListener('pointerdown', handlePointerDown);
+            padElement.addEventListener('pointerup', handlePointerUp);
+            nextButton.addEventListener('click', handleNextClick);
+            previousButton.addEventListener('click', handlePreviousClick);
+            return () => {
+                cleanupTimers.forEach((timerId) => window.clearTimeout(timerId));
+                root.removeEventListener('click', handleRootClick);
+                root.removeEventListener('keydown', handleKeydown);
+                root.removeEventListener('pointermove', handlePointerMove);
+                root.removeEventListener('pointerleave', handlePointerLeave);
+                padElement.removeEventListener('pointerdown', handlePointerDown);
+                padElement.removeEventListener('pointerup', handlePointerUp);
+                nextButton.removeEventListener('click', handleNextClick);
+                previousButton.removeEventListener('click', handlePreviousClick);
+            };
+        }
+        document.querySelectorAll('[data-tessera-root]').forEach(function (rootElement) { mount(rootElement, { items: DEFAULT_ITEMS, initialMonth: "2026-12", currencySymbol: "$", itemNoun: "renewal" }) });
+      })()
+    </script>
+  </body>
+</html>

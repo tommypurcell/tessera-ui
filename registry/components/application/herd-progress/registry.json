@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "name": "application-herd-progress",
+  "title": "Herd Progress",
+  "description": "A count-based progress bar told by a small herd: each equal chunk of real progress sends a rounded pebble hopping over a gate into a tray with a crouch, stretch and squash, the queue shuffles up, a stalled job makes the next pebble hesitate at the gate, and 100% settles the tray with a check.",
+  "category": "application/feedback",
+  "section": "feedback",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "progress",
+    "loader",
+    "upload",
+    "sync",
+    "import",
+    "playful",
+    "character",
+    "svg",
+    "stall",
+    "status"
+  ],
+  "useWhen": [
+    "A sync, import or upload that runs in countable batches and takes long enough that a plain bar feels dead.",
+    "You want stalls to be visible and honest (the hesitation only appears after stallTimeoutMs without progress) instead of a bar that fakes motion.",
+    "A friendly product (consumer, creative, onboarding) where a little character fits the tone."
+  ],
+  "avoidWhen": [
+    "Short waits under a second or two; use `application-loaders` or a spinner.",
+    "Serious or dense tools (finance, ops consoles) where a plain bar reads better; use `application-progress-bars`.",
+    "Progress you cannot measure; this piece only moves on real value changes and has no indeterminate mode."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The card is fluid up to 420 px; the scene is one SVG whose viewBox widens with unitCount, so the herd, gate and tray scale together down to 300 px, and hops arc above the scene without changing layout height.",
+  "accessibility": [
+    "The bar below the scene is a real progressbar with aria-valuenow and the job label; the scene is aria-hidden decoration.",
+    "Status text (Working, Still working, All done) and the batch count are plain text that update with progress.",
+    "Reduce Motion places pebbles without hops, squash or hesitation; the demo button is a native button and is hidden when value is passed."
+  ],
+  "compatibleWith": [
+    "application-progress-bars",
+    "application-loaders",
+    "application-file-uploaders"
+  ],
+  "variants": [
+    {
+      "id": "herd-progress-1",
+      "title": "Herd Progress",
+      "description": "A white card at 34%: four lavender pebbles wait in two rows left of a small gate, two sit in the tray, a violet bar and a Resume sync button below.",
+      "source": {
+        "html": "../../../../public/examples/application/herd-progress/1.html",
+        "tsx": "tsx/HerdProgressVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "paused",
+        "working",
+        "stalled",
+        "done",
+        "pointer-look"
+      ],
+      "accessibility": [
+        "Progress is also given as a number and a batch count, never only by the herd."
+      ]
+    },
+    {
+      "id": "herd-progress-1-dark",
+      "title": "Herd Progress (Dark)",
+      "description": "The same scene on gray-900 over the #0e0e0f page, pebbles lighter for the dark ground and a violet-400 bar.",
+      "source": {
+        "html": "../../../../public/examples/application/herd-progress/1-dark.html",
+        "tsx": "tsx/HerdProgressVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "paused",
+        "working",
+        "stalled",
+        "done",
+        "pointer-look"
+      ],
+      "accessibility": [
+        "Status and count text use gray-400 on gray-900 for AA contrast."
+      ]
+    }
+  ]
+}
