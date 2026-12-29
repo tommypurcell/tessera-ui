@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en" class="dark bg-gray-950 font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Command Dial (dark)</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-md bg-gray-950 p-4 sm:p-6">
+    <section data-tessera-root class="relative w-full overflow-hidden rounded-[28px] border border-white/[0.07] bg-gray-900 px-3 pt-4 pb-4 sm:px-5" aria-label="Quick jump">
+      <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_45%_at_28%_22%,rgba(139,92,246,0.22),transparent_72%),radial-gradient(50%_45%_at_78%_82%,rgba(234,88,12,0.10),transparent_72%)]" aria-hidden="true"></div>
+      <div data-dial-stage class="relative mx-auto aspect-square w-full max-w-[320px] touch-none select-none [container-type:inline-size] [-webkit-tap-highlight-color:transparent]" role="group" aria-label="Quick jump dial">
+        <button type="button" data-dial-hub class="absolute left-1/2 top-1/2 z-10 h-[32%] w-[32%] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full outline-none focus-visible:ring-2 focus-visible:ring-offset-2 bg-[#1d1d20] text-white shadow-[0_12px_32px_-12px_rgba(0,0,0,0.7),inset_0_0_0_1px_rgba(255,255,255,0.08)] focus-visible:ring-violet-300 focus-visible:ring-offset-gray-900" aria-expanded="true" aria-label="Close quick jump">
+          <span data-dial-pill class="absolute inset-0 flex items-center justify-center gap-[2cqw] text-[4.4cqw] font-semibold opacity-0">
+            <svg viewBox="0 0 20 20" fill="none" class="size-[1.15em]" aria-hidden="true"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.8" stroke-dasharray="6.2 1.13"></circle><circle cx="10" cy="10" r="2.2" fill="currentColor"></circle></svg>
+            Quick jump
+          </span>
+          <span data-dial-readout class="absolute inset-0 flex flex-col items-center justify-center">
+            <span data-dial-readout-label class="text-[3cqw] font-semibold uppercase tracking-[0.14em] text-violet-300">Reviews</span>
+            <span data-dial-readout-count class="mt-[0.8cqw] text-[11cqw] font-semibold leading-none tracking-tight tabular-nums">4</span>
+            <span data-dial-readout-caption class="mt-[1.2cqw] max-w-[90%] truncate text-[3.3cqw] text-gray-400">awaiting you</span>
+          </span>
+        </button>
+      </div>
+      <div class="relative mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[11px] font-medium text-gray-400" aria-hidden="true">
+        <span class="inline-flex items-center gap-1"><kbd class="rounded-md border px-1.5 py-0.5 font-sans text-[10px] border-white/10 bg-white/5 text-gray-300">←</kbd><kbd class="rounded-md border px-1.5 py-0.5 font-sans text-[10px] border-white/10 bg-white/5 text-gray-300">→</kbd>aim</span>
+        <span class="inline-flex items-center gap-1"><kbd class="rounded-md border px-1.5 py-0.5 font-sans text-[10px] border-white/10 bg-white/5 text-gray-300">Enter</kbd>actions</span>
+        <span class="inline-flex items-center gap-1"><kbd class="rounded-md border px-1.5 py-0.5 font-sans text-[10px] border-white/10 bg-white/5 text-gray-300">Esc</kbd>close</span>
+      </div>
+      <p data-dial-live class="sr-only" aria-live="polite"></p>
+    </section>
+
+    <script>
+      ;(function () {
+        "use strict";
+        const PALETTE = {
+            activeFrom: "#c4b5fd",
+            activeTo: "#7c3aed",
+            glassFrom: "#2b2b2f",
+            glassTo: "#1f1f22",
+            glassOpacity: 0.94,
+            shadowColor: "#000000",
+            shadowOpacity: 0.55,
+            glowOpacity: 0.45,
+            subFill: "#28282c",
+            subHoverFill: "#8b5cf6",
+            segmentButtonClass: "text-gray-400 data-[active=true]:text-white focus-visible:ring-violet-300",
+            subButtonClass: "text-gray-200 data-[hover=true]:text-white focus-visible:ring-violet-300",
+        };
+        const DEFAULT_SEGMENTS = [
+            { id: 'reviews', label: 'Reviews', count: 4, caption: 'awaiting you', icon: 'review', actions: ['Assigned', 'Mentioned', 'Drafts'] },
+            { id: 'deploys', label: 'Deploys', count: 2, caption: 'running now', icon: 'deploy', actions: ['Production', 'Preview', 'Roll back'] },
+            { id: 'alerts', label: 'Alerts', count: 1, caption: 'needs a look', icon: 'alert', actions: ['Open', 'Muted', 'Snooze'] },
+            { id: 'notes', label: 'Notes', count: 9, caption: 'this week', icon: 'note', actions: ['Pinned', 'Recent', 'New note'] },
+            { id: 'team', label: 'Team', count: 6, caption: 'online', icon: 'team', actions: ['Online', 'Away', 'Invite'] },
+            { id: 'goals', label: 'Goals', count: 72, countSuffix: '%', caption: 'of Q4 done', icon: 'goal', actions: ['This quarter', 'Roadmap', 'Check in'] },
+        ];
+        const DIAL_SIZE = 320;
+        const DIAL_CENTER = 160;
+        const SEGMENT_INNER_RADIUS = 60;
+        const SEGMENT_OUTER_RADIUS = 108;
+        const ACTIVE_GROWTH = 11;
+        const SUB_INNER_RADIUS = 126;
+        const SUB_OUTER_RADIUS = 157;
+        const SEGMENT_GAP = 5;
+        const CORNER_RADIUS = 7;
+        const SUB_SPAN_DEGREES = 40;
+        const SVG_NAMESPACE = 'http://www.w3.org/2000/svg';
+        const ICON_PATHS = {
+            review: '<path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4 3.5V16h0a2 2 0 0 1-2-2Z"/><path d="m9 10.2 2 2 4-4"/>',
+            deploy: '<path d="M12 15V4.5"/><path d="m7.5 9 4.5-4.5L16.5 9"/><path d="M5 14.5v2A2.5 2.5 0 0 0 7.5 19h9a2.5 2.5 0 0 0 2.5-2.5v-2"/>',
+            alert: '<path d="M6.5 16.5h11l-1.3-2V10a4.2 4.2 0 0 0-8.4 0v4.5Z"/><path d="M10.3 19a1.9 1.9 0 0 0 3.4 0"/>',
+            note: '<path d="M7 4h7l4 4v10.5A1.5 1.5 0 0 1 16.5 20h-9A1.5 1.5 0 0 1 6 18.5v-13A1.5 1.5 0 0 1 7.5 4Z"/><path d="M13.5 4v4.5H18M9 12.5h6M9 16h4"/>',
+            team: '<circle cx="9.5" cy="9" r="3"/><path d="M4 18.5a5.5 5.5 0 0 1 11 0"/><path d="M15.5 6.2a3 3 0 0 1 0 5.6M17.5 14a5.4 5.4 0 0 1 2.5 4.5"/>',
+            goal: '<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="12" r="0.6" fill="currentColor"/>',
+        };
+        function polarPoint(angleDegrees, radius) {
+            const angleRadians = (angleDegrees * Math.PI) / 180;
+            return { x: DIAL_CENTER + radius * Math.cos(angleRadians), y: DIAL_CENTER + radius * Math.sin(angleRadians) };
+        }
+        /** An annular sector shrunk by the corner radius; a stroke of the same paint rounds its corners back out. */
+        function describeSector(innerRadius, outerRadius, startDegrees, endDegrees) {
+            const shrunkInner = innerRadius + CORNER_RADIUS;
+            const shrunkOuter = outerRadius - CORNER_RADIUS;
+            const edgeInset = SEGMENT_GAP / 2 + CORNER_RADIUS;
+            const outerPad = (edgeInset / shrunkOuter) * (180 / Math.PI);
+            const innerPad = (edgeInset / shrunkInner) * (180 / Math.PI);
+            const outerStart = polarPoint(startDegrees + outerPad, shrunkOuter);
+            const outerEnd = polarPoint(endDegrees - outerPad, shrunkOuter);
+            const innerEnd = polarPoint(endDegrees - innerPad, shrunkInner);
+            const innerStart = polarPoint(startDegrees + innerPad, shrunkInner);
+            const isLargeArc = endDegrees - startDegrees - 2 * outerPad > 180 ? 1 : 0;
+            return `M${outerStart.x.toFixed(2)} ${outerStart.y.toFixed(2)}A${shrunkOuter.toFixed(2)} ${shrunkOuter.toFixed(2)} 0 ${isLargeArc} 1 ${outerEnd.x.toFixed(2)} ${outerEnd.y.toFixed(2)}L${innerEnd.x.toFixed(2)} ${innerEnd.y.toFixed(2)}A${shrunkInner.toFixed(2)} ${shrunkInner.toFixed(2)} 0 ${isLargeArc} 0 ${innerStart.x.toFixed(2)} ${innerStart.y.toFixed(2)}Z`;
+        }
+        function normalizeDegrees(angleDegrees) {
+            return ((angleDegrees % 360) + 360) % 360;
+        }
+        function angleDistance(firstDegrees, secondDegrees) {
+            const difference = normalizeDegrees(firstDegrees - secondDegrees);
+            return difference > 180 ? difference - 360 : difference;
+        }
+        function mount(root, options) {
+            const stageElement = root.querySelector('[data-dial-stage]');
+            const hubButton = root.querySelector('[data-dial-hub]');
+            const pillContent = root.querySelector('[data-dial-pill]');
+            const readoutContent = root.querySelector('[data-dial-readout]');
+            const readoutLabel = root.querySelector('[data-dial-readout-label]');
+            const readoutCount = root.querySelector('[data-dial-readout-count]');
+            const readoutCaption = root.querySelector('[data-dial-readout-caption]');
+            const liveRegion = root.querySelector('[data-dial-live]');
+            const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const segments = options.segments.slice(0, 8);
+            const segmentSpan = 360 / segments.length;
+            const instanceId = Math.random().toString(36).slice(2, 8);
+            let isOpen = options.isInitiallyOpen;
+            let activeIndex = 0;
+            let isSubOpen = false;
+            let subActiveIndex = -1;
+            let confirmTimeoutId = 0;
+            let frameId = 0;
+            let lastFrameTime = 0;
+            let openAmount = isOpen ? 1 : 0;
+            let openVelocity = 0;
+            let pressedPointerId = -1;
+            const makeSpring = (value) => ({ value, velocity: 0, target: value, delaySeconds: 0 });
+            const entranceSprings = segments.map(() => makeSpring(isOpen ? 1 : 0));
+            const growthSprings = segments.map((_, segmentIndex) => makeSpring(segmentIndex === activeIndex && isOpen ? 1 : 0));
+            const subSprings = [0, 1, 2, 3].map(() => makeSpring(0));
+            const subHoverSprings = [0, 1, 2, 3].map(() => makeSpring(0));
+            // Build the svg and the html hit labels.
+            const svgElement = document.createElementNS(SVG_NAMESPACE, 'svg');
+            svgElement.setAttribute('viewBox', `0 0 ${DIAL_SIZE} ${DIAL_SIZE}`);
+            svgElement.setAttribute('class', 'absolute inset-0 size-full overflow-visible');
+            svgElement.setAttribute('aria-hidden', 'true');
+            svgElement.innerHTML = `<defs>
+            <linearGradient id="dial-active-${instanceId}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${PALETTE.activeFrom}"/><stop offset="1" stop-color="${PALETTE.activeTo}"/></linearGradient>
+            <linearGradient id="dial-glass-${instanceId}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${PALETTE.glassFrom}"/><stop offset="1" stop-color="${PALETTE.glassTo}"/></linearGradient>
+            <filter id="dial-shadow-${instanceId}" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="${PALETTE.shadowColor}" flood-opacity="${PALETTE.shadowOpacity}"/></filter>
+            <filter id="dial-glow-${instanceId}" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="6" stdDeviation="9" flood-color="${PALETTE.activeTo}" flood-opacity="${PALETTE.glowOpacity}"/></filter>
+          </defs>
+          <g data-dial-base filter="url(#dial-shadow-${instanceId})"></g>
+          <g data-dial-active-layer filter="url(#dial-glow-${instanceId})"></g>
+          <g data-dial-sub-layer filter="url(#dial-shadow-${instanceId})"></g>`;
+            stageElement.insertBefore(svgElement, stageElement.firstChild);
+            const baseLayer = svgElement.querySelector('[data-dial-base]');
+            const activeLayer = svgElement.querySelector('[data-dial-active-layer]');
+            const subLayer = svgElement.querySelector('[data-dial-sub-layer]');
+            function createSectorGroup(parentLayer, fillPaint, strokeExtra) {
+                const groupElement = document.createElementNS(SVG_NAMESPACE, 'g');
+                const pathElement = document.createElementNS(SVG_NAMESPACE, 'path');
+                pathElement.setAttribute('fill', fillPaint);
+                pathElement.setAttribute('stroke', fillPaint);
+                pathElement.setAttribute('stroke-width', String(CORNER_RADIUS * 2));
+                pathElement.setAttribute('stroke-linejoin', 'round');
+                groupElement.appendChild(pathElement);
+                if (strokeExtra) {
+                    const rimElement = document.createElementNS(SVG_NAMESPACE, 'path');
+                    rimElement.setAttribute('fill', 'none');
+                    rimElement.setAttribute('stroke', strokeExtra);
+                    rimElement.setAttribute('stroke-width', '1');
+                    groupElement.appendChild(rimElement);
+                }
+                parentLayer.appendChild(groupElement);
+                return groupElement;
+            }
+            const segmentGroups = segments.map(() => createSectorGroup(baseLayer, `url(#dial-glass-${instanceId})`, ''));
+            const activeGroup = createSectorGroup(activeLayer, `url(#dial-active-${instanceId})`, '');
+            const subGroups = subSprings.map(() => createSectorGroup(subLayer, PALETTE.subFill, ''));
+            const segmentButtons = segments.map((segment, segmentIndex) => {
+                const segmentButton = document.createElement('button');
+                segmentButton.type = 'button';
+                segmentButton.className = `pointer-events-none absolute left-0 top-0 grid size-[13%] place-items-center rounded-full outline-none transition-colors duration-200 focus-visible:ring-2 ${PALETTE.segmentButtonClass}`;
+                segmentButton.setAttribute('aria-expanded', 'false');
+                segmentButton.setAttribute('aria-label', `${segment.label}: ${segment.count}${segment.countSuffix || ''} ${segment.caption}`);
+                segmentButton.tabIndex = segmentIndex === activeIndex ? 0 : -1;
+                segmentButton.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="size-[58%]" aria-hidden="true">${ICON_PATHS[segment.icon]}</svg>`;
+                stageElement.appendChild(segmentButton);
+                return segmentButton;
+            });
+            const subButtons = subSprings.map(() => {
+                const subButton = document.createElement('button');
+                subButton.type = 'button';
+                subButton.tabIndex = -1;
+                subButton.className = `pointer-events-none absolute left-0 top-0 whitespace-nowrap rounded-full px-[1.2cqw] text-[3.2cqw] font-semibold leading-none outline-none focus-visible:ring-2 ${PALETTE.subButtonClass}`;
+                stageElement.appendChild(subButton);
+                return subButton;
+            });
+            function readSegmentCenter(segmentIndex) {
+                return -90 + segmentIndex * segmentSpan;
+            }
+            function readVisibleSubCount() {
+                return Math.min(4, segments[activeIndex].actions.length);
+            }
+            function readSubCenter(subIndex) {
+                const subCount = readVisibleSubCount();
+                return readSegmentCenter(activeIndex) + (subIndex - (subCount - 1) / 2) * SUB_SPAN_DEGREES;
+            }
+            function positionStageElement(element, point, scale, opacity, rotationDegrees = 0) {
+                element.style.left = `${((point.x / DIAL_SIZE) * 100).toFixed(3)}%`;
+                element.style.top = `${((point.y / DIAL_SIZE) * 100).toFixed(3)}%`;
+                element.style.transform = `translate(-50%, -50%) rotate(${rotationDegrees.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+                element.style.opacity = opacity.toFixed(3);
+            }
+            function drawDial() {
+                segments.forEach((_, segmentIndex) => {
+                    const entrance = entranceSprings[segmentIndex].value;
+                    const growth = growthSprings[segmentIndex].value;
+                    const centerDegrees = readSegmentCenter(segmentIndex) - (1 - entrance) * 24;
+                    const radiusScale = 0.55 + 0.45 * entrance;
+                    const innerRadius = (SEGMENT_INNER_RADIUS - 3 * growth) * radiusScale;
+                    const outerRadius = (SEGMENT_OUTER_RADIUS + ACTIVE_GROWTH * growth) * radiusScale;
+                    const sectorPath = describeSector(innerRadius, Math.max(innerRadius + CORNER_RADIUS * 2 + 1, outerRadius), centerDegrees - segmentSpan / 2, centerDegrees + segmentSpan / 2);
+                    const segmentGroup = segmentGroups[segmentIndex];
+                    segmentGroup.querySelectorAll('path').forEach((pathElement) => pathElement.setAttribute('d', sectorPath));
+                    segmentGroup.setAttribute('opacity', (Math.max(0, Math.min(1, entrance)) * PALETTE.glassOpacity).toFixed(3));
+                    if (segmentIndex === activeIndex) {
+                        activeGroup.querySelectorAll('path').forEach((pathElement) => pathElement.setAttribute('d', sectorPath));
+                        activeGroup.setAttribute('opacity', Math.max(0, Math.min(1, growth * entrance)).toFixed(3));
+                    }
+                    const iconRadius = ((SEGMENT_INNER_RADIUS + SEGMENT_OUTER_RADIUS) / 2 + 4 * growth) * radiusScale;
+                    const iconPoint = polarPoint(centerDegrees, iconRadius);
+                    positionStageElement(segmentButtons[segmentIndex], iconPoint, (0.7 + 0.3 * entrance) * (1 + 0.1 * growth), Math.max(0, Math.min(1, entrance)));
+                    segmentButtons[segmentIndex].dataset.active = String(segmentIndex === activeIndex && growth > 0.5);
+                });
+                const subCount = readVisibleSubCount();
+                subSprings.forEach((subSpring, subIndex) => {
+                    const subProgress = Math.max(0, Math.min(1.08, subSpring.value));
+                    const subGroup = subGroups[subIndex];
+                    const subButton = subButtons[subIndex];
+                    if (subIndex >= subCount || subProgress < 0.01) {
+                        subGroup.setAttribute('opacity', '0');
+                        subButton.style.opacity = '0';
+                        return;
+                    }
+                    const hover = subHoverSprings[subIndex].value;
+                    const fanFrom = readSegmentCenter(activeIndex);
+                    const subCenterDegrees = fanFrom + (readSubCenter(subIndex) - fanFrom) * subProgress;
+                    const halfSpan = (SUB_SPAN_DEGREES / 2) * (0.35 + 0.65 * subProgress);
+                    const outerRadius = SUB_OUTER_RADIUS + 3 * hover;
+                    const sectorPath = describeSector(SUB_INNER_RADIUS - 8 * (1 - subProgress), outerRadius - 8 * (1 - subProgress), subCenterDegrees - halfSpan, subCenterDegrees + halfSpan);
+                    subGroup.querySelectorAll('path').forEach((pathElement) => {
+                        pathElement.setAttribute('d', sectorPath);
+                        pathElement.setAttribute('fill', hover > 0.5 ? PALETTE.subHoverFill : PALETTE.subFill);
+                        pathElement.setAttribute('stroke', hover > 0.5 ? PALETTE.subHoverFill : PALETTE.subFill);
+                    });
+                    subGroup.setAttribute('opacity', Math.min(1, subProgress).toFixed(3));
+                    const labelPoint = polarPoint(subCenterDegrees, (SUB_INNER_RADIUS + outerRadius) / 2 - 8 * (1 - subProgress));
+                    // Labels run along the arc like a bezel, flipped on the lower half so they stay upright.
+                    const normalizedCenter = normalizeDegrees(subCenterDegrees);
+                    const tangentRotation = normalizedCenter > 0 && normalizedCenter < 180 ? normalizedCenter - 90 : normalizedCenter + 90;
+                    positionStageElement(subButton, labelPoint, 0.85 + 0.15 * Math.min(1, subProgress), Math.min(1, subProgress), tangentRotation > 180 ? tangentRotation - 360 : tangentRotation);
+                    subButton.dataset.hover = String(hover > 0.5);
+                });
+                // Hub: a pill when closed, a round readout when open.
+                const hubWidthPercent = 47 - 15 * openAmount;
+                const hubHeightPercent = 14 + 18 * openAmount;
+                hubButton.style.width = `${hubWidthPercent.toFixed(3)}%`;
+                hubButton.style.height = `${hubHeightPercent.toFixed(3)}%`;
+                pillContent.style.opacity = Math.max(0, 1 - openAmount * 2.2).toFixed(3);
+                readoutContent.style.opacity = Math.max(0, openAmount * 1.6 - 0.6).toFixed(3);
+                readoutContent.style.transform = `scale(${(0.8 + 0.2 * openAmount).toFixed(3)})`;
+            }
+            function stepSpring(spring, deltaSeconds, stiffness, damping) {
+                if (spring.delaySeconds > 0) {
+                    spring.delaySeconds -= deltaSeconds;
+                    return true;
+                }
+                const gap = spring.target - spring.value;
+                if (Math.abs(gap) < 0.0008 && Math.abs(spring.velocity) < 0.0008) {
+                    spring.value = spring.target;
+                    spring.velocity = 0;
+                    return false;
+                }
+                spring.velocity += (gap * stiffness - spring.velocity * damping) * deltaSeconds;
+                spring.value += spring.velocity * deltaSeconds;
+                return true;
+            }
+            function runFrame(frameTime) {
+                frameId = 0;
+                const deltaSeconds = lastFrameTime ? Math.min(frameTime - lastFrameTime, 40) / 1000 : 0.016;
+                lastFrameTime = frameTime;
+                let isMoving = false;
+                const openGap = (isOpen ? 1 : 0) - openAmount;
+                if (Math.abs(openGap) > 0.0008 || Math.abs(openVelocity) > 0.0008) {
+                    openVelocity += (openGap * 210 - openVelocity * 22) * deltaSeconds;
+                    openAmount += openVelocity * deltaSeconds;
+                    isMoving = true;
+                }
+                else
+                    openAmount = isOpen ? 1 : 0;
+                entranceSprings.forEach((spring) => { if (stepSpring(spring, deltaSeconds, 190, 17))
+                    isMoving = true; });
+                growthSprings.forEach((spring) => { if (stepSpring(spring, deltaSeconds, 320, 22))
+                    isMoving = true; });
+                subSprings.forEach((spring) => { if (stepSpring(spring, deltaSeconds, 240, 19))
+                    isMoving = true; });
+                subHoverSprings.forEach((spring) => { if (stepSpring(spring, deltaSeconds, 380, 26))
+                    isMoving = true; });
+                drawDial();
+                if (isMoving && !document.hidden)
+                    frameId = requestAnimationFrame(runFrame);
+                else
+                    lastFrameTime = 0;
+            }
+            function requestFrame() {
+                if (isReducedMotion) {
+                    openAmount = isOpen ? 1 : 0;
+                    for (const spring of [...entranceSprings, ...growthSprings, ...subSprings, ...subHoverSprings]) {
+                        spring.value = spring.target;
+                        spring.velocity = 0;
+                        spring.delaySeconds = 0;
+                    }
+                    drawDial();
+                    return;
+                }
+                if (!frameId)
+                    frameId = requestAnimationFrame(runFrame);
+            }
+            function refreshReadout(isAnimated) {
+                const segment = segments[activeIndex];
+                readoutLabel.textContent = segment.label;
+                readoutCount.textContent = `${segment.count}${segment.countSuffix || ''}`;
+                readoutCaption.textContent = segment.caption;
+                readoutContent.dataset.state = 'readout';
+                if (isAnimated && !isReducedMotion && typeof readoutCount.animate === 'function') {
+                    readoutCount.animate([{ opacity: 0, transform: 'translateY(30%)', filter: 'blur(3px)' }, { opacity: 1, transform: 'none', filter: 'blur(0px)' }], { duration: 280, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' });
+                    readoutCaption.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, easing: 'ease-out' });
+                }
+            }
+            function setActiveIndex(nextIndex, shouldFocus) {
+                const wrappedIndex = (nextIndex + segments.length) % segments.length;
+                if (wrappedIndex !== activeIndex) {
+                    if (isSubOpen)
+                        closeSubArc(false);
+                    activeIndex = wrappedIndex;
+                    growthSprings.forEach((spring, segmentIndex) => { spring.target = segmentIndex === activeIndex ? 1 : 0; });
+                    segmentButtons.forEach((segmentButton, segmentIndex) => { segmentButton.tabIndex = segmentIndex === activeIndex ? 0 : -1; });
+                    window.clearTimeout(confirmTimeoutId);
+                    refreshReadout(true);
+                    requestFrame();
+                }
+                if (shouldFocus)
+                    segmentButtons[activeIndex].focus({ preventScroll: true });
+            }
+            function openSubArc(shouldFocusFirst) {
+                const segment = segments[activeIndex];
+                const subCount = readVisibleSubCount();
+                isSubOpen = true;
+                subActiveIndex = shouldFocusFirst ? 0 : -1;
+                subButtons.forEach((subButton, subIndex) => {
+                    subButton.textContent = segment.actions[subIndex] || '';
+                    subButton.hidden = subIndex >= subCount;
+                    subButton.setAttribute('aria-label', `${segment.label}: ${segment.actions[subIndex] || ''}`);
+                });
+                subSprings.forEach((spring, subIndex) => {
+                    spring.target = subIndex < subCount ? 1 : 0;
+                    spring.delaySeconds = subIndex * 0.045;
+                });
+                segmentButtons[activeIndex].setAttribute('aria-expanded', 'true');
+                refreshSubHover();
+                requestFrame();
+                if (shouldFocusFirst)
+                    subButtons[0].focus({ preventScroll: true });
+            }
+            function closeSubArc(shouldFocusSegment) {
+                isSubOpen = false;
+                subActiveIndex = -1;
+                subSprings.forEach((spring) => {
+                    spring.target = 0;
+                    spring.delaySeconds = 0;
+                });
+                segmentButtons.forEach((segmentButton) => segmentButton.setAttribute('aria-expanded', 'false'));
+                refreshSubHover();
+                requestFrame();
+                if (shouldFocusSegment)
+                    segmentButtons[activeIndex].focus({ preventScroll: true });
+            }
+            function refreshSubHover() {
+                subHoverSprings.forEach((spring, subIndex) => { spring.target = subIndex === subActiveIndex ? 1 : 0; });
+                subButtons.forEach((subButton, subIndex) => { subButton.tabIndex = isSubOpen && subIndex === Math.max(0, subActiveIndex) ? 0 : -1; });
+            }
+            function runSubAction(subIndex) {
+                const segment = segments[activeIndex];
+                const actionLabel = segment.actions[subIndex];
+                if (!actionLabel)
+                    return;
+                options.onAction?.(segment.id, actionLabel);
+                readoutLabel.textContent = segment.label;
+                readoutCount.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" class="mx-auto size-[1em]" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+                readoutCaption.textContent = actionLabel;
+                readoutContent.dataset.state = 'confirm';
+                if (!isReducedMotion && typeof readoutCount.animate === 'function') {
+                    readoutCount.animate([{ transform: 'scale(0.4)', opacity: 0 }, { transform: 'scale(1.12)', opacity: 1, offset: 0.6 }, { transform: 'scale(1)' }], { duration: 420, easing: 'cubic-bezier(0.3, 1.4, 0.5, 1)' });
+                }
+                liveRegion.textContent = `${segment.label}: ${actionLabel}`;
+                closeSubArc(true);
+                window.clearTimeout(confirmTimeoutId);
+                confirmTimeoutId = window.setTimeout(() => refreshReadout(true), 1500);
+            }
+            function setOpen(nextIsOpen) {
+                if (nextIsOpen === isOpen)
+                    return;
+                isOpen = nextIsOpen;
+                if (!isOpen && isSubOpen)
+                    closeSubArc(false);
+                entranceSprings.forEach((spring, segmentIndex) => {
+                    spring.target = isOpen ? 1 : 0;
+                    spring.delaySeconds = isOpen ? segmentIndex * 0.035 : (segments.length - 1 - segmentIndex) * 0.015;
+                });
+                growthSprings.forEach((spring, segmentIndex) => { spring.target = isOpen && segmentIndex === activeIndex ? 1 : 0; });
+                segmentButtons.forEach((segmentButton, segmentIndex) => {
+                    segmentButton.hidden = false;
+                    segmentButton.tabIndex = isOpen && segmentIndex === activeIndex ? 0 : -1;
+                    segmentButton.setAttribute('aria-hidden', String(!isOpen));
+                });
+                root.dataset.isOpen = String(isOpen);
+                hubButton.setAttribute('aria-expanded', String(isOpen));
+                hubButton.setAttribute('aria-label', isOpen ? 'Close quick jump' : 'Open quick jump');
+                refreshReadout(false);
+                requestFrame();
+            }
+            function readPointerTarget(pointerEvent) {
+                const stageBounds = stageElement.getBoundingClientRect();
+                const unitScale = DIAL_SIZE / stageBounds.width;
+                const offsetX = (pointerEvent.clientX - stageBounds.left) * unitScale - DIAL_CENTER;
+                const offsetY = (pointerEvent.clientY - stageBounds.top) * unitScale - DIAL_CENTER;
+                const pointerRadius = Math.hypot(offsetX, offsetY);
+                const pointerDegrees = (Math.atan2(offsetY, offsetX) * 180) / Math.PI;
+                const segmentIndex = Math.round(normalizeDegrees(pointerDegrees + 90) / segmentSpan) % segments.length;
+                return { pointerRadius, pointerDegrees, segmentIndex };
+            }
+            function aimAt(pointerEvent) {
+                if (!isOpen)
+                    return;
+                const { pointerRadius, pointerDegrees, segmentIndex } = readPointerTarget(pointerEvent);
+                const activeCenter = readSegmentCenter(activeIndex);
+                const isNearActive = Math.abs(angleDistance(pointerDegrees, activeCenter)) < SUB_SPAN_DEGREES * 1.75;
+                if (pointerRadius > SEGMENT_OUTER_RADIUS + ACTIVE_GROWTH - 2 && pointerRadius < SUB_OUTER_RADIUS + 14 && isNearActive) {
+                    // Pulling outward past the active wedge fans its actions out.
+                    if (!isSubOpen)
+                        openSubArc(false);
+                    const subCount = readVisibleSubCount();
+                    let closestSubIndex = -1;
+                    let closestDistance = Infinity;
+                    for (let subIndex = 0; subIndex < subCount; subIndex++) {
+                        const subDistance = Math.abs(angleDistance(pointerDegrees, readSubCenter(subIndex)));
+                        if (subDistance < closestDistance) {
+                            closestDistance = subDistance;
+                            closestSubIndex = subIndex;
+                        }
+                    }
+                    const nextSubIndex = pointerRadius > SUB_INNER_RADIUS - 6 && closestDistance < SUB_SPAN_DEGREES / 2 + 4 ? closestSubIndex : -1;
+                    if (nextSubIndex !== subActiveIndex) {
+                        subActiveIndex = nextSubIndex;
+                        refreshSubHover();
+                        requestFrame();
+                    }
+                    return;
+                }
+                if (pointerRadius > SEGMENT_INNER_RADIUS - 8 && pointerRadius < SEGMENT_OUTER_RADIUS + ACTIVE_GROWTH + 2)
+                    setActiveIndex(segmentIndex, false);
+            }
+            const handlePointerMove = (pointerEvent) => {
+                if (pointerEvent.pointerType === 'touch' && pressedPointerId !== pointerEvent.pointerId)
+                    return;
+                aimAt(pointerEvent);
+            };
+            const handlePointerDown = (pointerEvent) => {
+                if (pointerEvent.target.closest('[data-dial-hub]'))
+                    return;
+                pressedPointerId = pointerEvent.pointerId;
+                aimAt(pointerEvent);
+            };
+            const handlePointerUp = (pointerEvent) => {
+                if (pressedPointerId !== pointerEvent.pointerId)
+                    return;
+                pressedPointerId = -1;
+                if (!isOpen)
+                    return;
+                const { pointerRadius, segmentIndex } = readPointerTarget(pointerEvent);
+                if (isSubOpen && subActiveIndex >= 0) {
+                    runSubAction(subActiveIndex);
+                    return;
+                }
+                if (pointerRadius > SEGMENT_INNER_RADIUS - 8 && pointerRadius < SEGMENT_OUTER_RADIUS + ACTIVE_GROWTH + 2) {
+                    setActiveIndex(segmentIndex, false);
+                    if (isSubOpen)
+                        closeSubArc(false);
+                    else
+                        openSubArc(false);
+                }
+            };
+            const handlePointerLeave = () => {
+                if (subActiveIndex !== -1) {
+                    subActiveIndex = -1;
+                    refreshSubHover();
+                    requestFrame();
+                }
+            };
+            const handleHubClick = () => {
+                setOpen(!isOpen);
+                if (isOpen)
+                    segmentButtons[activeIndex].focus({ preventScroll: true });
+            };
+            const handleKeyDown = (keyEvent) => {
+                const focusedElement = document.activeElement;
+                const subFocusIndex = subButtons.indexOf(focusedElement);
+                const isOnSegment = segmentButtons.includes(focusedElement);
+                if (keyEvent.key === 'Escape') {
+                    if (isSubOpen)
+                        closeSubArc(true);
+                    else if (isOpen) {
+                        setOpen(false);
+                        hubButton.focus({ preventScroll: true });
+                    }
+                    else
+                        return;
+                    keyEvent.preventDefault();
+                    return;
+                }
+                if (subFocusIndex !== -1) {
+                    const subCount = readVisibleSubCount();
+                    if (['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp'].includes(keyEvent.key)) {
+                        const step = keyEvent.key === 'ArrowRight' || keyEvent.key === 'ArrowDown' ? 1 : -1;
+                        subActiveIndex = (subFocusIndex + step + subCount) % subCount;
+                        refreshSubHover();
+                        subButtons[subActiveIndex].focus({ preventScroll: true });
+                        requestFrame();
+                        keyEvent.preventDefault();
+                    }
+                    else if (keyEvent.key === 'Enter' || keyEvent.key === ' ') {
+                        runSubAction(subFocusIndex);
+                        keyEvent.preventDefault();
+                    }
+                    return;
+                }
+                if (!isOnSegment)
+                    return;
+                if (keyEvent.key === 'ArrowRight' || keyEvent.key === 'ArrowDown')
+                    setActiveIndex(activeIndex + 1, true);
+                else if (keyEvent.key === 'ArrowLeft' || keyEvent.key === 'ArrowUp')
+                    setActiveIndex(activeIndex - 1, true);
+                else if (keyEvent.key === 'Home')
+                    setActiveIndex(0, true);
+                else if (keyEvent.key === 'End')
+                    setActiveIndex(segments.length - 1, true);
+                else if (keyEvent.key === 'Enter' || keyEvent.key === ' ') {
+                    if (isSubOpen)
+                        closeSubArc(true);
+                    else
+                        openSubArc(true);
+                }
+                else
+                    return;
+                keyEvent.preventDefault();
+            };
+            const handleSubFocus = (focusEvent) => {
+                const subFocusIndex = subButtons.indexOf(focusEvent.target);
+                if (subFocusIndex !== -1 && subFocusIndex !== subActiveIndex) {
+                    subActiveIndex = subFocusIndex;
+                    refreshSubHover();
+                    requestFrame();
+                }
+            };
+            stageElement.addEventListener('pointermove', handlePointerMove);
+            stageElement.addEventListener('pointerdown', handlePointerDown);
+            stageElement.addEventListener('pointerup', handlePointerUp);
+            stageElement.addEventListener('pointerleave', handlePointerLeave);
+            stageElement.addEventListener('focusin', handleSubFocus);
+            root.addEventListener('keydown', handleKeyDown);
+            hubButton.addEventListener('click', handleHubClick);
+            root.dataset.isOpen = String(isOpen);
+            hubButton.setAttribute('aria-expanded', String(isOpen));
+            hubButton.setAttribute('aria-label', isOpen ? 'Close quick jump' : 'Open quick jump');
+            segmentButtons.forEach((segmentButton) => segmentButton.setAttribute('aria-hidden', String(!isOpen)));
+            refreshReadout(false);
+            drawDial();
+            return () => {
+                cancelAnimationFrame(frameId);
+                window.clearTimeout(confirmTimeoutId);
+                stageElement.removeEventListener('pointermove', handlePointerMove);
+                stageElement.removeEventListener('pointerdown', handlePointerDown);
+                stageElement.removeEventListener('pointerup', handlePointerUp);
+                stageElement.removeEventListener('pointerleave', handlePointerLeave);
+                stageElement.removeEventListener('focusin', handleSubFocus);
+                root.removeEventListener('keydown', handleKeyDown);
+                hubButton.removeEventListener('click', handleHubClick);
+                svgElement.remove();
+                segmentButtons.forEach((segmentButton) => segmentButton.remove());
+                subButtons.forEach((subButton) => subButton.remove());
+            };
+        }
+
+        mount(document.querySelector('[data-tessera-root]'), { segments: DEFAULT_SEGMENTS, isInitiallyOpen: true })
+      })()
+    </script>
+  </body>
+</html>

@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "name": "application-command-dial",
+  "title": "Command Dial",
+  "description": "A radial command dial: aim with the cursor angle, a touch drag or the arrow keys, and the aimed glass segment grows into a violet wedge while the hub shows its live count. Pull outward or press Enter and a second arc of sub-actions fans out.",
+  "category": "application/navigation",
+  "section": "navigation",
+  "tier": "pro",
+  "frameworks": [
+    "html",
+    "react"
+  ],
+  "styling": "tailwind",
+  "tags": [
+    "radial menu",
+    "command",
+    "dial",
+    "pie menu",
+    "shortcuts",
+    "keyboard",
+    "glass",
+    "quick actions",
+    "marking menu"
+  ],
+  "useWhen": [
+    "A quick-jump or quick-action launcher with five to eight destinations, each with a number worth seeing before you go (unread, running, due).",
+    "Power users who will learn directions: aim by angle, pull outward for sub-actions, or drive it fully from the keyboard.",
+    "Touch surfaces where a press, drag and release gesture should pick an action in one motion."
+  ],
+  "avoidWhen": [
+    "There are more than eight destinations or they need search; use `application-command` (a command palette) instead.",
+    "You want a playful floating action button; `application-goo-radial-menu` is the liquid FAB.",
+    "The actions belong to a specific item on screen; use `application-context-menu`."
+  ],
+  "dependencies": [],
+  "responsiveBehavior": "The dial is a square stage up to 320 px that scales down with its card; labels, icons and the hub readout use container query units, sub-action labels run along the arc so they fit at 300 px, and the hint row wraps.",
+  "accessibility": [
+    "Segments are real buttons with a roving tabindex: arrow keys move, Enter opens the sub-arc, arrows pick an action, Enter runs it and Escape steps back, then closes to the pill.",
+    "Each segment button speaks its label, count and caption; chosen actions are announced through a polite live region.",
+    "Under prefers-reduced-motion the wedge, fan and hub change state instantly."
+  ],
+  "compatibleWith": [
+    "application-command",
+    "application-goo-radial-menu",
+    "application-context-menu",
+    "application-command-bar-breadcrumb"
+  ],
+  "variants": [
+    {
+      "id": "command-dial-1",
+      "title": "Six-segment quick jump",
+      "description": "An open dial on a white card with a faint violet and peach wash: Reviews, Deploys, Alerts, Notes, Team and Goals around a hub that reads \"Reviews 4 awaiting you\".",
+      "source": {
+        "html": "../../../../public/examples/application/command-dial/1.html",
+        "tsx": "tsx/CommandDialVariant1.tsx"
+      },
+      "appearance": "light",
+      "states": [
+        "open",
+        "aimed",
+        "sub-arc open",
+        "confirmed",
+        "closed pill",
+        "focus-visible"
+      ],
+      "accessibility": [
+        "The aimed segment is shown by size, color and the hub readout together, not color alone."
+      ]
+    },
+    {
+      "id": "command-dial-1-dark",
+      "title": "Six-segment quick jump (Dark)",
+      "description": "The same dial on a gray-900 card: charcoal glass segments, a lilac-to-violet active wedge with a glow, and a dark hub.",
+      "source": {
+        "html": "../../../../public/examples/application/command-dial/1-dark.html",
+        "tsx": "tsx/CommandDialVariant1Dark.tsx"
+      },
+      "appearance": "dark",
+      "states": [
+        "open",
+        "aimed",
+        "sub-arc open",
+        "confirmed",
+        "closed pill",
+        "focus-visible"
+      ],
+      "accessibility": [
+        "The aimed segment is shown by size, color and the hub readout together, not color alone."
+      ]
+    }
+  ]
+}
