@@ -13,7 +13,7 @@ export type MentionNotificationRowVariant1DarkProps = {
  * with an avatar, a quoted message snippet, a relative timestamp, and an
  * unread dot on the avatar. The whole row is a link to jump to the mention.
  */
-export function MentionNotificationRowDark({
+export function MentionNotificationRowVariant1Dark({
   actorInitials,
   actorName,
   contextLabel,
@@ -39,3 +39,6 @@ export function MentionNotificationRowDark({
     </a>
   )
 }
+
+/** @deprecated Use `MentionNotificationRowVariant1Dark`. Kept so existing imports keep working. */
+export const MentionNotificationRowDark = MentionNotificationRowVariant1Dark

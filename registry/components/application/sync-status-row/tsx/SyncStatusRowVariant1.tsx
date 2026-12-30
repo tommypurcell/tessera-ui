@@ -18,7 +18,7 @@ const stateText: Record<SyncStatusRowState, string> = {
  * action — pass the actual sync state and a formatted relative
  * timestamp; nothing here is decorative-only.
  */
-export function SyncStatusRow({ state, lastSyncedLabel, onSyncNow }: SyncStatusRowVariant1Props) {
+export function SyncStatusRowVariant1({ state, lastSyncedLabel, onSyncNow }: SyncStatusRowVariant1Props) {
   return (
     <div role="status" className="flex items-center gap-2 rounded-md border border-gray-200 bg-white px-3 py-2 text-sm">
       {state === 'syncing' ? (
@@ -51,3 +51,6 @@ export function SyncStatusRow({ state, lastSyncedLabel, onSyncNow }: SyncStatusR
     </div>
   )
 }
+
+/** @deprecated Use `SyncStatusRowVariant1`. Kept so existing imports keep working. */
+export const SyncStatusRow = SyncStatusRowVariant1

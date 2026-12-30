@@ -48,7 +48,7 @@ function toPolylinePoints(points: number[]): string {
  * Copy-and-own Tailwind component. Sparkline KPI tile adapted for dark
  * surfaces.
  */
-export function MetricSparklineCard({
+export function MetricSparklineCardVariant1Dark({
   className,
   label,
   value,
@@ -111,3 +111,6 @@ export function MetricSparklineCard({
     </article>
   )
 }
+
+/** @deprecated Use `MetricSparklineCardVariant1Dark`. Kept so existing imports keep working. */
+export const MetricSparklineCard = MetricSparklineCardVariant1Dark

@@ -14,7 +14,7 @@ export type FunnelChartVariant1DarkProps = {
  * stage's value, with the raw count and drop-off percentage computed
  * from real data.
  */
-export function FunnelChartDark({ title, stages }: FunnelChartVariant1DarkProps) {
+export function FunnelChartVariant1Dark({ title, stages }: FunnelChartVariant1DarkProps) {
   const first = stages[0]?.value ?? 1
 
   return (
@@ -52,3 +52,6 @@ export function FunnelChartDark({ title, stages }: FunnelChartVariant1DarkProps)
     </div>
   )
 }
+
+/** @deprecated Use `FunnelChartVariant1Dark`. Kept so existing imports keep working. */
+export const FunnelChartDark = FunnelChartVariant1Dark

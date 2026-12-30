@@ -17,7 +17,7 @@ export type CreditCardFormVariant2DarkProps = {
  * Copy-and-own Tailwind component. Payment form with a live card preview,
  * adapted for dark surfaces.
  */
-export function CreditCardForm({
+export function CreditCardFormVariant2Dark({
   cardNumber,
   maskedLastFour,
   expiry,
@@ -110,3 +110,6 @@ export function CreditCardForm({
     </form>
   )
 }
+
+/** @deprecated Use `CreditCardFormVariant2Dark`. Kept so existing imports keep working. */
+export const CreditCardForm = CreditCardFormVariant2Dark

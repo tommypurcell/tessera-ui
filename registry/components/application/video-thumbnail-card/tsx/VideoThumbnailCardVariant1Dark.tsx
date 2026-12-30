@@ -23,7 +23,7 @@ const formatViews = (views: number) => {
  * Copy-and-own Tailwind component. Dark-surface variant of the video
  * discovery card.
  */
-export function VideoThumbnailCard({ title, channel, thumbnailGradient, durationSeconds, views, postedAgo }: VideoThumbnailCardVariant1Props) {
+export function VideoThumbnailCardVariant1Dark({ title, channel, thumbnailGradient, durationSeconds, views, postedAgo }: VideoThumbnailCardVariant1Props) {
   return (
     <div className="flex w-64 flex-col gap-2.5">
       <div className={`relative aspect-video w-full overflow-hidden rounded-md ${thumbnailGradient}`}>
@@ -44,3 +44,6 @@ export function VideoThumbnailCard({ title, channel, thumbnailGradient, duration
     </div>
   )
 }
+
+/** @deprecated Use `VideoThumbnailCardVariant1Dark`. Kept so existing imports keep working. */
+export const VideoThumbnailCard = VideoThumbnailCardVariant1Dark

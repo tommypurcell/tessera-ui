@@ -46,7 +46,7 @@ function toPolylinePoints(points: number[]): string {
  * badge with an inline area-fill sparkline computed from a typed points array
  * — no charting library required.
  */
-export function MetricSparklineCard({
+export function MetricSparklineCardVariant1({
   className,
   label,
   value,
@@ -109,3 +109,6 @@ export function MetricSparklineCard({
     </article>
   )
 }
+
+/** @deprecated Use `MetricSparklineCardVariant1`. Kept so existing imports keep working. */
+export const MetricSparklineCard = MetricSparklineCardVariant1

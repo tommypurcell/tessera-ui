@@ -15,7 +15,7 @@ export type TooltipVariant3Props = {
  * Copy-and-own Tailwind component. Right-anchored rich tooltip with a title
  * and description, for explaining a field or setting in more than a few words.
  */
-export function Tooltip({ title, description, children, id }: TooltipVariant3Props) {
+export function TooltipVariant3({ title, description, children, id }: TooltipVariant3Props) {
   return (
     <div className="group relative inline-block">
       {children}
@@ -34,3 +34,6 @@ export function Tooltip({ title, description, children, id }: TooltipVariant3Pro
     </div>
   )
 }
+
+/** @deprecated Use `TooltipVariant3`. Kept so existing imports keep working. */
+export const Tooltip = TooltipVariant3

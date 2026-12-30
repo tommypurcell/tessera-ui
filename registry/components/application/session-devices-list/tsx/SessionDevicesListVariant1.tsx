@@ -39,7 +39,7 @@ function DeviceIcon({ type, current }: { type: 'desktop' | 'mobile'; current?: b
  * label, location, last-active time, a "This device" badge on the current session,
  * and a per-row Revoke action on every other session, plus a sign-out-all footer.
  */
-export function SessionDevicesList({ sessions, onSignOutOthers, className }: SessionDevicesListVariant1Props) {
+export function SessionDevicesListVariant1({ sessions, onSignOutOthers, className }: SessionDevicesListVariant1Props) {
   return (
     <div className={`rounded-lg border border-gray-200 bg-white ${className ?? ''}`}>
       <div className="border-b border-gray-200 px-4 py-3">
@@ -83,3 +83,6 @@ export function SessionDevicesList({ sessions, onSignOutOthers, className }: Ses
     </div>
   )
 }
+
+/** @deprecated Use `SessionDevicesListVariant1`. Kept so existing imports keep working. */
+export const SessionDevicesList = SessionDevicesListVariant1

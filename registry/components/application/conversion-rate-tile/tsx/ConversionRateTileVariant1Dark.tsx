@@ -10,7 +10,7 @@ export type ConversionRateTileVariant1DarkProps = {
  * surfaces — the headline percentage is computed from a real
  * numerator/denominator pair, with an optional trend arrow.
  */
-export function ConversionRateTileDark({ label, numerator, denominator, previousRatePct }: ConversionRateTileVariant1DarkProps) {
+export function ConversionRateTileVariant1Dark({ label, numerator, denominator, previousRatePct }: ConversionRateTileVariant1DarkProps) {
   const ratePct = denominator === 0 ? 0 : (numerator / denominator) * 100
   const delta = previousRatePct !== undefined ? ratePct - previousRatePct : null
   const direction = delta !== null ? (delta >= 0 ? 'up' : 'down') : null
@@ -45,3 +45,6 @@ export function ConversionRateTileDark({ label, numerator, denominator, previous
     </div>
   )
 }
+
+/** @deprecated Use `ConversionRateTileVariant1Dark`. Kept so existing imports keep working. */
+export const ConversionRateTileDark = ConversionRateTileVariant1Dark

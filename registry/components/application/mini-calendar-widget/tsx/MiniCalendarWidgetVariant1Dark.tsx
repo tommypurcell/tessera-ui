@@ -15,7 +15,7 @@ const WEEKDAY_LABELS = ['S', 'M', 'T', 'W', 'T', 'F', 'S']
  * for dark surfaces — small dots mark days with events. No date-picking
  * interaction; sized to sit in a dashboard sidebar or summary card.
  */
-export function MiniCalendarWidgetDark({ monthLabel, firstWeekday, daysInMonth, today, eventDays }: MiniCalendarWidgetVariant1DarkProps) {
+export function MiniCalendarWidgetVariant1Dark({ monthLabel, firstWeekday, daysInMonth, today, eventDays }: MiniCalendarWidgetVariant1DarkProps) {
   const leadingBlanks = Array.from({ length: firstWeekday })
   const days = Array.from({ length: daysInMonth }, (_, i) => i + 1)
   const eventSet = new Set(eventDays)
@@ -58,3 +58,6 @@ export function MiniCalendarWidgetDark({ monthLabel, firstWeekday, daysInMonth, 
     </div>
   )
 }
+
+/** @deprecated Use `MiniCalendarWidgetVariant1Dark`. Kept so existing imports keep working. */
+export const MiniCalendarWidgetDark = MiniCalendarWidgetVariant1Dark

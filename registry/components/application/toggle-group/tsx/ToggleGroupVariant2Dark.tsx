@@ -23,7 +23,7 @@ export type ToggleGroupVariant2DarkProps = Omit<HTMLAttributes<HTMLDivElement>, 
  * surfaces. Each item toggles independently and onChange returns the full
  * array of active values.
  */
-export function ToggleGroup({
+export function ToggleGroupVariant2Dark({
   className,
   label,
   items,
@@ -60,3 +60,6 @@ export function ToggleGroup({
     </div>
   )
 }
+
+/** @deprecated Use `ToggleGroupVariant2Dark`. Kept so existing imports keep working. */
+export const ToggleGroup = ToggleGroupVariant2Dark

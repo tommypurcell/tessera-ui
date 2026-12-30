@@ -13,7 +13,7 @@ export type ProfileStatsBarVariant1DarkProps = {
  * (posts/followers/following), each a full-height button with a bold count
  * and a muted label, divided by hairlines.
  */
-export function ProfileStatsBarDark({ stats }: ProfileStatsBarVariant1DarkProps) {
+export function ProfileStatsBarVariant1Dark({ stats }: ProfileStatsBarVariant1DarkProps) {
   return (
     <div className="flex w-full max-w-xs divide-x divide-gray-700 rounded-lg border border-gray-700 bg-gray-900">
       {stats.map((stat) => (
@@ -25,3 +25,6 @@ export function ProfileStatsBarDark({ stats }: ProfileStatsBarVariant1DarkProps)
     </div>
   )
 }
+
+/** @deprecated Use `ProfileStatsBarVariant1Dark`. Kept so existing imports keep working. */
+export const ProfileStatsBarDark = ProfileStatsBarVariant1Dark

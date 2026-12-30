@@ -19,7 +19,7 @@ export type ImportWizardVariant2Props = {
  * shows a preview table, row counts, and a skip warning before confirming
  * the import.
  */
-export function ImportWizard({
+export function ImportWizardVariant2({
   fileName,
   totalRows,
   importableRows,
@@ -165,3 +165,6 @@ export function ImportWizard({
     </div>
   )
 }
+
+/** @deprecated Use `ImportWizardVariant2`. Kept so existing imports keep working. */
+export const ImportWizard = ImportWizardVariant2

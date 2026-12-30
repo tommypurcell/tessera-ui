@@ -1,3 +1,5 @@
+'use client'
+
 import { useId, useMemo, useRef, useState } from 'react'
 
 export type MultiSelectComboboxOption = {
@@ -28,7 +30,7 @@ const DEFAULT_OPTIONS: MultiSelectComboboxOption[] = [
  * Distinct from the single-select Combobox (one value) and Tag Input
  * (free-text, no predefined option list).
  */
-export function MultiSelectCombobox({
+export function MultiSelectComboboxVariant1({
   label,
   options = DEFAULT_OPTIONS,
   placeholder = 'Search…',
@@ -154,3 +156,6 @@ export function MultiSelectCombobox({
     </div>
   )
 }
+
+/** @deprecated Use `MultiSelectComboboxVariant1`. Kept so existing imports keep working. */
+export const MultiSelectCombobox = MultiSelectComboboxVariant1

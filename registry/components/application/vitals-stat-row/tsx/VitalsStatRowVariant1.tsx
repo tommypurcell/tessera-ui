@@ -15,7 +15,7 @@ export type VitalsStatRowVariant1Props = {
  * from your own clinical range check upstream); out-of-range readings
  * are colored and flagged with visible text, not color alone.
  */
-export function VitalsStatRow({ readings }: VitalsStatRowVariant1Props) {
+export function VitalsStatRowVariant1({ readings }: VitalsStatRowVariant1Props) {
   return (
     <div className="flex flex-wrap gap-4 rounded-lg border border-gray-200 bg-white p-6">
       {readings.map((reading) => (
@@ -33,3 +33,6 @@ export function VitalsStatRow({ readings }: VitalsStatRowVariant1Props) {
     </div>
   )
 }
+
+/** @deprecated Use `VitalsStatRowVariant1`. Kept so existing imports keep working. */
+export const VitalsStatRow = VitalsStatRowVariant1

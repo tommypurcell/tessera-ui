@@ -20,7 +20,7 @@ const methodStyles: Record<ApiEndpoint['method'], string> = {
  * Copy-and-own Tailwind component. Dark-surface variant of the API
  * endpoint reference row list.
  */
-export function EndpointMethodRow({ endpoints }: EndpointMethodRowVariant1Props) {
+export function EndpointMethodRowVariant1Dark({ endpoints }: EndpointMethodRowVariant1Props) {
   return (
     <ul className="flex w-full max-w-2xl flex-col divide-y divide-gray-800 rounded-lg border border-gray-800 bg-gray-900">
       {endpoints.map((endpoint) => (
@@ -35,3 +35,6 @@ export function EndpointMethodRow({ endpoints }: EndpointMethodRowVariant1Props)
     </ul>
   )
 }
+
+/** @deprecated Use `EndpointMethodRowVariant1Dark`. Kept so existing imports keep working. */
+export const EndpointMethodRow = EndpointMethodRowVariant1Dark

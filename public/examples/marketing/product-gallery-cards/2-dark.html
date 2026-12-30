@@ -5,28 +5,57 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link href="/component.css" rel="stylesheet" />
     <script src="/component.js" defer></script>
-    <style>
-      .cycle-gallery { position: relative; aspect-ratio: 1 / 1; overflow: hidden; }
-      .cycle-gallery img { position: absolute; inset: 0; height: 100%; width: 100%; object-fit: cover; opacity: 0; }
-      .cycle-gallery img:first-of-type { opacity: 1; }
-      .cycle-gallery:hover img { animation: cycle-fade 3s steps(1, end) infinite; }
-      .cycle-gallery:hover img:nth-of-type(1) { animation-delay: 0s; }
-      .cycle-gallery:hover img:nth-of-type(2) { animation-delay: 1s; }
-      @keyframes cycle-fade {
-        0%, 48% { opacity: 1; }
-        50%, 100% { opacity: 0; }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .cycle-gallery:hover img { animation: none; }
-      }
-    </style>
   </head>
   <body class="mx-auto max-w-60 bg-gray-950 p-6">
     <div class="max-w-60 overflow-hidden rounded-xl border border-gray-800 shadow-sm">
-      <figure class="cycle-gallery">
-        <span class="absolute top-2 left-2 z-10 rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-950">New</span>
-        <img alt="Plain white t-shirt, worn" src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&q=80&w=400" />
-        <img alt="Sage green t-shirts on a rack" src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&q=80&w=400" />
+      <figure class="relative aspect-square overflow-hidden">
+        <span
+          class="absolute top-2 left-2 z-10 rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-950"
+          >New</span
+        >
+        <div
+          data-gallery-scroller
+          role="group"
+          aria-roledescription="carousel"
+          aria-label="Product photos"
+          tabindex="0"
+          class="flex h-full snap-x snap-mandatory [scrollbar-width:none] overflow-x-auto scroll-smooth motion-reduce:scroll-auto [&::-webkit-scrollbar]:hidden"
+        >
+          <img
+            alt="Plain white t-shirt, worn"
+            src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&q=80&w=400"
+            class="h-full w-full shrink-0 snap-center object-cover"
+          />
+          <img
+            alt="Sage green t-shirts on a rack"
+            src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&q=80&w=400"
+            class="h-full w-full shrink-0 snap-center object-cover"
+          />
+        </div>
+        <div class="absolute inset-x-0 bottom-1 flex justify-center">
+          <button
+            type="button"
+            aria-label="Show photo 1 of 2"
+            aria-current="true"
+            data-gallery-dot
+            class="group/dot flex size-4 items-center justify-center"
+          >
+            <span
+              class="size-1.5 rounded-full bg-white/60 shadow ring-1 ring-black/10 transition group-aria-[current=true]/dot:bg-white"
+            ></span>
+          </button>
+          <button
+            type="button"
+            aria-label="Show photo 2 of 2"
+            aria-current="false"
+            data-gallery-dot
+            class="group/dot flex size-4 items-center justify-center"
+          >
+            <span
+              class="size-1.5 rounded-full bg-white/60 shadow ring-1 ring-black/10 transition group-aria-[current=true]/dot:bg-white"
+            ></span>
+          </button>
+        </div>
       </figure>
       <div class="bg-gray-900 p-4">
         <div class="flex items-baseline justify-between gap-2">
@@ -36,5 +65,25 @@
         <p class="mt-1 text-sm text-gray-400">A no-fuss staple cut from soft, breathable cotton.</p>
       </div>
     </div>
+    <script>
+      document.querySelectorAll('figure').forEach((galleryFigure) => {
+        const galleryScroller = galleryFigure.querySelector('[data-gallery-scroller]')
+        const galleryDots = galleryFigure.querySelectorAll('[data-gallery-dot]')
+        if (!galleryScroller) return
+        galleryScroller.addEventListener('scroll', () => {
+          const activePhotoIndex = Math.round(
+            galleryScroller.scrollLeft / galleryScroller.clientWidth,
+          )
+          galleryDots.forEach((galleryDot, dotIndex) =>
+            galleryDot.setAttribute('aria-current', String(dotIndex === activePhotoIndex)),
+          )
+        })
+        galleryDots.forEach((galleryDot, dotIndex) =>
+          galleryDot.addEventListener('click', () =>
+            galleryScroller.scrollTo({ left: dotIndex * galleryScroller.clientWidth }),
+          ),
+        )
+      })
+    </script>
   </body>
 </html>

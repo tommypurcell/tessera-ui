@@ -14,7 +14,7 @@ export type SegmentBreakdownBarVariant1DarkProps = {
  * for dark surfaces — each segment's width percentage is computed from
  * its real share of the total.
  */
-export function SegmentBreakdownBarDark({ title, segments }: SegmentBreakdownBarVariant1DarkProps) {
+export function SegmentBreakdownBarVariant1Dark({ title, segments }: SegmentBreakdownBarVariant1DarkProps) {
   const total = segments.reduce((sum, s) => sum + s.value, 0)
 
   return (
@@ -50,3 +50,6 @@ export function SegmentBreakdownBarDark({ title, segments }: SegmentBreakdownBar
     </div>
   )
 }
+
+/** @deprecated Use `SegmentBreakdownBarVariant1Dark`. Kept so existing imports keep working. */
+export const SegmentBreakdownBarDark = SegmentBreakdownBarVariant1Dark

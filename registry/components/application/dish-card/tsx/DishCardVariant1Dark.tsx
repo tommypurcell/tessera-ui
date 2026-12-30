@@ -13,7 +13,7 @@ export type DishCardVariant1DarkProps = {
  * Copy-and-own Tailwind component. Vertical menu-item card adapted for dark
  * surfaces.
  */
-export function DishCard({
+export function DishCardVariant1Dark({
   imageUrl,
   imageAlt,
   dietaryTag,
@@ -72,3 +72,6 @@ export function DishCard({
     </div>
   )
 }
+
+/** @deprecated Use `DishCardVariant1Dark`. Kept so existing imports keep working. */
+export const DishCard = DishCardVariant1Dark

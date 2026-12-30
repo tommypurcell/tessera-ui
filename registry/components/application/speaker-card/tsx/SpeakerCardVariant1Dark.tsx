@@ -17,7 +17,7 @@ export type SpeakerCardVariant1DarkProps = {
  * avatar, name, title/company, a quoted talk title, and a row of social link
  * icons. Pass your own icon elements per link for X/LinkedIn/website, etc.
  */
-export function SpeakerCardDark({ initials, name, titleAndCompany, talkTitle, socialLinks }: SpeakerCardVariant1DarkProps) {
+export function SpeakerCardVariant1Dark({ initials, name, titleAndCompany, talkTitle, socialLinks }: SpeakerCardVariant1DarkProps) {
   return (
     <div className="w-full max-w-xs rounded-xl border border-gray-700 bg-gray-900 p-5 text-center">
       <span className="mx-auto flex size-16 items-center justify-center rounded-full bg-gray-100 text-lg font-semibold text-gray-900">{initials}</span>
@@ -37,3 +37,6 @@ export function SpeakerCardDark({ initials, name, titleAndCompany, talkTitle, so
     </div>
   )
 }
+
+/** @deprecated Use `SpeakerCardVariant1Dark`. Kept so existing imports keep working. */
+export const SpeakerCardDark = SpeakerCardVariant1Dark

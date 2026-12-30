@@ -20,7 +20,7 @@ const bandShades = ['bg-gray-300', 'bg-gray-200', 'bg-gray-100']
  * target marker — every position is computed as a percentage of `max`
  * from real numbers, not hand-placed.
  */
-export function BulletChart({ label, value, target, max, bands }: BulletChartVariant1Props) {
+export function BulletChartVariant1({ label, value, target, max, bands }: BulletChartVariant1Props) {
   const pct = (n: number) => `${Math.min(Math.max((n / max) * 100, 0), 100)}%`
 
   return (
@@ -71,3 +71,6 @@ export function BulletChart({ label, value, target, max, bands }: BulletChartVar
     </div>
   )
 }
+
+/** @deprecated Use `BulletChartVariant1`. Kept so existing imports keep working. */
+export const BulletChart = BulletChartVariant1

@@ -19,7 +19,7 @@ function truncateAddress(address: string) {
  * with three states: disconnected, connecting (spinner, disabled), and
  * connected (status dot, truncated address, balance, and a menu chevron).
  */
-export function WalletConnectButton({ state, address = '', balance, onConnect, onOpenMenu, className }: WalletConnectButtonVariant1DarkProps) {
+export function WalletConnectButtonVariant1Dark({ state, address = '', balance, onConnect, onOpenMenu, className }: WalletConnectButtonVariant1DarkProps) {
   if (state === 'connecting') {
     return (
       <button
@@ -79,3 +79,6 @@ export function WalletConnectButton({ state, address = '', balance, onConnect, o
     </button>
   )
 }
+
+/** @deprecated Use `WalletConnectButtonVariant1Dark`. Kept so existing imports keep working. */
+export const WalletConnectButton = WalletConnectButtonVariant1Dark

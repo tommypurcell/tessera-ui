@@ -11,7 +11,9 @@ export type ChangelogEntryVariant1DarkProps = Omit<HTMLAttributes<HTMLElement>, 
   version: string
   date: string
   isoDate: string
-  title: string
+  heading?: string
+  /** @deprecated Use `heading`. */
+  title?: string
   sections: ChangelogSection[]
 }
 
@@ -25,7 +27,7 @@ const categoryStylesDark: Record<ChangelogCategory, { badge: string; heading: st
  * Copy-and-own Tailwind component. Dated release card taking a real
  * version/sections contract — pass your own changelog data instead of hand-editing markup.
  */
-export function ChangelogEntryDark({ className, version, date, isoDate, title, sections, ...props }: ChangelogEntryVariant1DarkProps) {
+export function ChangelogEntryVariant1Dark({ className, version, date, isoDate, title: deprecatedTitle, heading = deprecatedTitle, sections, ...props }: ChangelogEntryVariant1DarkProps) {
   return (
     <article className={`rounded-xl border border-gray-800 bg-gray-900 p-5 ${className ?? ''}`} {...props}>
       <div className="flex items-center gap-2.5">
@@ -35,7 +37,7 @@ export function ChangelogEntryDark({ className, version, date, isoDate, title, s
         </time>
       </div>
 
-      <h3 className="mt-2.5 text-base font-semibold text-white">{title}</h3>
+      <h3 className="mt-2.5 text-base font-semibold text-white">{heading}</h3>
 
       <div className="mt-3 flex flex-wrap gap-1.5">
         {sections.map((section) => (
@@ -60,3 +62,6 @@ export function ChangelogEntryDark({ className, version, date, isoDate, title, s
     </article>
   )
 }
+
+/** @deprecated Use `ChangelogEntryVariant1Dark`. Kept so existing imports keep working. */
+export const ChangelogEntryDark = ChangelogEntryVariant1Dark

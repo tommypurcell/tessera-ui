@@ -15,7 +15,7 @@ export type HeartRateZoneBarVariant1Props = {
  * Copy-and-own Tailwind component. Dark-surface variant — same real
  * minute-share math as the light version.
  */
-export function HeartRateZoneBar({ zones, currentZone, currentBpm }: HeartRateZoneBarVariant1Props) {
+export function HeartRateZoneBarVariant1Dark({ zones, currentZone, currentBpm }: HeartRateZoneBarVariant1Props) {
   const totalMinutes = zones.reduce((sum, z) => sum + z.minutes, 0)
 
   let cursor = 0
@@ -73,3 +73,6 @@ export function HeartRateZoneBar({ zones, currentZone, currentBpm }: HeartRateZo
     </div>
   )
 }
+
+/** @deprecated Use `HeartRateZoneBarVariant1Dark`. Kept so existing imports keep working. */
+export const HeartRateZoneBar = HeartRateZoneBarVariant1Dark

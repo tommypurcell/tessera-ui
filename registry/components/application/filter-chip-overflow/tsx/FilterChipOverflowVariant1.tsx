@@ -1,3 +1,5 @@
+'use client'
+
 import { useState } from 'react'
 
 export type FilterChip = {
@@ -16,7 +18,7 @@ export type FilterChipOverflowVariant1Props = {
  * collapses extras beyond `visibleCount` into a "+N more" trigger, which opens
  * a small popover listing the remaining filters (also removable).
  */
-export function FilterChipOverflow({ filters, visibleCount = 3, onRemove }: FilterChipOverflowVariant1Props) {
+export function FilterChipOverflowVariant1({ filters, visibleCount = 3, onRemove }: FilterChipOverflowVariant1Props) {
   const [open, setOpen] = useState(false)
   const visible = filters.slice(0, visibleCount)
   const overflow = filters.slice(visibleCount)
@@ -77,3 +79,6 @@ export function FilterChipOverflow({ filters, visibleCount = 3, onRemove }: Filt
     </div>
   )
 }
+
+/** @deprecated Use `FilterChipOverflowVariant1`. Kept so existing imports keep working. */
+export const FilterChipOverflow = FilterChipOverflowVariant1

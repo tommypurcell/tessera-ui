@@ -28,7 +28,7 @@ const brandLabel: Record<CardBrand, string> = {
  * logic (e.g. a BIN-prefix check) via the brand prop; this component only
  * renders the result.
  */
-export function CreditCardForm({
+export function CreditCardFormVariant1({
   cardNumber,
   expiry,
   cvc,
@@ -132,3 +132,6 @@ export function CreditCardForm({
     </form>
   )
 }
+
+/** @deprecated Use `CreditCardFormVariant1`. Kept so existing imports keep working. */
+export const CreditCardForm = CreditCardFormVariant1

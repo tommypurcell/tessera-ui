@@ -1,3 +1,5 @@
+'use client'
+
 import { useState } from 'react'
 
 export type CharacterCountTextareaVariant1Props = {
@@ -10,7 +12,7 @@ export type CharacterCountTextareaVariant1Props = {
  * Copy-and-own Tailwind component. Dark-surface variant of the
  * character-count textarea.
  */
-export function CharacterCountTextarea({ label, initialValue = '', maxLength }: CharacterCountTextareaVariant1Props) {
+export function CharacterCountTextareaVariant1Dark({ label, initialValue = '', maxLength }: CharacterCountTextareaVariant1Props) {
   const [value, setValue] = useState(initialValue)
   const remaining = maxLength - value.length
   const isOverLimit = remaining < 0
@@ -38,3 +40,6 @@ export function CharacterCountTextarea({ label, initialValue = '', maxLength }: 
     </div>
   )
 }
+
+/** @deprecated Use `CharacterCountTextareaVariant1Dark`. Kept so existing imports keep working. */
+export const CharacterCountTextarea = CharacterCountTextareaVariant1Dark

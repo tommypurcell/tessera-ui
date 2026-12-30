@@ -19,7 +19,7 @@ export type LessonPlaylistVariant1Props = {
  * distinct from application-task-checklist since lessons have an ordered,
  * gated progression rather than freely toggleable items.
  */
-export function LessonPlaylist({
+export function LessonPlaylistVariant1({
   moduleTitle,
   completedCount,
   totalCount,
@@ -106,3 +106,6 @@ export function LessonPlaylist({
     </div>
   )
 }
+
+/** @deprecated Use `LessonPlaylistVariant1`. Kept so existing imports keep working. */
+export const LessonPlaylist = LessonPlaylistVariant1

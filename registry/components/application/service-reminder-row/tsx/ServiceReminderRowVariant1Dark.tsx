@@ -12,7 +12,7 @@ export type ServiceReminderRowVariant1DarkProps = {
  * Copy-and-own Tailwind component. Single maintenance-reminder row with a
  * due-mileage progress bar, adapted for dark surfaces.
  */
-export function ServiceReminderRow({
+export function ServiceReminderRowVariant1Dark({
   serviceName,
   dueAtLabel,
   remainingLabel,
@@ -75,3 +75,6 @@ export function ServiceReminderRow({
     </div>
   )
 }
+
+/** @deprecated Use `ServiceReminderRowVariant1Dark`. Kept so existing imports keep working. */
+export const ServiceReminderRow = ServiceReminderRowVariant1Dark

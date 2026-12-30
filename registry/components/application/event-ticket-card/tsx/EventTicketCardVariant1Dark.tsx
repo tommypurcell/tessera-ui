@@ -19,7 +19,7 @@ const placeholderPath =
  * perforated side stub holding a scannable QR code (always rendered on a
  * white tile for scanner contrast).
  */
-export function EventTicketCard({ category, eventName, dateTimeVenue, section, ticketNumber, qrCode, className }: EventTicketCardVariant1DarkProps) {
+export function EventTicketCardVariant1Dark({ category, eventName, dateTimeVenue, section, ticketNumber, qrCode, className }: EventTicketCardVariant1DarkProps) {
   return (
     <div className={`flex w-full overflow-hidden rounded-xl border border-gray-800 bg-gray-900 shadow-sm ${className ?? ''}`}>
       <div className="flex-1 p-5">
@@ -59,3 +59,6 @@ export function EventTicketCard({ category, eventName, dateTimeVenue, section, t
     </div>
   )
 }
+
+/** @deprecated Use `EventTicketCardVariant1Dark`. Kept so existing imports keep working. */
+export const EventTicketCard = EventTicketCardVariant1Dark

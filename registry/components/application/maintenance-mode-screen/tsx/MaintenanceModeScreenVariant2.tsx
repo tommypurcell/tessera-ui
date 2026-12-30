@@ -16,7 +16,7 @@ export type MaintenanceModeScreenVariant2Props = {
  * countdown and an email notify-me form. Wire your own interval/timer to
  * update the countdown prop — this component only renders the current value.
  */
-export function MaintenanceModeScreen({ title, message, countdown, onNotifySubmit }: MaintenanceModeScreenVariant2Props) {
+export function MaintenanceModeScreenVariant2({ title, message, countdown, onNotifySubmit }: MaintenanceModeScreenVariant2Props) {
   return (
     <div className="flex min-h-[26rem] items-center justify-center p-6">
       <div className="flex max-w-md flex-col items-center text-center">
@@ -86,3 +86,6 @@ export function MaintenanceModeScreen({ title, message, countdown, onNotifySubmi
     </div>
   )
 }
+
+/** @deprecated Use `MaintenanceModeScreenVariant2`. Kept so existing imports keep working. */
+export const MaintenanceModeScreen = MaintenanceModeScreenVariant2

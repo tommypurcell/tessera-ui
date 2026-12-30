@@ -16,7 +16,7 @@ export type EmailListRowVariant1DarkProps = {
  * whole row links to the message; the star button stops its own click from
  * bubbling to the row link in your integration.
  */
-export function EmailListRowDark({ sender, subject, snippet, timestamp, unread = true, starred = false, hasAttachment = false, href = '#', onToggleStar }: EmailListRowVariant1DarkProps) {
+export function EmailListRowVariant1Dark({ sender, subject, snippet, timestamp, unread = true, starred = false, hasAttachment = false, href = '#', onToggleStar }: EmailListRowVariant1DarkProps) {
   return (
     <a href={href} className="flex w-full max-w-md items-center gap-3 rounded-lg border border-gray-700 bg-gray-900 p-3 hover:bg-gray-800">
       {unread ? <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-blue-300" /> : <span className="size-2 shrink-0" />}
@@ -61,3 +61,6 @@ export function EmailListRowDark({ sender, subject, snippet, timestamp, unread =
     </a>
   )
 }
+
+/** @deprecated Use `EmailListRowVariant1Dark`. Kept so existing imports keep working. */
+export const EmailListRowDark = EmailListRowVariant1Dark

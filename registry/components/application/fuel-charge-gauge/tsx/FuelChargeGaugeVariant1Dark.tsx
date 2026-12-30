@@ -9,7 +9,7 @@ export type FuelChargeGaugeVariant1Props = {
  * Copy-and-own Tailwind component. Dark-surface variant of the
  * vertical tank/battery-style level indicator.
  */
-export function FuelChargeGauge({ label, levelPercent, rangeMiles, lowThreshold = 15 }: FuelChargeGaugeVariant1Props) {
+export function FuelChargeGaugeVariant1Dark({ label, levelPercent, rangeMiles, lowThreshold = 15 }: FuelChargeGaugeVariant1Props) {
   const isLow = levelPercent <= lowThreshold
   const fillColor = isLow ? 'bg-red-500' : levelPercent <= 40 ? 'bg-amber-400' : 'bg-emerald-500'
 
@@ -35,3 +35,6 @@ export function FuelChargeGauge({ label, levelPercent, rangeMiles, lowThreshold 
     </div>
   )
 }
+
+/** @deprecated Use `FuelChargeGaugeVariant1Dark`. Kept so existing imports keep working. */
+export const FuelChargeGauge = FuelChargeGaugeVariant1Dark

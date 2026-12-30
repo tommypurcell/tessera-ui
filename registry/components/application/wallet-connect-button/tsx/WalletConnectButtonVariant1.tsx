@@ -21,7 +21,7 @@ function truncateAddress(address: string) {
  * Distinct from Social Login Buttons, which authenticate via an OAuth
  * provider rather than a blockchain wallet address/balance.
  */
-export function WalletConnectButton({ state, address = '', balance, onConnect, onOpenMenu, className }: WalletConnectButtonVariant1Props) {
+export function WalletConnectButtonVariant1({ state, address = '', balance, onConnect, onOpenMenu, className }: WalletConnectButtonVariant1Props) {
   if (state === 'connecting') {
     return (
       <button
@@ -81,3 +81,6 @@ export function WalletConnectButton({ state, address = '', balance, onConnect, o
     </button>
   )
 }
+
+/** @deprecated Use `WalletConnectButtonVariant1`. Kept so existing imports keep working. */
+export const WalletConnectButton = WalletConnectButtonVariant1

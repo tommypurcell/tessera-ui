@@ -8,7 +8,7 @@ export type SignalStrengthBarsVariant1Props = {
  * Copy-and-own Tailwind component. Dark-surface variant of the signal
  * strength bars.
  */
-export function SignalStrengthBars({ strength, maxBars = 4, networkType }: SignalStrengthBarsVariant1Props) {
+export function SignalStrengthBarsVariant1Dark({ strength, maxBars = 4, networkType }: SignalStrengthBarsVariant1Props) {
   const bars = Array.from({ length: maxBars }, (_, i) => i + 1)
 
   return (
@@ -31,3 +31,6 @@ export function SignalStrengthBars({ strength, maxBars = 4, networkType }: Signa
     </div>
   )
 }
+
+/** @deprecated Use `SignalStrengthBarsVariant1Dark`. Kept so existing imports keep working. */
+export const SignalStrengthBars = SignalStrengthBarsVariant1Dark

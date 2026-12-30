@@ -16,7 +16,7 @@ export type ActionSheetVariant1DarkProps = {
  * list of actions in one rounded card, plus a separated Cancel button. Mark an
  * action `destructive` to render it in red, matching native iOS/Android sheets.
  */
-export function ActionSheetDark({ label, actions, cancelLabel = 'Cancel', onCancel }: ActionSheetVariant1DarkProps) {
+export function ActionSheetVariant1Dark({ label, actions, cancelLabel = 'Cancel', onCancel }: ActionSheetVariant1DarkProps) {
   return (
     <div role="dialog" aria-label={label} className="flex w-full max-w-sm flex-col gap-2">
       <div className="overflow-hidden rounded-2xl bg-gray-800/95 backdrop-blur">
@@ -46,3 +46,6 @@ export function ActionSheetDark({ label, actions, cancelLabel = 'Cancel', onCanc
     </div>
   )
 }
+
+/** @deprecated Use `ActionSheetVariant1Dark`. Kept so existing imports keep working. */
+export const ActionSheetDark = ActionSheetVariant1Dark

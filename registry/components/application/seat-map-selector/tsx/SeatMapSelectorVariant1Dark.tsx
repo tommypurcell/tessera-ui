@@ -44,7 +44,7 @@ function SeatButtonDark({ rowLabel, seat, onSelectSeat }: { rowLabel: string; se
  * Copy-and-own Tailwind component. Seat map grid taking a real rows/seats
  * contract — pass your own seating data instead of hand-editing markup.
  */
-export function SeatMapSelectorDark({ className, headerLabel = 'Screen this way', rows, onSelectSeat, ...props }: SeatMapSelectorVariant1DarkProps) {
+export function SeatMapSelectorVariant1Dark({ className, headerLabel = 'Screen this way', rows, onSelectSeat, ...props }: SeatMapSelectorVariant1DarkProps) {
   return (
     <div className={`rounded-xl border border-gray-800 bg-gray-900 p-5 ${className ?? ''}`} {...props}>
       <div className="mb-4 border-b border-gray-800 pb-2 text-center text-xs font-medium uppercase tracking-wide text-gray-500">{headerLabel}</div>
@@ -85,3 +85,6 @@ export function SeatMapSelectorDark({ className, headerLabel = 'Screen this way'
     </div>
   )
 }
+
+/** @deprecated Use `SeatMapSelectorVariant1Dark`. Kept so existing imports keep working. */
+export const SeatMapSelectorDark = SeatMapSelectorVariant1Dark

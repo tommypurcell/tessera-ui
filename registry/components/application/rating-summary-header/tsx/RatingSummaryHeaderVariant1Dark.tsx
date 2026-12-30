@@ -12,7 +12,7 @@ export type RatingSummaryHeaderVariant1DarkProps = {
  * decimal averages), and a total-review count. Star fill is computed from
  * `average`, so no manual per-star state is needed.
  */
-export function RatingSummaryHeaderDark({ average, totalReviews }: RatingSummaryHeaderVariant1DarkProps) {
+export function RatingSummaryHeaderVariant1Dark({ average, totalReviews }: RatingSummaryHeaderVariant1DarkProps) {
   const fullStars = Math.floor(average)
   const partialFraction = average - fullStars
   const partialClipPercent = Math.round((1 - partialFraction) * 100)
@@ -55,3 +55,6 @@ export function RatingSummaryHeaderDark({ average, totalReviews }: RatingSummary
     </div>
   )
 }
+
+/** @deprecated Use `RatingSummaryHeaderVariant1Dark`. Kept so existing imports keep working. */
+export const RatingSummaryHeaderDark = RatingSummaryHeaderVariant1Dark

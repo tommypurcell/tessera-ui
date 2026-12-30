@@ -17,7 +17,7 @@ const stateText: Record<SyncStatusRowState, string> = {
  * dark surfaces, with a real three-state icon (spinning/success/error)
  * and a manual "Sync now" action.
  */
-export function SyncStatusRowDark({ state, lastSyncedLabel, onSyncNow }: SyncStatusRowVariant1DarkProps) {
+export function SyncStatusRowVariant1Dark({ state, lastSyncedLabel, onSyncNow }: SyncStatusRowVariant1DarkProps) {
   return (
     <div role="status" className="flex items-center gap-2 rounded-md border border-gray-800 bg-gray-900 px-3 py-2 text-sm">
       {state === 'syncing' ? (
@@ -50,3 +50,6 @@ export function SyncStatusRowDark({ state, lastSyncedLabel, onSyncNow }: SyncSta
     </div>
   )
 }
+
+/** @deprecated Use `SyncStatusRowVariant1Dark`. Kept so existing imports keep working. */
+export const SyncStatusRowDark = SyncStatusRowVariant1Dark

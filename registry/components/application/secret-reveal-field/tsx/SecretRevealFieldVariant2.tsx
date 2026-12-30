@@ -15,7 +15,7 @@ export type SecretRevealFieldVariant2Props = {
  * a rotation-age warning note, for keys that should be periodically
  * refreshed for security hygiene.
  */
-export function SecretRevealField({
+export function SecretRevealFieldVariant2({
   label,
   value,
   revealed,
@@ -128,3 +128,6 @@ export function SecretRevealField({
     </div>
   )
 }
+
+/** @deprecated Use `SecretRevealFieldVariant2`. Kept so existing imports keep working. */
+export const SecretRevealField = SecretRevealFieldVariant2

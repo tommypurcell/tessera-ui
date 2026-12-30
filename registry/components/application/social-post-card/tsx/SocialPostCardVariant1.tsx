@@ -1,3 +1,5 @@
+'use client'
+
 import { useState } from 'react'
 
 export type SocialPostCardVariant1Props = {
@@ -22,7 +24,7 @@ function initials(name: string) {
  * count increments/decrements from its real base count when toggled,
  * never hand-typed per state.
  */
-export function SocialPostCard({ authorName, timestamp, caption, likeCount, commentCount, liked = false }: SocialPostCardVariant1Props) {
+export function SocialPostCardVariant1({ authorName, timestamp, caption, likeCount, commentCount, liked = false }: SocialPostCardVariant1Props) {
   const [isLiked, setIsLiked] = useState(liked)
   const displayedLikes = likeCount + (isLiked && !liked ? 1 : !isLiked && liked ? -1 : 0)
 
@@ -88,3 +90,6 @@ export function SocialPostCard({ authorName, timestamp, caption, likeCount, comm
     </div>
   )
 }
+
+/** @deprecated Use `SocialPostCardVariant1`. Kept so existing imports keep working. */
+export const SocialPostCard = SocialPostCardVariant1

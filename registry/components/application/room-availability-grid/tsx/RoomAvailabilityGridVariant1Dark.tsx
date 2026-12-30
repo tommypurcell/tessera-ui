@@ -20,7 +20,7 @@ const statusStyles: Record<RoomAvailabilityStatus, { label: string; className: s
  * Copy-and-own Tailwind component. Hotel room-inventory calendar with rooms
  * as rows and dates as columns, each cell showing Free/Booked/Maintenance.
  */
-export function RoomAvailabilityGridDark({ dates, rows }: RoomAvailabilityGridVariant1DarkProps) {
+export function RoomAvailabilityGridVariant1Dark({ dates, rows }: RoomAvailabilityGridVariant1DarkProps) {
   return (
     <div className="w-full max-w-lg rounded-xl border border-gray-700 bg-gray-900 p-4">
       <div className="grid gap-1 [--room-col:2.5rem] sm:[--room-col:3.5rem]" style={{ gridTemplateColumns: `var(--room-col) repeat(${dates.length}, 1fr)` }}>
@@ -70,3 +70,6 @@ export function RoomAvailabilityGridDark({ dates, rows }: RoomAvailabilityGridVa
     </div>
   )
 }
+
+/** @deprecated Use `RoomAvailabilityGridVariant1Dark`. Kept so existing imports keep working. */
+export const RoomAvailabilityGridDark = RoomAvailabilityGridVariant1Dark

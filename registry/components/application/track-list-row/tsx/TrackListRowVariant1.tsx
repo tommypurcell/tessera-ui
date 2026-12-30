@@ -16,7 +16,7 @@ export type TrackListRowVariant1Props = {
  * swapping to a play icon on hover (or a playing indicator when active),
  * title, artist, and duration. The currently playing track is highlighted.
  */
-export function TrackListRow({ tracks, onSelect }: TrackListRowVariant1Props) {
+export function TrackListRowVariant1({ tracks, onSelect }: TrackListRowVariant1Props) {
   return (
     <ol className="flex flex-col">
       {tracks.map((track, index) => (
@@ -49,3 +49,6 @@ export function TrackListRow({ tracks, onSelect }: TrackListRowVariant1Props) {
     </ol>
   )
 }
+
+/** @deprecated Use `TrackListRowVariant1`. Kept so existing imports keep working. */
+export const TrackListRow = TrackListRowVariant1

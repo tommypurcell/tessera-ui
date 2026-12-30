@@ -19,7 +19,7 @@ export type TabBarMobileVariant1Props = {
  * icon-only sizes, and an optional numeric badge. Distinct from Dock, which is a
  * floating macOS-style icon launcher rather than an app-shell navigation bar.
  */
-export function TabBarMobile({ items, className }: TabBarMobileVariant1Props) {
+export function TabBarMobileVariant1({ items, className }: TabBarMobileVariant1Props) {
   return (
     <nav aria-label="Primary" className={`w-full rounded-2xl border border-gray-200 bg-white shadow-sm ${className ?? ''}`}>
       <ul className="flex items-stretch">
@@ -46,3 +46,6 @@ export function TabBarMobile({ items, className }: TabBarMobileVariant1Props) {
     </nav>
   )
 }
+
+/** @deprecated Use `TabBarMobileVariant1`. Kept so existing imports keep working. */
+export const TabBarMobile = TabBarMobileVariant1

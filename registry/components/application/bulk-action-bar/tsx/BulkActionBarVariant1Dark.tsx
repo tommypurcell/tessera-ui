@@ -18,7 +18,7 @@ export type BulkActionBarVariant1DarkProps = {
  * Copy-and-own Tailwind component. Floating pill-shaped bulk action bar
  * adapted for dark surfaces.
  */
-export function BulkActionBar({ count, actions, onClear }: BulkActionBarVariant1DarkProps) {
+export function BulkActionBarVariant1Dark({ count, actions, onClear }: BulkActionBarVariant1DarkProps) {
   return (
     <div
       role="toolbar"
@@ -65,3 +65,6 @@ export function BulkActionBar({ count, actions, onClear }: BulkActionBarVariant1
     </div>
   )
 }
+
+/** @deprecated Use `BulkActionBarVariant1Dark`. Kept so existing imports keep working. */
+export const BulkActionBar = BulkActionBarVariant1Dark

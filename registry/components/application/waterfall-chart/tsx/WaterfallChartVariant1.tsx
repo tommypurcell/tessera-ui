@@ -22,7 +22,7 @@ const kindStyles: Record<WaterfallChartStep['kind'], string> = {
  * from real step deltas, not hand-placed. 'total' steps anchor to zero;
  * 'positive'/'negative' steps float from the running total.
  */
-export function WaterfallChart({ title, steps }: WaterfallChartVariant1Props) {
+export function WaterfallChartVariant1({ title, steps }: WaterfallChartVariant1Props) {
   let running = 0
   const computed = steps.map((step) => {
     if (step.kind === 'total') {
@@ -62,3 +62,6 @@ export function WaterfallChart({ title, steps }: WaterfallChartVariant1Props) {
     </div>
   )
 }
+
+/** @deprecated Use `WaterfallChartVariant1`. Kept so existing imports keep working. */
+export const WaterfallChart = WaterfallChartVariant1

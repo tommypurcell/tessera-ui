@@ -23,7 +23,7 @@ const spiceLevelLabel: Record<number, string> = {
  * spice-level indicator and a quantity stepper for an item already added to
  * the order — the food-delivery list-row counterpart to Variant 1's card.
  */
-export function DishCard({
+export function DishCardVariant2({
   imageUrl,
   imageAlt,
   name,
@@ -108,3 +108,6 @@ export function DishCard({
     </div>
   )
 }
+
+/** @deprecated Use `DishCardVariant2`. Kept so existing imports keep working. */
+export const DishCard = DishCardVariant2

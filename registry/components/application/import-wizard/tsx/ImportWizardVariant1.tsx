@@ -23,7 +23,7 @@ export type ImportWizardVariant1Props = {
  * import wizard — match each source column to a destination field before
  * moving to the review step.
  */
-export function ImportWizard({
+export function ImportWizardVariant1({
   fileName,
   mappings,
   warning,
@@ -136,3 +136,6 @@ export function ImportWizard({
     </div>
   )
 }
+
+/** @deprecated Use `ImportWizardVariant1`. Kept so existing imports keep working. */
+export const ImportWizard = ImportWizardVariant1

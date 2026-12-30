@@ -16,7 +16,7 @@ export type EmailListRowVariant1Props = {
  * whole row links to the message; the star button stops its own click from
  * bubbling to the row link in your integration.
  */
-export function EmailListRow({ sender, subject, snippet, timestamp, unread = true, starred = false, hasAttachment = false, href = '#', onToggleStar }: EmailListRowVariant1Props) {
+export function EmailListRowVariant1({ sender, subject, snippet, timestamp, unread = true, starred = false, hasAttachment = false, href = '#', onToggleStar }: EmailListRowVariant1Props) {
   return (
     <a href={href} className="flex w-full max-w-md items-center gap-3 rounded-lg border border-gray-200 bg-white p-3 hover:bg-gray-50">
       {unread ? <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-blue-600" /> : <span className="size-2 shrink-0" />}
@@ -61,3 +61,6 @@ export function EmailListRow({ sender, subject, snippet, timestamp, unread = tru
     </a>
   )
 }
+
+/** @deprecated Use `EmailListRowVariant1`. Kept so existing imports keep working. */
+export const EmailListRow = EmailListRowVariant1

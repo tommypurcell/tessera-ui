@@ -13,7 +13,7 @@ const CIRCUMFERENCE = 2 * Math.PI * RADIUS
  * Copy-and-own Tailwind component (dark surface). Course card with an SVG
  * completion ring, title, a modules-remaining line, and a Continue learning CTA.
  */
-export function CourseProgressCard({ title, completedModules, totalModules, onContinue, className }: CourseProgressCardVariant1DarkProps) {
+export function CourseProgressCardVariant1Dark({ title, completedModules, totalModules, onContinue, className }: CourseProgressCardVariant1DarkProps) {
   const percent = Math.round((completedModules / totalModules) * 100)
   const offset = CIRCUMFERENCE * (1 - percent / 100)
 
@@ -53,3 +53,6 @@ export function CourseProgressCard({ title, completedModules, totalModules, onCo
     </div>
   )
 }
+
+/** @deprecated Use `CourseProgressCardVariant1Dark`. Kept so existing imports keep working. */
+export const CourseProgressCard = CourseProgressCardVariant1Dark

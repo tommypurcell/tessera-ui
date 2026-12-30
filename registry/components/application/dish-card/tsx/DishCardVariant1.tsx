@@ -15,7 +15,7 @@ export type DishCardVariant1Props = {
  * application-product-card since it carries food-specific framing (dietary
  * tags, order language) rather than generic e-commerce cart semantics.
  */
-export function DishCard({
+export function DishCardVariant1({
   imageUrl,
   imageAlt,
   dietaryTag,
@@ -74,3 +74,6 @@ export function DishCard({
     </div>
   )
 }
+
+/** @deprecated Use `DishCardVariant1`. Kept so existing imports keep working. */
+export const DishCard = DishCardVariant1

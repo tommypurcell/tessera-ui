@@ -17,7 +17,7 @@ export type DeploymentTimelineVariant1DarkProps = {
  * for dark surfaces — the Rollback action only renders on past deploys,
  * never on the current one.
  */
-export function DeploymentTimelineDark({ events, onRollback }: DeploymentTimelineVariant1DarkProps) {
+export function DeploymentTimelineVariant1Dark({ events, onRollback }: DeploymentTimelineVariant1DarkProps) {
   return (
     <ol className="flex flex-col">
       {events.map((event, index) => (
@@ -58,3 +58,6 @@ export function DeploymentTimelineDark({ events, onRollback }: DeploymentTimelin
     </ol>
   )
 }
+
+/** @deprecated Use `DeploymentTimelineVariant1Dark`. Kept so existing imports keep working. */
+export const DeploymentTimelineDark = DeploymentTimelineVariant1Dark

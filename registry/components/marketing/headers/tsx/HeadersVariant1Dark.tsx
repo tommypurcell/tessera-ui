@@ -1,3 +1,6 @@
+'use client'
+
+import { useId, useState } from 'react'
 import type { HTMLAttributes, ReactNode } from 'react'
 
 export type TesseraComponentState = 'default' | 'loading' | 'empty' | 'error'
@@ -33,6 +36,8 @@ export function HeadersVariant1Dark({
   errorContent,
   ...props
 }: HeadersVariant1DarkProps) {
+  const mobileMenuId = useId()
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const defaultContent = (
     <>
       <header className="bg-white dark:bg-gray-900">
@@ -129,7 +134,7 @@ export function HeadersVariant1Dark({
                 </a>
               </div>
 
-              <button className="block rounded-sm bg-gray-100 p-2.5 text-gray-600 transition hover:text-gray-600/75 md:hidden dark:bg-gray-800 dark:text-white dark:hover:text-white/75">
+              <button type="button" aria-expanded={isMobileMenuOpen} aria-controls={mobileMenuId} onClick={() => setIsMobileMenuOpen((isOpen) => !isOpen)} className="block rounded-sm bg-gray-100 p-2.5 text-gray-600 transition hover:text-gray-600/75 md:hidden dark:bg-gray-800 dark:text-white dark:hover:text-white/75">
                 <span className="sr-only">Toggle menu</span>
                 <svg
                   aria-hidden="true"
@@ -146,6 +151,16 @@ export function HeadersVariant1Dark({
             </div>
           </div>
         </div>
+      <nav id={mobileMenuId} hidden={!isMobileMenuOpen} aria-label="Mobile" className="border-t border-gray-100 dark:border-gray-800 md:hidden">
+        <ul className="mx-auto max-w-7xl space-y-1 px-4 py-3 sm:px-6 lg:px-8">
+          <li><a className="block rounded-md px-3 py-2 text-sm font-medium text-gray-500 transition hover:bg-gray-100 dark:text-white dark:hover:bg-gray-800" href="#">About</a></li>
+          <li><a className="block rounded-md px-3 py-2 text-sm font-medium text-gray-500 transition hover:bg-gray-100 dark:text-white dark:hover:bg-gray-800" href="#">Careers</a></li>
+          <li><a className="block rounded-md px-3 py-2 text-sm font-medium text-gray-500 transition hover:bg-gray-100 dark:text-white dark:hover:bg-gray-800" href="#">History</a></li>
+          <li><a className="block rounded-md px-3 py-2 text-sm font-medium text-gray-500 transition hover:bg-gray-100 dark:text-white dark:hover:bg-gray-800" href="#">Services</a></li>
+          <li><a className="block rounded-md px-3 py-2 text-sm font-medium text-gray-500 transition hover:bg-gray-100 dark:text-white dark:hover:bg-gray-800" href="#">Projects</a></li>
+          <li><a className="block rounded-md px-3 py-2 text-sm font-medium text-gray-500 transition hover:bg-gray-100 dark:text-white dark:hover:bg-gray-800" href="#">Blog</a></li>
+        </ul>
+      </nav>
       </header>
     </>
   )

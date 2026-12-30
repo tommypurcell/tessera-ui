@@ -1,3 +1,5 @@
+'use client'
+
 import { useId, useState } from 'react'
 
 export type TeamRole = 'Owner' | 'Admin' | 'Member'

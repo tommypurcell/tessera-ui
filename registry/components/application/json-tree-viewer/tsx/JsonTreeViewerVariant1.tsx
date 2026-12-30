@@ -105,7 +105,7 @@ function JsonNode({
  * Copy-and-own Tailwind component. Collapsible JSON explorer taking a real
  * data/expandedPaths contract — manage expansion state in your own store.
  */
-export function JsonTreeViewer({ className, fileName, data, expandedPaths, onToggleExpand, onExpandAll, onCollapseAll, ...props }: JsonTreeViewerVariant1Props) {
+export function JsonTreeViewerVariant1({ className, fileName, data, expandedPaths, onToggleExpand, onExpandAll, onCollapseAll, ...props }: JsonTreeViewerVariant1Props) {
   return (
     <div className={`overflow-hidden rounded-xl border border-gray-200 bg-white ${className ?? ''}`} {...props}>
       <div className="flex items-center justify-between border-b border-gray-200 px-4 py-2.5">
@@ -128,3 +128,6 @@ export function JsonTreeViewer({ className, fileName, data, expandedPaths, onTog
     </div>
   )
 }
+
+/** @deprecated Use `JsonTreeViewerVariant1`. Kept so existing imports keep working. */
+export const JsonTreeViewer = JsonTreeViewerVariant1

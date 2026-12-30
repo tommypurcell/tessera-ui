@@ -13,7 +13,7 @@ export type DataQualityScoreVariant1DarkProps = {
  * Copy-and-own Tailwind component. Circular data-quality score ring with a
  * failing-rule list, adapted for dark surfaces.
  */
-export function DataQualityScore({
+export function DataQualityScoreVariant1Dark({
   score,
   passingCount,
   totalCount,
@@ -77,3 +77,6 @@ export function DataQualityScore({
     </div>
   )
 }
+
+/** @deprecated Use `DataQualityScoreVariant1Dark`. Kept so existing imports keep working. */
+export const DataQualityScore = DataQualityScoreVariant1Dark

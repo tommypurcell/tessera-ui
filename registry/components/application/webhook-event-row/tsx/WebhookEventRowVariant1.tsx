@@ -25,7 +25,7 @@ const statusLabels: Record<WebhookDeliveryStatus, string> = {
  * real status pill, response code, and a Retry action that only renders
  * for failed deliveries — retrying a delivered event is never offered.
  */
-export function WebhookEventRow({ eventName, timestamp, status, responseCode, onRetry }: WebhookEventRowVariant1Props) {
+export function WebhookEventRowVariant1({ eventName, timestamp, status, responseCode, onRetry }: WebhookEventRowVariant1Props) {
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-md border border-gray-200 bg-white px-4 py-3 text-sm">
       <code className="shrink-0 rounded bg-gray-100 px-1.5 py-0.5 font-mono text-xs text-gray-700">{eventName}</code>
@@ -50,3 +50,6 @@ export function WebhookEventRow({ eventName, timestamp, status, responseCode, on
     </div>
   )
 }
+
+/** @deprecated Use `WebhookEventRowVariant1`. Kept so existing imports keep working. */
+export const WebhookEventRow = WebhookEventRowVariant1

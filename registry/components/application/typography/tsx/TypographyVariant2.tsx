@@ -14,7 +14,7 @@ export type TypographyVariant2Props = HTMLAttributes<HTMLDivElement> & {
  * running text, blockquote, list, and inline code — using real semantic
  * elements (blockquote, ul/li, code) rather than styled divs.
  */
-export function Typography({
+export function TypographyVariant2({
   className,
   lead,
   paragraph,
@@ -45,3 +45,6 @@ export function Typography({
     </div>
   )
 }
+
+/** @deprecated Use `TypographyVariant2`. Kept so existing imports keep working. */
+export const Typography = TypographyVariant2

@@ -10,7 +10,7 @@ export type ChoroplethLegendVariant1Props = {
  * Use for smoothly varying magnitude data; pair with the stepped variant when
  * your map buckets values into discrete ranges instead.
  */
-export function ChoroplethLegend({ label, minLabel, maxLabel }: ChoroplethLegendVariant1Props) {
+export function ChoroplethLegendVariant1({ label, minLabel, maxLabel }: ChoroplethLegendVariant1Props) {
   return (
     <div className="w-64">
       <p className="mb-1.5 text-xs font-medium text-gray-600">{label}</p>
@@ -22,3 +22,6 @@ export function ChoroplethLegend({ label, minLabel, maxLabel }: ChoroplethLegend
     </div>
   )
 }
+
+/** @deprecated Use `ChoroplethLegendVariant1`. Kept so existing imports keep working. */
+export const ChoroplethLegend = ChoroplethLegendVariant1

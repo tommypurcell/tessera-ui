@@ -30,7 +30,7 @@ const recommendationLabel: Record<Recommendation, string> = {
  * per-competency rows with a 1-5 rating scale and a short note, an overall
  * notes textarea, and a strong-hire/hire/no-hire recommendation selector.
  */
-export function InterviewScorecard({
+export function InterviewScorecardVariant1Dark({
   candidateName,
   roleName,
   competencies,
@@ -113,3 +113,6 @@ export function InterviewScorecard({
     </div>
   )
 }
+
+/** @deprecated Use `InterviewScorecardVariant1Dark`. Kept so existing imports keep working. */
+export const InterviewScorecard = InterviewScorecardVariant1Dark

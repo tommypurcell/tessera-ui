@@ -1,7 +1,9 @@
 import type { HTMLAttributes } from 'react'
 
 export type TransactionConfirmSheetVariant1DarkProps = Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'title'> & {
-  title: string
+  heading?: string
+  /** @deprecated Use `heading`. */
+  title?: string
   amount: string
   amountFiat: string
   fromAddress: string
@@ -18,9 +20,10 @@ export type TransactionConfirmSheetVariant1DarkProps = Omit<HTMLAttributes<HTMLD
  * Copy-and-own Tailwind component. Pending-transaction confirmation sheet
  * taking a real amount/address/fee contract — pass your own on-chain data instead of hand-editing markup.
  */
-export function TransactionConfirmSheetDark({
+export function TransactionConfirmSheetVariant1Dark({
   className,
-  title,
+  title: deprecatedTitle,
+  heading = deprecatedTitle,
   amount,
   amountFiat,
   fromAddress,
@@ -42,7 +45,7 @@ export function TransactionConfirmSheetDark({
       {...props}
     >
       <h2 id="tx-confirm-title" className="text-base font-semibold text-white">
-        {title}
+        {heading}
       </h2>
 
       <div className="mt-4 flex flex-col items-center rounded-lg bg-gray-800 py-4">
@@ -80,3 +83,6 @@ export function TransactionConfirmSheetDark({
     </div>
   )
 }
+
+/** @deprecated Use `TransactionConfirmSheetVariant1Dark`. Kept so existing imports keep working. */
+export const TransactionConfirmSheetDark = TransactionConfirmSheetVariant1Dark

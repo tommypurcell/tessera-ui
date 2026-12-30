@@ -16,7 +16,7 @@ export type TripSummaryCardVariant1Props = {
  * header, a route line, and a 2x2 grid of trip stats (distance, duration,
  * average speed, efficiency), each pairing a value with its unit.
  */
-export function TripSummaryCard({ title, timestamp, routeLabel, stats }: TripSummaryCardVariant1Props) {
+export function TripSummaryCardVariant1({ title, timestamp, routeLabel, stats }: TripSummaryCardVariant1Props) {
   return (
     <div className="w-full max-w-sm rounded-xl border border-gray-200 bg-white p-4">
       <div className="flex items-center justify-between gap-2">
@@ -38,3 +38,6 @@ export function TripSummaryCard({ title, timestamp, routeLabel, stats }: TripSum
     </div>
   )
 }
+
+/** @deprecated Use `TripSummaryCardVariant1`. Kept so existing imports keep working. */
+export const TripSummaryCard = TripSummaryCardVariant1

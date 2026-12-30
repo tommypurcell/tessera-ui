@@ -16,7 +16,7 @@ const currency = (n: number) => `$${n.toFixed(2)}`
  * Copy-and-own Tailwind component. Dark-surface variant of the POS
  * barcode scan-log rows.
  */
-export function BarcodeScanRow({ items, onVoid }: BarcodeScanRowVariant1Props) {
+export function BarcodeScanRowVariant1Dark({ items, onVoid }: BarcodeScanRowVariant1Props) {
   return (
     <ul className="flex w-full max-w-xl flex-col divide-y divide-gray-800 rounded-lg border border-gray-800 bg-gray-900">
       {items.map((item) => (
@@ -38,3 +38,6 @@ export function BarcodeScanRow({ items, onVoid }: BarcodeScanRowVariant1Props) {
     </ul>
   )
 }
+
+/** @deprecated Use `BarcodeScanRowVariant1Dark`. Kept so existing imports keep working. */
+export const BarcodeScanRow = BarcodeScanRowVariant1Dark

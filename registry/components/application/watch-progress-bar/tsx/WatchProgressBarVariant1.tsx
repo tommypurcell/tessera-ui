@@ -17,7 +17,7 @@ const formatDuration = (minutes: number) => {
  * which are standalone bars with no thumbnail/media context. Fill width
  * is watchedMinutes/totalMinutes, computed live.
  */
-export function WatchProgressBar({ title, thumbnailGradient, watchedMinutes, totalMinutes }: WatchProgressBarVariant1Props) {
+export function WatchProgressBarVariant1({ title, thumbnailGradient, watchedMinutes, totalMinutes }: WatchProgressBarVariant1Props) {
   const watchedPct = (watchedMinutes / totalMinutes) * 100
 
   return (
@@ -38,3 +38,6 @@ export function WatchProgressBar({ title, thumbnailGradient, watchedMinutes, tot
     </div>
   )
 }
+
+/** @deprecated Use `WatchProgressBarVariant1`. Kept so existing imports keep working. */
+export const WatchProgressBar = WatchProgressBarVariant1

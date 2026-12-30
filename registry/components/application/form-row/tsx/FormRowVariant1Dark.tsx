@@ -1,3 +1,5 @@
+'use client'
+
 import { cloneElement, isValidElement, useId, type ReactElement, type ReactNode } from 'react'
 
 export type FormRowVariant1DarkProps = {
@@ -15,7 +17,7 @@ export type FormRowVariant1DarkProps = {
  * form control via id/aria-describedby/aria-invalid — pass an input as `children` and the
  * accessibility plumbing is handled for you.
  */
-export function FormRowDark({
+export function FormRowVariant1Dark({
   label,
   htmlFor,
   helpText,
@@ -74,3 +76,6 @@ export function FormRowDark({
     </div>
   )
 }
+
+/** @deprecated Use `FormRowVariant1Dark`. Kept so existing imports keep working. */
+export const FormRowDark = FormRowVariant1Dark

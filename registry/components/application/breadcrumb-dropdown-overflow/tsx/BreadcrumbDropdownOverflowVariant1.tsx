@@ -1,3 +1,5 @@
+'use client'
+
 import { useState } from 'react'
 
 export type BreadcrumbSegment = {
@@ -29,7 +31,7 @@ function ChevronSeparator() {
  * opens a dropdown listing the hidden segments in order. Renders every segment
  * inline when there are 4 or fewer.
  */
-export function BreadcrumbDropdownOverflow({ segments }: BreadcrumbDropdownOverflowVariant1Props) {
+export function BreadcrumbDropdownOverflowVariant1({ segments }: BreadcrumbDropdownOverflowVariant1Props) {
   const [open, setOpen] = useState(false)
   const collapse = segments.length > 4
   const first = segments[0]
@@ -96,3 +98,6 @@ export function BreadcrumbDropdownOverflow({ segments }: BreadcrumbDropdownOverf
     </nav>
   )
 }
+
+/** @deprecated Use `BreadcrumbDropdownOverflowVariant1`. Kept so existing imports keep working. */
+export const BreadcrumbDropdownOverflow = BreadcrumbDropdownOverflowVariant1

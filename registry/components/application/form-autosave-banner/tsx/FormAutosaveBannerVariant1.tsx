@@ -12,7 +12,7 @@ export type FormAutosaveBannerVariant1Props = {
  * confirmation with a relative timestamp. Distinct from a bare save-status
  * indicator icon — this carries the actions needed to resolve the unsaved state.
  */
-export function FormAutosaveBanner({ status, savedLabel = 'a few seconds ago', onSave, onDiscard, className }: FormAutosaveBannerVariant1Props) {
+export function FormAutosaveBannerVariant1({ status, savedLabel = 'a few seconds ago', onSave, onDiscard, className }: FormAutosaveBannerVariant1Props) {
   if (status === 'saved') {
     return (
       <div className={`flex items-center gap-2 rounded-lg border border-gray-200 bg-gray-50 px-4 py-3 ${className ?? ''}`}>
@@ -45,3 +45,6 @@ export function FormAutosaveBanner({ status, savedLabel = 'a few seconds ago', o
     </div>
   )
 }
+
+/** @deprecated Use `FormAutosaveBannerVariant1`. Kept so existing imports keep working. */
+export const FormAutosaveBanner = FormAutosaveBannerVariant1

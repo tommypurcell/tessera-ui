@@ -17,7 +17,7 @@ export type CommandMenuResultRowVariant1DarkProps = {
  * command palettes, comboboxes, and search results: icon or avatar, title + meta
  * text, and a trailing kbd hint or category badge.
  */
-export function CommandMenuResultRow({
+export function CommandMenuResultRowVariant1Dark({
   icon,
   avatarSrc,
   title,
@@ -66,3 +66,6 @@ export function CommandMenuResultRow({
     </li>
   )
 }
+
+/** @deprecated Use `CommandMenuResultRowVariant1Dark`. Kept so existing imports keep working. */
+export const CommandMenuResultRow = CommandMenuResultRowVariant1Dark

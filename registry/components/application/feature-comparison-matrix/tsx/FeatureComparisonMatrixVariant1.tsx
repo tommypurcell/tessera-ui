@@ -45,7 +45,7 @@ function renderCell(value: FeatureCell) {
  * Copy-and-own Tailwind component. Plan comparison table taking real
  * plans/rows contracts — pass your own feature data instead of hand-editing markup.
  */
-export function FeatureComparisonMatrix({ className, plans, rows, ...props }: FeatureComparisonMatrixVariant1Props) {
+export function FeatureComparisonMatrixVariant1({ className, plans, rows, ...props }: FeatureComparisonMatrixVariant1Props) {
   return (
     <div className={`overflow-hidden rounded-xl border border-gray-200 ${className ?? ''}`} {...props}>
       <div className="relative overflow-x-auto">
@@ -93,3 +93,6 @@ export function FeatureComparisonMatrix({ className, plans, rows, ...props }: Fe
     </div>
   )
 }
+
+/** @deprecated Use `FeatureComparisonMatrixVariant1`. Kept so existing imports keep working. */
+export const FeatureComparisonMatrix = FeatureComparisonMatrixVariant1

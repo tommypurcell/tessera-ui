@@ -18,7 +18,7 @@ export type PreferenceToggleRowVariant1Props = {
  * setting) renders its switch as non-interactive with reduced-opacity text,
  * distinct from the standalone Toggles primitive this composes.
  */
-export function PreferenceToggleRow({ preferences, className }: PreferenceToggleRowVariant1Props) {
+export function PreferenceToggleRowVariant1({ preferences, className }: PreferenceToggleRowVariant1Props) {
   return (
     <div className={`rounded-lg border border-gray-200 bg-white ${className ?? ''}`}>
       <ul className="divide-y divide-gray-200">
@@ -61,3 +61,6 @@ export function PreferenceToggleRow({ preferences, className }: PreferenceToggle
     </div>
   )
 }
+
+/** @deprecated Use `PreferenceToggleRowVariant1`. Kept so existing imports keep working. */
+export const PreferenceToggleRow = PreferenceToggleRowVariant1

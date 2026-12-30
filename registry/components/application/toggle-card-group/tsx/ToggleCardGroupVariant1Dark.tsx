@@ -18,7 +18,7 @@ export type ToggleCardGroupVariant1DarkProps = {
  * selected. Richer than a plain radio-group list for choices that need more
  * explanatory copy per option (plans, modes, templates).
  */
-export function ToggleCardGroupDark({ name, legend, options, value, onChange }: ToggleCardGroupVariant1DarkProps) {
+export function ToggleCardGroupVariant1Dark({ name, legend, options, value, onChange }: ToggleCardGroupVariant1DarkProps) {
   return (
     <fieldset className="grid grid-cols-1 gap-3 sm:grid-cols-3">
       <legend className="sr-only">{legend}</legend>
@@ -53,3 +53,6 @@ export function ToggleCardGroupDark({ name, legend, options, value, onChange }: 
     </fieldset>
   )
 }
+
+/** @deprecated Use `ToggleCardGroupVariant1Dark`. Kept so existing imports keep working. */
+export const ToggleCardGroupDark = ToggleCardGroupVariant1Dark

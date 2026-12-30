@@ -11,7 +11,7 @@ export type TableEmptyStateVariant1Props = {
  * real table (header row intact, a single spanning row underneath) with an
  * illustration, message, and an add-first-row call to action.
  */
-export function TableEmptyState({ columns, title, description, ctaLabel, onCreate }: TableEmptyStateVariant1Props) {
+export function TableEmptyStateVariant1({ columns, title, description, ctaLabel, onCreate }: TableEmptyStateVariant1Props) {
   return (
     <div className="overflow-hidden rounded-xl border border-gray-200">
       <table className="min-w-full divide-y divide-gray-200">
@@ -49,3 +49,6 @@ export function TableEmptyState({ columns, title, description, ctaLabel, onCreat
     </div>
   )
 }
+
+/** @deprecated Use `TableEmptyStateVariant1`. Kept so existing imports keep working. */
+export const TableEmptyState = TableEmptyStateVariant1

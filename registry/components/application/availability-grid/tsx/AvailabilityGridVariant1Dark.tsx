@@ -19,7 +19,7 @@ export type AvailabilityGridVariant1DarkProps = Omit<HTMLAttributes<HTMLDivEleme
  * Copy-and-own Tailwind component. Bookable time-slot grid taking a real
  * days/times/slots contract — pass your own availability data instead of hand-editing markup.
  */
-export function AvailabilityGridDark({ className, days, times, slots, onSelectSlot, ...props }: AvailabilityGridVariant1DarkProps) {
+export function AvailabilityGridVariant1Dark({ className, days, times, slots, onSelectSlot, ...props }: AvailabilityGridVariant1DarkProps) {
   const slotFor = (day: string, time: string) => slots.find((slot) => slot.day === day && slot.time === time)
 
   return (
@@ -81,3 +81,6 @@ export function AvailabilityGridDark({ className, days, times, slots, onSelectSl
     </div>
   )
 }
+
+/** @deprecated Use `AvailabilityGridVariant1Dark`. Kept so existing imports keep working. */
+export const AvailabilityGridDark = AvailabilityGridVariant1Dark

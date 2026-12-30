@@ -10,7 +10,7 @@ const currency = (n: number) => `${n < 0 ? '-' : ''}$${Math.abs(n).toFixed(2)}`
  * Copy-and-own Tailwind component. Dark-surface variant of the cash
  * drawer reconciliation summary.
  */
-export function CashDrawerSummary({ expected, counted, tolerance = 0.5 }: CashDrawerSummaryVariant1Props) {
+export function CashDrawerSummaryVariant1Dark({ expected, counted, tolerance = 0.5 }: CashDrawerSummaryVariant1Props) {
   const variance = counted - expected
   const isBalanced = Math.abs(variance) <= tolerance
   const isOver = variance > tolerance
@@ -47,3 +47,6 @@ export function CashDrawerSummary({ expected, counted, tolerance = 0.5 }: CashDr
     </div>
   )
 }
+
+/** @deprecated Use `CashDrawerSummaryVariant1Dark`. Kept so existing imports keep working. */
+export const CashDrawerSummary = CashDrawerSummaryVariant1Dark

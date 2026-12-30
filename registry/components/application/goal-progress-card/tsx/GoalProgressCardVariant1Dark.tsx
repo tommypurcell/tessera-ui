@@ -3,7 +3,9 @@ import type { HTMLAttributes } from 'react'
 export type GoalPacingStatus = 'ahead' | 'on-pace' | 'behind'
 
 export type GoalProgressCardVariant1DarkProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
-  title: string
+  heading?: string
+  /** @deprecated Use `heading`. */
+  title?: string
   currentValue: string
   targetValue: string
   percentComplete: number
@@ -22,9 +24,10 @@ const pacingStylesDark: Record<GoalPacingStatus, { badge: string; dot: string; l
  * Copy-and-own Tailwind component. Goal-tracking card taking a real
  * current/target/pacing contract — pass your own computed values instead of hand-editing markup.
  */
-export function GoalProgressCardDark({
+export function GoalProgressCardVariant1Dark({
   className,
-  title,
+  title: deprecatedTitle,
+  heading = deprecatedTitle,
   currentValue,
   targetValue,
   percentComplete,
@@ -36,7 +39,7 @@ export function GoalProgressCardDark({
   return (
     <div className={`rounded-xl border border-gray-800 bg-gray-900 p-5 ${className ?? ''}`} {...props}>
       <div className="flex items-center justify-between">
-        <h3 className="text-sm font-medium text-gray-400">{title}</h3>
+        <h3 className="text-sm font-medium text-gray-400">{heading}</h3>
         <span className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-medium ${pacingStylesDark[pacingStatus].badge}`}>
           <span className={`size-1.5 rounded-full ${pacingStylesDark[pacingStatus].dot}`} />
           {pacingStylesDark[pacingStatus].label}
@@ -71,3 +74,6 @@ export function GoalProgressCardDark({
     </div>
   )
 }
+
+/** @deprecated Use `GoalProgressCardVariant1Dark`. Kept so existing imports keep working. */
+export const GoalProgressCardDark = GoalProgressCardVariant1Dark

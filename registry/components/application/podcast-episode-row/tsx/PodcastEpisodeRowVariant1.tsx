@@ -21,7 +21,7 @@ const formatDuration = (totalSeconds: number) => {
  * which is a music-playback list with playing-state highlighting rather
  * than podcast episode metadata and a download action.
  */
-export function PodcastEpisodeRow({ episodes }: PodcastEpisodeRowVariant1Props) {
+export function PodcastEpisodeRowVariant1({ episodes }: PodcastEpisodeRowVariant1Props) {
   return (
     <ul className="flex w-full max-w-xl flex-col divide-y divide-gray-100 rounded-lg border border-gray-200 bg-white">
       {episodes.map((episode) => (
@@ -59,3 +59,6 @@ export function PodcastEpisodeRow({ episodes }: PodcastEpisodeRowVariant1Props) 
     </ul>
   )
 }
+
+/** @deprecated Use `PodcastEpisodeRowVariant1`. Kept so existing imports keep working. */
+export const PodcastEpisodeRow = PodcastEpisodeRowVariant1

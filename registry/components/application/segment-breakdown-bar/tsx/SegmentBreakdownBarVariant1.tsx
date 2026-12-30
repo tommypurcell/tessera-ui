@@ -15,7 +15,7 @@ export type SegmentBreakdownBarVariant1Props = {
  * — each segment's width percentage is computed from its real share of
  * the total, not hand-placed.
  */
-export function SegmentBreakdownBar({ title, segments }: SegmentBreakdownBarVariant1Props) {
+export function SegmentBreakdownBarVariant1({ title, segments }: SegmentBreakdownBarVariant1Props) {
   const total = segments.reduce((sum, s) => sum + s.value, 0)
 
   return (
@@ -51,3 +51,6 @@ export function SegmentBreakdownBar({ title, segments }: SegmentBreakdownBarVari
     </div>
   )
 }
+
+/** @deprecated Use `SegmentBreakdownBarVariant1`. Kept so existing imports keep working. */
+export const SegmentBreakdownBar = SegmentBreakdownBarVariant1

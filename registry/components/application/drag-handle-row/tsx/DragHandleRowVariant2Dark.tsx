@@ -27,7 +27,7 @@ const GripIcon = ({ className }: { className: string }) => (
  * Copy-and-own Tailwind component. Actively-dragging reorderable list state
  * adapted for dark surfaces.
  */
-export function DragHandleRowDragging({
+export function DragHandleRowVariant2Dark({
   restItems,
   draggedItem,
   dropIndicatorIndex,
@@ -70,3 +70,6 @@ export function DragHandleRowDragging({
     </div>
   )
 }
+
+/** @deprecated Use `DragHandleRowVariant2Dark`. Kept so existing imports keep working. */
+export const DragHandleRowDragging = DragHandleRowVariant2Dark

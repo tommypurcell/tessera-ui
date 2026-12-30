@@ -11,7 +11,7 @@ export type FormAutosaveBannerVariant1DarkProps = {
  * bar: an amber "unsaved changes" state with Discard/Save actions, or a neutral
  * "all saved" confirmation with a relative timestamp.
  */
-export function FormAutosaveBanner({ status, savedLabel = 'a few seconds ago', onSave, onDiscard, className }: FormAutosaveBannerVariant1DarkProps) {
+export function FormAutosaveBannerVariant1Dark({ status, savedLabel = 'a few seconds ago', onSave, onDiscard, className }: FormAutosaveBannerVariant1DarkProps) {
   if (status === 'saved') {
     return (
       <div className={`flex items-center gap-2 rounded-lg border border-gray-800 bg-gray-900 px-4 py-3 ${className ?? ''}`}>
@@ -48,3 +48,6 @@ export function FormAutosaveBanner({ status, savedLabel = 'a few seconds ago', o
     </div>
   )
 }
+
+/** @deprecated Use `FormAutosaveBannerVariant1Dark`. Kept so existing imports keep working. */
+export const FormAutosaveBanner = FormAutosaveBannerVariant1Dark

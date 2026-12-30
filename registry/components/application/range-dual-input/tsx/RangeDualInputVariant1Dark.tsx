@@ -1,3 +1,5 @@
+'use client'
+
 import { useId } from 'react'
 
 export type RangeDualInputVariant1DarkProps = {
@@ -15,7 +17,7 @@ export type RangeDualInputVariant1DarkProps = {
  * a numeric range (price, date offsets, quantity). Automatically shows an error
  * state with a shared alert message when min is greater than or equal to max.
  */
-export function RangeDualInputDark({ label, min, max, onMinChange, onMaxChange, floor = 0, prefix = '$' }: RangeDualInputVariant1DarkProps) {
+export function RangeDualInputVariant1Dark({ label, min, max, onMinChange, onMaxChange, floor = 0, prefix = '$' }: RangeDualInputVariant1DarkProps) {
   const errorId = useId()
   const invalid = min >= max
   const fieldClasses = invalid
@@ -80,3 +82,6 @@ export function RangeDualInputDark({ label, min, max, onMinChange, onMaxChange, 
     </div>
   )
 }
+
+/** @deprecated Use `RangeDualInputVariant1Dark`. Kept so existing imports keep working. */
+export const RangeDualInputDark = RangeDualInputVariant1Dark

@@ -17,7 +17,7 @@ const placeholderPath =
  * code with a caption, the encoded value as visible text, and Download/Copy link
  * actions. The QR itself always renders on a white tile for scannability.
  */
-export function QrCodeCard({ title, value, qrCode, onDownload, onCopyLink, className }: QrCodeCardVariant1DarkProps) {
+export function QrCodeCardVariant1Dark({ title, value, qrCode, onDownload, onCopyLink, className }: QrCodeCardVariant1DarkProps) {
   return (
     <div className={`w-full rounded-xl border border-gray-800 bg-gray-900 p-5 text-center ${className ?? ''}`}>
       <div
@@ -46,3 +46,6 @@ export function QrCodeCard({ title, value, qrCode, onDownload, onCopyLink, class
     </div>
   )
 }
+
+/** @deprecated Use `QrCodeCardVariant1Dark`. Kept so existing imports keep working. */
+export const QrCodeCard = QrCodeCardVariant1Dark

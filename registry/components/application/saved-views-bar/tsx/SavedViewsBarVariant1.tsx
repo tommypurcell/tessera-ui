@@ -18,7 +18,7 @@ export type SavedViewsBarVariant1Props = {
  * (persisted filter/sort presets) with a trailing "add view" affordance.
  * Distinct from tabs — each item represents a saved query, not a content pane.
  */
-export function SavedViewsBar({ views, activeId, onSelect, onAddView }: SavedViewsBarVariant1Props) {
+export function SavedViewsBarVariant1({ views, activeId, onSelect, onAddView }: SavedViewsBarVariant1Props) {
   return (
     <div role="tablist" aria-label="Saved views" className="flex items-center gap-1 border-b border-gray-200">
       {views.map((view) => {
@@ -62,3 +62,6 @@ export function SavedViewsBar({ views, activeId, onSelect, onAddView }: SavedVie
     </div>
   )
 }
+
+/** @deprecated Use `SavedViewsBarVariant1`. Kept so existing imports keep working. */
+export const SavedViewsBar = SavedViewsBarVariant1

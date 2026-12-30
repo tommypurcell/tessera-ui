@@ -1,3 +1,5 @@
+'use client'
+
 import { useId, useRef, useState } from 'react'
 
 export type AvatarUploaderVariant1Props = {

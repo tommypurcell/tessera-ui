@@ -10,7 +10,7 @@ export type NoResultsSearchStateVariant1Props = {
  * active, offers a real clear-filters action — distinct from the generic
  * application-empty-states, which isn't search-query aware.
  */
-export function NoResultsSearchState({ query, hasActiveFilters = false, onClearFilters }: NoResultsSearchStateVariant1Props) {
+export function NoResultsSearchStateVariant1({ query, hasActiveFilters = false, onClearFilters }: NoResultsSearchStateVariant1Props) {
   return (
     <div className="flex flex-col items-center gap-3 rounded-lg border border-gray-200 bg-white px-6 py-16 text-center">
       <svg
@@ -48,3 +48,6 @@ export function NoResultsSearchState({ query, hasActiveFilters = false, onClearF
     </div>
   )
 }
+
+/** @deprecated Use `NoResultsSearchStateVariant1`. Kept so existing imports keep working. */
+export const NoResultsSearchState = NoResultsSearchStateVariant1

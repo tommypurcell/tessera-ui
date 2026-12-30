@@ -17,7 +17,7 @@ const currency = (n: number) => `${n < 0 ? '-' : ''}$${Math.abs(n).toLocaleStrin
  * balance — distinct from transaction-row, which shows category icons
  * and merchant metadata with no cumulative balance tracking.
  */
-export function StatementRow({ startingBalance, transactions }: StatementRowVariant1Props) {
+export function StatementRowVariant1({ startingBalance, transactions }: StatementRowVariant1Props) {
   let runningBalance = startingBalance
 
   return (
@@ -52,3 +52,6 @@ export function StatementRow({ startingBalance, transactions }: StatementRowVari
     </div>
   )
 }
+
+/** @deprecated Use `StatementRowVariant1`. Kept so existing imports keep working. */
+export const StatementRow = StatementRowVariant1

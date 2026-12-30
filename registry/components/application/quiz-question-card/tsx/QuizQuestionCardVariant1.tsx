@@ -1,3 +1,5 @@
+'use client'
+
 import { useState } from 'react'
 
 export type QuizOption = {
@@ -18,7 +20,7 @@ export type QuizQuestionCardVariant1Props = {
  * comparing the real selected option id against `correctOptionId`, not
  * hand-styled per option.
  */
-export function QuizQuestionCard({ question, options, correctOptionId, onSubmit }: QuizQuestionCardVariant1Props) {
+export function QuizQuestionCardVariant1({ question, options, correctOptionId, onSubmit }: QuizQuestionCardVariant1Props) {
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [revealed, setRevealed] = useState(false)
 
@@ -77,3 +79,6 @@ export function QuizQuestionCard({ question, options, correctOptionId, onSubmit 
     </div>
   )
 }
+
+/** @deprecated Use `QuizQuestionCardVariant1`. Kept so existing imports keep working. */
+export const QuizQuestionCard = QuizQuestionCardVariant1

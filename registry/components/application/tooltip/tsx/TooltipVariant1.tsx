@@ -13,7 +13,7 @@ export type TooltipVariant1Props = {
  * Copy-and-own Tailwind component. Simple top-anchored tooltip revealed on
  * hover or keyboard focus via group-hover/group-focus-within, no JS required.
  */
-export function Tooltip({ label, children, id }: TooltipVariant1Props) {
+export function TooltipVariant1({ label, children, id }: TooltipVariant1Props) {
   return (
     <div className="group relative inline-block">
       {children}
@@ -31,3 +31,6 @@ export function Tooltip({ label, children, id }: TooltipVariant1Props) {
     </div>
   )
 }
+
+/** @deprecated Use `TooltipVariant1`. Kept so existing imports keep working. */
+export const Tooltip = TooltipVariant1

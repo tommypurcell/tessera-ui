@@ -1,3 +1,5 @@
+'use client'
+
 import { useId, useState, type DragEvent, type HTMLAttributes } from 'react'
 
 export type FileUploadersVariant2Props = Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'onChange'> & {

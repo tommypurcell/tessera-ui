@@ -21,7 +21,7 @@ function label(names: string[]) {
  * chat threads — the label pluralizes from a real `names` array, and the
  * bouncing dots use staggered CSS animation-delay, not a static icon.
  */
-export function TypingIndicator({ names }: TypingIndicatorVariant1Props) {
+export function TypingIndicatorVariant1({ names }: TypingIndicatorVariant1Props) {
   if (names.length === 0) return null
 
   return (
@@ -42,3 +42,6 @@ export function TypingIndicator({ names }: TypingIndicatorVariant1Props) {
     </div>
   )
 }
+
+/** @deprecated Use `TypingIndicatorVariant1`. Kept so existing imports keep working. */
+export const TypingIndicator = TypingIndicatorVariant1

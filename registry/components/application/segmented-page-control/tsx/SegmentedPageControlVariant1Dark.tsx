@@ -10,7 +10,7 @@ export type SegmentedPageControlVariant1DarkProps = {
  * carousels, with the active dot elongated into a pill. Each dot is a real
  * button so it can also serve as a direct jump-to-slide control.
  */
-export function SegmentedPageControlDark({ count, activeIndex, onChange, label = 'Slides' }: SegmentedPageControlVariant1DarkProps) {
+export function SegmentedPageControlVariant1Dark({ count, activeIndex, onChange, label = 'Slides' }: SegmentedPageControlVariant1DarkProps) {
   return (
     <div role="tablist" aria-label={label} className="flex items-center gap-1.5">
       {Array.from({ length: count }, (_, index) => {
@@ -30,3 +30,6 @@ export function SegmentedPageControlDark({ count, activeIndex, onChange, label =
     </div>
   )
 }
+
+/** @deprecated Use `SegmentedPageControlVariant1Dark`. Kept so existing imports keep working. */
+export const SegmentedPageControlDark = SegmentedPageControlVariant1Dark

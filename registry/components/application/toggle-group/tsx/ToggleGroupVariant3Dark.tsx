@@ -20,7 +20,7 @@ export type ToggleGroupVariant3DarkProps = Omit<HTMLAttributes<HTMLDivElement>, 
  * Copy-and-own Tailwind component. Pill-shaped single-select toggle group
  * adapted for dark surfaces.
  */
-export function ToggleGroup({
+export function ToggleGroupVariant3Dark({
   className,
   label,
   items,
@@ -54,3 +54,6 @@ export function ToggleGroup({
     </div>
   )
 }
+
+/** @deprecated Use `ToggleGroupVariant3Dark`. Kept so existing imports keep working. */
+export const ToggleGroup = ToggleGroupVariant3Dark

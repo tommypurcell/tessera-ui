@@ -22,7 +22,7 @@ export type InlineAddRowVariant1DarkProps = Omit<HTMLAttributes<HTMLDivElement>,
  * Copy-and-own Tailwind component. Table with an always-visible inline add row
  * taking a real items/draft contract — pass your own list data and draft state instead of hand-editing markup.
  */
-export function InlineAddRowDark({
+export function InlineAddRowVariant1Dark({
   className,
   taskHeader = 'Task',
   assigneeHeader = 'Assignee',
@@ -92,3 +92,6 @@ export function InlineAddRowDark({
     </div>
   )
 }
+
+/** @deprecated Use `InlineAddRowVariant1Dark`. Kept so existing imports keep working. */
+export const InlineAddRowDark = InlineAddRowVariant1Dark

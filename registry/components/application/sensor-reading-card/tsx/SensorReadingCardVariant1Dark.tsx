@@ -12,7 +12,7 @@ export type SensorReadingCardVariant1DarkProps = {
  * dark surfaces — the "Out of range" badge only appears when `value`
  * falls outside `[minSafe, maxSafe]`, computed live.
  */
-export function SensorReadingCardDark({ label, value, unit, previousValue, minSafe, maxSafe }: SensorReadingCardVariant1DarkProps) {
+export function SensorReadingCardVariant1Dark({ label, value, unit, previousValue, minSafe, maxSafe }: SensorReadingCardVariant1DarkProps) {
   const isOutOfRange = value < minSafe || value > maxSafe
   const delta = previousValue !== undefined ? value - previousValue : null
   const direction = delta !== null ? (delta >= 0 ? 'up' : 'down') : null
@@ -57,3 +57,6 @@ export function SensorReadingCardDark({ label, value, unit, previousValue, minSa
     </div>
   )
 }
+
+/** @deprecated Use `SensorReadingCardVariant1Dark`. Kept so existing imports keep working. */
+export const SensorReadingCardDark = SensorReadingCardVariant1Dark

@@ -1,3 +1,5 @@
+'use client'
+
 import { useState } from 'react'
 
 export type NpsRatingScaleVariant1Props = {
@@ -22,7 +24,7 @@ function zoneStyles(score: number, selected: boolean) {
  * detractor/passive/promoter zone, computed from the score itself, not
  * hand-picked per button.
  */
-export function NpsRatingScale({ label, value, onChange }: NpsRatingScaleVariant1Props) {
+export function NpsRatingScaleVariant1({ label, value, onChange }: NpsRatingScaleVariant1Props) {
   const [internal, setInternal] = useState<number | undefined>(value)
   const selected = value ?? internal
 
@@ -57,3 +59,6 @@ export function NpsRatingScale({ label, value, onChange }: NpsRatingScaleVariant
     </fieldset>
   )
 }
+
+/** @deprecated Use `NpsRatingScaleVariant1`. Kept so existing imports keep working. */
+export const NpsRatingScale = NpsRatingScaleVariant1

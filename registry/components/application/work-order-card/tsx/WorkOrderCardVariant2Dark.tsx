@@ -22,7 +22,7 @@ const statusDotClass: Record<WorkOrderRow['statusColor'], string> = {
  * Copy-and-own Tailwind component. Compact work-order list row adapted for
  * dark surfaces.
  */
-export function WorkOrderCardList({ orders }: WorkOrderCardVariant2DarkProps) {
+export function WorkOrderCardVariant2Dark({ orders }: WorkOrderCardVariant2DarkProps) {
   return (
     <ul className="w-full max-w-md divide-y divide-gray-800 rounded-xl border border-gray-800 bg-gray-900">
       {orders.map((order) => (
@@ -46,3 +46,6 @@ export function WorkOrderCardList({ orders }: WorkOrderCardVariant2DarkProps) {
     </ul>
   )
 }
+
+/** @deprecated Use `WorkOrderCardVariant2Dark`. Kept so existing imports keep working. */
+export const WorkOrderCardList = WorkOrderCardVariant2Dark

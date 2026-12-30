@@ -21,7 +21,7 @@ export type ReceiptPreviewVariant2Props = {
  * thermal-receipt styling in Variant 1, distinct from
  * application-invoice-table's row-based layout.
  */
-export function ReceiptPreview({
+export function ReceiptPreviewVariant2({
   orderLabel,
   dateLabel,
   statusLabel,
@@ -90,3 +90,6 @@ export function ReceiptPreview({
     </div>
   )
 }
+
+/** @deprecated Use `ReceiptPreviewVariant2`. Kept so existing imports keep working. */
+export const ReceiptPreview = ReceiptPreviewVariant2

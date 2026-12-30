@@ -1,3 +1,5 @@
+'use client'
+
 import { useId } from 'react'
 
 export type CurrencyOption = {
@@ -29,7 +31,7 @@ const defaultCurrencies: CurrencyOption[] = [
  * grouping, decimals) as `value` — this component only renders and lets you
  * wire your own input mask/formatting logic via onChange.
  */
-export function CurrencyInput({
+export function CurrencyInputVariant1({
   label,
   value,
   onChange,
@@ -95,3 +97,6 @@ export function CurrencyInput({
     </div>
   )
 }
+
+/** @deprecated Use `CurrencyInputVariant1`. Kept so existing imports keep working. */
+export const CurrencyInput = CurrencyInputVariant1

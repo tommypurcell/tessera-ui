@@ -1,3 +1,5 @@
+'use client'
+
 import { useMemo, useRef, useState } from 'react'
 
 export type LogViewerLevel = 'info' | 'warn' | 'error' | 'debug'
@@ -29,7 +31,7 @@ const levels: LogViewerLevel[] = ['info', 'warn', 'error', 'debug']
  * auto-scroll toggle that pins the view to the newest entry. Pass real
  * `entries` — filtering and scroll state are handled internally.
  */
-export function LogViewer({ entries, className }: LogViewerVariant1Props) {
+export function LogViewerVariant1({ entries, className }: LogViewerVariant1Props) {
   const [activeLevels, setActiveLevels] = useState<Set<LogViewerLevel>>(new Set(levels))
   const [autoScroll, setAutoScroll] = useState(true)
   const scrollRef = useRef<HTMLDivElement>(null)
@@ -96,3 +98,6 @@ export function LogViewer({ entries, className }: LogViewerVariant1Props) {
     </div>
   )
 }
+
+/** @deprecated Use `LogViewerVariant1`. Kept so existing imports keep working. */
+export const LogViewer = LogViewerVariant1

@@ -10,7 +10,7 @@ export type PermissionDeniedVariant1Props = {
  * denied and offering a request-access action. Set `requested` once the
  * request has been sent to switch to a confirmed, disabled pending state.
  */
-export function PermissionDenied({
+export function PermissionDeniedVariant1({
   title = "You don't have access to this project",
   reason,
   requested = false,
@@ -56,3 +56,6 @@ export function PermissionDenied({
     </div>
   )
 }
+
+/** @deprecated Use `PermissionDeniedVariant1`. Kept so existing imports keep working. */
+export const PermissionDenied = PermissionDeniedVariant1

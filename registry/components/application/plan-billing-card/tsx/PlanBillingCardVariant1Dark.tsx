@@ -21,7 +21,7 @@ export type PlanBillingCardVariant1DarkProps = {
  * name, price, an active-status badge, a usage bar with current/limit counts, the
  * renewal date, and Manage/Upgrade actions.
  */
-export function PlanBillingCard({
+export function PlanBillingCardVariant1Dark({
   planName,
   price,
   status = 'Active',
@@ -89,3 +89,6 @@ export function PlanBillingCard({
     </div>
   )
 }
+
+/** @deprecated Use `PlanBillingCardVariant1Dark`. Kept so existing imports keep working. */
+export const PlanBillingCard = PlanBillingCardVariant1Dark

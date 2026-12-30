@@ -18,7 +18,7 @@ export type ProfileEditFormVariant1DarkProps = {
  * Copy-and-own Tailwind component. Settings-page profile form adapted for
  * dark surfaces.
  */
-export function ProfileEditForm({
+export function ProfileEditFormVariant1Dark({
   avatarUrl,
   avatarAlt,
   firstName,
@@ -131,3 +131,6 @@ export function ProfileEditForm({
     </form>
   )
 }
+
+/** @deprecated Use `ProfileEditFormVariant1Dark`. Kept so existing imports keep working. */
+export const ProfileEditForm = ProfileEditFormVariant1Dark

@@ -24,7 +24,7 @@ const formatDuration = (totalSeconds: number) => {
  * Copy-and-own Tailwind component. Dark-surface variant of the job-run
  * summary row.
  */
-export function JobRunRow({ jobName, status, durationSeconds, recordsProcessed, logsUrl }: JobRunRowVariant1Props) {
+export function JobRunRowVariant1Dark({ jobName, status, durationSeconds, recordsProcessed, logsUrl }: JobRunRowVariant1Props) {
   const style = statusStyles[status]
 
   return (
@@ -39,3 +39,6 @@ export function JobRunRow({ jobName, status, durationSeconds, recordsProcessed, 
     </div>
   )
 }
+
+/** @deprecated Use `JobRunRowVariant1Dark`. Kept so existing imports keep working. */
+export const JobRunRow = JobRunRowVariant1Dark

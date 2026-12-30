@@ -1,3 +1,5 @@
+'use client'
+
 import { useState } from 'react'
 
 export type AccountBalanceCardVariant1Props = {
@@ -14,7 +16,7 @@ export type AccountBalanceCardVariant1Props = {
  * (toggle between the real value and dots), the account's last-four digits,
  * and a row of quick actions (Send, Deposit, Transfer).
  */
-export function AccountBalanceCard({ accountLabel, balance, lastFourDigits, onSend, onDeposit, onTransfer }: AccountBalanceCardVariant1Props) {
+export function AccountBalanceCardVariant1({ accountLabel, balance, lastFourDigits, onSend, onDeposit, onTransfer }: AccountBalanceCardVariant1Props) {
   const [visible, setVisible] = useState(true)
 
   return (
@@ -71,3 +73,6 @@ export function AccountBalanceCard({ accountLabel, balance, lastFourDigits, onSe
     </div>
   )
 }
+
+/** @deprecated Use `AccountBalanceCardVariant1`. Kept so existing imports keep working. */
+export const AccountBalanceCard = AccountBalanceCardVariant1

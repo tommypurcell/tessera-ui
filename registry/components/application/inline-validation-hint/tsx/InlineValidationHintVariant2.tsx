@@ -28,7 +28,7 @@ const statusStyles: Record<ValidationStatus, { border: string; text: string; ico
  * suited to inline codes or short values where the icon reinforces the
  * message at a glance.
  */
-export function InlineValidationHint({
+export function InlineValidationHintVariant2({
   id,
   label,
   status,
@@ -73,3 +73,6 @@ export function InlineValidationHint({
     </div>
   )
 }
+
+/** @deprecated Use `InlineValidationHintVariant2`. Kept so existing imports keep working. */
+export const InlineValidationHint = InlineValidationHintVariant2

@@ -34,25 +34,25 @@ export function OrderStatusTrackerVariant1Dark({
               className="relative flex flex-1 flex-col items-center text-center"
               aria-current={isCurrent ? 'step' : undefined}
             >
-              <div className="flex h-6 w-full items-center">
+              <div className="relative flex h-6 w-full items-center justify-center">
                 {isComplete ? (
-                  <div className="flex size-6 items-center justify-center rounded-full bg-blue-500 text-white">
+                  <div className="relative z-10 flex size-6 items-center justify-center rounded-full bg-blue-500 text-white">
                     <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="3" stroke="currentColor" className="size-3.5">
                       <path strokeLinecap="round" strokeLinejoin="round" d="m4.5 12.75 6 6 9-13.5" />
                     </svg>
                   </div>
                 ) : isCurrent ? (
-                  <div className="flex size-6 items-center justify-center rounded-full bg-blue-500 ring-4 ring-blue-950">
+                  <div className="relative z-10 flex size-6 items-center justify-center rounded-full bg-blue-500 ring-4 ring-blue-950">
                     <span className="size-2 rounded-full bg-white" />
                   </div>
                 ) : (
-                  <div className="flex size-6 items-center justify-center rounded-full border-2 border-gray-700 bg-gray-950 text-gray-700">
+                  <div className="relative z-10 flex size-6 items-center justify-center rounded-full border-2 border-gray-700 bg-gray-950 text-gray-700">
                     <span className="size-2 rounded-full bg-gray-700" />
                   </div>
                 )}
 
                 {!isLast ? (
-                  <div className={`h-0.5 flex-1 ${isComplete ? 'bg-blue-500' : 'bg-gray-800'}`} />
+                  <div aria-hidden="true" className={`absolute top-1/2 left-1/2 h-0.5 w-full -translate-y-1/2 ${isComplete ? 'bg-blue-500' : 'bg-gray-800'}`} />
                 ) : null}
               </div>
 

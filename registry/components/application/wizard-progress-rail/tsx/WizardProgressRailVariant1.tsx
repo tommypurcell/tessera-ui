@@ -16,7 +16,7 @@ export type WizardProgressRailVariant1Props = {
  * are click-to-jump links, the current step is highlighted, and upcoming steps
  * are inert. Distinct from Stepper Wizard, which is a horizontal form-flow header.
  */
-export function WizardProgressRail({ steps, className }: WizardProgressRailVariant1Props) {
+export function WizardProgressRailVariant1({ steps, className }: WizardProgressRailVariant1Props) {
   return (
     <nav aria-label="Setup progress" className={`w-full ${className ?? ''}`}>
       <ol className="flex flex-col">
@@ -82,3 +82,6 @@ export function WizardProgressRail({ steps, className }: WizardProgressRailVaria
     </nav>
   )
 }
+
+/** @deprecated Use `WizardProgressRailVariant1`. Kept so existing imports keep working. */
+export const WizardProgressRail = WizardProgressRailVariant1

@@ -16,7 +16,7 @@ export type DonutChartVariant1Props = {
  * offset is computed from real values via SVG stroke-dasharray, and the
  * center total is the actual sum, not a hand-typed number.
  */
-export function DonutChart({ title, segments, size = 160 }: DonutChartVariant1Props) {
+export function DonutChartVariant1({ title, segments, size = 160 }: DonutChartVariant1Props) {
   const stroke = 20
   const radius = (size - stroke) / 2
   const circumference = 2 * Math.PI * radius
@@ -69,3 +69,6 @@ export function DonutChart({ title, segments, size = 160 }: DonutChartVariant1Pr
     </div>
   )
 }
+
+/** @deprecated Use `DonutChartVariant1`. Kept so existing imports keep working. */
+export const DonutChart = DonutChartVariant1

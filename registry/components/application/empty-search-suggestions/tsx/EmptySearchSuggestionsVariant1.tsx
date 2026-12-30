@@ -10,7 +10,7 @@ export type EmptySearchSuggestionsVariant1Props = {
  * search-state which only offers a clear-filters action with no query
  * suggestions.
  */
-export function EmptySearchSuggestions({ query, suggestions, onSuggestionClick }: EmptySearchSuggestionsVariant1Props) {
+export function EmptySearchSuggestionsVariant1({ query, suggestions, onSuggestionClick }: EmptySearchSuggestionsVariant1Props) {
   return (
     <div className="flex w-full max-w-md flex-col items-center gap-4 rounded-lg border border-gray-200 bg-white px-6 py-12 text-center">
       <svg
@@ -51,3 +51,6 @@ export function EmptySearchSuggestions({ query, suggestions, onSuggestionClick }
     </div>
   )
 }
+
+/** @deprecated Use `EmptySearchSuggestionsVariant1`. Kept so existing imports keep working. */
+export const EmptySearchSuggestions = EmptySearchSuggestionsVariant1

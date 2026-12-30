@@ -20,7 +20,7 @@ export type NotificationCenterVariant1DarkProps = {
  * notifications with read/unread state, timestamps, and a mark-all-read action.
  * Anchor it inside a `relative` wrapper next to the trigger button.
  */
-export function NotificationCenterDark({ notifications, unreadCount, onMarkAllRead, onViewAll }: NotificationCenterVariant1DarkProps) {
+export function NotificationCenterVariant1Dark({ notifications, unreadCount, onMarkAllRead, onViewAll }: NotificationCenterVariant1DarkProps) {
   return (
     <div
       role="dialog"
@@ -71,3 +71,6 @@ export function NotificationCenterDark({ notifications, unreadCount, onMarkAllRe
     </div>
   )
 }
+
+/** @deprecated Use `NotificationCenterVariant1Dark`. Kept so existing imports keep working. */
+export const NotificationCenterDark = NotificationCenterVariant1Dark

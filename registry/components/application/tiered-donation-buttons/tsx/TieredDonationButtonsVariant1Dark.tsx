@@ -18,7 +18,7 @@ export type TieredDonationButtonsVariant1DarkProps = {
  * Copy-and-own Tailwind component. Preset donation-amount grid with a
  * custom-amount field, adapted for dark surfaces.
  */
-export function TieredDonationButtons({
+export function TieredDonationButtonsVariant1Dark({
   tiers,
   selectedTierId,
   onSelectTier,
@@ -85,3 +85,6 @@ export function TieredDonationButtons({
     </div>
   )
 }
+
+/** @deprecated Use `TieredDonationButtonsVariant1Dark`. Kept so existing imports keep working. */
+export const TieredDonationButtons = TieredDonationButtonsVariant1Dark

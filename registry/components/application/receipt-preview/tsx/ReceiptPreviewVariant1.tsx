@@ -21,7 +21,7 @@ export type ReceiptPreviewVariant1Props = {
  * application-invoice-table since it renders a single itemized receipt as a
  * standalone printable-style document rather than a table row.
  */
-export function ReceiptPreview({
+export function ReceiptPreviewVariant1({
   merchantName,
   merchantAddress,
   dateTimeLabel,
@@ -70,3 +70,6 @@ export function ReceiptPreview({
     </div>
   )
 }
+
+/** @deprecated Use `ReceiptPreviewVariant1`. Kept so existing imports keep working. */
+export const ReceiptPreview = ReceiptPreviewVariant1

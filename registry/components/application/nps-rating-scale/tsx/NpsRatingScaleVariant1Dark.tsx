@@ -1,3 +1,5 @@
+'use client'
+
 import { useState } from 'react'
 
 export type NpsRatingScaleVariant1DarkProps = {
@@ -21,7 +23,7 @@ function zoneStyles(score: number, selected: boolean) {
  * dark surfaces, with real selectable state colored by its
  * detractor/passive/promoter zone.
  */
-export function NpsRatingScaleDark({ label, value, onChange }: NpsRatingScaleVariant1DarkProps) {
+export function NpsRatingScaleVariant1Dark({ label, value, onChange }: NpsRatingScaleVariant1DarkProps) {
   const [internal, setInternal] = useState<number | undefined>(value)
   const selected = value ?? internal
 
@@ -56,3 +58,6 @@ export function NpsRatingScaleDark({ label, value, onChange }: NpsRatingScaleVar
     </fieldset>
   )
 }
+
+/** @deprecated Use `NpsRatingScaleVariant1Dark`. Kept so existing imports keep working. */
+export const NpsRatingScaleDark = NpsRatingScaleVariant1Dark

@@ -16,7 +16,7 @@ export type PartialFailureSummaryVariant1Props = {
  * a plain error banner because it summarizes a mixed-outcome batch
  * rather than a single failure.
  */
-export function PartialFailureSummary({ succeeded, failed, errors }: PartialFailureSummaryVariant1Props) {
+export function PartialFailureSummaryVariant1({ succeeded, failed, errors }: PartialFailureSummaryVariant1Props) {
   const total = succeeded + failed
   const successRate = (succeeded / total) * 100
 
@@ -44,3 +44,6 @@ export function PartialFailureSummary({ succeeded, failed, errors }: PartialFail
     </details>
   )
 }
+
+/** @deprecated Use `PartialFailureSummaryVariant1`. Kept so existing imports keep working. */
+export const PartialFailureSummary = PartialFailureSummaryVariant1

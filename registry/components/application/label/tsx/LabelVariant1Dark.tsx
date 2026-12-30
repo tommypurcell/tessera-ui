@@ -13,7 +13,7 @@ export type LabelVariant1DarkProps = LabelHTMLAttributes<HTMLLabelElement> & {
  * pairing with any control via htmlFor — required asterisk, optional hint, disabled
  * tone, or an info button slot for a tooltip trigger.
  */
-export function Label({ children, required, optional, disabled, info, className, ...props }: LabelVariant1DarkProps) {
+export function LabelVariant1Dark({ children, required, optional, disabled, info, className, ...props }: LabelVariant1DarkProps) {
   return (
     <span className={`flex items-center justify-between text-sm font-medium ${disabled ? 'text-gray-600' : 'text-gray-200'} ${className ?? ''}`}>
       <span className="flex items-center gap-1.5">
@@ -41,3 +41,6 @@ export function Label({ children, required, optional, disabled, info, className,
     </span>
   )
 }
+
+/** @deprecated Use `LabelVariant1Dark`. Kept so existing imports keep working. */
+export const Label = LabelVariant1Dark

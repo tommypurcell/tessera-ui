@@ -26,7 +26,7 @@ const brandLabel: Record<CardBrand, string> = {
  * Copy-and-own Tailwind component. Vertical payment form with a
  * detected-brand badge, adapted for dark surfaces.
  */
-export function CreditCardForm({
+export function CreditCardFormVariant1Dark({
   cardNumber,
   expiry,
   cvc,
@@ -130,3 +130,6 @@ export function CreditCardForm({
     </form>
   )
 }
+
+/** @deprecated Use `CreditCardFormVariant1Dark`. Kept so existing imports keep working. */
+export const CreditCardForm = CreditCardFormVariant1Dark

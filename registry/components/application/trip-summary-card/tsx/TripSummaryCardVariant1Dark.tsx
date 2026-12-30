@@ -16,7 +16,7 @@ export type TripSummaryCardVariant1DarkProps = {
  * header, a route line, and a 2x2 grid of trip stats (distance, duration,
  * average speed, efficiency), each pairing a value with its unit.
  */
-export function TripSummaryCardDark({ title, timestamp, routeLabel, stats }: TripSummaryCardVariant1DarkProps) {
+export function TripSummaryCardVariant1Dark({ title, timestamp, routeLabel, stats }: TripSummaryCardVariant1DarkProps) {
   return (
     <div className="w-full max-w-sm rounded-xl border border-gray-700 bg-gray-900 p-4">
       <div className="flex items-center justify-between gap-2">
@@ -38,3 +38,6 @@ export function TripSummaryCardDark({ title, timestamp, routeLabel, stats }: Tri
     </div>
   )
 }
+
+/** @deprecated Use `TripSummaryCardVariant1Dark`. Kept so existing imports keep working. */
+export const TripSummaryCardDark = TripSummaryCardVariant1Dark

@@ -14,7 +14,7 @@ export type AnchorScrollNavVariant1DarkProps = {
  * indicator bar on the currently active heading. Drive `activeId` from your own
  * IntersectionObserver-based scrollspy logic watching each section's heading.
  */
-export function AnchorScrollNavDark({ title = 'On this page', sections, activeId }: AnchorScrollNavVariant1DarkProps) {
+export function AnchorScrollNavVariant1Dark({ title = 'On this page', sections, activeId }: AnchorScrollNavVariant1DarkProps) {
   return (
     <nav aria-label={title} className="w-48">
       <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-500">{title}</p>
@@ -39,3 +39,6 @@ export function AnchorScrollNavDark({ title = 'On this page', sections, activeId
     </nav>
   )
 }
+
+/** @deprecated Use `AnchorScrollNavVariant1Dark`. Kept so existing imports keep working. */
+export const AnchorScrollNavDark = AnchorScrollNavVariant1Dark

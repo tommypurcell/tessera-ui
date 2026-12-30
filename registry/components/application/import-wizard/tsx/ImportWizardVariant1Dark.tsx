@@ -22,7 +22,7 @@ export type ImportWizardVariant1DarkProps = {
  * Copy-and-own Tailwind component. Column-mapping wizard step adapted for
  * dark surfaces.
  */
-export function ImportWizard({
+export function ImportWizardVariant1Dark({
   fileName,
   mappings,
   warning,
@@ -135,3 +135,6 @@ export function ImportWizard({
     </div>
   )
 }
+
+/** @deprecated Use `ImportWizardVariant1Dark`. Kept so existing imports keep working. */
+export const ImportWizard = ImportWizardVariant1Dark

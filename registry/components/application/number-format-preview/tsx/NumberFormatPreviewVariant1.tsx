@@ -17,7 +17,7 @@ export type NumberFormatPreviewVariant1Props = {
  * editable single-locale input rather than a read-only multi-locale
  * comparison of the same underlying value.
  */
-export function NumberFormatPreview({ amount, date, locales }: NumberFormatPreviewVariant1Props) {
+export function NumberFormatPreviewVariant1({ amount, date, locales }: NumberFormatPreviewVariant1Props) {
   return (
     <div className="w-full max-w-xl overflow-x-auto">
     <table className="w-full max-w-xl border-collapse overflow-hidden rounded-lg border border-gray-200 bg-white text-sm">
@@ -47,3 +47,6 @@ export function NumberFormatPreview({ amount, date, locales }: NumberFormatPrevi
     </div>
   )
 }
+
+/** @deprecated Use `NumberFormatPreviewVariant1`. Kept so existing imports keep working. */
+export const NumberFormatPreview = NumberFormatPreviewVariant1

@@ -14,7 +14,7 @@ export type TabOverflowScrollerVariant2DarkProps = {
  * Copy-and-own Tailwind component. Edge-fade scrollable tab strip adapted
  * for dark surfaces.
  */
-export function TabOverflowScroller({
+export function TabOverflowScrollerVariant2Dark({
   label,
   tabs,
   activeId,
@@ -51,3 +51,6 @@ export function TabOverflowScroller({
     </div>
   )
 }
+
+/** @deprecated Use `TabOverflowScrollerVariant2Dark`. Kept so existing imports keep working. */
+export const TabOverflowScroller = TabOverflowScrollerVariant2Dark

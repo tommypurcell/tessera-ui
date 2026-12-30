@@ -25,7 +25,7 @@ const scoreCopy: Record<PasswordStrengthVariant1Props['score'], { label: string;
  * bar and label that reflect a `score` you compute from the current value (e.g. via
  * zxcvbn), plus an optional live checklist of requirements.
  */
-export function PasswordStrength({ id = 'new-password', label = 'New password', value, onChange, score, requirements }: PasswordStrengthVariant1Props) {
+export function PasswordStrengthVariant1({ id = 'new-password', label = 'New password', value, onChange, score, requirements }: PasswordStrengthVariant1Props) {
   const { label: strengthLabel, textClass, barClass } = scoreCopy[score]
   const labelId = `${id}-strength-label`
 
@@ -79,3 +79,6 @@ export function PasswordStrength({ id = 'new-password', label = 'New password', 
     </div>
   )
 }
+
+/** @deprecated Use `PasswordStrengthVariant1`. Kept so existing imports keep working. */
+export const PasswordStrength = PasswordStrengthVariant1

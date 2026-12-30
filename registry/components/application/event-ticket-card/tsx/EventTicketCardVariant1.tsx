@@ -20,7 +20,7 @@ const placeholderPath =
  * QR Code Card, which is a generic share/invite card, not a ticket-shaped
  * layout with seat/section metadata.
  */
-export function EventTicketCard({ category, eventName, dateTimeVenue, section, ticketNumber, qrCode, className }: EventTicketCardVariant1Props) {
+export function EventTicketCardVariant1({ category, eventName, dateTimeVenue, section, ticketNumber, qrCode, className }: EventTicketCardVariant1Props) {
   return (
     <div className={`flex w-full overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm ${className ?? ''}`}>
       <div className="flex-1 p-5">
@@ -60,3 +60,6 @@ export function EventTicketCard({ category, eventName, dateTimeVenue, section, t
     </div>
   )
 }
+
+/** @deprecated Use `EventTicketCardVariant1`. Kept so existing imports keep working. */
+export const EventTicketCard = EventTicketCardVariant1

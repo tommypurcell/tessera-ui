@@ -17,7 +17,7 @@ export type TokenBalanceRowVariant1Props = {
  * icon, name, held balance, USD value, and a direction-colored 24h change
  * percentage derived from the sign of `changePercent`.
  */
-export function TokenBalanceRow({ tokens }: TokenBalanceRowVariant1Props) {
+export function TokenBalanceRowVariant1({ tokens }: TokenBalanceRowVariant1Props) {
   return (
     <ul role="list" className="flex flex-col divide-y divide-gray-100 rounded-lg border border-gray-200 bg-white">
       {tokens.map((token) => {
@@ -50,3 +50,6 @@ export function TokenBalanceRow({ tokens }: TokenBalanceRowVariant1Props) {
     </ul>
   )
 }
+
+/** @deprecated Use `TokenBalanceRowVariant1`. Kept so existing imports keep working. */
+export const TokenBalanceRow = TokenBalanceRowVariant1

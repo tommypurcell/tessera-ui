@@ -33,7 +33,7 @@ const priorityConfig: Record<TaskPriority, { label: string; className: string; p
  * `priority` and the correct icon, color, and label are selected
  * together, so they can never drift out of sync.
  */
-export function TaskPriorityBadge({ priority }: TaskPriorityBadgeVariant1Props) {
+export function TaskPriorityBadgeVariant1({ priority }: TaskPriorityBadgeVariant1Props) {
   const config = priorityConfig[priority]
 
   return (
@@ -45,3 +45,6 @@ export function TaskPriorityBadge({ priority }: TaskPriorityBadgeVariant1Props) 
     </span>
   )
 }
+
+/** @deprecated Use `TaskPriorityBadgeVariant1`. Kept so existing imports keep working. */
+export const TaskPriorityBadge = TaskPriorityBadgeVariant1

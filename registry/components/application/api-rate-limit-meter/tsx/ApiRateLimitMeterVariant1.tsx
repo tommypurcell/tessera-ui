@@ -13,7 +13,7 @@ export type ApiRateLimitMeterVariant1Props = {
  * and from usage-meter, which is a generic storage-quota bar with no
  * time-window/reset semantics.
  */
-export function ApiRateLimitMeter({ endpoint, requestsUsed, requestsQuota, resetsInMinutes, warnThreshold = 80 }: ApiRateLimitMeterVariant1Props) {
+export function ApiRateLimitMeterVariant1({ endpoint, requestsUsed, requestsQuota, resetsInMinutes, warnThreshold = 80 }: ApiRateLimitMeterVariant1Props) {
   const usedPct = (requestsUsed / requestsQuota) * 100
   const isNearLimit = usedPct >= warnThreshold
   const fillColor = isNearLimit ? 'bg-amber-500' : 'bg-blue-600'
@@ -41,3 +41,6 @@ export function ApiRateLimitMeter({ endpoint, requestsUsed, requestsQuota, reset
     </div>
   )
 }
+
+/** @deprecated Use `ApiRateLimitMeterVariant1`. Kept so existing imports keep working. */
+export const ApiRateLimitMeter = ApiRateLimitMeterVariant1

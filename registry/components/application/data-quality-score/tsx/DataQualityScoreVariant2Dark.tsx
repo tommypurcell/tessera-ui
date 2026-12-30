@@ -15,7 +15,7 @@ export type DataQualityScoreVariant2DarkProps = {
  * Copy-and-own Tailwind component. Compact horizontal data-quality summary
  * bar, adapted for dark surfaces.
  */
-export function DataQualityScore({
+export function DataQualityScoreVariant2Dark({
   score,
   datasetName,
   passedCount,
@@ -65,3 +65,6 @@ export function DataQualityScore({
     </div>
   )
 }
+
+/** @deprecated Use `DataQualityScoreVariant2Dark`. Kept so existing imports keep working. */
+export const DataQualityScore = DataQualityScoreVariant2Dark

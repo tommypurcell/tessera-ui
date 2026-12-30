@@ -20,10 +20,10 @@ export type CommandVariant1Props = Omit<HTMLAttributes<HTMLElement>, 'children'>
 }
 
 /**
- * Copy-and-own Tailwind component. Command palette taking a real groups/items
+ * Copy-and-own Tailwind component. CommandVariant1 palette taking a real groups/items
  * contract — pass your own data instead of hand-editing the JSX text.
  */
-export function Command({ className, placeholder = 'Type a command or search…', groups, onSelect, ...props }: CommandVariant1Props) {
+export function CommandVariant1({ className, placeholder = 'Type a command or search…', groups, onSelect, ...props }: CommandVariant1Props) {
   return (
     <div
       className={`mx-auto max-w-lg overflow-hidden rounded-xl border border-gray-200 bg-white shadow-2xl ${className ?? ''}`}
@@ -36,7 +36,7 @@ export function Command({ className, placeholder = 'Type a command or search…'
         <input
           type="text"
           placeholder={placeholder}
-          aria-label="Command menu"
+          aria-label="CommandVariant1 menu"
           className="w-full bg-transparent py-3.5 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none"
         />
         <kbd className="hidden rounded border border-gray-200 bg-gray-50 px-1.5 py-0.5 text-[11px] font-medium text-gray-500 sm:inline-block">
@@ -93,3 +93,6 @@ export function Command({ className, placeholder = 'Type a command or search…'
     </div>
   )
 }
+
+/** @deprecated Use `CommandVariant1`. Kept so existing imports keep working. */
+export const Command = CommandVariant1

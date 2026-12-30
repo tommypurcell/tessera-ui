@@ -1,3 +1,5 @@
+'use client'
+
 import { useState } from 'react'
 
 export type FollowState = 'not-following' | 'following' | 'requested'
@@ -14,7 +16,7 @@ export type FollowButtonVariant1DarkProps = {
  * "Follow", "Following" (swaps to red "Unfollow" on hover/focus), and a
  * disabled "Requested" state for pending follow requests.
  */
-export function FollowButton({ state, onFollow, onUnfollow, className }: FollowButtonVariant1DarkProps) {
+export function FollowButtonVariant1Dark({ state, onFollow, onUnfollow, className }: FollowButtonVariant1DarkProps) {
   const [hovering, setHovering] = useState(false)
 
   if (state === 'not-following') {
@@ -59,3 +61,6 @@ export function FollowButton({ state, onFollow, onUnfollow, className }: FollowB
     </button>
   )
 }
+
+/** @deprecated Use `FollowButtonVariant1Dark`. Kept so existing imports keep working. */
+export const FollowButton = FollowButtonVariant1Dark

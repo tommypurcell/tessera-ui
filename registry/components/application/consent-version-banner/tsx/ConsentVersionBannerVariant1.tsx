@@ -11,7 +11,7 @@ export type ConsentVersionBannerVariant1Props = {
  * distinct from application-consent-checklist, which collects initial
  * agreement rather than re-consent to an updated document.
  */
-export function ConsentVersionBanner({
+export function ConsentVersionBannerVariant1({
   title,
   effectiveDateLabel,
   onViewChanges,
@@ -55,3 +55,6 @@ export function ConsentVersionBanner({
     </div>
   )
 }
+
+/** @deprecated Use `ConsentVersionBannerVariant1`. Kept so existing imports keep working. */
+export const ConsentVersionBanner = ConsentVersionBannerVariant1

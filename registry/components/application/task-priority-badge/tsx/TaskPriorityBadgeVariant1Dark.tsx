@@ -32,7 +32,7 @@ const priorityConfig: Record<TaskPriority, { label: string; className: string; p
  * surfaces, with a consistent icon + color scale across
  * Urgent/High/Medium/Low.
  */
-export function TaskPriorityBadgeDark({ priority }: TaskPriorityBadgeVariant1DarkProps) {
+export function TaskPriorityBadgeVariant1Dark({ priority }: TaskPriorityBadgeVariant1DarkProps) {
   const config = priorityConfig[priority]
 
   return (
@@ -44,3 +44,6 @@ export function TaskPriorityBadgeDark({ priority }: TaskPriorityBadgeVariant1Dar
     </span>
   )
 }
+
+/** @deprecated Use `TaskPriorityBadgeVariant1Dark`. Kept so existing imports keep working. */
+export const TaskPriorityBadgeDark = TaskPriorityBadgeVariant1Dark

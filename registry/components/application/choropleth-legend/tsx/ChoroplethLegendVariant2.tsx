@@ -21,7 +21,7 @@ const defaultBuckets: ChoroplethBucket[] = [
  * Use when your map assigns each region one of a fixed set of tiers rather
  * than a continuous gradient.
  */
-export function ChoroplethLegendStepped({ label, buckets = defaultBuckets }: ChoroplethLegendVariant2Props) {
+export function ChoroplethLegendVariant2({ label, buckets = defaultBuckets }: ChoroplethLegendVariant2Props) {
   return (
     <div className="w-72">
       <p className="mb-2 text-xs font-medium text-gray-600">{label}</p>
@@ -38,3 +38,6 @@ export function ChoroplethLegendStepped({ label, buckets = defaultBuckets }: Cho
     </div>
   )
 }
+
+/** @deprecated Use `ChoroplethLegendVariant2`. Kept so existing imports keep working. */
+export const ChoroplethLegendStepped = ChoroplethLegendVariant2

@@ -14,7 +14,7 @@ export type SecretRevealFieldVariant1Props = {
  * handler in your own state; this component only renders the current
  * revealed/hidden state.
  */
-export function SecretRevealField({
+export function SecretRevealFieldVariant1({
   label,
   value,
   revealed,
@@ -104,3 +104,6 @@ export function SecretRevealField({
     </div>
   )
 }
+
+/** @deprecated Use `SecretRevealFieldVariant1`. Kept so existing imports keep working. */
+export const SecretRevealField = SecretRevealFieldVariant1

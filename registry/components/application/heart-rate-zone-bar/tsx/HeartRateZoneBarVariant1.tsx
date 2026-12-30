@@ -16,7 +16,7 @@ export type HeartRateZoneBarVariant1Props = {
  * total minutes; the current-zone marker is positioned at the midpoint of
  * that zone's own segment, all computed from real minute values.
  */
-export function HeartRateZoneBar({ zones, currentZone, currentBpm }: HeartRateZoneBarVariant1Props) {
+export function HeartRateZoneBarVariant1({ zones, currentZone, currentBpm }: HeartRateZoneBarVariant1Props) {
   const totalMinutes = zones.reduce((sum, z) => sum + z.minutes, 0)
 
   let cursor = 0
@@ -74,3 +74,6 @@ export function HeartRateZoneBar({ zones, currentZone, currentBpm }: HeartRateZo
     </div>
   )
 }
+
+/** @deprecated Use `HeartRateZoneBarVariant1`. Kept so existing imports keep working. */
+export const HeartRateZoneBar = HeartRateZoneBarVariant1

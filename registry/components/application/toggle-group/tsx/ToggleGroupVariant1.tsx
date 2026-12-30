@@ -23,7 +23,7 @@ export type ToggleGroupVariant1Props = Omit<HTMLAttributes<HTMLDivElement>, 'onC
  * typed items array — pass your own options and controlled value instead of
  * hand-editing button markup.
  */
-export function ToggleGroup({
+export function ToggleGroupVariant1({
   className,
   label,
   items,
@@ -60,3 +60,6 @@ export function ToggleGroup({
     </div>
   )
 }
+
+/** @deprecated Use `ToggleGroupVariant1`. Kept so existing imports keep working. */
+export const ToggleGroup = ToggleGroupVariant1

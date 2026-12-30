@@ -21,7 +21,7 @@ export type PriceCalendarVariant1DarkProps = Omit<HTMLAttributes<HTMLDivElement>
  * Copy-and-own Tailwind component. Fare calendar taking a real day-grid
  * contract — pass your own per-day price data instead of hand-editing markup.
  */
-export function PriceCalendarDark({
+export function PriceCalendarVariant1Dark({
   className,
   monthLabel,
   weekdayLabels = ['S', 'M', 'T', 'W', 'T', 'F', 'S'],
@@ -89,3 +89,6 @@ export function PriceCalendarDark({
     </div>
   )
 }
+
+/** @deprecated Use `PriceCalendarVariant1Dark`. Kept so existing imports keep working. */
+export const PriceCalendarDark = PriceCalendarVariant1Dark

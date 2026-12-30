@@ -33,7 +33,7 @@ const currency = (n: number) => `$${n.toLocaleString(undefined, { minimumFractio
  * computed subtotal/tax/total footer — every dollar figure is derived
  * from the real `items` array and `taxRate`, never hand-typed.
  */
-export function InvoiceTable({ invoiceNumber, status, items, taxRate }: InvoiceTableVariant1Props) {
+export function InvoiceTableVariant1({ invoiceNumber, status, items, taxRate }: InvoiceTableVariant1Props) {
   const subtotal = items.reduce((sum, item) => sum + item.quantity * item.unitPrice, 0)
   const tax = subtotal * taxRate
   const total = subtotal + tax
@@ -98,3 +98,6 @@ export function InvoiceTable({ invoiceNumber, status, items, taxRate }: InvoiceT
     </div>
   )
 }
+
+/** @deprecated Use `InvoiceTableVariant1`. Kept so existing imports keep working. */
+export const InvoiceTable = InvoiceTableVariant1

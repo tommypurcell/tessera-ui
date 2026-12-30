@@ -13,7 +13,7 @@ export type ProfileStatsBarVariant1Props = {
  * (posts/followers/following), each a full-height button with a bold count
  * and a muted label, divided by hairlines.
  */
-export function ProfileStatsBar({ stats }: ProfileStatsBarVariant1Props) {
+export function ProfileStatsBarVariant1({ stats }: ProfileStatsBarVariant1Props) {
   return (
     <div className="flex w-full max-w-xs divide-x divide-gray-200 rounded-lg border border-gray-200 bg-white">
       {stats.map((stat) => (
@@ -25,3 +25,6 @@ export function ProfileStatsBar({ stats }: ProfileStatsBarVariant1Props) {
     </div>
   )
 }
+
+/** @deprecated Use `ProfileStatsBarVariant1`. Kept so existing imports keep working. */
+export const ProfileStatsBar = ProfileStatsBarVariant1

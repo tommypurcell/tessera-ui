@@ -14,7 +14,7 @@ export type SensorReadingCardVariant1Props = {
  * a hand-set flag, and the trend arrow is derived from a real previous
  * reading.
  */
-export function SensorReadingCard({ label, value, unit, previousValue, minSafe, maxSafe }: SensorReadingCardVariant1Props) {
+export function SensorReadingCardVariant1({ label, value, unit, previousValue, minSafe, maxSafe }: SensorReadingCardVariant1Props) {
   const isOutOfRange = value < minSafe || value > maxSafe
   const delta = previousValue !== undefined ? value - previousValue : null
   const direction = delta !== null ? (delta >= 0 ? 'up' : 'down') : null
@@ -59,3 +59,6 @@ export function SensorReadingCard({ label, value, unit, previousValue, minSafe, 
     </div>
   )
 }
+
+/** @deprecated Use `SensorReadingCardVariant1`. Kept so existing imports keep working. */
+export const SensorReadingCard = SensorReadingCardVariant1

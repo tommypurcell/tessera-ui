@@ -18,7 +18,7 @@ export type CookieConsentVariant2DarkProps = {
  * per-category toggle list (essential is always on/disabled) and a save action.
  * Pairs with CookieConsentDark's "Customize" button.
  */
-export function CookieConsentPreferencesDark({ categories, onCategoryChange, onBack, onSave }: CookieConsentVariant2DarkProps) {
+export function CookieConsentVariant2Dark({ categories, onCategoryChange, onBack, onSave }: CookieConsentVariant2DarkProps) {
   return (
     <div role="dialog" aria-label="Cookie preferences" className="w-full border-t border-gray-700 bg-gray-900 p-5 shadow-[0_-4px_16px_-4px_rgba(0,0,0,0.4)]">
       <div className="mx-auto flex max-w-2xl flex-col gap-4">
@@ -75,3 +75,6 @@ export function CookieConsentPreferencesDark({ categories, onCategoryChange, onB
     </div>
   )
 }
+
+/** @deprecated Use `CookieConsentVariant2Dark`. Kept so existing imports keep working. */
+export const CookieConsentPreferencesDark = CookieConsentVariant2Dark

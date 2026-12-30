@@ -23,7 +23,7 @@ const severityStyle: Record<AnomalyMetric['severity'], { badge: string; label: s
  * monitoring: name and expected-range/current-value text, a sparkline with a
  * shaded expected band and a highlighted spike marker, and a severity badge.
  */
-export function AnomalyAlertRow({ metrics, className }: AnomalyAlertRowVariant1DarkProps) {
+export function AnomalyAlertRowVariant1Dark({ metrics, className }: AnomalyAlertRowVariant1DarkProps) {
   return (
     <div className={`rounded-lg border border-gray-800 bg-gray-900 ${className ?? ''}`}>
       <ul className="divide-y divide-gray-800">
@@ -52,3 +52,6 @@ export function AnomalyAlertRow({ metrics, className }: AnomalyAlertRowVariant1D
     </div>
   )
 }
+
+/** @deprecated Use `AnomalyAlertRowVariant1Dark`. Kept so existing imports keep working. */
+export const AnomalyAlertRow = AnomalyAlertRowVariant1Dark

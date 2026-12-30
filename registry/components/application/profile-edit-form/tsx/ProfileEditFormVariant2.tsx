@@ -18,7 +18,7 @@ export type ProfileEditFormVariant2Props = {
  * "Unsaved changes" indicator in the header instead of an always-visible
  * footer bar, plus a prefixed username field.
  */
-export function ProfileEditForm({
+export function ProfileEditFormVariant2({
   avatarUrl,
   avatarAlt,
   displayName,
@@ -112,3 +112,6 @@ export function ProfileEditForm({
     </form>
   )
 }
+
+/** @deprecated Use `ProfileEditFormVariant2`. Kept so existing imports keep working. */
+export const ProfileEditForm = ProfileEditFormVariant2

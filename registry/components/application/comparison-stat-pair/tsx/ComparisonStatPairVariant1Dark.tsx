@@ -16,7 +16,7 @@ export type ComparisonStatPairVariant1DarkProps = {
  * by comparing the real numeric `value`s and highlighted with a ring
  * and label.
  */
-export function ComparisonStatPairDark({ title, left, right }: ComparisonStatPairVariant1DarkProps) {
+export function ComparisonStatPairVariant1Dark({ title, left, right }: ComparisonStatPairVariant1DarkProps) {
   const winner = left.value === right.value ? null : left.value > right.value ? 'left' : 'right'
 
   return (
@@ -49,3 +49,6 @@ export function ComparisonStatPairDark({ title, left, right }: ComparisonStatPai
     </div>
   )
 }
+
+/** @deprecated Use `ComparisonStatPairVariant1Dark`. Kept so existing imports keep working. */
+export const ComparisonStatPairDark = ComparisonStatPairVariant1Dark

@@ -17,7 +17,7 @@ export type TokenBalanceRowVariant1DarkProps = {
  * icon, name, held balance, USD value, and a direction-colored 24h change
  * percentage derived from the sign of `changePercent`.
  */
-export function TokenBalanceRowDark({ tokens }: TokenBalanceRowVariant1DarkProps) {
+export function TokenBalanceRowVariant1Dark({ tokens }: TokenBalanceRowVariant1DarkProps) {
   return (
     <ul role="list" className="flex flex-col divide-y divide-gray-800 rounded-lg border border-gray-700 bg-gray-900">
       {tokens.map((token) => {
@@ -50,3 +50,6 @@ export function TokenBalanceRowDark({ tokens }: TokenBalanceRowVariant1DarkProps
     </ul>
   )
 }
+
+/** @deprecated Use `TokenBalanceRowVariant1Dark`. Kept so existing imports keep working. */
+export const TokenBalanceRowDark = TokenBalanceRowVariant1Dark

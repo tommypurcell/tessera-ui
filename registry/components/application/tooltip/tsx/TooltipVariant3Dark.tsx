@@ -15,7 +15,7 @@ export type TooltipVariant3DarkProps = {
  * Copy-and-own Tailwind component. Right-anchored rich tooltip with a title
  * and description, adapted for dark surfaces.
  */
-export function Tooltip({ title, description, children, id }: TooltipVariant3DarkProps) {
+export function TooltipVariant3Dark({ title, description, children, id }: TooltipVariant3DarkProps) {
   return (
     <div className="group relative inline-block">
       {children}
@@ -34,3 +34,6 @@ export function Tooltip({ title, description, children, id }: TooltipVariant3Dar
     </div>
   )
 }
+
+/** @deprecated Use `TooltipVariant3Dark`. Kept so existing imports keep working. */
+export const Tooltip = TooltipVariant3Dark

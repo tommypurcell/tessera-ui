@@ -17,7 +17,7 @@ export type LessonPlaylistVariant1DarkProps = {
  * Copy-and-own Tailwind component. Ordered course-lesson list adapted for
  * dark surfaces.
  */
-export function LessonPlaylist({
+export function LessonPlaylistVariant1Dark({
   moduleTitle,
   completedCount,
   totalCount,
@@ -104,3 +104,6 @@ export function LessonPlaylist({
     </div>
   )
 }
+
+/** @deprecated Use `LessonPlaylistVariant1Dark`. Kept so existing imports keep working. */
+export const LessonPlaylist = LessonPlaylistVariant1Dark

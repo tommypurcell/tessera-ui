@@ -15,7 +15,7 @@ export type SportsStandingsTableVariant1Props = {
  * Copy-and-own Tailwind component. Dark-surface variant of the sports
  * standings table.
  */
-export function SportsStandingsTable({ teams }: SportsStandingsTableVariant1Props) {
+export function SportsStandingsTableVariant1Dark({ teams }: SportsStandingsTableVariant1Props) {
   return (
     <table className="w-full max-w-lg border-collapse overflow-hidden rounded-lg border border-gray-800 bg-gray-900 text-sm">
       <thead>
@@ -60,3 +60,6 @@ export function SportsStandingsTable({ teams }: SportsStandingsTableVariant1Prop
     </table>
   )
 }
+
+/** @deprecated Use `SportsStandingsTableVariant1Dark`. Kept so existing imports keep working. */
+export const SportsStandingsTable = SportsStandingsTableVariant1Dark

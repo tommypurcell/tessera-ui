@@ -17,7 +17,7 @@ export type LessonPlaylistVariant2DarkProps = {
  * Copy-and-own Tailwind component. Compact numbered lesson list adapted for
  * dark surfaces.
  */
-export function LessonPlaylist({ lessons, onSelect }: LessonPlaylistVariant2DarkProps) {
+export function LessonPlaylistVariant2Dark({ lessons, onSelect }: LessonPlaylistVariant2DarkProps) {
   return (
     <ol className="flex w-full max-w-sm flex-col gap-1">
       {lessons.map((lesson) => (
@@ -91,3 +91,6 @@ export function LessonPlaylist({ lessons, onSelect }: LessonPlaylistVariant2Dark
     </ol>
   )
 }
+
+/** @deprecated Use `LessonPlaylistVariant2Dark`. Kept so existing imports keep working. */
+export const LessonPlaylist = LessonPlaylistVariant2Dark

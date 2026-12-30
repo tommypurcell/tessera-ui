@@ -19,7 +19,7 @@ const HomeIcon = () => (
  * application-breadcrumbs, which uses plain text segments with dividers
  * rather than pill-shaped chips.
  */
-export function BreadcrumbSegmentedPath({ segments, currentLabel, homeHref = '#' }: BreadcrumbSegmentedPathVariant1Props) {
+export function BreadcrumbSegmentedPathVariant1({ segments, currentLabel, homeHref = '#' }: BreadcrumbSegmentedPathVariant1Props) {
   return (
     <nav aria-label="Breadcrumb">
       <ol className="flex flex-wrap items-center gap-1.5">
@@ -59,3 +59,6 @@ export function BreadcrumbSegmentedPath({ segments, currentLabel, homeHref = '#'
     </nav>
   )
 }
+
+/** @deprecated Use `BreadcrumbSegmentedPathVariant1`. Kept so existing imports keep working. */
+export const BreadcrumbSegmentedPath = BreadcrumbSegmentedPathVariant1

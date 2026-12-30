@@ -1,3 +1,5 @@
+'use client'
+
 import { useRef } from 'react'
 
 export type TabOverflowScrollerTab = {
@@ -19,7 +21,7 @@ const SCROLL_AMOUNT = 160
  * prev/next arrow buttons at both ends — for a fixed set of tabs too wide to
  * fit at once, distinct from application-tabs which assumes all tabs fit.
  */
-export function TabOverflowScroller({ label, tabs, activeId, onSelect }: TabOverflowScrollerVariant1Props) {
+export function TabOverflowScrollerVariant1({ label, tabs, activeId, onSelect }: TabOverflowScrollerVariant1Props) {
   const scrollRef = useRef<HTMLDivElement>(null)
 
   const scrollBy = (amount: number) => {
@@ -89,3 +91,6 @@ export function TabOverflowScroller({ label, tabs, activeId, onSelect }: TabOver
     </div>
   )
 }
+
+/** @deprecated Use `TabOverflowScrollerVariant1`. Kept so existing imports keep working. */
+export const TabOverflowScroller = TabOverflowScrollerVariant1

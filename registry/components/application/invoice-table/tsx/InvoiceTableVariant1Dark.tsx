@@ -33,7 +33,7 @@ const currency = (n: number) => `$${n.toLocaleString(undefined, { minimumFractio
  * dark surfaces, with a computed subtotal/tax/total footer derived from
  * the real `items` array and `taxRate`.
  */
-export function InvoiceTableDark({ invoiceNumber, status, items, taxRate }: InvoiceTableVariant1DarkProps) {
+export function InvoiceTableVariant1Dark({ invoiceNumber, status, items, taxRate }: InvoiceTableVariant1DarkProps) {
   const subtotal = items.reduce((sum, item) => sum + item.quantity * item.unitPrice, 0)
   const tax = subtotal * taxRate
   const total = subtotal + tax
@@ -98,3 +98,6 @@ export function InvoiceTableDark({ invoiceNumber, status, items, taxRate }: Invo
     </div>
   )
 }
+
+/** @deprecated Use `InvoiceTableVariant1Dark`. Kept so existing imports keep working. */
+export const InvoiceTableDark = InvoiceTableVariant1Dark

@@ -20,7 +20,7 @@ export type WorkOrderCardVariant1DarkProps = {
  * Copy-and-own Tailwind component. Work order detail card adapted for dark
  * surfaces.
  */
-export function WorkOrderCard({
+export function WorkOrderCardVariant1Dark({
   orderNumberLabel,
   title,
   statusLabel,
@@ -87,3 +87,6 @@ export function WorkOrderCard({
     </div>
   )
 }
+
+/** @deprecated Use `WorkOrderCardVariant1Dark`. Kept so existing imports keep working. */
+export const WorkOrderCard = WorkOrderCardVariant1Dark

@@ -17,7 +17,7 @@ export type SheetVariant1Props = {
  * a record without leaving the current page. Render conditionally on `open` from your
  * own state and pass real content as `children`.
  */
-export function Sheet({
+export function SheetVariant1({
   open,
   onClose,
   title,
@@ -87,3 +87,6 @@ export function Sheet({
     </div>
   )
 }
+
+/** @deprecated Use `SheetVariant1`. Kept so existing imports keep working. */
+export const Sheet = SheetVariant1

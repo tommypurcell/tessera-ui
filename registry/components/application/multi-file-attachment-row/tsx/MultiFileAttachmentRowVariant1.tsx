@@ -25,7 +25,7 @@ function extensionOf(name: string) {
  * type-badge, filename, and a real human-readable file size computed
  * from bytes — the size label is never hand-typed.
  */
-export function MultiFileAttachmentRow({ files, onRemove }: MultiFileAttachmentRowVariant1Props) {
+export function MultiFileAttachmentRowVariant1({ files, onRemove }: MultiFileAttachmentRowVariant1Props) {
   if (files.length === 0) return null
 
   return (
@@ -58,3 +58,6 @@ export function MultiFileAttachmentRow({ files, onRemove }: MultiFileAttachmentR
     </ul>
   )
 }
+
+/** @deprecated Use `MultiFileAttachmentRowVariant1`. Kept so existing imports keep working. */
+export const MultiFileAttachmentRow = MultiFileAttachmentRowVariant1

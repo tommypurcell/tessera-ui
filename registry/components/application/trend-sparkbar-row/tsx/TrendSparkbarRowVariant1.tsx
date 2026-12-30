@@ -2,7 +2,7 @@ import type { HTMLAttributes } from 'react'
 
 export type TrendDirection = 'up' | 'down' | 'flat'
 
-export type TrendSparkbarRow = {
+export type TrendSparkbarRowVariant1 = {
   id: string
   label: string
   values: number[]
@@ -16,7 +16,7 @@ export type TrendSparkbarRowVariant1Props = Omit<HTMLAttributes<HTMLDivElement>,
   trendHeader?: string
   unitsHeader?: string
   changeHeader?: string
-  rows: TrendSparkbarRow[]
+  rows: TrendSparkbarRowVariant1[]
 }
 
 const directionBarColor: Record<TrendDirection, string> = {
@@ -35,7 +35,7 @@ const directionChangeColor: Record<TrendDirection, string> = {
  * Copy-and-own Tailwind component. Table with an inline mini bar-series column
  * taking a real rows/values contract — pass your own trend data instead of hand-editing markup.
  */
-export function TrendSparkbarRow({
+export function TrendSparkbarRowVariant1({
   className,
   labelHeader = 'Product',
   trendHeader = '7-day trend',
@@ -91,3 +91,6 @@ export function TrendSparkbarRow({
     </div>
   )
 }
+
+/** @deprecated Use `TrendSparkbarRowVariant1`. Kept so existing imports keep working. */
+export const TrendSparkbarRow = TrendSparkbarRowVariant1

@@ -18,7 +18,7 @@ export type CreditCardFormVariant2Props = {
  * preview above the fields, showing the masked number, name, and expiry as
  * they would appear on a physical card.
  */
-export function CreditCardForm({
+export function CreditCardFormVariant2({
   cardNumber,
   maskedLastFour,
   expiry,
@@ -111,3 +111,6 @@ export function CreditCardForm({
     </form>
   )
 }
+
+/** @deprecated Use `CreditCardFormVariant2`. Kept so existing imports keep working. */
+export const CreditCardForm = CreditCardFormVariant2

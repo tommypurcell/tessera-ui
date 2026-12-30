@@ -1,3 +1,5 @@
+'use client'
+
 import { useId, useState, type ReactNode } from 'react'
 
 export type RichTextFormat = 'bold' | 'italic' | 'underline' | 'bulletList' | 'numberedList'

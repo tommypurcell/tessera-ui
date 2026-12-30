@@ -20,7 +20,7 @@ export type ConsentChecklistVariant2Props = {
  * gated here since only required items (not the optional ones) need to be
  * checked; wire your own validation against the required items' checked state.
  */
-export function ConsentChecklist({
+export function ConsentChecklistVariant2({
   title,
   consents,
   onConsentChange,
@@ -83,3 +83,6 @@ export function ConsentChecklist({
     </form>
   )
 }
+
+/** @deprecated Use `ConsentChecklistVariant2`. Kept so existing imports keep working. */
+export const ConsentChecklist = ConsentChecklistVariant2

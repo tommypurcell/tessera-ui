@@ -1,3 +1,5 @@
+'use client'
+
 import { useState } from 'react'
 
 export type CharacterCountTextareaVariant1Props = {
@@ -11,7 +13,7 @@ export type CharacterCountTextareaVariant1Props = {
  * and an over-limit warning derived from the real input length — distinct
  * from a plain textarea, which has no counting or limit-warning behavior.
  */
-export function CharacterCountTextarea({ label, initialValue = '', maxLength }: CharacterCountTextareaVariant1Props) {
+export function CharacterCountTextareaVariant1({ label, initialValue = '', maxLength }: CharacterCountTextareaVariant1Props) {
   const [value, setValue] = useState(initialValue)
   const remaining = maxLength - value.length
   const isOverLimit = remaining < 0
@@ -39,3 +41,6 @@ export function CharacterCountTextarea({ label, initialValue = '', maxLength }: 
     </div>
   )
 }
+
+/** @deprecated Use `CharacterCountTextareaVariant1`. Kept so existing imports keep working. */
+export const CharacterCountTextarea = CharacterCountTextareaVariant1

@@ -16,7 +16,7 @@ export type ComparisonStatPairVariant1Props = {
  * numeric `value`s (not hand-picked) and highlighted with a ring and
  * label.
  */
-export function ComparisonStatPair({ title, left, right }: ComparisonStatPairVariant1Props) {
+export function ComparisonStatPairVariant1({ title, left, right }: ComparisonStatPairVariant1Props) {
   const winner = left.value === right.value ? null : left.value > right.value ? 'left' : 'right'
 
   return (
@@ -49,3 +49,6 @@ export function ComparisonStatPair({ title, left, right }: ComparisonStatPairVar
     </div>
   )
 }
+
+/** @deprecated Use `ComparisonStatPairVariant1`. Kept so existing imports keep working. */
+export const ComparisonStatPair = ComparisonStatPairVariant1

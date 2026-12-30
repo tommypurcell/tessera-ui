@@ -10,7 +10,7 @@ export type MiniStatChipVariant1Props = {
  * card, not an inline pill. Trend arrow direction and color are derived
  * from the real sign of `trendPercent`, never hand-picked independently.
  */
-export function MiniStatChip({ label, value, trendPercent }: MiniStatChipVariant1Props) {
+export function MiniStatChipVariant1({ label, value, trendPercent }: MiniStatChipVariant1Props) {
   const hasTrend = trendPercent !== undefined && trendPercent !== 0
   const isUp = hasTrend && trendPercent > 0
 
@@ -30,3 +30,6 @@ export function MiniStatChip({ label, value, trendPercent }: MiniStatChipVariant
     </span>
   )
 }
+
+/** @deprecated Use `MiniStatChipVariant1`. Kept so existing imports keep working. */
+export const MiniStatChip = MiniStatChipVariant1

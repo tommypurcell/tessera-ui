@@ -9,7 +9,7 @@ export type TableLoadingSkeletonVariant1DarkProps = {
  * match the real column layout, with the header kept intact and a real
  * table structure so the loading state doesn't shift layout on load.
  */
-export function TableLoadingSkeletonDark({ columns, rowWidths, rowCount = rowWidths.length }: TableLoadingSkeletonVariant1DarkProps) {
+export function TableLoadingSkeletonVariant1Dark({ columns, rowWidths, rowCount = rowWidths.length }: TableLoadingSkeletonVariant1DarkProps) {
   return (
     <div className="relative overflow-x-auto rounded-xl border border-gray-700">
       <table className="min-w-full divide-y divide-gray-700" role="status" aria-label="Loading table data">
@@ -39,3 +39,6 @@ export function TableLoadingSkeletonDark({ columns, rowWidths, rowCount = rowWid
     </div>
   )
 }
+
+/** @deprecated Use `TableLoadingSkeletonVariant1Dark`. Kept so existing imports keep working. */
+export const TableLoadingSkeletonDark = TableLoadingSkeletonVariant1Dark

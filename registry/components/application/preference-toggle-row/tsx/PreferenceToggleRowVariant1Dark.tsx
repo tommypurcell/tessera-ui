@@ -17,7 +17,7 @@ export type PreferenceToggleRowVariant1DarkProps = {
  * pairs a label and description with a trailing switch. A locked row renders its
  * switch as non-interactive with reduced-opacity text.
  */
-export function PreferenceToggleRow({ preferences, className }: PreferenceToggleRowVariant1DarkProps) {
+export function PreferenceToggleRowVariant1Dark({ preferences, className }: PreferenceToggleRowVariant1DarkProps) {
   return (
     <div className={`rounded-lg border border-gray-800 bg-gray-900 ${className ?? ''}`}>
       <ul className="divide-y divide-gray-800">
@@ -60,3 +60,6 @@ export function PreferenceToggleRow({ preferences, className }: PreferenceToggle
     </div>
   )
 }
+
+/** @deprecated Use `PreferenceToggleRowVariant1Dark`. Kept so existing imports keep working. */
+export const PreferenceToggleRow = PreferenceToggleRowVariant1Dark

@@ -28,7 +28,7 @@ const directionPath: Record<StatTileDelta['direction'], string> = {
  * Copy-and-own Tailwind component. Single KPI tile with a real label/value/delta
  * contract — pass your own data instead of hand-editing the JSX text.
  */
-export function StatTile({ className, label, value, delta, icon, ...props }: StatTileVariant1Props) {
+export function StatTileVariant1({ className, label, value, delta, icon, ...props }: StatTileVariant1Props) {
   return (
     <article
       className={`flex flex-col gap-4 rounded-lg border border-gray-100 bg-white p-6 ${className ?? ''}`}
@@ -73,3 +73,6 @@ export function StatTile({ className, label, value, delta, icon, ...props }: Sta
     </article>
   )
 }
+
+/** @deprecated Use `StatTileVariant1`. Kept so existing imports keep working. */
+export const StatTile = StatTileVariant1

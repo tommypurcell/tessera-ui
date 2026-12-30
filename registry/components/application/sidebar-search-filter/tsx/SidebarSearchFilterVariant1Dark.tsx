@@ -1,3 +1,5 @@
+'use client'
+
 import { useMemo, useState } from 'react'
 
 export type SidebarNavItemDark = {
@@ -29,7 +31,7 @@ function highlight(label: string, query: string) {
  * live-filters items by label as the user types, highlighting the matched
  * substring and showing a "no matches" message when nothing matches.
  */
-export function SidebarSearchFilterDark({ items, placeholder = 'Filter pages…' }: SidebarSearchFilterVariant1DarkProps) {
+export function SidebarSearchFilterVariant1Dark({ items, placeholder = 'Filter pages…' }: SidebarSearchFilterVariant1DarkProps) {
   const [query, setQuery] = useState('')
   const filtered = useMemo(() => items.filter((item) => item.label.toLowerCase().includes(query.toLowerCase())), [items, query])
 
@@ -72,3 +74,6 @@ export function SidebarSearchFilterDark({ items, placeholder = 'Filter pages…'
     </div>
   )
 }
+
+/** @deprecated Use `SidebarSearchFilterVariant1Dark`. Kept so existing imports keep working. */
+export const SidebarSearchFilterDark = SidebarSearchFilterVariant1Dark

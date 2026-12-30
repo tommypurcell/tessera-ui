@@ -9,7 +9,9 @@ export type StatComparisonRow = {
 }
 
 export type StatComparisonBarsVariant1DarkProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
-  title: string
+  heading?: string
+  /** @deprecated Use `heading`. */
+  title?: string
   rows: StatComparisonRow[]
 }
 
@@ -17,10 +19,10 @@ export type StatComparisonBarsVariant1DarkProps = Omit<HTMLAttributes<HTMLDivEle
  * Copy-and-own Tailwind component. Horizontal category comparison bars
  * taking a real rows contract — pass your own label/value/percent data instead of hand-editing markup.
  */
-export function StatComparisonBarsDark({ className, title, rows, ...props }: StatComparisonBarsVariant1DarkProps) {
+export function StatComparisonBarsVariant1Dark({ className, title: deprecatedTitle, heading = deprecatedTitle, rows, ...props }: StatComparisonBarsVariant1DarkProps) {
   return (
     <div className={`rounded-xl border border-gray-800 bg-gray-900 p-5 ${className ?? ''}`} {...props}>
-      <h3 className="text-sm font-medium text-gray-400">{title}</h3>
+      <h3 className="text-sm font-medium text-gray-400">{heading}</h3>
 
       <div className="mt-4 flex flex-col gap-3">
         {rows.map((row) => (
@@ -38,3 +40,6 @@ export function StatComparisonBarsDark({ className, title, rows, ...props }: Sta
     </div>
   )
 }
+
+/** @deprecated Use `StatComparisonBarsVariant1Dark`. Kept so existing imports keep working. */
+export const StatComparisonBarsDark = StatComparisonBarsVariant1Dark

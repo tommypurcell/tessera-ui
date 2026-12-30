@@ -1,3 +1,5 @@
+'use client'
+
 import { useRef } from 'react'
 
 export type TabOverflowScrollerTab = {
@@ -18,7 +20,7 @@ const SCROLL_AMOUNT = 160
  * Copy-and-own Tailwind component. Horizontally scrollable tab strip with
  * arrow buttons, adapted for dark surfaces.
  */
-export function TabOverflowScroller({
+export function TabOverflowScrollerVariant1Dark({
   label,
   tabs,
   activeId,
@@ -93,3 +95,6 @@ export function TabOverflowScroller({
     </div>
   )
 }
+
+/** @deprecated Use `TabOverflowScrollerVariant1Dark`. Kept so existing imports keep working. */
+export const TabOverflowScroller = TabOverflowScrollerVariant1Dark

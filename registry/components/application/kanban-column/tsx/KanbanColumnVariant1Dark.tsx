@@ -33,7 +33,7 @@ const avatarClasses: Record<KanbanCardDark['tag']['color'], string> = {
  * count badge, tag/assignee-labeled cards, and an add-card affordance. Wire
  * onCardDragStart and your own drop targets to implement reordering.
  */
-export function KanbanColumnDark({ title, dotColor = 'bg-amber-400', cards, onAddCard, onCardDragStart }: KanbanColumnVariant1DarkProps) {
+export function KanbanColumnVariant1Dark({ title, dotColor = 'bg-amber-400', cards, onAddCard, onCardDragStart }: KanbanColumnVariant1DarkProps) {
   return (
     <div className="flex w-72 flex-col rounded-xl border border-gray-800 bg-gray-800/40 p-2.5">
       <div className="flex items-center justify-between gap-2 px-1.5 py-1">
@@ -79,3 +79,6 @@ export function KanbanColumnDark({ title, dotColor = 'bg-amber-400', cards, onAd
     </div>
   )
 }
+
+/** @deprecated Use `KanbanColumnVariant1Dark`. Kept so existing imports keep working. */
+export const KanbanColumnDark = KanbanColumnVariant1Dark

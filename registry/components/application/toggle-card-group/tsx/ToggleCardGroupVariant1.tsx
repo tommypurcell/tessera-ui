@@ -18,7 +18,7 @@ export type ToggleCardGroupVariant1Props = {
  * selected. Richer than a plain radio-group list for choices that need more
  * explanatory copy per option (plans, modes, templates).
  */
-export function ToggleCardGroup({ name, legend, options, value, onChange }: ToggleCardGroupVariant1Props) {
+export function ToggleCardGroupVariant1({ name, legend, options, value, onChange }: ToggleCardGroupVariant1Props) {
   return (
     <fieldset className="grid grid-cols-1 gap-3 sm:grid-cols-3">
       <legend className="sr-only">{legend}</legend>
@@ -53,3 +53,6 @@ export function ToggleCardGroup({ name, legend, options, value, onChange }: Togg
     </fieldset>
   )
 }
+
+/** @deprecated Use `ToggleCardGroupVariant1`. Kept so existing imports keep working. */
+export const ToggleCardGroup = ToggleCardGroupVariant1

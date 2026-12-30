@@ -22,7 +22,7 @@ export type WorkOrderCardVariant1Props = {
  * Distinct from application-milestone-card, which tracks a dated goal with a
  * percentage progress bar rather than a discrete production stage sequence.
  */
-export function WorkOrderCard({
+export function WorkOrderCardVariant1({
   orderNumberLabel,
   title,
   statusLabel,
@@ -89,3 +89,6 @@ export function WorkOrderCard({
     </div>
   )
 }
+
+/** @deprecated Use `WorkOrderCardVariant1`. Kept so existing imports keep working. */
+export const WorkOrderCard = WorkOrderCardVariant1

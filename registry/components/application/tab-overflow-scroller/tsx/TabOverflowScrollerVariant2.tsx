@@ -15,7 +15,7 @@ export type TabOverflowScrollerVariant2Props = {
  * edge-fade gradient signaling more tabs off-screen, relying on native
  * touch/trackpad scrolling instead of arrow buttons.
  */
-export function TabOverflowScroller({ label, tabs, activeId, onSelect }: TabOverflowScrollerVariant2Props) {
+export function TabOverflowScrollerVariant2({ label, tabs, activeId, onSelect }: TabOverflowScrollerVariant2Props) {
   return (
     <div className="relative w-full border-b border-gray-200">
       <div role="tablist" aria-label={label} className="flex gap-1 overflow-x-auto px-1">
@@ -47,3 +47,6 @@ export function TabOverflowScroller({ label, tabs, activeId, onSelect }: TabOver
     </div>
   )
 }
+
+/** @deprecated Use `TabOverflowScrollerVariant2`. Kept so existing imports keep working. */
+export const TabOverflowScroller = TabOverflowScrollerVariant2

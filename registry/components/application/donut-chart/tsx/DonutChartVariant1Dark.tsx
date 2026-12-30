@@ -15,7 +15,7 @@ export type DonutChartVariant1DarkProps = {
  * dark surfaces, with a center total and color-keyed legend — every
  * segment's arc is computed from real values via SVG stroke-dasharray.
  */
-export function DonutChartDark({ title, segments, size = 160 }: DonutChartVariant1DarkProps) {
+export function DonutChartVariant1Dark({ title, segments, size = 160 }: DonutChartVariant1DarkProps) {
   const stroke = 20
   const radius = (size - stroke) / 2
   const circumference = 2 * Math.PI * radius
@@ -68,3 +68,6 @@ export function DonutChartDark({ title, segments, size = 160 }: DonutChartVarian
     </div>
   )
 }
+
+/** @deprecated Use `DonutChartVariant1Dark`. Kept so existing imports keep working. */
+export const DonutChartDark = DonutChartVariant1Dark

@@ -20,7 +20,7 @@ export type ItemVariant1Props = {
  * text block, and a trailing action (link chevron, button, or checkbox). Meant to be
  * stacked inside a divided list container for settings rows, member rows, or option rows.
  */
-export function Item({ icon, avatarSrc, title, description, action = { kind: 'none' }, className }: ItemVariant1Props) {
+export function ItemVariant1({ icon, avatarSrc, title, description, action = { kind: 'none' }, className }: ItemVariant1Props) {
   const media = avatarSrc ? (
     <img src={avatarSrc} alt="" className="h-9 w-9 shrink-0 rounded-full object-cover" />
   ) : icon ? (
@@ -77,3 +77,6 @@ export function Item({ icon, avatarSrc, title, description, action = { kind: 'no
 
   return <div className={rowClassName}>{content}</div>
 }
+
+/** @deprecated Use `ItemVariant1`. Kept so existing imports keep working. */
+export const Item = ItemVariant1

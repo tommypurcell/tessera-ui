@@ -18,7 +18,7 @@ export type TabBarMobileVariant1DarkProps = {
  * icon + label per tab, an active tab shown via color, and an optional numeric
  * badge.
  */
-export function TabBarMobile({ items, className }: TabBarMobileVariant1DarkProps) {
+export function TabBarMobileVariant1Dark({ items, className }: TabBarMobileVariant1DarkProps) {
   return (
     <nav aria-label="Primary" className={`w-full rounded-2xl border border-gray-800 bg-gray-900 shadow-sm ${className ?? ''}`}>
       <ul className="flex items-stretch">
@@ -45,3 +45,6 @@ export function TabBarMobile({ items, className }: TabBarMobileVariant1DarkProps
     </nav>
   )
 }
+
+/** @deprecated Use `TabBarMobileVariant1Dark`. Kept so existing imports keep working. */
+export const TabBarMobile = TabBarMobileVariant1Dark

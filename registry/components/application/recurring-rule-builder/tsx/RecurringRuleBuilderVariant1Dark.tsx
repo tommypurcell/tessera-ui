@@ -28,7 +28,7 @@ export type RecurringRuleBuilderVariant1DarkProps = Omit<HTMLAttributes<HTMLDivE
  * Copy-and-own Tailwind component. Recurring schedule editor taking a real
  * interval/weekdays/end-mode contract — pass your own rule state instead of hand-editing markup.
  */
-export function RecurringRuleBuilderDark({
+export function RecurringRuleBuilderVariant1Dark({
   className,
   interval,
   unit,
@@ -136,3 +136,6 @@ export function RecurringRuleBuilderDark({
     </div>
   )
 }
+
+/** @deprecated Use `RecurringRuleBuilderVariant1Dark`. Kept so existing imports keep working. */
+export const RecurringRuleBuilderDark = RecurringRuleBuilderVariant1Dark

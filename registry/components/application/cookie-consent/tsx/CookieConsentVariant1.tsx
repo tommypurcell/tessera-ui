@@ -12,7 +12,7 @@ export type CookieConsentVariant1Props = {
  * until consent is recorded, and swap in CookieConsentPreferences for the
  * customize flow.
  */
-export function CookieConsent({
+export function CookieConsentVariant1({
   description = "We use cookies to run essential site features and, with your permission, to analyze traffic and personalize content.",
   learnMoreHref = '#',
   onRejectNonEssential,
@@ -58,3 +58,6 @@ export function CookieConsent({
     </div>
   )
 }
+
+/** @deprecated Use `CookieConsentVariant1`. Kept so existing imports keep working. */
+export const CookieConsent = CookieConsentVariant1

@@ -23,7 +23,7 @@ export type CommandVariant1DarkProps = Omit<HTMLAttributes<HTMLElement>, 'childr
  * Copy-and-own Tailwind component. Command palette taking a real groups/items
  * contract — pass your own data instead of hand-editing the JSX text.
  */
-export function CommandDark({ className, placeholder = 'Type a command or search…', groups, onSelect, ...props }: CommandVariant1DarkProps) {
+export function CommandVariant1Dark({ className, placeholder = 'Type a command or search…', groups, onSelect, ...props }: CommandVariant1DarkProps) {
   return (
     <div
       className={`mx-auto max-w-lg overflow-hidden rounded-xl border border-gray-800 bg-gray-900 shadow-2xl ${className ?? ''}`}
@@ -93,3 +93,6 @@ export function CommandDark({ className, placeholder = 'Type a command or search
     </div>
   )
 }
+
+/** @deprecated Use `CommandVariant1Dark`. Kept so existing imports keep working. */
+export const CommandDark = CommandVariant1Dark

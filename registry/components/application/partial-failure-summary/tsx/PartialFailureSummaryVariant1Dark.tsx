@@ -13,7 +13,7 @@ export type PartialFailureSummaryVariant1Props = {
  * Copy-and-own Tailwind component. Dark-surface variant of the partial
  * batch-failure summary.
  */
-export function PartialFailureSummary({ succeeded, failed, errors }: PartialFailureSummaryVariant1Props) {
+export function PartialFailureSummaryVariant1Dark({ succeeded, failed, errors }: PartialFailureSummaryVariant1Props) {
   const total = succeeded + failed
   const successRate = (succeeded / total) * 100
 
@@ -41,3 +41,6 @@ export function PartialFailureSummary({ succeeded, failed, errors }: PartialFail
     </details>
   )
 }
+
+/** @deprecated Use `PartialFailureSummaryVariant1Dark`. Kept so existing imports keep working. */
+export const PartialFailureSummary = PartialFailureSummaryVariant1Dark

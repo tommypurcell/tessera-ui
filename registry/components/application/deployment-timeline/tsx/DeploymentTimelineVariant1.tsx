@@ -18,7 +18,7 @@ export type DeploymentTimelineVariant1Props = {
  * true), and the Rollback action only renders on past deploys, never on
  * the current one.
  */
-export function DeploymentTimeline({ events, onRollback }: DeploymentTimelineVariant1Props) {
+export function DeploymentTimelineVariant1({ events, onRollback }: DeploymentTimelineVariant1Props) {
   return (
     <ol className="flex flex-col">
       {events.map((event, index) => (
@@ -59,3 +59,6 @@ export function DeploymentTimeline({ events, onRollback }: DeploymentTimelineVar
     </ol>
   )
 }
+
+/** @deprecated Use `DeploymentTimelineVariant1`. Kept so existing imports keep working. */
+export const DeploymentTimeline = DeploymentTimelineVariant1

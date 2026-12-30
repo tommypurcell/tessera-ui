@@ -14,7 +14,7 @@ export type SecretRevealFieldVariant2DarkProps = {
  * Copy-and-own Tailwind component. Secret field with a Rotate key action and
  * a rotation-age warning note, adapted for dark surfaces.
  */
-export function SecretRevealField({
+export function SecretRevealFieldVariant2Dark({
   label,
   value,
   revealed,
@@ -127,3 +127,6 @@ export function SecretRevealField({
     </div>
   )
 }
+
+/** @deprecated Use `SecretRevealFieldVariant2Dark`. Kept so existing imports keep working. */
+export const SecretRevealField = SecretRevealFieldVariant2Dark

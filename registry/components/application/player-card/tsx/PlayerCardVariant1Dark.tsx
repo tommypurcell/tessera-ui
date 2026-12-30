@@ -16,7 +16,7 @@ export type PlayerCardVariant1DarkProps = {
  * exactly 3 stats for the even three-column grid, or adjust the grid columns
  * for a different count.
  */
-export function PlayerCardDark({ gamertag, initials, rankTier, stats }: PlayerCardVariant1DarkProps) {
+export function PlayerCardVariant1Dark({ gamertag, initials, rankTier, stats }: PlayerCardVariant1DarkProps) {
   return (
     <div className="w-full max-w-xs overflow-hidden rounded-xl border border-gray-700 bg-gray-900 shadow-sm">
       <div className="flex items-center gap-3 bg-gradient-to-br from-violet-600 to-blue-700 p-4">
@@ -49,3 +49,6 @@ export function PlayerCardDark({ gamertag, initials, rankTier, stats }: PlayerCa
     </div>
   )
 }
+
+/** @deprecated Use `PlayerCardVariant1Dark`. Kept so existing imports keep working. */
+export const PlayerCardDark = PlayerCardVariant1Dark

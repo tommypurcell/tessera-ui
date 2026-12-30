@@ -17,7 +17,7 @@ export type SheetVariant1DarkProps = {
  * a record without leaving the current page. Render conditionally on `open` from your
  * own state and pass real content as `children`.
  */
-export function SheetDark({
+export function SheetVariant1Dark({
   open,
   onClose,
   title,
@@ -87,3 +87,6 @@ export function SheetDark({
     </div>
   )
 }
+
+/** @deprecated Use `SheetVariant1Dark`. Kept so existing imports keep working. */
+export const SheetDark = SheetVariant1Dark

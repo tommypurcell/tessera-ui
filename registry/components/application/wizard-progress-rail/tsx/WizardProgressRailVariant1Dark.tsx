@@ -15,7 +15,7 @@ export type WizardProgressRailVariant1DarkProps = {
  * a connected column of numbered step circles with title/description, where
  * completed steps are click-to-jump links and the current step is highlighted.
  */
-export function WizardProgressRail({ steps, className }: WizardProgressRailVariant1DarkProps) {
+export function WizardProgressRailVariant1Dark({ steps, className }: WizardProgressRailVariant1DarkProps) {
   return (
     <nav aria-label="Setup progress" className={`w-full ${className ?? ''}`}>
       <ol className="flex flex-col">
@@ -81,3 +81,6 @@ export function WizardProgressRail({ steps, className }: WizardProgressRailVaria
     </nav>
   )
 }
+
+/** @deprecated Use `WizardProgressRailVariant1Dark`. Kept so existing imports keep working. */
+export const WizardProgressRail = WizardProgressRailVariant1Dark

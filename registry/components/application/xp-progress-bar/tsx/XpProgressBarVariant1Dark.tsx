@@ -9,7 +9,7 @@ export type XpProgressBarVariant1DarkProps = {
  * Copy-and-own Tailwind component. Level badge and XP progress bar, adapted
  * for dark surfaces.
  */
-export function XpProgressBar({
+export function XpProgressBarVariant1Dark({
   level,
   currentXp,
   xpToNextLevel,
@@ -49,3 +49,6 @@ export function XpProgressBar({
     </div>
   )
 }
+
+/** @deprecated Use `XpProgressBarVariant1Dark`. Kept so existing imports keep working. */
+export const XpProgressBar = XpProgressBarVariant1Dark

@@ -22,7 +22,7 @@ const statusDotClass: Record<WorkOrderRow['statusColor'], string> = {
  * Copy-and-own Tailwind component. Compact list-row variant for scanning
  * many work orders at once — pairs with WorkOrderCard Variant 1's detail view.
  */
-export function WorkOrderCardList({ orders }: WorkOrderCardVariant2Props) {
+export function WorkOrderCardVariant2({ orders }: WorkOrderCardVariant2Props) {
   return (
     <ul className="w-full max-w-md divide-y divide-gray-100 rounded-xl border border-gray-200 bg-white">
       {orders.map((order) => (
@@ -46,3 +46,6 @@ export function WorkOrderCardList({ orders }: WorkOrderCardVariant2Props) {
     </ul>
   )
 }
+
+/** @deprecated Use `WorkOrderCardVariant2`. Kept so existing imports keep working. */
+export const WorkOrderCardList = WorkOrderCardVariant2

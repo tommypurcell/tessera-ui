@@ -25,7 +25,7 @@ const HomeIcon = () => (
  * Uses a native <details>/<summary> disclosure so the menu works without
  * additional script.
  */
-export function BreadcrumbSegmentedPathTruncated({
+export function BreadcrumbSegmentedPathVariant2({
   hiddenSegments,
   visibleSegment,
   currentLabel,
@@ -88,3 +88,6 @@ export function BreadcrumbSegmentedPathTruncated({
     </nav>
   )
 }
+
+/** @deprecated Use `BreadcrumbSegmentedPathVariant2`. Kept so existing imports keep working. */
+export const BreadcrumbSegmentedPathTruncated = BreadcrumbSegmentedPathVariant2

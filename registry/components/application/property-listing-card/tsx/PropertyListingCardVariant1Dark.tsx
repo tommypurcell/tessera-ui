@@ -1,3 +1,5 @@
+'use client'
+
 import { useState } from 'react'
 
 export type PropertyListingCardVariant1DarkProps = {
@@ -16,7 +18,7 @@ const currency = (n: number) => `$${n.toLocaleString()}`
  * Copy-and-own Tailwind component. Real-estate listing card adapted for
  * dark surfaces, with a real toggleable save/heart state.
  */
-export function PropertyListingCardDark({ address, price, beds, baths, sqft, saved = false, onToggleSave }: PropertyListingCardVariant1DarkProps) {
+export function PropertyListingCardVariant1Dark({ address, price, beds, baths, sqft, saved = false, onToggleSave }: PropertyListingCardVariant1DarkProps) {
   const [internalSaved, setInternalSaved] = useState(saved)
 
   function toggleSave() {
@@ -64,3 +66,6 @@ export function PropertyListingCardDark({ address, price, beds, baths, sqft, sav
     </div>
   )
 }
+
+/** @deprecated Use `PropertyListingCardVariant1Dark`. Kept so existing imports keep working. */
+export const PropertyListingCardDark = PropertyListingCardVariant1Dark

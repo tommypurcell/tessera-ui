@@ -29,7 +29,7 @@ const GripIcon = () => (
  * "now playing" + "up next" pattern rather than a general-purpose reorderable
  * list.
  */
-export function DragHandleRow({ items, dropIndicatorIndex }: DragHandleRowVariant1Props) {
+export function DragHandleRowVariant1({ items, dropIndicatorIndex }: DragHandleRowVariant1Props) {
   return (
     <ul className="w-full max-w-sm rounded-xl border border-gray-200 bg-white p-2">
       {items.map((item, index) => (
@@ -52,3 +52,6 @@ export function DragHandleRow({ items, dropIndicatorIndex }: DragHandleRowVarian
     </ul>
   )
 }
+
+/** @deprecated Use `DragHandleRowVariant1`. Kept so existing imports keep working. */
+export const DragHandleRow = DragHandleRowVariant1

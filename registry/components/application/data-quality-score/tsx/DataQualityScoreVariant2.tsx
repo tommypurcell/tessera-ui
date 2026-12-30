@@ -16,7 +16,7 @@ export type DataQualityScoreVariant2Props = {
  * bar with a smaller score ring and pass/fail counts — for surfacing a
  * dataset's quality status inline in a list rather than as a standalone card.
  */
-export function DataQualityScore({
+export function DataQualityScoreVariant2({
   score,
   datasetName,
   passedCount,
@@ -66,3 +66,6 @@ export function DataQualityScore({
     </div>
   )
 }
+
+/** @deprecated Use `DataQualityScoreVariant2`. Kept so existing imports keep working. */
+export const DataQualityScore = DataQualityScoreVariant2

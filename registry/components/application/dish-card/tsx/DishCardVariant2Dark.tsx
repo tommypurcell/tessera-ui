@@ -22,7 +22,7 @@ const spiceLevelLabel: Record<number, string> = {
  * Copy-and-own Tailwind component. Horizontal menu-row dish card adapted for
  * dark surfaces.
  */
-export function DishCard({
+export function DishCardVariant2Dark({
   imageUrl,
   imageAlt,
   name,
@@ -107,3 +107,6 @@ export function DishCard({
     </div>
   )
 }
+
+/** @deprecated Use `DishCardVariant2Dark`. Kept so existing imports keep working. */
+export const DishCard = DishCardVariant2Dark

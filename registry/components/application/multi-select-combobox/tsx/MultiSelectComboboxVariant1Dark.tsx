@@ -1,3 +1,5 @@
+'use client'
+
 import { useId, useMemo, useRef, useState } from 'react'
 
 export type MultiSelectComboboxOption = {
@@ -27,7 +29,7 @@ const DEFAULT_OPTIONS: MultiSelectComboboxOption[] = [
  * multiple checked values, rendered as removable chips inside the input,
  * adapted for dark surfaces.
  */
-export function MultiSelectComboboxDark({
+export function MultiSelectComboboxVariant1Dark({
   label,
   options = DEFAULT_OPTIONS,
   placeholder = 'Search…',
@@ -153,3 +155,6 @@ export function MultiSelectComboboxDark({
     </div>
   )
 }
+
+/** @deprecated Use `MultiSelectComboboxVariant1Dark`. Kept so existing imports keep working. */
+export const MultiSelectComboboxDark = MultiSelectComboboxVariant1Dark

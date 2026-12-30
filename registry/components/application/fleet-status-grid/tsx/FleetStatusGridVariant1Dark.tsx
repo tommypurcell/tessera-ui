@@ -23,7 +23,7 @@ const statusStylesDark: Record<FleetVehicleStatus, { badge: string; dot: string;
  * Copy-and-own Tailwind component. Fleet vehicle tile grid taking a real
  * vehicles contract — pass your own tracking data instead of hand-editing markup.
  */
-export function FleetStatusGridDark({ className, vehicles, ...props }: FleetStatusGridVariant1DarkProps) {
+export function FleetStatusGridVariant1Dark({ className, vehicles, ...props }: FleetStatusGridVariant1DarkProps) {
   return (
     <div className={`grid grid-cols-2 gap-3 sm:grid-cols-3 ${className ?? ''}`} {...props}>
       {vehicles.map((vehicle) => (
@@ -48,3 +48,6 @@ export function FleetStatusGridDark({ className, vehicles, ...props }: FleetStat
     </div>
   )
 }
+
+/** @deprecated Use `FleetStatusGridVariant1Dark`. Kept so existing imports keep working. */
+export const FleetStatusGridDark = FleetStatusGridVariant1Dark

@@ -1,3 +1,5 @@
+'use client'
+
 import { useId, useState } from 'react'
 
 export type ConfirmationInputVariant1DarkProps = {
@@ -15,7 +17,7 @@ export type ConfirmationInputVariant1DarkProps = {
  * the user to type an exact phrase (e.g. a resource name) before the confirm
  * button is enabled. Prevents accidental irreversible actions from a single click.
  */
-export function ConfirmationInputDark({
+export function ConfirmationInputVariant1Dark({
   title,
   description,
   confirmPhrase,
@@ -101,3 +103,6 @@ export function ConfirmationInputDark({
     </div>
   )
 }
+
+/** @deprecated Use `ConfirmationInputVariant1Dark`. Kept so existing imports keep working. */
+export const ConfirmationInputDark = ConfirmationInputVariant1Dark

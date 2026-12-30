@@ -11,7 +11,7 @@ export type XpProgressBarVariant1Props = {
  * it carries level/XP-specific semantics (a level badge and "XP to next
  * level" framing) rather than a generic percentage.
  */
-export function XpProgressBar({ level, currentXp, xpToNextLevel, xpRemainingLabel }: XpProgressBarVariant1Props) {
+export function XpProgressBarVariant1({ level, currentXp, xpToNextLevel, xpRemainingLabel }: XpProgressBarVariant1Props) {
   const percent = Math.min(100, Math.round((currentXp / xpToNextLevel) * 100))
 
   return (
@@ -46,3 +46,6 @@ export function XpProgressBar({ level, currentXp, xpToNextLevel, xpRemainingLabe
     </div>
   )
 }
+
+/** @deprecated Use `XpProgressBarVariant1`. Kept so existing imports keep working. */
+export const XpProgressBar = XpProgressBarVariant1

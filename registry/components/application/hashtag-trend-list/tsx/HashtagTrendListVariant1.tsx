@@ -21,7 +21,7 @@ function formatCount(n: number) {
  * posts") are both derived from the real `trends` array position and
  * `postCount`, never hand-typed per row.
  */
-export function HashtagTrendList({ title, trends }: HashtagTrendListVariant1Props) {
+export function HashtagTrendListVariant1({ title, trends }: HashtagTrendListVariant1Props) {
   return (
     <div className="flex flex-col gap-2 rounded-lg border border-gray-200 bg-white p-4">
       {title ? <h2 className="px-2 text-sm font-medium text-gray-900">{title}</h2> : null}
@@ -43,3 +43,6 @@ export function HashtagTrendList({ title, trends }: HashtagTrendListVariant1Prop
     </div>
   )
 }
+
+/** @deprecated Use `HashtagTrendListVariant1`. Kept so existing imports keep working. */
+export const HashtagTrendList = HashtagTrendListVariant1

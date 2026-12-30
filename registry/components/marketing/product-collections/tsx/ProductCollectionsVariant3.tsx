@@ -1,3 +1,6 @@
+'use client'
+
+import { useId, useState } from 'react'
 import type { HTMLAttributes, ReactNode } from 'react'
 
 export type TesseraComponentState = 'default' | 'loading' | 'empty' | 'error'
@@ -33,6 +36,8 @@ export function ProductCollectionsVariant3({
   errorContent,
   ...props
 }: ProductCollectionsVariant3Props) {
+  const filtersPanelId = useId()
+  const [isFiltersPanelOpen, setIsFiltersPanelOpen] = useState(false)
   const defaultContent = (
     <>
       <section>
@@ -48,7 +53,12 @@ export function ProductCollectionsVariant3({
 
           <div className="mt-8 sm:flex sm:items-center sm:justify-between">
             <div className="block sm:hidden">
-              <button className="flex cursor-pointer items-center gap-2 border-b border-gray-400 pb-1 text-gray-900 transition hover:border-gray-600">
+              <button
+ type="button"
+ aria-expanded={isFiltersPanelOpen}
+ aria-controls={filtersPanelId}
+ onClick={() => setIsFiltersPanelOpen((isOpen) => !isOpen)}
+ className="flex cursor-pointer items-center gap-2 border-b border-gray-400 pb-1 text-gray-900 transition hover:border-gray-600">
                 <span className="text-sm font-medium"> Filters & Sorting </span>
 
                 <svg
@@ -69,7 +79,11 @@ export function ProductCollectionsVariant3({
               </button>
             </div>
 
-            <div className="hidden sm:flex sm:gap-4">
+            <div
+ id={filtersPanelId}
+ className={`${isFiltersPanelOpen ? 'mt-4 flex' : 'hidden'} flex-col gap-4 sm:contents`}
+ >
+ <div className="flex flex-col gap-4 sm:flex sm:flex-row">
               <div className="relative">
                 <details className="group [&_summary::-webkit-details-marker]:hidden">
                   <summary className="flex cursor-pointer items-center gap-2 border-b border-gray-400 pb-1 text-gray-900 transition hover:border-gray-600">
@@ -95,7 +109,7 @@ export function ProductCollectionsVariant3({
                   </summary>
 
                   <div className="z-50 group-open:absolute group-open:top-auto group-open:mt-2 ltr:group-open:start-0">
-                    <div className="w-96 rounded-sm border border-gray-200 bg-white">
+                    <div className="w-96 max-w-[calc(100vw-4rem)] rounded-sm border border-gray-200 bg-white">
                       <header className="flex items-center justify-between p-4">
                         <span className="text-sm text-gray-700"> 0 Selected </span>
 
@@ -188,7 +202,7 @@ export function ProductCollectionsVariant3({
                   </summary>
 
                   <div className="z-50 group-open:absolute group-open:top-auto group-open:mt-2 ltr:group-open:start-0">
-                    <div className="w-96 rounded-sm border border-gray-200 bg-white">
+                    <div className="w-96 max-w-[calc(100vw-4rem)] rounded-sm border border-gray-200 bg-white">
                       <header className="flex items-center justify-between p-4">
                         <span className="text-sm text-gray-700"> The highest price is $600 </span>
 
@@ -231,7 +245,7 @@ export function ProductCollectionsVariant3({
               </div>
             </div>
 
-            <div className="hidden sm:block">
+            <div className="block">
               <label htmlFor="SortBy" className="sr-only">
                 SortBy
               </label>
@@ -243,6 +257,7 @@ export function ProductCollectionsVariant3({
                 <option value="Price, DESC">Price, DESC</option>
                 <option value="Price, ASC">Price, ASC</option>
               </select>
+            </div>
             </div>
           </div>
 

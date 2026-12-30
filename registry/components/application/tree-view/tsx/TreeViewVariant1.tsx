@@ -87,7 +87,7 @@ function TreeViewRow({
  * Copy-and-own Tailwind component. Hierarchical checkbox tree taking a real
  * recursive nodes contract — pass your own data instead of hand-editing markup.
  */
-export function TreeView({ className, label, nodes, onToggleExpand, onToggleCheck, onSelect, ...props }: TreeViewVariant1Props) {
+export function TreeViewVariant1({ className, label, nodes, onToggleExpand, onToggleCheck, onSelect, ...props }: TreeViewVariant1Props) {
   return (
     <div role="tree" aria-label={label} className={`rounded-xl border border-gray-200 bg-white p-2 text-sm ${className ?? ''}`} {...props}>
       {nodes.map((node) => (
@@ -96,3 +96,6 @@ export function TreeView({ className, label, nodes, onToggleExpand, onToggleChec
     </div>
   )
 }
+
+/** @deprecated Use `TreeViewVariant1`. Kept so existing imports keep working. */
+export const TreeView = TreeViewVariant1

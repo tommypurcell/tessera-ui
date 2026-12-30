@@ -22,7 +22,7 @@ export type SavedViewsBarVariant2Props = {
  * starred/favorite indicator and an options chevron on the active view,
  * plus a dashed "New view" affordance.
  */
-export function SavedViewsBar({
+export function SavedViewsBarVariant2({
   views,
   activeId,
   onSelect,
@@ -110,3 +110,6 @@ export function SavedViewsBar({
     </div>
   )
 }
+
+/** @deprecated Use `SavedViewsBarVariant2`. Kept so existing imports keep working. */
+export const SavedViewsBar = SavedViewsBarVariant2

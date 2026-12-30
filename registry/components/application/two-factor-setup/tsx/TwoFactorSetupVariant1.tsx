@@ -1,3 +1,5 @@
+'use client'
+
 import { useRef, useState, type ClipboardEvent, type KeyboardEvent } from 'react'
 
 export type TwoFactorSetupVariant1Props = {
@@ -15,7 +17,7 @@ export type TwoFactorSetupVariant1Props = {
  * copy the manual secret, enter the 6-digit code from the authenticator app (reuses
  * the InputOTP interaction pattern), then reveal one-time recovery codes.
  */
-export function TwoFactorSetup({ secret, recoveryCodes, onVerify, onCopySecret, onDownloadCodes, onCopyCodes, className }: TwoFactorSetupVariant1Props) {
+export function TwoFactorSetupVariant1({ secret, recoveryCodes, onVerify, onCopySecret, onDownloadCodes, onCopyCodes, className }: TwoFactorSetupVariant1Props) {
   const [values, setValues] = useState<string[]>(() => Array.from({ length: 6 }, () => ''))
   const inputs = useRef<Array<HTMLInputElement | null>>([])
 
@@ -142,3 +144,6 @@ export function TwoFactorSetup({ secret, recoveryCodes, onVerify, onCopySecret, 
     </div>
   )
 }
+
+/** @deprecated Use `TwoFactorSetupVariant1`. Kept so existing imports keep working. */
+export const TwoFactorSetup = TwoFactorSetupVariant1

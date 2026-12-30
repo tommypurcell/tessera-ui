@@ -14,7 +14,7 @@ export type ServiceReminderRowVariant1Props = {
  * application-sync-status-row since it tracks mileage-based service
  * intervals rather than data-sync recency.
  */
-export function ServiceReminderRow({
+export function ServiceReminderRowVariant1({
   serviceName,
   dueAtLabel,
   remainingLabel,
@@ -77,3 +77,6 @@ export function ServiceReminderRow({
     </div>
   )
 }
+
+/** @deprecated Use `ServiceReminderRowVariant1`. Kept so existing imports keep working. */
+export const ServiceReminderRow = ServiceReminderRowVariant1

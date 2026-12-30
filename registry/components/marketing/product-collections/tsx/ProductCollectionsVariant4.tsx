@@ -1,3 +1,6 @@
+'use client'
+
+import { useId, useState } from 'react'
 import type { HTMLAttributes, ReactNode } from 'react'
 
 export type TesseraComponentState = 'default' | 'loading' | 'empty' | 'error'
@@ -33,6 +36,8 @@ export function ProductCollectionsVariant4({
   errorContent,
   ...props
 }: ProductCollectionsVariant4Props) {
+  const filtersPanelId = useId()
+  const [isFiltersPanelOpen, setIsFiltersPanelOpen] = useState(false)
   const defaultContent = (
     <>
       <section>
@@ -47,7 +52,12 @@ export function ProductCollectionsVariant4({
           </header>
 
           <div className="mt-8 block lg:hidden">
-            <button className="flex cursor-pointer items-center gap-2 border-b border-gray-400 pb-1 text-gray-900 transition hover:border-gray-600">
+            <button
+ type="button"
+ aria-expanded={isFiltersPanelOpen}
+ aria-controls={filtersPanelId}
+ onClick={() => setIsFiltersPanelOpen((isOpen) => !isOpen)}
+ className="flex cursor-pointer items-center gap-2 border-b border-gray-400 pb-1 text-gray-900 transition hover:border-gray-600">
               <span className="text-sm font-medium"> Filters & Sorting </span>
 
               <svg
@@ -65,7 +75,7 @@ export function ProductCollectionsVariant4({
           </div>
 
           <div className="mt-4 lg:mt-8 lg:grid lg:grid-cols-4 lg:items-start lg:gap-8">
-            <div className="hidden space-y-4 lg:block">
+            <div id={filtersPanelId} className={`${isFiltersPanelOpen ? 'block' : 'hidden'} space-y-4 lg:block`}>
               <div>
                 <label htmlFor="SortBy" className="block text-xs font-medium text-gray-700">
                   {' '}

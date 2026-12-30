@@ -1,3 +1,5 @@
+'use client'
+
 import { useState, type ReactNode } from 'react'
 
 export type ConditionalFieldGroupVariant1DarkProps = {
@@ -15,7 +17,7 @@ export type ConditionalFieldGroupVariant1DarkProps = {
  * with a connecting rail; when unchecked, an optional helper description
  * explains the fallback behavior instead.
  */
-export function ConditionalFieldGroup({ label, description, defaultChecked = false, children, onToggle, className }: ConditionalFieldGroupVariant1DarkProps) {
+export function ConditionalFieldGroupVariant1Dark({ label, description, defaultChecked = false, children, onToggle, className }: ConditionalFieldGroupVariant1DarkProps) {
   const [checked, setChecked] = useState(defaultChecked)
 
   return (
@@ -41,3 +43,6 @@ export function ConditionalFieldGroup({ label, description, defaultChecked = fal
     </div>
   )
 }
+
+/** @deprecated Use `ConditionalFieldGroupVariant1Dark`. Kept so existing imports keep working. */
+export const ConditionalFieldGroup = ConditionalFieldGroupVariant1Dark

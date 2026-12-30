@@ -1,3 +1,5 @@
+'use client'
+
 import { useState } from 'react'
 
 export type FileTreeNode =
@@ -86,7 +88,7 @@ function TreeNode({ node }: { node: FileTreeNode }) {
  * explorer with indent guides. Folders expand/collapse independently; files render
  * as real links and support an aria-current="page" state for the active file.
  */
-export function FileTree({ nodes, className }: FileTreeVariant1DarkProps) {
+export function FileTreeVariant1Dark({ nodes, className }: FileTreeVariant1DarkProps) {
   return (
     <div className={`rounded-lg border border-gray-800 bg-gray-900 p-2 ${className ?? ''}`}>
       <ul role="tree" aria-label="Project files" className="flex flex-col text-sm">
@@ -97,3 +99,6 @@ export function FileTree({ nodes, className }: FileTreeVariant1DarkProps) {
     </div>
   )
 }
+
+/** @deprecated Use `FileTreeVariant1Dark`. Kept so existing imports keep working. */
+export const FileTree = FileTreeVariant1Dark

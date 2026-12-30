@@ -2,7 +2,9 @@ import type { HTMLAttributes, ReactNode } from 'react'
 
 export type DialogVariant1DarkProps = Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'title'> & {
   icon?: ReactNode
-  title: string
+  heading?: string
+  /** @deprecated Use `heading`. */
+  title?: string
   description: string
   cancelLabel?: string
   confirmLabel: string
@@ -14,10 +16,11 @@ export type DialogVariant1DarkProps = Omit<HTMLAttributes<HTMLDivElement>, 'chil
  * Copy-and-own Tailwind component. Confirmation dialog taking a real
  * title/description/action-label contract — pass your own copy and handlers.
  */
-export function DialogDark({
+export function DialogVariant1Dark({
   className,
   icon,
-  title,
+  title: deprecatedTitle,
+  heading = deprecatedTitle,
   description,
   cancelLabel = 'Cancel',
   confirmLabel,
@@ -44,7 +47,7 @@ export function DialogDark({
         ) : null}
         <div className="min-w-0 flex-1">
           <h2 id="dialog-title" className="text-base font-semibold text-white">
-            {title}
+            {heading}
           </h2>
           <p id="dialog-description" className="mt-1.5 text-sm leading-relaxed text-gray-400">
             {description}
@@ -67,3 +70,6 @@ export function DialogDark({
     </div>
   )
 }
+
+/** @deprecated Use `DialogVariant1Dark`. Kept so existing imports keep working. */
+export const DialogDark = DialogVariant1Dark

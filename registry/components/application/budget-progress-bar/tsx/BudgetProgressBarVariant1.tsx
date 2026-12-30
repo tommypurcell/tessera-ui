@@ -13,7 +13,7 @@ const currency = (n: number) => `$${n.toLocaleString(undefined, { minimumFractio
  * plus an explicit "$X over budget" label, never a bar that silently
  * clips past its container.
  */
-export function BudgetProgressBar({ label, spent, budget }: BudgetProgressBarVariant1Props) {
+export function BudgetProgressBarVariant1({ label, spent, budget }: BudgetProgressBarVariant1Props) {
   const pct = budget === 0 ? 0 : (spent / budget) * 100
   const isOverBudget = spent > budget
   const overspend = spent - budget
@@ -40,3 +40,6 @@ export function BudgetProgressBar({ label, spent, budget }: BudgetProgressBarVar
     </div>
   )
 }
+
+/** @deprecated Use `BudgetProgressBarVariant1`. Kept so existing imports keep working. */
+export const BudgetProgressBar = BudgetProgressBarVariant1

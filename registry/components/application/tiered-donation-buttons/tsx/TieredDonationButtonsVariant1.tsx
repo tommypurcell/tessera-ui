@@ -20,7 +20,7 @@ export type TieredDonationButtonsVariant1Props = {
  * application-variant-selector since each option carries a price and a
  * real-world impact description rather than a product variant.
  */
-export function TieredDonationButtons({
+export function TieredDonationButtonsVariant1({
   tiers,
   selectedTierId,
   onSelectTier,
@@ -85,3 +85,6 @@ export function TieredDonationButtons({
     </div>
   )
 }
+
+/** @deprecated Use `TieredDonationButtonsVariant1`. Kept so existing imports keep working. */
+export const TieredDonationButtons = TieredDonationButtonsVariant1
