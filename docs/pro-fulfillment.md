@@ -2,6 +2,9 @@
 
 Today every Pro file is in the public repo and the npm package, so a buyer pays for something they can already download. This doc picks how Pro gets delivered after a Stripe purchase.
 
+> Update 2026-12-31: option B is now built too, without a database (`docs/pro-tokens.md`). Buyers get
+> both: the repo invite (A) and a Pro token that unlocks `npx tessera-ui add` (B).
+
 ## Options
 
 |              | A. Private GitHub repo, automatic invite                                                                                                         | B. Licence key gates the CLI and registry                               | C. Download link by email                           |

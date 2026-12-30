@@ -26,6 +26,10 @@ export const proSourceLocked = checkoutReady
 // the same value as the webhook's PRO_REPO). Pro files keep the same paths there.
 export const PRO_REPOSITORY_URL = `https://github.com/${process.env.NEXT_PUBLIC_PRO_REPO || 'tommypurcell-mobile-apps/tessera-ui-pro'}`
 
+// The Pro server (the `fulfillment/` Vercel project): trades a checkout for a Pro token and
+// serves Pro source to `npx tessera-ui add` for a token holder.
+export const PRO_API_URL = (process.env.NEXT_PUBLIC_PRO_API || 'https://tessera-ui-fulfillment.vercel.app').replace(/\/$/, '')
+
 // "$59" style label. Whole dollars only, so no decimals.
 export function formatPrice(amount, currency = pricing.currency) {
   return new Intl.NumberFormat('en-US', { style: 'currency', currency, maximumFractionDigits: 0 }).format(amount)

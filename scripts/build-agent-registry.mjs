@@ -362,6 +362,18 @@ function toManifest(registryEntry, registryDirectory) {
       props,
       screenshotUrl: screenshotUrl(registryEntry.name, variant.id),
       files: isSourceWithheld ? [] : buildSourceArtifact(registryDirectory, registryEntry.name, variant),
+      // Where a Pro token holder's CLI finds the withheld source: the same path in the private repo.
+      ...(isSourceWithheld
+        ? {
+            proSource: [
+              {
+                format: 'tsx',
+                filename: `${variant.id}.tsx`,
+                repositoryPath: path.posix.join('registry/components', repositoryPath, variant.source.tsx),
+              },
+            ],
+          }
+        : {}),
     }
   })
   const files = variantFiles.flatMap((variant) =>
@@ -395,7 +407,7 @@ function toManifest(registryEntry, registryDirectory) {
     access: {
       tier: registryEntry.tier ?? 'free',
       note: isSourceWithheld
-        ? `${registryEntry.name} is a Tessera Pro component. Get Pro at ${publicSiteUrl}/pricing. Buyers copy it from ${PRO_REPOSITORY_URL} (registry/components/${repositoryPath}).`
+        ? `${registryEntry.name} is a Tessera Pro component. Get Pro at ${publicSiteUrl}/pricing. Have Pro? Run \`npx tessera-ui login <your Pro token>\` once, then add it again. It is also in ${PRO_REPOSITORY_URL} (registry/components/${repositoryPath}).`
         : 'Source files are listed in `files`.',
     },
     intent: {

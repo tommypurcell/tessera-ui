@@ -1,6 +1,7 @@
 import Link from 'next/link'
 
 import '../../pricing/pricing.css'
+import ProToken from './ProToken'
 import TrackPurchase from './TrackPurchase'
 
 export const metadata = {
@@ -17,10 +18,11 @@ export default function ThanksPage() {
       <header className="pr-hero">
         <h1>You have Pro.</h1>
         <p>
-          Thank you. Stripe has emailed your receipt. Pro access goes to the GitHub username you
-          gave at checkout, usually within a day.
+          Thank you. Stripe has emailed your receipt. Your Pro token is below, and the GitHub
+          username you gave at checkout gets access to the Pro repo, usually within a day.
         </p>
       </header>
+      <ProToken />
       <div className="pr-thanks-actions">
         <Link href="/pro" className="pr-cta pr-cta--solid">
           Browse Pro components

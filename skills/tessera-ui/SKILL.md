@@ -253,14 +253,41 @@ For an iOS or SwiftUI project, read `/llms-ios.txt` (or `/registry/ios.json` and
 `avoidWhen` / `accessibility` fields plus `requirements.minIOS`, `files[].role` and
 `integration.extract`.
 
-1. Check `requirements.minIOS` against the project's deployment target before choosing.
-2. Copy only files whose role is `component`, `app` or `shader`; skip `demo` files.
-3. Most pieces are recorded demo apps: keep the types in `integration.extract`, drop the scripted
-   finger and timeline helpers, and remove the `@main` App struct if the project already has one.
+Install with the CLI from the folder that holds the `.xcodeproj` (or `Package.swift`):
+
+```bash
+npx tessera-ui@latest search "tab bar" --swift
+npx tessera-ui@latest info --swift liquid-tab-bar
+npx tessera-ui@latest add --swift liquid-tab-bar --yes
+```
+
+Inside an Xcode project folder with no `package.json`, `--swift` is implied; `--web` forces web
+components. `add` copies the piece into `<app folder>/Tessera/<Piece>/`, never edits the
+`.xcodeproj`, comments out the piece's `@main` when the app already has one, warns when the
+project's deployment target is below `requirements.minIOS`, and prints the assets to add and the
+types to use. Read its output:
+
+1. "already in your target" means Xcode 16 picked the folder up. Otherwise it tells the user to
+   drag the folder into the Xcode sidebar once; you cannot do that step for them.
+2. A "names already exist in your project" warning lists redeclarations. Several pieces share
+   recording helpers (`Reel`, `FingerDot`). Rename one side or mark it `private`, then build.
+3. Many pieces are recorded demo apps: use the types in `integration.extract`, and drop the
+   scripted finger and timeline helpers once the view is wired to real state.
 4. Add the listed `requirements.assets`; free pieces need no Swift packages.
 5. Apply the `accessibility` notes (the demos do not handle Reduce Motion), then build in Xcode.
 
-`npx tessera-ui add --swift <slug>` is planned and not available yet; paste the files for now.
+## Tessera Pro
+
+Pro components and Pro SwiftUI pieces need the buyer's Pro token. Without one, `add` stops with
+the pricing link and writes nothing: tell the user, do not look for the source elsewhere.
+
+```bash
+npx tessera-ui@latest login <token>   # once per machine; or set TESSERA_PRO_TOKEN
+npx tessera-ui@latest whoami
+```
+
+The token is shown on the page Stripe returns to after checkout. Never write it into the
+project, a commit or a log.
 
 ## Troubleshoot
 

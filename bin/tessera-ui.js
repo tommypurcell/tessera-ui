@@ -13,6 +13,25 @@ import { findDesignDoc, importDesignDoc } from '../scripts/theme/import-design.m
 import { renderThemeCss, linkThemeCss } from '../scripts/theme/eject.mjs'
 import { applyThemeToDirectory } from '../scripts/theme/apply.mjs'
 import { mergeTokens, pruneTokens, flattenTokens } from '../scripts/theme/tokens.mjs'
+import {
+  clearProToken,
+  fetchProFile,
+  proApiUrl,
+  proRequiredMessage,
+  readProToken,
+  saveProToken,
+  verifyProToken,
+} from './pro-access.js'
+import {
+  buildSwiftInstallPlan,
+  findSwiftProject,
+  printReconciliation,
+  printSwiftNextSteps,
+  printSwiftPlan,
+  reconcileWithProject,
+  scoreSwiftPiece,
+  withoutEntryPoint,
+} from './swift-install.js'
 
 const packageRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const packageJson = JSON.parse(fs.readFileSync(path.join(packageRoot, 'package.json'), 'utf8'))
@@ -40,6 +59,9 @@ function fail(message) {
   process.exitCode = 1
 }
 
+// Flags that never take a value, so `add --swift liquid-tab-bar` keeps its piece name.
+const booleanFlags = new Set(['swift', 'ios', 'web', 'keep-main'])
+
 function parseArgs(args) {
   const options = {}
   const positionals = []
@@ -52,6 +74,8 @@ function parseArgs(args) {
     const [key, inlineValue] = value.slice(2).split('=', 2)
     if (inlineValue !== undefined) {
       options[key] = inlineValue
+    } else if (booleanFlags.has(key)) {
+      options[key] = true
     } else if (args[index + 1] && !args[index + 1].startsWith('--')) {
       options[key] = args[index + 1]
       index += 1
@@ -107,6 +131,10 @@ async function fetchResponse(url) {
   return response
 }
 
+function unknownSwiftPieceMessage(slug) {
+  return `unknown SwiftUI piece '${slug}'. Run \`tessera-ui list --swift\` to see them all, or add --web for a web component.`
+}
+
 function registryClient(options) {
   const { cwd, config } = projectContext(options)
   const baseUrl = registryUrl(options, config)
@@ -124,6 +152,23 @@ function registryClient(options) {
           throw new Error(`unsafe registry file path '${relativePath}'`)
         }
         return Buffer.from(await (await fetchResponse(`${baseUrl}/${relativePath}`)).arrayBuffer())
+      },
+      async swiftIndex() {
+        return (await fetchResponse(`${baseUrl}/ios.json`)).json()
+      },
+      async swiftPiece(slug) {
+        const response = await fetch(`${baseUrl}/ios/${encodeURIComponent(slug)}.json`).catch(() => null)
+        if (!response?.ok) {
+          throw new Error(unknownSwiftPieceMessage(slug))
+        }
+        return response.json()
+      },
+      // null when the registry does not publish this file (Pro source is withheld).
+      async swiftFile(slug, filename) {
+        const response = await fetch(`${baseUrl}/ios/${encodeURIComponent(slug)}/${encodeURIComponent(filename)}`, {
+          headers: { 'user-agent': `tessera-ui/${packageJson.version}` },
+        }).catch(() => null)
+        return response?.ok ? Buffer.from(await response.arrayBuffer()) : null
       },
     }
   }
@@ -152,6 +197,20 @@ function registryClient(options) {
         throw new Error(`registry source is missing or unsafe: ${relativePath}`)
       }
       return fs.readFileSync(absolutePath)
+    },
+    async swiftIndex() {
+      return readJson(path.join(root, 'ios.json'))
+    },
+    async swiftPiece(slug) {
+      const filePath = path.join(root, 'ios', `${slug}.json`)
+      if (!/^[a-z0-9-]+$/.test(slug) || !fs.existsSync(filePath)) {
+        throw new Error(unknownSwiftPieceMessage(slug))
+      }
+      return readJson(filePath)
+    },
+    async swiftFile(slug, filename) {
+      const filePath = path.join(root, 'ios', slug, path.basename(filename))
+      return fs.existsSync(filePath) ? fs.readFileSync(filePath) : null
     },
   }
 }
@@ -442,11 +501,12 @@ async function buildInstallPlan(client, id, options) {
   }
   const component = componentWithScreenshots(await client.component(id))
   // Pro pieces on sale are published without source (scripts/build-agent-registry.mjs).
-  if (component.access?.tier === 'pro' && !component.files.length) {
-    throw new Error(component.access.note)
+  const isSourceWithheld = component.access?.tier === 'pro' && !component.files.length
+  const { cwd, config } = projectContext(options)
+  if (isSourceWithheld) {
+    return buildProInstallPlan(component, options, cwd, config)
   }
   const variant = await chooseVariant(component, options.variant)
-  const { cwd, config } = projectContext(options)
   const format =
     options.format ??
     (config?.typescript === false
@@ -467,6 +527,28 @@ async function buildInstallPlan(client, id, options) {
     destination: safeDestination(cwd, componentDirectory, path.basename(sourceFile.path)),
   }))
   return { cwd, component, variant, files, dependencies: npmDependencies(component) }
+}
+
+// A Pro component on sale: the registry lists where its source lives (variant.proSource) but
+// not the source. With a Pro token the files come from the Pro server instead.
+async function buildProInstallPlan(component, options, cwd, config) {
+  if (!readProToken()) {
+    throw new Error(proRequiredMessage(component.title))
+  }
+  const variant = await chooseVariant(component, options.variant)
+  const sourceFiles = (variant.proSource ?? []).filter((file) => file.format === 'tsx')
+  if (!sourceFiles.length) {
+    throw new Error(`${component.id} lists no Pro source yet. Update the CLI: npx tessera-ui@latest`)
+  }
+  if (options.format && options.format !== 'tsx') {
+    throw new Error(`${component.id} is a Pro component and installs as TSX. Its HTML is on ${publicSiteUrl}${component.page ?? ''}`)
+  }
+  const componentDirectory = options.directory ?? config?.componentDirectory ?? 'components/ui'
+  const files = sourceFiles.map((sourceFile) => ({
+    sourceFile: { path: sourceFile.repositoryPath, proRepositoryPath: sourceFile.repositoryPath },
+    destination: safeDestination(cwd, componentDirectory, sourceFile.filename),
+  }))
+  return { cwd, component, variant, files, dependencies: npmDependencies(component), proApi: proApiUrl(options, config) }
 }
 
 function printPlan(plan) {
@@ -501,6 +583,53 @@ async function commandPlan(client, id, options) {
   printPlan(plan)
 }
 
+// Writes downloaded files into the project. Returns false when the user aborts.
+// Conflicts: `--overwrite` always wins (explicit intent, skip diff/prompt entirely).
+// Otherwise show a diff and let the user choose per-file instead of hard-failing.
+async function writeDownloadedFiles(cwd, downloaded, options) {
+  const toWrite = []
+  for (const file of downloaded) {
+    const { destination, content } = file
+    if (!fs.existsSync(destination) || options.overwrite) {
+      toWrite.push({ destination, content })
+      continue
+    }
+    const existing = fs.readFileSync(destination, 'utf8')
+    const incoming = content.toString('utf8')
+    if (existing === incoming) {
+      console.log(`\n${path.relative(cwd, destination)} is already up to date.`)
+      continue
+    }
+    console.log(`\n${path.relative(cwd, destination)} already exists and differs:\n`)
+    console.log(diffLines(existing, incoming))
+    const choice = options.yes
+      ? 'k'
+      : await askChoice(
+          '\nKeep yours (k) / overwrite (o) / write alongside as .new (n) / abort (a)? [k] ',
+          ['k', 'o', 'n', 'a'],
+          'k',
+        )
+    if (choice === 'a') {
+      console.log('\nAborted. No files were written.')
+      return false
+    }
+    if (choice === 'o') {
+      toWrite.push({ destination, content })
+    } else if (choice === 'n') {
+      toWrite.push({ destination: `${destination}.new`, content })
+    } else {
+      console.log(`Kept ${path.relative(cwd, destination)} unchanged.`)
+    }
+  }
+
+  for (const { destination, content } of toWrite) {
+    fs.mkdirSync(path.dirname(destination), { recursive: true })
+    fs.writeFileSync(destination, content)
+    console.log(`Installed ${path.relative(cwd, destination)}`)
+  }
+  return true
+}
+
 async function commandAdd(client, id, options) {
   const plan = await buildInstallPlan(client, id, options)
   printPlan(plan)
@@ -513,7 +642,9 @@ async function commandAdd(client, id, options) {
 
   const downloaded = []
   for (const file of plan.files) {
-    const content = await client.file(file.sourceFile.path)
+    const content = file.sourceFile.proRepositoryPath
+      ? await fetchProFile(plan.proApi, readProToken(), file.sourceFile.proRepositoryPath)
+      : await client.file(file.sourceFile.path)
     const actualHash = crypto.createHash('sha256').update(content).digest('hex')
     if (file.sourceFile.sha256 && actualHash !== file.sourceFile.sha256) {
       throw new Error(`checksum mismatch for ${file.sourceFile.path}`)
@@ -521,47 +652,8 @@ async function commandAdd(client, id, options) {
     downloaded.push({ ...file, content })
   }
 
-  // Conflicts: `--overwrite` always wins (explicit intent, skip diff/prompt entirely).
-  // Otherwise show a diff and let the user choose per-file instead of hard-failing.
-  const toWrite = []
-  for (const file of downloaded) {
-    const { destination, content } = file
-    if (!fs.existsSync(destination) || options.overwrite) {
-      toWrite.push({ destination, content })
-      continue
-    }
-    const existing = fs.readFileSync(destination, 'utf8')
-    const incoming = content.toString('utf8')
-    if (existing === incoming) {
-      console.log(`\n${path.relative(plan.cwd, destination)} is already up to date.`)
-      continue
-    }
-    console.log(`\n${path.relative(plan.cwd, destination)} already exists and differs:\n`)
-    console.log(diffLines(existing, incoming))
-    const choice = options.yes
-      ? 'k'
-      : await askChoice(
-          '\nKeep yours (k) / overwrite (o) / write alongside as .new (n) / abort (a)? [k] ',
-          ['k', 'o', 'n', 'a'],
-          'k',
-        )
-    if (choice === 'a') {
-      return console.log('\nAborted. No files were written.')
-    }
-    if (choice === 'o') {
-      toWrite.push({ destination, content })
-    } else if (choice === 'n') {
-      const sideBySide = `${destination}.new`
-      toWrite.push({ destination: sideBySide, content })
-    } else {
-      console.log(`Kept ${path.relative(plan.cwd, destination)} unchanged.`)
-    }
-  }
-
-  for (const { destination, content } of toWrite) {
-    fs.mkdirSync(path.dirname(destination), { recursive: true })
-    fs.writeFileSync(destination, content)
-    console.log(`Installed ${path.relative(plan.cwd, destination)}`)
+  if (!(await writeDownloadedFiles(plan.cwd, downloaded, options))) {
+    return
   }
   installDependencies(plan.cwd, plan.dependencies, options)
   console.log(`Done. The component source is yours to edit.`)
@@ -937,6 +1029,149 @@ async function commandValidate(client, id, options) {
   }
 }
 
+// --- SwiftUI pieces (`--swift`) ------------------------------------------------------------
+
+// Swift mode: asked for with --swift/--ios, or the folder is an Apple project and not a web one.
+function isSwiftMode(options) {
+  if (options.swift || options.ios) {
+    return true
+  }
+  if (options.web) {
+    return false
+  }
+  const { cwd } = projectContext(options)
+  return !fs.existsSync(path.join(cwd, 'package.json')) && Boolean(findSwiftProject(cwd))
+}
+
+// Accepts "liquid-tab-bar" or the registry name "ios-liquid-tab-bar".
+function swiftSlug(id) {
+  if (!id) {
+    throw new Error('provide a SwiftUI piece, for example: tessera-ui add --swift liquid-tab-bar')
+  }
+  return id.replace(/^ios-/, '')
+}
+
+async function commandSwiftList(client, query, options) {
+  const { pieces } = await client.swiftIndex()
+  const listedPieces = query
+    ? pieces
+        .map((piece) => ({ ...piece, score: scoreSwiftPiece(piece, query) }))
+        .filter((piece) => piece.score > 0)
+        .sort((left, right) => right.score - left.score || left.title.localeCompare(right.title))
+        .slice(0, Number(options.limit ?? 8))
+    : pieces
+  if (options.json) {
+    return console.log(JSON.stringify(listedPieces, null, 2))
+  }
+  if (!listedPieces.length) {
+    return console.log('No matching SwiftUI pieces found.')
+  }
+  listedPieces.forEach((piece) => {
+    console.log(`${piece.slug}\t${piece.title}\t${piece.tier} · iOS ${piece.minIOS}+`)
+    if (query) {
+      console.log(`   ${piece.description}`)
+      console.log(`   Preview: ${publicSiteUrl}/ios/${piece.slug}`)
+      console.log(`   Install: npx tessera-ui@latest add --swift ${piece.slug}`)
+    }
+  })
+}
+
+async function commandSwiftInfo(client, id, options) {
+  const piece = await client.swiftPiece(swiftSlug(id))
+  if (options.json) {
+    return console.log(JSON.stringify(piece, null, 2))
+  }
+  console.log(`${piece.title} (${piece.slug}) · SwiftUI · ${piece.tier} · iOS ${piece.requirements.minIOS}+`)
+  console.log(piece.description)
+  console.log(`\nUse when:\n${piece.useWhen.map((item) => `- ${item}`).join('\n')}`)
+  console.log(`\nAvoid when:\n${piece.avoidWhen.map((item) => `- ${item}`).join('\n')}`)
+  console.log(`\nFiles:\n${piece.files.map((file) => `- ${path.basename(file.path)} (${file.role}, ${file.lines} lines)`).join('\n')}`)
+  console.log(`\nPreview: ${publicSiteUrl}/ios/${piece.slug}`)
+  console.log(`Install: npx tessera-ui@latest add --swift ${piece.slug}`)
+}
+
+async function commandSwiftAdd(client, id, options) {
+  const slug = swiftSlug(id)
+  const piece = await client.swiftPiece(slug)
+  const { cwd, config } = projectContext(options)
+  const plan = buildSwiftInstallPlan({ cwd, config, options, piece })
+  printSwiftPlan(plan)
+  if (options['dry-run']) {
+    return console.log('\nDry run complete. No files were written.')
+  }
+
+  // Free pieces come from the registry. Pro pieces come from it too while Pro is in preview;
+  // once Pro is on sale the registry stops publishing them and the Pro token unlocks them.
+  const downloaded = []
+  for (const { file, destination } of plan.files) {
+    let content = await client.swiftFile(slug, path.basename(file.path))
+    if (!content) {
+      if (piece.tier !== 'pro') {
+        throw new Error(`the registry is missing ${file.path} for ${slug}.`)
+      }
+      const proToken = readProToken()
+      if (!proToken) {
+        throw new Error(proRequiredMessage(piece.title))
+      }
+      content = await fetchProFile(proApiUrl(options, config), proToken, `registry/ios/${slug}/${file.path}`)
+    }
+    if (plan.removesEntryPoint && file.path.endsWith('.swift')) {
+      const source = content.toString('utf8')
+      const sourceWithoutEntryPoint = withoutEntryPoint(source)
+      plan.removedEntryPoint ||= sourceWithoutEntryPoint !== source
+      content = Buffer.from(sourceWithoutEntryPoint, 'utf8')
+    }
+    downloaded.push({ destination, content })
+  }
+
+  if (!options.yes && !(await ask('\nInstall this piece? (y/N) '))) {
+    return console.log('\nNo files were written. Re-run with --yes to skip confirmation.')
+  }
+  const reconciliation = reconcileWithProject(plan, downloaded)
+  if (!(await writeDownloadedFiles(cwd, reconciliation.files, options))) {
+    return
+  }
+  printReconciliation(plan, reconciliation)
+  console.log('Done. The Swift source is yours to edit.')
+  printSwiftNextSteps(plan)
+}
+
+// --- Tessera Pro (`login`, `logout`, `whoami`) -----------------------------------------------
+
+async function commandLogin(tokenArgument, options) {
+  const { config } = projectContext(options)
+  let proToken = typeof tokenArgument === 'string' ? tokenArgument.trim() : ''
+  if (!proToken && process.stdin.isTTY && process.stdout.isTTY) {
+    const terminal = readline.createInterface({ input: process.stdin, output: process.stdout })
+    proToken = (await terminal.question('Paste your Tessera Pro token: ')).trim()
+    terminal.close()
+  }
+  if (!proToken) {
+    throw new Error(`provide your Pro token: tessera-ui login <token>. No token yet? ${publicSiteUrl}/pricing`)
+  }
+  const { plan } = await verifyProToken(proApiUrl(options, config), proToken)
+  const savedPath = saveProToken(proToken)
+  console.log(`Tessera Pro unlocked (${plan}). Token saved to ${savedPath}`)
+  console.log('Every Pro component and SwiftUI piece now installs with `tessera-ui add`.')
+}
+
+function commandLogout() {
+  console.log(clearProToken() ? 'Removed the saved Pro token.' : 'No saved Pro token.')
+  if (process.env.TESSERA_PRO_TOKEN) {
+    console.log('TESSERA_PRO_TOKEN is still set in this shell.')
+  }
+}
+
+async function commandWhoami(options) {
+  const { config } = projectContext(options)
+  const proToken = readProToken()
+  if (!proToken) {
+    return console.log(`Free. Pro pieces need a token: ${publicSiteUrl}/pricing, then \`tessera-ui login <token>\`.`)
+  }
+  const { plan } = await verifyProToken(proApiUrl(options, config), proToken)
+  console.log(`Tessera Pro (${plan}).`)
+}
+
 function help() {
   console.log(`Tessera UI ${packageJson.version}
 
@@ -950,6 +1185,10 @@ Commands:
   preview <id>         Get the screenshot for a component variant
   plan <id>            Preview files and dependencies
   add <id>             Download component source into your project
+  add --swift <piece>  Copy a SwiftUI piece into your Xcode project (automatic inside one)
+  login <token>        Unlock Tessera Pro pieces with the token from your purchase
+  logout               Forget the saved Pro token
+  whoami               Show whether this machine has Pro
   validate <id>        Check that a selected component is installed
   theme <subcommand>   Scan/import your design tokens and apply them to components
                          scan     Scan the project → tessera-theme.proposed.json for agent review
@@ -960,6 +1199,9 @@ Commands:
                          apply    Rewrite installed components to read your theme's CSS vars
 
 Options:
+  --swift              list/search/info/plan/add: SwiftUI pieces instead of web components
+  --web                Force web components inside an Xcode project folder
+  --keep-main          add --swift: leave the piece's @main in place
   --variant <id>       Select a component variant
   --section <id>       list/search: only one section (e.g. charts, form-inputs; see /llms.txt)
   --format <tsx|html>  Select the source format
@@ -992,6 +1234,21 @@ try {
     commandInit(options)
   } else if (command === 'theme') {
     commandTheme(positionals[1], positionals[2], options)
+  } else if (command === 'login') {
+    await commandLogin(id, options)
+  } else if (command === 'logout') {
+    commandLogout()
+  } else if (command === 'whoami') {
+    await commandWhoami(options)
+  } else if (['list', 'search', 'info', 'plan', 'add'].includes(command) && isSwiftMode(options)) {
+    const client = registryClient(options)
+    if (command === 'list' || command === 'search') {
+      await commandSwiftList(client, command === 'search' ? id : null, options)
+    } else if (command === 'info') {
+      await commandSwiftInfo(client, id, options)
+    } else {
+      await commandSwiftAdd(client, id, command === 'plan' ? { ...options, 'dry-run': true } : options)
+    }
   } else {
     const client = registryClient(options)
     if (command === 'list') {
