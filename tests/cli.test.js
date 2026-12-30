@@ -789,3 +789,41 @@ test('a second SwiftUI piece shares identical helpers, renames a taken filename 
   assert.match(third.stdout, /Reel {2}\(also in Demo\/Tessera\/First\/Reel\.swift\)/)
   assert.doesNotMatch(third.stdout, /@main was commented out/)
 })
+
+test('login --github reads Pro source with the buyer own gh login, and says so when GitHub refuses', async () => {
+  const registry = lockedRegistry()
+  const cwd = xcodeProject()
+  // A stand-in `gh`: answers for the Pro repo and one file, refuses everything else.
+  const binDirectory = fs.mkdtempSync(path.join(os.tmpdir(), 'tessera-ui-gh-'))
+  fs.writeFileSync(
+    path.join(binDirectory, 'gh'),
+    `#!/bin/sh
+case "$*" in
+  *"repos/owner/pro-repo --jq"*) echo owner/pro-repo ;;
+  *"repos/owner/pro-repo/contents/registry/ios/liquid-tab-bar/swift/LiquidTabBarApp.swift"*) printf 'import SwiftUI\\nstruct LiquidTabBar: View { var body: some View { Text("bar") } }\\n' ;;
+  *) echo "HTTP 404" >&2; exit 1 ;;
+esac
+`,
+    { mode: 0o755 },
+  )
+  const environment = {
+    TESSERA_UI_CONFIG_DIR: fs.mkdtempSync(path.join(os.tmpdir(), 'tessera-ui-config-')),
+    PATH: `${binDirectory}${path.delimiter}${process.env.PATH}`,
+  }
+  const run = cliWith({ ...environment, TESSERA_PRO_REPO: 'owner/pro-repo' })
+
+  assert.match((await run(['login', '--github'], cwd)).stdout, /unlocked through your GitHub access/)
+  assert.match((await run(['whoami'], cwd)).stdout, /through your GitHub access to owner\/pro-repo/)
+  await run(['add', '--swift', 'liquid-tab-bar', '--yes', '--registry', registry], cwd)
+  assert.match(
+    fs.readFileSync(path.join(cwd, 'Demo', 'Tessera', 'LiquidTabBar', 'LiquidTabBarApp.swift'), 'utf8'),
+    /struct LiquidTabBar: View/,
+  )
+
+  const refused = cliWith({ ...environment, TESSERA_UI_CONFIG_DIR: fs.mkdtempSync(path.join(os.tmpdir(), 'tessera-ui-config-')), TESSERA_PRO_REPO: 'owner/another-repo' })
+  await assert.rejects(refused(['login', '--github'], cwd), (error) => {
+    assert.match(error.stderr, /GitHub would not let this account read owner\/another-repo/)
+    assert.match(error.stderr, /Accept the invitation/)
+    return true
+  })
+})

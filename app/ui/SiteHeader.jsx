@@ -238,8 +238,8 @@ export default function SiteHeader() {
             <Github className="size-4" aria-hidden="true" />
           </a>
           <ThemeToggle />
-          <button type="button" onClick={() => setOpen(true)} className="inline-flex items-center gap-2 rounded-md border border-gray-200 bg-white px-3 py-2 text-sm text-gray-600 hover:bg-gray-50" aria-label="Open search">
-            <Search className="size-4" /> <span>Search</span><span className="hidden items-center gap-1 sm:inline-flex lg:hidden xl:inline-flex"><Keycap>⌘</Keycap><Keycap>K</Keycap></span>
+          <button type="button" onClick={() => setOpen(true)} className="inline-flex items-center justify-center gap-2 rounded-md border border-gray-200 bg-white px-3 py-2 text-sm text-gray-600 hover:bg-gray-50 max-[419px]:size-9 max-[419px]:p-0" aria-label="Open search">
+            <Search className="size-4" /> <span className="max-[419px]:hidden">Search</span><span className="hidden items-center gap-1 sm:inline-flex lg:hidden xl:inline-flex"><Keycap>⌘</Keycap><Keycap>K</Keycap></span>
           </button>
           <button type="button" onClick={() => setMenuOpen(!menuOpen)} className="rounded-md p-2 lg:hidden" aria-expanded={menuOpen} aria-label="Toggle navigation"><Menu className="size-5" /></button>
         </div>

@@ -283,6 +283,7 @@ the pricing link and writes nothing: tell the user, do not look for the source e
 
 ```bash
 npx tessera-ui@latest login <token>   # once per machine; or set TESSERA_PRO_TOKEN
+npx tessera-ui@latest login --github  # no token: uses the buyer's gh login and their Pro repo invite
 npx tessera-ui@latest whoami
 ```
 

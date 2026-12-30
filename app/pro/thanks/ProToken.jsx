@@ -80,7 +80,10 @@ export default function ProToken() {
           {isCopied ? 'Copied' : 'Copy'}
         </button>
       </div>
-      <p className="pr-token-help">Save this page or the command: the token is your key to Pro on any machine.</p>
+      <p className="pr-token-help">
+        Bookmark this page: it shows your token again any time. If you ever lose both, run{' '}
+        <code>npx tessera-ui login --github</code> with the GitHub account you gave at checkout.
+      </p>
     </section>
   )
 }

@@ -55,9 +55,13 @@ Then publish the CLI (`npm publish`, version 0.3.0 or later) and set each SwiftU
 
 ## Limits, on purpose
 
-- A buyer who loses the thanks page link has no self-serve way to get the token again. Their
-  Stripe receipt has the session; make the token by hand (`createToken(sessionId, secret)`), or
-  add an email step later.
+- A lost token has two ways back, both self-serve: the thanks page link shows it again, and
+  `npx tessera-ui login --github` skips the token. That command checks that the buyer's own
+  `gh` login can read the private Pro repo (they were invited at checkout) and from then on
+  `add` reads Pro files with `gh api`, straight from GitHub. Nothing of theirs reaches our
+  server, and the webhook removing them from the repo (refund, plan ended) turns it off.
+  A buyer with neither the link nor a GitHub invite needs a hand-made token:
+  `createToken(sessionId, secret)` with the session id from their Stripe payment.
 - A token can be shared. It is tied to one purchase, so a refund kills it for everyone using it.
 - No rate limit in the function. Add a Vercel firewall rule on `/api/pro/*` if it gets hammered.
 

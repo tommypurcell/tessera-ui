@@ -19,6 +19,7 @@ import {
   proApiUrl,
   proRequiredMessage,
   readProToken,
+  saveGithubAccess,
   saveProToken,
   verifyProToken,
 } from './pro-access.js'
@@ -60,7 +61,7 @@ function fail(message) {
 }
 
 // Flags that never take a value, so `add --swift liquid-tab-bar` keeps its piece name.
-const booleanFlags = new Set(['swift', 'ios', 'web', 'keep-main'])
+const booleanFlags = new Set(['swift', 'ios', 'web', 'keep-main', 'github'])
 
 function parseArgs(args) {
   const options = {}
@@ -1139,6 +1140,11 @@ async function commandSwiftAdd(client, id, options) {
 // --- Tessera Pro (`login`, `logout`, `whoami`) -----------------------------------------------
 
 async function commandLogin(tokenArgument, options) {
+  if (options.github) {
+    const savedPath = saveGithubAccess()
+    console.log(`Tessera Pro unlocked through your GitHub access. Saved to ${savedPath}`)
+    return console.log('Pro pieces now install with `tessera-ui add`, read from the Pro repo by your own `gh` login.')
+  }
   const { config } = projectContext(options)
   let proToken = typeof tokenArgument === 'string' ? tokenArgument.trim() : ''
   if (!proToken && process.stdin.isTTY && process.stdout.isTTY) {
@@ -1147,7 +1153,9 @@ async function commandLogin(tokenArgument, options) {
     terminal.close()
   }
   if (!proToken) {
-    throw new Error(`provide your Pro token: tessera-ui login <token>. No token yet? ${publicSiteUrl}/pricing`)
+    throw new Error(
+      `provide your Pro token: tessera-ui login <token>. Lost it? tessera-ui login --github. No Pro yet? ${publicSiteUrl}/pricing`,
+    )
   }
   const { plan } = await verifyProToken(proApiUrl(options, config), proToken)
   const savedPath = saveProToken(proToken)
@@ -1187,6 +1195,7 @@ Commands:
   add <id>             Download component source into your project
   add --swift <piece>  Copy a SwiftUI piece into your Xcode project (automatic inside one)
   login <token>        Unlock Tessera Pro pieces with the token from your purchase
+  login --github       Unlock Pro with the GitHub account you gave at checkout (needs the gh CLI)
   logout               Forget the saved Pro token
   whoami               Show whether this machine has Pro
   validate <id>        Check that a selected component is installed
