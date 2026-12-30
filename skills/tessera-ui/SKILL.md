@@ -15,11 +15,12 @@ project.
 - Inspect the worktree before writing. Preserve unrelated and existing changes.
 - Prefer `npx tessera-ui@latest`; do not add `tessera-ui` as a runtime dependency.
 - Use JSON output for discovery and planning when parsing results programmatically.
-- `add` scans and proposes a theme automatically on the first install in a project with no
-  configured theme (see "Match the project's design") — you do not need to run `theme scan`
-  yourself first. It still only takes effect once, though: review and confirm it (or let `add`
-  prompt for confirmation) so later installs inherit the right brand instead of guessing.
-- Select an explicit variant in non-interactive sessions.
+- `add` scans the project and writes a theme PROPOSAL on the first install in a project with no
+  configured theme (see "Match the project's design"). It scans before copying the component and
+  never confirms the proposal itself: review it, then run `tessera-ui theme confirm` and
+  `tessera-ui theme eject` so later installs inherit the brand.
+- Without `--variant`, `add`/`plan` use the first variant and print which one. Pass `--variant`
+  to choose another.
 - Preview the exact destinations and dependencies before installation.
 - When a destination file already exists and differs, `add` prints a diff and asks you to choose
   per file — read the diff before choosing. Do not pass `--overwrite` to skip that review unless
@@ -51,13 +52,14 @@ Never replace an existing `tessera-ui.json` automatically. Read it and honor its
 does **not** read the project's colors, spacing, typography, or existing components. Installed
 components therefore ship neutral defaults until a theme is confirmed.
 
-**`add` handles this automatically the first time.** When a project has no confirmed theme and no
-proposal already pending review, `add` scans the project (or imports a design doc, if one exists)
-before writing the component, shows the proposed tokens, and asks once whether to use them —
-`--yes` accepts the proposal non-interactively so agent sessions are not blocked. Declining leaves
-the reviewable proposal file in place and still installs the requested component; it does not
-block the install either way. After that first confirmation, every later `add` reuses the
-confirmed theme silently — no further prompts.
+**`add` proposes a theme the first time, but never confirms it.** When a project has no confirmed
+theme and no proposal already pending review, `add` scans the project (or imports a design doc, if
+one exists) before writing the component, so the component being installed cannot skew the scan
+(the component directory is never counted, and `rounded-full` is not a radius). It writes
+`tessera-theme.proposed.json`, prints the proposed tokens, and tells you to run
+`tessera-ui theme confirm` then `tessera-ui theme eject`. Until you confirm, the proposal is inert
+and the component renders its neutral defaults. Once a theme is confirmed, every later `add`
+refreshes `theme.css` and links it into the global stylesheet (pass `--no-link` to skip the link).
 
 Run the steps below yourself only when you want to review or correct the theme *before* the first
 `add` (e.g. the user already gave you brand colors, or you want to catch a wrong guess before it's
@@ -110,7 +112,8 @@ after the Tailwind import. This is idempotent and skips a stylesheet that alread
 and nothing renders differently. `add`'s behavior depends on theme state: with a confirmed theme
 it refreshes `theme.css` automatically; with an unconfirmed proposal already pending (from a prior
 `theme scan` you haven't reviewed yet) it reminds you to run `theme confirm` rather than guessing;
-with neither, it runs the scan itself and asks (see above).
+with neither, it scans and writes a proposal for you to confirm (see above). Once a theme is
+confirmed, `add` also links `theme.css` into the global stylesheet (`--no-link` skips that).
 
 Registry components ship with literal palette classes (e.g. `bg-indigo-600`), so a freshly
 installed component does not read the theme variables until you rewrite it. After installing
@@ -135,10 +138,16 @@ npx tessera-ui@latest theme apply --all-colors           # brand every palette c
 
 After `theme apply` plus an imported `theme.css`, installed components inherit the brand.
 
-Only skip theming intentionally (e.g. pass `--yes` through an install without reviewing the
-proposal, or answer "no" when `add` asks) when the user explicitly wants the neutral defaults, or
-the project has no discernible design system yet — otherwise let `add`'s automatic first-run scan
-handle it.
+Only skip theming intentionally (e.g. leave the proposal unconfirmed) when the user explicitly
+wants the neutral defaults, or the project has no discernible design system yet — otherwise review
+`add`'s first-run proposal and confirm it.
+
+`theme apply` keeps `rounded-full`/`rounded-none` untouched and maps each size (`rounded-sm` ..
+`rounded-3xl`) to its own `--radius-<size>` variable derived from the brand radius. `--colors
+teal,blue` rewrites every shade 50-950 of those hues, with any variant prefix (`hover:`, `focus:`,
+`group-hover:`, ...), `ring-`/`from-`/`via-`/`to-`/`border-`/`shadow-` utilities and `/50` opacity
+suffixes: shades 500+ become the brand color, lighter tints become the brand mixed with white.
+Every `colors.*` token in the theme is emitted as `--color-<name>` in `theme.css`.
 
 ## Discover the exact component
 
@@ -269,14 +278,14 @@ For an iOS or SwiftUI project, read `/llms-ios.txt` (or `/registry/ios.json` and
   or have the user provide a `design.md`.
 - If `theme confirm` reports no proposal, run `theme scan` first; if `theme eject` reports no active
   theme, run `theme confirm` first.
-- If the CLI requires a variant, rerun `info <component-id> --json` and pass one returned variant
-  with `--variant`.
+- If the default (first) variant is not the one you want, rerun `info <component-id> --json` and
+  pass a returned variant with `--variant`.
 - If a destination exists and differs, read the printed diff and choose deliberately — keep the
   local file, overwrite it, or write the incoming source alongside as `.new` for manual merging.
   Use `--overwrite` to skip the diff and always replace, only with clear authorization.
-- If `add` reports "No theme configured yet" and then asks to confirm proposed tokens, review what
-  it found before accepting; if it reports "No tokens detected yet", the scan found nothing to
-  confirm — the component still installs, and theming can be set up later with `theme scan`.
+- If `add` reports "No theme configured yet" and prints proposed tokens, review them and run
+  `theme confirm`; if it reports "No tokens detected yet", the scan found nothing to confirm — the
+  component still installs, and theming can be set up later with `theme scan`.
 - If the packaged registry is unavailable, reinstall the npm package or use an approved hosted
   registry through `--registry-url` or `TESSERA_UI_REGISTRY_URL`.
 - If dependency installation fails, keep the copied source, report the failed package-manager

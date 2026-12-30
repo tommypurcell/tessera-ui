@@ -14,7 +14,8 @@ Real gotchas found in the repo. Add one line each time something bites. Do not a
 - iOS `registry.json` stores a `lines` count per Swift file. `registry:ios` fails when the file changed and the count did not.
 - iOS preview video must be 1.5 MB or less (`build-ios-registry.mjs`).
 - `scripts/ios/record-sim.sh` points at projects outside this repo (`~/Documents/motion-lab/SwiftUI`, `~/Documents/ios apps/...`).
-- Agent skill installs run `theme scan` on the first `add` in a project. See `reference/theme-system.md`.
+- Agent skill installs run `theme scan` on the first `add` in a project, BEFORE copying the component and without auto-confirming (it used to scan after the copy and picked the installed card's bg-rose-600 and rounded-full as the brand). See `reference/theme-system.md`.
+- `text-[var(--x)]`, `border-[var(--x)]`, `ring-[var(--x)]` are ambiguous in Tailwind (size/width vs color); `theme apply` emits `text-[color:var(--x)]` for those prefixes.
 - `record-sim.sh` swaps `FingerDot` for a view with no properties, so a demo that calls `FingerDot(pressed: ...)` fails to build in the recording (and the stale app then fails to install). Call `FingerDot()` only.
 - Simulator recordings are variable frame rate: no frames while the screen is still. Seeking the raw `.mov` with `-ss` lands on the next changed frame, so `build-media.sh` takes posters from the finished loop.
 - A piece whose demo is a pure function of time can skip the Simulator: `scripts/ios/render-frames.sh` renders it with ImageRenderer on macOS at an exact 60 fps (hinge-split-view, 13 s in ~20 s). The Swift must compile for macOS too (no UIKit), and a preview with its own device mockup leaves out `preview.frame` so the site draws no iPhone bezel.

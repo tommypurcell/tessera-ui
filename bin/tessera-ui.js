@@ -156,19 +156,114 @@ function registryClient(options) {
   }
 }
 
+// Words people type that the registry spells differently. Each entry expands a query word (or a
+// two-word phrase) into the registry's own vocabulary, so "navbar" finds the header components.
+const SEARCH_SYNONYMS = {
+  navbar: ['header', 'navigation'],
+  'nav bar': ['header', 'navigation'],
+  'menu bar': ['header', 'navigation'],
+  nav: ['header', 'navigation'],
+  topbar: ['header', 'navigation'],
+  'top bar': ['header', 'navigation'],
+  menu: ['navigation', 'dropdown'],
+  hero: ['banner'],
+  'hero section': ['banner'],
+  reviews: ['review', 'rating', 'testimonial'],
+  review: ['rating', 'testimonial'],
+  testimonials: ['testimonial', 'rating', 'review'],
+  testimonial: ['rating', 'review'],
+  stars: ['rating'],
+  drawer: ['sheet', 'cart'],
+  sheet: ['drawer', 'cart'],
+  sidebar: ['navigation', 'drawer'],
+  modal: ['dialog', 'overlay'],
+  popup: ['dialog', 'overlay'],
+  toast: ['notification', 'alert'],
+  cta: ['call', 'action'],
+  faq: ['accordion', 'question'],
+  tabs: ['tab', 'navigation'],
+  signup: ['register', 'form'],
+  login: ['sign', 'form', 'authentication'],
+  checkout: ['cart', 'payment', 'order'],
+  basket: ['cart'],
+  footer: ['footers'],
+}
+
+// Curated first answers for the most common intents, ranked above everything the scorer finds.
+// Ids that are not in the (section-filtered) registry are ignored.
+const SEARCH_PINNED_RESULTS = {
+  navbar: ['marketing-headers'],
+  'nav bar': ['marketing-headers'],
+  'menu bar': ['marketing-headers'],
+  topbar: ['marketing-headers'],
+  reviews: ['application-rating-summary-header', 'application-rating-distribution'],
+  testimonials: ['application-rating-summary-header', 'application-rating-distribution'],
+}
+
+// Lowercase words with a trailing plural "s"/"es" removed, so "reviews" matches "review".
+function searchWords(text) {
+  return text
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter(Boolean)
+    .map((word) => (word.length > 3 ? word.replace(/(?:es|s)$/, '') : word))
+}
+
+// A query word and its synonyms. The word itself weighs more than what it expands to.
+function expandQuery(query) {
+  const normalized = query.toLowerCase().trim().replace(/\s+/g, ' ')
+  const weights = new Map()
+  const addTerms = (terms, weight) =>
+    terms.forEach((term) =>
+      searchWords(term).forEach((word) =>
+        weights.set(word, Math.max(weights.get(word) ?? 0, weight)),
+      ),
+    )
+  for (const [phrase, synonyms] of Object.entries(SEARCH_SYNONYMS)) {
+    if (phrase.includes(' ') && new RegExp(`\\b${phrase}\\b`).test(normalized)) {
+      addTerms(synonyms, 0.7)
+    }
+  }
+  for (const token of normalized.split(' ').filter(Boolean)) {
+    addTerms([token], 1)
+    addTerms(SEARCH_SYNONYMS[token] ?? [], 0.7)
+  }
+  return weights
+}
+
+// Title/id words beat category words, which beat the "use for" list, which beats the summary.
+// `strong` marks components matching in the id, title or category, so those rank above
+// components that only mention a word in prose.
 function scoreComponent(component, query) {
-  const tokens = query.toLowerCase().trim().split(/\s+/).filter(Boolean)
-  const title = `${component.id} ${component.title}`.toLowerCase()
-  const intent = component.useFor.join(' ').toLowerCase()
-  const haystack = [component.summary, component.category, intent].join(' ').toLowerCase()
-  return tokens.reduce(
-    (score, token) =>
-      score +
-      (title.includes(token) ? 8 : 0) +
-      (intent.includes(token) ? 4 : 0) +
-      (haystack.includes(token) ? 1 : 0),
-    0,
-  )
+  const weights = expandQuery(query)
+  const titleWords = new Set(searchWords(`${component.id} ${component.title}`))
+  const categoryWords = new Set(searchWords(component.category ?? ''))
+  const intentWords = new Set(searchWords((component.useFor ?? []).join(' ')))
+  const summaryWords = new Set(searchWords(component.summary ?? ''))
+  const normalizedQuery = query.toLowerCase().trim().replace(/\s+/g, ' ')
+  const pinnedPosition = Object.entries(SEARCH_PINNED_RESULTS)
+    .filter(([phrase]) => new RegExp(`\\b${phrase}\\b`).test(normalizedQuery))
+    .flatMap(([, ids]) => ids)
+    .indexOf(component.id)
+  let score = pinnedPosition === -1 ? 0 : 1000 - pinnedPosition
+  let strong = pinnedPosition !== -1
+  for (const [word, weight] of weights) {
+    if (titleWords.has(word)) {
+      score += 10 * weight
+      strong = true
+    }
+    if (categoryWords.has(word)) {
+      score += 5 * weight
+      strong = true
+    }
+    if (intentWords.has(word)) {
+      score += 3 * weight
+    }
+    if (summaryWords.has(word)) {
+      score += 1 * weight
+    }
+  }
+  return { score, strong }
 }
 
 async function ask(question) {
@@ -234,33 +329,35 @@ function diffLines(oldText, newText) {
   return out.join('\n')
 }
 
-async function chooseVariant(component, requestedVariant) {
+// With no --variant the first variant is used and said out loud (on stderr under --json, so the
+// JSON on stdout stays parseable), so agents and scripts never stall on a prompt.
+function chooseVariant(component, requestedVariant, options = {}) {
   const selected = component.variants.find((item) => item.id === requestedVariant)
   if (requestedVariant && !selected) {
     throw new Error(
       `unknown variant '${requestedVariant}'. Available: ${component.variants.map((item) => item.id).join(', ')}`,
     )
   }
-  if (selected || component.variants.length === 1) {
-    return selected ?? component.variants[0]
+  if (selected) {
+    return { variant: selected, defaulted: false }
   }
-  if (!process.stdin.isTTY || !process.stdout.isTTY) {
-    throw new Error(
-      `select a variant with --variant. Available: ${component.variants.map((item) => item.id).join(', ')}`,
-    )
+  const variant = component.variants[0]
+  const defaulted = component.variants.length > 1
+  if (defaulted) {
+    const note =
+      `No --variant given: using '${variant.id}' (1 of ${component.variants.length}). ` +
+      `Others: ${component.variants
+        .slice(1)
+        .map((item) => item.id)
+        .join(', ')}. ` +
+      'Pass --variant <id> to choose.'
+    if (options.json) {
+      console.error(note)
+    } else {
+      console.log(note)
+    }
   }
-  console.log('Available variants:')
-  component.variants.forEach((item, index) =>
-    console.log(`  ${index + 1}. ${item.id} — ${item.summary}`),
-  )
-  const terminal = readline.createInterface({ input: process.stdin, output: process.stdout })
-  const answer = await terminal.question('Select a variant number: ')
-  terminal.close()
-  const variant = component.variants[Number(answer) - 1]
-  if (!variant) {
-    throw new Error('invalid variant selection')
-  }
-  return variant
+  return { variant, defaulted }
 }
 
 function safeDestination(cwd, directory, filename) {
@@ -313,14 +410,22 @@ function installDependencies(cwd, dependencies, options) {
   }
 }
 
+// create-next-app --src-dir (and similar) keeps everything under src/, so components belong there.
+function defaultComponentDirectory(cwd) {
+  const usesSourceDirectory = ['src/app', 'src/components', 'src/pages'].some((candidate) =>
+    fs.existsSync(path.join(cwd, candidate)),
+  )
+  return usesSourceDirectory ? 'src/components/ui' : 'components/ui'
+}
+
 function commandInit(options) {
-  const { configPath } = projectContext(options)
+  const { cwd, configPath } = projectContext(options)
   if (fs.existsSync(configPath)) {
     throw new Error(`${configPath} already exists; refusing to overwrite it.`)
   }
   const config = {
     schemaVersion: 1,
-    componentDirectory: options.directory ?? 'components/ui',
+    componentDirectory: options.directory ?? defaultComponentDirectory(cwd),
     typescript: options.typescript !== 'false',
     tailwind: options.tailwind !== 'false',
     aliases: { components: options.alias ?? '@/components' },
@@ -347,10 +452,19 @@ async function commandSearch(client, query, options) {
     throw new Error('--limit must be a positive integer')
   }
   const results = componentsInSection(index.components, options.section)
-    .map((component) => ({ ...component, score: scoreComponent(component, query) }))
-    .filter((component) => component.score > 0)
-    .sort((left, right) => right.score - left.score || left.title.localeCompare(right.title))
+    .map((component) => {
+      const { score, strong } = scoreComponent(component, query)
+      return { component, score, strong }
+    })
+    .filter((candidate) => candidate.score > 0)
+    .sort(
+      (left, right) =>
+        Number(right.strong) - Number(left.strong) ||
+        right.score - left.score ||
+        left.component.title.localeCompare(right.component.title),
+    )
     .slice(0, limit)
+    .map(({ component, score }) => ({ ...component, score }))
   if (options.json) {
     return console.log(JSON.stringify(results, null, 2))
   }
@@ -396,7 +510,7 @@ async function commandPreview(client, id, options) {
     throw new Error('provide a component id.')
   }
   const component = componentWithScreenshots(await client.component(id))
-  const variant = await chooseVariant(component, options.variant)
+  const { variant } = chooseVariant(component, options.variant, options)
 
   let localPath
   if (options.save !== undefined) {
@@ -445,7 +559,7 @@ async function buildInstallPlan(client, id, options) {
   if (component.access?.tier === 'pro' && !component.files.length) {
     throw new Error(component.access.note)
   }
-  const variant = await chooseVariant(component, options.variant)
+  const { variant, defaulted } = chooseVariant(component, options.variant, options)
   const { cwd, config } = projectContext(options)
   const format =
     options.format ??
@@ -461,12 +575,21 @@ async function buildInstallPlan(client, id, options) {
   if (!sourceFiles.length) {
     throw new Error(`${variant.id} does not provide ${format} source.`)
   }
-  const componentDirectory = options.directory ?? config?.componentDirectory ?? 'components/ui'
+  const componentDirectory =
+    options.directory ?? config?.componentDirectory ?? defaultComponentDirectory(cwd)
   const files = sourceFiles.map((sourceFile) => ({
     sourceFile,
     destination: safeDestination(cwd, componentDirectory, path.basename(sourceFile.path)),
   }))
-  return { cwd, component, variant, files, dependencies: npmDependencies(component) }
+  return {
+    cwd,
+    component,
+    variant,
+    variantDefaulted: defaulted,
+    componentDirectory,
+    files,
+    dependencies: npmDependencies(component),
+  }
 }
 
 function printPlan(plan) {
@@ -486,6 +609,7 @@ async function commandPlan(client, id, options) {
         {
           component: plan.component.id,
           variant: plan.variant.id,
+          variantDefaulted: plan.variantDefaulted,
           screenshotUrl: plan.variant.screenshotUrl,
           files: plan.files.map(({ sourceFile, destination }) => ({
             source: sourceFile,
@@ -510,6 +634,10 @@ async function commandAdd(client, id, options) {
   if (!options.yes && !(await ask('\nInstall this component? (y/N) '))) {
     return console.log('\nNo files were written. Re-run with --yes to skip confirmation.')
   }
+
+  // Scan BEFORE copying: the component we are about to install must not teach the scanner a
+  // brand color or radius (a freshly copied card's bg-rose-600 is not the project's brand).
+  proposeThemeBeforeAdd(plan.cwd, plan.componentDirectory, options)
 
   const downloaded = []
   for (const file of plan.files) {
@@ -565,43 +693,29 @@ async function commandAdd(client, id, options) {
   }
   installDependencies(plan.cwd, plan.dependencies, options)
   console.log(`Done. The component source is yours to edit.`)
-  await applyThemeAfterAdd(plan.cwd, options)
+  applyThemeAfterAdd(plan.cwd, options)
 }
 
-// After installing a component, keep the CSS-var theme layer in sync. Components read the
-// canonical vars with fallbacks, so this is additive: without a theme they still render the
-// library defaults.
-//
-// Three cases:
-// - a confirmed theme already exists → just re-eject CSS (unchanged behavior).
-// - a scan is already pending review (from a prior `theme scan`) → don't auto-confirm someone
-//   else's unreviewed proposal, just nudge toward `theme confirm` (unchanged behavior).
-// - neither exists → this is the project's first `add`. Run the scan now, show the proposed
-//   tokens, and ask once. A design doc (if present) is imported directly with no prompt, same
-//   as `theme scan` today. `--yes` accepts the proposal non-interactively so agent runs are not
-//   blocked; declining leaves the proposal file in place without blocking the component install.
-async function applyThemeAfterAdd(cwd, options) {
+// First `add` in a project with no theme: look at the project before the component is copied
+// in, write a proposal for review, and print how to confirm it. Never auto-confirms: a guessed
+// theme only becomes active after `tessera-ui theme confirm`. A design.md/design.json is
+// authoritative (the user wrote it), so it is imported directly, same as `theme scan`.
+function proposeThemeBeforeAdd(cwd, componentDirectory, options) {
   const configPath = path.join(cwd, configFilename)
   const config = fs.existsSync(configPath) ? readJson(configPath) : null
-  if (config?.theme) {
-    const rel = ejectThemeCss(cwd, config.theme, options)
-    console.log(`Refreshed ${rel} with your brand tokens.`)
-    return
-  }
-  if (fs.existsSync(path.join(cwd, proposedThemeFilename))) {
-    console.log(
-      `Note: unconfirmed theme in ${proposedThemeFilename}. Run \`tessera-ui theme confirm\` to apply your brand.`,
-    )
+  if (config?.theme || fs.existsSync(path.join(cwd, proposedThemeFilename))) {
     return
   }
 
-  console.log('\nNo theme configured yet — scanning your project once so components match your brand.')
-  const scanResult = writeProposedTheme(cwd, configPath, config, options)
-
+  console.log(
+    '\nNo theme configured yet — scanning your project once so components match your brand.',
+  )
+  const scanResult = writeProposedTheme(cwd, configPath, config, {
+    ...options,
+    excludeDirectories: [componentDirectory],
+  })
   if (scanResult.theme) {
-    // Design doc found: already confirmed by writeProposedTheme, no prompt needed.
-    const rel = ejectThemeCss(cwd, scanResult.theme, options)
-    console.log(`Imported design tokens from ${scanResult.imported} and wrote ${rel}.`)
+    console.log(`Imported design tokens from ${scanResult.imported}.`)
     return
   }
 
@@ -617,33 +731,39 @@ async function applyThemeAfterAdd(cwd, options) {
     console.log('Questions for review:')
     result.questions.forEach((question) => console.log(`  - ${question}`))
   }
-
-  // Nothing to confirm — an empty/unrecognized project scan found zero tokens. Leave the
-  // proposal file (with its questions) for a human/agent to fill in later; don't block the
-  // component install and don't prompt for a confirmation that would just fail.
   if (!Object.keys(flattenTokens(tokens)).length) {
     console.log(
-      `\nNo tokens detected yet. Edit ${proposedThemeFilename} and run \`tessera-ui theme confirm\` when ready.`,
+      `No tokens detected yet. Edit ${proposedThemeFilename} and run \`tessera-ui theme confirm\` when ready.`,
     )
     return
   }
+  console.log(
+    `\nWrote ${proposedThemeFilename}. This is only a proposal and is NOT active. Review it, then run ` +
+      '`tessera-ui theme confirm` and `tessera-ui theme eject` to apply it.',
+  )
+}
 
-  // Default-accept on plain Enter (prompt is phrased (Y/n)): only an explicit "n"/"no" declines.
-  // Non-TTY runs without --yes also decline — safe, since declining just leaves the reviewable
-  // proposal file in place rather than silently confirming an unreviewed theme.
-  const reply = options.yes
-    ? 'y'
-    : await askChoice('\nUse these as your theme? (Y/n) ', ['', 'y', 'yes', 'n', 'no'], 'n')
-  const accepted = reply !== 'n' && reply !== 'no'
-  if (!accepted) {
-    console.log(
-      `Left the proposal in ${proposedThemeFilename} — edit it and run \`tessera-ui theme confirm\` when ready.`,
-    )
+// After installing a component, keep the CSS-var theme layer in sync. Components read the
+// canonical vars with fallbacks, so this is additive: without a theme they still render the
+// library defaults.
+//
+// - a confirmed theme exists → refresh theme.css and make sure the global stylesheet imports it
+//   (`--no-link` skips the import).
+// - only an unconfirmed proposal exists → nudge toward `theme confirm`; never confirm it here.
+function applyThemeAfterAdd(cwd, options) {
+  const configPath = path.join(cwd, configFilename)
+  const config = fs.existsSync(configPath) ? readJson(configPath) : null
+  if (config?.theme) {
+    const rel = ejectThemeCss(cwd, config.theme, options)
+    console.log(`Refreshed ${rel} with your brand tokens.`)
+    linkThemeIntoStylesheet(cwd, rel, options)
     return
   }
-  const { theme, rel } = confirmProposedTheme(cwd, configPath, config)
-  const cssRel = ejectThemeCss(cwd, theme, options)
-  console.log(`Confirmed theme → ${rel} and wrote ${cssRel}. Future installs will use it automatically.`)
+  if (fs.existsSync(path.join(cwd, proposedThemeFilename))) {
+    console.log(
+      `Note: unconfirmed theme in ${proposedThemeFilename}. Run \`tessera-ui theme confirm\` to apply your brand.`,
+    )
+  }
 }
 
 // --- Theme commands -----------------------------------------------------------------------
@@ -676,7 +796,7 @@ function writeProposedTheme(cwd, configPath, config, options) {
     return { imported: imported.source, theme, rel }
   }
 
-  const result = scanProject(cwd)
+  const result = scanProject(cwd, { excludeDirectories: options.excludeDirectories })
   const tokens = pruneTokens(result.tokens)
   const proposed = {
     tokens,
@@ -702,7 +822,9 @@ function themeScan(subcommand, options) {
   if (scanResult.theme) {
     // Design doc path: already confirmed, nothing to review.
     if (options.json) {
-      return console.log(JSON.stringify({ imported: scanResult.imported, theme: scanResult.theme }, null, 2))
+      return console.log(
+        JSON.stringify({ imported: scanResult.imported, theme: scanResult.theme }, null, 2),
+      )
     }
     console.log(`Imported design tokens from ${scanResult.imported} → ${scanResult.rel}`)
     console.log('Run `tessera-ui theme eject` to write theme.css into your project.')
@@ -825,13 +947,17 @@ function themeEject(options) {
   const rel = ejectThemeCss(cwd, config.theme, options)
   console.log(`Wrote ${rel}.`)
 
-  // Wire it into the app: without an import, the variables never load and nothing renders
-  // differently. Auto-insert the import unless the user opted out with --no-link.
+  linkThemeIntoStylesheet(cwd, options.out ?? themeCssFilename, options)
+}
+
+// Without an import the variables never load and nothing renders differently, so wire theme.css
+// into the global stylesheet unless the user opted out with --no-link.
+function linkThemeIntoStylesheet(cwd, themeCssPath, options) {
   if (options.link === false || options['no-link']) {
-    console.log(`Import it in your global stylesheet: @import './${rel}';`)
+    console.log(`Import it in your global stylesheet: @import './${themeCssPath}';`)
     return
   }
-  const link = linkThemeCss(cwd, options.out ?? themeCssFilename)
+  const link = linkThemeCss(cwd, themeCssPath)
   if (link.status === 'added') {
     console.log(`Linked it into ${link.stylesheet} (added \`${link.importLine}\`).`)
   } else if (link.status === 'present') {
@@ -960,7 +1086,7 @@ Commands:
                          apply    Rewrite installed components to read your theme's CSS vars
 
 Options:
-  --variant <id>       Select a component variant
+  --variant <id>       Select a component variant (default: the first one, printed)
   --section <id>       list/search: only one section (e.g. charts, form-inputs; see /llms.txt)
   --format <tsx|html>  Select the source format
   --directory <path>   Override the configured component directory
@@ -971,7 +1097,7 @@ Options:
   --skip-deps          Do not install npm dependencies
   --package-manager    Select npm, pnpm, yarn, or bun
   --out <path>         theme eject: output path (default theme.css)
-  --no-link            theme eject: do not auto-import theme.css into the global stylesheet
+  --no-link            theme eject / add: do not auto-import theme.css into the global stylesheet
   --dry-run            theme apply: show what would change without writing files
   --colors <list>      theme apply: comma-separated colors to brand (e.g. indigo,blue,rose-600)
   --all-colors         theme apply: variabilize every known palette color (review the diff)
