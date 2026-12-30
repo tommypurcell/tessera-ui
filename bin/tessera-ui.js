@@ -197,7 +197,6 @@ const SEARCH_PINNED_RESULTS = {
   'menu bar': ['marketing-headers'],
   topbar: ['marketing-headers'],
   reviews: ['application-rating-summary-header', 'application-rating-distribution'],
-  testimonials: ['application-rating-summary-header', 'application-rating-distribution'],
 }
 
 // Lowercase words with a trailing plural "s"/"es" removed, so "reviews" matches "review".
