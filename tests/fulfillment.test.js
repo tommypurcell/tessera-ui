@@ -200,3 +200,141 @@ test('handleWebhook: rejects unsigned requests, accepts signed ones', async () =
   assert.equal((await handleWebhook(body, 't=1,v1=00', dryConfig, log)).status, 400)
   assert.equal((await handleWebhook(body, sign(body), dryConfig, log)).status, 200)
 })
+
+// --- Pro tokens (fulfillment/lib/pro-token.js) -------------------------------------------------
+
+const {
+  checkSession,
+  createToken,
+  handleFileRequest,
+  handleTokenRequest,
+  handleVerifyRequest,
+  isProFilePath,
+  readEntitlement,
+  readToken,
+} = await import('../fulfillment/lib/pro-token.js')
+
+const TOKEN_SECRET = 'test_only_token_secret'
+const proConfig = {
+  tokenSecret: TOKEN_SECRET,
+  stripeKey: 'sk_test_fake',
+  githubToken: 'ghp_fake',
+  repo: 'owner/tessera-ui-pro',
+}
+
+// Stands in for Stripe (one Checkout Session per id) and for the GitHub contents API.
+function fakeFetch(sessions, repositoryFiles = {}) {
+  const calls = []
+  const fetchImplementation = async (url) => {
+    calls.push(url)
+    if (url.startsWith('https://api.stripe.com/v1/checkout/sessions/')) {
+      const sessionId = decodeURIComponent(url.split('/sessions/')[1].split('?')[0])
+      const found = sessions[sessionId]
+      return new Response(JSON.stringify(found ?? { error: { message: 'No such session' } }), {
+        status: found ? 200 : 404,
+      })
+    }
+    const repositoryPath = url.split('/contents/')[1]
+    return repositoryPath in repositoryFiles
+      ? new Response(repositoryFiles[repositoryPath], { status: 200 })
+      : new Response('{}', { status: 404 })
+  }
+  return { fetchImplementation, calls }
+}
+
+test('a Pro token round-trips and a forged or edited one is refused', () => {
+  const token = createToken('cs_test_abc123', TOKEN_SECRET)
+  assert.match(token, /^tessera_pro_[\w-]+\.[\w-]+$/)
+  assert.equal(readToken(token, TOKEN_SECRET), 'cs_test_abc123')
+  assert.equal(readToken(token, 'another secret'), null)
+  assert.equal(readToken(`${token}x`, TOKEN_SECRET), null)
+  assert.equal(readToken(createToken('cs_test_other', 'another secret'), TOKEN_SECRET), null)
+  assert.equal(readToken('tessera_pro_nonsense', TOKEN_SECRET), null)
+  assert.equal(readToken(undefined, TOKEN_SECRET), null)
+})
+
+test('entitlement follows the purchase: paid yes; unpaid, refunded or ended no', () => {
+  assert.deepEqual(readEntitlement(session()), { entitled: true, plan: 'lifetime' })
+  assert.equal(readEntitlement(null).entitled, false)
+  assert.equal(readEntitlement(session({ payment_status: 'unpaid' })).entitled, false)
+  assert.equal(readEntitlement(session({ metadata: {}, custom_fields: [] })).entitled, false)
+  assert.equal(
+    readEntitlement(session({ payment_intent: { latest_charge: { refunded: true } } })).entitled,
+    false,
+  )
+  assert.equal(readEntitlement(session({ mode: 'subscription', subscription: { status: 'active' } })).entitled, true)
+  assert.equal(readEntitlement(session({ mode: 'subscription', subscription: { status: 'canceled' } })).entitled, false)
+})
+
+test('only Pro source paths can be requested', () => {
+  assert.equal(isProFilePath('registry/ios/liquid-tab-bar/swift/LiquidTabBarApp.swift'), true)
+  assert.equal(isProFilePath('registry/ios/glass-card/swift/Glass.metal'), true)
+  assert.equal(isProFilePath('registry/components/application/agent-swarm/tsx/AgentSwarmVariant1.tsx'), true)
+  assert.equal(isProFilePath('registry/ios/liquid-tab-bar/registry.json'), false)
+  assert.equal(isProFilePath('registry/ios/../../README.md'), false)
+  assert.equal(isProFilePath('README.md'), false)
+  assert.equal(isProFilePath('registry/ios/liquid-tab-bar/swift/../../x/swift/A.swift'), false)
+  assert.equal(isProFilePath(null), false)
+})
+
+test('the thanks page gets a token for a paid checkout and nothing for an unpaid one', async () => {
+  const { fetchImplementation } = fakeFetch({
+    cs_test_paid_token: session({ id: 'cs_test_paid_token' }),
+    cs_test_unpaid_token: session({ id: 'cs_test_unpaid_token', payment_status: 'unpaid' }),
+  })
+  const paid = await handleTokenRequest('cs_test_paid_token', proConfig, fetchImplementation)
+  assert.equal(paid.status, 200)
+  assert.equal(readToken(JSON.parse(paid.body).token, TOKEN_SECRET), 'cs_test_paid_token')
+  assert.equal((await handleTokenRequest('cs_test_unpaid_token', proConfig, fetchImplementation)).status, 403)
+  assert.equal((await handleTokenRequest('cs_test_never_existed', proConfig, fetchImplementation)).status, 403)
+  assert.equal((await handleTokenRequest('not a session id', proConfig, fetchImplementation)).status, 400)
+  assert.equal((await handleTokenRequest('cs_test_paid_token', { ...proConfig, tokenSecret: undefined }, fetchImplementation)).status, 503)
+})
+
+test('a valid token reads Pro files; a bad, refunded or missing one does not', async () => {
+  const swiftPath = 'registry/ios/liquid-tab-bar/swift/LiquidTabBarApp.swift'
+  const { fetchImplementation, calls } = fakeFetch(
+    {
+      cs_test_file_buyer: session({ id: 'cs_test_file_buyer' }),
+      cs_test_file_refunded: session({
+        id: 'cs_test_file_refunded',
+        payment_intent: { latest_charge: { refunded: true } },
+      }),
+    },
+    { [swiftPath]: 'import SwiftUI\n' },
+  )
+  const buyer = `Bearer ${createToken('cs_test_file_buyer', TOKEN_SECRET)}`
+  const refunded = `Bearer ${createToken('cs_test_file_refunded', TOKEN_SECRET)}`
+
+  assert.deepEqual(JSON.parse((await handleVerifyRequest(buyer, proConfig, fetchImplementation)).body), {
+    pro: true,
+    plan: 'lifetime',
+  })
+  const file = await handleFileRequest(swiftPath, buyer, proConfig, fetchImplementation)
+  assert.equal(file.status, 200)
+  assert.equal(file.body.toString('utf8'), 'import SwiftUI\n')
+  // Stripe was asked once for this buyer: the second call used the cache.
+  assert.equal(calls.filter((url) => url.includes('cs_test_file_buyer')).length, 1)
+
+  assert.equal((await handleFileRequest(swiftPath, refunded, proConfig, fetchImplementation)).status, 403)
+  assert.equal((await handleFileRequest(swiftPath, 'Bearer tessera_pro_forged.signature', proConfig, fetchImplementation)).status, 401)
+  assert.equal((await handleFileRequest(swiftPath, undefined, proConfig, fetchImplementation)).status, 401)
+  assert.equal((await handleFileRequest('README.md', buyer, proConfig, fetchImplementation)).status, 400)
+  assert.equal(
+    (await handleFileRequest('registry/ios/no-such-piece/swift/Missing.swift', buyer, proConfig, fetchImplementation)).status,
+    404,
+  )
+  // Nothing was fetched from GitHub for the refused requests.
+  assert.equal(calls.filter((url) => url.includes('api.github.com')).length, 2)
+})
+
+test('a refused checkout is re-checked after a minute, an entitled one after ten', async () => {
+  const sessions = { cs_test_cache_window: session({ id: 'cs_test_cache_window', payment_status: 'unpaid' }) }
+  const { fetchImplementation, calls } = fakeFetch(sessions)
+  const start = Date.now()
+  assert.equal((await checkSession(proConfig, 'cs_test_cache_window', fetchImplementation, start)).entitled, false)
+  sessions.cs_test_cache_window = session({ id: 'cs_test_cache_window' })
+  assert.equal((await checkSession(proConfig, 'cs_test_cache_window', fetchImplementation, start + 30_000)).entitled, false)
+  assert.equal((await checkSession(proConfig, 'cs_test_cache_window', fetchImplementation, start + 61_000)).entitled, true)
+  assert.equal(calls.length, 2)
+})

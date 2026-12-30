@@ -32,6 +32,21 @@ npx tessera-ui@latest add application-buttons --variant buttons-1
 
 The command previews every file and dependency before writing. Installed source is placed in `components/ui` by default and belongs to your project—you can edit it directly.
 
+### SwiftUI pieces
+
+From the folder that holds your `.xcodeproj`:
+
+```bash
+npx tessera-ui@latest search "tab bar" --swift
+npx tessera-ui@latest add --swift liquid-tab-bar
+```
+
+The Swift files are copied into `<app folder>/Tessera/<Piece>/` and are yours to edit. Inside an Xcode project `--swift` is implied.
+
+### Tessera Pro
+
+Pro components and Pro SwiftUI pieces install with the same command once you have run `npx tessera-ui login <token>`. The token is on the page you land on after checkout. See `docs/pro-tokens.md`.
+
 ## React props and states
 
 Run `info <component-id> --json` to inspect the exact props supported by each variant. Prop metadata includes the TypeScript type, whether it is required, its default, a description, and an example.

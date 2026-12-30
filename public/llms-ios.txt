@@ -38,13 +38,13 @@ Accessibility:
 Files:
 - ParallaxCarouselApp.swift (app, 267 lines): https://www.tessera-ui.com/registry/ios/parallax-carousel/ParallaxCarouselApp.swift
 
-Integration: The whole app is one file. PlaceCard holds the parallax; Show, FingerDot and FrameTicker only script the recording. Keep: PlaceCard; CardLabel; Carousel (drop Show, FingerDot and FrameTicker).
+Integration: The whole app is one file. PlaceCard holds the parallax; ParallaxCarouselShow, ParallaxCarouselFingerDot and ParallaxCarouselFrameTicker only script the recording. Keep: PlaceCard; ParallaxCarouselCardLabel; ParallaxCarouselCarousel (drop ParallaxCarouselShow, ParallaxCarouselFingerDot and ParallaxCarouselFrameTicker).
 
 Install (paste):
 1. Copy ParallaxCarouselApp.swift into your Xcode target.
 2. Delete the @main App struct from the pasted file if your project already has one.
 3. Add the image assets: city, beach, court, mountains (4 photos in Assets.xcassets).
-4. Use PlaceCard inside your own horizontal ScrollView, or Carousel without Show; delete the demo-only helpers named in the integration note.
+4. Use PlaceCard inside your own horizontal ScrollView, or ParallaxCarouselCarousel without ParallaxCarouselShow; delete the demo-only helpers named in the integration note.
 CLI (coming): `npx tessera-ui add --swift parallax-carousel`
 
 ## AI thinking orb (`thinking-orb`)
@@ -106,13 +106,13 @@ Accessibility:
 - Check text contrast over the busiest part of the background.
 
 Files:
-- App.swift (app, 486 lines): https://www.tessera-ui.com/registry/ios/glass-card/App.swift
+- GlassCardApp.swift (app, 486 lines): https://www.tessera-ui.com/registry/ios/glass-card/GlassCardApp.swift
 - Lens.metal (shader, 47 lines): https://www.tessera-ui.com/registry/ios/glass-card/Lens.metal
 
-Integration: App.swift also holds CylinderScreen (the 3D photo cylinder from the same post); the recording shows the glass card. Keep: GlassCardScreen (layerEffect call); Lens.metal glassCard shader; CardContent.
+Integration: GlassCardApp.swift also holds CylinderScreen (the 3D photo cylinder from the same post); the recording shows the glass card. Keep: GlassCardScreen (layerEffect call); Lens.metal glassCard shader; CardContent.
 
 Install (paste):
-1. Copy App.swift, Lens.metal into your Xcode target.
+1. Copy GlassCardApp.swift, Lens.metal into your Xcode target.
 2. Make sure Lens.metal is a member of the app target so ShaderLibrary.glassCard resolves.
 3. Delete the @main App struct from the pasted file if your project already has one.
 4. Add the image assets: bg-reef (background photo), c00 to c14 (cylinder photos, only for CylinderScreen).
@@ -145,7 +145,7 @@ Accessibility:
 Files:
 - JellyButtonProofApp.swift (app, 245 lines): https://www.tessera-ui.com/registry/ios/jelly-button/JellyButtonProofApp.swift
 
-Integration: One file. JellyTile draws one tile from a Jelly state; simulate(upTo:) runs the springs for the scripted TOUCHES. For real use, step the spring per frame from a gesture instead of re-simulating from zero. Keep: JellyTile; Jelly + simulate(upTo:) (the spring); Stage only as a reference.
+Integration: One file. JellyTile draws one tile from a Jelly state; simulate(upTo:) runs the springs for the scripted JELLY_BUTTON_TOUCHES. For real use, step the spring per frame from a gesture instead of re-simulating from zero. Keep: JellyTile; Jelly + simulate(upTo:) (the spring); Stage only as a reference.
 
 Install (paste):
 1. Copy JellyButtonProofApp.swift into your Xcode target.
@@ -211,7 +211,7 @@ Accessibility:
 Files:
 - LiquidTabBarApp.swift (app, 381 lines): https://www.tessera-ui.com/registry/ios/liquid-tab-bar/LiquidTabBarApp.swift
 
-Integration: One file. Launch with -demo to replay the recording; without it you drive it with taps and drags. Keep: LiquidTabBar; NotchedBar; Tab + color(at:).
+Integration: One file. Launch with -demo to replay the recording; without it you drive it with taps and drags. Keep: LiquidTabBar; NotchedBar; LiquidTabBarTab + liquidTabBarColor(at:).
 
 Install (paste):
 1. Copy LiquidTabBarApp.swift into your Xcode target.
@@ -278,7 +278,7 @@ Accessibility:
 Files:
 - DockMagnifyProofApp.swift (app, 280 lines): https://www.tessera-ui.com/registry/ios/dock-magnify/DockMagnifyProofApp.swift
 
-Integration: One file. Dock(s:width:) is the component; Show, PATH, TOUCHES and TAPS script the recording. Feed Show.fx (finger x) and Show.m (0...1 magnification) from a DragGesture to make it interactive. Keep: Dock (the magnifying bar); Page; show(at:) only as a reference for the timing.
+Integration: One file. Dock(s:width:) is the component; DockMagnifyShow, PATH, DOCK_MAGNIFY_TOUCHES and TAPS script the recording. Feed DockMagnifyShow.fx (finger x) and DockMagnifyShow.m (0...1 magnification) from a DragGesture to make it interactive. Keep: Dock (the magnifying bar); DockMagnifyPage; show(at:) only as a reference for the timing.
 
 Install (paste):
 1. Copy DockMagnifyProofApp.swift into your Xcode target.
@@ -313,12 +313,12 @@ Files:
 - ReelKit.swift (app, 101 lines): https://www.tessera-ui.com/registry/ios/glass-weather-carousel/ReelKit.swift
 - GlassCarouselScreen.swift (demo, 59 lines): https://www.tessera-ui.com/registry/ios/glass-weather-carousel/GlassCarouselScreen.swift
 
-Integration: GlassCarouselApp.swift holds the carousel, the cards, the blobs, the scripted swipes (Show) and the X-post layout; ReelKit.swift has hex() and the reel frame. GlassCarouselScreen.swift (added by Tessera) is the preview screen. Carousel centers cards using HERO.width; change it to your container width. Keep: Carousel; GlassCard (glassEffect + scrollTransition); CityCard; Blobs (background).
+Integration: GlassCarouselApp.swift holds the carousel, the cards, the blobs, the scripted swipes (GlassWeatherCarouselShow) and the X-post layout; ReelKit.swift has hex() and the reel frame. GlassCarouselScreen.swift (added by Tessera) is the preview screen. GlassWeatherCarouselCarousel centers cards using GLASS_WEATHER_CAROUSEL_HERO.width; change it to your container width. Keep: GlassWeatherCarouselCarousel; GlassCard (glassEffect + scrollTransition); CityCard; Blobs (background).
 
 Install (paste):
 1. Copy GlassCarouselApp.swift, ReelKit.swift and GlassCarouselScreen.swift into your Xcode target.
 2. Delete the @main App struct if your project already has one, and show GlassCarouselScreen().
-3. For a real carousel, keep Carousel, GlassCard and CityCard and bind your own ScrollPosition instead of Show.
+3. For a real carousel, keep GlassWeatherCarouselCarousel, GlassCard and CityCard and bind your own ScrollPosition instead of GlassWeatherCarouselShow.
 CLI (coming): `npx tessera-ui add --swift glass-weather-carousel`
 
 ## Card reveal (`card-reveal`)
@@ -348,12 +348,12 @@ Files:
 - ReelKit.swift (app, 101 lines): https://www.tessera-ui.com/registry/ios/card-reveal/ReelKit.swift
 - CardRevealScreen.swift (demo, 49 lines): https://www.tessera-ui.com/registry/ios/card-reveal/CardRevealScreen.swift
 
-Integration: CardRevealApp.swift holds the card, its timing (Show) and the X-post layout; ReelKit.swift has hex() and the reel frame. CardRevealScreen.swift (added by Tessera) is the preview screen. The card is drawn in reel points (660 wide); scale it to your layout. Keep: LiftingCard (phaseAnimator lift); Card + Photo + Reveal (the travel card); EnvironmentValues.revealed.
+Integration: CardRevealApp.swift holds the card, its timing (CardRevealShow) and the X-post layout; ReelKit.swift has hex() and the reel frame. CardRevealScreen.swift (added by Tessera) is the preview screen. The card is drawn in reel points (660 wide); scale it to your layout. Keep: LiftingCard (phaseAnimator lift); CardRevealCard + Photo + Reveal (the travel card); EnvironmentValues.revealed.
 
 Install (paste):
 1. Copy CardRevealApp.swift, ReelKit.swift and CardRevealScreen.swift into your Xcode target.
 2. Delete the @main App struct if your project already has one, and show CardRevealScreen().
-3. For your own card, keep LiftingCard, Reveal and the revealed environment value; drive tap/open from your state instead of Show.
+3. For your own card, keep LiftingCard, Reveal and the revealed environment value; drive tap/open from your state instead of CardRevealShow.
 CLI (coming): `npx tessera-ui add --swift card-reveal`
 
 ## Solar system (`solar-system`)
@@ -383,12 +383,12 @@ Files:
 - ReelKit.swift (app, 101 lines): https://www.tessera-ui.com/registry/ios/solar-system/ReelKit.swift
 - SolarSystemScreen.swift (demo, 77 lines): https://www.tessera-ui.com/registry/ios/solar-system/SolarSystemScreen.swift
 
-Integration: SolarSystemApp.swift holds the planets, the sun, the card, the 14 s script (Show) and the X-post layout; ReelKit.swift has hex() and the reel frame. SolarSystemScreen.swift (added by Tessera) is the scene edge to edge without the finger. Keep: Orbit + Planet; Sphere; Sun; DetailCard.
+Integration: SolarSystemApp.swift holds the planets, the sun, the card, the 14 s script (SolarSystemShow) and the X-post layout; ReelKit.swift has hex() and the reel frame. SolarSystemScreen.swift (added by Tessera) is the scene edge to edge without the finger. Keep: Orbit + Planet; Sphere; Sun; DetailCard.
 
 Install (paste):
 1. Copy SolarSystemApp.swift, ReelKit.swift and SolarSystemScreen.swift into your Xcode target.
 2. Delete the @main App struct if your project already has one, and show SolarSystemScreen().
-3. Taps already work: Planet sets pickedWorld on tap; drive cardOn from the same state instead of Show.
+3. Taps already work: Planet sets pickedWorld on tap; drive cardOn from the same state instead of SolarSystemShow.
 CLI (coming): `npx tessera-ui add --swift solar-system`
 
 ## Menu open styles (`menu-styles`)
@@ -418,7 +418,7 @@ Files:
 - Kit.swift (app, 144 lines): https://www.tessera-ui.com/registry/ios/menu-styles/Kit.swift
 - MenusScreen.swift (demo, 57 lines): https://www.tessera-ui.com/registry/ios/menu-styles/MenusScreen.swift
 
-Integration: MenusApp.swift holds the five menus and the X-post layout; Kit.swift has hex(), Beat (the 0.3 s clock), Backdrop and the reel frame. MenusScreen.swift (added by Tessera) is the preview screen. Menus are drawn in reel points; scale them to your layout. Keep: Menu1 (morph); Menu2 (fan); Menu3 (stacked cards); Menu4 (gooey glass); Menu5 (command palette).
+Integration: MenusApp.swift holds the five menus and the X-post layout; Kit.swift has kitHex(), Beat (the 0.3 s clock), Backdrop and the reel frame. MenusScreen.swift (added by Tessera) is the preview screen. Menus are drawn in reel points; scale them to your layout. Keep: Menu1 (morph); Menu2 (fan); Menu3 (stacked cards); Menu4 (gooey glass); Menu5 (command palette).
 
 Install (paste):
 1. Copy MenusApp.swift, Kit.swift and MenusScreen.swift into your Xcode target.
@@ -453,7 +453,7 @@ Files:
 - ReelKit.swift (app, 101 lines): https://www.tessera-ui.com/registry/ios/theme-reveal/ReelKit.swift
 - ThemeRevealScreen.swift (demo, 58 lines): https://www.tessera-ui.com/registry/ios/theme-reveal/ThemeRevealScreen.swift
 
-Integration: ThemeRevealApp.swift holds the settings screen, the toggle, the circle mask, the script (Show) and the X-post layout; ReelKit.swift has hex() and the reel frame. ThemeRevealScreen.swift (added by Tessera) puts the screen edge to edge with a bigger circle so it covers a full phone. Keep: RevealHero mask (the circle); ThemeToggle + KnobStyle; SettingsScreen + Theme.
+Integration: ThemeRevealApp.swift holds the settings screen, the toggle, the circle mask, the script (ThemeRevealShow) and the X-post layout; ReelKit.swift has hex() and the reel frame. ThemeRevealScreen.swift (added by Tessera) puts the screen edge to edge with a bigger circle so it covers a full phone. Keep: RevealHero mask (the circle); ThemeToggle + KnobStyle; SettingsScreen + ThemeRevealTheme.
 
 Install (paste):
 1. Copy ThemeRevealApp.swift, ReelKit.swift and ThemeRevealScreen.swift into your Xcode target.
@@ -487,7 +487,7 @@ Files:
 - ReelKit.swift (app, 101 lines): https://www.tessera-ui.com/registry/ios/sprite-sheet-octopus/ReelKit.swift
 - OctopusScreen.swift (demo, 97 lines): https://www.tessera-ui.com/registry/ios/sprite-sheet-octopus/OctopusScreen.swift
 
-Integration: SpriteSheetOctopusApp.swift holds the mascot, the sheets, the blending, the reel script and the phone-frame X-post layout; launch with -live for the drag-to-look screen. ReelKit.swift has hex(). OctopusScreen.swift (added by Tessera) is the app screen edge to edge with its own 10 s scripted look-around. Keep: makeSheet + SheetGrid + Octo (the sheet); Sprite + BlendedSprite; Show.smooth (eye easing); LiveView (-live: drag to look).
+Integration: SpriteSheetOctopusApp.swift holds the mascot, the sheets, the blending, the reel script and the phone-frame X-post layout; launch with -live for the drag-to-look screen. ReelKit.swift has hex(). OctopusScreen.swift (added by Tessera) is the app screen edge to edge with its own 10 s scripted look-around. Keep: makeSheet + SheetGrid + Octo (the sheet); Sprite + BlendedSprite; SpriteSheetOctopusShow.smooth (eye easing); LiveView (-live: drag to look).
 
 Install (paste):
 1. Copy SpriteSheetOctopusApp.swift, ReelKit.swift and OctopusScreen.swift into your Xcode target.
@@ -522,7 +522,7 @@ Files:
 - Kit.swift (app, 144 lines): https://www.tessera-ui.com/registry/ios/share-fan/Kit.swift
 - ShareFanScreen.swift (demo, 54 lines): https://www.tessera-ui.com/registry/ios/share-fan/ShareFanScreen.swift
 
-Integration: ShareFanApp.swift holds Fan, ShareIcon, the 6 s script and the X-post layout (ShareDemo draws its own finger); Kit.swift has hex() and the reel frame. ShareFanScreen.swift (added by Tessera) is the same button and fan without the finger. Keep: Fan; ShareIcon.
+Integration: ShareFanApp.swift holds Fan, ShareIcon, the 6 s script and the X-post layout (ShareDemo draws its own finger); Kit.swift has kitHex() and the reel frame. ShareFanScreen.swift (added by Tessera) is the same button and fan without the finger. Keep: Fan; ShareIcon.
 
 Install (paste):
 1. Copy ShareFanApp.swift, Kit.swift and ShareFanScreen.swift into your Xcode target.
@@ -557,12 +557,12 @@ Files:
 - ReelKit.swift (app, 101 lines): https://www.tessera-ui.com/registry/ios/upload-hoop/ReelKit.swift
 - UploadHoopScreen.swift (demo, 36 lines): https://www.tessera-ui.com/registry/ios/upload-hoop/UploadHoopScreen.swift
 
-Integration: UploadHoopApp.swift holds the card, hoop, net, throw, the script (Show) and the X-post layout; ReelKit.swift has hex(), FingerDot and the reel frame. UploadHoopScreen.swift (added by Tessera) centers the card on a phone screen; the recording swaps FingerDot for an empty view. Played back 1.07× so the 10.6 s loop fits 10 s. Keep: Toss (the arc); UploadCount; Hoop + Net; UploadCard.
+Integration: UploadHoopApp.swift holds the card, hoop, net, throw, the script (UploadHoopShow) and the X-post layout; ReelKit.swift has hex(), ReelKitFingerDot and the reel frame. UploadHoopScreen.swift (added by Tessera) centers the card on a phone screen; the recording swaps ReelKitFingerDot for an empty view. Played back 1.07× so the 10.6 s loop fits 10 s. Keep: Toss (the arc); UploadCount; Hoop + Net; UploadCard.
 
 Install (paste):
 1. Copy UploadHoopApp.swift, ReelKit.swift and UploadHoopScreen.swift into your Xcode target.
 2. Delete the @main App struct if your project already has one, and show UploadHoopScreen().
-3. For real uploads, call the toss from your upload completion instead of Show.run.
+3. For real uploads, call the toss from your upload completion instead of UploadHoopShow.run.
 CLI (coming): `npx tessera-ui add --swift upload-hoop`
 
 ## Upload pill (`upload-pill`)
@@ -590,7 +590,7 @@ Accessibility:
 Files:
 - UploadPillApp.swift (app, 266 lines): https://www.tessera-ui.com/registry/ios/upload-pill/UploadPillApp.swift
 
-Integration: One file. UploadPillDemo plays the 8.4 s loop; UploadScene(t:) is the control at one moment. FingerDot is the scripted finger for the X clip; the recording swaps it for an empty view. Keep: UploadScene (the whole control at time t); Gooey; ProgressSweep; FileCard.
+Integration: One file. UploadPillDemo plays the 8.4 s loop; UploadScene(t:) is the control at one moment. UploadPillFingerDot is the scripted finger for the X clip; the recording swaps it for an empty view. Keep: UploadScene (the whole control at time t); Gooey; ProgressSweep; FileCard.
 
 Install (paste):
 1. Copy UploadPillApp.swift into your Xcode target.
@@ -620,16 +620,16 @@ Accessibility:
 - Give each symbol an accessibilityLabel for what it means (Notifications, Wi-Fi…), not the effect name.
 
 Files:
-- Reel.swift (component, 145 lines): https://www.tessera-ui.com/registry/ios/symbol-effects/Reel.swift
-- ReelKit.swift (app, 111 lines): https://www.tessera-ui.com/registry/ios/symbol-effects/ReelKit.swift
-- App.swift (app, 6 lines): https://www.tessera-ui.com/registry/ios/symbol-effects/App.swift
+- SymbolEffectsReel.swift (component, 145 lines): https://www.tessera-ui.com/registry/ios/symbol-effects/SymbolEffectsReel.swift
+- SymbolEffectsReelKit.swift (app, 111 lines): https://www.tessera-ui.com/registry/ios/symbol-effects/SymbolEffectsReelKit.swift
+- SymbolEffectsApp.swift (app, 6 lines): https://www.tessera-ui.com/registry/ios/symbol-effects/SymbolEffectsApp.swift
 - SymbolEffectsScreen.swift (demo, 73 lines): https://www.tessera-ui.com/registry/ios/symbol-effects/SymbolEffectsScreen.swift
 
-Integration: Reel.swift holds the eight effects (FX1 to FX8) and the X-post layout; ReelKit.swift has hex(), CodeText and the reel frame. SymbolEffectsScreen.swift (added by Tessera) is the preview grid: set App.swift to WindowGroup { SymbolEffectsScreen() }. Keep: FX1 … FX8 (one effect each).
+Integration: SymbolEffectsReel.swift holds the eight effects (SymbolEffectsFX1 to FX8) and the X-post layout; SymbolEffectsReelKit.swift has symbolEffectsHex(), SymbolEffectsCodeText and the reel frame. SymbolEffectsScreen.swift (added by Tessera) is the preview grid: set SymbolEffectsApp.swift to WindowGroup { SymbolEffectsScreen() }. Keep: SymbolEffectsFX1 … FX8 (one effect each).
 
 Install (paste):
-1. Copy Reel.swift, ReelKit.swift and SymbolEffectsScreen.swift into your Xcode target.
-2. Show SymbolEffectsScreen() from your App (App.swift opens the X-post layout instead).
+1. Copy SymbolEffectsReel.swift, SymbolEffectsReelKit.swift and SymbolEffectsScreen.swift into your Xcode target.
+2. Show SymbolEffectsScreen() from your App (SymbolEffectsApp.swift opens the X-post layout instead).
 3. To use one effect, copy that FX view's Image line.
 CLI (coming): `npx tessera-ui add --swift symbol-effects`
 
@@ -655,16 +655,16 @@ Accessibility:
 - The mini screens are decoration; hide them from VoiceOver in a real app.
 
 Files:
-- Reel.swift (component, 176 lines): https://www.tessera-ui.com/registry/ios/page-transitions/Reel.swift
-- ReelKit.swift (app, 111 lines): https://www.tessera-ui.com/registry/ios/page-transitions/ReelKit.swift
-- App.swift (app, 6 lines): https://www.tessera-ui.com/registry/ios/page-transitions/App.swift
+- PageTransitionsReel.swift (component, 176 lines): https://www.tessera-ui.com/registry/ios/page-transitions/PageTransitionsReel.swift
+- PageTransitionsReelKit.swift (app, 111 lines): https://www.tessera-ui.com/registry/ios/page-transitions/PageTransitionsReelKit.swift
+- PageTransitionsApp.swift (app, 6 lines): https://www.tessera-ui.com/registry/ios/page-transitions/PageTransitionsApp.swift
 - TransitionsScreen.swift (demo, 83 lines): https://www.tessera-ui.com/registry/ios/page-transitions/TransitionsScreen.swift
 
-Integration: Reel.swift holds Tile, HeroTile, the mini screens and the X-post layout; ReelKit.swift has hex(), CodeText and the reel frame. TransitionsScreen.swift (added by Tessera) is the preview grid: set App.swift to WindowGroup { TransitionsScreen() }. Keep: Tile (the if/else with a transition); HeroTile (matchedGeometryEffect).
+Integration: PageTransitionsReel.swift holds Tile, HeroTile, the mini screens and the X-post layout; PageTransitionsReelKit.swift has pageTransitionsHex(), PageTransitionsCodeText and the reel frame. TransitionsScreen.swift (added by Tessera) is the preview grid: set PageTransitionsApp.swift to WindowGroup { TransitionsScreen() }. Keep: Tile (the if/else with a transition); HeroTile (matchedGeometryEffect).
 
 Install (paste):
-1. Copy Reel.swift, ReelKit.swift and TransitionsScreen.swift into your Xcode target.
-2. Show TransitionsScreen() from your App (App.swift opens the X-post layout instead).
+1. Copy PageTransitionsReel.swift, PageTransitionsReelKit.swift and TransitionsScreen.swift into your Xcode target.
+2. Show TransitionsScreen() from your App (PageTransitionsApp.swift opens the X-post layout instead).
 3. In your app, copy Tile's if/else and pick the transition.
 CLI (coming): `npx tessera-ui add --swift page-transitions`
 
@@ -690,16 +690,16 @@ Accessibility:
 - Each lane label is the curve's code; give the track an accessibilityLabel like "spring, bounce 0.5".
 
 Files:
-- Reel.swift (component, 83 lines): https://www.tessera-ui.com/registry/ios/easing-curves/Reel.swift
-- ReelKit.swift (app, 111 lines): https://www.tessera-ui.com/registry/ios/easing-curves/ReelKit.swift
-- App.swift (app, 6 lines): https://www.tessera-ui.com/registry/ios/easing-curves/App.swift
+- EasingCurvesReel.swift (component, 83 lines): https://www.tessera-ui.com/registry/ios/easing-curves/EasingCurvesReel.swift
+- EasingCurvesReelKit.swift (app, 111 lines): https://www.tessera-ui.com/registry/ios/easing-curves/EasingCurvesReelKit.swift
+- EasingCurvesApp.swift (app, 6 lines): https://www.tessera-ui.com/registry/ios/easing-curves/EasingCurvesApp.swift
 - EasingScreen.swift (demo, 52 lines): https://www.tessera-ui.com/registry/ios/easing-curves/EasingScreen.swift
 
-Integration: Reel.swift holds Lane, CURVES and Track plus the X-post layout; ReelKit.swift has hex(), CodeText and the reel frame it needs. EasingScreen.swift (added by Tessera) is the preview screen: set App.swift to WindowGroup { EasingScreen() }. Keep: Lane (the one-modifier ball); CURVES (label, Animation, color); Track.
+Integration: EasingCurvesReel.swift holds Lane, CURVES and Track plus the X-post layout; EasingCurvesReelKit.swift has easingCurvesHex(), EasingCurvesCodeText and the reel frame it needs. EasingScreen.swift (added by Tessera) is the preview screen: set EasingCurvesApp.swift to WindowGroup { EasingScreen() }. Keep: Lane (the one-modifier ball); CURVES (label, Animation, color); Track.
 
 Install (paste):
-1. Copy Reel.swift, ReelKit.swift and EasingScreen.swift into your Xcode target.
-2. Show EasingScreen() from your App (App.swift opens the X-post layout instead).
+1. Copy EasingCurvesReel.swift, EasingCurvesReelKit.swift and EasingScreen.swift into your Xcode target.
+2. Show EasingScreen() from your App (EasingCurvesApp.swift opens the X-post layout instead).
 3. To use one curve elsewhere, copy its Animation from CURVES.
 CLI (coming): `npx tessera-ui add --swift easing-curves`
 
@@ -727,14 +727,14 @@ Accessibility:
 
 Files:
 - AnimatedTextApp.swift (app, 74 lines): https://www.tessera-ui.com/registry/ios/animated-text/AnimatedTextApp.swift
-- Reel.swift (app, 216 lines): https://www.tessera-ui.com/registry/ios/animated-text/Reel.swift
+- AnimatedTextReel.swift (app, 216 lines): https://www.tessera-ui.com/registry/ios/animated-text/AnimatedTextReel.swift
 
-Integration: AnimatedTextApp.swift holds the screen in the preview (ContentView). Reel.swift is the X-post layout behind the -reel launch argument; keep it, or delete that branch in the App and drop the file. Keep: ContentView cards (each card is one effect); card(_:) helper.
+Integration: AnimatedTextApp.swift holds the screen in the preview (AnimatedTextContentView). AnimatedTextReel.swift is the X-post layout behind the -reel launch argument; keep it, or delete that branch in the App and drop the file. Keep: AnimatedTextContentView cards (each card is one effect); card(_:) helper.
 
 Install (paste):
-1. Copy AnimatedTextApp.swift and Reel.swift into your Xcode target (or delete the -reel branch and skip Reel.swift).
+1. Copy AnimatedTextApp.swift and AnimatedTextReel.swift into your Xcode target (or delete the -reel branch and skip AnimatedTextReel.swift).
 2. Delete the @main App struct if your project already has one.
-3. Take the effect you want out of ContentView; each card is self-contained.
+3. Take the effect you want out of AnimatedTextContentView; each card is self-contained.
 CLI (coming): `npx tessera-ui add --swift animated-text`
 
 ## Follow-the-finger lizard (`lizard-follow`)
@@ -827,11 +827,11 @@ Accessibility:
 Files:
 - ModifierOrderApp.swift (app, 677 lines): https://www.tessera-ui.com/registry/ios/modifier-order/ModifierOrderApp.swift
 
-Integration: One file. Launch with -demo for the full 40 s auto tour. The preview loops a shorter four-tap part of that script (background first, clipShape, padding first, none) with the finger dot hidden. Keep: RealChain (the measured chain); measure(_:_:) and place(_:); ContentView.
+Integration: One file. Launch with -demo for the full 40 s auto tour. The preview loops a shorter four-tap part of that script (background first, clipShape, padding first, none) with the finger dot hidden. Keep: RealChain (the measured chain); measure(_:_:) and place(_:); ModifierOrderContentView.
 
 Install (paste):
 1. Copy ModifierOrderApp.swift into your Xcode target.
-2. Delete the @main App struct if your project already has one, and show ContentView().
+2. Delete the @main App struct if your project already has one, and show ModifierOrderContentView().
 CLI (coming): `npx tessera-ui add --swift modifier-order`
 
 ## Auto snap carousel (`auto-snap-carousel`)
@@ -1222,12 +1222,12 @@ Accessibility:
 Files:
 - GlitterFoilSticker.swift (component, 250 lines): https://www.tessera-ui.com/registry/ios/glitter-foil-sticker/GlitterFoilSticker.swift
 - Foil.metal (shader, 50 lines): https://www.tessera-ui.com/registry/ios/glitter-foil-sticker/Foil.metal
-- Reel.swift (demo, 71 lines): https://www.tessera-ui.com/registry/ios/glitter-foil-sticker/Reel.swift
+- GlitterFoilStickerReel.swift (demo, 71 lines): https://www.tessera-ui.com/registry/ios/glitter-foil-sticker/GlitterFoilStickerReel.swift
 
-Integration: On a device with motion data the phone's tilt drives the foil; on the Simulator the autoplay does. Reel.swift (included) holds the autoplay helpers and FingerDot; the recording hides the dot. Touch takes over from the autoplay. Keep: GlitterFoilSticker; Foil.metal foilSheen shader; PeelCutShape / PeelFlapShape; StickerArt (replace with your art).
+Integration: On a device with motion data the phone's tilt drives the foil; on the Simulator the autoplay does. GlitterFoilStickerReel.swift (included) holds the autoplay helpers and GlitterFoilStickerFingerDot; the recording hides the dot. Touch takes over from the autoplay. Keep: GlitterFoilSticker; Foil.metal foilSheen shader; PeelCutShape / PeelFlapShape; StickerArt (replace with your art).
 
 Install (paste):
-1. Copy GlitterFoilSticker.swift, Foil.metal and Reel.swift into your Xcode target.
+1. Copy GlitterFoilSticker.swift, Foil.metal and GlitterFoilStickerReel.swift into your Xcode target.
 2. Make sure Foil.metal is a member of the app target so ShaderLibrary.foilSheen resolves.
 3. Show GlitterFoilSticker(), or swap StickerArt for your own artwork.
 CLI (coming): `npx tessera-ui add --swift glitter-foil-sticker`
@@ -1357,12 +1357,12 @@ Accessibility:
 Files:
 - HingeSplitView.swift (component, 713 lines): https://www.tessera-ui.com/registry/ios/hinge-split-view/HingeSplitView.swift
 - DualScreenDevice.swift (demo, 138 lines): https://www.tessera-ui.com/registry/ios/hinge-split-view/DualScreenDevice.swift
-- Reel.swift (demo, 41 lines): https://www.tessera-ui.com/registry/ios/hinge-split-view/Reel.swift
+- HingeSplitViewReel.swift (demo, 41 lines): https://www.tessera-ui.com/registry/ios/hinge-split-view/HingeSplitViewReel.swift
 
-Integration: HingeSplitView fills its container: two screens of (width - hingeGap) / 2 with hingeGap (default 34 pt) between them, so set hingeGap to your device's seam. The layout is a pure function of DualScreenState (lanePosition 0...2, spanProgress 0...1, selected thread), so you can drive it from any posture source. DualScreenDevice.swift (demo) draws the two-screen device and the fold; Reel.swift holds the autoplay clock and FingerDot. Touch takes over from the autoplay. Keep: HingeSplitView; DualScreenLane / DualScreenWindow (one screen of the lane); DualScreenState; SidebarPane, ThreadListPane, ChatPane, ArtifactPane (swap in your own panes).
+Integration: HingeSplitView fills its container: two screens of (width - hingeGap) / 2 with hingeGap (default 34 pt) between them, so set hingeGap to your device's seam. The layout is a pure function of DualScreenState (lanePosition 0...2, spanProgress 0...1, selected thread), so you can drive it from any posture source. DualScreenDevice.swift (demo) draws the two-screen device and the fold; HingeSplitViewReel.swift holds the autoplay clock and HingeSplitViewFingerDot. Touch takes over from the autoplay. Keep: HingeSplitView; DualScreenLane / DualScreenWindow (one screen of the lane); DualScreenState; SidebarPane, ThreadListPane, ChatPane, ArtifactPane (swap in your own panes).
 
 Install (paste):
-1. Copy HingeSplitView.swift and Reel.swift into your Xcode target (add DualScreenDevice.swift for the device mockup).
+1. Copy HingeSplitView.swift and HingeSplitViewReel.swift into your Xcode target (add DualScreenDevice.swift for the device mockup).
 2. Show HingeSplitView() in a wide container, or replace the four panes with your own views.
 CLI (coming): `npx tessera-ui add --swift hinge-split-view`
 
@@ -1587,12 +1587,12 @@ Accessibility:
 
 Files:
 - OriginMorphPanel.swift (component, 253 lines): https://www.tessera-ui.com/registry/ios/origin-morph-panel/OriginMorphPanel.swift
-- Reel.swift (demo, 71 lines): https://www.tessera-ui.com/registry/ios/origin-morph-panel/Reel.swift
+- OriginMorphPanelReel.swift (demo, 71 lines): https://www.tessera-ui.com/registry/ios/origin-morph-panel/OriginMorphPanelReel.swift
 
-Integration: AppBackdrop is a stand-in screen behind the panel; delete it in your app. Reel.swift (included) holds the autoplay helpers and FingerDot; the recording hides the dot. Touch takes over from the autoplay. Keep: OriginMorphPanel (chip, panel, surface); MorphNotification (replace with your data).
+Integration: AppBackdrop is a stand-in screen behind the panel; delete it in your app. OriginMorphPanelReel.swift (included) holds the autoplay helpers and OriginMorphPanelFingerDot; the recording hides the dot. Touch takes over from the autoplay. Keep: OriginMorphPanel (chip, panel, surface); MorphNotification (replace with your data).
 
 Install (paste):
-1. Copy OriginMorphPanel.swift and Reel.swift into your Xcode target.
+1. Copy OriginMorphPanel.swift and OriginMorphPanelReel.swift into your Xcode target.
 2. Show OriginMorphPanel() over your screen, or move the chip and panel into your own top bar.
 CLI (coming): `npx tessera-ui add --swift origin-morph-panel`
 
@@ -1852,12 +1852,12 @@ Accessibility:
 
 Files:
 - SwipeDialDuration.swift (component, 182 lines): https://www.tessera-ui.com/registry/ios/swipe-dial-duration/SwipeDialDuration.swift
-- Reel.swift (demo, 71 lines): https://www.tessera-ui.com/registry/ios/swipe-dial-duration/Reel.swift
+- SwipeDialDurationReel.swift (demo, 71 lines): https://www.tessera-ui.com/registry/ios/swipe-dial-duration/SwipeDialDurationReel.swift
 
-Integration: The drag adds the swept angle since the last change, so crossing 12 o'clock keeps counting. Reel.swift (included) holds the autoplay helpers and FingerDot; the recording hides the dot. Touch takes over from the autoplay. Keep: SwipeDialDuration; dialDrag (the swept-angle gesture); ticks.
+Integration: The drag adds the swept angle since the last change, so crossing 12 o'clock keeps counting. SwipeDialDurationReel.swift (included) holds the autoplay helpers and SwipeDialDurationFingerDot; the recording hides the dot. Touch takes over from the autoplay. Keep: SwipeDialDuration; dialDrag (the swept-angle gesture); ticks.
 
 Install (paste):
-1. Copy SwipeDialDuration.swift and Reel.swift into your Xcode target.
+1. Copy SwipeDialDuration.swift and SwipeDialDurationReel.swift into your Xcode target.
 2. Show SwipeDialDuration() full screen and read minutes where you start the timer.
 CLI (coming): `npx tessera-ui add --swift swipe-dial-duration`
 
@@ -1887,7 +1887,7 @@ Files:
 - ProgressBars.swift (component, 207 lines): https://www.tessera-ui.com/registry/ios/texture-progress-bars/ProgressBars.swift
 - Reel.swift (demo, 107 lines): https://www.tessera-ui.com/registry/ios/texture-progress-bars/Reel.swift
 
-Integration: Needs Reel.swift (included) for Reel.slow and Reel.smoothstep. Feed BarCard your own progress p in 0...1. Keep: BarCard(kind:t:p:fade:); the Kind styles.
+Integration: Needs Reel.swift (included) for Reel.slow and Reel.smoothstep. Feed BarCard your own progress p in 0...1. Keep: BarCard(kind:t:p:fade:); the TextureProgressBarsKind styles.
 
 Install (paste):
 1. Copy ProgressBars.swift and Reel.swift into your Xcode target.
@@ -1985,12 +1985,12 @@ Accessibility:
 
 Files:
 - VoiceMoodCapsule.swift (component, 284 lines): https://www.tessera-ui.com/registry/ios/voice-mood-capsule/VoiceMoodCapsule.swift
-- Reel.swift (demo, 71 lines): https://www.tessera-ui.com/registry/ios/voice-mood-capsule/Reel.swift
+- VoiceMoodCapsuleReel.swift (demo, 71 lines): https://www.tessera-ui.com/registry/ios/voice-mood-capsule/VoiceMoodCapsuleReel.swift
 
-Integration: Needs NSMicrophoneUsageDescription in Info.plist. DemoVoice is an 8 s scripted signal used before the mic is on and on the Simulator. Reel.swift (included) provides Reel.time for the half-speed recording. Keep: VoiceCapsule; VoiceReading; VoiceLevelMeter (mic, RMS and autocorrelation pitch); DemoVoice (Simulator fallback).
+Integration: Needs NSMicrophoneUsageDescription in Info.plist. DemoVoice is an 8 s scripted signal used before the mic is on and on the Simulator. VoiceMoodCapsuleReel.swift (included) provides VoiceMoodCapsuleReel.time for the half-speed recording. Keep: VoiceCapsule; VoiceReading; VoiceLevelMeter (mic, RMS and autocorrelation pitch); DemoVoice (Simulator fallback).
 
 Install (paste):
-1. Copy VoiceMoodCapsule.swift and Reel.swift into your Xcode target.
+1. Copy VoiceMoodCapsule.swift and VoiceMoodCapsuleReel.swift into your Xcode target.
 2. Add NSMicrophoneUsageDescription to Info.plist.
 3. Show VoiceMoodCapsule(), or use VoiceCapsule with your own VoiceLevelMeter.
 CLI (coming): `npx tessera-ui add --swift voice-mood-capsule`

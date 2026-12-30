@@ -24,7 +24,8 @@ Code: `src/lib/track.js` (events), `app/ui/home/QuickLook.jsx` (the gate),
 
 The site has no accounts. `/pro/thanks` marks the browser (`localStorage`
 `tessera-ui:has-pro`), and a marked browser skips the gate. A buyer on another device sees
-/pricing again. Real access is the private repo invite (`feature/stripe-fulfillment`).
+/pricing again. Real access is the Pro token for the CLI (`docs/pro-tokens.md`) and the
+private repo invite (`fulfillment/`).
 
 ## Reading it
 
@@ -60,7 +61,9 @@ for every Pro piece:
   trigger `code` or `install`). A Pro browser sees the path in the private repo instead.
 - `markdown.md` (Copy as Markdown): variants are described, no code.
 - `/registry/components/<id>.json`: no `files`, and `access.note` says how to get Pro.
-  `npx tessera-ui add` stops with that note. No Pro files under `/registry/files/`.
+  Each variant has `proSource` (the file's path in the private repo). `npx tessera-ui add`
+  stops with the pricing link, or with a Pro token fetches the file from the Pro server
+  (`docs/pro-tokens.md`). No Pro files under `/registry/files/`.
 - SwiftUI page: no code, `ProCodeLock` instead. No `/swift/<slug>.swift`, no raw Swift under
   `/registry/ios/<slug>/`.
 

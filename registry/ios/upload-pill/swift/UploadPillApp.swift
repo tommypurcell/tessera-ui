@@ -9,13 +9,13 @@ struct UploadPillApp: App {
 // the file drops into a gooey bump, a percent counts up, then spinner → check → "Uploaded".
 // Everything is a pure function of time t, so the loop plays the same way every time.
 
-let LOOP = 8.4
+let UPLOAD_PILL_LOOP = 8.4
 
 struct UploadPillDemo: View {
   @State private var start = Date()
   var body: some View {
     TimelineView(.animation) { tl in
-      let t = tl.date.timeIntervalSince(start).truncatingRemainder(dividingBy: LOOP)
+      let t = tl.date.timeIntervalSince(start).truncatingRemainder(dividingBy: UPLOAD_PILL_LOOP)
       UploadScene(t: t)
     }
     .background(Color(hex: 0xF4EFF1))
@@ -31,19 +31,19 @@ struct UploadScene: View {
       let c = CGPoint(x: geo.size.width / 2, y: geo.size.height / 2 + 40)
 
       // Phases (each goes 0 → 1)
-      let drag = ease(phase(t, 0.4, 1.7))
+      let drag = ease(uploadPillPhase(t, 0.4, 1.7))
       let hover = t > 1.25 && t < 2.05
-      let drop = ease(phase(t, 2.0, 2.4))
-      let bumpIn = backOut(phase(t, 2.05, 2.55))
-      let up = ease(phase(t, 2.5, 4.9))
-      let done = ease(phase(t, 4.9, 5.3))
-      let checkPop = backOut(phase(t, 6.0, 6.3))
-      let expand = backOut(phase(t, 6.35, 6.85))
-      let fadeOut = phase(t, 7.8, 8.3)
+      let drop = ease(uploadPillPhase(t, 2.0, 2.4))
+      let bumpIn = backOut(uploadPillPhase(t, 2.05, 2.55))
+      let up = ease(uploadPillPhase(t, 2.5, 4.9))
+      let done = ease(uploadPillPhase(t, 4.9, 5.3))
+      let checkPop = backOut(uploadPillPhase(t, 6.0, 6.3))
+      let expand = backOut(uploadPillPhase(t, 6.35, 6.85))
+      let fadeOut = uploadPillPhase(t, 7.8, 8.3)
 
       // Pill geometry
       let h: CGFloat = 56
-      let w = lerp(270, 160, expand)
+      let w = uploadPillLerp(270, 160, expand)
       let pill = CGRect(x: c.x - w / 2, y: c.y - h / 2, width: w, height: h)
       let bumpH = 30 * bumpIn * (1 - done)
       let bump = CGRect(x: pill.minX + 50, y: pill.minY - bumpH, width: 66, height: bumpH + 30)
@@ -119,25 +119,25 @@ struct UploadScene: View {
         .position(x: pill.midX, y: pill.midY)
         .opacity(t > 6.0 ? 1 : 0)
 
-        Sparkles(p: phase(t, 6.5, 7.3))
+        Sparkles(p: uploadPillPhase(t, 6.5, 7.3))
           .position(x: pill.maxX - 8, y: pill.minY - 4)
 
         // The PDF card and the finger dragging it
         let start = CGPoint(x: c.x - 110, y: c.y - 190)
         let over = CGPoint(x: c.x - 62, y: c.y - 70)
         let inPill = CGPoint(x: bump.midX, y: pill.minY - bumpH * 0.15 + 4)
-        let cardPos = t < 2.0 ? lerp(start, over, drag) : lerp(over, inPill, drop)
-        let tilt = t < 2.0 ? lerp(-12, -4, drag) : lerp(-4, 0, drop)
+        let cardPos = t < 2.0 ? uploadPillLerp(start, over, drag) : uploadPillLerp(over, inPill, drop)
+        let tilt = t < 2.0 ? uploadPillLerp(-12, -4, drag) : uploadPillLerp(-4, 0, drop)
 
         FileCard()
-          .scaleEffect(lerp(1, 0.62, drop))
+          .scaleEffect(uploadPillLerp(1, 0.62, drop))
           .rotationEffect(.degrees(tilt))
           .position(cardPos)
           .opacity((1 - done) * (1 - fadeOut))
 
-        FingerDot()
+        UploadPillFingerDot()
           .position(x: cardPos.x + 16, y: cardPos.y + 14)
-          .opacity(min(phase(t, 0.1, 0.4), 1 - phase(t, 2.0, 2.3)))
+          .opacity(min(uploadPillPhase(t, 0.1, 0.4), 1 - uploadPillPhase(t, 2.0, 2.3)))
       }
       .opacity(1 - fadeOut)
     }
@@ -211,7 +211,7 @@ struct FileCard: View {
   }
 }
 
-struct FingerDot: View {
+struct UploadPillFingerDot: View {
   var body: some View {
     Circle()
       .fill(.white.opacity(0.85))
@@ -239,16 +239,16 @@ struct Sparkles: View {
 
 // MARK: - Math helpers
 
-func phase(_ t: Double, _ a: Double, _ b: Double) -> Double { min(max((t - a) / (b - a), 0), 1) }
+func uploadPillPhase(_ t: Double, _ a: Double, _ b: Double) -> Double { min(max((t - a) / (b - a), 0), 1) }
 func ease(_ x: Double) -> Double { x < 0.5 ? 4 * x * x * x : 1 - pow(-2 * x + 2, 3) / 2 }
 func backOut(_ x: Double) -> Double {
   if x <= 0 { return 0 }
   let c1 = 1.70158, c3 = c1 + 1
   return 1 + c3 * pow(x - 1, 3) + c1 * pow(x - 1, 2)
 }
-func lerp(_ a: CGFloat, _ b: CGFloat, _ p: Double) -> CGFloat { a + (b - a) * p }
-func lerp(_ a: CGPoint, _ b: CGPoint, _ p: Double) -> CGPoint {
-  CGPoint(x: lerp(a.x, b.x, p), y: lerp(a.y, b.y, p))
+func uploadPillLerp(_ a: CGFloat, _ b: CGFloat, _ p: Double) -> CGFloat { a + (b - a) * p }
+func uploadPillLerp(_ a: CGPoint, _ b: CGPoint, _ p: Double) -> CGPoint {
+  CGPoint(x: uploadPillLerp(a.x, b.x, p), y: uploadPillLerp(a.y, b.y, p))
 }
 func mix(_ a: UInt32, _ b: UInt32, _ p: Double) -> Color {
   func ch(_ v: UInt32, _ s: UInt32) -> Double { Double((v >> s) & 0xFF) / 255 }
@@ -257,7 +257,7 @@ func mix(_ a: UInt32, _ b: UInt32, _ p: Double) -> Color {
                blue: ch(a, 0) + (ch(b, 0) - ch(a, 0)) * p)
 }
 
-extension Color {
+private extension Color {
   init(hex: UInt32) {
     self.init(red: Double((hex >> 16) & 0xFF) / 255,
               green: Double((hex >> 8) & 0xFF) / 255,

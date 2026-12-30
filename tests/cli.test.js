@@ -539,3 +539,291 @@ test('a theme playground design.json imports and ejects to the CSS the playgroun
   assert.match(themeCss, /--radius: 0\.75rem;/)
   assert.match(themeCss, /--spacing: 0\.219rem;/)
 })
+
+// --- SwiftUI pieces and Tessera Pro tokens ---------------------------------------------------
+
+const proToken = 'tessera_pro_dGVzdA.c2lnbmF0dXJl'
+const swiftSource = 'import SwiftUI\n\n@main\nstruct LiquidTabBarApp: App {\n  var body: some Scene { WindowGroup { LiquidTabBar() } }\n}\n\nstruct LiquidTabBar: View {\n  var body: some View { Text("bar") }\n}\n'
+const proTsxSource = 'export function ProCardVariant1() {\n  return <div>Pro</div>\n}\n'
+
+// A registry as it is once Pro is on sale: manifests are public, Pro source is not in it.
+function lockedRegistry() {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'tessera-ui-locked-registry-'))
+  const piece = (slug, title, tier) => ({
+    schemaVersion: 1,
+    platform: 'ios',
+    name: `ios-${slug}`,
+    slug,
+    title,
+    description: `${title} for tests.`,
+    type: 'component',
+    tier,
+    useWhen: ['A tab bar with a floating bead.'],
+    avoidWhen: ['Dense forms.'],
+    requirements: { minIOS: '17.0', frameworks: ['SwiftUI'], packages: [], assets: ['Image set "dance"'] },
+    files: [{ path: `swift/${title.replaceAll(' ', '')}App.swift`, role: 'app', language: 'swift', lines: 10 }],
+    integration: { kind: 'demo-app', extract: ['LiquidTabBar'], note: 'One file.' },
+    install: { paste: ['Copy LiquidTabBarApp.swift into your Xcode target.', 'Use LiquidTabBar in your view.'] },
+  })
+  const pieces = [piece('liquid-tab-bar', 'Liquid Tab Bar', 'pro'), piece('glitch-text', 'Glitch Text', 'free')]
+  fs.mkdirSync(path.join(root, 'ios', 'glitch-text'), { recursive: true })
+  fs.mkdirSync(path.join(root, 'components'), { recursive: true })
+  for (const entry of pieces) {
+    fs.writeFileSync(path.join(root, 'ios', `${entry.slug}.json`), JSON.stringify(entry))
+  }
+  fs.writeFileSync(path.join(root, 'ios', 'glitch-text', 'GlitchTextApp.swift'), 'import SwiftUI\nstruct GlitchText: View { var body: some View { Text("g") } }\n')
+  fs.writeFileSync(
+    path.join(root, 'ios.json'),
+    JSON.stringify({
+      pieces: pieces.map(({ slug, title, type, tier, description, useWhen, requirements }) => ({
+        slug, title, type, tier, description, useWhen, minIOS: requirements.minIOS,
+      })),
+    }),
+  )
+  fs.writeFileSync(path.join(root, 'registry.json'), JSON.stringify({ components: [] }))
+  fs.writeFileSync(
+    path.join(root, 'components', 'application-pro-card.json'),
+    JSON.stringify({
+      id: 'application-pro-card',
+      title: 'Pro Card',
+      page: '/components/application/pro-card',
+      access: { tier: 'pro', note: 'Pro.' },
+      dependencies: { npm: [], components: [], conflicts: [] },
+      files: [],
+      variants: [
+        {
+          id: 'pro-card-1',
+          files: [],
+          proSource: [
+            {
+              format: 'tsx',
+              filename: 'pro-card-1.tsx',
+              repositoryPath: 'registry/components/application/pro-card/tsx/ProCardVariant1.tsx',
+            },
+          ],
+        },
+      ],
+    }),
+  )
+  return root
+}
+
+// Stands in for the Pro server: one valid token, two Pro files.
+async function proServer() {
+  const requests = []
+  const files = {
+    'registry/ios/liquid-tab-bar/swift/LiquidTabBarApp.swift': swiftSource,
+    'registry/components/application/pro-card/tsx/ProCardVariant1.tsx': proTsxSource,
+  }
+  const server = http.createServer((request, response) => {
+    const url = new URL(request.url, 'http://localhost')
+    requests.push(url.pathname + url.search)
+    if (request.headers.authorization !== `Bearer ${proToken}`) {
+      response.writeHead(401, { 'content-type': 'application/json' })
+      return response.end(JSON.stringify({ error: 'That Pro token is not valid.' }))
+    }
+    if (url.pathname === '/api/pro/verify') {
+      response.writeHead(200, { 'content-type': 'application/json' })
+      return response.end(JSON.stringify({ pro: true, plan: 'lifetime' }))
+    }
+    const content = files[url.searchParams.get('path')]
+    response.writeHead(content ? 200 : 404)
+    response.end(content ?? '{"error":"No Pro file"}')
+  })
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve))
+  return { url: `http://127.0.0.1:${server.address().port}`, requests, close: () => server.close() }
+}
+
+function xcodeProject({ deploymentTarget = '17.0', hasEntryPoint = true, synchronized = true } = {}) {
+  const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'tessera-ui-xcode-'))
+  fs.mkdirSync(path.join(cwd, 'Demo.xcodeproj'))
+  fs.mkdirSync(path.join(cwd, 'Demo'))
+  fs.writeFileSync(
+    path.join(cwd, 'Demo.xcodeproj', 'project.pbxproj'),
+    `IPHONEOS_DEPLOYMENT_TARGET = ${deploymentTarget};\n${synchronized ? 'PBXFileSystemSynchronizedRootGroup' : ''}\n`,
+  )
+  fs.writeFileSync(
+    path.join(cwd, 'Demo', 'DemoApp.swift'),
+    `import SwiftUI\n${hasEntryPoint ? '@main\n' : ''}struct DemoApp: App { var body: some Scene { WindowGroup { Text("hi") } } }\n`,
+  )
+  return cwd
+}
+
+function cliWith(environment) {
+  return (args, cwd) =>
+    runFile(process.execPath, [cliPath, ...args], {
+      cwd,
+      env: { ...process.env, NO_COLOR: '1', TESSERA_PRO_TOKEN: '', ...environment },
+    })
+}
+
+test('inside an Xcode project a free SwiftUI piece installs with no flag and no login', async () => {
+  const registry = lockedRegistry()
+  const cwd = xcodeProject()
+  const configDirectory = fs.mkdtempSync(path.join(os.tmpdir(), 'tessera-ui-config-'))
+  const run = cliWith({ TESSERA_UI_CONFIG_DIR: configDirectory })
+
+  const { stdout } = await run(['add', 'glitch-text', '--yes', '--registry', registry], cwd)
+  assert.equal(fs.existsSync(path.join(cwd, 'Demo', 'Tessera', 'GlitchText', 'GlitchTextApp.swift')), true)
+  assert.match(stdout, /already in your target/)
+  assert.match(stdout, /Add to your asset catalog: Image set "dance"/)
+
+  const list = await run(['list', '--registry', registry], cwd)
+  assert.match(list.stdout, /liquid-tab-bar\tLiquid Tab Bar\tpro · iOS 17\.0\+/)
+})
+
+test('a Pro SwiftUI piece stops at the paywall without a token and writes nothing', async () => {
+  const registry = lockedRegistry()
+  const cwd = xcodeProject()
+  const configDirectory = fs.mkdtempSync(path.join(os.tmpdir(), 'tessera-ui-config-'))
+  const run = cliWith({ TESSERA_UI_CONFIG_DIR: configDirectory })
+
+  await assert.rejects(run(['add', '--swift', 'liquid-tab-bar', '--yes', '--registry', registry], cwd), (error) => {
+    assert.match(error.stderr, /Liquid Tab Bar is a Tessera Pro piece/)
+    assert.match(error.stderr, /tessera-ui\.com\/pricing/)
+    assert.match(error.stderr, /tessera-ui login/)
+    return true
+  })
+  assert.equal(fs.existsSync(path.join(cwd, 'Demo', 'Tessera')), false)
+})
+
+test('login saves a working token, then Pro SwiftUI and Pro web pieces install', async () => {
+  const registry = lockedRegistry()
+  const server = await proServer()
+  const configDirectory = fs.mkdtempSync(path.join(os.tmpdir(), 'tessera-ui-config-'))
+  const run = cliWith({ TESSERA_UI_CONFIG_DIR: configDirectory, TESSERA_PRO_API: server.url })
+  try {
+    const cwd = xcodeProject({ deploymentTarget: '16.0', synchronized: false })
+
+    await assert.rejects(run(['login', 'tessera_pro_wrong.token'], cwd), (error) => {
+      assert.match(error.stderr, /That Pro token is not valid/)
+      return true
+    })
+    assert.equal(fs.existsSync(path.join(configDirectory, 'credentials.json')), false)
+    assert.match((await run(['whoami'], cwd)).stdout, /^Free\./)
+
+    assert.match((await run(['login', proToken], cwd)).stdout, /Tessera Pro unlocked \(lifetime\)/)
+    const credentialsPath = path.join(configDirectory, 'credentials.json')
+    assert.equal(JSON.parse(fs.readFileSync(credentialsPath, 'utf8')).proToken, proToken)
+    assert.equal(fs.statSync(credentialsPath).mode & 0o077, 0)
+    assert.match((await run(['whoami'], cwd)).stdout, /Tessera Pro \(lifetime\)/)
+
+    const swift = await run(['add', '--swift', 'liquid-tab-bar', '--yes', '--registry', registry], cwd)
+    const installed = fs.readFileSync(path.join(cwd, 'Demo', 'Tessera', 'LiquidTabBar', 'LiquidTabBarApp.swift'), 'utf8')
+    // The project already has an @main, so the piece's is commented out and the view survives.
+    assert.doesNotMatch(installed, /^@main/m)
+    assert.match(installed, /^\/\/ @main {2}\(commented out by tessera-ui/m)
+    assert.match(installed, /struct LiquidTabBar: View/)
+    assert.match(swift.stdout, /This project targets iOS 16; Liquid Tab Bar needs iOS 17\.0 or later/)
+    assert.match(swift.stdout, /Drag Demo\/Tessera\/LiquidTabBar into the Xcode sidebar/)
+
+    const webProject = fs.mkdtempSync(path.join(os.tmpdir(), 'tessera-ui-web-'))
+    fs.writeFileSync(path.join(webProject, 'package.json'), '{}')
+    await run(['add', 'application-pro-card', '--yes', '--skip-deps', '--registry', registry], webProject)
+    assert.equal(fs.readFileSync(path.join(webProject, 'components', 'ui', 'pro-card-1.tsx'), 'utf8'), proTsxSource)
+
+    assert.match((await run(['logout'], cwd)).stdout, /Removed the saved Pro token/)
+    await assert.rejects(run(['add', 'application-pro-card', '--yes', '--registry', registry], webProject), (error) => {
+      assert.match(error.stderr, /Pro Card is a Tessera Pro piece/)
+      return true
+    })
+  } finally {
+    server.close()
+  }
+})
+
+test('a piece keeps its @main in a project without one, and --dry-run writes nothing', async () => {
+  const registry = lockedRegistry()
+  const server = await proServer()
+  const run = cliWith({ TESSERA_PRO_TOKEN: proToken, TESSERA_PRO_API: server.url })
+  try {
+    const cwd = xcodeProject({ hasEntryPoint: false })
+    const plan = await run(['plan', '--swift', 'liquid-tab-bar', '--registry', registry], cwd)
+    assert.match(plan.stdout, /Dry run complete/)
+    assert.equal(fs.existsSync(path.join(cwd, 'Demo', 'Tessera')), false)
+    assert.equal(server.requests.length, 0)
+
+    await run(['add', '--swift', 'ios-liquid-tab-bar', '--yes', '--registry', registry], cwd)
+    assert.match(fs.readFileSync(path.join(cwd, 'Demo', 'Tessera', 'LiquidTabBar', 'LiquidTabBarApp.swift'), 'utf8'), /^@main/m)
+
+    await assert.rejects(run(['add', '--swift', 'no-such-piece', '--registry', registry], cwd), (error) => {
+      assert.match(error.stderr, /unknown SwiftUI piece 'no-such-piece'/)
+      return true
+    })
+  } finally {
+    server.close()
+  }
+})
+
+test('a second SwiftUI piece shares identical helpers, renames a taken filename and names clashes', async () => {
+  const registry = lockedRegistry()
+  const cwd = xcodeProject()
+  const run = cliWith({ TESSERA_UI_CONFIG_DIR: fs.mkdtempSync(path.join(os.tmpdir(), 'tessera-ui-config-')) })
+  const helper = 'import SwiftUI\nenum Reel { static let slow = 1.0 }\n'
+  const freePiece = (slug, title, viewSource, helperSource) => {
+    const manifest = JSON.parse(fs.readFileSync(path.join(registry, 'ios', 'glitch-text.json'), 'utf8'))
+    Object.assign(manifest, { slug, title, name: `ios-${slug}` })
+    manifest.requirements.assets = []
+    manifest.files = [
+      { path: `swift/${title}.swift`, role: 'component', language: 'swift', lines: 2 },
+      { path: 'swift/Reel.swift', role: 'demo', language: 'swift', lines: 2 },
+    ]
+    fs.writeFileSync(path.join(registry, 'ios', `${slug}.json`), JSON.stringify(manifest))
+    fs.mkdirSync(path.join(registry, 'ios', slug), { recursive: true })
+    fs.writeFileSync(path.join(registry, 'ios', slug, `${title}.swift`), viewSource)
+    fs.writeFileSync(path.join(registry, 'ios', slug, 'Reel.swift'), helperSource)
+  }
+  freePiece('first', 'First', 'import SwiftUI\nstruct First: View { var body: some View { Text("1") } }\n', helper)
+  freePiece('second', 'Second', 'import SwiftUI\nstruct Second: View { var body: some View { Text("2") } }\n', helper)
+  freePiece('third', 'Third', 'import SwiftUI\nstruct Third: View { var body: some View { Text("3") } }\n', `${helper}// newer\n`)
+
+  await run(['add', 'first', '--yes', '--registry', registry], cwd)
+  const second = await run(['add', 'second', '--yes', '--registry', registry], cwd)
+  assert.match(second.stdout, /Skipped Reel\.swift: the same file is already at Demo\/Tessera\/First\/Reel\.swift/)
+  assert.doesNotMatch(second.stdout, /Warning/)
+  assert.equal(fs.existsSync(path.join(cwd, 'Demo', 'Tessera', 'Second', 'Reel.swift')), false)
+
+  const third = await run(['add', 'third', '--yes', '--registry', registry], cwd)
+  assert.equal(fs.existsSync(path.join(cwd, 'Demo', 'Tessera', 'Third', 'ThirdReel.swift')), true)
+  assert.match(third.stdout, /Warning: 1 name in this piece already exists? in your project/)
+  assert.match(third.stdout, /Reel {2}\(also in Demo\/Tessera\/First\/Reel\.swift\)/)
+  assert.doesNotMatch(third.stdout, /@main was commented out/)
+})
+
+test('login --github reads Pro source with the buyer own gh login, and says so when GitHub refuses', async () => {
+  const registry = lockedRegistry()
+  const cwd = xcodeProject()
+  // A stand-in `gh`: answers for the Pro repo and one file, refuses everything else.
+  const binDirectory = fs.mkdtempSync(path.join(os.tmpdir(), 'tessera-ui-gh-'))
+  fs.writeFileSync(
+    path.join(binDirectory, 'gh'),
+    `#!/bin/sh
+case "$*" in
+  *"repos/owner/pro-repo --jq"*) echo owner/pro-repo ;;
+  *"repos/owner/pro-repo/contents/registry/ios/liquid-tab-bar/swift/LiquidTabBarApp.swift"*) printf 'import SwiftUI\\nstruct LiquidTabBar: View { var body: some View { Text("bar") } }\\n' ;;
+  *) echo "HTTP 404" >&2; exit 1 ;;
+esac
+`,
+    { mode: 0o755 },
+  )
+  const environment = {
+    TESSERA_UI_CONFIG_DIR: fs.mkdtempSync(path.join(os.tmpdir(), 'tessera-ui-config-')),
+    PATH: `${binDirectory}${path.delimiter}${process.env.PATH}`,
+  }
+  const run = cliWith({ ...environment, TESSERA_PRO_REPO: 'owner/pro-repo' })
+
+  assert.match((await run(['login', '--github'], cwd)).stdout, /unlocked through your GitHub access/)
+  assert.match((await run(['whoami'], cwd)).stdout, /through your GitHub access to owner\/pro-repo/)
+  await run(['add', '--swift', 'liquid-tab-bar', '--yes', '--registry', registry], cwd)
+  assert.match(
+    fs.readFileSync(path.join(cwd, 'Demo', 'Tessera', 'LiquidTabBar', 'LiquidTabBarApp.swift'), 'utf8'),
+    /struct LiquidTabBar: View/,
+  )
+
+  const refused = cliWith({ ...environment, TESSERA_UI_CONFIG_DIR: fs.mkdtempSync(path.join(os.tmpdir(), 'tessera-ui-config-')), TESSERA_PRO_REPO: 'owner/another-repo' })
+  await assert.rejects(refused(['login', '--github'], cwd), (error) => {
+    assert.match(error.stderr, /GitHub would not let this account read owner\/another-repo/)
+    assert.match(error.stderr, /Accept the invitation/)
+    return true
+  })
+})
