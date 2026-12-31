@@ -135,6 +135,22 @@ npx tessera-ui@latest theme apply --all-colors           # brand every palette c
 
 After `theme apply` plus an imported `theme.css`, installed components inherit the brand.
 
+**No brand yet, and the site should not look like SaaS?** Use a preset. `warm` suits therapists,
+wellness and local services (serif headings, humanist sans body, cream greys, muted pine accent,
+soft corners, gentle shadows; designed light and dark). It stores the theme, writes `theme.css`,
+adds the Google Fonts imports to the top of the global stylesheet, and with `--apply` points the
+installed parts' indigo classes at the preset's accent scale:
+
+```sh
+npx tessera-ui@latest theme preset                    # list presets
+npx tessera-ui@latest theme preset warm --apply       # one command
+npx tessera-ui@latest theme apply --colors indigo --directory src   # also the project's own pages
+```
+
+If it warns that the global stylesheet declares variables the theme also sets (a hand-written
+`--font-sans` or `--color-gray-*`), remove those lines or they keep winning. Pro parts with their
+own gradient or hex colors are not reached by a preset.
+
 Only skip theming intentionally (e.g. pass `--yes` through an install without reviewing the
 proposal, or answer "no" when `add` asks) when the user explicitly wants the neutral defaults, or
 the project has no discernible design system yet — otherwise let `add`'s automatic first-run scan

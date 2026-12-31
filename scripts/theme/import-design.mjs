@@ -10,7 +10,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-import { emptyTokens, isPlausibleTokenValue, pruneTokens } from './tokens.mjs'
+import { emptyTokens, isPlausibleTokenValue, pruneTokens, tokenGroups } from './tokens.mjs'
 
 const DEFAULT_CANDIDATES = ['design.json', 'design.md', 'DESIGN.md', 'docs/design.md']
 
@@ -46,12 +46,30 @@ function assign(tokens, group, name, value) {
 }
 
 function fromJsonShape(tokens, data) {
-  for (const group of ['colors', 'radius', 'fontFamily', 'shadow', 'spacing']) {
+  for (const group of tokenGroups) {
     if (data[group] && typeof data[group] === 'object') {
       for (const [name, value] of Object.entries(data[group])) {
-        assign(tokens, group, name, value)
+        if (group === 'palette' && value && typeof value === 'object') {
+          assignPaletteScale(tokens, name, value)
+        } else {
+          assign(tokens, group, name, value)
+        }
       }
     }
+  }
+}
+
+// A palette scale ({50: '#…', …, 950: '#…'}) keeps only the shades that look like colors.
+function assignPaletteScale(tokens, paletteName, scaleData) {
+  const scale = {}
+  for (const [shadeKey, shadeValue] of Object.entries(scaleData)) {
+    const trimmedValue = String(shadeValue).trim()
+    if (/^\d{2,3}$/.test(shadeKey) && isPlausibleTokenValue('palette', trimmedValue)) {
+      scale[shadeKey] = trimmedValue
+    }
+  }
+  if (Object.keys(scale).length) {
+    tokens.palette[paletteName] = scale
   }
 }
 

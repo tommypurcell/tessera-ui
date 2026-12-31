@@ -411,7 +411,8 @@ test('theme apply rewrites installed components to read CSS variables', async ()
   let updated = fs.readFileSync(path.join(componentDir, 'cta.tsx'), 'utf8')
   assert.match(updated, /rounded-\[var\(--radius,0\.5rem\)\]/)
   // Tailwind arbitrary values require underscores in place of spaces.
-  assert.match(updated, /font-\[var\(--font-sans,Inter,_system-ui,_sans-serif\)\]/)
+  // `family-name:` keeps Tailwind v4 from reading it as a font-weight.
+  assert.match(updated, /font-\[family-name:var\(--font-sans,Inter,_system-ui,_sans-serif\)\]/)
   assert.match(updated, /\bbg-indigo-600\b/, 'color is not touched without --colors')
 
   // Opt-in color branding rewrites the requested color.
@@ -477,6 +478,127 @@ test('theme scan does not invent values on an empty project', async () => {
   assert.equal(
     proposed._review.questions.some((question) => /brand.*color/i.test(question)),
     true,
+  )
+})
+
+function writePresetProject() {
+  const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'tessera-ui-theme-preset-'))
+  const componentDirectory = path.join(cwd, 'components', 'ui')
+  fs.mkdirSync(componentDirectory, { recursive: true })
+  fs.writeFileSync(
+    path.join(componentDirectory, 'cta.tsx'),
+    'export const Cta = () => <a className="rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white">Go</a>\n',
+  )
+  fs.writeFileSync(
+    path.join(componentDirectory, 'cta-dark.tsx'),
+    'export const CtaDark = () => <a className="rounded-lg bg-gray-950 text-indigo-400 ring-indigo-500/20 bg-emerald-600">Go</a>\n',
+  )
+  fs.writeFileSync(
+    path.join(cwd, 'globals.css'),
+    "@import 'tailwindcss';\n\n@theme {\n  --font-sans: 'Geist', sans-serif;\n}\n",
+  )
+  fs.writeFileSync(
+    path.join(cwd, 'tessera-ui.json'),
+    JSON.stringify({ schemaVersion: 1, componentDirectory: 'components/ui' }),
+  )
+  return { cwd, componentDirectory }
+}
+
+test('theme preset with no name lists the presets', async () => {
+  const { stdout } = await cli(['theme', 'preset', '--json'])
+  const presets = JSON.parse(stdout)
+  assert.ok(presets.some(({ name }) => name === 'warm'))
+  assert.ok(presets.every(({ description }) => description.length > 20))
+})
+
+test('theme preset rejects an unknown name', async () => {
+  const { cwd } = writePresetProject()
+  await assert.rejects(cli(['theme', 'preset', 'neon', '--cwd', cwd], cwd), /unknown theme preset 'neon'/)
+})
+
+test('theme preset warm stores the theme, writes theme.css and loads its fonts', async () => {
+  const { cwd } = writePresetProject()
+  const { stdout } = await cli(['theme', 'preset', 'warm', '--cwd', cwd], cwd)
+
+  const config = JSON.parse(fs.readFileSync(path.join(cwd, 'tessera-ui.json'), 'utf8'))
+  assert.equal(config.schemaVersion, 2)
+  assert.equal(config.theme.source, 'preset:warm')
+  assert.ok(config.theme.tokens.palette.gray['950'])
+
+  const themeCss = fs.readFileSync(path.join(cwd, 'theme.css'), 'utf8')
+  // A display font token, applied to headings through a base rule.
+  assert.match(themeCss, /--font-display: Newsreader/)
+  assert.match(themeCss, /@layer base \{\s+h1,\s+h2,\s+h3 \{\s+font-family: var\(--font-display\);/)
+  // Whole scales: every gray-* class and the brand scale follow the theme, in light and dark.
+  assert.match(themeCss, /--color-gray-50: #faf8f4;/)
+  assert.match(themeCss, /--color-gray-950: #151210;/)
+  assert.match(themeCss, /--color-brand-400: #64a291;/)
+  assert.match(themeCss, /--color-white: #fffdf9;/)
+  // The full radius and shadow scales, so each Tailwind size stays distinct.
+  assert.match(themeCss, /--radius-2xl: 1\.5rem;/)
+  assert.match(themeCss, /--shadow-md: /)
+
+  // The fonts are imported at the very top of the global stylesheet, before Tailwind.
+  const stylesheet = fs.readFileSync(path.join(cwd, 'globals.css'), 'utf8')
+  const stylesheetLines = stylesheet.split('\n')
+  assert.match(stylesheetLines[0], /^@import url\('https:\/\/fonts\.googleapis\.com\/css2\?family=Newsreader/)
+  assert.match(stylesheetLines[1], /family=Source\+Sans\+3/)
+  assert.match(stylesheet, /@import 'tailwindcss';\n@import '\.\/theme\.css';/)
+
+  // The stylesheet's own --font-sans comes later and would win, so the CLI says so.
+  assert.match(stdout, /declares 1 variable\(s\) the theme also sets/)
+  assert.match(stdout, /--font-sans/)
+
+  // Running it again does not duplicate the imports.
+  await cli(['theme', 'preset', 'warm', '--cwd', cwd], cwd)
+  const rerunStylesheet = fs.readFileSync(path.join(cwd, 'globals.css'), 'utf8')
+  assert.equal(rerunStylesheet.match(/family=Newsreader/g).length, 1)
+  assert.equal(rerunStylesheet.match(/theme\.css/g).length, 1)
+})
+
+test('theme preset --apply points accent classes at the brand scale, shade for shade', async () => {
+  const { cwd, componentDirectory } = writePresetProject()
+  const { stdout } = await cli(['theme', 'preset', 'warm', '--apply', '--cwd', cwd], cwd)
+  assert.doesNotMatch(stdout, /Ensure theme\.css is imported/)
+
+  const lightSource = fs.readFileSync(path.join(componentDirectory, 'cta.tsx'), 'utf8')
+  assert.match(lightSource, /bg-\[var\(--color-brand-600,oklch\(51\.1%_0\.262_276\.966\)\)\]/)
+  assert.match(lightSource, /hover:bg-\[var\(--color-brand-500,/)
+  // The radius scale reaches rounded-* through @theme, so sizes are not collapsed.
+  assert.match(lightSource, /\brounded-lg\b/)
+
+  const darkSource = fs.readFileSync(path.join(componentDirectory, 'cta-dark.tsx'), 'utf8')
+  assert.match(darkSource, /text-\[var\(--color-brand-400,/)
+  assert.match(darkSource, /ring-\[var\(--color-brand-500,[^\]]+\)\]\/20/)
+  // Grays follow the theme through @theme, and semantic colors are left alone.
+  assert.match(darkSource, /\bbg-gray-950\b/)
+  assert.match(darkSource, /\bbg-emerald-600\b/)
+
+  // apply is idempotent.
+  const { stdout: rerunOutput } = await cli(['theme', 'apply', '--colors', 'indigo', '--cwd', cwd], cwd)
+  assert.match(rerunOutput, /No themeable classes found/)
+})
+
+test('theme preset --json reports the theme and stores it without asking', async () => {
+  const { cwd } = writePresetProject()
+  const { stdout } = await cli(['theme', 'preset', 'warm', '--json', '--no-eject', '--cwd', cwd], cwd)
+  const report = JSON.parse(stdout)
+  assert.equal(report.preset, 'warm')
+  assert.equal(report.theme.tokens.fontFamily.display.startsWith('Newsreader'), true)
+  assert.equal(fs.existsSync(path.join(cwd, 'theme.css')), false, '--no-eject writes no theme.css')
+})
+
+test('a preset survives a design.json round trip', async () => {
+  const { buildPresetTokens } = await import('../scripts/theme/presets.mjs')
+  const { renderThemeCss } = await import('../scripts/theme/render-css.mjs')
+  const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'tessera-ui-theme-preset-import-'))
+  fs.writeFileSync(path.join(cwd, 'design.json'), JSON.stringify(buildPresetTokens('warm')))
+  await cli(['init', '--cwd', cwd], cwd)
+  await cli(['theme', 'import', 'design.json', '--cwd', cwd], cwd)
+  await cli(['theme', 'eject', '--cwd', cwd, '--no-link'], cwd)
+  assert.equal(
+    fs.readFileSync(path.join(cwd, 'theme.css'), 'utf8'),
+    renderThemeCss(buildPresetTokens('warm')),
   )
 })
 

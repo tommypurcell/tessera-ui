@@ -16,20 +16,78 @@ export const cssVariableMap = {
   'colors.muted': '--color-muted',
   'colors.border': '--color-border',
   'radius.DEFAULT': '--radius',
+  'radius.xs': '--radius-xs',
   'radius.sm': '--radius-sm',
+  'radius.md': '--radius-md',
   'radius.lg': '--radius-lg',
+  'radius.xl': '--radius-xl',
+  'radius.2xl': '--radius-2xl',
+  'radius.3xl': '--radius-3xl',
   'fontFamily.sans': '--font-sans',
+  // Headings: theme.css also sets h1-h3 to this family, so parts pick it up unedited.
+  'fontFamily.display': '--font-display',
   'fontFamily.mono': '--font-mono',
   'shadow.DEFAULT': '--shadow',
+  'shadow.xs': '--shadow-xs',
+  'shadow.sm': '--shadow-sm',
+  'shadow.md': '--shadow-md',
+  'shadow.lg': '--shadow-lg',
+  'shadow.xl': '--shadow-xl',
   // Tailwind v4's base spacing unit: every p-*, m-*, gap-* is a multiple of it (density).
   'spacing.DEFAULT': '--spacing',
 }
 
-export const tokenGroups = ['colors', 'radius', 'fontFamily', 'shadow', 'spacing']
+// `palette` redefines whole Tailwind color scales: `palette.gray` = {50: '#…', …, 950: '#…'}
+// becomes `--color-gray-50` … `--color-gray-950`, so every `text-gray-*`/`bg-gray-*` class in
+// installed parts follows the theme. A plain string (`palette.white`) becomes `--color-white`.
+// `fontImports` holds stylesheet URLs (Google Fonts CSS) that load the fonts the theme names;
+// `theme eject` adds them to the global stylesheet so a named font never silently falls back.
+export const tokenGroups = [
+  'colors',
+  'palette',
+  'radius',
+  'fontFamily',
+  'fontImports',
+  'shadow',
+  'spacing',
+]
 
 /** An empty token document. */
 export function emptyTokens() {
-  return { colors: {}, radius: {}, fontFamily: {}, shadow: {}, spacing: {} }
+  return {
+    colors: {},
+    palette: {},
+    radius: {},
+    fontFamily: {},
+    fontImports: {},
+    shadow: {},
+    spacing: {},
+  }
+}
+
+const PALETTE_NAME = /^[a-z][a-z0-9-]*$/
+
+/**
+ * The `--color-*` declarations a token document's `palette` group implies, in order:
+ * [['--color-gray-50', '#faf8f4'], …, ['--color-white', '#fffdf9']].
+ */
+export function listPaletteVariables(tokens) {
+  const paletteVariables = []
+  for (const [paletteName, paletteValue] of Object.entries(tokens.palette ?? {})) {
+    if (!PALETTE_NAME.test(paletteName)) {
+      continue
+    }
+    if (typeof paletteValue === 'string') {
+      paletteVariables.push([`--color-${paletteName}`, paletteValue])
+      continue
+    }
+    for (const [shadeKey, shadeValue] of Object.entries(paletteValue ?? {})) {
+      if (/^\d{2,3}$/.test(shadeKey)) {
+        paletteVariables.push([`--color-${paletteName}-${shadeKey}`, shadeValue])
+      }
+    }
+  }
+  return paletteVariables
 }
 
 /**
@@ -66,7 +124,14 @@ export function flattenTokens(tokens) {
   const flat = {}
   for (const group of tokenGroups) {
     for (const [name, value] of Object.entries(tokens[group] ?? {})) {
-      flat[`${group}.${name}`] = value
+      if (value && typeof value === 'object') {
+        // A palette scale: `palette.gray.50`.
+        for (const [shadeKey, shadeValue] of Object.entries(value)) {
+          flat[`${group}.${name}.${shadeKey}`] = shadeValue
+        }
+      } else {
+        flat[`${group}.${name}`] = value
+      }
     }
   }
   return flat
@@ -82,6 +147,7 @@ export function isPlausibleTokenValue(group, value) {
   }
   const trimmed = value.trim()
   switch (group) {
+    case 'palette':
     case 'colors':
       return (
         HEX.test(trimmed) ||
@@ -93,6 +159,8 @@ export function isPlausibleTokenValue(group, value) {
       return LENGTH.test(trimmed) || trimmed === '0' || /^var\(--/.test(trimmed)
     case 'fontFamily':
       return /[a-z]/i.test(trimmed)
+    case 'fontImports':
+      return /^https:\/\/[^\s"'()]+$/.test(trimmed)
     case 'shadow':
       return /\d/.test(trimmed) || trimmed === 'none'
     default:
