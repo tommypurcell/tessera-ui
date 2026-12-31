@@ -24,11 +24,15 @@ const accessToken = process.env.PRO_REPO_TOKEN
 const deployKeyBase64 = process.env.PRO_REPO_DEPLOY_KEY
 
 // A piece folder (registry/<kind>/<slug>) whose registry.json is not in this checkout belongs to
-// another branch (for example a SwiftUI piece from an unmerged PR). Copying only its source would
-// leave a folder the registry builders cannot read, so skip it.
+// another branch (for example a piece from an unmerged PR). Copying only its source would leave a
+// folder the registry builders cannot read and that .gitignore does not cover, so a later
+// `git add -A` would put Pro source in this public repo. Skip it.
 function isOrphanPieceFolder(sourceDirectory, targetDirectory) {
   const relativeParts = path.relative(path.join(projectRoot, 'registry'), targetDirectory).split(path.sep)
-  const isPieceFolder = relativeParts.length === 2 && relativeParts[0] === 'ios'
+  // registry/ios/<slug> or registry/components/<group>/<slug>
+  const isPieceFolder =
+    (relativeParts.length === 2 && relativeParts[0] === 'ios') ||
+    (relativeParts.length === 3 && relativeParts[0] === 'components')
   return isPieceFolder && !fs.existsSync(path.join(targetDirectory, 'registry.json'))
 }
 
