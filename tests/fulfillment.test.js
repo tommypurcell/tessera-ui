@@ -338,3 +338,31 @@ test('a refused checkout is re-checked after a minute, an entitled one after ten
   assert.equal((await checkSession(proConfig, 'cs_test_cache_window', fetchImplementation, start + 61_000)).entitled, true)
   assert.equal(calls.length, 2)
 })
+
+// --- Waitlist (fulfillment/lib/waitlist.js) ---------------------------------------------------
+
+const { handleWaitlistRequest } = await import('../fulfillment/lib/waitlist.js')
+
+test('the waitlist adds a valid address to the Resend audience and refuses anything else', async () => {
+  const calls = []
+  const fetchImplementation = async (url, init) => {
+    calls.push({ url, body: JSON.parse(init.body), authorization: init.headers.Authorization })
+    return new Response('{}', { status: 201 })
+  }
+  const env = { RESEND_API_KEY: 're_test', RESEND_AUDIENCE_ID: 'aud_1' }
+
+  assert.equal((await handleWaitlistRequest({ email: ' Buyer@Example.com ' }, env, fetchImplementation)).status, 200)
+  assert.deepEqual(calls, [
+    {
+      url: 'https://api.resend.com/audiences/aud_1/contacts',
+      body: { email: 'buyer@example.com', unsubscribed: false },
+      authorization: 'Bearer re_test',
+    },
+  ])
+  assert.equal((await handleWaitlistRequest({ email: 'not an email' }, env, fetchImplementation)).status, 400)
+  assert.equal((await handleWaitlistRequest(null, env, fetchImplementation)).status, 400)
+  assert.equal((await handleWaitlistRequest({ email: 'buyer@example.com' }, {}, fetchImplementation)).status, 503)
+  assert.equal(calls.length, 1)
+  const failing = async () => new Response('{}', { status: 500 })
+  assert.equal((await handleWaitlistRequest({ email: 'buyer@example.com' }, env, failing)).status, 502)
+})

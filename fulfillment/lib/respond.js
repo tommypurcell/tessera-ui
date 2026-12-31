@@ -1,9 +1,10 @@
 // Turns a { status, body, headers } result into a Response any site may read.
-// Safe to open to every origin: each route needs a secret (a session id or a Pro token).
+// Safe to open to every origin: each route needs a secret (a session id or a Pro token),
+// except the waitlist, which only ever adds one email address.
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'Authorization',
-  'Access-Control-Allow-Methods': 'GET, OPTIONS',
+  'Access-Control-Allow-Headers': 'Authorization, Content-Type',
+  'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
 }
 
 export function respond(result) {

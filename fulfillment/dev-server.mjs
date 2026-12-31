@@ -5,6 +5,7 @@
 import http from 'node:http'
 import { handleWebhook, readConfig } from './lib/fulfill.js'
 import { handleFileRequest, handleTokenRequest, handleVerifyRequest } from './lib/pro-token.js'
+import { handleWaitlistRequest } from './lib/waitlist.js'
 
 const PORT = Number(process.env.PORT || 4242)
 const config = readConfig()
@@ -27,6 +28,13 @@ async function route(request) {
   }
   if (request.method === 'GET' && url.pathname === '/api/pro/file') {
     return handleFileRequest(url.searchParams.get('path'), request.headers.authorization)
+  }
+  if (request.method === 'POST' && url.pathname === '/api/waitlist') {
+    const chunks = []
+    for await (const chunk of request) {
+      chunks.push(chunk)
+    }
+    return handleWaitlistRequest(JSON.parse(Buffer.concat(chunks).toString('utf8') || 'null'))
   }
   return { status: 404, body: 'not found' }
 }

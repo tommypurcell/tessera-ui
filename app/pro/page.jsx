@@ -11,10 +11,11 @@ import IosGrid from '../ui/IosGrid'
 import BuyLink from '../ui/pro/BuyLink'
 import ProBuyBar from '../ui/pro/ProBuyBar'
 import ProStage from '../ui/pro/ProStage'
+import ProWaitlist from '../ui/ProWaitlist'
 import { orderForBrowsing, toCardData } from '../../src/lib/featured'
 import { collectionTitles, getCollection, getCollectionNames, getTierCounts } from '../../src/lib/content'
 import { getIosPieces, iosTypeLabels } from '../../src/lib/ios-registry'
-import { formatPrice, pricing } from '../../src/lib/pricing'
+import { checkoutReady, formatPrice, pricing } from '../../src/lib/pricing'
 
 export const metadata = {
   title: 'Tessera UI Pro',
@@ -98,6 +99,7 @@ export default function ProPage() {
             <BuyLink />
           </div>
           <p className="pro-hero-terms">One payment. Every future Pro piece included.</p>
+          {!checkoutReady && <ProWaitlist />}
         </div>
         <ProStage screens={screens} />
       </header>
