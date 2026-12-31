@@ -827,3 +827,24 @@ esac
     return true
   })
 })
+
+test('add takes a short name, installs the light version by default and the dark one with --dark', async () => {
+  const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'tessera-ui-short-'))
+  await cli(['init'], cwd)
+  const light = await cli(['add', 'flashcard-flip', '--yes', '--skip-deps', '--registry', registryRoot], cwd)
+  assert.match(light.stdout, /Install plan for application-flashcard-flip\/flashcard-flip-1\n/)
+  assert.match(light.stdout, /Other versions \(--variant <id>\): .*flashcard-flip-1-dark/)
+  assert.equal(fs.existsSync(path.join(cwd, 'components', 'ui', 'flashcard-flip-1.tsx')), true)
+
+  await cli(['add', 'flashcard-flip', '--dark', '--yes', '--skip-deps', '--registry', registryRoot], cwd)
+  assert.equal(fs.existsSync(path.join(cwd, 'components', 'ui', 'flashcard-flip-1-dark.tsx')), true)
+
+  await assert.rejects(cli(['add', 'buttons', '--yes', '--registry', registryRoot], cwd), (error) => {
+    assert.match(error.stderr, /'buttons' matches several components: application-buttons, marketing-buttons, neobrutalism-buttons/)
+    return true
+  })
+  await assert.rejects(cli(['add', 'no-such-component', '--yes', '--registry', registryRoot], cwd), (error) => {
+    assert.match(error.stderr, /unknown component 'no-such-component'/)
+    return true
+  })
+})

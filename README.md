@@ -32,6 +32,10 @@ npx tessera-ui@latest add application-buttons --variant buttons-1
 
 The command previews every file and dependency before writing. Installed source is placed in `components/ui` by default and belongs to your project—you can edit it directly.
 
+### Short names
+
+`npx tessera-ui add wobble-jelly-block` works as well as the full id (`application-wobble-jelly-block`). It installs the light version; add `--dark` for the dark one, or `--variant <id>` for a specific one.
+
 ### SwiftUI pieces
 
 From the folder that holds your `.xcodeproj`:
