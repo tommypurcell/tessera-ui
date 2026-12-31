@@ -8,6 +8,7 @@ import IosPhone from '../../ui/IosPhone'
 import ProCodeLock from '../../ui/ProCodeLock'
 import { getIosPiece, getIosPieces, getIosSources, hasIosSource, iosTypeLabels } from '../../../src/lib/ios-registry'
 import { proSourceLocked } from '../../../src/lib/pricing'
+import CopyCommand from '../../ui/CopyCommand'
 
 export const dynamicParams = false
 
@@ -179,13 +180,17 @@ export default async function IosPiecePage({ params }) {
                   </li>
                 ))}
               </ol>
-              <div className="mt-4 flex max-w-full items-center gap-3 rounded-xl border border-dashed border-gray-300 py-2.5 pr-3 pl-4 font-mono text-sm text-gray-500">
-                <span className="select-none">$</span>
-                <code className="min-w-0 truncate">{piece.install.cli.command}</code>
-                <span className="ml-auto shrink-0 rounded-full bg-gray-100 px-2 py-0.5 font-sans text-xs font-medium text-gray-600">
-                  Coming
-                </span>
-              </div>
+              {piece.install.cli.status === 'available' ? (
+                <CopyCommand command={piece.install.cli.command} className="mt-4" />
+              ) : (
+                <div className="mt-4 flex max-w-full items-center gap-3 rounded-xl border border-dashed border-gray-300 py-2.5 pr-3 pl-4 font-mono text-sm text-gray-500">
+                  <span className="select-none">$</span>
+                  <code className="min-w-0 truncate">{piece.install.cli.command}</code>
+                  <span className="ml-auto shrink-0 rounded-full bg-gray-100 px-2 py-0.5 font-sans text-xs font-medium text-gray-600">
+                    Coming
+                  </span>
+                </div>
+              )}
             </Section>
           </div>
         </div>

@@ -1,6 +1,20 @@
 # Tessera UI
 
-A copy-and-own Tailwind CSS component registry for product interfaces, marketing sites, and application workflows. Tessera installs editable component source directly into your project, similar to shadcn/ui.
+**[tessera-ui.com](https://www.tessera-ui.com)** · 732 copy-and-own Tailwind and React components (530 free and MIT) plus 59 SwiftUI pieces, built for coding agents.
+
+```sh
+npx tessera-ui@latest add wobble-jelly-block
+```
+
+That copies the component's source into your project. It is yours to edit, like shadcn/ui.
+
+Give your coding agent the skill, so it reaches for real components instead of inventing a layout:
+
+```sh
+npx skills add tommypurcell/tessera-ui
+```
+
+If Tessera saves you time, a star helps other people find it.
 
 ## Quick start
 
@@ -31,6 +45,25 @@ npx tessera-ui@latest add application-buttons --variant buttons-1
 ```
 
 The command previews every file and dependency before writing. Installed source is placed in `components/ui` by default and belongs to your project—you can edit it directly.
+
+### Short names
+
+`npx tessera-ui add wobble-jelly-block` works as well as the full id (`application-wobble-jelly-block`). It installs the light version; add `--dark` for the dark one, or `--variant <id>` for a specific one.
+
+### SwiftUI pieces
+
+From the folder that holds your `.xcodeproj`:
+
+```bash
+npx tessera-ui@latest search "tab bar" --swift
+npx tessera-ui@latest add --swift liquid-tab-bar
+```
+
+The Swift files are copied into `<app folder>/Tessera/<Piece>/` and are yours to edit. Inside an Xcode project `--swift` is implied.
+
+### Tessera Pro
+
+Pro components and Pro SwiftUI pieces install with the same command once you have run `npx tessera-ui login <token>`. The token is on the page you land on after checkout. See `docs/pro-tokens.md`.
 
 ## React props and states
 

@@ -15,6 +15,11 @@ Add or change a SwiftUI piece in `registry/ios/<slug>/`.
 5. To feature it on the homepage, add `'ios/<slug>'` to `src/lib/featured.js`.
 6. Shut down and delete simulators you created when done.
 
+## Names must be the piece's own
+Any two pieces must install into one Xcode target. A top-level name, a filename or an extension member that another piece also has gets the piece's name in front (`Tab` → `LiquidTabBarTab`). The shared recording helpers (`Reel.swift`, `ReelKit.swift`, `Kit.swift`) are the exception: keep them byte-identical to the copies in other pieces and the CLI installs them once.
+- Check: `pnpm registry:build && pnpm registry:ios && node scripts/ios/typecheck-together.mjs` (installs all pieces into one project with the CLI and type-checks them as one module; needs Xcode).
+- Fix: `python3 scripts/ios/namespace-pieces.py registry/ios` shows the renames, `--write` applies them. For what the scan cannot see, pass `<slug>:.member` (an extension member two pieces add) or `<slug>:+Type` (make `extension Type` private in a one-file piece).
+
 ## Outputs
 - `registry/ios/<slug>/`, `public/ios/<slug>.mp4`, `public/ios/<slug>.jpg`.
 
