@@ -35,23 +35,23 @@ export function CardsVariant8({
 }: CardsVariant8Props) {
   const defaultContent = (
     <>
-      <article className="rounded-xl bg-white p-4 ring-3 ring-indigo-50 sm:p-6 lg:p-8">
+      <article className="rounded-xl bg-white p-4 ring-3 ring-gray-100 sm:p-6 lg:p-8">
         <div className="flex items-start sm:gap-8">
           <div
-            className="hidden sm:grid sm:size-20 sm:shrink-0 sm:place-content-center sm:rounded-full sm:border-2 sm:border-indigo-500"
+            className="hidden sm:grid sm:size-20 sm:shrink-0 sm:place-content-center sm:rounded-full sm:border-2 sm:border-gray-900"
             aria-hidden="true"
           >
             <div className="flex items-center gap-1">
-              <span className="h-8 w-0.5 rounded-full bg-indigo-500"></span>
-              <span className="h-6 w-0.5 rounded-full bg-indigo-500"></span>
-              <span className="h-4 w-0.5 rounded-full bg-indigo-500"></span>
-              <span className="h-6 w-0.5 rounded-full bg-indigo-500"></span>
-              <span className="h-8 w-0.5 rounded-full bg-indigo-500"></span>
+              <span className="h-8 w-0.5 rounded-full bg-gray-900"></span>
+              <span className="h-6 w-0.5 rounded-full bg-gray-900"></span>
+              <span className="h-4 w-0.5 rounded-full bg-gray-900"></span>
+              <span className="h-6 w-0.5 rounded-full bg-gray-900"></span>
+              <span className="h-8 w-0.5 rounded-full bg-gray-900"></span>
             </div>
           </div>
 
           <div>
-            <strong className="rounded-sm border border-indigo-500 bg-indigo-500 px-3 py-1.5 text-[10px] font-medium text-white">
+            <strong className="rounded-sm border border-gray-900 bg-gray-900 px-3 py-1.5 text-[10px] font-medium text-white">
               Episode #101
             </strong>
 

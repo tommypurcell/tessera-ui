@@ -46,10 +46,10 @@ export function EmptyContentVariant3({
           <input
             type="email"
             placeholder="your@email.com"
-            className="w-full rounded-lg border-gray-300 px-4 py-3 text-sm focus:border-indigo-500 focus:outline-none"
+            className="w-full rounded-lg border-gray-300 px-4 py-3 text-sm focus:border-gray-900 focus:outline-none"
           />
 
-          <button className="block w-full rounded-lg bg-indigo-600 px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-indigo-700">
+          <button className="block w-full rounded-lg bg-gray-900 px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-gray-700">
             Notify Me
           </button>
         </form>

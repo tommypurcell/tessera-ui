@@ -26,17 +26,17 @@ export function WorkoutSetRowVariant1(props: WorkoutSetRowVariant1Props) {
             <input
               type="text"
               defaultValue={s.reps}
-              className="w-full rounded-md border border-gray-300 px-2 py-1 text-sm text-gray-900 focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 focus:outline-none"
+              className="w-full rounded-md border border-gray-300 px-2 py-1 text-sm text-gray-900 focus:border-gray-900 focus:ring-1 focus:ring-gray-900 focus:outline-none"
             />
             <input
               type="text"
               defaultValue={s.weight}
-              className="w-full rounded-md border border-gray-300 px-2 py-1 text-sm text-gray-900 focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 focus:outline-none"
+              className="w-full rounded-md border border-gray-300 px-2 py-1 text-sm text-gray-900 focus:border-gray-900 focus:ring-1 focus:ring-gray-900 focus:outline-none"
             />
             <input
               type="checkbox"
               defaultChecked={s.done}
-              className="size-5 rounded border-gray-300 text-indigo-600 focus:ring-indigo-600"
+              className="size-5 rounded border-gray-300 text-gray-900 focus:ring-gray-900"
               aria-label={`Set ${s.set} done`}
             />
           </Fragment>

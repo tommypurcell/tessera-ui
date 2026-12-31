@@ -206,7 +206,7 @@ export function SegmentedControl({
               onKeyDown={onKeyDown}
               onPointerEnter={onOptionIntent ? () => onOptionIntent(option.value) : undefined}
               onFocus={onOptionIntent ? () => onOptionIntent(option.value) : undefined}
-              className={`relative inline-flex h-9 min-w-max cursor-pointer items-center justify-center rounded-lg px-3 text-sm font-medium whitespace-nowrap text-gray-500 transition-colors duration-150 hover:text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-inset aria-pressed:text-indigo-600 motion-reduce:transition-none [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11 ${fullWidth ? 'flex-[1_1_0]' : 'flex-none'}`}
+              className={`relative inline-flex h-9 min-w-max cursor-pointer items-center justify-center rounded-lg px-3 text-sm font-medium whitespace-nowrap text-gray-500 transition-colors duration-150 hover:text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-inset aria-pressed:text-gray-900 motion-reduce:transition-none [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11 ${fullWidth ? 'flex-[1_1_0]' : 'flex-none'}`}
             >
               {selected && !thumb ? (
                 <span aria-hidden="true" className="absolute inset-0 -z-10 rounded-lg border border-gray-200 bg-white" />

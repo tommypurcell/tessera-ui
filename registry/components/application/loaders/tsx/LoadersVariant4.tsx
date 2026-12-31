@@ -37,7 +37,7 @@ export function LoadersVariant4({
     <>
       <div className="w-full max-w-sm" role="status">
             <div className="h-2 overflow-hidden rounded-full bg-gray-200">
-              <div className="h-full w-[80%] animate-pulse bg-indigo-600"></div>
+              <div className="h-full w-[80%] animate-pulse bg-gray-900"></div>
             </div>
       
             <p className="mt-4 text-center font-medium text-gray-700">Loading...</p>

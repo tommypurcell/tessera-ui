@@ -35,7 +35,7 @@ export function CardsVariant5({
 }: CardsVariant5Props) {
   const defaultContent = (
     <>
-      <a href="#" className="block rounded-lg p-4 shadow-xs shadow-indigo-100">
+      <a href="#" className="block rounded-lg p-4 shadow-xs">
         <img
           alt=""
           src="https://images.unsplash.com/photo-1613545325278-f24b0cae1224?auto=format&fit=crop&q=80&w=1160"
@@ -61,7 +61,7 @@ export function CardsVariant5({
             <div className="sm:inline-flex sm:shrink-0 sm:items-center sm:gap-2">
               <svg
                 aria-hidden="true"
-                className="size-4 text-indigo-700"
+                className="size-4 text-gray-900"
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
                 viewBox="0 0 24 24"
@@ -85,7 +85,7 @@ export function CardsVariant5({
             <div className="sm:inline-flex sm:shrink-0 sm:items-center sm:gap-2">
               <svg
                 aria-hidden="true"
-                className="size-4 text-indigo-700"
+                className="size-4 text-gray-900"
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
                 viewBox="0 0 24 24"
@@ -109,7 +109,7 @@ export function CardsVariant5({
             <div className="sm:inline-flex sm:shrink-0 sm:items-center sm:gap-2">
               <svg
                 aria-hidden="true"
-                className="size-4 text-indigo-700"
+                className="size-4 text-gray-900"
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
                 viewBox="0 0 24 24"

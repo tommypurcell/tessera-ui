@@ -38,21 +38,21 @@ export function LeaderboardPodiumVariant2({
     <>
       <div className="w-full max-w-sm rounded-lg border border-gray-200 bg-white p-3 shadow-sm">
             <div className="flex items-center gap-3 rounded-md bg-amber-50 p-2.5">
-              <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-amber-400 text-sm font-bold text-white">🥇</span>
+              <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-amber-400 text-sm font-bold text-amber-950">1</span>
               <img src="https://i.pravatar.cc/64?img=12" alt="" className="size-8 shrink-0 rounded-full object-cover" />
               <span className="min-w-0 flex-1 truncate text-sm font-semibold text-gray-900">Priya Shah</span>
               <span className="shrink-0 text-sm font-bold text-gray-900">10,980</span>
             </div>
       
             <div className="mt-1.5 flex items-center gap-3 rounded-md p-2.5">
-              <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-gray-200 text-sm font-bold text-gray-600">🥈</span>
+              <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-gray-200 text-sm font-bold text-gray-600">2</span>
               <img src="https://i.pravatar.cc/64?img=32" alt="" className="size-8 shrink-0 rounded-full object-cover" />
               <span className="min-w-0 flex-1 truncate text-sm font-medium text-gray-700">Ethan Kim</span>
               <span className="shrink-0 text-sm font-semibold text-gray-600">8,420</span>
             </div>
       
             <div className="mt-1.5 flex items-center gap-3 rounded-md p-2.5">
-              <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-orange-200 text-sm font-bold text-orange-700">🥉</span>
+              <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-orange-200 text-sm font-bold text-orange-700">3</span>
               <img src="https://i.pravatar.cc/64?img=5" alt="" className="size-8 shrink-0 rounded-full object-cover" />
               <span className="min-w-0 flex-1 truncate text-sm font-medium text-gray-700">Sofia Rossi</span>
               <span className="shrink-0 text-sm font-semibold text-gray-600">7,110</span>

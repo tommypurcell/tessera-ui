@@ -37,12 +37,11 @@ export function LogoCloudsVariant2({
     <>
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-lg text-center">
-              <h2 className="text-2xl font-bold text-gray-900 sm:text-3xl">Trusted by many</h2>
+              <h2 className="text-2xl font-bold text-gray-900 sm:text-3xl">Our customers</h2>
       
               <p className="mt-4 text-pretty text-gray-700">
-                More than 4,000 companies, from two-person startups to global retailers, rely on our
-                platform to run payments, manage subscriptions, and keep their customers coming back
-                every month.
+                Swap these placeholder logos for customers who have agreed to be shown,
+                and add one line on what they use the product for.
               </p>
             </div>
       

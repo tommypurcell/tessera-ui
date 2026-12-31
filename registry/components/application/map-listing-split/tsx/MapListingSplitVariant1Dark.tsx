@@ -39,7 +39,7 @@ export function MapListingSplitVariant1Dark({
 <div className="flex h-96 w-full max-w-2xl overflow-hidden rounded-lg border border-gray-700 bg-gray-900 shadow-sm">
       <div className="w-64 shrink-0 overflow-y-auto border-r border-gray-700">
         <div className="flex gap-3 border-b border-gray-800 p-3">
-          <span className="flex size-14 shrink-0 items-center justify-center rounded-md bg-gradient-to-br from-blue-700 to-blue-900 text-xs font-bold text-white">1</span>
+          <span className="flex size-14 shrink-0 items-center justify-center rounded-md bg-sky-300/20 text-xs font-bold text-white">1</span>
           <div className="min-w-0">
             <p className="truncate text-sm font-medium text-white">Sunset Loft</p>
             <p className="text-xs text-gray-400">2 bed &middot; 1 bath</p>
@@ -48,7 +48,7 @@ export function MapListingSplitVariant1Dark({
         </div>
 
         <div className="flex gap-3 border-b border-gray-800 bg-white/5 p-3 ring-1 ring-inset ring-gray-100">
-          <span className="flex size-14 shrink-0 items-center justify-center rounded-md bg-gradient-to-br from-violet-700 to-violet-900 text-xs font-bold text-white">2</span>
+          <span className="flex size-14 shrink-0 items-center justify-center rounded-md bg-stone-300/20 text-xs font-bold text-white">2</span>
           <div className="min-w-0">
             <p className="truncate text-sm font-medium text-white">Harbor View</p>
             <p className="text-xs text-gray-400">1 bed &middot; 1 bath</p>
@@ -57,7 +57,7 @@ export function MapListingSplitVariant1Dark({
         </div>
 
         <div className="flex gap-3 border-b border-gray-800 p-3">
-          <span className="flex size-14 shrink-0 items-center justify-center rounded-md bg-gradient-to-br from-amber-700 to-amber-900 text-xs font-bold text-white">3</span>
+          <span className="flex size-14 shrink-0 items-center justify-center rounded-md bg-amber-300/20 text-xs font-bold text-white">3</span>
           <div className="min-w-0">
             <p className="truncate text-sm font-medium text-white">Garden Studio</p>
             <p className="text-xs text-gray-400">Studio &middot; 1 bath</p>
@@ -66,7 +66,7 @@ export function MapListingSplitVariant1Dark({
         </div>
 
         <div className="flex gap-3 p-3">
-          <span className="flex size-14 shrink-0 items-center justify-center rounded-md bg-gradient-to-br from-emerald-700 to-emerald-900 text-xs font-bold text-white">4</span>
+          <span className="flex size-14 shrink-0 items-center justify-center rounded-md bg-emerald-300/20 text-xs font-bold text-white">4</span>
           <div className="min-w-0">
             <p className="truncate text-sm font-medium text-white">Riverside Flat</p>
             <p className="text-xs text-gray-400">3 bed &middot; 2 bath</p>

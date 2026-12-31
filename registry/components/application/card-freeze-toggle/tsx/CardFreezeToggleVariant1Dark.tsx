@@ -30,7 +30,7 @@ export function CardFreezeToggleVariant1Dark({
 
   return (
     <div className={`rounded-xl border border-gray-800 bg-gray-950 p-5 shadow-sm ${className ?? ''}`}>
-      <div className={`relative aspect-video w-full overflow-hidden rounded-lg bg-gradient-to-br from-indigo-500 to-violet-600 p-4 text-white ${frozen ? 'grayscale' : ''}`}>
+      <div className={`relative aspect-video w-full overflow-hidden rounded-lg bg-gray-700 p-4 text-white ${frozen ? 'grayscale' : ''}`}>
         <p className="text-xs font-medium text-white/70">Tessera Card</p>
         <p className="mt-4 font-mono text-lg tracking-widest">&bull;&bull;&bull;&bull; {lastFour}</p>
         <p className="mt-3 text-xs text-white/70">

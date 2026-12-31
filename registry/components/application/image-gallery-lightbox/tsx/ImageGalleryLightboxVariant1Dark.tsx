@@ -38,22 +38,22 @@ export function ImageGalleryLightboxVariant1Dark({
     <>
 <div className="grid w-full max-w-lg grid-cols-3 gap-2">
       <button type="button" className="group relative aspect-square overflow-hidden rounded-lg ring-2 ring-gray-100 ring-offset-2 ring-offset-gray-950">
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-700 to-blue-900"></div>
+        <div className="absolute inset-0 bg-sky-300/20"></div>
       </button>
       <button type="button" className="group relative aspect-square overflow-hidden rounded-lg">
-        <div className="absolute inset-0 bg-gradient-to-br from-violet-700 to-violet-900 transition-opacity group-hover:opacity-80"></div>
+        <div className="absolute inset-0 bg-stone-300/20 transition-opacity group-hover:opacity-80"></div>
       </button>
       <button type="button" className="group relative aspect-square overflow-hidden rounded-lg">
-        <div className="absolute inset-0 bg-gradient-to-br from-amber-700 to-amber-900 transition-opacity group-hover:opacity-80"></div>
+        <div className="absolute inset-0 bg-amber-300/20 transition-opacity group-hover:opacity-80"></div>
       </button>
       <button type="button" className="group relative aspect-square overflow-hidden rounded-lg">
-        <div className="absolute inset-0 bg-gradient-to-br from-emerald-700 to-emerald-900 transition-opacity group-hover:opacity-80"></div>
+        <div className="absolute inset-0 bg-emerald-300/20 transition-opacity group-hover:opacity-80"></div>
       </button>
       <button type="button" className="group relative aspect-square overflow-hidden rounded-lg">
-        <div className="absolute inset-0 bg-gradient-to-br from-rose-700 to-rose-900 transition-opacity group-hover:opacity-80"></div>
+        <div className="absolute inset-0 bg-rose-300/20 transition-opacity group-hover:opacity-80"></div>
       </button>
       <button type="button" className="group relative aspect-square overflow-hidden rounded-lg">
-        <div className="absolute inset-0 bg-gradient-to-br from-gray-700 to-gray-900 transition-opacity group-hover:opacity-80"></div>
+        <div className="absolute inset-0 bg-gray-300/20 transition-opacity group-hover:opacity-80"></div>
         <div className="absolute inset-0 flex items-center justify-center bg-black/50 text-lg font-semibold text-white">+8</div>
       </button>
     </div>

@@ -11,7 +11,7 @@ export function CommentComposerVariant1(props: CommentComposerVariant1Props) {
         className="size-9 shrink-0 rounded-full object-cover"
       />
 
-      <div className="flex flex-1 flex-col gap-2 rounded-lg border border-gray-300 focus-within:border-indigo-600 focus-within:ring-1 focus-within:ring-indigo-600">
+      <div className="flex flex-1 flex-col gap-2 rounded-lg border border-gray-300 focus-within:border-gray-900 focus-within:ring-1 focus-within:ring-gray-900">
         <label htmlFor="commentBody" className="sr-only">
           Write a comment
         </label>
@@ -51,7 +51,7 @@ export function CommentComposerVariant1(props: CommentComposerVariant1Props) {
             </button>
           </div>
 
-          <button type="submit" className="rounded-md bg-indigo-600 px-3.5 py-1.5 text-sm font-medium text-white hover:bg-indigo-700">
+          <button type="submit" className="rounded-md bg-gray-900 px-3.5 py-1.5 text-sm font-medium text-white hover:bg-gray-700">
             Comment
           </button>
         </div>

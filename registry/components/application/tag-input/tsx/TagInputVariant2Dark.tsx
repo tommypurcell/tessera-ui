@@ -10,7 +10,7 @@ export function TagInputVariant2Dark(props: TagInputVariant2DarkProps) {
       </label>
 
       <div className="relative">
-        <div className="flex flex-wrap items-center gap-1.5 rounded-md border border-gray-700 bg-gray-900 p-2 focus-within:border-indigo-400 focus-within:ring-1 focus-within:ring-indigo-400">
+        <div className="flex flex-wrap items-center gap-1.5 rounded-md border border-gray-700 bg-gray-900 p-2 focus-within:border-gray-300 focus-within:ring-1 focus-within:ring-gray-300">
           <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 py-0.5 pr-1 pl-2.5 text-sm text-emerald-300">
             Ava Wilson
             <button type="button" aria-label="Remove Ava Wilson" className="rounded-full p-0.5 hover:bg-emerald-500/20">

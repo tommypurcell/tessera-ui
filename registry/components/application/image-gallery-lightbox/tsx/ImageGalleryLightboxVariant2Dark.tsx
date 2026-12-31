@@ -53,7 +53,7 @@ export function ImageGalleryLightboxVariant2Dark({
           </svg>
         </button>
 
-        <div className="aspect-[4/3] w-full max-w-sm overflow-hidden rounded-lg bg-gradient-to-br from-amber-500 to-amber-700 shadow-2xl"></div>
+        <div className="aspect-[4/3] w-full max-w-sm overflow-hidden rounded-lg bg-stone-700 shadow-2xl"></div>
 
         <button type="button" aria-label="Next image" className="absolute right-2 flex size-10 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20">
           <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" className="size-5">

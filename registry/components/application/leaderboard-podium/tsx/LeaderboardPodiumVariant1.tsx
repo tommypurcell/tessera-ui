@@ -47,7 +47,7 @@ export function LeaderboardPodiumVariant1({
             </div>
       
             <div className="flex flex-1 flex-col items-center">
-              <span className="text-xl">👑</span>
+              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" className="size-6 text-amber-500"><path strokeLinecap="round" strokeLinejoin="round" d="M3.75 18.75h16.5M4.5 15.75 3 6.75l5.25 4.5L12 4.5l3.75 6.75L21 6.75l-1.5 9h-15Z" /></svg>
               <img src="https://i.pravatar.cc/64?img=12" alt="" className="mt-0.5 size-14 rounded-full object-cover ring-2 ring-amber-400" />
               <p className="mt-1.5 truncate text-sm font-semibold text-gray-900">Priya Shah</p>
               <p className="text-xs text-gray-500">10,980 pts</p>

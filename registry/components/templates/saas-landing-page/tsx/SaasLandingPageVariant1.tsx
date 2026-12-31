@@ -39,7 +39,7 @@ export function SaasLandingPageVariant1({
 
       <header className="bg-white">
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-8 px-4 sm:px-6 lg:px-8">
-          <a className="block text-indigo-600" href="#">
+          <a className="block text-gray-900" href="#">
             <span className="sr-only">Home</span>
             <svg
               className="h-8"
@@ -105,14 +105,14 @@ export function SaasLandingPageVariant1({
             <div className="flex items-center gap-4">
               <div className="sm:flex sm:gap-4">
                 <a
-                  className="block rounded-md bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-indigo-700"
+                  className="block rounded-md bg-gray-900 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-gray-700"
                   href="#"
                 >
                   Start free trial
                 </a>
 
                 <a
-                  className="hidden rounded-md bg-gray-100 px-5 py-2.5 text-sm font-medium text-indigo-600 transition hover:text-indigo-600/75 sm:block"
+                  className="hidden rounded-md bg-gray-100 px-5 py-2.5 text-sm font-medium text-gray-900 transition hover:text-gray-600/75 sm:block"
                   href="#"
                 >
                   Sign in
@@ -124,7 +124,7 @@ export function SaasLandingPageVariant1({
                 id="nav-toggle-label"
                 aria-expanded="false"
                 aria-controls="mobile-nav"
-                className="block cursor-pointer rounded-sm bg-gray-100 p-2.5 text-gray-600 transition peer-focus-visible:ring-2 peer-focus-visible:ring-indigo-600 peer-focus-visible:ring-offset-2 hover:text-gray-600/75 md:hidden"
+                className="block cursor-pointer rounded-sm bg-gray-100 p-2.5 text-gray-600 transition peer-focus-visible:ring-2 peer-focus-visible:ring-gray-900 peer-focus-visible:ring-offset-2 hover:text-gray-600/75 md:hidden"
               >
                 <span className="sr-only">Toggle menu</span>
                 <svg
@@ -192,14 +192,14 @@ export function SaasLandingPageVariant1({
         <div className="flex flex-col gap-2 border-t border-gray-100 px-4 py-4">
           <a
             href="#"
-            className="rounded-md bg-indigo-600 px-5 py-2.5 text-center text-sm font-medium text-white transition hover:bg-indigo-700"
+            className="rounded-md bg-gray-900 px-5 py-2.5 text-center text-sm font-medium text-white transition hover:bg-gray-700"
           >
             Start free trial
           </a>
 
           <a
             href="#"
-            className="rounded-md bg-gray-100 px-5 py-2.5 text-center text-sm font-medium text-indigo-600 transition hover:text-indigo-600/75"
+            className="rounded-md bg-gray-100 px-5 py-2.5 text-center text-sm font-medium text-gray-900 transition hover:text-gray-600/75"
           >
             Sign in
           </a>
@@ -221,7 +221,7 @@ export function SaasLandingPageVariant1({
             <div className="mt-4 md:mt-8">
               <a
                 href="#"
-                className="inline-block rounded-sm bg-indigo-600 px-12 py-3 text-sm font-medium text-white transition hover:bg-indigo-700 focus:ring-2 focus:ring-yellow-400 focus:outline-hidden"
+                className="inline-block rounded-sm bg-gray-900 px-12 py-3 text-sm font-medium text-white transition hover:bg-gray-700 focus:ring-2 focus:ring-yellow-400 focus:outline-hidden"
               >
                 Start Free Trial
               </a>
@@ -240,12 +240,12 @@ export function SaasLandingPageVariant1({
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
             <h2 className="text-3xl font-bold text-gray-900 sm:text-4xl">
-              Trusted by fast-moving teams
+              Your numbers here
             </h2>
 
             <p className="mt-4 text-gray-500 sm:text-xl">
-              From five-person startups to hundred-person companies, teams switch to Orbitly to keep
-              everyone moving in the same direction.
+              Swap each dash for a figure you can back up, or remove this section
+              until you have one.
             </p>
           </div>
 
@@ -253,25 +253,25 @@ export function SaasLandingPageVariant1({
             <div className="flex flex-col rounded-lg border border-gray-100 px-4 py-8 text-center">
               <dt className="order-last text-lg font-medium text-gray-500">Teams onboarded</dt>
 
-              <dd className="text-4xl font-extrabold text-indigo-600 md:text-5xl">12k+</dd>
+              <dd className="text-4xl font-extrabold text-gray-300 md:text-5xl">&mdash;</dd>
             </div>
 
             <div className="flex flex-col rounded-lg border border-gray-100 px-4 py-8 text-center">
               <dt className="order-last text-lg font-medium text-gray-500">Integrations</dt>
 
-              <dd className="text-4xl font-extrabold text-indigo-600 md:text-5xl">40+</dd>
+              <dd className="text-4xl font-extrabold text-gray-300 md:text-5xl">&mdash;</dd>
             </div>
 
             <div className="flex flex-col rounded-lg border border-gray-100 px-4 py-8 text-center">
               <dt className="order-last text-lg font-medium text-gray-500">Average uptime</dt>
 
-              <dd className="text-4xl font-extrabold text-indigo-600 md:text-5xl">99.98%</dd>
+              <dd className="text-4xl font-extrabold text-gray-300 md:text-5xl">&mdash;</dd>
             </div>
 
             <div className="flex flex-col rounded-lg border border-gray-100 px-4 py-8 text-center">
               <dt className="order-last text-lg font-medium text-gray-500">Support response</dt>
 
-              <dd className="text-4xl font-extrabold text-indigo-600 md:text-5xl">&lt;2hr</dd>
+              <dd className="text-4xl font-extrabold text-gray-300 md:text-5xl">&mdash;</dd>
             </div>
           </dl>
         </div>
@@ -291,7 +291,7 @@ export function SaasLandingPageVariant1({
 
           <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-3">
             <div className="rounded-lg border border-gray-200 p-6">
-              <div className="inline-flex rounded-lg bg-indigo-50 p-3 text-indigo-600">
+              <div className="inline-flex rounded-lg bg-gray-100 p-3 text-gray-900">
                 <svg
                   aria-hidden="true"
                   xmlns="http://www.w3.org/2000/svg"
@@ -317,7 +317,7 @@ export function SaasLandingPageVariant1({
             </div>
 
             <div className="rounded-lg border border-gray-200 p-6">
-              <div className="inline-flex rounded-lg bg-indigo-50 p-3 text-indigo-600">
+              <div className="inline-flex rounded-lg bg-gray-100 p-3 text-gray-900">
                 <svg
                   aria-hidden="true"
                   xmlns="http://www.w3.org/2000/svg"
@@ -343,7 +343,7 @@ export function SaasLandingPageVariant1({
             </div>
 
             <div className="rounded-lg border border-gray-200 p-6">
-              <div className="inline-flex rounded-lg bg-indigo-50 p-3 text-indigo-600">
+              <div className="inline-flex rounded-lg bg-gray-100 p-3 text-gray-900">
                 <svg
                   aria-hidden="true"
                   xmlns="http://www.w3.org/2000/svg"
@@ -376,7 +376,7 @@ export function SaasLandingPageVariant1({
           <h2 className="sr-only">Pricing</h2>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:items-center md:gap-8">
-            <div className="rounded-2xl border border-indigo-600 p-6 shadow-xs ring-1 ring-indigo-600 sm:order-last sm:px-8 lg:p-12">
+            <div className="rounded-2xl border border-gray-900 p-6 shadow-xs ring-1 ring-gray-900 sm:order-last sm:px-8 lg:p-12">
               <div className="text-center">
                 <h3 className="text-lg font-medium text-gray-900">
                   Team
@@ -399,7 +399,7 @@ export function SaasLandingPageVariant1({
                     viewBox="0 0 24 24"
                     strokeWidth="1.5"
                     stroke="currentColor"
-                    className="size-5 text-indigo-700"
+                    className="size-5 text-gray-900"
                   >
                     <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                   </svg>
@@ -415,7 +415,7 @@ export function SaasLandingPageVariant1({
                     viewBox="0 0 24 24"
                     strokeWidth="1.5"
                     stroke="currentColor"
-                    className="size-5 text-indigo-700"
+                    className="size-5 text-gray-900"
                   >
                     <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                   </svg>
@@ -431,7 +431,7 @@ export function SaasLandingPageVariant1({
                     viewBox="0 0 24 24"
                     strokeWidth="1.5"
                     stroke="currentColor"
-                    className="size-5 text-indigo-700"
+                    className="size-5 text-gray-900"
                   >
                     <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                   </svg>
@@ -447,7 +447,7 @@ export function SaasLandingPageVariant1({
                     viewBox="0 0 24 24"
                     strokeWidth="1.5"
                     stroke="currentColor"
-                    className="size-5 text-indigo-700"
+                    className="size-5 text-gray-900"
                   >
                     <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                   </svg>
@@ -463,7 +463,7 @@ export function SaasLandingPageVariant1({
                     viewBox="0 0 24 24"
                     strokeWidth="1.5"
                     stroke="currentColor"
-                    className="size-5 text-indigo-700"
+                    className="size-5 text-gray-900"
                   >
                     <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                   </svg>
@@ -479,7 +479,7 @@ export function SaasLandingPageVariant1({
                     viewBox="0 0 24 24"
                     strokeWidth="1.5"
                     stroke="currentColor"
-                    className="size-5 text-indigo-700"
+                    className="size-5 text-gray-900"
                   >
                     <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                   </svg>
@@ -490,7 +490,7 @@ export function SaasLandingPageVariant1({
 
               <a
                 href="#"
-                className="mt-8 block rounded-full border border-indigo-600 bg-indigo-600 px-12 py-3 text-center text-sm font-medium text-white hover:bg-indigo-700 hover:ring-1 hover:ring-indigo-700"
+                className="mt-8 block rounded-full border border-gray-900 bg-gray-900 px-12 py-3 text-center text-sm font-medium text-white hover:bg-gray-700 hover:ring-1 hover:ring-gray-900"
               >
                 Start Free Trial
               </a>
@@ -519,7 +519,7 @@ export function SaasLandingPageVariant1({
                     viewBox="0 0 24 24"
                     strokeWidth="1.5"
                     stroke="currentColor"
-                    className="size-5 text-indigo-700"
+                    className="size-5 text-gray-900"
                   >
                     <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                   </svg>
@@ -535,7 +535,7 @@ export function SaasLandingPageVariant1({
                     viewBox="0 0 24 24"
                     strokeWidth="1.5"
                     stroke="currentColor"
-                    className="size-5 text-indigo-700"
+                    className="size-5 text-gray-900"
                   >
                     <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                   </svg>
@@ -551,7 +551,7 @@ export function SaasLandingPageVariant1({
                     viewBox="0 0 24 24"
                     strokeWidth="1.5"
                     stroke="currentColor"
-                    className="size-5 text-indigo-700"
+                    className="size-5 text-gray-900"
                   >
                     <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                   </svg>
@@ -567,7 +567,7 @@ export function SaasLandingPageVariant1({
                     viewBox="0 0 24 24"
                     strokeWidth="1.5"
                     stroke="currentColor"
-                    className="size-5 text-indigo-700"
+                    className="size-5 text-gray-900"
                   >
                     <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                   </svg>
@@ -578,7 +578,7 @@ export function SaasLandingPageVariant1({
 
               <a
                 href="#"
-                className="mt-8 block rounded-full border border-indigo-600 bg-white px-12 py-3 text-center text-sm font-medium text-indigo-600 hover:ring-1 hover:ring-indigo-600"
+                className="mt-8 block rounded-full border border-gray-900 bg-white px-12 py-3 text-center text-sm font-medium text-gray-900 hover:ring-1 hover:ring-gray-900"
               >
                 Start Free Trial
               </a>
@@ -590,7 +590,7 @@ export function SaasLandingPageVariant1({
       <footer className="bg-white">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
           <div className="lg:flex lg:items-start lg:gap-8">
-            <div className="text-indigo-600">
+            <div className="text-gray-900">
               <svg
                 className="h-8"
                 viewBox="0 0 28 24"
@@ -632,7 +632,7 @@ export function SaasLandingPageVariant1({
                       className="w-full border-none focus:border-transparent focus:ring-transparent sm:text-sm"
                     />
 
-                    <button className="mt-1 w-full bg-indigo-600 px-6 py-3 text-sm font-bold tracking-wide text-white uppercase transition-none hover:bg-indigo-700 sm:mt-0 sm:w-auto sm:shrink-0">
+                    <button className="mt-1 w-full bg-gray-900 px-6 py-3 text-sm font-bold tracking-wide text-white uppercase transition-none hover:bg-gray-700 sm:mt-0 sm:w-auto sm:shrink-0">
                       Sign Up
                     </button>
                   </div>

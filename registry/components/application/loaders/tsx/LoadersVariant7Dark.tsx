@@ -37,15 +37,15 @@ export function LoadersVariant7Dark({
     <>
       <div className="flex gap-2" role="status" aria-label="Loading">
             <span
-              className="size-3 animate-bounce rounded-full bg-indigo-600 dark:bg-indigo-300"
+              className="size-3 animate-bounce rounded-full bg-gray-900 dark:bg-gray-200"
               aria-hidden="true"
             ></span>
             <span
-              className="size-3 animate-bounce rounded-full bg-indigo-600 [animation-delay:0.2s] dark:bg-indigo-300"
+              className="size-3 animate-bounce rounded-full bg-gray-900 [animation-delay:0.2s] dark:bg-gray-200"
               aria-hidden="true"
             ></span>
             <span
-              className="size-3 animate-bounce rounded-full bg-indigo-600 [animation-delay:0.4s] dark:bg-indigo-300"
+              className="size-3 animate-bounce rounded-full bg-gray-900 [animation-delay:0.4s] dark:bg-gray-200"
               aria-hidden="true"
             ></span>
           </div>

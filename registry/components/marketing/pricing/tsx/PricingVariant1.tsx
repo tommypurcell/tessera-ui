@@ -37,7 +37,7 @@ export function PricingVariant1({
     <>
       <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:items-center md:gap-8">
-          <div className="rounded-2xl border border-indigo-600 p-6 shadow-xs ring-1 ring-indigo-600 sm:order-last sm:px-8 lg:p-12">
+          <div className="rounded-2xl border border-gray-900 p-6 shadow-xs ring-1 ring-gray-900 sm:order-last sm:px-8 lg:p-12">
             <div className="text-center">
               <h2 className="text-lg font-medium text-gray-900">
                 Pro
@@ -60,7 +60,7 @@ export function PricingVariant1({
                   viewBox="0 0 24 24"
                   strokeWidth="1.5"
                   stroke="currentColor"
-                  className="size-5 text-indigo-700"
+                  className="size-5 text-gray-900"
                 >
                   <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                 </svg>
@@ -76,7 +76,7 @@ export function PricingVariant1({
                   viewBox="0 0 24 24"
                   strokeWidth="1.5"
                   stroke="currentColor"
-                  className="size-5 text-indigo-700"
+                  className="size-5 text-gray-900"
                 >
                   <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                 </svg>
@@ -92,7 +92,7 @@ export function PricingVariant1({
                   viewBox="0 0 24 24"
                   strokeWidth="1.5"
                   stroke="currentColor"
-                  className="size-5 text-indigo-700"
+                  className="size-5 text-gray-900"
                 >
                   <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                 </svg>
@@ -108,7 +108,7 @@ export function PricingVariant1({
                   viewBox="0 0 24 24"
                   strokeWidth="1.5"
                   stroke="currentColor"
-                  className="size-5 text-indigo-700"
+                  className="size-5 text-gray-900"
                 >
                   <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                 </svg>
@@ -124,7 +124,7 @@ export function PricingVariant1({
                   viewBox="0 0 24 24"
                   strokeWidth="1.5"
                   stroke="currentColor"
-                  className="size-5 text-indigo-700"
+                  className="size-5 text-gray-900"
                 >
                   <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                 </svg>
@@ -140,7 +140,7 @@ export function PricingVariant1({
                   viewBox="0 0 24 24"
                   strokeWidth="1.5"
                   stroke="currentColor"
-                  className="size-5 text-indigo-700"
+                  className="size-5 text-gray-900"
                 >
                   <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                 </svg>
@@ -151,7 +151,7 @@ export function PricingVariant1({
 
             <a
               href="#"
-              className="mt-8 block rounded-full border border-indigo-600 bg-indigo-600 px-12 py-3 text-center text-sm font-medium text-white hover:bg-indigo-700 hover:ring-1 hover:ring-indigo-700"
+              className="mt-8 block rounded-full border border-gray-900 bg-gray-900 px-12 py-3 text-center text-sm font-medium text-white hover:bg-gray-700 hover:ring-1 hover:ring-gray-900"
             >
               Get Started
             </a>
@@ -180,7 +180,7 @@ export function PricingVariant1({
                   viewBox="0 0 24 24"
                   strokeWidth="1.5"
                   stroke="currentColor"
-                  className="size-5 text-indigo-700"
+                  className="size-5 text-gray-900"
                 >
                   <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                 </svg>
@@ -196,7 +196,7 @@ export function PricingVariant1({
                   viewBox="0 0 24 24"
                   strokeWidth="1.5"
                   stroke="currentColor"
-                  className="size-5 text-indigo-700"
+                  className="size-5 text-gray-900"
                 >
                   <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                 </svg>
@@ -212,7 +212,7 @@ export function PricingVariant1({
                   viewBox="0 0 24 24"
                   strokeWidth="1.5"
                   stroke="currentColor"
-                  className="size-5 text-indigo-700"
+                  className="size-5 text-gray-900"
                 >
                   <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                 </svg>
@@ -228,7 +228,7 @@ export function PricingVariant1({
                   viewBox="0 0 24 24"
                   strokeWidth="1.5"
                   stroke="currentColor"
-                  className="size-5 text-indigo-700"
+                  className="size-5 text-gray-900"
                 >
                   <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                 </svg>
@@ -239,7 +239,7 @@ export function PricingVariant1({
 
             <a
               href="#"
-              className="mt-8 block rounded-full border border-indigo-600 bg-white px-12 py-3 text-center text-sm font-medium text-indigo-600 hover:ring-1 hover:ring-indigo-600"
+              className="mt-8 block rounded-full border border-gray-900 bg-white px-12 py-3 text-center text-sm font-medium text-gray-900 hover:ring-1 hover:ring-gray-900"
             >
               Get Started
             </a>

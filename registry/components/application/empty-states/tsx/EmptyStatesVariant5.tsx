@@ -62,7 +62,7 @@ export function EmptyStatesVariant5({
               <input
                 type="text"
                 placeholder="Search again..."
-                className="w-full rounded-lg border-gray-300 focus:border-indigo-500 focus:outline-none"
+                className="w-full rounded-lg border-gray-300 focus:border-gray-900 focus:outline-none"
               />
       
               <button

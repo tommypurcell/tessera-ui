@@ -62,7 +62,7 @@ export function EmptyStatesVariant3({
               htmlFor="files"
               className="mt-6 block rounded-lg border-2 border-dashed border-gray-300 p-6 transition-colors hover:bg-gray-50"
             >
-              <span className="text-sm font-semibold text-indigo-600"> Choose files </span>
+              <span className="text-sm font-semibold text-gray-900 underline underline-offset-2"> Choose files </span>
       
               <input type="file" id="files" className="sr-only" />
             </label>

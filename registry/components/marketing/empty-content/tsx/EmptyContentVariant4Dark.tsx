@@ -83,7 +83,7 @@ export function EmptyContentVariant4Dark({
 
         <a
           href="#"
-          className="mt-6 block w-full rounded-lg bg-indigo-600 px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-indigo-700"
+          className="mt-6 block w-full rounded-lg bg-gray-900 px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-gray-700 dark:bg-white dark:hover:bg-gray-200 dark:text-gray-900"
         >
           Back to Shopping
         </a>

@@ -9,18 +9,18 @@ export function TagInputVariant1(props: TagInputVariant1Props) {
         Labels
       </label>
 
-      <div className="flex flex-wrap items-center gap-1.5 rounded-md border border-gray-300 bg-white p-2 focus-within:border-indigo-600 focus-within:ring-1 focus-within:ring-indigo-600">
-        <span className="inline-flex items-center gap-1 rounded-full bg-indigo-50 py-0.5 pr-1 pl-2.5 text-sm text-indigo-700">
+      <div className="flex flex-wrap items-center gap-1.5 rounded-md border border-gray-300 bg-white p-2 focus-within:border-gray-900 focus-within:ring-1 focus-within:ring-gray-900">
+        <span className="inline-flex items-center gap-1 rounded-full bg-gray-100 py-0.5 pr-1 pl-2.5 text-sm text-gray-900">
           bug
-          <button type="button" aria-label="Remove bug" className="rounded-full p-0.5 hover:bg-indigo-100">
+          <button type="button" aria-label="Remove bug" className="rounded-full p-0.5 hover:bg-gray-200">
             <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" className="size-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
         </span>
-        <span className="inline-flex items-center gap-1 rounded-full bg-indigo-50 py-0.5 pr-1 pl-2.5 text-sm text-indigo-700">
+        <span className="inline-flex items-center gap-1 rounded-full bg-gray-100 py-0.5 pr-1 pl-2.5 text-sm text-gray-900">
           design
-          <button type="button" aria-label="Remove design" className="rounded-full p-0.5 hover:bg-indigo-100">
+          <button type="button" aria-label="Remove design" className="rounded-full p-0.5 hover:bg-gray-200">
             <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" className="size-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>

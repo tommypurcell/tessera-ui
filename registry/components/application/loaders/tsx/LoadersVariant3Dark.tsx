@@ -37,7 +37,7 @@ export function LoadersVariant3Dark({
     <>
       <div className="inline-flex items-center gap-3" role="status">
             <svg
-              className="size-6 animate-spin text-indigo-600 dark:text-indigo-300"
+              className="size-6 animate-spin text-gray-900 dark:text-gray-100"
               xmlns="http://www.w3.org/2000/svg"
               fill="none"
               viewBox="0 0 24 24"

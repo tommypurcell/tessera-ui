@@ -93,7 +93,7 @@ export function ColumnVisibilityMenu({ columns, onChange, onReorder, onReset, cl
                     checked={col.visible}
                     disabled={col.required}
                     onChange={() => toggle(col.id)}
-                    className="h-4 w-4 rounded border-gray-700 bg-gray-950 text-indigo-500 focus:ring-indigo-400 disabled:cursor-not-allowed"
+                    className="h-4 w-4 rounded border-gray-700 bg-gray-950 text-gray-100 focus:ring-gray-300 disabled:cursor-not-allowed"
                   />
                   {col.label}
                   {col.required ? <span className="ml-auto text-[10px] font-medium tracking-wide text-gray-500 uppercase">Required</span> : null}
@@ -103,7 +103,7 @@ export function ColumnVisibilityMenu({ columns, onChange, onReorder, onReset, cl
           </ul>
 
           <div className="mt-1 border-t border-gray-800 px-3 pt-1.5">
-            <button type="button" onClick={onReset} className="text-xs font-medium text-indigo-400 hover:text-indigo-300">
+            <button type="button" onClick={onReset} className="text-xs font-medium text-gray-100 hover:text-white">
               Reset to default
             </button>
           </div>

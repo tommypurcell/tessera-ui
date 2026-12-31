@@ -37,9 +37,9 @@ export function QueueListVariant1Dark({
   const defaultContent = (
     <>
 <div className="w-full max-w-sm rounded-lg border border-gray-700 bg-gray-900 p-4 shadow-sm">
-      <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">Now playing</p>
+      <p className="text-sm font-medium text-gray-400">Now playing</p>
       <div className="mt-2 flex items-center gap-3 rounded-md bg-white/5 p-2">
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-md bg-gradient-to-br from-blue-500 to-violet-600">
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-md bg-gray-700">
           <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" className="size-3.5">
             <path d="M8 5v14l11-7z" />
           </svg>
@@ -58,7 +58,7 @@ export function QueueListVariant1Dark({
         </div>
       </div>
 
-      <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-gray-500">Up next</p>
+      <p className="mt-4 text-sm font-medium text-gray-400">Up next</p>
       <ol className="mt-2 space-y-1">
         <li className="group flex items-center gap-2 rounded-md p-2 hover:bg-white/5">
           <button type="button" aria-label="Drag to reorder" className="shrink-0 cursor-grab text-gray-600 hover:text-gray-400">
@@ -66,7 +66,7 @@ export function QueueListVariant1Dark({
               <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 9h16.5m-16.5 6.75h16.5" />
             </svg>
           </button>
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-gradient-to-br from-emerald-500 to-teal-700"></span>
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-emerald-300/20"></span>
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-medium text-white">Glass Horizon</p>
             <p className="truncate text-xs text-gray-400">Coral Drift</p>
@@ -85,7 +85,7 @@ export function QueueListVariant1Dark({
               <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 9h16.5m-16.5 6.75h16.5" />
             </svg>
           </button>
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-gradient-to-br from-amber-500 to-orange-700"></span>
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-amber-300/20"></span>
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-medium text-white">Paper Lanterns</p>
             <p className="truncate text-xs text-gray-400">June Static</p>
@@ -104,7 +104,7 @@ export function QueueListVariant1Dark({
               <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 9h16.5m-16.5 6.75h16.5" />
             </svg>
           </button>
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-gradient-to-br from-rose-500 to-pink-700"></span>
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-rose-300/20"></span>
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-medium text-white">Low Tide</p>
             <p className="truncate text-xs text-gray-400">Nova Field</p>

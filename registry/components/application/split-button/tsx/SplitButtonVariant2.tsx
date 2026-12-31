@@ -8,7 +8,7 @@ export function SplitButtonVariant2(props: SplitButtonVariant2Props) {
       <span className="inline-flex divide-x divide-gray-300 overflow-hidden rounded-md border border-gray-300 bg-white shadow-sm">
         <button
           type="button"
-          className="px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 hover:text-gray-900 focus:relative focus:z-10 focus:ring-2 focus:ring-indigo-600 focus:ring-offset-2 focus:outline-none"
+          className="px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 hover:text-gray-900 focus:relative focus:z-10 focus:ring-2 focus:ring-gray-900 focus:ring-offset-2 focus:outline-none"
         >
           Save
         </button>
@@ -19,7 +19,7 @@ export function SplitButtonVariant2(props: SplitButtonVariant2Props) {
           aria-haspopup="menu"
           aria-expanded="false"
           aria-label="More save options"
-          className="px-2 py-2 text-gray-500 transition-colors hover:bg-gray-50 hover:text-gray-900 focus:relative focus:z-10 focus:ring-2 focus:ring-indigo-600 focus:ring-offset-2 focus:outline-none"
+          className="px-2 py-2 text-gray-500 transition-colors hover:bg-gray-50 hover:text-gray-900 focus:relative focus:z-10 focus:ring-2 focus:ring-gray-900 focus:ring-offset-2 focus:outline-none"
         >
           <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="size-4">
             <path strokeLinecap="round" strokeLinejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />

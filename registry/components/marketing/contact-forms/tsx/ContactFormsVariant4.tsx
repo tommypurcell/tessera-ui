@@ -45,7 +45,7 @@ export function ContactFormsVariant4({
           </label>
 
           <input
-            className="mt-1 w-full rounded-lg border-gray-300 focus:border-indigo-500 focus:outline-none"
+            className="mt-1 w-full rounded-lg border-gray-300 focus:border-gray-900 focus:outline-none"
             id="name"
             type="text"
             placeholder="Your name"
@@ -58,7 +58,7 @@ export function ContactFormsVariant4({
           </label>
 
           <input
-            className="mt-1 w-full rounded-lg border-gray-300 focus:border-indigo-500 focus:outline-none"
+            className="mt-1 w-full rounded-lg border-gray-300 focus:border-gray-900 focus:outline-none"
             id="email"
             type="email"
             placeholder="Your email"
@@ -71,7 +71,7 @@ export function ContactFormsVariant4({
           </label>
 
           <input
-            className="mt-1 w-full rounded-lg border-gray-300 focus:border-indigo-500 focus:outline-none"
+            className="mt-1 w-full rounded-lg border-gray-300 focus:border-gray-900 focus:outline-none"
             id="phone"
             type="tel"
             placeholder="Your phone"
@@ -84,7 +84,7 @@ export function ContactFormsVariant4({
           </label>
 
           <textarea
-            className="mt-1 w-full resize-none rounded-lg border-gray-300 focus:border-indigo-500 focus:outline-none"
+            className="mt-1 w-full resize-none rounded-lg border-gray-300 focus:border-gray-900 focus:outline-none"
             id="message"
             rows={4}
             placeholder="Your message"
@@ -93,7 +93,7 @@ export function ContactFormsVariant4({
 
         <div className="md:col-span-2">
           <button
-            className="block w-full rounded-lg border border-indigo-600 bg-indigo-600 px-12 py-3 text-sm font-medium text-white transition-colors hover:bg-transparent hover:text-indigo-600"
+            className="block w-full rounded-lg border border-gray-900 bg-gray-900 px-12 py-3 text-sm font-medium text-white transition-colors hover:bg-transparent hover:text-gray-900"
             type="submit"
           >
             Send Message

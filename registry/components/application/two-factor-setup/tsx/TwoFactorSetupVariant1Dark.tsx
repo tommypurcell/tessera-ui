@@ -52,7 +52,7 @@ export function TwoFactorSetup({ secret, recoveryCodes, onVerify, onCopySecret, 
     <div className={`flex flex-col gap-8 ${className ?? ''}`}>
       <div className="rounded-xl border border-gray-800 bg-gray-900 p-5">
         <div className="mb-4 flex items-center gap-2">
-          <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-indigo-500 text-[11px] font-semibold text-white">1</span>
+          <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white text-[11px] font-semibold text-gray-900">1</span>
           <h3 className="text-sm font-semibold text-gray-100">Scan the QR code</h3>
         </div>
         <p className="mb-4 text-xs text-gray-400">Use an authenticator app like 1Password, Authy, or Google Authenticator.</p>
@@ -66,7 +66,7 @@ export function TwoFactorSetup({ secret, recoveryCodes, onVerify, onCopySecret, 
 
           <div className="flex w-full items-center justify-between gap-2 rounded-md border border-gray-800 bg-gray-950 px-3 py-2">
             <code className="truncate font-mono text-xs text-gray-400">{secret}</code>
-            <button type="button" onClick={onCopySecret} className="shrink-0 text-xs font-medium text-indigo-400 hover:text-indigo-300">
+            <button type="button" onClick={onCopySecret} className="shrink-0 text-xs font-medium text-gray-100 hover:text-white">
               Copy
             </button>
           </div>
@@ -75,7 +75,7 @@ export function TwoFactorSetup({ secret, recoveryCodes, onVerify, onCopySecret, 
 
       <div className="rounded-xl border border-gray-800 bg-gray-900 p-5">
         <div className="mb-4 flex items-center gap-2">
-          <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-indigo-500 text-[11px] font-semibold text-white">2</span>
+          <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white text-[11px] font-semibold text-gray-900">2</span>
           <h3 className="text-sm font-semibold text-gray-100">Enter the 6-digit code</h3>
         </div>
 
@@ -93,7 +93,7 @@ export function TwoFactorSetup({ secret, recoveryCodes, onVerify, onCopySecret, 
               onChange={(e) => handleChange(index, e.target.value)}
               onKeyDown={(e) => handleKeyDown(index, e)}
               onPaste={(e) => handlePaste(index, e)}
-              className="h-11 w-10 rounded-lg border border-gray-700 bg-gray-950 text-center text-lg font-semibold text-white shadow-sm focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/40 focus:outline-none"
+              className="h-11 w-10 rounded-lg border border-gray-700 bg-gray-950 text-center text-lg font-semibold text-white shadow-sm focus:border-gray-300 focus:ring-2 focus:ring-gray-300/30 focus:outline-none"
             />
           ))}
         </div>
@@ -101,7 +101,7 @@ export function TwoFactorSetup({ secret, recoveryCodes, onVerify, onCopySecret, 
         <button
           type="button"
           onClick={() => onVerify?.(values.join(''))}
-          className="mt-5 w-full rounded-md bg-indigo-500 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-400"
+          className="mt-5 w-full rounded-md bg-white px-4 py-2 text-sm font-medium text-gray-900 shadow-sm hover:bg-gray-200"
         >
           Verify and enable
         </button>

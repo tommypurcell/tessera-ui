@@ -40,7 +40,7 @@ export function BannersVariant1Dark({
           <div className="mx-auto max-w-prose text-center">
             <h1 className="text-4xl font-bold text-gray-900 sm:text-5xl dark:text-white">
               Understand user flow and
-              <strong className="text-indigo-600"> increase </strong>
+              <strong className="text-gray-900 dark:text-white"> increase </strong>
               conversions
             </h1>
 
@@ -51,7 +51,7 @@ export function BannersVariant1Dark({
 
             <div className="mt-4 flex justify-center gap-4 sm:mt-6">
               <a
-                className="inline-block rounded border border-indigo-600 bg-indigo-600 px-5 py-3 font-medium text-white shadow-sm transition-colors hover:bg-indigo-700"
+                className="inline-block rounded border border-gray-900 bg-gray-900 px-5 py-3 font-medium text-white shadow-sm transition-colors hover:bg-gray-700 dark:border-white dark:bg-white dark:hover:bg-gray-200 dark:text-gray-900"
                 href="#"
               >
                 Get Started

@@ -38,8 +38,8 @@ export function SheetwiseHero({
       <section className="border-b border-slate-200 bg-white dark:border-gray-800 dark:bg-gray-950">
         <div className="mx-auto grid max-w-7xl gap-14 px-4 py-16 sm:px-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,.95fr)] lg:items-center lg:px-8 lg:py-24">
           <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-violet-100 bg-violet-50 px-3 py-1 text-sm font-medium text-violet-700 dark:border-violet-900 dark:bg-violet-950/40 dark:text-violet-300">
-              <span className="size-2 rounded-full bg-violet-500" />
+            <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-sm font-medium text-slate-700 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-300">
+              <span className="size-2 rounded-full bg-emerald-500" />
               New: live bank feeds in every sheet
             </span>
 
@@ -55,7 +55,7 @@ export function SheetwiseHero({
             <div className="mt-8 flex flex-wrap gap-3">
               <a
                 href="#pricing"
-                className="inline-flex items-center justify-center rounded-md bg-violet-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-violet-700 dark:bg-violet-500 dark:hover:bg-violet-400"
+                className="inline-flex items-center justify-center rounded-md bg-slate-950 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-800 dark:bg-white dark:text-slate-950 dark:hover:bg-gray-200"
               >
                 Start free
               </a>
@@ -71,19 +71,19 @@ export function SheetwiseHero({
             <dl className="mt-10 grid grid-cols-1 gap-6 border-t border-slate-200 pt-8 sm:grid-cols-3 dark:border-gray-800">
               <div>
                 <dt className="text-sm font-medium text-slate-500 dark:text-gray-500">
-                  Month-end close
+                  Bank feeds
                 </dt>
                 <dd className="mt-2 text-2xl font-semibold tracking-tight text-slate-950 dark:text-white">
-                  3 days faster
+                  Daily
                 </dd>
               </div>
 
               <div>
                 <dt className="text-sm font-medium text-slate-500 dark:text-gray-500">
-                  Bank connections
+                  Formulas
                 </dt>
                 <dd className="mt-2 text-2xl font-semibold tracking-tight text-slate-950 dark:text-white">
-                  11,000+
+                  Always live
                 </dd>
               </div>
 
@@ -119,7 +119,7 @@ export function SheetwiseHero({
                 </div>
                 <div className="flex items-center gap-3">
                   <div className="flex -space-x-1" aria-label="4 editors" role="img">
-                    <span className="grid size-5 place-items-center rounded-full bg-violet-500 text-[10px] font-semibold text-white ring-2 ring-[#f6f6f7] dark:ring-[#1e1e1f]">M</span>
+                    <span className="grid size-5 place-items-center rounded-full bg-rose-500 text-[10px] font-semibold text-white ring-2 ring-[#f6f6f7] dark:ring-[#1e1e1f]">M</span>
                     <span className="grid size-5 place-items-center rounded-full bg-sky-500 text-[10px] font-semibold text-white ring-2 ring-[#f6f6f7] dark:ring-[#1e1e1f]">J</span>
                     <span className="grid size-5 place-items-center rounded-full bg-amber-500 text-[10px] font-semibold text-white ring-2 ring-[#f6f6f7] dark:ring-[#1e1e1f]">A</span>
                     <span className="grid size-5 place-items-center rounded-full bg-emerald-600 text-[10px] font-semibold text-white ring-2 ring-[#f6f6f7] dark:ring-[#1e1e1f]">R</span>
@@ -132,7 +132,7 @@ export function SheetwiseHero({
               </div>
               <div className="flex items-stretch border-t border-[#e5e5e6] dark:border-white/[.08] bg-white dark:bg-[#141416] font-mono text-xs">
                 <span className="flex w-14 shrink-0 items-center justify-center border-r border-[#e5e5e6] dark:border-white/[.08] py-1.5 font-semibold text-slate-700 dark:text-gray-300">D5</span>
-                <span className="flex items-center px-2.5 font-semibold text-violet-600 italic dark:text-violet-400">fx</span>
+                <span className="flex items-center px-2.5 font-semibold text-slate-500 italic dark:text-gray-400">fx</span>
                 <span className="flex min-w-0 items-center truncate py-1.5 text-slate-700 dark:text-gray-300">=D2-SUM(D3:D4)</span>
               </div>
               <div className="overflow-x-auto border-t border-[#e5e5e6] dark:border-white/[.08] bg-white dark:bg-[#141416]">
@@ -152,7 +152,7 @@ export function SheetwiseHero({
                       <td className="border-r border-b border-[#e5e5e6] dark:border-white/[.08] bg-[#f6f6f7] dark:bg-[#1e1e1f] px-1 py-1 text-center text-[11px] font-medium text-slate-500 dark:text-gray-500">A</td>
                       <td className="border-r border-b border-[#e5e5e6] dark:border-white/[.08] bg-[#f6f6f7] dark:bg-[#1e1e1f] px-1 py-1 text-center text-[11px] font-medium text-slate-500 dark:text-gray-500">B</td>
                       <td className="border-r border-b border-[#e5e5e6] dark:border-white/[.08] bg-[#f6f6f7] dark:bg-[#1e1e1f] px-1 py-1 text-center text-[11px] font-medium text-slate-500 dark:text-gray-500">C</td>
-                      <td className="border-r border-b border-[#e5e5e6] dark:border-white/[.08] bg-violet-50 px-1 py-1 text-center text-[11px] font-semibold text-violet-700 dark:bg-violet-500/15 dark:text-violet-300">D</td>
+                      <td className="border-r border-b border-[#e5e5e6] dark:border-white/[.08] bg-emerald-50 px-1 py-1 text-center text-[11px] font-semibold text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">D</td>
                       <td className="border-b border-[#e5e5e6] dark:border-white/[.08] bg-[#f6f6f7] dark:bg-[#1e1e1f]"></td>
                     </tr>
                   </thead>
@@ -190,13 +190,13 @@ export function SheetwiseHero({
                       <td className="border-b border-[#e5e5e6] dark:border-white/[.08]"></td>
                     </tr>
                     <tr>
-                      <td aria-hidden="true" className="border-r border-b border-[#e5e5e6] dark:border-white/[.08] bg-violet-50 px-1 py-1 text-center text-[11px] font-semibold text-violet-700 dark:bg-violet-500/15 dark:text-violet-300">5</td>
+                      <td aria-hidden="true" className="border-r border-b border-[#e5e5e6] dark:border-white/[.08] bg-emerald-50 px-1 py-1 text-center text-[11px] font-semibold text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">5</td>
                       <th scope="row" className="border-r border-b border-[#e5e5e6] dark:border-white/[.08] px-1.5 py-1.5 sm:px-3 text-left font-semibold whitespace-nowrap text-slate-900 dark:text-gray-100">Net cash flow</th>
                       <td className="border-r border-b border-[#e5e5e6] dark:border-white/[.08] px-1.5 py-1.5 sm:px-3 text-right whitespace-nowrap font-semibold text-slate-900 dark:text-gray-100">$183,160</td>
                       <td className="border-r border-b border-[#e5e5e6] dark:border-white/[.08] px-1.5 py-1.5 sm:px-3 text-right whitespace-nowrap font-semibold text-slate-900 dark:text-gray-100">$202,150</td>
-                      <td className="relative border-r border-b border-[#e5e5e6] dark:border-white/[.08] bg-violet-50 px-1.5 py-1.5 text-right font-semibold whitespace-nowrap text-violet-700 outline-2 -outline-offset-1 outline-violet-500 sm:px-3 dark:bg-violet-500/15 dark:text-violet-200 dark:outline-violet-400">
+                      <td className="relative border-r border-b border-[#e5e5e6] dark:border-white/[.08] bg-emerald-50 px-1.5 py-1.5 text-right font-semibold whitespace-nowrap text-emerald-800 outline-2 -outline-offset-1 outline-emerald-600 sm:px-3 dark:bg-emerald-500/15 dark:text-emerald-200 dark:outline-emerald-400">
                         $220,040
-                        <span aria-hidden="true" className="absolute -right-[4px] -bottom-[4px] z-10 size-[7px] bg-violet-500 ring-1 ring-white dark:bg-violet-400 dark:ring-[#141416]"></span>
+                        <span aria-hidden="true" className="absolute -right-[4px] -bottom-[4px] z-10 size-[7px] bg-emerald-600 ring-1 ring-white dark:bg-emerald-400 dark:ring-[#141416]"></span>
                       </td>
                       <td className="border-b border-[#e5e5e6] dark:border-white/[.08]"></td>
                     </tr>
@@ -212,7 +212,7 @@ export function SheetwiseHero({
                 </table>
               </div>
               <div className="flex items-stretch gap-px border-t border-[#e5e5e6] dark:border-white/[.08] px-2 text-xs text-slate-500 dark:text-gray-400">
-                <span className="bg-white dark:bg-[#141416] -mt-px border-x border-b border-[#e5e5e6] dark:border-white/[.08] border-t-2 border-t-violet-500 px-3 py-1.5 font-medium text-slate-900 dark:text-gray-100">Model</span>
+                <span className="bg-white dark:bg-[#141416] -mt-px border-x border-b border-[#e5e5e6] dark:border-white/[.08] border-t-2 border-t-emerald-600 px-3 py-1.5 font-medium text-slate-900 dark:text-gray-100">Model</span>
                 <span className="px-3 py-1.5">Actuals</span>
                 <span className="px-3 py-1.5">Assumptions</span>
                 <span aria-hidden="true" className="px-2.5 py-1.5 text-slate-400 dark:text-gray-500">+</span>
@@ -223,12 +223,12 @@ export function SheetwiseHero({
             </div>
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs dark:border-white/[.08] dark:bg-[#141416]">
-                <p className="text-xs font-semibold tracking-[0.18em] text-slate-500 uppercase dark:text-gray-500">Bank feed</p>
+                <p className="text-xs font-medium text-slate-500 dark:text-gray-500">Bank feed</p>
                 <p className="mt-2 text-sm font-medium text-slate-900 dark:text-gray-100">Actuals imported</p>
                 <p className="mt-1 text-sm leading-6 text-slate-600 dark:text-gray-400">214 transactions matched this morning.</p>
               </div>
               <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs dark:border-white/[.08] dark:bg-[#141416]">
-                <p className="text-xs font-semibold tracking-[0.18em] text-slate-500 uppercase dark:text-gray-500">History</p>
+                <p className="text-xs font-medium text-slate-500 dark:text-gray-500">History</p>
                 <p className="mt-2 text-sm font-medium text-slate-900 dark:text-gray-100">Maya edited D4</p>
                 <p className="mt-1 text-sm leading-6 text-slate-600 dark:text-gray-400">Software budget $19,100 → $19,560.</p>
               </div>

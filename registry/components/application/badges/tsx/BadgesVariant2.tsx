@@ -36,7 +36,7 @@ export function BadgesVariant2({
   const defaultContent = (
     <>
       <span
-            className="inline-flex items-center justify-center rounded-full bg-purple-100 px-2.5 py-0.5 text-purple-700"
+            className="inline-flex items-center justify-center rounded-full bg-gray-100 px-2.5 py-0.5 text-gray-700"
           >
             <svg
               aria-hidden="true"
@@ -58,7 +58,7 @@ export function BadgesVariant2({
           </span>
       
           <span
-            className="inline-flex items-center justify-center rounded-full border border-purple-500 px-2.5 py-0.5 text-purple-700"
+            className="inline-flex items-center justify-center rounded-full border border-gray-400 px-2.5 py-0.5 text-gray-700"
           >
             <svg
               aria-hidden="true"

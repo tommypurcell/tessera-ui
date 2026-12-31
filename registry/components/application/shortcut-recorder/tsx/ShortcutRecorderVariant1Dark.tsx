@@ -168,7 +168,7 @@ function useEntered() {
  * ============================================================================================== */
 
 const kbdClass =
-  'inline-grid h-[26px] font-sans min-w-[26px] place-items-center rounded-lg border border-b-2 border-gray-600 bg-gray-800 px-[7px] pb-px text-xs leading-none font-medium whitespace-nowrap text-gray-100 tabular-nums transition duration-150 ease-out data-[pressed=true]:translate-y-px data-[pressed=true]:border-b data-[pressed=true]:border-indigo-500 data-[pressed=true]:bg-indigo-500/15 data-[pressed=true]:text-indigo-300 data-[pressed=true]:duration-75 data-[tone=warning]:border-amber-500/60 data-[tone=warning]:bg-amber-500/10 motion-reduce:transition-none motion-reduce:data-[pressed=true]:translate-y-0 data-[size=sm]:h-[22px] data-[size=sm]:min-w-[22px] data-[size=sm]:rounded-md data-[size=sm]:px-[5px]'
+  'inline-grid h-[26px] font-sans min-w-[26px] place-items-center rounded-lg border border-b-2 border-gray-600 bg-gray-800 px-[7px] pb-px text-xs leading-none font-medium whitespace-nowrap text-gray-100 tabular-nums transition duration-150 ease-out data-[pressed=true]:translate-y-px data-[pressed=true]:border-b data-[pressed=true]:border-gray-300 data-[pressed=true]:bg-white/10 data-[pressed=true]:text-gray-100 data-[pressed=true]:duration-75 data-[tone=warning]:border-amber-500/60 data-[tone=warning]:bg-amber-500/10 motion-reduce:transition-none motion-reduce:data-[pressed=true]:translate-y-0 data-[size=sm]:h-[22px] data-[size=sm]:min-w-[22px] data-[size=sm]:rounded-md data-[size=sm]:px-[5px]'
 
 export type ShortcutKbdProps = Omit<HTMLAttributes<HTMLElement>, 'children'> & {
   children: ReactNode
@@ -262,13 +262,13 @@ const RESERVED: ShortcutBinding[] = [
 type Pending = { shortcut: string; conflict: ShortcutBinding; reserved: boolean }
 
 const controlClass =
-  'relative flex h-10 min-w-0 items-center rounded-lg border border-gray-600 bg-gray-900 transition-colors duration-150 focus-within:border-indigo-400 focus-within:ring-2 focus-within:ring-indigo-400/25 data-[state=conflict]:border-amber-400 data-[state=conflict]:ring-amber-400/25 data-[state=idle]:hover:border-gray-100 data-[state=recording]:border-indigo-400 data-[state=recording]:bg-indigo-500/10 motion-reduce:transition-none pointer-coarse:h-11'
+  'relative flex h-10 min-w-0 items-center rounded-lg border border-gray-600 bg-gray-900 transition-colors duration-150 focus-within:border-gray-300 focus-within:ring-2 focus-within:ring-gray-300/20 data-[state=conflict]:border-amber-400 data-[state=conflict]:ring-amber-400/25 data-[state=idle]:hover:border-gray-100 data-[state=recording]:border-gray-300 data-[state=recording]:bg-white/10 motion-reduce:transition-none pointer-coarse:h-11'
 const actionClass =
-  'grid size-7 flex-none place-items-center rounded-md text-gray-400 transition-colors duration-150 hover:bg-gray-800 hover:text-gray-100 focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:outline-none motion-reduce:transition-none pointer-coarse:size-9'
+  'grid size-7 flex-none place-items-center rounded-md text-gray-400 transition-colors duration-150 hover:bg-gray-800 hover:text-gray-100 focus-visible:ring-2 focus-visible:ring-gray-300 focus-visible:outline-none motion-reduce:transition-none pointer-coarse:size-9'
 const primaryButtonClass =
-  'inline-flex h-7 items-center rounded-md bg-indigo-500 px-2.5 text-xs font-medium text-white transition-colors duration-150 hover:bg-indigo-400 focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 focus-visible:outline-none motion-reduce:transition-none'
+  'inline-flex h-7 items-center rounded-md bg-white px-2.5 text-xs font-medium text-gray-900 transition-colors duration-150 hover:bg-gray-200 focus-visible:ring-2 focus-visible:ring-gray-300 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900 focus-visible:outline-none motion-reduce:transition-none'
 const ghostButtonClass =
-  'inline-flex h-7 items-center rounded-md px-2.5 text-xs font-medium text-gray-400 transition-colors duration-150 hover:bg-gray-800 hover:text-gray-100 focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:outline-none motion-reduce:transition-none'
+  'inline-flex h-7 items-center rounded-md px-2.5 text-xs font-medium text-gray-400 transition-colors duration-150 hover:bg-gray-800 hover:text-gray-100 focus-visible:ring-2 focus-visible:ring-gray-300 focus-visible:outline-none motion-reduce:transition-none'
 
 const iconProps = { 'aria-hidden': true, xmlns: 'http://www.w3.org/2000/svg', fill: 'none', viewBox: '0 0 24 24', strokeWidth: 1.75, stroke: 'currentColor', strokeLinecap: 'round', strokeLinejoin: 'round' } as const
 
@@ -288,7 +288,7 @@ function ClearIcon() {
 }
 function KeyboardGlyph() {
   return (
-    <svg {...iconProps} className="size-4 flex-none text-indigo-400">
+    <svg {...iconProps} className="size-4 flex-none text-gray-100">
       <rect x="2" y="4" width="20" height="16" rx="2" />
       <path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10" />
     </svg>

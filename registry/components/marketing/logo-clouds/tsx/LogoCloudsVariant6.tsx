@@ -20,10 +20,10 @@ export type LogoCloudsVariant6Props = Omit<HTMLAttributes<HTMLDivElement>, 'chil
   errorContent?: ReactNode
 }
 
-/** Fictional companies. Swap in real customer marks (monochrome, currentColor) when you have them. */
+/** Placeholder customers. Swap in real customer marks (monochrome, currentColor) when you have them. */
 const wordmarks: { name: string; mark: ReactNode }[] = [
   {
-    name: 'Northlane',
+    name: 'Customer 1',
     mark: (
       <>
         <path fillRule="evenodd" d="M12 2.5 21 20H3zm0 8-4 7h8z" />
@@ -31,7 +31,7 @@ const wordmarks: { name: string; mark: ReactNode }[] = [
     ),
   },
   {
-    name: 'Copperleaf',
+    name: 'Customer 2',
     mark: (
       <>
         <path fillRule="evenodd" d="M4 20C4 10.6 10.6 4 20 4c0 9.4-6.6 16-16 16Zm2.2-1.2 12-12-.9-.9-12 12z" />
@@ -39,7 +39,7 @@ const wordmarks: { name: string; mark: ReactNode }[] = [
     ),
   },
   {
-    name: 'Halden & Co',
+    name: 'Customer 3',
     mark: (
       <>
         <path fillRule="evenodd" d="M8 3h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5Zm1.5 6.5v5h5v-5z" />
@@ -47,7 +47,7 @@ const wordmarks: { name: string; mark: ReactNode }[] = [
     ),
   },
   {
-    name: 'Brightwater',
+    name: 'Customer 4',
     mark: (
       <>
         <circle cx="12" cy="12" r="9.5" fillOpacity=".35" />
@@ -56,7 +56,7 @@ const wordmarks: { name: string; mark: ReactNode }[] = [
     ),
   },
   {
-    name: 'Quarry',
+    name: 'Customer 5',
     mark: (
       <>
         <path fillRule="evenodd" d="M12 2 20.7 7v10L12 22l-8.7-5V7zm0 5.5L7.6 10v5l4.4 2.5 4.4-2.5v-5z" />
@@ -64,7 +64,7 @@ const wordmarks: { name: string; mark: ReactNode }[] = [
     ),
   },
   {
-    name: 'Mossgate',
+    name: 'Customer 6',
     mark: (
       <>
         <path d="M4 21V11a8 8 0 0 1 16 0v10h-5v-9a3 3 0 0 0-6 0v9z" />
@@ -72,7 +72,7 @@ const wordmarks: { name: string; mark: ReactNode }[] = [
     ),
   },
   {
-    name: 'Fernhill',
+    name: 'Customer 7',
     mark: (
       <>
         <circle cx="16.5" cy="7" r="3.5" fillOpacity=".45" />
@@ -81,7 +81,7 @@ const wordmarks: { name: string; mark: ReactNode }[] = [
     ),
   },
   {
-    name: 'Saltmarsh',
+    name: 'Customer 8',
     mark: (
       <>
         <path d="M12 2 22 12 12 22 2 12z" fillOpacity=".35" />
@@ -98,7 +98,7 @@ const marqueeKeyframes = '@keyframes logo-marquee { to { transform: translateX(-
  * pauses on hover, and becomes a static centered row when reduced motion is requested.
  */
 export function LogoCloudsVariant6({
-  caption = 'Trusted by teams at',
+  caption = 'Customer logos go here',
   className,
   children,
   renderContent,

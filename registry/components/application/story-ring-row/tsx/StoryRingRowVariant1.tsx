@@ -19,7 +19,7 @@ export function StoryRingRowVariant1(props: StoryRingRowVariant1Props) {
       </li>
 
       <li className="flex shrink-0 flex-col items-center gap-1.5">
-        <span className="inline-flex rounded-full bg-gradient-to-tr from-amber-400 via-rose-500 to-purple-600 p-1">
+        <span className="inline-flex rounded-full bg-emerald-500 p-1">
           <span className="inline-flex rounded-full bg-white p-0.5">
             <img
               src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=96&h=96&fit=crop&crop=faces"
@@ -32,7 +32,7 @@ export function StoryRingRowVariant1(props: StoryRingRowVariant1Props) {
       </li>
 
       <li className="flex shrink-0 flex-col items-center gap-1.5">
-        <span className="inline-flex rounded-full bg-gradient-to-tr from-amber-400 via-rose-500 to-purple-600 p-1">
+        <span className="inline-flex rounded-full bg-emerald-500 p-1">
           <span className="inline-flex rounded-full bg-white p-0.5">
             <img
               src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=96&h=96&fit=crop&crop=faces"
