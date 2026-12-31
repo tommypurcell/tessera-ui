@@ -24,7 +24,7 @@
         <fieldset class="space-y-4">
           <legend class="sr-only">Select an option</legend>
 
-          <div class="flex items-center gap-4" data-poll-option data-vote-count="0">
+          <div class="flex items-center gap-4" data-poll-option>
             <label
               for="Option1"
               class="relative block flex-1 overflow-hidden rounded border border-gray-300 px-4 py-2 shadow-sm"
@@ -49,7 +49,7 @@
             <span class="min-w-[4ch] text-gray-700" data-poll-percentage></span>
           </div>
 
-          <div class="flex items-center gap-4" data-poll-option data-vote-count="0">
+          <div class="flex items-center gap-4" data-poll-option>
             <label
               for="Option2"
               class="relative block flex-1 overflow-hidden rounded border border-gray-300 px-4 py-2 shadow-sm"
@@ -74,7 +74,7 @@
             <span class="min-w-[4ch] text-gray-700" data-poll-percentage></span>
           </div>
 
-          <div class="flex items-center gap-4" data-poll-option data-vote-count="0">
+          <div class="flex items-center gap-4" data-poll-option>
             <label
               for="Option3"
               class="relative block flex-1 overflow-hidden rounded border border-gray-300 px-4 py-2 shadow-sm"
@@ -109,23 +109,36 @@
     </div>
 
     <script>
-      // Poll results stay hidden until the visitor votes. Put the real votes so far in each
-      // option's data-vote-count; the visitor's own vote is added on top before percentages show.
+      // Poll results stay hidden until the visitor votes, and only show when real counts were given:
+      // put the votes so far in each option's data-vote-count (and the number of people who answered in the form's data-respondent-count).
+      // Without counts, picking an option only marks the selection. data-show-results="true" or
+      // "false" on the form forces the results on or off.
       document.querySelectorAll('[data-poll]').forEach((pollRoot) => {
         const optionRows = [...pollRoot.querySelectorAll('[data-poll-option]')]
         const statusLine = pollRoot.querySelector('[data-poll-status]')
-        const baseRespondentCount =
-          Number(pollRoot.dataset.respondentCount) ||
-          optionRows.reduce(
-            (runningTotal, row) => runningTotal + Number(row.dataset.voteCount || 0),
-            0,
-          )
+        const hasVoteCounts =
+          pollRoot.hasAttribute('data-respondent-count') ||
+          optionRows.some((row) => row.hasAttribute('data-vote-count'))
+        const hasResultsColumn = pollRoot.dataset.showResults
+          ? pollRoot.dataset.showResults === 'true'
+          : hasVoteCounts
+        const baseRespondentCount = pollRoot.hasAttribute('data-respondent-count')
+          ? Number(pollRoot.dataset.respondentCount)
+          : optionRows.reduce(
+              (runningTotal, row) => runningTotal + Number(row.dataset.voteCount || 0),
+              0,
+            )
+
+        optionRows.forEach((row) => {
+          row.querySelector('[data-poll-bar]').hidden = !hasResultsColumn
+          row.querySelector('[data-poll-percentage]').hidden = !hasResultsColumn
+        })
 
         function showResults() {
           const checkedRows = optionRows.filter((row) => row.querySelector('input').checked)
           const isShowingResults =
-            pollRoot.dataset.showResults === 'true' ||
-            (pollRoot.dataset.showResults !== 'false' && checkedRows.length > 0)
+            hasResultsColumn &&
+            (pollRoot.dataset.showResults === 'true' || (checkedRows.length > 0 && hasVoteCounts))
           const counts = optionRows.map(
             (row) => Number(row.dataset.voteCount || 0) + (checkedRows.includes(row) ? 1 : 0),
           )

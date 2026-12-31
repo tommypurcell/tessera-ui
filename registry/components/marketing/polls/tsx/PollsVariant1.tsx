@@ -46,7 +46,8 @@ export type PollsVariant1Props = Omit<HTMLAttributes<HTMLDivElement>, 'children'
   footerNote?: ReactNode
   /**
    * Forces the result bars and percentages on (true) or off (false).
-   * Left out, they appear only after the visitor votes.
+   * Left out, they appear after the visitor votes, and only when real counts were passed
+   * (a voteCount on an option, or respondentCount). Without counts, voting only marks the selection.
    */
   showResults?: boolean
   /** onVote reports the picked option id. */
@@ -91,7 +92,9 @@ export function PollsVariant1({
   const groupName = useId()
   const [selectedOptionId, setSelectedOptionId] = useState<string | null>(null)
   const hasVoted = selectedOptionId !== null
-  const isShowingResults = showResults ?? hasVoted
+  const hasVoteCounts = options.some(({ voteCount }) => voteCount !== undefined)
+  const hasResultsColumn = showResults ?? hasVoteCounts
+  const isShowingResults = showResults ?? (hasVoted && hasVoteCounts)
   const optionVoteCounts = options.map(
     ({ id, voteCount = 0 }) => voteCount + (id === selectedOptionId ? 1 : 0),
   )
@@ -127,11 +130,13 @@ export function PollsVariant1({
                     htmlFor={optionInputId}
                     className="relative block flex-1 overflow-hidden rounded border border-gray-300 px-4 py-2 shadow-sm"
                   >
-                    <div
-                      aria-hidden="true"
-                      className="absolute inset-y-0 left-0 rounded bg-gray-100 transition-[width] duration-500 motion-reduce:transition-none"
-                      style={{ width: isShowingResults ? `${percentage}%` : '0%' }}
-                    ></div>
+                    {hasResultsColumn ? (
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-y-0 left-0 rounded bg-gray-100 transition-[width] duration-500 motion-reduce:transition-none"
+                        style={{ width: isShowingResults ? `${percentage}%` : '0%' }}
+                      ></div>
+                    ) : null}
 
                     <div className="relative flex items-center gap-4">
                       <input
@@ -147,9 +152,11 @@ export function PollsVariant1({
                     </div>
                   </label>
 
-                  <span className="min-w-[4ch] text-gray-700">
-                    {isShowingResults ? `${percentage}%` : null}
-                  </span>
+                  {hasResultsColumn ? (
+                    <span className="min-w-[4ch] text-gray-700">
+                      {isShowingResults ? `${percentage}%` : null}
+                    </span>
+                  ) : null}
                 </div>
               )
             })}
