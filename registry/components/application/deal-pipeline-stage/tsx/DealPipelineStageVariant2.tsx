@@ -54,19 +54,19 @@ export function DealPipelineStageVariant2({
               </div>
             </div>
       
-            <div className="w-56 rounded-lg border border-indigo-200 bg-indigo-50 p-2">
+            <div className="w-56 rounded-lg border border-emerald-200 bg-emerald-50 p-2">
               <div className="flex items-center justify-between px-1.5 py-1">
-                <h3 className="text-sm font-semibold text-indigo-900">Closed Won <span className="text-xs font-normal text-indigo-400">(1)</span></h3>
-                <span className="text-xs font-semibold text-indigo-700">$95K</span>
+                <h3 className="text-sm font-semibold text-emerald-900">Closed Won <span className="text-xs font-normal text-emerald-600">(1)</span></h3>
+                <span className="text-xs font-semibold text-emerald-700">$95K</span>
               </div>
               <div className="mt-1 space-y-2">
-                <div className="rounded-md border border-indigo-200 bg-white p-2.5 shadow-sm">
+                <div className="rounded-md border border-emerald-200 bg-white p-2.5 shadow-sm">
                   <p className="text-sm font-medium text-gray-900">Rendezvous Inc</p>
-                  <p className="mt-1 text-sm font-semibold text-indigo-700">$95,000</p>
+                  <p className="mt-1 text-sm font-semibold text-emerald-700">$95,000</p>
                 </div>
                 <button
                   type="button"
-                  className="flex w-full items-center justify-center gap-1 rounded-md border border-dashed border-indigo-200 py-2 text-xs font-medium text-indigo-400 hover:border-indigo-300 hover:text-indigo-600"
+                  className="flex w-full items-center justify-center gap-1 rounded-md border border-dashed border-emerald-200 py-2 text-xs font-medium text-emerald-600 hover:border-emerald-300 hover:text-emerald-800"
                 >
                   <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="size-3.5">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />

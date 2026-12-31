@@ -59,7 +59,7 @@ export function SheetwiseWorkflow({
       >
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <p className="text-sm font-semibold tracking-[0.18em] text-slate-400 uppercase">
+            <p className="text-sm font-medium text-slate-400">
               How it works
             </p>
             <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
@@ -76,7 +76,7 @@ export function SheetwiseWorkflow({
                 key={step.number}
                 className="rounded-3xl border border-slate-800 bg-slate-900 p-6 shadow-lg shadow-black/10 dark:border-gray-700 dark:bg-gray-950"
               >
-                <div className="inline-flex size-10 items-center justify-center rounded-2xl bg-violet-400/10 text-sm font-semibold text-violet-300 ring-1 ring-violet-400/20 ring-inset">
+                <div className="inline-flex size-10 items-center justify-center rounded-2xl bg-white/10 text-sm font-semibold text-slate-200 ring-1 ring-white/15 ring-inset">
                   {step.number}
                 </div>
                 <h3 className="mt-5 text-xl font-semibold text-white">{step.title}</h3>

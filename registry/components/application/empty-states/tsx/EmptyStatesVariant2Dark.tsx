@@ -60,7 +60,7 @@ export function EmptyStatesVariant2Dark({
       
             <div className="mt-6 space-y-3">
               <button
-                className="block w-full rounded-lg bg-indigo-600 px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-indigo-700"
+                className="block w-full rounded-lg bg-gray-900 px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-gray-700 dark:bg-white dark:text-gray-900 dark:hover:bg-gray-200"
               >
                 Import Data
               </button>

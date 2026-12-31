@@ -41,7 +41,7 @@ export function SheetwisePricing({
       >
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-sm font-semibold tracking-[0.18em] text-slate-500 uppercase dark:text-gray-500">
+            <p className="text-sm font-medium text-slate-500 dark:text-gray-500">
               Pricing
             </p>
             <h2 className="mt-4 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl dark:text-white">
@@ -77,18 +77,18 @@ export function SheetwisePricing({
               </a>
             </article>
 
-            <article className="rounded-3xl border border-violet-600 bg-violet-600 p-8 text-white shadow-lg shadow-violet-600/20 dark:border-violet-400 dark:bg-violet-500/10 dark:shadow-none">
+            <article className="rounded-3xl border border-slate-950 bg-slate-950 p-8 text-white shadow-lg shadow-slate-900/10 dark:border-white/20 dark:bg-white/5 dark:shadow-none">
               <div className="flex items-center justify-between gap-4">
                 <p className="text-lg font-semibold">Team</p>
-                <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white ring-1 ring-white/30 ring-inset dark:bg-violet-400/15 dark:text-violet-200 dark:ring-violet-400/30">
+                <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white ring-1 ring-white/30 ring-inset dark:bg-white/10 dark:text-white dark:ring-white/20">
                   Most popular
                 </span>
               </div>
-              <p className="mt-2 text-sm leading-6 text-violet-100 dark:text-gray-300">
+              <p className="mt-2 text-sm leading-6 text-slate-300 dark:text-gray-300">
                 For finance teams sharing one model.
               </p>
               <p className="mt-6 text-5xl font-semibold tracking-tight">$24</p>
-              <p className="mt-1 text-sm text-violet-200 dark:text-gray-400">per editor / month</p>
+              <p className="mt-1 text-sm text-slate-400 dark:text-gray-400">per editor / month</p>
               <ul className="mt-8 space-y-3 text-sm text-white dark:text-gray-200">
                 <li>Unlimited bank connections</li>
                 <li>Shared models and comments</li>
@@ -97,7 +97,7 @@ export function SheetwisePricing({
               </ul>
               <a
                 href="#"
-                className="mt-8 inline-flex w-full items-center justify-center rounded-md bg-white px-5 py-3 text-sm font-semibold text-violet-700 transition hover:bg-violet-50 dark:bg-violet-500 dark:text-white dark:hover:bg-violet-400"
+                className="mt-8 inline-flex w-full items-center justify-center rounded-md bg-white px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-slate-100 dark:bg-white dark:text-slate-950 dark:hover:bg-gray-200"
               >
                 Start 14-day trial
               </a>

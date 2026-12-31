@@ -45,7 +45,7 @@ export function ContactFormsVariant3Dark({
           </label>
 
           <input
-            className="mt-1 w-full rounded-lg border-gray-300 focus:border-indigo-500 focus:outline-none dark:border-gray-600 dark:bg-gray-900 dark:text-white"
+            className="mt-1 w-full rounded-lg border-gray-300 focus:border-gray-900 focus:outline-none dark:border-gray-600 dark:bg-gray-900 dark:text-white dark:focus:border-gray-300"
             id="name"
             type="text"
             placeholder="Your name"
@@ -61,7 +61,7 @@ export function ContactFormsVariant3Dark({
           </label>
 
           <input
-            className="mt-1 w-full rounded-lg border-gray-300 focus:border-indigo-500 focus:outline-none dark:border-gray-600 dark:bg-gray-900 dark:text-white"
+            className="mt-1 w-full rounded-lg border-gray-300 focus:border-gray-900 focus:outline-none dark:border-gray-600 dark:bg-gray-900 dark:text-white dark:focus:border-gray-300"
             id="email"
             type="email"
             placeholder="Your email"
@@ -76,7 +76,7 @@ export function ContactFormsVariant3Dark({
           <div className="mt-2 space-y-2">
             <div className="flex items-center gap-2">
               <input
-                className="size-5 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500 dark:border-gray-600 dark:bg-gray-900 dark:text-white"
+                className="size-5 rounded border-gray-300 text-gray-900 focus:ring-gray-900 dark:border-gray-600 dark:bg-gray-900 dark:text-white dark:focus:ring-gray-300"
                 id="general-inquiry"
                 type="checkbox"
                 name="inquiry-type"
@@ -93,7 +93,7 @@ export function ContactFormsVariant3Dark({
 
             <div className="flex items-center gap-2">
               <input
-                className="size-5 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500 dark:border-gray-600 dark:bg-gray-900 dark:text-white"
+                className="size-5 rounded border-gray-300 text-gray-900 focus:ring-gray-900 dark:border-gray-600 dark:bg-gray-900 dark:text-white dark:focus:ring-gray-300"
                 id="support"
                 type="checkbox"
                 name="inquiry-type"
@@ -107,7 +107,7 @@ export function ContactFormsVariant3Dark({
 
             <div className="flex items-center gap-2">
               <input
-                className="size-5 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500 dark:border-gray-600 dark:bg-gray-900 dark:text-white"
+                className="size-5 rounded border-gray-300 text-gray-900 focus:ring-gray-900 dark:border-gray-600 dark:bg-gray-900 dark:text-white dark:focus:ring-gray-300"
                 id="feedback"
                 type="checkbox"
                 name="inquiry-type"
@@ -121,7 +121,7 @@ export function ContactFormsVariant3Dark({
 
             <div className="flex items-center gap-2">
               <input
-                className="size-5 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500 dark:border-gray-600 dark:bg-gray-900 dark:text-white"
+                className="size-5 rounded border-gray-300 text-gray-900 focus:ring-gray-900 dark:border-gray-600 dark:bg-gray-900 dark:text-white dark:focus:ring-gray-300"
                 id="other"
                 type="checkbox"
                 name="inquiry-type"
@@ -144,7 +144,7 @@ export function ContactFormsVariant3Dark({
           </label>
 
           <textarea
-            className="mt-1 w-full resize-none rounded-lg border-gray-300 focus:border-indigo-500 focus:outline-none dark:border-gray-600 dark:bg-gray-900 dark:text-white"
+            className="mt-1 w-full resize-none rounded-lg border-gray-300 focus:border-gray-900 focus:outline-none dark:border-gray-600 dark:bg-gray-900 dark:text-white dark:focus:border-gray-300"
             id="message"
             rows={4}
             placeholder="Your message"
@@ -152,7 +152,7 @@ export function ContactFormsVariant3Dark({
         </div>
 
         <button
-          className="block w-full rounded-lg border border-indigo-600 bg-indigo-600 px-12 py-3 text-sm font-medium text-white transition-colors hover:bg-transparent hover:text-indigo-600 dark:hover:bg-indigo-700 dark:hover:text-white"
+          className="block w-full rounded-lg border border-gray-900 bg-gray-900 px-12 py-3 text-sm font-medium text-white transition-colors hover:bg-transparent hover:text-gray-900 dark:border-white dark:bg-white dark:text-gray-900 dark:hover:bg-transparent dark:hover:text-white"
           type="submit"
         >
           Send Message

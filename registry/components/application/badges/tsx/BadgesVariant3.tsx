@@ -36,12 +36,12 @@ export function BadgesVariant3({
   const defaultContent = (
     <>
       <span
-            className="inline-flex items-center justify-center rounded-full bg-purple-100 px-2.5 py-0.5 text-purple-700"
+            className="inline-flex items-center justify-center rounded-full bg-gray-100 px-2.5 py-0.5 text-gray-700"
           >
             <p className="text-sm whitespace-nowrap">Euro</p>
       
             <button
-              className="ms-1.5 -me-1 inline-block rounded-full bg-purple-200 p-0.5 text-purple-700 transition hover:bg-purple-300"
+              className="ms-1.5 -me-1 inline-block rounded-full bg-gray-200 p-0.5 text-gray-700 transition hover:bg-gray-300"
             >
               <span className="sr-only">Remove badge</span>
       
@@ -60,12 +60,12 @@ export function BadgesVariant3({
           </span>
       
           <span
-            className="inline-flex items-center justify-center rounded-full border border-purple-500 px-2.5 py-0.5 text-purple-700"
+            className="inline-flex items-center justify-center rounded-full border border-gray-400 px-2.5 py-0.5 text-gray-700"
           >
             <p className="text-sm whitespace-nowrap">Euro</p>
       
             <button
-              className="ms-1.5 -me-1 inline-block rounded-full bg-purple-200 p-0.5 text-purple-700 transition hover:bg-purple-300"
+              className="ms-1.5 -me-1 inline-block rounded-full bg-gray-200 p-0.5 text-gray-700 transition hover:bg-gray-300"
             >
               <span className="sr-only">Remove badge</span>
       

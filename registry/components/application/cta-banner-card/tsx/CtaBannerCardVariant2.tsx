@@ -4,7 +4,7 @@ export type CtaBannerCardVariant2Props = HTMLAttributes<HTMLElement>
 
 export function CtaBannerCardVariant2(props: CtaBannerCardVariant2Props) {
   return (
-    <div className="flex items-center gap-6 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 p-6">
+    <div className="flex items-center gap-6 rounded-2xl bg-emerald-700 p-6">
       <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-white/20">
         <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" className="size-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path

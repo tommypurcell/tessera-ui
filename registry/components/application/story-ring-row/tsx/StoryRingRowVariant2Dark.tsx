@@ -6,7 +6,7 @@ export function StoryRingRowVariant2Dark(props: StoryRingRowVariant2DarkProps) {
   return (
     <ul className="flex gap-3" aria-label="Stories">
       <li>
-        <span className="inline-flex rounded-full bg-gradient-to-tr from-amber-400 via-rose-500 to-purple-600 p-0.5">
+        <span className="inline-flex rounded-full bg-emerald-500 p-0.5">
           <span className="inline-flex rounded-full bg-gray-950 p-0.5">
             <img
               src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=72&h=72&fit=crop&crop=faces"
@@ -17,7 +17,7 @@ export function StoryRingRowVariant2Dark(props: StoryRingRowVariant2DarkProps) {
         </span>
       </li>
       <li>
-        <span className="inline-flex rounded-full bg-gradient-to-tr from-amber-400 via-rose-500 to-purple-600 p-0.5">
+        <span className="inline-flex rounded-full bg-emerald-500 p-0.5">
           <span className="inline-flex rounded-full bg-gray-950 p-0.5">
             <img
               src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=72&h=72&fit=crop&crop=faces"

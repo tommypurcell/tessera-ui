@@ -62,7 +62,7 @@ export function EmptyStatesVariant3Dark({
               htmlFor="files"
               className="mt-6 block rounded-lg border-2 border-dashed border-gray-300 p-6 transition-colors hover:bg-gray-50 dark:border-gray-600 dark:hover:bg-gray-800/50"
             >
-              <span className="text-sm font-semibold text-indigo-600 dark:text-indigo-500">
+              <span className="text-sm font-semibold text-gray-900 underline underline-offset-2 dark:text-white">
                 Choose files
               </span>
       

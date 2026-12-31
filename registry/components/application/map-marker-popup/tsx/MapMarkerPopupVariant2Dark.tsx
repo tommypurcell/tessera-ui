@@ -41,7 +41,7 @@ export function MapMarkerPopupVariant2Dark({
           >
             <div className="relative">
               <div className="absolute left-1/2 top-full flex -translate-x-1/2 flex-col items-center">
-                <span className="flex size-6 -translate-y-1 items-center justify-center rounded-full bg-indigo-500 text-white shadow ring-4 ring-indigo-500/25">
+                <span className="flex size-6 -translate-y-1 items-center justify-center rounded-full bg-white text-gray-900 shadow ring-4 ring-white/20">
                   <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="size-3.5">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
                   </svg>
@@ -53,7 +53,7 @@ export function MapMarkerPopupVariant2Dark({
                 aria-label="Drop-off point"
                 className="relative -translate-y-9 flex w-56 items-start gap-2.5 rounded-lg border border-gray-700 bg-gray-900 p-3 shadow-lg shadow-black/40"
               >
-                <span className="mt-0.5 inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-indigo-500/10 text-indigo-400">
+                <span className="mt-0.5 inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-white/10 text-gray-300">
                   <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="size-4">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 0 1-.825-.242m9.345-8.334V6.638c0-1.312-.834-2.481-2.09-2.836A18.3 18.3 0 0 0 12 3.5c-2.185 0-4.31.334-6.09.862m11.34 4.15c-1.353-.164-2.72-.246-4.09-.246m4.09.246a49.05 49.05 0 0 0-4.09-.246m0 0V6.75" />
                   </svg>

@@ -36,10 +36,10 @@ export function ChannelHeaderVariant1Dark({
 
   return (
     <div className={`overflow-hidden rounded-xl border border-gray-800 bg-gray-950 shadow-sm ${className ?? ''}`}>
-      <div className="h-24 w-full bg-gradient-to-r from-violet-500 to-fuchsia-500" />
+      <div className="h-24 w-full bg-stone-800" />
 
       <div className="flex items-end justify-between px-5">
-        <div aria-hidden="true" className="-mt-8 size-16 shrink-0 rounded-full border-4 border-gray-950 bg-gradient-to-br from-cyan-400 to-blue-500" />
+        <div aria-hidden="true" className="-mt-8 size-16 shrink-0 rounded-full border-4 border-gray-950 bg-emerald-800" />
       </div>
 
       <div className="flex items-start justify-between gap-4 px-5 pt-3 pb-5">

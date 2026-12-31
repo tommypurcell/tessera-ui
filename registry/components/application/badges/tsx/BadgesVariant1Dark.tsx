@@ -36,13 +36,13 @@ export function BadgesVariant1Dark({
   const defaultContent = (
     <>
       <span
-            className="rounded-full bg-purple-100 px-2.5 py-0.5 text-sm whitespace-nowrap text-purple-700 dark:bg-purple-700 dark:text-purple-100"
+            className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-sm whitespace-nowrap text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300"
           >
             Live
           </span>
       
           <span
-            className="rounded-full border border-purple-500 px-2.5 py-0.5 text-sm whitespace-nowrap text-purple-700 dark:text-purple-100"
+            className="rounded-full border border-emerald-500 px-2.5 py-0.5 text-sm whitespace-nowrap text-emerald-700 dark:text-emerald-300"
           >
             Live
           </span>

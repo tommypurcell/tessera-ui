@@ -36,7 +36,7 @@ export function ButtonsVariant2({
   const defaultContent = (
     <>
       <a
-        className="inline-flex items-center gap-2 rounded-full border border-indigo-600 bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-700 focus-visible:ring-4 focus-visible:ring-indigo-200 focus-visible:outline-none"
+        className="inline-flex items-center gap-2 rounded-full border border-gray-900 bg-gray-900 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-gray-700 focus-visible:ring-4 focus-visible:ring-gray-300 focus-visible:outline-none"
         href="#"
       >
         <span>Start free</span>
@@ -59,7 +59,7 @@ export function ButtonsVariant2({
       </a>
 
       <a
-        className="inline-flex items-center gap-2 rounded-full border border-indigo-600 px-6 py-3 text-sm font-semibold text-indigo-600 transition-colors hover:bg-indigo-50 focus-visible:ring-4 focus-visible:ring-indigo-200 focus-visible:outline-none"
+        className="inline-flex items-center gap-2 rounded-full border border-gray-900 px-6 py-3 text-sm font-semibold text-gray-900 transition-colors hover:bg-gray-100 focus-visible:ring-4 focus-visible:ring-gray-300 focus-visible:outline-none"
         href="#"
       >
         <svg

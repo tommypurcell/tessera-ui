@@ -39,7 +39,7 @@ export function SheetwiseClosingCta({
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
           <div className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm lg:flex lg:items-end lg:justify-between lg:gap-10 lg:p-10 dark:border-gray-800 dark:bg-gray-900">
             <div className="max-w-2xl">
-              <p className="text-sm font-semibold tracking-[0.18em] text-violet-600 uppercase dark:text-violet-400">
+              <p className="text-sm font-medium text-slate-500 dark:text-gray-500">
                 Ready when you are
               </p>
               <h2 className="mt-4 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl dark:text-white">
@@ -54,7 +54,7 @@ export function SheetwiseClosingCta({
             <div className="mt-8 flex flex-wrap gap-3 lg:mt-0 lg:shrink-0">
               <a
                 href="#pricing"
-                className="inline-flex items-center justify-center rounded-md bg-violet-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-violet-700 dark:bg-violet-500 dark:hover:bg-violet-400"
+                className="inline-flex items-center justify-center rounded-md bg-slate-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800 dark:bg-white dark:text-slate-950 dark:hover:bg-gray-200"
               >
                 Start free
               </a>

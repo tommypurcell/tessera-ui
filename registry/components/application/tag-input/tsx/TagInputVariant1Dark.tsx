@@ -9,18 +9,18 @@ export function TagInputVariant1Dark(props: TagInputVariant1DarkProps) {
         Labels
       </label>
 
-      <div className="flex flex-wrap items-center gap-1.5 rounded-md border border-gray-700 bg-gray-900 p-2 focus-within:border-indigo-400 focus-within:ring-1 focus-within:ring-indigo-400">
-        <span className="inline-flex items-center gap-1 rounded-full bg-indigo-500/10 py-0.5 pr-1 pl-2.5 text-sm text-indigo-300">
+      <div className="flex flex-wrap items-center gap-1.5 rounded-md border border-gray-700 bg-gray-900 p-2 focus-within:border-gray-300 focus-within:ring-1 focus-within:ring-gray-300">
+        <span className="inline-flex items-center gap-1 rounded-full bg-white/10 py-0.5 pr-1 pl-2.5 text-sm text-gray-100">
           bug
-          <button type="button" aria-label="Remove bug" className="rounded-full p-0.5 hover:bg-indigo-500/20">
+          <button type="button" aria-label="Remove bug" className="rounded-full p-0.5 hover:bg-white/10">
             <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" className="size-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
         </span>
-        <span className="inline-flex items-center gap-1 rounded-full bg-indigo-500/10 py-0.5 pr-1 pl-2.5 text-sm text-indigo-300">
+        <span className="inline-flex items-center gap-1 rounded-full bg-white/10 py-0.5 pr-1 pl-2.5 text-sm text-gray-100">
           design
-          <button type="button" aria-label="Remove design" className="rounded-full p-0.5 hover:bg-indigo-500/20">
+          <button type="button" aria-label="Remove design" className="rounded-full p-0.5 hover:bg-white/10">
             <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" className="size-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>

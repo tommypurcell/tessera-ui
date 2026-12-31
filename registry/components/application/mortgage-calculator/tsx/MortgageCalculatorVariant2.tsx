@@ -11,7 +11,7 @@ export function MortgageCalculatorVariant2(props: MortgageCalculatorVariant2Prop
       <div className="mt-4 flex flex-col gap-2.5 border-t border-gray-100 pt-4">
         <div className="flex items-center justify-between text-sm">
           <span className="flex items-center gap-2 text-gray-600">
-            <span className="size-2.5 rounded-full bg-indigo-500" />
+            <span className="size-2.5 rounded-full bg-gray-900" />
             Principal &amp; interest
           </span>
           <span className="font-medium text-gray-900">$2,275</span>
@@ -33,7 +33,7 @@ export function MortgageCalculatorVariant2(props: MortgageCalculatorVariant2Prop
       </div>
 
       <div className="mt-4 flex h-2 overflow-hidden rounded-full bg-gray-100">
-        <div className="h-full bg-indigo-500" style={{ width: '88%' }} />
+        <div className="h-full bg-gray-900" style={{ width: '88%' }} />
         <div className="h-full bg-sky-400" style={{ width: '9%' }} />
         <div className="h-full bg-gray-300" style={{ width: '3%' }} />
       </div>

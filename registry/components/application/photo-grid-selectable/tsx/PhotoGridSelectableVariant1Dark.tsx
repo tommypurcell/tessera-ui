@@ -64,7 +64,7 @@ export function PhotoGridSelectableVariant1Dark({ photos, onSelectionChange, cla
                   toggle(photo.id)
                 }
               }}
-              className={`relative aspect-square cursor-pointer overflow-hidden rounded-md bg-gradient-to-br ${photo.gradientClassName} ${
+              className={`relative aspect-square cursor-pointer overflow-hidden rounded-md ${photo.gradientClassName} ${
                 isSelected ? 'ring-2 ring-blue-500 ring-offset-2 ring-offset-gray-950' : ''
               }`}
             >

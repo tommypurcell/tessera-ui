@@ -56,6 +56,9 @@
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
     <script>
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) Chart.defaults.animation = false
+    </script>
+    <script>
       const revenueLineChartCanvas = document.getElementById('revenue-line-chart')
       const revenueLineChartTableBody = document.querySelector('#revenue-line-chart-table tbody')
       const revenueRangeButtons = document.querySelectorAll('[data-revenue-range]')
@@ -89,8 +92,8 @@
       const chartCanvasContext = revenueLineChartCanvas.getContext('2d')
       const revenueFillGradient = chartCanvasContext.createLinearGradient(0, 0, 0, 256)
 
-      revenueFillGradient.addColorStop(0, 'rgba(79, 70, 229, 0.25)')
-      revenueFillGradient.addColorStop(1, 'rgba(79, 70, 229, 0)')
+      revenueFillGradient.addColorStop(0, 'rgba(37, 99, 235, 0.25)')
+      revenueFillGradient.addColorStop(1, 'rgba(37, 99, 235, 0)')
 
       const revenueLineChart = new Chart(revenueLineChartCanvas, {
         type: 'line',
@@ -100,12 +103,12 @@
             {
               label: 'Revenue',
               data: revenueRangesByPeriod['6m'].values,
-              borderColor: '#4f46e5',
+              borderColor: '#2563eb',
               backgroundColor: revenueFillGradient,
               borderWidth: 2,
               pointRadius: 0,
               pointHoverRadius: 5,
-              pointHoverBackgroundColor: '#4f46e5',
+              pointHoverBackgroundColor: '#2563eb',
               pointHoverBorderColor: '#ffffff',
               pointHoverBorderWidth: 2,
               tension: 0.35,

@@ -47,16 +47,16 @@ export function TimelineScrubberVariant2({
                 <span className="h-2 w-full rounded-sm bg-gray-200"></span>
                 <span className="h-3 w-full rounded-sm bg-gray-200"></span>
                 <span className="h-5 w-full rounded-sm bg-gray-200"></span>
-                <span className="h-4 w-full rounded-sm bg-indigo-300"></span>
-                <span className="h-6 w-full rounded-sm bg-indigo-400"></span>
-                <span className="h-3 w-full rounded-sm bg-indigo-400"></span>
-                <span className="h-5 w-full rounded-sm bg-indigo-300"></span>
+                <span className="h-4 w-full rounded-sm bg-gray-300"></span>
+                <span className="h-6 w-full rounded-sm bg-gray-400"></span>
+                <span className="h-3 w-full rounded-sm bg-gray-400"></span>
+                <span className="h-5 w-full rounded-sm bg-gray-300"></span>
                 <span className="h-2 w-full rounded-sm bg-gray-200"></span>
                 <span className="h-4 w-full rounded-sm bg-gray-200"></span>
                 <span className="h-3 w-full rounded-sm bg-gray-200"></span>
               </div>
       
-              <div className="absolute inset-y-0 left-[30%] right-[15%] rounded bg-indigo-500/10 ring-1 ring-inset ring-indigo-500/30"></div>
+              <div className="absolute inset-y-0 left-[30%] right-[15%] rounded bg-gray-900/5 ring-1 ring-inset ring-gray-900/25"></div>
       
               <div
                 role="slider"
@@ -65,7 +65,7 @@ export function TimelineScrubberVariant2({
                 aria-valuemin={0}
                 aria-valuemax={100}
                 aria-valuenow={30}
-                className="absolute top-1/2 left-[30%] flex h-8 w-2.5 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize items-center justify-center rounded-full bg-indigo-600 shadow ring-2 ring-white focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
+                className="absolute top-1/2 left-[30%] flex h-8 w-2.5 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize items-center justify-center rounded-full bg-gray-900 shadow ring-2 ring-white focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-900"
               ></div>
               <div
                 role="slider"
@@ -74,7 +74,7 @@ export function TimelineScrubberVariant2({
                 aria-valuemin={0}
                 aria-valuemax={100}
                 aria-valuenow={85}
-                className="absolute top-1/2 left-[85%] flex h-8 w-2.5 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize items-center justify-center rounded-full bg-indigo-600 shadow ring-2 ring-white focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
+                className="absolute top-1/2 left-[85%] flex h-8 w-2.5 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize items-center justify-center rounded-full bg-gray-900 shadow ring-2 ring-white focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-900"
               ></div>
             </div>
       

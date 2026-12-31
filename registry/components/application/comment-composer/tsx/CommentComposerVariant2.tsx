@@ -4,7 +4,7 @@ export type CommentComposerVariant2Props = HTMLAttributes<HTMLElement>
 
 export function CommentComposerVariant2(props: CommentComposerVariant2Props) {
   return (
-    <div className="flex items-center gap-2 rounded-full border border-gray-300 bg-white py-1.5 pr-1.5 pl-4 focus-within:border-indigo-600 focus-within:ring-1 focus-within:ring-indigo-600">
+    <div className="flex items-center gap-2 rounded-full border border-gray-300 bg-white py-1.5 pr-1.5 pl-4 focus-within:border-gray-900 focus-within:ring-1 focus-within:ring-gray-900">
       <label htmlFor="replyBody" className="sr-only">
         Write a reply
       </label>
@@ -26,7 +26,7 @@ export function CommentComposerVariant2(props: CommentComposerVariant2Props) {
         </svg>
       </button>
 
-      <button type="submit" aria-label="Send reply" className="flex shrink-0 items-center justify-center rounded-full bg-indigo-600 p-2 text-white hover:bg-indigo-700">
+      <button type="submit" aria-label="Send reply" className="flex shrink-0 items-center justify-center rounded-full bg-gray-900 p-2 text-white hover:bg-gray-700">
         <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" className="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
         </svg>

@@ -36,7 +36,7 @@ export function ButtonsVariant3Dark({
   const defaultContent = (
     <>
       <a
-        className="inline-flex size-12 items-center justify-center rounded-full border border-indigo-600 bg-indigo-600 text-white shadow-sm transition-colors hover:bg-indigo-700 focus-visible:ring-4 focus-visible:ring-indigo-200 focus-visible:outline-none dark:border-indigo-300 dark:bg-indigo-300 dark:text-gray-900 dark:hover:bg-indigo-200 dark:focus-visible:ring-indigo-700"
+        className="inline-flex size-12 items-center justify-center rounded-full border border-gray-900 bg-gray-900 text-white shadow-sm transition-colors hover:bg-gray-700 focus-visible:ring-4 focus-visible:ring-gray-300 focus-visible:outline-none dark:border-white dark:bg-white dark:text-gray-900 dark:hover:bg-gray-200 dark:focus-visible:ring-gray-500"
         href="#"
       >
         <span className="sr-only">Add to cart</span>

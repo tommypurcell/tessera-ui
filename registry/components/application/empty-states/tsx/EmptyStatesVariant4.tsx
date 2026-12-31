@@ -61,7 +61,7 @@ export function EmptyStatesVariant4({
             <ol className="mt-6 space-y-2 text-left">
               <li className="flex items-center gap-2">
                 <span
-                  className="grid size-6 shrink-0 place-content-center rounded-full bg-indigo-600 text-sm font-medium text-white"
+                  className="grid size-6 shrink-0 place-content-center rounded-full bg-gray-900 text-sm font-medium text-white"
                 >
                   1
                 </span>
@@ -71,7 +71,7 @@ export function EmptyStatesVariant4({
       
               <li className="flex items-center gap-2">
                 <span
-                  className="grid size-6 shrink-0 place-content-center rounded-full bg-indigo-600 text-sm font-medium text-white"
+                  className="grid size-6 shrink-0 place-content-center rounded-full bg-gray-900 text-sm font-medium text-white"
                 >
                   2
                 </span>
@@ -81,7 +81,7 @@ export function EmptyStatesVariant4({
       
               <li className="flex items-center gap-2">
                 <span
-                  className="grid size-6 shrink-0 place-content-center rounded-full bg-indigo-600 text-sm font-medium text-white"
+                  className="grid size-6 shrink-0 place-content-center rounded-full bg-gray-900 text-sm font-medium text-white"
                 >
                   3
                 </span>
@@ -91,7 +91,7 @@ export function EmptyStatesVariant4({
             </ol>
       
             <button
-              className="mt-6 block w-full rounded-lg bg-indigo-600 px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-indigo-700"
+              className="mt-6 block w-full rounded-lg bg-gray-900 px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-gray-700"
             >
               Create Project
             </button>

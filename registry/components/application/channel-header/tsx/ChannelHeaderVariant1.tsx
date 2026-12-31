@@ -38,10 +38,10 @@ export function ChannelHeaderVariant1({
 
   return (
     <div className={`overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm ${className ?? ''}`}>
-      <div className="h-24 w-full bg-gradient-to-r from-violet-500 to-fuchsia-500" />
+      <div className="h-24 w-full bg-stone-200" />
 
       <div className="flex items-end justify-between px-5">
-        <div aria-hidden="true" className="-mt-8 size-16 shrink-0 rounded-full border-4 border-white bg-gradient-to-br from-cyan-400 to-blue-500" />
+        <div aria-hidden="true" className="-mt-8 size-16 shrink-0 rounded-full border-4 border-white bg-emerald-200" />
       </div>
 
       <div className="flex items-start justify-between gap-4 px-5 pt-3 pb-5">
