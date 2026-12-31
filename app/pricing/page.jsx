@@ -2,6 +2,7 @@ import Link from 'next/link'
 
 import { getTierCounts } from '../../src/lib/content'
 import { checkoutReady } from '../../src/lib/pricing'
+import ProWaitlist from '../ui/ProWaitlist'
 import { getIosPieces } from '../../src/lib/ios-registry'
 import PricingCards from './PricingCards'
 import './pricing.css'
@@ -34,6 +35,7 @@ export default function PricingPage() {
         <p>
           The core library is free and MIT. Pro adds {counts.pro} agent-grade components and {counts.iosPro} SwiftUI pieces, with source you keep.
         </p>
+        {!checkoutReady && <ProWaitlist />}
       </header>
 
       <PricingCards counts={counts} />
