@@ -7,12 +7,7 @@
     <script src="/component.js" defer></script>
   </head>
   <body class="mx-auto max-w-md p-6">
-    <!--
-      This is a pure HTML implementation.
-      Highlighting all previous stars when selecting a rating is not possible without additional JavaScript.
-    -->
-
-    <form action="#">
+    <form action="#" data-rating>
       <fieldset>
         <legend class="sr-only">Leave a rating</legend>
 
@@ -214,5 +209,23 @@
         </div>
       </fieldset>
     </form>
+
+    <script>
+      // Fills every star up to the one picked. Nothing changes until the visitor picks a rating.
+      document.querySelectorAll('[data-rating]').forEach((ratingRoot) => {
+        const starLabels = [...ratingRoot.querySelectorAll('label')]
+        ratingRoot.addEventListener('change', (changeEvent) => {
+          const pickedRating = Number(changeEvent.target.value)
+          starLabels.forEach((starLabel) => {
+            const isFilled = Number(starLabel.querySelector('input').value) <= pickedRating
+            const [outlineStar, filledStar] = starLabel.querySelectorAll('svg')
+            outlineStar.classList.toggle('hidden', isFilled)
+            outlineStar.classList.toggle('block', !isFilled)
+            filledStar.classList.toggle('hidden', !isFilled)
+            filledStar.classList.toggle('block', isFilled)
+          })
+        })
+      })
+    </script>
   </body>
 </html>
