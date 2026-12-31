@@ -20,16 +20,20 @@
         </p>
       </div>
 
-      <form action="#" class="mt-6 space-y-4">
+      <form action="#" class="mt-6 space-y-4" data-poll>
         <fieldset class="space-y-4">
           <legend class="sr-only">Select an option</legend>
 
-          <div class="flex items-center gap-4">
+          <div class="flex items-center gap-4" data-poll-option data-vote-count="0">
             <label
               for="Option1"
               class="relative block flex-1 overflow-hidden rounded border border-gray-300 px-4 py-2 shadow-sm"
             >
-              <div class="absolute inset-y-0 left-0 rounded bg-gray-100" style="width: 45%"></div>
+              <div
+                class="absolute inset-y-0 left-0 rounded bg-gray-100 transition-[width] duration-500 motion-reduce:transition-none"
+                data-poll-bar
+                style="width: 0%"
+              ></div>
 
               <div class="relative flex items-center gap-4">
                 <input
@@ -42,15 +46,19 @@
               </div>
             </label>
 
-            <span class="text-gray-700">45%</span>
+            <span class="min-w-[4ch] text-gray-700" data-poll-percentage></span>
           </div>
 
-          <div class="flex items-center gap-4">
+          <div class="flex items-center gap-4" data-poll-option data-vote-count="0">
             <label
               for="Option2"
               class="relative block flex-1 overflow-hidden rounded border border-gray-300 px-4 py-2 shadow-sm"
             >
-              <div class="absolute inset-y-0 left-0 rounded bg-gray-100" style="width: 25%"></div>
+              <div
+                class="absolute inset-y-0 left-0 rounded bg-gray-100 transition-[width] duration-500 motion-reduce:transition-none"
+                data-poll-bar
+                style="width: 0%"
+              ></div>
 
               <div class="relative flex items-center gap-4">
                 <input
@@ -63,15 +71,19 @@
               </div>
             </label>
 
-            <span class="text-gray-700">25%</span>
+            <span class="min-w-[4ch] text-gray-700" data-poll-percentage></span>
           </div>
 
-          <div class="flex items-center gap-4">
+          <div class="flex items-center gap-4" data-poll-option data-vote-count="0">
             <label
               for="Option3"
               class="relative block flex-1 overflow-hidden rounded border border-gray-300 px-4 py-2 shadow-sm"
             >
-              <div class="absolute inset-y-0 left-0 rounded bg-gray-100" style="width: 30%"></div>
+              <div
+                class="absolute inset-y-0 left-0 rounded bg-gray-100 transition-[width] duration-500 motion-reduce:transition-none"
+                data-poll-bar
+                style="width: 0%"
+              ></div>
 
               <div class="relative flex items-center gap-4">
                 <input
@@ -84,14 +96,60 @@
               </div>
             </label>
 
-            <span class="text-gray-700">30%</span>
+            <span class="min-w-[4ch] text-gray-700" data-poll-percentage></span>
           </div>
         </fieldset>
+
+        <p role="status" class="sr-only" data-poll-status></p>
       </form>
 
       <p class="mt-4 text-sm text-gray-700">
         Ends on <time datetime="2025-10-31">October 31, 2025</time>
       </p>
     </div>
+
+    <script>
+      // Poll results stay hidden until the visitor votes. Put the real votes so far in each
+      // option's data-vote-count; the visitor's own vote is added on top before percentages show.
+      document.querySelectorAll('[data-poll]').forEach((pollRoot) => {
+        const optionRows = [...pollRoot.querySelectorAll('[data-poll-option]')]
+        const statusLine = pollRoot.querySelector('[data-poll-status]')
+        const baseRespondentCount =
+          Number(pollRoot.dataset.respondentCount) ||
+          optionRows.reduce(
+            (runningTotal, row) => runningTotal + Number(row.dataset.voteCount || 0),
+            0,
+          )
+
+        function showResults() {
+          const checkedRows = optionRows.filter((row) => row.querySelector('input').checked)
+          const isShowingResults =
+            pollRoot.dataset.showResults === 'true' ||
+            (pollRoot.dataset.showResults !== 'false' && checkedRows.length > 0)
+          const counts = optionRows.map(
+            (row) => Number(row.dataset.voteCount || 0) + (checkedRows.includes(row) ? 1 : 0),
+          )
+          const totalCount = baseRespondentCount + (checkedRows.length > 0 ? 1 : 0)
+          optionRows.forEach((row, rowIndex) => {
+            const percentage =
+              totalCount > 0 ? Math.round((counts[rowIndex] / totalCount) * 100) : 0
+            row.querySelector('[data-poll-bar]').style.width = isShowingResults
+              ? percentage + '%'
+              : '0%'
+            row.querySelector('[data-poll-percentage]').textContent = isShowingResults
+              ? percentage + '%'
+              : ''
+          })
+          statusLine.textContent = isShowingResults
+            ? 'Results are showing. ' +
+              totalCount +
+              (totalCount === 1 ? ' respondent.' : ' respondents.')
+            : ''
+        }
+
+        pollRoot.addEventListener('change', showResults)
+        showResults()
+      })
+    </script>
   </body>
 </html>

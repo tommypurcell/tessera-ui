@@ -1,8 +1,56 @@
-import type { HTMLAttributes, ReactNode } from 'react'
+'use client'
+
+import { useId, useState, type HTMLAttributes, type ReactNode } from 'react'
 
 export type TesseraComponentState = 'default' | 'loading' | 'empty' | 'error'
 
+export type PollOption = {
+  /** Stable identifier reported back through onVote. */
+  id: string
+  label: string
+  /** Votes already cast by other visitors. Leave out when you have no real count. */
+  voteCount?: number
+}
+
+const DEFAULT_HEADING = 'Where should we go for lunch?'
+
+const DEFAULT_DESCRIPTION =
+  'We’re booking a table for the team lunch on Friday. Vote for your favorite before Thursday at noon and we’ll reserve a spot at the winner. Any dietary needs? Add them in the team chat.'
+
+const DEFAULT_OPTIONS: PollOption[] = [
+  { id: 'noodle-bar', label: 'Noodle bar' },
+  { id: 'taco-truck', label: 'Taco truck' },
+  { id: 'salad-place', label: 'Salad place' },
+]
+
+const DEFAULT_FOOTER_NOTE = (
+  <>
+    Ends on <time dateTime="2025-10-31">October 31, 2025</time>
+  </>
+)
+
+function calculatePercentage(partCount: number, wholeCount: number) {
+  return wholeCount > 0 ? Math.round((partCount / wholeCount) * 100) : 0
+}
+
 export type PollsVariant1Props = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
+  /** The question. */
+  heading?: ReactNode
+  /** Supporting text under the question. Pass null to hide it. */
+  description?: ReactNode
+  /** Answer choices. Results come from each option's voteCount. */
+  options?: PollOption[]
+  /** Accessible name of the option group (screen readers only). */
+  optionsLabel?: string
+  /** Note under the options, such as the closing date. Pass null to hide it. */
+  footerNote?: ReactNode
+  /**
+   * Forces the result bars and percentages on (true) or off (false).
+   * Left out, they appear only after the visitor votes.
+   */
+  showResults?: boolean
+  /** onVote reports the picked option id. */
+  onVote?: (selectedOptionId: string) => void
   /** Replaces the component's default content while preserving its outer container. */
   children?: ReactNode
   /** Transforms the default content without copying the component's internal markup. */
@@ -19,10 +67,17 @@ export type PollsVariant1Props = Omit<HTMLAttributes<HTMLDivElement>, 'children'
 }
 
 /**
- * Copy-and-own Tailwind component. Add application-specific state and event handlers where needed.
+ * Copy-and-own Tailwind component. Content, vote counts and the vote callback come in through props.
  */
 export function PollsVariant1({
   className,
+  heading = DEFAULT_HEADING,
+  description = DEFAULT_DESCRIPTION,
+  options = DEFAULT_OPTIONS,
+  optionsLabel = 'Select an option',
+  footerNote = DEFAULT_FOOTER_NOTE,
+  showResults,
+  onVote,
   children,
   renderContent,
   before,
@@ -33,105 +88,81 @@ export function PollsVariant1({
   errorContent,
   ...props
 }: PollsVariant1Props) {
+  const groupName = useId()
+  const [selectedOptionId, setSelectedOptionId] = useState<string | null>(null)
+  const hasVoted = selectedOptionId !== null
+  const isShowingResults = showResults ?? hasVoted
+  const optionVoteCounts = options.map(
+    ({ id, voteCount = 0 }) => voteCount + (id === selectedOptionId ? 1 : 0),
+  )
+  const totalCount = optionVoteCounts.reduce(
+    (runningTotal, optionCount) => runningTotal + optionCount,
+    0,
+  )
+
+  function selectOption(optionId: string) {
+    setSelectedOptionId(optionId)
+    onVote?.(optionId)
+  }
   const defaultContent = (
     <>
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <div className="max-w-prose">
-          <h2 className="text-2xl font-semibold text-gray-900 sm:text-3xl">
-            Where should we go for lunch?
-          </h2>
+          <h2 className="text-2xl font-semibold text-gray-900 sm:text-3xl">{heading}</h2>
 
-          <p className="mt-4 text-pretty text-gray-700">
-            We’re booking a table for the team lunch on Friday. Vote for your favorite before
-            Thursday at noon and we’ll reserve a spot at the winner. Any dietary needs? Add them in
-            the team chat.
-          </p>
+          {description ? <p className="mt-4 text-pretty text-gray-700">{description}</p> : null}
         </div>
 
-        <form action="#" className="mt-6 space-y-4">
+        <form className="mt-6 space-y-4" onSubmit={(submitEvent) => submitEvent.preventDefault()}>
           <fieldset className="space-y-4">
-            <legend className="sr-only">Select an option</legend>
+            <legend className="sr-only">{optionsLabel}</legend>
 
-            <div className="flex items-center gap-4">
-              <label
-                htmlFor="Option1"
-                className="relative block flex-1 overflow-hidden rounded border border-gray-300 px-4 py-2 shadow-sm"
-              >
-                <div
-                  className="absolute inset-y-0 left-0 rounded bg-gray-100"
-                  style={{ width: '45%' }}
-                ></div>
+            {options.map((option, optionIndex) => {
+              const optionInputId = `${groupName}-${option.id}`
+              const percentage = calculatePercentage(optionVoteCounts[optionIndex], totalCount)
 
-                <div className="relative flex items-center gap-4">
-                  <input
-                    type="radio"
-                    id="Option1"
-                    name="Poll1"
-                    className="size-5 border-gray-300 shadow-sm"
-                  />
+              return (
+                <div key={option.id} className="flex items-center gap-4">
+                  <label
+                    htmlFor={optionInputId}
+                    className="relative block flex-1 overflow-hidden rounded border border-gray-300 px-4 py-2 shadow-sm"
+                  >
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-y-0 left-0 rounded bg-gray-100 transition-[width] duration-500 motion-reduce:transition-none"
+                      style={{ width: isShowingResults ? `${percentage}%` : '0%' }}
+                    ></div>
 
-                  <span className="font-medium text-gray-900"> Noodle bar </span>
+                    <div className="relative flex items-center gap-4">
+                      <input
+                        type="radio"
+                        id={optionInputId}
+                        name={groupName}
+                        checked={selectedOptionId === option.id}
+                        onChange={() => selectOption(option.id)}
+                        className="size-5 border-gray-300 shadow-sm"
+                      />
+
+                      <span className="font-medium text-gray-900">{option.label}</span>
+                    </div>
+                  </label>
+
+                  <span className="min-w-[4ch] text-gray-700">
+                    {isShowingResults ? `${percentage}%` : null}
+                  </span>
                 </div>
-              </label>
-
-              <span className="text-gray-700">45%</span>
-            </div>
-
-            <div className="flex items-center gap-4">
-              <label
-                htmlFor="Option2"
-                className="relative block flex-1 overflow-hidden rounded border border-gray-300 px-4 py-2 shadow-sm"
-              >
-                <div
-                  className="absolute inset-y-0 left-0 rounded bg-gray-100"
-                  style={{ width: '25%' }}
-                ></div>
-
-                <div className="relative flex items-center gap-4">
-                  <input
-                    type="radio"
-                    id="Option2"
-                    name="Poll1"
-                    className="size-5 border-gray-300 shadow-sm"
-                  />
-
-                  <span className="font-medium text-gray-900"> Taco truck </span>
-                </div>
-              </label>
-
-              <span className="text-gray-700">25%</span>
-            </div>
-
-            <div className="flex items-center gap-4">
-              <label
-                htmlFor="Option3"
-                className="relative block flex-1 overflow-hidden rounded border border-gray-300 px-4 py-2 shadow-sm"
-              >
-                <div
-                  className="absolute inset-y-0 left-0 rounded bg-gray-100"
-                  style={{ width: '30%' }}
-                ></div>
-
-                <div className="relative flex items-center gap-4">
-                  <input
-                    type="radio"
-                    id="Option3"
-                    name="Poll1"
-                    className="size-5 border-gray-300 shadow-sm"
-                  />
-
-                  <span className="font-medium text-gray-900"> Salad place </span>
-                </div>
-              </label>
-
-              <span className="text-gray-700">30%</span>
-            </div>
+              )
+            })}
           </fieldset>
+
+          <p role="status" className="sr-only">
+            {isShowingResults
+              ? `Results are showing. ${totalCount} ${totalCount === 1 ? 'vote' : 'votes'}.`
+              : ''}
+          </p>
         </form>
 
-        <p className="mt-4 text-sm text-gray-700">
-          Ends on <time dateTime="2025-10-31">October 31, 2025</time>
-        </p>
+        {footerNote ? <p className="mt-4 text-sm text-gray-700">{footerNote}</p> : null}
       </div>
     </>
   )
