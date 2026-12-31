@@ -61,7 +61,7 @@ function fail(message) {
 }
 
 // Flags that never take a value, so `add --swift liquid-tab-bar` keeps its piece name.
-const booleanFlags = new Set(['swift', 'ios', 'web', 'keep-main', 'github'])
+const booleanFlags = new Set(['swift', 'ios', 'web', 'keep-main', 'github', 'dark'])
 
 function parseArgs(args) {
   const options = {}
@@ -294,33 +294,45 @@ function diffLines(oldText, newText) {
   return out.join('\n')
 }
 
-async function chooseVariant(component, requestedVariant) {
+// --variant picks one by id. Otherwise the light version is installed, or the dark one with
+// --dark, so `add <name>` never stops to ask.
+async function chooseVariant(component, requestedVariant, options = {}) {
   const selected = component.variants.find((item) => item.id === requestedVariant)
   if (requestedVariant && !selected) {
     throw new Error(
       `unknown variant '${requestedVariant}'. Available: ${component.variants.map((item) => item.id).join(', ')}`,
     )
   }
-  if (selected || component.variants.length === 1) {
-    return selected ?? component.variants[0]
+  if (selected) {
+    return selected
   }
-  if (!process.stdin.isTTY || !process.stdout.isTTY) {
-    throw new Error(
-      `select a variant with --variant. Available: ${component.variants.map((item) => item.id).join(', ')}`,
-    )
+  const wantsDark = Boolean(options.dark)
+  const isDark = (item) => item.appearance === 'dark' || /-dark$/.test(item.id)
+  if (wantsDark && !component.variants.some(isDark)) {
+    throw new Error(`${component.id} has no dark version. Available: ${component.variants.map((item) => item.id).join(', ')}`)
   }
-  console.log('Available variants:')
-  component.variants.forEach((item, index) =>
-    console.log(`  ${index + 1}. ${item.id} — ${item.summary}`),
-  )
-  const terminal = readline.createInterface({ input: process.stdin, output: process.stdout })
-  const answer = await terminal.question('Select a variant number: ')
-  terminal.close()
-  const variant = component.variants[Number(answer) - 1]
-  if (!variant) {
-    throw new Error('invalid variant selection')
+  return component.variants.find((item) => isDark(item) === wantsDark) ?? component.variants[0]
+}
+
+const componentGroups = ['application', 'marketing', 'neobrutalism', 'templates', 'building-blocks']
+
+// Lets `add wobble-jelly-block` stand for `add application-wobble-jelly-block`: an exact id
+// wins, then the one component whose id is a group name plus that short name.
+async function resolveComponentId(client, id) {
+  if (!id) {
+    throw new Error('provide a component id.')
   }
-  return variant
+  const { components } = await client.index()
+  if (components.some((component) => component.id === id)) {
+    return id
+  }
+  const matches = componentGroups
+    .map((group) => `${group}-${id}`)
+    .filter((candidate) => components.some((component) => component.id === candidate))
+  if (matches.length > 1) {
+    throw new Error(`'${id}' matches several components: ${matches.join(', ')}. Use one of those ids.`)
+  }
+  return matches[0] ?? id
 }
 
 function safeDestination(cwd, directory, filename) {
@@ -434,7 +446,7 @@ async function commandInfo(client, id, options) {
   if (!id) {
     throw new Error('provide a component id.')
   }
-  const component = componentWithScreenshots(await client.component(id))
+  const component = componentWithScreenshots(await client.component(await resolveComponentId(client, id)))
   if (options.json) {
     return console.log(JSON.stringify(component, null, 2))
   }
@@ -455,8 +467,8 @@ async function commandPreview(client, id, options) {
   if (!id) {
     throw new Error('provide a component id.')
   }
-  const component = componentWithScreenshots(await client.component(id))
-  const variant = await chooseVariant(component, options.variant)
+  const component = componentWithScreenshots(await client.component(await resolveComponentId(client, id)))
+  const variant = await chooseVariant(component, options.variant, options)
 
   let localPath
   if (options.save !== undefined) {
@@ -500,14 +512,14 @@ async function buildInstallPlan(client, id, options) {
   if (!id) {
     throw new Error('provide a component id.')
   }
-  const component = componentWithScreenshots(await client.component(id))
+  const component = componentWithScreenshots(await client.component(await resolveComponentId(client, id)))
   // Pro pieces on sale are published without source (scripts/build-agent-registry.mjs).
   const isSourceWithheld = component.access?.tier === 'pro' && !component.files.length
   const { cwd, config } = projectContext(options)
   if (isSourceWithheld) {
     return buildProInstallPlan(component, options, cwd, config)
   }
-  const variant = await chooseVariant(component, options.variant)
+  const variant = await chooseVariant(component, options.variant, options)
   const format =
     options.format ??
     (config?.typescript === false
@@ -536,7 +548,7 @@ async function buildProInstallPlan(component, options, cwd, config) {
   if (!readProToken()) {
     throw new Error(proRequiredMessage(component.title))
   }
-  const variant = await chooseVariant(component, options.variant)
+  const variant = await chooseVariant(component, options.variant, options)
   const sourceFiles = (variant.proSource ?? []).filter((file) => file.format === 'tsx')
   if (!sourceFiles.length) {
     throw new Error(`${component.id} lists no Pro source yet. Update the CLI: npx tessera-ui@latest`)
@@ -554,6 +566,10 @@ async function buildProInstallPlan(component, options, cwd, config) {
 
 function printPlan(plan) {
   console.log(`Install plan for ${plan.component.id}/${plan.variant.id}`)
+  const otherVariants = plan.component.variants.filter((item) => item.id !== plan.variant.id).map((item) => item.id)
+  if (otherVariants.length) {
+    console.log(`Other versions (--variant <id>): ${otherVariants.join(', ')}`)
+  }
   console.log(`Preview: ${plan.variant.screenshotUrl}`)
   plan.files.forEach(({ sourceFile, destination }) =>
     console.log(`Copy: ${sourceFile.path} → ${destination}`),
@@ -1211,7 +1227,8 @@ Options:
   --swift              list/search/info/plan/add: SwiftUI pieces instead of web components
   --web                Force web components inside an Xcode project folder
   --keep-main          add --swift: leave the piece's @main in place
-  --variant <id>       Select a component variant
+  --variant <id>       Select a component variant (default: the light one)
+  --dark               Install the dark version
   --section <id>       list/search: only one section (e.g. charts, form-inputs; see /llms.txt)
   --format <tsx|html>  Select the source format
   --directory <path>   Override the configured component directory
