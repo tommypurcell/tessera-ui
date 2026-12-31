@@ -94,6 +94,11 @@ function collectFiles(dir, extensions, found = [], depth = 0) {
   return found
 }
 
+function isInsideDirectory(filePath, directory) {
+  const relative = path.relative(directory, filePath)
+  return relative !== '' && !relative.startsWith('..') && !path.isAbsolute(relative)
+}
+
 function readSafe(filePath) {
   try {
     return fs.readFileSync(filePath, 'utf8')
@@ -173,7 +178,9 @@ function scanCssVariables(cwd, sink) {
 
 // --- Source 3: class-usage frequency ------------------------------------------------------
 
-function scanClassUsage(cwd, record) {
+// `excludedDirectories` are absolute paths whose files never count toward usage: the folder
+// Tessera installs components into would otherwise teach the scanner its own default palette.
+function scanClassUsage(cwd, record, excludedDirectories = []) {
   const colorCounts = new Map() // "indigo-600" -> count
   const radiusCounts = new Map() // "lg" -> count
   const classPattern = /(?:className|class)\s*=\s*["'`]([^"'`]+)["'`]/g
@@ -181,6 +188,9 @@ function scanClassUsage(cwd, record) {
   const roundedPattern = /\brounded(?:-([a-z0-9]+))?\b/g
 
   for (const file of collectFiles(cwd, ['.tsx', '.jsx', '.html', '.astro', '.vue'])) {
+    if (excludedDirectories.some((directory) => isInsideDirectory(file, directory))) {
+      continue
+    }
     const source = readSafe(file)
     let attr
     while ((attr = classPattern.exec(source))) {
@@ -250,9 +260,11 @@ function scanFontImports(cwd, sink) {
 /**
  * Scan a project directory for design tokens.
  * @param {string} cwd
+ * @param {{excludeDirectories?: string[]}} [options] directories (relative to cwd or absolute)
+ *   whose files are ignored when counting class usage, e.g. the component install directory
  * @returns {{tokens:object, evidence:Record<string,string[]>, confidence:Record<string,number>, questions:string[], sources:string[]}}
  */
-export function scanProject(cwd) {
+export function scanProject(cwd, options = {}) {
   const tokens = emptyTokens()
   const evidence = {}
   const confidence = {}
@@ -263,6 +275,10 @@ export function scanProject(cwd) {
   // evidence. Implausible values are silently dropped (defense against bad regex hits).
   const sink = (group, name, value, conf, where) => {
     if (!isPlausibleTokenValue(group, value)) {
+      return
+    }
+    // 9999px is `rounded-full` (a pill/circle), not a brand corner radius.
+    if (group === 'radius' && /^9999px$/i.test(value.trim())) {
       return
     }
     const key = `${group}.${name}`
@@ -279,7 +295,10 @@ export function scanProject(cwd) {
   scanFontImports(cwd, sink)
 
   const usage = {}
-  scanClassUsage(cwd, usage)
+  const excludedDirectories = (options.excludeDirectories ?? []).map((directory) =>
+    path.resolve(cwd, directory),
+  )
+  scanClassUsage(cwd, usage, excludedDirectories)
 
   // Promote usage frequency into a brand color only when config/CSS didn't already provide
   // one — and raise a question if the top two candidates are close.
@@ -297,8 +316,10 @@ export function scanProject(cwd) {
     }
   }
   if (!tokens.radius.DEFAULT && usage.radiusCounts?.length) {
-    const [key, count] = usage.radiusCounts[0]
-    const value = RADIUS_SCALE[key]
+    // `full` (pill/circle) and `none` are shapes, not a brand corner radius.
+    const [key, count] =
+      usage.radiusCounts.find(([candidate]) => candidate !== 'full' && candidate !== 'none') ?? []
+    const value = key ? RADIUS_SCALE[key] : undefined
     if (value) {
       sink('radius', 'DEFAULT', value, CONFIDENCE.usage, `class usage: ${count}× rounded-${key}`)
     }

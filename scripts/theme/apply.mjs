@@ -14,33 +14,24 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
+import { PALETTE_HEX, PALETTE_SHADES, NEUTRAL_HUES } from './palette.mjs'
 import { flattenTokens } from './tokens.mjs'
 
-// Tailwind palette shades we map back to a hex, so a class like `bg-indigo-600` can carry a
-// sensible literal fallback alongside the brand variable.
-const PALETTE_HEX = {
-  'indigo-600': '#4f46e5',
-  'indigo-500': '#6366f1',
-  'blue-600': '#2563eb',
-  'blue-500': '#3b82f6',
-  'violet-600': '#7c3aed',
-  'sky-600': '#0284c7',
-  'emerald-600': '#059669',
-  'teal-600': '#0d9488',
-  'rose-600': '#e11d48',
-  'pink-600': '#db2777',
-  'purple-600': '#9333ea',
-}
-
-const RADIUS_REM = {
+// Original Tailwind radius values. Every size maps to its own derived variable (see
+// render-css.mjs), so a 12px brand radius scales `rounded-sm` .. `rounded-3xl` together.
+// `rounded-full` (a pill/circle) and `rounded-none` are intentionally absent: they are shapes,
+// not radius sizes, and must never follow the brand radius.
+const RADIUS_SCALE_REM = {
   sm: '0.125rem',
   md: '0.375rem',
   lg: '0.5rem',
   xl: '0.75rem',
   '2xl': '1rem',
   '3xl': '1.5rem',
-  full: '9999px',
 }
+
+// `rounded-t-lg`, `rounded-tl-xl`, `rounded-s-md`, ... as well as the all-corners `rounded-lg`.
+const RADIUS_SIDES = 't|r|b|l|s|e|tl|tr|bl|br|ss|se|es|ee'
 
 const COMPONENT_EXTENSIONS = ['.tsx', '.jsx', '.html', '.astro']
 
@@ -62,7 +53,75 @@ function collectComponentFiles(dir, found = []) {
   return found
 }
 
-const COLOR_PREFIXES = ['bg', 'text', 'border', 'ring', 'fill', 'stroke', 'from', 'to', 'via']
+// Utility prefixes that take a palette color. A bare arbitrary `var()` is ambiguous for the
+// prefixes in AMBIGUOUS_COLOR_PREFIXES (`text-[var(--x)]` could be a font size, `border-[...]` a
+// width, `ring-[...]` a width), so those get Tailwind's `color:` type hint.
+const COLOR_PREFIXES = [
+  'bg',
+  'text',
+  'border',
+  'border-x',
+  'border-y',
+  'border-t',
+  'border-r',
+  'border-b',
+  'border-l',
+  'border-s',
+  'border-e',
+  'divide',
+  'outline',
+  'ring',
+  'ring-offset',
+  'inset-ring',
+  'shadow',
+  'inset-shadow',
+  'fill',
+  'stroke',
+  'from',
+  'via',
+  'to',
+  'decoration',
+  'accent',
+  'caret',
+  'placeholder',
+]
+const AMBIGUOUS_COLOR_PREFIXES = new Set([
+  'text',
+  'border',
+  'border-x',
+  'border-y',
+  'border-t',
+  'border-r',
+  'border-b',
+  'border-l',
+  'border-s',
+  'border-e',
+  'divide',
+  'outline',
+  'ring',
+  'ring-offset',
+  'inset-ring',
+  'shadow',
+  'inset-shadow',
+  'stroke',
+  'decoration',
+])
+
+// How much of the brand color a light tint keeps when mixed with white. Dark shades (500+) are
+// the brand itself; tints (50-400) are the brand mixed toward white, higher % = closer to brand.
+const TINT_BRAND_PERCENT = { 50: 8, 100: 15, 200: 28, 300: 45, 400: 70 }
+
+// Build the arbitrary-value color for one palette shade. Spaces are underscores (Tailwind v4
+// arbitrary-value syntax). The hex of the original shade is the var() fallback; for tints the
+// fallback is the hue's 600 shade so the mix still approximates the original tint with no theme.
+export function brandColorValue(hue, shade) {
+  const shadeNumber = Number(shade)
+  if (shadeNumber >= 500) {
+    return `var(--color-brand,${PALETTE_HEX[hue][shade]})`
+  }
+  const fallbackBrand = PALETTE_HEX[hue]['600'] ?? PALETTE_HEX[hue]['500']
+  return `color-mix(in_oklab,var(--color-brand,${fallbackBrand})_${TINT_BRAND_PERCENT[shade]}%,white)`
+}
 
 /**
  * Build the list of literal→var-backed class rewrites implied by a theme's tokens.
@@ -80,35 +139,44 @@ export function buildRewrites(tokens, options = {}) {
   const rewrites = []
 
   if (flat['colors.brand'] && (options.allColors || (options.colors && options.colors.length))) {
-    const brand = flat['colors.brand']
-    const wanted = options.allColors
-      ? Object.keys(PALETTE_HEX)
+    const targets = options.allColors
+      ? allChromaticTargets()
       : normalizeColorTargets(options.colors)
-    // Also cover opacity modifiers like `bg-rose-600/10`.
-    for (const shadeKey of wanted) {
-      const hex = PALETTE_HEX[shadeKey] ?? brand
-      for (const prefix of COLOR_PREFIXES) {
-        rewrites.push({
-          category: 'color',
-          pattern: new RegExp(`\\b${prefix}-${shadeKey}(/\\d{1,3})?\\b`, 'g'),
-          replacement: (_match, opacity = '') => `${prefix}-[var(--color-brand,${hex})]${opacity}`,
-        })
-      }
+    if (targets.size) {
+      const huePattern = [...targets.keys()].join('|')
+      const prefixPattern = [...COLOR_PREFIXES].sort((a, b) => b.length - a.length).join('|')
+      // Utility with any variant prefix in front (hover:, group-hover:, md:, ...), an optional
+      // opacity suffix (/50 or /[0.3]), and no word character after the shade.
+      rewrites.push({
+        category: 'color',
+        pattern: new RegExp(
+          `(?<![\\w\\[-])(${prefixPattern})-(${huePattern})-(${PALETTE_SHADES.join('|')})(\\/(?:\\d{1,3}|\\[[^\\]\\s]+\\]))?(?![\\w-])`,
+          'g',
+        ),
+        replacement: (match, prefix, hue, shade, opacity = '') => {
+          if (!targets.get(hue).has(shade) || !PALETTE_HEX[hue]?.[shade]) {
+            return match
+          }
+          const typeHint = AMBIGUOUS_COLOR_PREFIXES.has(prefix) ? 'color:' : ''
+          return `${prefix}-[${typeHint}${brandColorValue(hue, shade)}]${opacity}`
+        },
+      })
     }
   }
 
   if (flat['radius.DEFAULT']) {
-    for (const [key, rem] of Object.entries(RADIUS_REM)) {
+    for (const [size, rem] of Object.entries(RADIUS_SCALE_REM)) {
       rewrites.push({
         category: 'radius',
-        pattern: new RegExp(`\\brounded-${key}\\b`, 'g'),
-        replacement: `rounded-[var(--radius,${rem})]`,
+        pattern: new RegExp(`(?<![\\w-])rounded(-(?:${RADIUS_SIDES}))?-${size}(?![\\w-])`, 'g'),
+        replacement: (_match, side = '') => `rounded${side}-[var(--radius-${size},${rem})]`,
       })
     }
+    // Bare `rounded` is Tailwind's 0.25rem step, between sm and md: sm is the closest derived size.
     rewrites.push({
       category: 'radius',
-      pattern: /\brounded\b(?!-)/g,
-      replacement: `rounded-[var(--radius,0.25rem)]`,
+      pattern: new RegExp(`(?<![\\w-])rounded(-(?:${RADIUS_SIDES}))?(?![\\w-])`, 'g'),
+      replacement: (_match, side = '') => `rounded${side}-[var(--radius-sm,0.25rem)]`,
     })
   }
 
@@ -123,18 +191,36 @@ export function buildRewrites(tokens, options = {}) {
   return rewrites
 }
 
-// Expand a user color target like "indigo" into all known shades of that hue, or pass through
-// an explicit "indigo-600".
+// hue -> Set of shades, covering every chromatic hue (neutrals excluded) for `--all-colors`.
+function allChromaticTargets() {
+  const targets = new Map()
+  for (const hue of Object.keys(PALETTE_HEX)) {
+    if (!NEUTRAL_HUES.includes(hue)) {
+      targets.set(hue, new Set(PALETTE_SHADES))
+    }
+  }
+  return targets
+}
+
+// Expand user color targets into hue -> Set of shades. A bare hue ("indigo") covers every shade
+// 50-950; an explicit shade ("indigo-600") covers just that one.
 function normalizeColorTargets(colors) {
-  const targets = []
+  const targets = new Map()
   for (const raw of colors) {
-    const color = String(raw).trim()
-    if (PALETTE_HEX[color]) {
-      targets.push(color)
+    const [hue, shade] = String(raw)
+      .trim()
+      .toLowerCase()
+      .split(/-(?=\d+$)/)
+    if (!PALETTE_HEX[hue]) {
+      continue
+    }
+    if (!targets.has(hue)) {
+      targets.set(hue, new Set())
+    }
+    if (shade) {
+      targets.get(hue).add(shade)
     } else {
-      // A bare hue name: include every shade we know for it.
-      const shades = Object.keys(PALETTE_HEX).filter((key) => key.startsWith(`${color}-`))
-      targets.push(...shades)
+      PALETTE_SHADES.forEach((each) => targets.get(hue).add(each))
     }
   }
   return targets
