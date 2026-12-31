@@ -1,6 +1,20 @@
 # Tessera UI
 
-A copy-and-own Tailwind CSS component registry for product interfaces, marketing sites, and application workflows. Tessera installs editable component source directly into your project, similar to shadcn/ui.
+**[tessera-ui.com](https://www.tessera-ui.com)** · 732 copy-and-own Tailwind and React components (530 free and MIT) plus 59 SwiftUI pieces, built for coding agents.
+
+```sh
+npx tessera-ui@latest add wobble-jelly-block
+```
+
+That copies the component's source into your project. It is yours to edit, like shadcn/ui.
+
+Give your coding agent the skill, so it reaches for real components instead of inventing a layout:
+
+```sh
+npx skills add tommypurcell/tessera-ui
+```
+
+If Tessera saves you time, a star helps other people find it.
 
 ## Quick start
 
