@@ -10,7 +10,7 @@ export type ApiRateLimitMeterVariant1Props = {
  * Copy-and-own Tailwind component. Dark-surface variant of the API
  * rate-limit meter.
  */
-export function ApiRateLimitMeter({ endpoint, requestsUsed, requestsQuota, resetsInMinutes, warnThreshold = 80 }: ApiRateLimitMeterVariant1Props) {
+export function ApiRateLimitMeterVariant1Dark({ endpoint, requestsUsed, requestsQuota, resetsInMinutes, warnThreshold = 80 }: ApiRateLimitMeterVariant1Props) {
   const usedPct = (requestsUsed / requestsQuota) * 100
   const isNearLimit = usedPct >= warnThreshold
   const fillColor = isNearLimit ? 'bg-amber-400' : 'bg-blue-500'
@@ -38,3 +38,6 @@ export function ApiRateLimitMeter({ endpoint, requestsUsed, requestsQuota, reset
     </div>
   )
 }
+
+/** @deprecated Use `ApiRateLimitMeterVariant1Dark`. Kept so existing imports keep working. */
+export const ApiRateLimitMeter = ApiRateLimitMeterVariant1Dark

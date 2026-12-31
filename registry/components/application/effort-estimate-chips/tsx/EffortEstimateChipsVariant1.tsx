@@ -1,3 +1,5 @@
+'use client'
+
 import { useState } from 'react'
 
 export type EffortEstimateChipsVariant1Props = {
@@ -15,7 +17,7 @@ const DEFAULT_OPTIONS = ['1', '2', '3', '5', '8', '13', '?']
  * `options`; selection state is a real controlled/uncontrolled radio
  * group, not decorative styling.
  */
-export function EffortEstimateChips({ label, options = DEFAULT_OPTIONS, value, onChange }: EffortEstimateChipsVariant1Props) {
+export function EffortEstimateChipsVariant1({ label, options = DEFAULT_OPTIONS, value, onChange }: EffortEstimateChipsVariant1Props) {
   const [internal, setInternal] = useState<string | undefined>(value)
   const selected = value ?? internal
 
@@ -50,3 +52,6 @@ export function EffortEstimateChips({ label, options = DEFAULT_OPTIONS, value, o
     </fieldset>
   )
 }
+
+/** @deprecated Use `EffortEstimateChipsVariant1`. Kept so existing imports keep working. */
+export const EffortEstimateChips = EffortEstimateChipsVariant1

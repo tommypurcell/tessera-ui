@@ -12,7 +12,7 @@ export type BigNumberDeltaTileVariant1DarkProps = {
  * surfaces, pairing a large number with a period-over-period percentage
  * change and a plain-language comparison label.
  */
-export function BigNumberDeltaTileDark({ label, value, deltaPct, comparisonLabel }: BigNumberDeltaTileVariant1DarkProps) {
+export function BigNumberDeltaTileVariant1Dark({ label, value, deltaPct, comparisonLabel }: BigNumberDeltaTileVariant1DarkProps) {
   const direction: BigNumberDeltaDirection = deltaPct >= 0 ? 'up' : 'down'
   const magnitude = Math.abs(deltaPct)
 
@@ -46,3 +46,6 @@ export function BigNumberDeltaTileDark({ label, value, deltaPct, comparisonLabel
     </div>
   )
 }
+
+/** @deprecated Use `BigNumberDeltaTileVariant1Dark`. Kept so existing imports keep working. */
+export const BigNumberDeltaTileDark = BigNumberDeltaTileVariant1Dark

@@ -14,7 +14,7 @@ export type RefundRequestPanelVariant1Props = Omit<HTMLAttributes<HTMLDivElement
  * Copy-and-own Tailwind component. Refund request form taking a real
  * order/reason contract — pass your own order data and submit handler instead of hand-editing markup.
  */
-export function RefundRequestPanel({
+export function RefundRequestPanelVariant1({
   className,
   orderNumber,
   chargeSummary,
@@ -88,3 +88,6 @@ export function RefundRequestPanel({
     </div>
   )
 }
+
+/** @deprecated Use `RefundRequestPanelVariant1`. Kept so existing imports keep working. */
+export const RefundRequestPanel = RefundRequestPanelVariant1

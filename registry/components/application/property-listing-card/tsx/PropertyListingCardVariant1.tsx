@@ -1,3 +1,5 @@
+'use client'
+
 import { useState } from 'react'
 
 export type PropertyListingCardVariant1Props = {
@@ -18,7 +20,7 @@ const currency = (n: number) => `$${n.toLocaleString()}`
  * — the heart's filled/outline appearance always matches the actual
  * `saved` state.
  */
-export function PropertyListingCard({ address, price, beds, baths, sqft, saved = false, onToggleSave }: PropertyListingCardVariant1Props) {
+export function PropertyListingCardVariant1({ address, price, beds, baths, sqft, saved = false, onToggleSave }: PropertyListingCardVariant1Props) {
   const [internalSaved, setInternalSaved] = useState(saved)
 
   function toggleSave() {
@@ -66,3 +68,6 @@ export function PropertyListingCard({ address, price, beds, baths, sqft, saved =
     </div>
   )
 }
+
+/** @deprecated Use `PropertyListingCardVariant1`. Kept so existing imports keep working. */
+export const PropertyListingCard = PropertyListingCardVariant1

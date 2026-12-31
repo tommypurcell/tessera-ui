@@ -13,7 +13,7 @@ export type BigNumberDeltaTileVariant1Props = {
  * comparison label (e.g. "vs last month") — the trend arrow and color
  * are derived from the sign of `deltaPct`, not hand-picked per instance.
  */
-export function BigNumberDeltaTile({ label, value, deltaPct, comparisonLabel }: BigNumberDeltaTileVariant1Props) {
+export function BigNumberDeltaTileVariant1({ label, value, deltaPct, comparisonLabel }: BigNumberDeltaTileVariant1Props) {
   const direction: BigNumberDeltaDirection = deltaPct >= 0 ? 'up' : 'down'
   const magnitude = Math.abs(deltaPct)
 
@@ -47,3 +47,6 @@ export function BigNumberDeltaTile({ label, value, deltaPct, comparisonLabel }: 
     </div>
   )
 }
+
+/** @deprecated Use `BigNumberDeltaTileVariant1`. Kept so existing imports keep working. */
+export const BigNumberDeltaTile = BigNumberDeltaTileVariant1

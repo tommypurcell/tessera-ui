@@ -26,7 +26,7 @@ const resultStyle: Record<MatchResult, { border: string; text: string; label: st
  * colored left border and result label, game mode and queue type, score,
  * duration, and relative time.
  */
-export function MatchHistoryRow({ matches, className }: MatchHistoryRowVariant1DarkProps) {
+export function MatchHistoryRowVariant1Dark({ matches, className }: MatchHistoryRowVariant1DarkProps) {
   return (
     <div className={`overflow-hidden rounded-lg border border-gray-800 bg-gray-900 ${className ?? ''}`}>
       <ul className="divide-y divide-gray-800">
@@ -51,3 +51,6 @@ export function MatchHistoryRow({ matches, className }: MatchHistoryRowVariant1D
     </div>
   )
 }
+
+/** @deprecated Use `MatchHistoryRowVariant1Dark`. Kept so existing imports keep working. */
+export const MatchHistoryRow = MatchHistoryRowVariant1Dark

@@ -18,7 +18,7 @@ export type CommandMenuResultRowVariant1Props = {
  * kbd hint or category badge. Distinct from the generic Item row — this variant is
  * built for role="option" inside a role="listbox", not a standalone settings row.
  */
-export function CommandMenuResultRow({
+export function CommandMenuResultRowVariant1({
   icon,
   avatarSrc,
   title,
@@ -67,3 +67,6 @@ export function CommandMenuResultRow({
     </li>
   )
 }
+
+/** @deprecated Use `CommandMenuResultRowVariant1`. Kept so existing imports keep working. */
+export const CommandMenuResultRow = CommandMenuResultRowVariant1

@@ -14,7 +14,7 @@ export type VitalsStatRowVariant1DarkProps = {
  * adapted for dark surfaces — out-of-range readings are colored and
  * flagged with visible text, not color alone.
  */
-export function VitalsStatRowDark({ readings }: VitalsStatRowVariant1DarkProps) {
+export function VitalsStatRowVariant1Dark({ readings }: VitalsStatRowVariant1DarkProps) {
   return (
     <div className="flex flex-wrap gap-4 rounded-lg border border-gray-800 bg-gray-900 p-6">
       {readings.map((reading) => (
@@ -32,3 +32,6 @@ export function VitalsStatRowDark({ readings }: VitalsStatRowVariant1DarkProps) 
     </div>
   )
 }
+
+/** @deprecated Use `VitalsStatRowVariant1Dark`. Kept so existing imports keep working. */
+export const VitalsStatRowDark = VitalsStatRowVariant1Dark

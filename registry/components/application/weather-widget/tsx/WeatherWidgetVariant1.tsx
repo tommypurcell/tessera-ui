@@ -21,7 +21,7 @@ export type WeatherWidgetVariant1Props = {
  * hourly forecast strip. Pass your own icon nodes (e.g. from an icon set)
  * per hour — this component supplies layout only, not a weather API.
  */
-export function WeatherWidget({
+export function WeatherWidgetVariant1({
   location,
   temperature,
   condition,
@@ -59,3 +59,6 @@ export function WeatherWidget({
     </div>
   )
 }
+
+/** @deprecated Use `WeatherWidgetVariant1`. Kept so existing imports keep working. */
+export const WeatherWidget = WeatherWidgetVariant1

@@ -1,3 +1,5 @@
+'use client'
+
 import { useState, type ReactNode } from 'react'
 
 export type ConditionalFieldGroupVariant1Props = {
@@ -16,7 +18,7 @@ export type ConditionalFieldGroupVariant1Props = {
  * fallback behavior instead. Uncontrolled by default via defaultChecked, but
  * fires onToggle so a parent can drive it as a controlled field.
  */
-export function ConditionalFieldGroup({ label, description, defaultChecked = false, children, onToggle, className }: ConditionalFieldGroupVariant1Props) {
+export function ConditionalFieldGroupVariant1({ label, description, defaultChecked = false, children, onToggle, className }: ConditionalFieldGroupVariant1Props) {
   const [checked, setChecked] = useState(defaultChecked)
 
   return (
@@ -42,3 +44,6 @@ export function ConditionalFieldGroup({ label, description, defaultChecked = fal
     </div>
   )
 }
+
+/** @deprecated Use `ConditionalFieldGroupVariant1`. Kept so existing imports keep working. */
+export const ConditionalFieldGroup = ConditionalFieldGroupVariant1

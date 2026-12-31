@@ -16,7 +16,7 @@ const DEFAULT_COLORS = ['#60a5fa', '#4ade80', '#fbbf24', '#c084fc']
  * for dark surfaces, with a center percentage label per ring. Ring fill
  * is computed from real `value` percentages via SVG stroke-dasharray.
  */
-export function ProgressRingClusterDark({ metrics, size = 96 }: ProgressRingClusterVariant1DarkProps) {
+export function ProgressRingClusterVariant1Dark({ metrics, size = 96 }: ProgressRingClusterVariant1DarkProps) {
   const stroke = 8
   const radius = (size - stroke) / 2
   const circumference = 2 * Math.PI * radius
@@ -59,3 +59,6 @@ export function ProgressRingClusterDark({ metrics, size = 96 }: ProgressRingClus
     </div>
   )
 }
+
+/** @deprecated Use `ProgressRingClusterVariant1Dark`. Kept so existing imports keep working. */
+export const ProgressRingClusterDark = ProgressRingClusterVariant1Dark

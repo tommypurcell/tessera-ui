@@ -17,7 +17,7 @@ const currency = (n: number) => `$${n.toFixed(2)}`
  * Copy-and-own Tailwind component. Dark-surface variant of the food-order
  * cart drawer — subtotal computed from real quantity × price line items.
  */
-export function OrderCartDrawer({ items, onCheckout }: OrderCartDrawerVariant1Props) {
+export function OrderCartDrawerVariant1Dark({ items, onCheckout }: OrderCartDrawerVariant1Props) {
   const subtotal = items.reduce((sum, item) => sum + item.quantity * item.price, 0)
 
   return (
@@ -54,3 +54,6 @@ export function OrderCartDrawer({ items, onCheckout }: OrderCartDrawerVariant1Pr
     </div>
   )
 }
+
+/** @deprecated Use `OrderCartDrawerVariant1Dark`. Kept so existing imports keep working. */
+export const OrderCartDrawer = OrderCartDrawerVariant1Dark

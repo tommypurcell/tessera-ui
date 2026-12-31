@@ -1,3 +1,5 @@
+'use client'
+
 import { useState, type ReactNode } from 'react'
 
 export type AnnouncementBannerSeverity = 'info' | 'success' | 'warning'
@@ -37,7 +39,7 @@ const severityStyles: Record<AnnouncementBannerSeverity, { bg: string; text: str
  * (unmount the component on onDismiss) so it can be persisted across
  * sessions if desired.
  */
-export function AnnouncementBannerDark({
+export function AnnouncementBannerVariant1Dark({
   severity = 'info',
   message,
   ctaLabel,
@@ -83,3 +85,6 @@ export function AnnouncementBannerDark({
     </div>
   )
 }
+
+/** @deprecated Use `AnnouncementBannerVariant1Dark`. Kept so existing imports keep working. */
+export const AnnouncementBannerDark = AnnouncementBannerVariant1Dark

@@ -29,7 +29,7 @@ const GripIcon = ({ className }: { className: string }) => (
  * target position, and the lifted row renders separately with a shadow and
  * slight rotation to follow the pointer.
  */
-export function DragHandleRowDragging({
+export function DragHandleRowVariant2({
   restItems,
   draggedItem,
   dropIndicatorIndex,
@@ -72,3 +72,6 @@ export function DragHandleRowDragging({
     </div>
   )
 }
+
+/** @deprecated Use `DragHandleRowVariant2`. Kept so existing imports keep working. */
+export const DragHandleRowDragging = DragHandleRowVariant2

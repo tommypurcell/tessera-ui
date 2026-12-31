@@ -17,7 +17,7 @@ const DEFAULT_COLORS = ['#2563eb', '#16a34a', '#d97706', '#9333ea']
  * (e.g. CPU/memory/disk) at a glance. Ring fill is computed from real
  * `value` percentages via SVG stroke-dasharray, not hand-drawn arcs.
  */
-export function ProgressRingCluster({ metrics, size = 96 }: ProgressRingClusterVariant1Props) {
+export function ProgressRingClusterVariant1({ metrics, size = 96 }: ProgressRingClusterVariant1Props) {
   const stroke = 8
   const radius = (size - stroke) / 2
   const circumference = 2 * Math.PI * radius
@@ -60,3 +60,6 @@ export function ProgressRingCluster({ metrics, size = 96 }: ProgressRingClusterV
     </div>
   )
 }
+
+/** @deprecated Use `ProgressRingClusterVariant1`. Kept so existing imports keep working. */
+export const ProgressRingCluster = ProgressRingClusterVariant1

@@ -18,7 +18,7 @@ const placeholderPath =
  * Pass a real QR renderer via the `qrCode` prop; a static placeholder pattern
  * renders by default so the layout previews correctly without a QR dependency.
  */
-export function QrCodeCard({ title, value, qrCode, onDownload, onCopyLink, className }: QrCodeCardVariant1Props) {
+export function QrCodeCardVariant1({ title, value, qrCode, onDownload, onCopyLink, className }: QrCodeCardVariant1Props) {
   return (
     <div className={`w-full rounded-xl border border-gray-200 bg-white p-5 text-center ${className ?? ''}`}>
       <div
@@ -47,3 +47,6 @@ export function QrCodeCard({ title, value, qrCode, onDownload, onCopyLink, class
     </div>
   )
 }
+
+/** @deprecated Use `QrCodeCardVariant1`. Kept so existing imports keep working. */
+export const QrCodeCard = QrCodeCardVariant1

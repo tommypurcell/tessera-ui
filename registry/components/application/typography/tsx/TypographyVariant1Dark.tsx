@@ -12,7 +12,7 @@ export type TypographyVariant1DarkProps = HTMLAttributes<HTMLDivElement> & {
  * Copy-and-own Tailwind component. Heading type scale (h1-h4) plus a lead
  * paragraph, adapted for dark surfaces.
  */
-export function Typography({
+export function TypographyVariant1Dark({
   className,
   h1,
   h2,
@@ -33,3 +33,6 @@ export function Typography({
     </div>
   )
 }
+
+/** @deprecated Use `TypographyVariant1Dark`. Kept so existing imports keep working. */
+export const Typography = TypographyVariant1Dark

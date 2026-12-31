@@ -24,7 +24,7 @@ const envStyle: Record<FlagEnvironment, string> = {
  * the flag's key (monospace), pills for which environments it's live in, a
  * rollout-percentage or "not enabled" status line, and a trailing enable switch.
  */
-export function FeatureFlagToggleRow({ flags, className }: FeatureFlagToggleRowVariant1DarkProps) {
+export function FeatureFlagToggleRowVariant1Dark({ flags, className }: FeatureFlagToggleRowVariant1DarkProps) {
   return (
     <div className={`rounded-lg border border-gray-800 bg-gray-900 ${className ?? ''}`}>
       <ul className="divide-y divide-gray-800">
@@ -68,3 +68,6 @@ export function FeatureFlagToggleRow({ flags, className }: FeatureFlagToggleRowV
     </div>
   )
 }
+
+/** @deprecated Use `FeatureFlagToggleRowVariant1Dark`. Kept so existing imports keep working. */
+export const FeatureFlagToggleRow = FeatureFlagToggleRowVariant1Dark

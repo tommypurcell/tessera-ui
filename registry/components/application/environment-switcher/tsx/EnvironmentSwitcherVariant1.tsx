@@ -1,3 +1,5 @@
+'use client'
+
 import { useEffect, useRef, useState } from 'react'
 
 export type Environment = {
@@ -34,7 +36,7 @@ const activeRowBg: Record<Environment['color'], string> = {
  * Escape. Distinct from a recent/pinned workspace switcher — this is a small,
  * fixed set of deploy targets, not an open-ended list.
  */
-export function EnvironmentSwitcher({ environments, activeId, onSelect, className }: EnvironmentSwitcherVariant1Props) {
+export function EnvironmentSwitcherVariant1({ environments, activeId, onSelect, className }: EnvironmentSwitcherVariant1Props) {
   const [open, setOpen] = useState(false)
   const rootRef = useRef<HTMLDivElement>(null)
   const active = environments.find((e) => e.id === activeId) ?? environments[0]
@@ -112,3 +114,6 @@ export function EnvironmentSwitcher({ environments, activeId, onSelect, classNam
     </div>
   )
 }
+
+/** @deprecated Use `EnvironmentSwitcherVariant1`. Kept so existing imports keep working. */
+export const EnvironmentSwitcher = EnvironmentSwitcherVariant1

@@ -20,7 +20,7 @@ export type ProfileEditFormVariant1Props = {
  * save bar. Distinct from application-form-row, which is a single field, not
  * a full page-section composition.
  */
-export function ProfileEditForm({
+export function ProfileEditFormVariant1({
   avatarUrl,
   avatarAlt,
   firstName,
@@ -133,3 +133,6 @@ export function ProfileEditForm({
     </form>
   )
 }
+
+/** @deprecated Use `ProfileEditFormVariant1`. Kept so existing imports keep working. */
+export const ProfileEditForm = ProfileEditFormVariant1

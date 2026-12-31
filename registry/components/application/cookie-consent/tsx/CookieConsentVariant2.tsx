@@ -18,7 +18,7 @@ export type CookieConsentVariant2Props = {
  * per-category toggle list (essential is always on/disabled) and a save action.
  * Pairs with CookieConsent's "Customize" button.
  */
-export function CookieConsentPreferences({ categories, onCategoryChange, onBack, onSave }: CookieConsentVariant2Props) {
+export function CookieConsentVariant2({ categories, onCategoryChange, onBack, onSave }: CookieConsentVariant2Props) {
   return (
     <div role="dialog" aria-label="Cookie preferences" className="w-full border-t border-gray-200 bg-white p-5 shadow-[0_-4px_16px_-4px_rgba(0,0,0,0.08)]">
       <div className="mx-auto flex max-w-2xl flex-col gap-4">
@@ -75,3 +75,6 @@ export function CookieConsentPreferences({ categories, onCategoryChange, onBack,
     </div>
   )
 }
+
+/** @deprecated Use `CookieConsentVariant2`. Kept so existing imports keep working. */
+export const CookieConsentPreferences = CookieConsentVariant2

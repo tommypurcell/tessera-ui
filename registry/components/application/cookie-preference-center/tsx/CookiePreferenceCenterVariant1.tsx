@@ -21,7 +21,7 @@ export type CookiePreferenceCenterVariant1Props = {
  * preferences / Accept all actions. Distinct from a simple cookie consent
  * banner, which is a single accept/reject bar with no per-category control.
  */
-export function CookiePreferenceCenter({ categories, onSave, onAcceptAll, className }: CookiePreferenceCenterVariant1Props) {
+export function CookiePreferenceCenterVariant1({ categories, onSave, onAcceptAll, className }: CookiePreferenceCenterVariant1Props) {
   return (
     <div className={`w-full rounded-xl border border-gray-200 bg-white ${className ?? ''}`}>
       <div className="border-b border-gray-200 px-5 py-4">
@@ -78,3 +78,6 @@ export function CookiePreferenceCenter({ categories, onSave, onAcceptAll, classN
     </div>
   )
 }
+
+/** @deprecated Use `CookiePreferenceCenterVariant1`. Kept so existing imports keep working. */
+export const CookiePreferenceCenter = CookiePreferenceCenterVariant1

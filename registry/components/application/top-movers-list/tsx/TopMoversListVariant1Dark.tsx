@@ -14,7 +14,7 @@ export type TopMoversListVariant1DarkProps = {
  * percent-change indicator whose direction (arrow + color) is derived from the
  * sign of `changePercent` — pass negative values for losers.
  */
-export function TopMoversListDark({ movers }: TopMoversListVariant1DarkProps) {
+export function TopMoversListVariant1Dark({ movers }: TopMoversListVariant1DarkProps) {
   return (
     <ul role="list" className="flex flex-col divide-y divide-gray-800 rounded-lg border border-gray-700 bg-gray-900">
       {movers.map((mover) => {
@@ -44,3 +44,6 @@ export function TopMoversListDark({ movers }: TopMoversListVariant1DarkProps) {
     </ul>
   )
 }
+
+/** @deprecated Use `TopMoversListVariant1Dark`. Kept so existing imports keep working. */
+export const TopMoversListDark = TopMoversListVariant1Dark

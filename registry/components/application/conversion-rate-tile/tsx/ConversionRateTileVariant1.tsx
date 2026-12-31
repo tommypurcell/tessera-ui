@@ -11,7 +11,7 @@ export type ConversionRateTileVariant1Props = {
  * a hand-typed rate), with an optional trend arrow derived from a
  * previous-period rate for comparison.
  */
-export function ConversionRateTile({ label, numerator, denominator, previousRatePct }: ConversionRateTileVariant1Props) {
+export function ConversionRateTileVariant1({ label, numerator, denominator, previousRatePct }: ConversionRateTileVariant1Props) {
   const ratePct = denominator === 0 ? 0 : (numerator / denominator) * 100
   const delta = previousRatePct !== undefined ? ratePct - previousRatePct : null
   const direction = delta !== null ? (delta >= 0 ? 'up' : 'down') : null
@@ -46,3 +46,6 @@ export function ConversionRateTile({ label, numerator, denominator, previousRate
     </div>
   )
 }
+
+/** @deprecated Use `ConversionRateTileVariant1`. Kept so existing imports keep working. */
+export const ConversionRateTile = ConversionRateTileVariant1

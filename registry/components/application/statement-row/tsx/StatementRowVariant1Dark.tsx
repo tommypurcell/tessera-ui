@@ -15,7 +15,7 @@ const currency = (n: number) => `${n < 0 ? '-' : ''}$${Math.abs(n).toLocaleStrin
  * Copy-and-own Tailwind component. Dark-surface variant of the
  * bank-statement running-balance table.
  */
-export function StatementRow({ startingBalance, transactions }: StatementRowVariant1Props) {
+export function StatementRowVariant1Dark({ startingBalance, transactions }: StatementRowVariant1Props) {
   let runningBalance = startingBalance
 
   return (
@@ -50,3 +50,6 @@ export function StatementRow({ startingBalance, transactions }: StatementRowVari
     </div>
   )
 }
+
+/** @deprecated Use `StatementRowVariant1Dark`. Kept so existing imports keep working. */
+export const StatementRow = StatementRowVariant1Dark

@@ -11,7 +11,7 @@ export type EmptySearchSuggestionsVariant2DarkProps = {
  * Copy-and-own Tailwind component. No-results state with a spelling
  * correction and category chips, adapted for dark surfaces.
  */
-export function EmptySearchSuggestions({
+export function EmptySearchSuggestionsVariant2Dark({
   query,
   didYouMean,
   onDidYouMeanClick,
@@ -73,3 +73,6 @@ export function EmptySearchSuggestions({
     </div>
   )
 }
+
+/** @deprecated Use `EmptySearchSuggestionsVariant2Dark`. Kept so existing imports keep working. */
+export const EmptySearchSuggestions = EmptySearchSuggestionsVariant2Dark

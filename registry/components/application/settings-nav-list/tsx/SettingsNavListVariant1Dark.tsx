@@ -22,7 +22,7 @@ export type SettingsNavListVariant1DarkProps = {
  * headers, icon+label items, and a highlighted active item. Pass your own icon
  * elements (e.g. from lucide-react) per item.
  */
-export function SettingsNavListDark({ groups, activeId }: SettingsNavListVariant1DarkProps) {
+export function SettingsNavListVariant1Dark({ groups, activeId }: SettingsNavListVariant1DarkProps) {
   return (
     <nav aria-label="Settings" className="w-56">
       {groups.map((group, index) => (
@@ -54,3 +54,6 @@ export function SettingsNavListDark({ groups, activeId }: SettingsNavListVariant
     </nav>
   )
 }
+
+/** @deprecated Use `SettingsNavListVariant1Dark`. Kept so existing imports keep working. */
+export const SettingsNavListDark = SettingsNavListVariant1Dark

@@ -17,7 +17,7 @@ const RING_PCTS = [25, 50, 75, 100]
  * the filled polygon, grid rings, and axis label positions are all
  * computed from real `axes` values via trigonometry, not hand-drawn SVG.
  */
-export function RadarChart({ title, axes, size = 220 }: RadarChartVariant1Props) {
+export function RadarChartVariant1({ title, axes, size = 220 }: RadarChartVariant1Props) {
   const cx = size / 2
   const cy = size / 2
   const r = size / 2 - 40
@@ -70,3 +70,6 @@ export function RadarChart({ title, axes, size = 220 }: RadarChartVariant1Props)
     </div>
   )
 }
+
+/** @deprecated Use `RadarChartVariant1`. Kept so existing imports keep working. */
+export const RadarChart = RadarChartVariant1

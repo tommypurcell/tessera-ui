@@ -9,6 +9,8 @@ export type ApiKey = {
 }
 
 export type ApiKeyManagerVariant1Props = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
+  heading?: string
+  /** @deprecated Use `heading`. */
   title?: string
   createLabel?: string
   keys: ApiKey[]
@@ -22,9 +24,10 @@ export type ApiKeyManagerVariant1Props = Omit<HTMLAttributes<HTMLDivElement>, 'c
  * Copy-and-own Tailwind component. API key management table taking a real
  * keys contract — pass your own data instead of hand-editing markup.
  */
-export function ApiKeyManager({
+export function ApiKeyManagerVariant1({
   className,
-  title = 'API keys',
+  title: deprecatedTitle,
+  heading = deprecatedTitle ?? 'API keys',
   createLabel = 'Create key',
   keys,
   onCreate,
@@ -36,7 +39,7 @@ export function ApiKeyManager({
   return (
     <div className={`overflow-hidden rounded-xl border border-gray-200 ${className ?? ''}`} {...props}>
       <div className="flex items-center justify-between border-b border-gray-200 bg-gray-50 px-4 py-3">
-        <span className="text-sm font-medium text-gray-900">{title}</span>
+        <span className="text-sm font-medium text-gray-900">{heading}</span>
         <button type="button" onClick={onCreate} className="rounded-md bg-gray-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-gray-700">
           {createLabel}
         </button>
@@ -111,3 +114,6 @@ export function ApiKeyManager({
     </div>
   )
 }
+
+/** @deprecated Use `ApiKeyManagerVariant1`. Kept so existing imports keep working. */
+export const ApiKeyManager = ApiKeyManagerVariant1

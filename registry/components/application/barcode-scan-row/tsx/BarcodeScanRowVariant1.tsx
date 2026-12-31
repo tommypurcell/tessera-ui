@@ -18,7 +18,7 @@ const currency = (n: number) => `$${n.toFixed(2)}`
  * cart-line-item, which is a rich e-commerce card with a product image
  * and quantity stepper rather than a compact scan-log table row.
  */
-export function BarcodeScanRow({ items, onVoid }: BarcodeScanRowVariant1Props) {
+export function BarcodeScanRowVariant1({ items, onVoid }: BarcodeScanRowVariant1Props) {
   return (
     <ul className="flex w-full max-w-xl flex-col divide-y divide-gray-100 rounded-lg border border-gray-200 bg-white">
       {items.map((item) => (
@@ -40,3 +40,6 @@ export function BarcodeScanRow({ items, onVoid }: BarcodeScanRowVariant1Props) {
     </ul>
   )
 }
+
+/** @deprecated Use `BarcodeScanRowVariant1`. Kept so existing imports keep working. */
+export const BarcodeScanRow = BarcodeScanRowVariant1

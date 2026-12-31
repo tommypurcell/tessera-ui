@@ -35,7 +35,7 @@ const directionChangeColorDark: Record<TrendDirection, string> = {
  * Copy-and-own Tailwind component. Table with an inline mini bar-series column
  * taking a real rows/values contract — pass your own trend data instead of hand-editing markup.
  */
-export function TrendSparkbarRowDark({
+export function TrendSparkbarRowVariant1Dark({
   className,
   labelHeader = 'Product',
   trendHeader = '7-day trend',
@@ -93,3 +93,6 @@ export function TrendSparkbarRowDark({
     </div>
   )
 }
+
+/** @deprecated Use `TrendSparkbarRowVariant1Dark`. Kept so existing imports keep working. */
+export const TrendSparkbarRowDark = TrendSparkbarRowVariant1Dark

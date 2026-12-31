@@ -8,7 +8,7 @@ export type AlbumGridCardVariant1Props = {
  * Copy-and-own Tailwind component. Dark-surface variant of the album
  * grid card.
  */
-export function AlbumGridCard({ title, artist, coverGradient }: AlbumGridCardVariant1Props) {
+export function AlbumGridCardVariant1Dark({ title, artist, coverGradient }: AlbumGridCardVariant1Props) {
   return (
     <div className="group flex w-40 flex-col gap-2">
       <div className={`relative aspect-square w-full overflow-hidden rounded-md ${coverGradient}`}>
@@ -31,3 +31,6 @@ export function AlbumGridCard({ title, artist, coverGradient }: AlbumGridCardVar
     </div>
   )
 }
+
+/** @deprecated Use `AlbumGridCardVariant1Dark`. Kept so existing imports keep working. */
+export const AlbumGridCard = AlbumGridCardVariant1Dark

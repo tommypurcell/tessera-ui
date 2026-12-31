@@ -12,7 +12,7 @@ export type EmptySearchSuggestionsVariant2Props = {
  * spelling-correction suggestion and a row of category chips to browse
  * instead — a richer recovery path than a single popular-searches row.
  */
-export function EmptySearchSuggestions({
+export function EmptySearchSuggestionsVariant2({
   query,
   didYouMean,
   onDidYouMeanClick,
@@ -74,3 +74,6 @@ export function EmptySearchSuggestions({
     </div>
   )
 }
+
+/** @deprecated Use `EmptySearchSuggestionsVariant2`. Kept so existing imports keep working. */
+export const EmptySearchSuggestions = EmptySearchSuggestionsVariant2

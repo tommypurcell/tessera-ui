@@ -17,7 +17,7 @@ export type PaginationCursorVariant1Props = Omit<HTMLAttributes<HTMLDivElement>,
  * Copy-and-own Tailwind component. Cursor-based pager taking real
  * range/total/hasNext state — pass your own cursor-fetch handlers instead of hand-editing markup.
  */
-export function PaginationCursor({
+export function PaginationCursorVariant1({
   className,
   rangeStart,
   rangeEnd,
@@ -86,3 +86,6 @@ export function PaginationCursor({
     </div>
   )
 }
+
+/** @deprecated Use `PaginationCursorVariant1`. Kept so existing imports keep working. */
+export const PaginationCursor = PaginationCursorVariant1

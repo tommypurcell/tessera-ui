@@ -17,7 +17,7 @@ const RING_PCTS = [25, 50, 75, 100]
  * for dark surfaces — the filled polygon, grid rings, and axis positions
  * are all computed from real `axes` values via trigonometry.
  */
-export function RadarChartDark({ title, axes, size = 220 }: RadarChartVariant1DarkProps) {
+export function RadarChartVariant1Dark({ title, axes, size = 220 }: RadarChartVariant1DarkProps) {
   const cx = size / 2
   const cy = size / 2
   const r = size / 2 - 40
@@ -70,3 +70,6 @@ export function RadarChartDark({ title, axes, size = 220 }: RadarChartVariant1Da
     </div>
   )
 }
+
+/** @deprecated Use `RadarChartVariant1Dark`. Kept so existing imports keep working. */
+export const RadarChartDark = RadarChartVariant1Dark

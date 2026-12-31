@@ -10,7 +10,7 @@ export type SignalStrengthBarsVariant1Props = {
  * label — distinct from connection-status-pill, which is a binary
  * connected/disconnected pill with no signal-quality gradation.
  */
-export function SignalStrengthBars({ strength, maxBars = 4, networkType }: SignalStrengthBarsVariant1Props) {
+export function SignalStrengthBarsVariant1({ strength, maxBars = 4, networkType }: SignalStrengthBarsVariant1Props) {
   const bars = Array.from({ length: maxBars }, (_, i) => i + 1)
 
   return (
@@ -33,3 +33,6 @@ export function SignalStrengthBars({ strength, maxBars = 4, networkType }: Signa
     </div>
   )
 }
+
+/** @deprecated Use `SignalStrengthBarsVariant1`. Kept so existing imports keep working. */
+export const SignalStrengthBars = SignalStrengthBarsVariant1

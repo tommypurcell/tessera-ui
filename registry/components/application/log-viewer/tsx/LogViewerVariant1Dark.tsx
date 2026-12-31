@@ -1,3 +1,5 @@
+'use client'
+
 import { useMemo, useRef, useState } from 'react'
 
 export type LogViewerLevel = 'info' | 'warn' | 'error' | 'debug'
@@ -29,7 +31,7 @@ const levels: LogViewerLevel[] = ['info', 'warn', 'error', 'debug']
  * sit inside an already-dark app shell. Same severity coloring, level
  * filter chips, and auto-scroll toggle contract.
  */
-export function LogViewerDark({ entries, className }: LogViewerVariant1DarkProps) {
+export function LogViewerVariant1Dark({ entries, className }: LogViewerVariant1DarkProps) {
   const [activeLevels, setActiveLevels] = useState<Set<LogViewerLevel>>(new Set(levels))
   const [autoScroll, setAutoScroll] = useState(true)
   const scrollRef = useRef<HTMLDivElement>(null)
@@ -96,3 +98,6 @@ export function LogViewerDark({ entries, className }: LogViewerVariant1DarkProps
     </div>
   )
 }
+
+/** @deprecated Use `LogViewerVariant1Dark`. Kept so existing imports keep working. */
+export const LogViewerDark = LogViewerVariant1Dark

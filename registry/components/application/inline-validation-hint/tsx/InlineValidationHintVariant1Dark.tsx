@@ -22,7 +22,7 @@ const statusStyles: Record<ValidationStatus, { border: string; text: string; ico
  * Copy-and-own Tailwind component. Field-level validation hint adapted for
  * dark surfaces.
  */
-export function InlineValidationHint({
+export function InlineValidationHintVariant1Dark({
   id,
   label,
   status,
@@ -65,3 +65,6 @@ export function InlineValidationHint({
     </div>
   )
 }
+
+/** @deprecated Use `InlineValidationHintVariant1Dark`. Kept so existing imports keep working. */
+export const InlineValidationHint = InlineValidationHintVariant1Dark

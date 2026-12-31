@@ -21,7 +21,7 @@ const columnClasses: Record<NonNullable<MasonryGridVariant1Props['columns']>, st
  * natural height balance across columns automatically as the browser flows
  * content top-to-bottom within each column.
  */
-export function MasonryGrid({ images, columns = 3 }: MasonryGridVariant1Props) {
+export function MasonryGridVariant1({ images, columns = 3 }: MasonryGridVariant1Props) {
   return (
     <div className={`gap-4 ${columnClasses[columns]}`}>
       {images.map((image) => (
@@ -30,3 +30,6 @@ export function MasonryGrid({ images, columns = 3 }: MasonryGridVariant1Props) {
     </div>
   )
 }
+
+/** @deprecated Use `MasonryGridVariant1`. Kept so existing imports keep working. */
+export const MasonryGrid = MasonryGridVariant1

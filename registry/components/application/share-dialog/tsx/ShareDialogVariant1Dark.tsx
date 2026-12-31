@@ -12,7 +12,9 @@ export type ShareDialogMember = {
 }
 
 export type ShareDialogVariant1DarkProps = Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'title'> & {
-  title: string
+  heading?: string
+  /** @deprecated Use `heading`. */
+  title?: string
   roleOptions?: ShareDialogRole[]
   members: ShareDialogMember[]
   linkAccessLabel: string
@@ -25,9 +27,10 @@ export type ShareDialogVariant1DarkProps = Omit<HTMLAttributes<HTMLDivElement>, 
  * Copy-and-own Tailwind component. Invite dialog taking a real
  * members/role contract — pass your own project data instead of hand-editing markup.
  */
-export function ShareDialogDark({
+export function ShareDialogVariant1Dark({
   className,
-  title,
+  title: deprecatedTitle,
+  heading = deprecatedTitle,
   roleOptions = ['Can edit', 'Can view'],
   members,
   linkAccessLabel,
@@ -45,7 +48,7 @@ export function ShareDialogDark({
       {...props}
     >
       <h2 id="share-dialog-title" className="text-base font-semibold text-white">
-        {title}
+        {heading}
       </h2>
 
       <div className="mt-4 flex gap-2">
@@ -109,3 +112,6 @@ export function ShareDialogDark({
     </div>
   )
 }
+
+/** @deprecated Use `ShareDialogVariant1Dark`. Kept so existing imports keep working. */
+export const ShareDialogDark = ShareDialogVariant1Dark

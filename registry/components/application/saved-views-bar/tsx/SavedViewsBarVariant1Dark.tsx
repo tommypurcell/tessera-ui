@@ -17,7 +17,7 @@ export type SavedViewsBarVariant1DarkProps = {
  * Copy-and-own Tailwind component. Underline-style saved views row adapted
  * for dark surfaces.
  */
-export function SavedViewsBar({ views, activeId, onSelect, onAddView }: SavedViewsBarVariant1DarkProps) {
+export function SavedViewsBarVariant1Dark({ views, activeId, onSelect, onAddView }: SavedViewsBarVariant1DarkProps) {
   return (
     <div role="tablist" aria-label="Saved views" className="flex items-center gap-1 border-b border-gray-800">
       {views.map((view) => {
@@ -61,3 +61,6 @@ export function SavedViewsBar({ views, activeId, onSelect, onAddView }: SavedVie
     </div>
   )
 }
+
+/** @deprecated Use `SavedViewsBarVariant1Dark`. Kept so existing imports keep working. */
+export const SavedViewsBar = SavedViewsBarVariant1Dark

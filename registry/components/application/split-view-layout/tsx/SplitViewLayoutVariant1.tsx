@@ -21,7 +21,7 @@ export type SplitViewLayoutVariant1Props = Omit<HTMLAttributes<HTMLDivElement>, 
  * Copy-and-own Tailwind component. Master-detail split view taking a real
  * items/detail contract — pass your own list data and detail content as children.
  */
-export function SplitViewLayout({
+export function SplitViewLayoutVariant1({
   className,
   listTitle,
   items,
@@ -72,3 +72,6 @@ export function SplitViewLayout({
     </div>
   )
 }
+
+/** @deprecated Use `SplitViewLayoutVariant1`. Kept so existing imports keep working. */
+export const SplitViewLayout = SplitViewLayoutVariant1

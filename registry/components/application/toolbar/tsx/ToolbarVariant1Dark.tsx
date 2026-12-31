@@ -8,7 +8,9 @@ export type ToolbarAction = {
 }
 
 export type ToolbarVariant1DarkProps = Omit<HTMLAttributes<HTMLElement>, 'children'> & {
-  title: string
+  heading?: string
+  /** @deprecated Use `heading`. */
+  title?: string
   description?: string
   actions?: ToolbarAction[]
 }
@@ -22,14 +24,14 @@ const actionStyles: Record<NonNullable<ToolbarAction['variant']>, string> = {
  * Copy-and-own Tailwind component. Page/section header with a title, optional
  * description, and a row of typed actions — pass real handlers, not placeholder buttons.
  */
-export function ToolbarDark({ className, title, description, actions = [], ...props }: ToolbarVariant1DarkProps) {
+export function ToolbarVariant1Dark({ className, title: deprecatedTitle, heading = deprecatedTitle, description, actions = [], ...props }: ToolbarVariant1DarkProps) {
   return (
     <div
       className={`flex flex-col gap-4 border-b border-gray-800 pb-4 sm:flex-row sm:items-center sm:justify-between ${className ?? ''}`}
       {...props}
     >
       <div>
-        <h2 className="text-lg font-semibold text-white">{title}</h2>
+        <h2 className="text-lg font-semibold text-white">{heading}</h2>
         {description ? <p className="mt-1 text-sm text-gray-400">{description}</p> : null}
       </div>
 
@@ -51,3 +53,6 @@ export function ToolbarDark({ className, title, description, actions = [], ...pr
     </div>
   )
 }
+
+/** @deprecated Use `ToolbarVariant1Dark`. Kept so existing imports keep working. */
+export const ToolbarDark = ToolbarVariant1Dark

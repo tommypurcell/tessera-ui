@@ -20,7 +20,7 @@ export type CookiePreferenceCenterVariant1DarkProps = {
  * with a label and description, and footer Save preferences / Accept all
  * actions.
  */
-export function CookiePreferenceCenter({ categories, onSave, onAcceptAll, className }: CookiePreferenceCenterVariant1DarkProps) {
+export function CookiePreferenceCenterVariant1Dark({ categories, onSave, onAcceptAll, className }: CookiePreferenceCenterVariant1DarkProps) {
   return (
     <div className={`w-full rounded-xl border border-gray-800 bg-gray-900 ${className ?? ''}`}>
       <div className="border-b border-gray-800 px-5 py-4">
@@ -77,3 +77,6 @@ export function CookiePreferenceCenter({ categories, onSave, onAcceptAll, classN
     </div>
   )
 }
+
+/** @deprecated Use `CookiePreferenceCenterVariant1Dark`. Kept so existing imports keep working. */
+export const CookiePreferenceCenter = CookiePreferenceCenterVariant1Dark

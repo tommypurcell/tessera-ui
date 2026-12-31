@@ -16,7 +16,7 @@ export type AppointmentSlotCardVariant1DarkProps = Omit<HTMLAttributes<HTMLDivEl
  * Copy-and-own Tailwind component. Appointment booking card taking a real
  * provider/slot contract — pass your own scheduling data instead of hand-editing markup.
  */
-export function AppointmentSlotCardDark({
+export function AppointmentSlotCardVariant1Dark({
   className,
   providerName,
   providerSpecialty,
@@ -68,3 +68,6 @@ export function AppointmentSlotCardDark({
     </div>
   )
 }
+
+/** @deprecated Use `AppointmentSlotCardVariant1Dark`. Kept so existing imports keep working. */
+export const AppointmentSlotCardDark = AppointmentSlotCardVariant1Dark

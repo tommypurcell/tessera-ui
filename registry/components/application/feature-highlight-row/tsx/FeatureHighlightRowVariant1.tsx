@@ -15,7 +15,7 @@ export type FeatureHighlightRowVariant1Props = {
  * Copy-and-own Tailwind component. Stacked icon + title + description
  * feature blocks, each icon in its own tinted color square.
  */
-export function FeatureHighlightRow({ features }: FeatureHighlightRowVariant1Props) {
+export function FeatureHighlightRowVariant1({ features }: FeatureHighlightRowVariant1Props) {
   return (
     <div className="flex w-full max-w-lg flex-col gap-8">
       {features.map((feature) => (
@@ -30,3 +30,6 @@ export function FeatureHighlightRow({ features }: FeatureHighlightRowVariant1Pro
     </div>
   )
 }
+
+/** @deprecated Use `FeatureHighlightRowVariant1`. Kept so existing imports keep working. */
+export const FeatureHighlightRow = FeatureHighlightRowVariant1

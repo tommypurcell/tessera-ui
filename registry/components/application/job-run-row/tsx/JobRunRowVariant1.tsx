@@ -26,7 +26,7 @@ const formatDuration = (totalSeconds: number) => {
  * from build-status-row, which shows a sequential CI stage-pill chain
  * rather than a single run's throughput metrics.
  */
-export function JobRunRow({ jobName, status, durationSeconds, recordsProcessed, logsUrl }: JobRunRowVariant1Props) {
+export function JobRunRowVariant1({ jobName, status, durationSeconds, recordsProcessed, logsUrl }: JobRunRowVariant1Props) {
   const style = statusStyles[status]
 
   return (
@@ -41,3 +41,6 @@ export function JobRunRow({ jobName, status, durationSeconds, recordsProcessed, 
     </div>
   )
 }
+
+/** @deprecated Use `JobRunRowVariant1`. Kept so existing imports keep working. */
+export const JobRunRow = JobRunRowVariant1

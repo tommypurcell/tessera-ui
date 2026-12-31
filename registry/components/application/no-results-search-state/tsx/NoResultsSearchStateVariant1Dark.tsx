@@ -9,7 +9,7 @@ export type NoResultsSearchStateVariant1DarkProps = {
  * for dark surfaces — echoes the real search query and, when filters are
  * active, offers a real clear-filters action.
  */
-export function NoResultsSearchStateDark({ query, hasActiveFilters = false, onClearFilters }: NoResultsSearchStateVariant1DarkProps) {
+export function NoResultsSearchStateVariant1Dark({ query, hasActiveFilters = false, onClearFilters }: NoResultsSearchStateVariant1DarkProps) {
   return (
     <div className="flex flex-col items-center gap-3 rounded-lg border border-gray-800 bg-gray-900 px-6 py-16 text-center">
       <svg
@@ -47,3 +47,6 @@ export function NoResultsSearchStateDark({ query, hasActiveFilters = false, onCl
     </div>
   )
 }
+
+/** @deprecated Use `NoResultsSearchStateVariant1Dark`. Kept so existing imports keep working. */
+export const NoResultsSearchStateDark = NoResultsSearchStateVariant1Dark

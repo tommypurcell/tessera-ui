@@ -15,7 +15,7 @@ export type CompactDataTableVariant1DarkProps = {
  * Copy-and-own Tailwind component. Compact data table adapted for dark
  * surfaces.
  */
-export function CompactDataTable({
+export function CompactDataTableVariant1Dark({
   rows,
   maxHeightClassName = 'max-h-64',
 }: CompactDataTableVariant1DarkProps) {
@@ -57,3 +57,6 @@ export function CompactDataTable({
     </div>
   )
 }
+
+/** @deprecated Use `CompactDataTableVariant1Dark`. Kept so existing imports keep working. */
+export const CompactDataTable = CompactDataTableVariant1Dark

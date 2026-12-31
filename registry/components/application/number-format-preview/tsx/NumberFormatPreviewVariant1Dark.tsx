@@ -14,7 +14,7 @@ export type NumberFormatPreviewVariant1Props = {
  * Copy-and-own Tailwind component. Dark-surface variant of the
  * locale-aware number/currency/date preview table.
  */
-export function NumberFormatPreview({ amount, date, locales }: NumberFormatPreviewVariant1Props) {
+export function NumberFormatPreviewVariant1Dark({ amount, date, locales }: NumberFormatPreviewVariant1Props) {
   return (
     <div className="w-full max-w-xl overflow-x-auto">
     <table className="w-full max-w-xl border-collapse overflow-hidden rounded-lg border border-gray-800 bg-gray-900 text-sm">
@@ -44,3 +44,6 @@ export function NumberFormatPreview({ amount, date, locales }: NumberFormatPrevi
     </div>
   )
 }
+
+/** @deprecated Use `NumberFormatPreviewVariant1Dark`. Kept so existing imports keep working. */
+export const NumberFormatPreview = NumberFormatPreviewVariant1Dark

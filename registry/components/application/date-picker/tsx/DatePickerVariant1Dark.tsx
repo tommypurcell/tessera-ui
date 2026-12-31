@@ -27,7 +27,7 @@ export type DatePickerVariant1DarkProps = Omit<HTMLAttributes<HTMLDivElement>, '
  * Copy-and-own Tailwind component. Date picker taking a real day-grid contract —
  * compute days/monthLabel/selection in your own state instead of hand-editing markup.
  */
-export function DatePickerDark({
+export function DatePickerVariant1Dark({
   className,
   label = 'Date',
   formattedDate,
@@ -124,3 +124,6 @@ export function DatePickerDark({
     </div>
   )
 }
+
+/** @deprecated Use `DatePickerVariant1Dark`. Kept so existing imports keep working. */
+export const DatePickerDark = DatePickerVariant1Dark

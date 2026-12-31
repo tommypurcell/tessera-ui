@@ -40,7 +40,7 @@ const severityDotDark: Record<ErrorSeverity, string> = {
  * Copy-and-own Tailwind component. Endpoint error-rate table with an inline
  * trend series, taking a real rows contract — pass your own monitoring data instead of hand-editing markup.
  */
-export function ErrorRateSparklineRowDark({
+export function ErrorRateSparklineRowVariant1Dark({
   className,
   endpointHeader = 'Endpoint',
   trendHeader = '24h trend',
@@ -96,3 +96,6 @@ export function ErrorRateSparklineRowDark({
     </div>
   )
 }
+
+/** @deprecated Use `ErrorRateSparklineRowVariant1Dark`. Kept so existing imports keep working. */
+export const ErrorRateSparklineRowDark = ErrorRateSparklineRowVariant1Dark

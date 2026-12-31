@@ -9,7 +9,7 @@ export type ConsentVersionBannerVariant1DarkProps = {
  * Copy-and-own Tailwind component. Floating updated-policy banner adapted
  * for dark surfaces.
  */
-export function ConsentVersionBanner({
+export function ConsentVersionBannerVariant1Dark({
   title,
   effectiveDateLabel,
   onViewChanges,
@@ -53,3 +53,6 @@ export function ConsentVersionBanner({
     </div>
   )
 }
+
+/** @deprecated Use `ConsentVersionBannerVariant1Dark`. Kept so existing imports keep working. */
+export const ConsentVersionBanner = ConsentVersionBannerVariant1Dark

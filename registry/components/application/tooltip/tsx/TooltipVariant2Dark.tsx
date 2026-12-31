@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 
 export type TooltipVariant2DarkProps = {
-  /** Tooltip text describing the icon-only trigger's action. */
+  /** TooltipVariant2Dark text describing the icon-only trigger's action. */
   label: string
   /** Accessible name for the icon-only trigger button (usually the same as label). */
   triggerLabel: string
@@ -16,7 +16,7 @@ export type TooltipVariant2DarkProps = {
  * Copy-and-own Tailwind component. Bottom-anchored icon-button tooltip
  * adapted for dark surfaces.
  */
-export function Tooltip({ label, triggerLabel, icon, id, onClick }: TooltipVariant2DarkProps) {
+export function TooltipVariant2Dark({ label, triggerLabel, icon, id, onClick }: TooltipVariant2DarkProps) {
   return (
     <div className="group relative inline-block">
       <button
@@ -42,3 +42,6 @@ export function Tooltip({ label, triggerLabel, icon, id, onClick }: TooltipVaria
     </div>
   )
 }
+
+/** @deprecated Use `TooltipVariant2Dark`. Kept so existing imports keep working. */
+export const Tooltip = TooltipVariant2Dark

@@ -19,7 +19,7 @@ export type ContextMenuVariant1Props = Omit<HTMLAttributes<HTMLDivElement>, 'chi
  * Copy-and-own Tailwind component. Right-click menu taking a real items
  * contract — position it with your own x/y click-tracking state.
  */
-export function ContextMenu({ className, items, x = 0, y = 0, onSelect, ...props }: ContextMenuVariant1Props) {
+export function ContextMenuVariant1({ className, items, x = 0, y = 0, onSelect, ...props }: ContextMenuVariant1Props) {
   return (
     <div
       role="menu"
@@ -56,3 +56,6 @@ export function ContextMenu({ className, items, x = 0, y = 0, onSelect, ...props
     </div>
   )
 }
+
+/** @deprecated Use `ContextMenuVariant1`. Kept so existing imports keep working. */
+export const ContextMenu = ContextMenuVariant1

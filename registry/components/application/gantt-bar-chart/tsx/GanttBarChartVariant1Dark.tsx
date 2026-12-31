@@ -27,7 +27,7 @@ const barColor: Record<GanttTask['color'], string> = {
  * column plus a day/week grid where each task renders as a positioned bar (or a
  * milestone diamond), an optional dependency arrow, and a vertical "today" line.
  */
-export function GanttBarChart({ columns, tasks, todayCol, className }: GanttBarChartVariant1DarkProps) {
+export function GanttBarChartVariant1Dark({ columns, tasks, todayCol, className }: GanttBarChartVariant1DarkProps) {
   const colCount = columns.length
   const pct = (n: number) => `${(n / colCount) * 100}%`
 
@@ -100,3 +100,6 @@ export function GanttBarChart({ columns, tasks, todayCol, className }: GanttBarC
     </div>
   )
 }
+
+/** @deprecated Use `GanttBarChartVariant1Dark`. Kept so existing imports keep working. */
+export const GanttBarChart = GanttBarChartVariant1Dark

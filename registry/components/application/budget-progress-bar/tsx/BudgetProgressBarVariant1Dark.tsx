@@ -11,7 +11,7 @@ const currency = (n: number) => `$${n.toLocaleString(undefined, { minimumFractio
  * for dark surfaces — fill width and over-budget state are both
  * computed from real `spent` and `budget` numbers.
  */
-export function BudgetProgressBarDark({ label, spent, budget }: BudgetProgressBarVariant1DarkProps) {
+export function BudgetProgressBarVariant1Dark({ label, spent, budget }: BudgetProgressBarVariant1DarkProps) {
   const pct = budget === 0 ? 0 : (spent / budget) * 100
   const isOverBudget = spent > budget
   const overspend = spent - budget
@@ -38,3 +38,6 @@ export function BudgetProgressBarDark({ label, spent, budget }: BudgetProgressBa
     </div>
   )
 }
+
+/** @deprecated Use `BudgetProgressBarVariant1Dark`. Kept so existing imports keep working. */
+export const BudgetProgressBarDark = BudgetProgressBarVariant1Dark

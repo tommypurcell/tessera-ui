@@ -8,7 +8,7 @@ export type EmptySearchSuggestionsVariant1DarkProps = {
  * Copy-and-own Tailwind component. No-results state with popular-search
  * chips, adapted for dark surfaces.
  */
-export function EmptySearchSuggestions({
+export function EmptySearchSuggestionsVariant1Dark({
   query,
   suggestions,
   onSuggestionClick,
@@ -53,3 +53,6 @@ export function EmptySearchSuggestions({
     </div>
   )
 }
+
+/** @deprecated Use `EmptySearchSuggestionsVariant1Dark`. Kept so existing imports keep working. */
+export const EmptySearchSuggestions = EmptySearchSuggestionsVariant1Dark

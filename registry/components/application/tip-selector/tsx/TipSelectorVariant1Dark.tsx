@@ -11,7 +11,7 @@ const currency = (n: number) => `$${n.toFixed(2)}`
  * Copy-and-own Tailwind component. Dark-surface variant of the tip
  * selector.
  */
-export function TipSelector({ billAmount, presetPercents, selectedPercent, splitCount }: TipSelectorVariant1Props) {
+export function TipSelectorVariant1Dark({ billAmount, presetPercents, selectedPercent, splitCount }: TipSelectorVariant1Props) {
   const tipAmount = billAmount * (selectedPercent / 100)
   const total = billAmount + tipAmount
   const perPerson = total / splitCount
@@ -57,3 +57,6 @@ export function TipSelector({ billAmount, presetPercents, selectedPercent, split
     </div>
   )
 }
+
+/** @deprecated Use `TipSelectorVariant1Dark`. Kept so existing imports keep working. */
+export const TipSelector = TipSelectorVariant1Dark

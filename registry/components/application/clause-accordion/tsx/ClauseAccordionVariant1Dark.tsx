@@ -1,3 +1,5 @@
+'use client'
+
 import { useState } from 'react'
 
 export type Clause = {
@@ -17,7 +19,7 @@ export type ClauseAccordionVariant1DarkProps = {
  * each clause has an expand/collapse header, a stable anchor link, and body
  * text that reveals independently of the others.
  */
-export function ClauseAccordion({ clauses, defaultOpenId, className }: ClauseAccordionVariant1DarkProps) {
+export function ClauseAccordionVariant1Dark({ clauses, defaultOpenId, className }: ClauseAccordionVariant1DarkProps) {
   const [openId, setOpenId] = useState<string | null>(defaultOpenId ?? clauses[0]?.id ?? null)
 
   return (
@@ -72,3 +74,6 @@ export function ClauseAccordion({ clauses, defaultOpenId, className }: ClauseAcc
     </div>
   )
 }
+
+/** @deprecated Use `ClauseAccordionVariant1Dark`. Kept so existing imports keep working. */
+export const ClauseAccordion = ClauseAccordionVariant1Dark

@@ -16,7 +16,7 @@ export type ComfortableListRowVariant1DarkProps = {
  * leading avatar, title/subtitle pair, and trailing meta text with a
  * chevron — the "comfortable" density variant of a list item.
  */
-export function ComfortableListRowDark({ items }: ComfortableListRowVariant1DarkProps) {
+export function ComfortableListRowVariant1Dark({ items }: ComfortableListRowVariant1DarkProps) {
   return (
     <ul className="w-full max-w-md divide-y divide-gray-800 rounded-xl border border-gray-700 bg-gray-900 shadow-sm">
       {items.map((item) => (
@@ -39,3 +39,6 @@ export function ComfortableListRowDark({ items }: ComfortableListRowVariant1Dark
     </ul>
   )
 }
+
+/** @deprecated Use `ComfortableListRowVariant1Dark`. Kept so existing imports keep working. */
+export const ComfortableListRowDark = ComfortableListRowVariant1Dark

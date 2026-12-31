@@ -15,7 +15,7 @@ export type AttributionBarVariant1DarkProps = {
  * channel's color, label, and percentage. Pass channels already sorted by
  * descending contribution for a natural reading order.
  */
-export function AttributionBarDark({ title, channels }: AttributionBarVariant1DarkProps) {
+export function AttributionBarVariant1Dark({ title, channels }: AttributionBarVariant1DarkProps) {
   const summary = channels.map((channel) => `${channel.label} ${channel.percent}%`).join(', ')
 
   return (
@@ -42,3 +42,6 @@ export function AttributionBarDark({ title, channels }: AttributionBarVariant1Da
     </div>
   )
 }
+
+/** @deprecated Use `AttributionBarVariant1Dark`. Kept so existing imports keep working. */
+export const AttributionBarDark = AttributionBarVariant1Dark

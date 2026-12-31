@@ -12,7 +12,7 @@ const currency = (n: number) => `${n < 0 ? '-' : ''}$${Math.abs(n).toFixed(2)}`
  * comparison-stat-pair, which is a generic head-to-head "vs" comparison
  * with no over/under/balanced discrepancy semantics.
  */
-export function CashDrawerSummary({ expected, counted, tolerance = 0.5 }: CashDrawerSummaryVariant1Props) {
+export function CashDrawerSummaryVariant1({ expected, counted, tolerance = 0.5 }: CashDrawerSummaryVariant1Props) {
   const variance = counted - expected
   const isBalanced = Math.abs(variance) <= tolerance
   const isOver = variance > tolerance
@@ -49,3 +49,6 @@ export function CashDrawerSummary({ expected, counted, tolerance = 0.5 }: CashDr
     </div>
   )
 }
+
+/** @deprecated Use `CashDrawerSummaryVariant1`. Kept so existing imports keep working. */
+export const CashDrawerSummary = CashDrawerSummaryVariant1

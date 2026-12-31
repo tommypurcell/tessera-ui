@@ -21,7 +21,7 @@ export type SavedViewsBarVariant2DarkProps = {
  * Copy-and-own Tailwind component. Pill-style saved views row adapted for
  * dark surfaces.
  */
-export function SavedViewsBar({
+export function SavedViewsBarVariant2Dark({
   views,
   activeId,
   onSelect,
@@ -109,3 +109,6 @@ export function SavedViewsBar({
     </div>
   )
 }
+
+/** @deprecated Use `SavedViewsBarVariant2Dark`. Kept so existing imports keep working. */
+export const SavedViewsBar = SavedViewsBarVariant2Dark

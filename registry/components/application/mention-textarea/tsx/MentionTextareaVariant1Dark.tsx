@@ -1,3 +1,5 @@
+'use client'
+
 import { useMemo, useRef, useState, type ChangeEvent, type KeyboardEvent } from 'react'
 
 export type MentionTextareaUser = {
@@ -25,7 +27,7 @@ const DEFAULT_USERS: MentionTextareaUser[] = [
  * popover of real users below the textarea; picking one inserts
  * "@Name " at the trigger position.
  */
-export function MentionTextareaDark({ label, users = DEFAULT_USERS, placeholder, onSubmit }: MentionTextareaVariant1DarkProps) {
+export function MentionTextareaVariant1Dark({ label, users = DEFAULT_USERS, placeholder, onSubmit }: MentionTextareaVariant1DarkProps) {
   const [value, setValue] = useState('')
   const [mentionQuery, setMentionQuery] = useState<string | null>(null)
   const [triggerIndex, setTriggerIndex] = useState<number | null>(null)
@@ -125,3 +127,6 @@ export function MentionTextareaDark({ label, users = DEFAULT_USERS, placeholder,
     </div>
   )
 }
+
+/** @deprecated Use `MentionTextareaVariant1Dark`. Kept so existing imports keep working. */
+export const MentionTextareaDark = MentionTextareaVariant1Dark

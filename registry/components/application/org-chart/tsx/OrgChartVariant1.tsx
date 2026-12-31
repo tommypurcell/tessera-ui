@@ -65,10 +65,13 @@ function Branch({ node }: { node: OrgChartNode }) {
  * nested `reports` arrays; the connector layout follows the tree
  * structure recursively rather than being hand-positioned.
  */
-export function OrgChart({ root }: OrgChartVariant1Props) {
+export function OrgChartVariant1({ root }: OrgChartVariant1Props) {
   return (
     <div role="tree" aria-label="Organization chart" className="flex justify-center overflow-x-auto rounded-lg border border-gray-100 bg-gray-50 p-8">
       <Branch node={root} />
     </div>
   )
 }
+
+/** @deprecated Use `OrgChartVariant1`. Kept so existing imports keep working. */
+export const OrgChart = OrgChartVariant1

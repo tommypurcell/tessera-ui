@@ -21,7 +21,7 @@ export type ReceiptPreviewVariant1DarkProps = {
  * printed receipt would, with a ring added for edge separation against the
  * dark background.
  */
-export function ReceiptPreview({
+export function ReceiptPreviewVariant1Dark({
   merchantName,
   merchantAddress,
   dateTimeLabel,
@@ -70,3 +70,6 @@ export function ReceiptPreview({
     </div>
   )
 }
+
+/** @deprecated Use `ReceiptPreviewVariant1Dark`. Kept so existing imports keep working. */
+export const ReceiptPreview = ReceiptPreviewVariant1Dark

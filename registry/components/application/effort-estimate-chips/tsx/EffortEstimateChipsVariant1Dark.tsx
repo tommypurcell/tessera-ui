@@ -1,3 +1,5 @@
+'use client'
+
 import { useState } from 'react'
 
 export type EffortEstimateChipsVariant1DarkProps = {
@@ -13,7 +15,7 @@ const DEFAULT_OPTIONS = ['1', '2', '3', '5', '8', '13', '?']
  * Copy-and-own Tailwind component. Single-select chip group for story
  * points or t-shirt sizes, adapted for dark surfaces.
  */
-export function EffortEstimateChipsDark({ label, options = DEFAULT_OPTIONS, value, onChange }: EffortEstimateChipsVariant1DarkProps) {
+export function EffortEstimateChipsVariant1Dark({ label, options = DEFAULT_OPTIONS, value, onChange }: EffortEstimateChipsVariant1DarkProps) {
   const [internal, setInternal] = useState<string | undefined>(value)
   const selected = value ?? internal
 
@@ -48,3 +50,6 @@ export function EffortEstimateChipsDark({ label, options = DEFAULT_OPTIONS, valu
     </fieldset>
   )
 }
+
+/** @deprecated Use `EffortEstimateChipsVariant1Dark`. Kept so existing imports keep working. */
+export const EffortEstimateChipsDark = EffortEstimateChipsVariant1Dark

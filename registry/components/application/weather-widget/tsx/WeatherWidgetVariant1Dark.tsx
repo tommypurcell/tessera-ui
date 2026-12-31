@@ -20,7 +20,7 @@ export type WeatherWidgetVariant1DarkProps = {
  * Copy-and-own Tailwind component. Current-conditions weather tile with an
  * hourly forecast strip, adapted for dark surfaces.
  */
-export function WeatherWidget({
+export function WeatherWidgetVariant1Dark({
   location,
   temperature,
   condition,
@@ -58,3 +58,6 @@ export function WeatherWidget({
     </div>
   )
 }
+
+/** @deprecated Use `WeatherWidgetVariant1Dark`. Kept so existing imports keep working. */
+export const WeatherWidget = WeatherWidgetVariant1Dark

@@ -27,7 +27,7 @@ const resultStyle: Record<MatchResult, { border: string; text: string; label: st
  * duration, and relative time. Distinct from a generic data table — this is a
  * fixed-shape row optimized for scanning recent results at a glance.
  */
-export function MatchHistoryRow({ matches, className }: MatchHistoryRowVariant1Props) {
+export function MatchHistoryRowVariant1({ matches, className }: MatchHistoryRowVariant1Props) {
   return (
     <div className={`overflow-hidden rounded-lg border border-gray-200 bg-white ${className ?? ''}`}>
       <ul className="divide-y divide-gray-200">
@@ -52,3 +52,6 @@ export function MatchHistoryRow({ matches, className }: MatchHistoryRowVariant1P
     </div>
   )
 }
+
+/** @deprecated Use `MatchHistoryRowVariant1`. Kept so existing imports keep working. */
+export const MatchHistoryRow = MatchHistoryRowVariant1

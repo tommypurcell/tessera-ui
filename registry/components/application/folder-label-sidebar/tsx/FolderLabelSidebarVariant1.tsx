@@ -27,7 +27,7 @@ export type FolderLabelSidebarVariant1Props = {
  * (Inbox with an unread-count badge, Sent, Drafts, Archive) followed by a
  * "Labels" group of colored, dot-marked labels.
  */
-export function FolderLabelSidebar({ folders, labels, activeFolderId }: FolderLabelSidebarVariant1Props) {
+export function FolderLabelSidebarVariant1({ folders, labels, activeFolderId }: FolderLabelSidebarVariant1Props) {
   return (
     <nav aria-label="Mail folders" className="w-56">
       <ul role="list" className="flex flex-col gap-0.5">
@@ -79,3 +79,6 @@ export function FolderLabelSidebar({ folders, labels, activeFolderId }: FolderLa
     </nav>
   )
 }
+
+/** @deprecated Use `FolderLabelSidebarVariant1`. Kept so existing imports keep working. */
+export const FolderLabelSidebar = FolderLabelSidebarVariant1

@@ -1,3 +1,5 @@
+'use client'
+
 import { useEffect, useRef, useState } from 'react'
 
 export type Environment = {
@@ -32,7 +34,7 @@ const activeRowBg: Record<Environment['color'], string> = {
  * current environment with a colored status dot, opening a dropdown listing
  * every environment with its own dot and a checkmark on the active one.
  */
-export function EnvironmentSwitcher({ environments, activeId, onSelect, className }: EnvironmentSwitcherVariant1DarkProps) {
+export function EnvironmentSwitcherVariant1Dark({ environments, activeId, onSelect, className }: EnvironmentSwitcherVariant1DarkProps) {
   const [open, setOpen] = useState(false)
   const rootRef = useRef<HTMLDivElement>(null)
   const active = environments.find((e) => e.id === activeId) ?? environments[0]
@@ -110,3 +112,6 @@ export function EnvironmentSwitcher({ environments, activeId, onSelect, classNam
     </div>
   )
 }
+
+/** @deprecated Use `EnvironmentSwitcherVariant1Dark`. Kept so existing imports keep working. */
+export const EnvironmentSwitcher = EnvironmentSwitcherVariant1Dark

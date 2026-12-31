@@ -18,7 +18,7 @@ export type CompactDataTableVariant1Props = {
  * general-purpose semantic tables without a density-focused, scroll-container
  * treatment.
  */
-export function CompactDataTable({
+export function CompactDataTableVariant1({
   rows,
   maxHeightClassName = 'max-h-64',
 }: CompactDataTableVariant1Props) {
@@ -60,3 +60,6 @@ export function CompactDataTable({
     </div>
   )
 }
+
+/** @deprecated Use `CompactDataTableVariant1`. Kept so existing imports keep working. */
+export const CompactDataTable = CompactDataTableVariant1

@@ -19,7 +19,7 @@ export type ReceiptPreviewVariant2DarkProps = {
  * Copy-and-own Tailwind component. Modern digital-receipt card adapted for
  * dark surfaces.
  */
-export function ReceiptPreview({
+export function ReceiptPreviewVariant2Dark({
   orderLabel,
   dateLabel,
   statusLabel,
@@ -88,3 +88,6 @@ export function ReceiptPreview({
     </div>
   )
 }
+
+/** @deprecated Use `ReceiptPreviewVariant2Dark`. Kept so existing imports keep working. */
+export const ReceiptPreview = ReceiptPreviewVariant2Dark

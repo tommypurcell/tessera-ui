@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 
 export type TooltipVariant2Props = {
-  /** Tooltip text describing the icon-only trigger's action. */
+  /** TooltipVariant2 text describing the icon-only trigger's action. */
   label: string
   /** Accessible name for the icon-only trigger button (usually the same as label). */
   triggerLabel: string
@@ -17,7 +17,7 @@ export type TooltipVariant2Props = {
  * buttons — pairs a real aria-label on the trigger with a visible tooltip,
  * since icon-only controls need both.
  */
-export function Tooltip({ label, triggerLabel, icon, id, onClick }: TooltipVariant2Props) {
+export function TooltipVariant2({ label, triggerLabel, icon, id, onClick }: TooltipVariant2Props) {
   return (
     <div className="group relative inline-block">
       <button
@@ -43,3 +43,6 @@ export function Tooltip({ label, triggerLabel, icon, id, onClick }: TooltipVaria
     </div>
   )
 }
+
+/** @deprecated Use `TooltipVariant2`. Kept so existing imports keep working. */
+export const Tooltip = TooltipVariant2

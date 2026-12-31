@@ -8,7 +8,9 @@ export type StepperWizardStep = {
 
 export type StepperWizardVariant1DarkProps = Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'title'> & {
   steps: StepperWizardStep[]
-  title: string
+  heading?: string
+  /** @deprecated Use `heading`. */
+  title?: string
   description: string
   children: ReactNode
   backLabel?: string
@@ -22,10 +24,11 @@ export type StepperWizardVariant1DarkProps = Omit<HTMLAttributes<HTMLDivElement>
  * Copy-and-own Tailwind component. Multi-step form wizard taking a real
  * steps/title/description contract — pass your own step content as children.
  */
-export function StepperWizardDark({
+export function StepperWizardVariant1Dark({
   className,
   steps,
-  title,
+  title: deprecatedTitle,
+  heading = deprecatedTitle,
   description,
   children,
   backLabel = 'Back',
@@ -69,7 +72,7 @@ export function StepperWizardDark({
       </div>
 
       <div className="px-6 py-6">
-        <h2 className="text-base font-semibold text-white">{title}</h2>
+        <h2 className="text-base font-semibold text-white">{heading}</h2>
         <p className="mt-1 text-sm text-gray-400">{description}</p>
         <div className="mt-5 flex flex-col gap-4">{children}</div>
       </div>
@@ -90,3 +93,6 @@ export function StepperWizardDark({
     </div>
   )
 }
+
+/** @deprecated Use `StepperWizardVariant1Dark`. Kept so existing imports keep working. */
+export const StepperWizardDark = StepperWizardVariant1Dark

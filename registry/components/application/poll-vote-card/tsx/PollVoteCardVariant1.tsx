@@ -1,3 +1,5 @@
+'use client'
+
 import { useState } from 'react'
 
 export type PollOption = {
@@ -18,7 +20,7 @@ export type PollVoteCardVariant1Props = {
  * the winning-option highlight are computed from real vote counts, not
  * hand-typed.
  */
-export function PollVoteCard({ question, options, onVote }: PollVoteCardVariant1Props) {
+export function PollVoteCardVariant1({ question, options, onVote }: PollVoteCardVariant1Props) {
   const [votedId, setVotedId] = useState<string | null>(null)
 
   const totalVotes = options.reduce((sum, o) => sum + o.votes, 0) + (votedId ? 1 : 0)
@@ -74,3 +76,6 @@ export function PollVoteCard({ question, options, onVote }: PollVoteCardVariant1
     </div>
   )
 }
+
+/** @deprecated Use `PollVoteCardVariant1`. Kept so existing imports keep working. */
+export const PollVoteCard = PollVoteCardVariant1

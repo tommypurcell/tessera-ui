@@ -1,3 +1,5 @@
+'use client'
+
 import { useRef, useState, type KeyboardEvent } from 'react'
 
 export type InlineEditFieldVariant1Props = {
@@ -13,7 +15,7 @@ export type InlineEditFieldVariant1Props = {
  * reverts to the last saved value. `onSave` only fires with the committed
  * value — cancelling never calls it.
  */
-export function InlineEditField({ label, value, onSave, placeholder }: InlineEditFieldVariant1Props) {
+export function InlineEditFieldVariant1({ label, value, onSave, placeholder }: InlineEditFieldVariant1Props) {
   const [editing, setEditing] = useState(false)
   const [draft, setDraft] = useState(value)
   const inputRef = useRef<HTMLInputElement>(null)
@@ -110,3 +112,6 @@ export function InlineEditField({ label, value, onSave, placeholder }: InlineEdi
     </button>
   )
 }
+
+/** @deprecated Use `InlineEditFieldVariant1`. Kept so existing imports keep working. */
+export const InlineEditField = InlineEditFieldVariant1

@@ -16,7 +16,7 @@ export type OrgHeadcountChartVariant1Props = {
  * relative to the largest total across departments, so bars are always
  * proportionally accurate.
  */
-export function OrgHeadcountChart({ title, departments }: OrgHeadcountChartVariant1Props) {
+export function OrgHeadcountChartVariant1({ title, departments }: OrgHeadcountChartVariant1Props) {
   const maxTotal = Math.max(...departments.map((d) => d.filled + d.openRoles), 1)
 
   return (
@@ -74,3 +74,6 @@ export function OrgHeadcountChart({ title, departments }: OrgHeadcountChartVaria
     </div>
   )
 }
+
+/** @deprecated Use `OrgHeadcountChartVariant1`. Kept so existing imports keep working. */
+export const OrgHeadcountChart = OrgHeadcountChartVariant1

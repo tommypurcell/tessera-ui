@@ -18,7 +18,7 @@ export type FlightRouteCardVariant1DarkProps = {
  * flight number, stop count, origin/destination codes and times with a duration
  * line between them, the route in full city names, and the fare.
  */
-export function FlightRouteCardDark({
+export function FlightRouteCardVariant1Dark({
   airlineCode,
   airlineName,
   flightNumber,
@@ -74,3 +74,6 @@ export function FlightRouteCardDark({
     </div>
   )
 }
+
+/** @deprecated Use `FlightRouteCardVariant1Dark`. Kept so existing imports keep working. */
+export const FlightRouteCardDark = FlightRouteCardVariant1Dark

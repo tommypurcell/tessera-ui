@@ -13,7 +13,7 @@ export type StaleDataBadgeVariant1Props = {
  * status row rather than a compact staleness indicator with no sync
  * lifecycle of its own.
  */
-export function StaleDataBadge({ updatedAt, now = new Date(), staleAfterMinutes = 5, onRefresh, isRefreshing = false }: StaleDataBadgeVariant1Props) {
+export function StaleDataBadgeVariant1({ updatedAt, now = new Date(), staleAfterMinutes = 5, onRefresh, isRefreshing = false }: StaleDataBadgeVariant1Props) {
   const elapsedMinutes = Math.floor((now.getTime() - updatedAt.getTime()) / 60000)
   const isStale = elapsedMinutes >= staleAfterMinutes
   const label = elapsedMinutes < 1 ? 'just now' : `${elapsedMinutes}m ago`
@@ -40,3 +40,6 @@ export function StaleDataBadge({ updatedAt, now = new Date(), staleAfterMinutes 
     </span>
   )
 }
+
+/** @deprecated Use `StaleDataBadgeVariant1`. Kept so existing imports keep working. */
+export const StaleDataBadge = StaleDataBadgeVariant1

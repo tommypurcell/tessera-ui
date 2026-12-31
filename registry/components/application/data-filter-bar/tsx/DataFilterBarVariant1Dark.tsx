@@ -15,7 +15,7 @@ export type DataFilterBarVariant1DarkProps = {
  * adapted for dark surfaces, with per-chip removal, a clear-all control,
  * and an "Add filter" trigger slot.
  */
-export function DataFilterBarDark({ filters, onRemove, onClearAll, onAddFilter }: DataFilterBarVariant1DarkProps) {
+export function DataFilterBarVariant1Dark({ filters, onRemove, onClearAll, onAddFilter }: DataFilterBarVariant1DarkProps) {
   return (
     <div className="flex flex-wrap items-center gap-2 rounded-lg border border-gray-800 bg-gray-900 p-2">
       <button
@@ -63,3 +63,6 @@ export function DataFilterBarDark({ filters, onRemove, onClearAll, onAddFilter }
     </div>
   )
 }
+
+/** @deprecated Use `DataFilterBarVariant1Dark`. Kept so existing imports keep working. */
+export const DataFilterBarDark = DataFilterBarVariant1Dark

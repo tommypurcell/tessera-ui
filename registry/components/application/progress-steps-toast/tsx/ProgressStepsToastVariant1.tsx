@@ -13,7 +13,7 @@ export type ProgressStepsToastVariant1Props = {
  * progress plus a per-step checklist (done/active/pending). Progress and the
  * "N of M" label are derived from how many steps are marked done or active.
  */
-export function ProgressStepsToast({ title, steps }: ProgressStepsToastVariant1Props) {
+export function ProgressStepsToastVariant1({ title, steps }: ProgressStepsToastVariant1Props) {
   const doneCount = steps.filter((step) => step.status === 'done').length
   const currentIndex = steps.findIndex((step) => step.status === 'active')
   const progressCount = currentIndex >= 0 ? currentIndex + 1 : doneCount
@@ -70,3 +70,6 @@ export function ProgressStepsToast({ title, steps }: ProgressStepsToastVariant1P
     </div>
   )
 }
+
+/** @deprecated Use `ProgressStepsToastVariant1`. Kept so existing imports keep working. */
+export const ProgressStepsToast = ProgressStepsToastVariant1

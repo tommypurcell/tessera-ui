@@ -14,7 +14,7 @@ export type SlugInputVariant1DarkProps = {
  * Copy-and-own Tailwind component. Title and editable URL slug field pair,
  * adapted for dark surfaces.
  */
-export function SlugInput({
+export function SlugInputVariant1Dark({
   titleLabel,
   title,
   onTitleChange,
@@ -58,3 +58,6 @@ export function SlugInput({
     </div>
   )
 }
+
+/** @deprecated Use `SlugInputVariant1Dark`. Kept so existing imports keep working. */
+export const SlugInput = SlugInputVariant1Dark

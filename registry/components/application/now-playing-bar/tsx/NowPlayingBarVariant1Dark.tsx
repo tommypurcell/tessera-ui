@@ -17,7 +17,7 @@ const formatTime = (seconds: number) => {
  * Copy-and-own Tailwind component. Dark-surface variant of the
  * bottom-docked now-playing bar.
  */
-export function NowPlayingBar({ title, artist, artUrl, elapsedSeconds, durationSeconds, isPlaying = true }: NowPlayingBarVariant1Props) {
+export function NowPlayingBarVariant1Dark({ title, artist, artUrl, elapsedSeconds, durationSeconds, isPlaying = true }: NowPlayingBarVariant1Props) {
   const progressPct = (elapsedSeconds / durationSeconds) * 100
 
   return (
@@ -75,3 +75,6 @@ export function NowPlayingBar({ title, artist, artUrl, elapsedSeconds, durationS
     </div>
   )
 }
+
+/** @deprecated Use `NowPlayingBarVariant1Dark`. Kept so existing imports keep working. */
+export const NowPlayingBar = NowPlayingBarVariant1Dark

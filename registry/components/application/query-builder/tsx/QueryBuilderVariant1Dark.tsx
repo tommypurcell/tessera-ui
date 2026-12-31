@@ -127,10 +127,13 @@ function QueryGroupViewDark({
  * Copy-and-own Tailwind component. Nested AND/OR condition builder taking a
  * real recursive group/rule contract — pass your own query state and handlers.
  */
-export function QueryBuilderDark({ className, root, onCombinatorChange, onRemoveRule, onAddCondition, onAddGroup, ...props }: QueryBuilderVariant1DarkProps) {
+export function QueryBuilderVariant1Dark({ className, root, onCombinatorChange, onRemoveRule, onAddCondition, onAddGroup, ...props }: QueryBuilderVariant1DarkProps) {
   return (
     <div className={`rounded-xl border border-gray-800 bg-gray-900 p-4 ${className ?? ''}`} {...props}>
       <QueryGroupViewDark group={root} depth={0} onCombinatorChange={onCombinatorChange} onRemoveRule={onRemoveRule} onAddCondition={onAddCondition} onAddGroup={onAddGroup} />
     </div>
   )
 }
+
+/** @deprecated Use `QueryBuilderVariant1Dark`. Kept so existing imports keep working. */
+export const QueryBuilderDark = QueryBuilderVariant1Dark

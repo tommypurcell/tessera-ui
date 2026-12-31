@@ -1,3 +1,5 @@
+'use client'
+
 import { useState, type KeyboardEvent } from 'react'
 
 export type TaskChecklistItem = {
@@ -17,7 +19,7 @@ export type TaskChecklistVariant1DarkProps = {
  * surfaces, with a real toggle state, a computed "N/M complete" progress
  * count, and an add-item input.
  */
-export function TaskChecklistDark({ title, items: initialItems, onAddItem }: TaskChecklistVariant1DarkProps) {
+export function TaskChecklistVariant1Dark({ title, items: initialItems, onAddItem }: TaskChecklistVariant1DarkProps) {
   const [items, setItems] = useState(initialItems)
   const [draft, setDraft] = useState('')
 
@@ -84,3 +86,6 @@ export function TaskChecklistDark({ title, items: initialItems, onAddItem }: Tas
     </div>
   )
 }
+
+/** @deprecated Use `TaskChecklistVariant1Dark`. Kept so existing imports keep working. */
+export const TaskChecklistDark = TaskChecklistVariant1Dark

@@ -15,7 +15,7 @@ export type GuestCheckInCardVariant1Props = {
  * guest's avatar, reservation id, room/check-in/check-out stats, and
  * Check in / Check out actions.
  */
-export function GuestCheckInCard({ guestName, avatarUrl, reservationId, status, room, checkIn, checkOut, onCheckIn, onCheckOut }: GuestCheckInCardVariant1Props) {
+export function GuestCheckInCardVariant1({ guestName, avatarUrl, reservationId, status, room, checkIn, checkOut, onCheckIn, onCheckOut }: GuestCheckInCardVariant1Props) {
   return (
     <div className="w-full max-w-sm rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
       <div className="flex items-center justify-between">
@@ -55,3 +55,6 @@ export function GuestCheckInCard({ guestName, avatarUrl, reservationId, status, 
     </div>
   )
 }
+
+/** @deprecated Use `GuestCheckInCardVariant1`. Kept so existing imports keep working. */
+export const GuestCheckInCard = GuestCheckInCardVariant1

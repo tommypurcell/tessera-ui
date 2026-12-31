@@ -15,7 +15,7 @@ export type PackageStatusTimelineVariant1Props = {
  * current, matching real carrier tracking pages; every other event
  * renders as a completed past scan.
  */
-export function PackageStatusTimeline({ events }: PackageStatusTimelineVariant1Props) {
+export function PackageStatusTimelineVariant1({ events }: PackageStatusTimelineVariant1Props) {
   return (
     <ol className="flex flex-col">
       {events.map((event, index) => {
@@ -40,3 +40,6 @@ export function PackageStatusTimeline({ events }: PackageStatusTimelineVariant1P
     </ol>
   )
 }
+
+/** @deprecated Use `PackageStatusTimelineVariant1`. Kept so existing imports keep working. */
+export const PackageStatusTimeline = PackageStatusTimelineVariant1

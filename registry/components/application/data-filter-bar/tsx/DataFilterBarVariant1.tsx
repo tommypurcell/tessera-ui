@@ -16,7 +16,7 @@ export type DataFilterBarVariant1Props = {
  * slot — pass your own filter list and wire onAddFilter to open your
  * dropdown/combobox of filterable fields.
  */
-export function DataFilterBar({ filters, onRemove, onClearAll, onAddFilter }: DataFilterBarVariant1Props) {
+export function DataFilterBarVariant1({ filters, onRemove, onClearAll, onAddFilter }: DataFilterBarVariant1Props) {
   return (
     <div className="flex flex-wrap items-center gap-2 rounded-lg border border-gray-200 bg-white p-2">
       <button
@@ -64,3 +64,6 @@ export function DataFilterBar({ filters, onRemove, onClearAll, onAddFilter }: Da
     </div>
   )
 }
+
+/** @deprecated Use `DataFilterBarVariant1`. Kept so existing imports keep working. */
+export const DataFilterBar = DataFilterBarVariant1

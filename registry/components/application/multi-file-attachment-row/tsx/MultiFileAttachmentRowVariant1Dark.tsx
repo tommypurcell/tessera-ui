@@ -25,7 +25,7 @@ function extensionOf(name: string) {
  * for dark surfaces, with a type-badge, filename, and a real
  * human-readable file size computed from bytes.
  */
-export function MultiFileAttachmentRowDark({ files, onRemove }: MultiFileAttachmentRowVariant1DarkProps) {
+export function MultiFileAttachmentRowVariant1Dark({ files, onRemove }: MultiFileAttachmentRowVariant1DarkProps) {
   if (files.length === 0) return null
 
   return (
@@ -58,3 +58,6 @@ export function MultiFileAttachmentRowDark({ files, onRemove }: MultiFileAttachm
     </ul>
   )
 }
+
+/** @deprecated Use `MultiFileAttachmentRowVariant1Dark`. Kept so existing imports keep working. */
+export const MultiFileAttachmentRowDark = MultiFileAttachmentRowVariant1Dark

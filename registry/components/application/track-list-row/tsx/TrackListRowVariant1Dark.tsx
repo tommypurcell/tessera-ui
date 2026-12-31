@@ -16,7 +16,7 @@ export type TrackListRowVariant1DarkProps = {
  * swapping to a play icon on hover (or a playing indicator when active),
  * title, artist, and duration. The currently playing track is highlighted.
  */
-export function TrackListRowDark({ tracks, onSelect }: TrackListRowVariant1DarkProps) {
+export function TrackListRowVariant1Dark({ tracks, onSelect }: TrackListRowVariant1DarkProps) {
   return (
     <ol className="flex flex-col">
       {tracks.map((track, index) => (
@@ -49,3 +49,6 @@ export function TrackListRowDark({ tracks, onSelect }: TrackListRowVariant1DarkP
     </ol>
   )
 }
+
+/** @deprecated Use `TrackListRowVariant1Dark`. Kept so existing imports keep working. */
+export const TrackListRowDark = TrackListRowVariant1Dark

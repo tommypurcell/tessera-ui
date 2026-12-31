@@ -19,7 +19,7 @@ export type SportsScoreboardVariant1Props = {
  * icon and text, not color alone. Distinct from a generic stats display,
  * which has no live clock or possession semantics.
  */
-export function SportsScoreboard({ home, away, period, clock }: SportsScoreboardVariant1Props) {
+export function SportsScoreboardVariant1({ home, away, period, clock }: SportsScoreboardVariant1Props) {
   const leader = home.score === away.score ? null : home.score > away.score ? 'home' : 'away'
 
   const renderTeam = (team: SportsTeam, side: 'home' | 'away') => (
@@ -51,3 +51,6 @@ export function SportsScoreboard({ home, away, period, clock }: SportsScoreboard
     </div>
   )
 }
+
+/** @deprecated Use `SportsScoreboardVariant1`. Kept so existing imports keep working. */
+export const SportsScoreboard = SportsScoreboardVariant1

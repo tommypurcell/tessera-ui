@@ -18,7 +18,7 @@ const formatTime = (seconds: number) => {
  * distinct from audio-player, which is a card-style waveform player.
  * Scrubber fill is elapsedSeconds/durationSeconds, computed live.
  */
-export function NowPlayingBar({ title, artist, artUrl, elapsedSeconds, durationSeconds, isPlaying = true }: NowPlayingBarVariant1Props) {
+export function NowPlayingBarVariant1({ title, artist, artUrl, elapsedSeconds, durationSeconds, isPlaying = true }: NowPlayingBarVariant1Props) {
   const progressPct = (elapsedSeconds / durationSeconds) * 100
 
   return (
@@ -76,3 +76,6 @@ export function NowPlayingBar({ title, artist, artUrl, elapsedSeconds, durationS
     </div>
   )
 }
+
+/** @deprecated Use `NowPlayingBarVariant1`. Kept so existing imports keep working. */
+export const NowPlayingBar = NowPlayingBarVariant1

@@ -20,7 +20,7 @@ const columnClasses: Record<NonNullable<MasonryGridVariant1DarkProps['columns']>
  * for dark surfaces, with a subtle ring in place of a shadow so each image
  * still reads as a distinct tile against a dark background.
  */
-export function MasonryGrid({ images, columns = 3 }: MasonryGridVariant1DarkProps) {
+export function MasonryGridVariant1Dark({ images, columns = 3 }: MasonryGridVariant1DarkProps) {
   return (
     <div className={`gap-4 ${columnClasses[columns]}`}>
       {images.map((image) => (
@@ -34,3 +34,6 @@ export function MasonryGrid({ images, columns = 3 }: MasonryGridVariant1DarkProp
     </div>
   )
 }
+
+/** @deprecated Use `MasonryGridVariant1Dark`. Kept so existing imports keep working. */
+export const MasonryGrid = MasonryGridVariant1Dark

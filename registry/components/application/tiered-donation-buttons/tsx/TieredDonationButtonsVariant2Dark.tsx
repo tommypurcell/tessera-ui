@@ -21,7 +21,7 @@ export type TieredDonationButtonsVariant2DarkProps = {
  * Copy-and-own Tailwind component. Donation-tier card with a frequency
  * toggle, adapted for dark surfaces.
  */
-export function TieredDonationButtons({
+export function TieredDonationButtonsVariant2Dark({
   title,
   frequency,
   onFrequencyChange,
@@ -92,3 +92,6 @@ export function TieredDonationButtons({
     </div>
   )
 }
+
+/** @deprecated Use `TieredDonationButtonsVariant2Dark`. Kept so existing imports keep working. */
+export const TieredDonationButtons = TieredDonationButtonsVariant2Dark

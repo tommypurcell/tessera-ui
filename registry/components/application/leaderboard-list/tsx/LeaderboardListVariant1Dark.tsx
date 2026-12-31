@@ -62,7 +62,7 @@ function MovementIndicator({ movement }: { movement: LeaderboardMovement }) {
  * dark surfaces, with the same real rank/score/movement contract — the
  * top three ranks get a medal badge automatically.
  */
-export function LeaderboardListDark({ title, entries }: LeaderboardListVariant1DarkProps) {
+export function LeaderboardListVariant1Dark({ title, entries }: LeaderboardListVariant1DarkProps) {
   return (
     <div className="flex flex-col gap-3 rounded-lg border border-gray-800 bg-gray-900 p-4">
       {title ? <h2 className="px-2 text-sm font-medium text-gray-100">{title}</h2> : null}
@@ -93,3 +93,6 @@ export function LeaderboardListDark({ title, entries }: LeaderboardListVariant1D
     </div>
   )
 }
+
+/** @deprecated Use `LeaderboardListVariant1Dark`. Kept so existing imports keep working. */
+export const LeaderboardListDark = LeaderboardListVariant1Dark

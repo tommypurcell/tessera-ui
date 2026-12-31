@@ -12,7 +12,7 @@ export type SecretRevealFieldVariant1DarkProps = {
  * Copy-and-own Tailwind component. Masked secret field with a reveal toggle
  * and a copy button, adapted for dark surfaces.
  */
-export function SecretRevealField({
+export function SecretRevealFieldVariant1Dark({
   label,
   value,
   revealed,
@@ -102,3 +102,6 @@ export function SecretRevealField({
     </div>
   )
 }
+
+/** @deprecated Use `SecretRevealFieldVariant1Dark`. Kept so existing imports keep working. */
+export const SecretRevealField = SecretRevealFieldVariant1Dark

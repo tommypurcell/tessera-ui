@@ -22,7 +22,7 @@ function initials(name: string) {
  * action only renders when its corresponding handler is provided, so the
  * card never shows a dead affordance.
  */
-export function ContactCard({ name, role, company, onCall, onEmail, onMessage }: ContactCardVariant1Props) {
+export function ContactCardVariant1({ name, role, company, onCall, onEmail, onMessage }: ContactCardVariant1Props) {
   return (
     <div className="flex items-center gap-4 rounded-lg border border-gray-200 bg-white p-4">
       <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-blue-100 text-sm font-medium text-blue-700">
@@ -79,3 +79,6 @@ export function ContactCard({ name, role, company, onCall, onEmail, onMessage }:
     </div>
   )
 }
+
+/** @deprecated Use `ContactCardVariant1`. Kept so existing imports keep working. */
+export const ContactCard = ContactCardVariant1

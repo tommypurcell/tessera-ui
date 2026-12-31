@@ -22,7 +22,7 @@ export type InlineAddRowVariant1Props = Omit<HTMLAttributes<HTMLDivElement>, 'ch
  * Copy-and-own Tailwind component. Table with an always-visible inline add row
  * taking a real items/draft contract — pass your own list data and draft state instead of hand-editing markup.
  */
-export function InlineAddRow({
+export function InlineAddRowVariant1({
   className,
   taskHeader = 'Task',
   assigneeHeader = 'Assignee',
@@ -92,3 +92,6 @@ export function InlineAddRow({
     </div>
   )
 }
+
+/** @deprecated Use `InlineAddRowVariant1`. Kept so existing imports keep working. */
+export const InlineAddRow = InlineAddRowVariant1

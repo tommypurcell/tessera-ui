@@ -12,7 +12,9 @@ export type ShareDialogMember = {
 }
 
 export type ShareDialogVariant1Props = Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'title'> & {
-  title: string
+  heading?: string
+  /** @deprecated Use `heading`. */
+  title?: string
   roleOptions?: ShareDialogRole[]
   members: ShareDialogMember[]
   linkAccessLabel: string
@@ -25,9 +27,10 @@ export type ShareDialogVariant1Props = Omit<HTMLAttributes<HTMLDivElement>, 'chi
  * Copy-and-own Tailwind component. Invite dialog taking a real
  * members/role contract — pass your own project data instead of hand-editing markup.
  */
-export function ShareDialog({
+export function ShareDialogVariant1({
   className,
-  title,
+  title: deprecatedTitle,
+  heading = deprecatedTitle,
   roleOptions = ['Can edit', 'Can view'],
   members,
   linkAccessLabel,
@@ -39,7 +42,7 @@ export function ShareDialog({
   return (
     <div role="dialog" aria-modal="true" aria-labelledby="share-dialog-title" className={`w-full max-w-sm rounded-xl bg-white p-6 shadow-2xl ${className ?? ''}`} {...props}>
       <h2 id="share-dialog-title" className="text-base font-semibold text-gray-900">
-        {title}
+        {heading}
       </h2>
 
       <div className="mt-4 flex gap-2">
@@ -103,3 +106,6 @@ export function ShareDialog({
     </div>
   )
 }
+
+/** @deprecated Use `ShareDialogVariant1`. Kept so existing imports keep working. */
+export const ShareDialog = ShareDialogVariant1

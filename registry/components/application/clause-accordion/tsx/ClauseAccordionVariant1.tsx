@@ -1,3 +1,5 @@
+'use client'
+
 import { useState } from 'react'
 
 export type Clause = {
@@ -19,7 +21,7 @@ export type ClauseAccordionVariant1Props = {
  * Distinct from the generic Accordions component in numbering and the
  * per-clause anchor-link affordance, both conventions specific to legal docs.
  */
-export function ClauseAccordion({ clauses, defaultOpenId, className }: ClauseAccordionVariant1Props) {
+export function ClauseAccordionVariant1({ clauses, defaultOpenId, className }: ClauseAccordionVariant1Props) {
   const [openId, setOpenId] = useState<string | null>(defaultOpenId ?? clauses[0]?.id ?? null)
 
   return (
@@ -74,3 +76,6 @@ export function ClauseAccordion({ clauses, defaultOpenId, className }: ClauseAcc
     </div>
   )
 }
+
+/** @deprecated Use `ClauseAccordionVariant1`. Kept so existing imports keep working. */
+export const ClauseAccordion = ClauseAccordionVariant1

@@ -11,7 +11,7 @@ export type MaintenanceModeScreenVariant1Props = {
  * a plain-text ETA and a status-page link — distinct from an error page,
  * which reports an unexpected failure rather than planned downtime.
  */
-export function MaintenanceModeScreen({ title, message, eta, statusPageUrl }: MaintenanceModeScreenVariant1Props) {
+export function MaintenanceModeScreenVariant1({ title, message, eta, statusPageUrl }: MaintenanceModeScreenVariant1Props) {
   return (
     <div className="flex min-h-[24rem] items-center justify-center p-6">
       <div className="flex max-w-sm flex-col items-center text-center">
@@ -46,3 +46,6 @@ export function MaintenanceModeScreen({ title, message, eta, statusPageUrl }: Ma
     </div>
   )
 }
+
+/** @deprecated Use `MaintenanceModeScreenVariant1`. Kept so existing imports keep working. */
+export const MaintenanceModeScreen = MaintenanceModeScreenVariant1

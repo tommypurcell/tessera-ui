@@ -16,7 +16,7 @@ export type SchemaFieldListVariant1Props = {
  * from feature-flag-table, which lists boolean flags with rollout
  * percentages rather than column definitions.
  */
-export function SchemaFieldList({ tableName, fields }: SchemaFieldListVariant1Props) {
+export function SchemaFieldListVariant1({ tableName, fields }: SchemaFieldListVariant1Props) {
   return (
     <div className="w-full max-w-md rounded-lg border border-gray-200 bg-white">
       <div className="border-b border-gray-100 px-4 py-3">
@@ -43,3 +43,6 @@ export function SchemaFieldList({ tableName, fields }: SchemaFieldListVariant1Pr
     </div>
   )
 }
+
+/** @deprecated Use `SchemaFieldListVariant1`. Kept so existing imports keep working. */
+export const SchemaFieldList = SchemaFieldListVariant1

@@ -13,7 +13,7 @@ export type TypographyVariant2DarkProps = HTMLAttributes<HTMLDivElement> & {
  * Copy-and-own Tailwind component. Body-text elements adapted for dark
  * surfaces.
  */
-export function Typography({
+export function TypographyVariant2Dark({
   className,
   lead,
   paragraph,
@@ -44,3 +44,6 @@ export function Typography({
     </div>
   )
 }
+
+/** @deprecated Use `TypographyVariant2Dark`. Kept so existing imports keep working. */
+export const Typography = TypographyVariant2Dark

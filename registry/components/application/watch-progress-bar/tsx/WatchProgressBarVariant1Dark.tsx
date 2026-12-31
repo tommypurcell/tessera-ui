@@ -15,7 +15,7 @@ const formatDuration = (minutes: number) => {
  * Copy-and-own Tailwind component. Dark-surface variant of the video
  * thumbnail resume-progress bar.
  */
-export function WatchProgressBar({ title, thumbnailGradient, watchedMinutes, totalMinutes }: WatchProgressBarVariant1Props) {
+export function WatchProgressBarVariant1Dark({ title, thumbnailGradient, watchedMinutes, totalMinutes }: WatchProgressBarVariant1Props) {
   const watchedPct = (watchedMinutes / totalMinutes) * 100
 
   return (
@@ -36,3 +36,6 @@ export function WatchProgressBar({ title, thumbnailGradient, watchedMinutes, tot
     </div>
   )
 }
+
+/** @deprecated Use `WatchProgressBarVariant1Dark`. Kept so existing imports keep working. */
+export const WatchProgressBar = WatchProgressBarVariant1Dark

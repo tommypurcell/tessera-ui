@@ -1,3 +1,5 @@
+'use client'
+
 import { useState } from 'react'
 
 export type MenuItem = {
@@ -16,7 +18,7 @@ export type MenuCategoryTabsVariant1Props = {
  * menu categories, swapping the item list below as the active category
  * changes.
  */
-export function MenuCategoryTabs({ categories, itemsByCategory }: MenuCategoryTabsVariant1Props) {
+export function MenuCategoryTabsVariant1({ categories, itemsByCategory }: MenuCategoryTabsVariant1Props) {
   const [active, setActive] = useState(categories[0])
   const items = itemsByCategory[active] ?? []
 
@@ -57,3 +59,6 @@ export function MenuCategoryTabs({ categories, itemsByCategory }: MenuCategoryTa
     </div>
   )
 }
+
+/** @deprecated Use `MenuCategoryTabsVariant1`. Kept so existing imports keep working. */
+export const MenuCategoryTabs = MenuCategoryTabsVariant1

@@ -14,7 +14,7 @@ export type SlugInputVariant2Props = {
  * input) when onEditClick fires — keeps the URL out of the way until the
  * user explicitly wants to change it.
  */
-export function SlugInput({ titleLabel, title, onTitleChange, urlPrefix, slug, onEditClick }: SlugInputVariant2Props) {
+export function SlugInputVariant2({ titleLabel, title, onTitleChange, urlPrefix, slug, onEditClick }: SlugInputVariant2Props) {
   return (
     <div className="w-full max-w-sm rounded-lg border border-gray-200 bg-gray-50 p-4">
       <div className="flex flex-col gap-1.5">
@@ -61,3 +61,6 @@ export function SlugInput({ titleLabel, title, onTitleChange, urlPrefix, slug, o
     </div>
   )
 }
+
+/** @deprecated Use `SlugInputVariant2`. Kept so existing imports keep working. */
+export const SlugInput = SlugInputVariant2

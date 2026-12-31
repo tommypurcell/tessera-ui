@@ -21,7 +21,7 @@ const columnClasses: Record<NonNullable<MasonryGridVariant2Props['columns']>, st
  * each card intact within a single column instead of splitting across the
  * column break.
  */
-export function MasonryGrid({ cards, columns = 3 }: MasonryGridVariant2Props) {
+export function MasonryGridVariant2({ cards, columns = 3 }: MasonryGridVariant2Props) {
   return (
     <div className={`gap-4 ${columnClasses[columns]}`}>
       {cards.map((card) => (
@@ -36,3 +36,6 @@ export function MasonryGrid({ cards, columns = 3 }: MasonryGridVariant2Props) {
     </div>
   )
 }
+
+/** @deprecated Use `MasonryGridVariant2`. Kept so existing imports keep working. */
+export const MasonryGrid = MasonryGridVariant2

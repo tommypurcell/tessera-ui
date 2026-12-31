@@ -1,8 +1,23 @@
-import type { HTMLAttributes, ReactNode } from 'react'
+'use client'
+
+import { useId, useState } from 'react'
+import type { ChangeEvent, HTMLAttributes, ReactNode } from 'react'
 
 export type TesseraComponentState = 'default' | 'loading' | 'empty' | 'error'
 
-export type QuantityInputsVariant3Props = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
+export type QuantityInputsVariant3Props = Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'defaultValue' | 'onChange'> & {
+  /** Current quantity. Pass it (with `onValueChange`) to control the input; omit it to let the component keep its own state. */
+  value?: number
+  /** Starting quantity when uncontrolled. */
+  defaultValue?: number
+  /** Smallest allowed quantity. */
+  min?: number
+  /** Largest allowed quantity. */
+  max?: number
+  /** How much the minus and plus buttons change the quantity. */
+  step?: number
+  /** Called with the new, clamped quantity whenever it changes. */
+  onValueChange?: (nextValue: number) => void
   /** Replaces the component's default content while preserving its outer container. */
   children?: ReactNode
   /** Transforms the default content without copying the component's internal markup. */
@@ -20,9 +35,16 @@ export type QuantityInputsVariant3Props = Omit<HTMLAttributes<HTMLDivElement>, '
 
 /**
  * Copy-and-own Tailwind component. Add application-specific state and event handlers where needed.
+ * Works uncontrolled (`defaultValue`) or controlled (`value` + `onValueChange`).
  */
 export function QuantityInputsVariant3({
   className,
+  value,
+  defaultValue = 1,
+  min = 0,
+  max,
+  step = 1,
+  onValueChange,
   children,
   renderContent,
   before,
@@ -33,25 +55,54 @@ export function QuantityInputsVariant3({
   errorContent,
   ...props
 }: QuantityInputsVariant3Props) {
+  const quantityInputId = useId()
+  const isControlled = value !== undefined
+  const [uncontrolledValue, setUncontrolledValue] = useState(defaultValue)
+  const [draftText, setDraftText] = useState<string | null>(null)
+  const currentValue = isControlled ? value : uncontrolledValue
+  const upperBound = max ?? Number.POSITIVE_INFINITY
+  const clampQuantity = (rawQuantity: number) => Math.min(upperBound, Math.max(min, rawQuantity))
+  const commitQuantity = (nextQuantity: number) => {
+    const clampedQuantity = clampQuantity(nextQuantity)
+    if (clampedQuantity === currentValue) return
+    if (!isControlled) setUncontrolledValue(clampedQuantity)
+    onValueChange?.(clampedQuantity)
+  }
+  const handleInputChange = (changeEvent: ChangeEvent<HTMLInputElement>) => {
+    setDraftText(changeEvent.target.value)
+    const parsedQuantity = Number.parseFloat(changeEvent.target.value)
+    if (Number.isFinite(parsedQuantity)) commitQuantity(parsedQuantity)
+  }
   const defaultContent = (
     <>
       <div>
-            <label htmlFor="Quantity" className="sr-only"> Quantity </label>
+            <label htmlFor={quantityInputId} className="sr-only"> Quantity </label>
       
             <div className="flex items-center gap-1">
-              <button type="button" className="size-10 leading-10 text-gray-600 transition hover:opacity-75">
+              <button type="button"
+                aria-label="Decrease quantity"
+                disabled={currentValue <= min}
+                onClick={() => commitQuantity(currentValue - step)} className="size-10 leading-10 text-gray-600 transition hover:opacity-75 disabled:cursor-not-allowed disabled:opacity-40">
                 &minus;
               </button>
       
               <input
                 type="number"
-                id="Quantity"
-                value="1"
+                id={quantityInputId}
+                value={draftText ?? currentValue}
+                min={min}
+                max={max}
+                step={step}
+                onChange={handleInputChange}
+                onBlur={() => setDraftText(null)}
                 className="h-10 w-16 rounded-sm border-gray-200 text-center [-moz-appearance:textfield] sm:text-sm [&::-webkit-inner-spin-button]:m-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:m-0 [&::-webkit-outer-spin-button]:appearance-none"
               />
       
-              <button type="button" className="size-10 leading-10 text-gray-600 transition hover:opacity-75">
-                &plus;
+              <button type="button"
+                aria-label="Increase quantity"
+                disabled={currentValue >= upperBound}
+                onClick={() => commitQuantity(currentValue + step)} className="size-10 leading-10 text-gray-600 transition hover:opacity-75 disabled:cursor-not-allowed disabled:opacity-40">
+                +
               </button>
             </div>
           </div>

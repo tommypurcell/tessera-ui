@@ -15,7 +15,7 @@ export type GuestCheckInCardVariant1DarkProps = {
  * guest's avatar, reservation id, room/check-in/check-out stats, and
  * Check in / Check out actions.
  */
-export function GuestCheckInCardDark({ guestName, avatarUrl, reservationId, status, room, checkIn, checkOut, onCheckIn, onCheckOut }: GuestCheckInCardVariant1DarkProps) {
+export function GuestCheckInCardVariant1Dark({ guestName, avatarUrl, reservationId, status, room, checkIn, checkOut, onCheckIn, onCheckOut }: GuestCheckInCardVariant1DarkProps) {
   return (
     <div className="w-full max-w-sm rounded-xl border border-gray-700 bg-gray-900 p-5 shadow-sm">
       <div className="flex items-center justify-between">
@@ -55,3 +55,6 @@ export function GuestCheckInCardDark({ guestName, avatarUrl, reservationId, stat
     </div>
   )
 }
+
+/** @deprecated Use `GuestCheckInCardVariant1Dark`. Kept so existing imports keep working. */
+export const GuestCheckInCardDark = GuestCheckInCardVariant1Dark

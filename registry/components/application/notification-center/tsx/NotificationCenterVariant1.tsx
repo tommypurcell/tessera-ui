@@ -20,7 +20,7 @@ export type NotificationCenterVariant1Props = {
  * notifications with read/unread state, timestamps, and a mark-all-read action.
  * Anchor it inside a `relative` wrapper next to the trigger button.
  */
-export function NotificationCenter({ notifications, unreadCount, onMarkAllRead, onViewAll }: NotificationCenterVariant1Props) {
+export function NotificationCenterVariant1({ notifications, unreadCount, onMarkAllRead, onViewAll }: NotificationCenterVariant1Props) {
   return (
     <div
       role="dialog"
@@ -71,3 +71,6 @@ export function NotificationCenter({ notifications, unreadCount, onMarkAllRead, 
     </div>
   )
 }
+
+/** @deprecated Use `NotificationCenterVariant1`. Kept so existing imports keep working. */
+export const NotificationCenter = NotificationCenterVariant1

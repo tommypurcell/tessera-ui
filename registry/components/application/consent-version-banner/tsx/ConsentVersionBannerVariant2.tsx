@@ -12,7 +12,7 @@ export type ConsentVersionBannerVariant2Props = {
  * changelog list and Remind me later / Accept actions, for a fuller
  * re-consent flow than the compact banner in Variant 1.
  */
-export function ConsentVersionBanner({
+export function ConsentVersionBannerVariant2({
   title,
   versionLabel,
   effectiveDateLabel,
@@ -56,3 +56,6 @@ export function ConsentVersionBanner({
     </div>
   )
 }
+
+/** @deprecated Use `ConsentVersionBannerVariant2`. Kept so existing imports keep working. */
+export const ConsentVersionBanner = ConsentVersionBannerVariant2

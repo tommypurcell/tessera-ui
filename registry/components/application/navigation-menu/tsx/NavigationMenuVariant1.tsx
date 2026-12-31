@@ -1,3 +1,5 @@
+'use client'
+
 import { useEffect, useRef, useState } from 'react'
 
 export type NavMenuLink = {
@@ -20,7 +22,7 @@ export type NavigationMenuVariant1Props = {
  * item can be a plain link or a trigger that opens a mega-menu panel of grouped
  * sub-links with descriptions. Closes on outside click or Escape.
  */
-export function NavigationMenu({ items, className }: NavigationMenuVariant1Props) {
+export function NavigationMenuVariant1({ items, className }: NavigationMenuVariant1Props) {
   const [openIndex, setOpenIndex] = useState<number | null>(null)
   const rootRef = useRef<HTMLElement>(null)
 
@@ -101,3 +103,6 @@ export function NavigationMenu({ items, className }: NavigationMenuVariant1Props
     </nav>
   )
 }
+
+/** @deprecated Use `NavigationMenuVariant1`. Kept so existing imports keep working. */
+export const NavigationMenu = NavigationMenuVariant1

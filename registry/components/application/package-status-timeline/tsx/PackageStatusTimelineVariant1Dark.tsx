@@ -14,7 +14,7 @@ export type PackageStatusTimelineVariant1DarkProps = {
  * adapted for dark surfaces — the most recent event (first in the
  * array) is styled as current.
  */
-export function PackageStatusTimelineDark({ events }: PackageStatusTimelineVariant1DarkProps) {
+export function PackageStatusTimelineVariant1Dark({ events }: PackageStatusTimelineVariant1DarkProps) {
   return (
     <ol className="flex flex-col">
       {events.map((event, index) => {
@@ -39,3 +39,6 @@ export function PackageStatusTimelineDark({ events }: PackageStatusTimelineVaria
     </ol>
   )
 }
+
+/** @deprecated Use `PackageStatusTimelineVariant1Dark`. Kept so existing imports keep working. */
+export const PackageStatusTimelineDark = PackageStatusTimelineVariant1Dark

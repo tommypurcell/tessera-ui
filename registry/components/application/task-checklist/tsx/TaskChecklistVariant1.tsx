@@ -1,3 +1,5 @@
+'use client'
+
 import { useState, type KeyboardEvent } from 'react'
 
 export type TaskChecklistItem = {
@@ -18,7 +20,7 @@ export type TaskChecklistVariant1Props = {
  * add-item input — the count is derived from the actual items array,
  * never hand-typed.
  */
-export function TaskChecklist({ title, items: initialItems, onAddItem }: TaskChecklistVariant1Props) {
+export function TaskChecklistVariant1({ title, items: initialItems, onAddItem }: TaskChecklistVariant1Props) {
   const [items, setItems] = useState(initialItems)
   const [draft, setDraft] = useState('')
 
@@ -85,3 +87,6 @@ export function TaskChecklist({ title, items: initialItems, onAddItem }: TaskChe
     </div>
   )
 }
+
+/** @deprecated Use `TaskChecklistVariant1`. Kept so existing imports keep working. */
+export const TaskChecklist = TaskChecklistVariant1

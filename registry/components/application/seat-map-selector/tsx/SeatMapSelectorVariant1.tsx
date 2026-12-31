@@ -44,7 +44,7 @@ function SeatButton({ rowLabel, seat, onSelectSeat }: { rowLabel: string; seat: 
  * Copy-and-own Tailwind component. Seat map grid taking a real rows/seats
  * contract — pass your own seating data instead of hand-editing markup.
  */
-export function SeatMapSelector({ className, headerLabel = 'Screen this way', rows, onSelectSeat, ...props }: SeatMapSelectorVariant1Props) {
+export function SeatMapSelectorVariant1({ className, headerLabel = 'Screen this way', rows, onSelectSeat, ...props }: SeatMapSelectorVariant1Props) {
   return (
     <div className={`rounded-xl border border-gray-200 bg-white p-5 ${className ?? ''}`} {...props}>
       <div className="mb-4 border-b border-gray-100 pb-2 text-center text-xs font-medium uppercase tracking-wide text-gray-400">{headerLabel}</div>
@@ -85,3 +85,6 @@ export function SeatMapSelector({ className, headerLabel = 'Screen this way', ro
     </div>
   )
 }
+
+/** @deprecated Use `SeatMapSelectorVariant1`. Kept so existing imports keep working. */
+export const SeatMapSelector = SeatMapSelectorVariant1

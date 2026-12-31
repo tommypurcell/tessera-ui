@@ -16,7 +16,7 @@ export type ApplicantCardVariant1Props = {
  * initials avatar, name, role applied for, a 5-star interviewer rating, a
  * resume link, and a pipeline-stage badge.
  */
-export function ApplicantCard({ initials, name, roleApplied, rating, resumeLabel = 'Resume.pdf', resumeHref = '#', stageLabel }: ApplicantCardVariant1Props) {
+export function ApplicantCardVariant1({ initials, name, roleApplied, rating, resumeLabel = 'Resume.pdf', resumeHref = '#', stageLabel }: ApplicantCardVariant1Props) {
   return (
     <div className="w-full max-w-sm rounded-lg border border-gray-200 bg-white p-4">
       <div className="flex items-start gap-3">
@@ -51,3 +51,6 @@ export function ApplicantCard({ initials, name, roleApplied, rating, resumeLabel
     </div>
   )
 }
+
+/** @deprecated Use `ApplicantCardVariant1`. Kept so existing imports keep working. */
+export const ApplicantCard = ApplicantCardVariant1

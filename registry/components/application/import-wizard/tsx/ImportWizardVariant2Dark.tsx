@@ -18,7 +18,7 @@ export type ImportWizardVariant2DarkProps = {
  * Copy-and-own Tailwind component. Final review step of an import wizard,
  * adapted for dark surfaces.
  */
-export function ImportWizard({
+export function ImportWizardVariant2Dark({
   fileName,
   totalRows,
   importableRows,
@@ -164,3 +164,6 @@ export function ImportWizard({
     </div>
   )
 }
+
+/** @deprecated Use `ImportWizardVariant2Dark`. Kept so existing imports keep working. */
+export const ImportWizard = ImportWizardVariant2Dark

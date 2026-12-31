@@ -49,7 +49,7 @@ function ProviderIcon({ provider }: { provider: SocialProvider }) {
  * buttons with brand-accurate icons and consistent sizing, plus an optional
  * "or continue with email" divider for pairing with Auth Card Shell's form slot.
  */
-export function SocialLoginButtons({
+export function SocialLoginButtonsVariant1({
   providers = ['google', 'github', 'apple'],
   onSelect,
   showDivider = true,
@@ -82,3 +82,6 @@ export function SocialLoginButtons({
     </div>
   )
 }
+
+/** @deprecated Use `SocialLoginButtonsVariant1`. Kept so existing imports keep working. */
+export const SocialLoginButtons = SocialLoginButtonsVariant1

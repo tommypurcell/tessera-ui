@@ -1,3 +1,5 @@
+'use client'
+
 import { useEffect, useState } from 'react'
 
 export type MagicLinkSentStateVariant1DarkProps = {
@@ -19,7 +21,7 @@ function formatTime(seconds: number) {
  * sending a magic sign-in link: echoes the destination email, disables "Resend
  * link" behind a countdown, and offers a "Change it" fallback.
  */
-export function MagicLinkSentState({ email, resendSeconds = 45, onResend, onChangeEmail, className }: MagicLinkSentStateVariant1DarkProps) {
+export function MagicLinkSentStateVariant1Dark({ email, resendSeconds = 45, onResend, onChangeEmail, className }: MagicLinkSentStateVariant1DarkProps) {
   const [remaining, setRemaining] = useState(resendSeconds)
 
   useEffect(() => {
@@ -72,3 +74,6 @@ export function MagicLinkSentState({ email, resendSeconds = 45, onResend, onChan
     </div>
   )
 }
+
+/** @deprecated Use `MagicLinkSentStateVariant1Dark`. Kept so existing imports keep working. */
+export const MagicLinkSentState = MagicLinkSentStateVariant1Dark

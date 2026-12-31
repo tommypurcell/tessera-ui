@@ -9,7 +9,9 @@ export type GasFeeTier = {
 }
 
 export type GasFeeSelectorVariant1Props = Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'title'> & {
-  title: string
+  heading?: string
+  /** @deprecated Use `heading`. */
+  title?: string
   tiers: GasFeeTier[]
   estimatedFeeLabel: string
   estimatedFeeValue: string
@@ -20,10 +22,10 @@ export type GasFeeSelectorVariant1Props = Omit<HTMLAttributes<HTMLDivElement>, '
  * Copy-and-own Tailwind component. Network-fee tier selector taking a real
  * tiers contract — pass your own fee-estimation data instead of hand-editing markup.
  */
-export function GasFeeSelector({ className, title, tiers, estimatedFeeLabel, estimatedFeeValue, onSelectTier, ...props }: GasFeeSelectorVariant1Props) {
+export function GasFeeSelectorVariant1({ className, title: deprecatedTitle, heading = deprecatedTitle, tiers, estimatedFeeLabel, estimatedFeeValue, onSelectTier, ...props }: GasFeeSelectorVariant1Props) {
   return (
     <div className={`rounded-xl border border-gray-200 bg-white p-5 ${className ?? ''}`} {...props}>
-      <h3 className="text-sm font-semibold text-gray-900">{title}</h3>
+      <h3 className="text-sm font-semibold text-gray-900">{heading}</h3>
 
       <div className="mt-3 grid grid-cols-3 gap-2">
         {tiers.map((tier) => (
@@ -48,3 +50,6 @@ export function GasFeeSelector({ className, title, tiers, estimatedFeeLabel, est
     </div>
   )
 }
+
+/** @deprecated Use `GasFeeSelectorVariant1`. Kept so existing imports keep working. */
+export const GasFeeSelector = GasFeeSelectorVariant1

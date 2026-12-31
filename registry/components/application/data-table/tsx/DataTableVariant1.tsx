@@ -38,7 +38,7 @@ const toneStyles: Record<DataTableStatus['tone'], { badge: string; dot: string }
  * Copy-and-own Tailwind component. Sortable, paginated data table taking real
  * columns/rows/status props — pass your own data instead of hand-editing markup.
  */
-export function DataTable<T extends { id: string }>({
+export function DataTableVariant1<T extends { id: string }>({
   className,
   columns,
   rows,
@@ -159,3 +159,6 @@ export function DataTable<T extends { id: string }>({
     </div>
   )
 }
+
+/** @deprecated Use `DataTableVariant1`. Kept so existing imports keep working. */
+export const DataTable = DataTableVariant1

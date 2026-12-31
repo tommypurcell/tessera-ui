@@ -15,7 +15,7 @@ export type MaintenanceModeScreenVariant2DarkProps = {
  * Copy-and-own Tailwind component. Scheduled-maintenance screen with a
  * countdown and notify-me form, adapted for dark surfaces.
  */
-export function MaintenanceModeScreen({
+export function MaintenanceModeScreenVariant2Dark({
   title,
   message,
   countdown,
@@ -90,3 +90,6 @@ export function MaintenanceModeScreen({
     </div>
   )
 }
+
+/** @deprecated Use `MaintenanceModeScreenVariant2Dark`. Kept so existing imports keep working. */
+export const MaintenanceModeScreen = MaintenanceModeScreenVariant2Dark

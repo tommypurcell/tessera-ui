@@ -33,7 +33,7 @@ const urgencyButtonLabel: Record<ServiceReminderItem['urgency'], string> = {
  * Copy-and-own Tailwind component. List of maintenance reminders with
  * urgency states, adapted for dark surfaces.
  */
-export function ServiceReminderRow({ title, items }: ServiceReminderRowVariant2DarkProps) {
+export function ServiceReminderRowVariant2Dark({ title, items }: ServiceReminderRowVariant2DarkProps) {
   return (
     <div className="w-full max-w-md rounded-lg border border-gray-800 bg-gray-900">
       <div className="border-b border-gray-800 px-4 py-3">
@@ -59,3 +59,6 @@ export function ServiceReminderRow({ title, items }: ServiceReminderRowVariant2D
     </div>
   )
 }
+
+/** @deprecated Use `ServiceReminderRowVariant2Dark`. Kept so existing imports keep working. */
+export const ServiceReminderRow = ServiceReminderRowVariant2Dark

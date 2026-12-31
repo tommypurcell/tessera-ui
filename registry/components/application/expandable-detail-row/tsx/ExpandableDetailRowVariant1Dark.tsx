@@ -24,7 +24,7 @@ export type ExpandableDetailRowVariant1DarkProps = Omit<HTMLAttributes<HTMLDivEl
  * Copy-and-own Tailwind component. Table with inline-expandable detail rows
  * taking a real rows/lineItems contract — pass your own order data instead of hand-editing markup.
  */
-export function ExpandableDetailRowDark({ className, rows, onToggle, ...props }: ExpandableDetailRowVariant1DarkProps) {
+export function ExpandableDetailRowVariant1Dark({ className, rows, onToggle, ...props }: ExpandableDetailRowVariant1DarkProps) {
   return (
     <div className={`relative overflow-x-auto rounded-xl border border-gray-800 ${className ?? ''}`} {...props}>
       <table className="min-w-full divide-y divide-gray-800">
@@ -90,3 +90,6 @@ export function ExpandableDetailRowDark({ className, rows, onToggle, ...props }:
     </div>
   )
 }
+
+/** @deprecated Use `ExpandableDetailRowVariant1Dark`. Kept so existing imports keep working. */
+export const ExpandableDetailRowDark = ExpandableDetailRowVariant1Dark

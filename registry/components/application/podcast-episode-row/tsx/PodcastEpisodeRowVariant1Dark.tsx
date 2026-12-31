@@ -19,7 +19,7 @@ const formatDuration = (totalSeconds: number) => {
  * Copy-and-own Tailwind component. Dark-surface variant of the podcast
  * episode row list.
  */
-export function PodcastEpisodeRow({ episodes }: PodcastEpisodeRowVariant1Props) {
+export function PodcastEpisodeRowVariant1Dark({ episodes }: PodcastEpisodeRowVariant1Props) {
   return (
     <ul className="flex w-full max-w-xl flex-col divide-y divide-gray-800 rounded-lg border border-gray-800 bg-gray-900">
       {episodes.map((episode) => (
@@ -57,3 +57,6 @@ export function PodcastEpisodeRow({ episodes }: PodcastEpisodeRowVariant1Props) 
     </ul>
   )
 }
+
+/** @deprecated Use `PodcastEpisodeRowVariant1Dark`. Kept so existing imports keep working. */
+export const PodcastEpisodeRow = PodcastEpisodeRowVariant1Dark

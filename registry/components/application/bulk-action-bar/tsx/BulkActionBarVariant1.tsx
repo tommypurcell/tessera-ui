@@ -19,7 +19,7 @@ export type BulkActionBarVariant1Props = {
  * meant to appear (e.g. fixed to the bottom of the viewport) once one or more
  * rows are selected in a table or list.
  */
-export function BulkActionBar({ count, actions, onClear }: BulkActionBarVariant1Props) {
+export function BulkActionBarVariant1({ count, actions, onClear }: BulkActionBarVariant1Props) {
   return (
     <div
       role="toolbar"
@@ -66,3 +66,6 @@ export function BulkActionBar({ count, actions, onClear }: BulkActionBarVariant1
     </div>
   )
 }
+
+/** @deprecated Use `BulkActionBarVariant1`. Kept so existing imports keep working. */
+export const BulkActionBar = BulkActionBarVariant1

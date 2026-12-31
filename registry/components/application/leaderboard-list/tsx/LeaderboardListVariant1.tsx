@@ -62,7 +62,7 @@ function MovementIndicator({ movement }: { movement: LeaderboardMovement }) {
  * rank/score/movement contract — the top three ranks get a medal badge
  * automatically, everything else falls back to a plain numbered chip.
  */
-export function LeaderboardList({ title, entries }: LeaderboardListVariant1Props) {
+export function LeaderboardListVariant1({ title, entries }: LeaderboardListVariant1Props) {
   return (
     <div className="flex flex-col gap-3 rounded-lg border border-gray-200 bg-white p-4">
       {title ? <h2 className="px-2 text-sm font-medium text-gray-900">{title}</h2> : null}
@@ -93,3 +93,6 @@ export function LeaderboardList({ title, entries }: LeaderboardListVariant1Props
     </div>
   )
 }
+
+/** @deprecated Use `LeaderboardListVariant1`. Kept so existing imports keep working. */
+export const LeaderboardList = LeaderboardListVariant1

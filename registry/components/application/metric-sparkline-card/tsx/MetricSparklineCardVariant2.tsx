@@ -42,7 +42,7 @@ function toPoints(points: number[]): { x: number; y: number }[] {
  * Copy-and-own Tailwind component. KPI tile with a line-only sparkline and a
  * marker dot on the latest value, computed from a typed points array.
  */
-export function MetricSparklineCard({
+export function MetricSparklineCardVariant2({
   className,
   label,
   value,
@@ -106,3 +106,6 @@ export function MetricSparklineCard({
     </article>
   )
 }
+
+/** @deprecated Use `MetricSparklineCardVariant2`. Kept so existing imports keep working. */
+export const MetricSparklineCard = MetricSparklineCardVariant2

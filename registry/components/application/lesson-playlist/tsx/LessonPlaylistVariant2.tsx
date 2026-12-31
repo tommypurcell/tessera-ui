@@ -18,7 +18,7 @@ export type LessonPlaylistVariant2Props = {
  * progress bar under the in-progress lesson, for a denser sidebar-style
  * playlist than the card variant.
  */
-export function LessonPlaylist({ lessons, onSelect }: LessonPlaylistVariant2Props) {
+export function LessonPlaylistVariant2({ lessons, onSelect }: LessonPlaylistVariant2Props) {
   return (
     <ol className="flex w-full max-w-sm flex-col gap-1">
       {lessons.map((lesson) => (
@@ -92,3 +92,6 @@ export function LessonPlaylist({ lessons, onSelect }: LessonPlaylistVariant2Prop
     </ol>
   )
 }
+
+/** @deprecated Use `LessonPlaylistVariant2`. Kept so existing imports keep working. */
+export const LessonPlaylist = LessonPlaylistVariant2

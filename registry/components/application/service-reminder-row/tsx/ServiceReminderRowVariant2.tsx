@@ -35,7 +35,7 @@ const urgencyButtonLabel: Record<ServiceReminderItem['urgency'], string> = {
  * for a fleet or vehicle dashboard showing every upcoming service item at
  * once.
  */
-export function ServiceReminderRow({ title, items }: ServiceReminderRowVariant2Props) {
+export function ServiceReminderRowVariant2({ title, items }: ServiceReminderRowVariant2Props) {
   return (
     <div className="w-full max-w-md rounded-lg border border-gray-200 bg-white">
       <div className="border-b border-gray-200 px-4 py-3">
@@ -61,3 +61,6 @@ export function ServiceReminderRow({ title, items }: ServiceReminderRowVariant2P
     </div>
   )
 }
+
+/** @deprecated Use `ServiceReminderRowVariant2`. Kept so existing imports keep working. */
+export const ServiceReminderRow = ServiceReminderRowVariant2

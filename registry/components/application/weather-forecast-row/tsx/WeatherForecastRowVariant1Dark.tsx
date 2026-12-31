@@ -20,7 +20,7 @@ const iconPaths: Record<DailyForecast['icon'], { path: string; className: string
  * Copy-and-own Tailwind component. Dark-surface variant of the 7-day
  * weather forecast strip.
  */
-export function WeatherForecastRow({ forecast }: WeatherForecastRowVariant1Props) {
+export function WeatherForecastRowVariant1Dark({ forecast }: WeatherForecastRowVariant1Props) {
   return (
     <div className="flex w-full max-w-2xl divide-x divide-gray-800 rounded-lg border border-gray-800 bg-gray-900">
       {forecast.map((day) => {
@@ -40,3 +40,6 @@ export function WeatherForecastRow({ forecast }: WeatherForecastRowVariant1Props
     </div>
   )
 }
+
+/** @deprecated Use `WeatherForecastRowVariant1Dark`. Kept so existing imports keep working. */
+export const WeatherForecastRow = WeatherForecastRowVariant1Dark

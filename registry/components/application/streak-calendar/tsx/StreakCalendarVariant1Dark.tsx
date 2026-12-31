@@ -16,7 +16,7 @@ export type StreakCalendarVariant1DarkProps = {
  * where active days are filled, missed days are muted outlines, and today
  * gets a distinct outlined highlight.
  */
-export function StreakCalendar({ streakCount, caption = "Keep it going — you're on fire!", days, className }: StreakCalendarVariant1DarkProps) {
+export function StreakCalendarVariant1Dark({ streakCount, caption = "Keep it going — you're on fire!", days, className }: StreakCalendarVariant1DarkProps) {
   return (
     <div className={`w-full rounded-xl border border-gray-800 bg-gray-900 p-5 ${className ?? ''}`}>
       <div className="flex items-center gap-2">
@@ -69,3 +69,6 @@ export function StreakCalendar({ streakCount, caption = "Keep it going — you'r
     </div>
   )
 }
+
+/** @deprecated Use `StreakCalendarVariant1Dark`. Kept so existing imports keep working. */
+export const StreakCalendar = StreakCalendarVariant1Dark

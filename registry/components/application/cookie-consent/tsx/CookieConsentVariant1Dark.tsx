@@ -12,7 +12,7 @@ export type CookieConsentVariant1DarkProps = {
  * until consent is recorded, and swap in CookieConsentPreferencesDark for the
  * customize flow.
  */
-export function CookieConsentDark({
+export function CookieConsentVariant1Dark({
   description = "We use cookies to run essential site features and, with your permission, to analyze traffic and personalize content.",
   learnMoreHref = '#',
   onRejectNonEssential,
@@ -58,3 +58,6 @@ export function CookieConsentDark({
     </div>
   )
 }
+
+/** @deprecated Use `CookieConsentVariant1Dark`. Kept so existing imports keep working. */
+export const CookieConsentDark = CookieConsentVariant1Dark

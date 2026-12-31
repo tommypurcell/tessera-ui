@@ -16,7 +16,7 @@ export type ProgressToastGroupVariant1Props = {
  * real `progressPct`/`isComplete` fields, distinct from toast-stack's
  * plain message toasts (no per-toast progress bar).
  */
-export function ProgressToastGroup({ tasks, onDismiss }: ProgressToastGroupVariant1Props) {
+export function ProgressToastGroupVariant1({ tasks, onDismiss }: ProgressToastGroupVariant1Props) {
   if (tasks.length === 0) return null
 
   return (
@@ -51,3 +51,6 @@ export function ProgressToastGroup({ tasks, onDismiss }: ProgressToastGroupVaria
     </div>
   )
 }
+
+/** @deprecated Use `ProgressToastGroupVariant1`. Kept so existing imports keep working. */
+export const ProgressToastGroup = ProgressToastGroupVariant1

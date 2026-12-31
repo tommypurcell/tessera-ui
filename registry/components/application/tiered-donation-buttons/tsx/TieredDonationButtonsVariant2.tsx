@@ -22,7 +22,7 @@ export type TieredDonationButtonsVariant2Props = {
  * one-time frequency toggle and a full-width impact description per row,
  * for a richer donation flow than the compact grid in Variant 1.
  */
-export function TieredDonationButtons({
+export function TieredDonationButtonsVariant2({
   title,
   frequency,
   onFrequencyChange,
@@ -91,3 +91,6 @@ export function TieredDonationButtons({
     </div>
   )
 }
+
+/** @deprecated Use `TieredDonationButtonsVariant2`. Kept so existing imports keep working. */
+export const TieredDonationButtons = TieredDonationButtonsVariant2

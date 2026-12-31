@@ -19,7 +19,7 @@ export type ContextMenuVariant1DarkProps = Omit<HTMLAttributes<HTMLDivElement>, 
  * Copy-and-own Tailwind component. Right-click menu taking a real items
  * contract — position it with your own x/y click-tracking state.
  */
-export function ContextMenuDark({ className, items, x = 0, y = 0, onSelect, ...props }: ContextMenuVariant1DarkProps) {
+export function ContextMenuVariant1Dark({ className, items, x = 0, y = 0, onSelect, ...props }: ContextMenuVariant1DarkProps) {
   return (
     <div
       role="menu"
@@ -56,3 +56,6 @@ export function ContextMenuDark({ className, items, x = 0, y = 0, onSelect, ...p
     </div>
   )
 }
+
+/** @deprecated Use `ContextMenuVariant1Dark`. Kept so existing imports keep working. */
+export const ContextMenuDark = ContextMenuVariant1Dark

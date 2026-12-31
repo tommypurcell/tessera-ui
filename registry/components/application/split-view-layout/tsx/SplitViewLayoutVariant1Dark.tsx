@@ -21,7 +21,7 @@ export type SplitViewLayoutVariant1DarkProps = Omit<HTMLAttributes<HTMLDivElemen
  * Copy-and-own Tailwind component. Master-detail split view taking a real
  * items/detail contract — pass your own list data and detail content as children.
  */
-export function SplitViewLayoutDark({
+export function SplitViewLayoutVariant1Dark({
   className,
   listTitle,
   items,
@@ -72,3 +72,6 @@ export function SplitViewLayoutDark({
     </div>
   )
 }
+
+/** @deprecated Use `SplitViewLayoutVariant1Dark`. Kept so existing imports keep working. */
+export const SplitViewLayoutDark = SplitViewLayoutVariant1Dark

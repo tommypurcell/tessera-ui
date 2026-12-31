@@ -1,3 +1,5 @@
+'use client'
+
 import { useRef, useState, type ReactNode } from 'react'
 
 export type PersonHovercardVariant1DarkProps = {
@@ -19,7 +21,7 @@ export type PersonHovercardVariant1DarkProps = {
  * hover/focus of a trigger: avatar, name/handle/role, bio, follower counts, a
  * Follow action, and social links.
  */
-export function PersonHovercard({
+export function PersonHovercardVariant1Dark({
   trigger,
   avatarSrc,
   name,
@@ -91,3 +93,6 @@ export function PersonHovercard({
     </span>
   )
 }
+
+/** @deprecated Use `PersonHovercardVariant1Dark`. Kept so existing imports keep working. */
+export const PersonHovercard = PersonHovercardVariant1Dark

@@ -22,7 +22,7 @@ export type ToggleGroupVariant1DarkProps = Omit<HTMLAttributes<HTMLDivElement>, 
  * Copy-and-own Tailwind component. Single-select segmented control adapted for
  * dark surfaces. Contrast of the active button meets WCAG AA on gray-900.
  */
-export function ToggleGroup({
+export function ToggleGroupVariant1Dark({
   className,
   label,
   items,
@@ -59,3 +59,6 @@ export function ToggleGroup({
     </div>
   )
 }
+
+/** @deprecated Use `ToggleGroupVariant1Dark`. Kept so existing imports keep working. */
+export const ToggleGroup = ToggleGroupVariant1Dark

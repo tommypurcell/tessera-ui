@@ -14,7 +14,7 @@ export type AuthCardShellVariant1DarkProps = {
  * mark, heading, a form slot for the actual sign-in/sign-up fields, and a footer
  * slot for the "switch flow" link.
  */
-export function AuthCardShell({ logo, title, subtitle, children, footer, className }: AuthCardShellVariant1DarkProps) {
+export function AuthCardShellVariant1Dark({ logo, title, subtitle, children, footer, className }: AuthCardShellVariant1DarkProps) {
   return (
     <div className={`w-full rounded-xl border border-gray-800 bg-gray-900 p-6 shadow-sm ${className ?? ''}`}>
       <div className="flex flex-col items-center text-center">
@@ -29,3 +29,6 @@ export function AuthCardShell({ logo, title, subtitle, children, footer, classNa
     </div>
   )
 }
+
+/** @deprecated Use `AuthCardShellVariant1Dark`. Kept so existing imports keep working. */
+export const AuthCardShell = AuthCardShellVariant1Dark

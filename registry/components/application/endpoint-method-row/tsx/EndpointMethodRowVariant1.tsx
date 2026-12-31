@@ -22,7 +22,7 @@ const methodStyles: Record<ApiEndpoint['method'], string> = {
  * which shows delivered webhook event history (timestamps, status,
  * payload) rather than a reference of available endpoints.
  */
-export function EndpointMethodRow({ endpoints }: EndpointMethodRowVariant1Props) {
+export function EndpointMethodRowVariant1({ endpoints }: EndpointMethodRowVariant1Props) {
   return (
     <ul className="flex w-full max-w-2xl flex-col divide-y divide-gray-100 rounded-lg border border-gray-200 bg-white">
       {endpoints.map((endpoint) => (
@@ -37,3 +37,6 @@ export function EndpointMethodRow({ endpoints }: EndpointMethodRowVariant1Props)
     </ul>
   )
 }
+
+/** @deprecated Use `EndpointMethodRowVariant1`. Kept so existing imports keep working. */
+export const EndpointMethodRow = EndpointMethodRowVariant1

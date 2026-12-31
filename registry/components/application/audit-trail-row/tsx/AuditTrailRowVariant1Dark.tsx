@@ -25,7 +25,7 @@ export type AuditTrailRowVariant1DarkProps = Omit<HTMLAttributes<HTMLDivElement>
  * Copy-and-own Tailwind component. Compliance audit-trail list taking a real
  * actor/action/change contract — pass your own log data instead of hand-editing markup.
  */
-export function AuditTrailRowDark({ className, entries, ...props }: AuditTrailRowVariant1DarkProps) {
+export function AuditTrailRowVariant1Dark({ className, entries, ...props }: AuditTrailRowVariant1DarkProps) {
   return (
     <div className={`flex flex-col divide-y divide-gray-800 rounded-xl border border-gray-800 bg-gray-900 ${className ?? ''}`} {...props}>
       {entries.map((entry) => (
@@ -60,3 +60,6 @@ export function AuditTrailRowDark({ className, entries, ...props }: AuditTrailRo
     </div>
   )
 }
+
+/** @deprecated Use `AuditTrailRowVariant1Dark`. Kept so existing imports keep working. */
+export const AuditTrailRowDark = AuditTrailRowVariant1Dark

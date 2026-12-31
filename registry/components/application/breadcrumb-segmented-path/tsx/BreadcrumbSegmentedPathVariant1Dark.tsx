@@ -17,7 +17,7 @@ const HomeIcon = () => (
  * Copy-and-own Tailwind component. Segmented breadcrumb path adapted for
  * dark surfaces.
  */
-export function BreadcrumbSegmentedPath({ segments, currentLabel, homeHref = '#' }: BreadcrumbSegmentedPathVariant1DarkProps) {
+export function BreadcrumbSegmentedPathVariant1Dark({ segments, currentLabel, homeHref = '#' }: BreadcrumbSegmentedPathVariant1DarkProps) {
   return (
     <nav aria-label="Breadcrumb">
       <ol className="flex flex-wrap items-center gap-1.5">
@@ -57,3 +57,6 @@ export function BreadcrumbSegmentedPath({ segments, currentLabel, homeHref = '#'
     </nav>
   )
 }
+
+/** @deprecated Use `BreadcrumbSegmentedPathVariant1Dark`. Kept so existing imports keep working. */
+export const BreadcrumbSegmentedPath = BreadcrumbSegmentedPathVariant1Dark

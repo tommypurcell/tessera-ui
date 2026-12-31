@@ -1,3 +1,5 @@
+'use client'
+
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 
 export type MenubarItem = {
@@ -22,7 +24,7 @@ export type MenubarVariant1DarkProps = {
  * each top-level label opens a dropdown of menu items, Escape closes and returns
  * focus to the trigger, and ArrowLeft/ArrowRight move between top-level menus.
  */
-export function Menubar({ menus, className }: MenubarVariant1DarkProps) {
+export function MenubarVariant1Dark({ menus, className }: MenubarVariant1DarkProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(null)
   const triggerRefs = useRef<Array<HTMLButtonElement | null>>([])
   const rootRef = useRef<HTMLDivElement>(null)
@@ -136,3 +138,6 @@ export function Menubar({ menus, className }: MenubarVariant1DarkProps) {
     </nav>
   )
 }
+
+/** @deprecated Use `MenubarVariant1Dark`. Kept so existing imports keep working. */
+export const Menubar = MenubarVariant1Dark

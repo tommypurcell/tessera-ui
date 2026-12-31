@@ -21,7 +21,7 @@ function initials(name: string) {
  * surfaces, with an avatar-initials fallback and quick-action icon
  * buttons that only render when their handler is provided.
  */
-export function ContactCardDark({ name, role, company, onCall, onEmail, onMessage }: ContactCardVariant1DarkProps) {
+export function ContactCardVariant1Dark({ name, role, company, onCall, onEmail, onMessage }: ContactCardVariant1DarkProps) {
   return (
     <div className="flex items-center gap-4 rounded-lg border border-gray-800 bg-gray-900 p-4">
       <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-blue-500/10 text-sm font-medium text-blue-300">
@@ -78,3 +78,6 @@ export function ContactCardDark({ name, role, company, onCall, onEmail, onMessag
     </div>
   )
 }
+
+/** @deprecated Use `ContactCardVariant1Dark`. Kept so existing imports keep working. */
+export const ContactCardDark = ContactCardVariant1Dark

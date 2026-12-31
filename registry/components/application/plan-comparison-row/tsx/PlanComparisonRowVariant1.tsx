@@ -17,7 +17,7 @@ export type PlanComparisonRowVariant1Props = {
  * which takes an arbitrary set of feature rows across any number of
  * plans rather than a fixed telecom-specific column shape.
  */
-export function PlanComparisonRow({ plans }: PlanComparisonRowVariant1Props) {
+export function PlanComparisonRowVariant1({ plans }: PlanComparisonRowVariant1Props) {
   return (
     <div className="w-full max-w-2xl overflow-hidden rounded-lg border border-gray-200 bg-white">
       <div className="grid grid-cols-[1.5fr_1fr_1fr_1fr_1fr] gap-2 border-b border-gray-100 px-4 py-2 text-xs font-medium text-gray-500">
@@ -49,3 +49,6 @@ export function PlanComparisonRow({ plans }: PlanComparisonRowVariant1Props) {
     </div>
   )
 }
+
+/** @deprecated Use `PlanComparisonRowVariant1`. Kept so existing imports keep working. */
+export const PlanComparisonRow = PlanComparisonRowVariant1

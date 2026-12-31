@@ -1,3 +1,5 @@
+'use client'
+
 import { useId, useState } from 'react'
 
 export type CurrencyConverterVariant1Props = {
@@ -19,7 +21,7 @@ export type CurrencyConverterVariant1Props = {
  * a swap button and a rate/last-updated caption. Pass `rate` from your own
  * exchange-rate source; the receive amount is computed from it.
  */
-export function CurrencyConverter({
+export function CurrencyConverterVariant1({
   fromAmount,
   fromCurrency,
   toCurrency,
@@ -105,3 +107,6 @@ export function CurrencyConverter({
     </div>
   )
 }
+
+/** @deprecated Use `CurrencyConverterVariant1`. Kept so existing imports keep working. */
+export const CurrencyConverter = CurrencyConverterVariant1

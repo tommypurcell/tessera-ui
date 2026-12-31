@@ -25,7 +25,7 @@ function Key({ children }: { children: ReactNode }) {
  * plus a list panel pairing action labels with their keyboard shortcut. Uses the
  * native <kbd> element so shortcuts are announced and styled semantically.
  */
-export function Kbd({ title = 'Keyboard shortcuts', shortcuts, trigger, className }: KbdVariant1Props) {
+export function KbdVariant1({ title = 'Keyboard shortcuts', shortcuts, trigger, className }: KbdVariant1Props) {
   return (
     <div className={`flex flex-col gap-8 ${className ?? ''}`}>
       {trigger ? (
@@ -62,3 +62,6 @@ export function Kbd({ title = 'Keyboard shortcuts', shortcuts, trigger, classNam
     </div>
   )
 }
+
+/** @deprecated Use `KbdVariant1`. Kept so existing imports keep working. */
+export const Kbd = KbdVariant1

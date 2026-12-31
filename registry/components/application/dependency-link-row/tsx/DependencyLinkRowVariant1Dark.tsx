@@ -14,7 +14,7 @@ export type DependencyLinkRowVariant1DarkProps = {
  * issues this one blocks and which block it, each as a row of linked chips
  * carrying a status-colored dot. Pass empty arrays to omit either group.
  */
-export function DependencyLinkRowDark({ blocks, blockedBy }: DependencyLinkRowVariant1DarkProps) {
+export function DependencyLinkRowVariant1Dark({ blocks, blockedBy }: DependencyLinkRowVariant1DarkProps) {
   return (
     <div className="flex flex-col gap-4 rounded-lg border border-gray-700 bg-gray-900 p-4">
       {blocks.length > 0 ? (
@@ -61,3 +61,6 @@ export function DependencyLinkRowDark({ blocks, blockedBy }: DependencyLinkRowVa
     </div>
   )
 }
+
+/** @deprecated Use `DependencyLinkRowVariant1Dark`. Kept so existing imports keep working. */
+export const DependencyLinkRowDark = DependencyLinkRowVariant1Dark

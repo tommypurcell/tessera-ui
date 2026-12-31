@@ -14,7 +14,7 @@ export type OrgHeadcountChartVariant1DarkProps = {
  * adapted for dark surfaces, with an open-roles overlay segment — bar
  * and overlay widths are computed from real numbers.
  */
-export function OrgHeadcountChartDark({ title, departments }: OrgHeadcountChartVariant1DarkProps) {
+export function OrgHeadcountChartVariant1Dark({ title, departments }: OrgHeadcountChartVariant1DarkProps) {
   const maxTotal = Math.max(...departments.map((d) => d.filled + d.openRoles), 1)
 
   return (
@@ -72,3 +72,6 @@ export function OrgHeadcountChartDark({ title, departments }: OrgHeadcountChartV
     </div>
   )
 }
+
+/** @deprecated Use `OrgHeadcountChartVariant1Dark`. Kept so existing imports keep working. */
+export const OrgHeadcountChartDark = OrgHeadcountChartVariant1Dark

@@ -23,7 +23,7 @@ export type PlanBillingCardVariant1Props = {
  * tile) and Pricing (a plan-comparison table) — this is the account-settings
  * "what am I on right now" summary.
  */
-export function PlanBillingCard({
+export function PlanBillingCardVariant1({
   planName,
   price,
   status = 'Active',
@@ -91,3 +91,6 @@ export function PlanBillingCard({
     </div>
   )
 }
+
+/** @deprecated Use `PlanBillingCardVariant1`. Kept so existing imports keep working. */
+export const PlanBillingCard = PlanBillingCardVariant1

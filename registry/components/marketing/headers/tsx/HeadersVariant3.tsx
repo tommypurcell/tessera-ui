@@ -1,3 +1,6 @@
+'use client'
+
+import { useId, useState } from 'react'
 import type { HTMLAttributes, ReactNode } from 'react'
 
 export type TesseraComponentState = 'default' | 'loading' | 'empty' | 'error'
@@ -33,6 +36,8 @@ export function HeadersVariant3({
   errorContent,
   ...props
 }: HeadersVariant3Props) {
+  const mobileMenuId = useId()
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const defaultContent = (
     <>
       <header className="bg-white">
@@ -123,7 +128,7 @@ export function HeadersVariant3({
                 </div>
 
                 <div className="block md:hidden">
-                  <button className="rounded-sm bg-gray-100 p-2 text-gray-600 transition hover:text-gray-600/75">
+                  <button type="button" aria-expanded={isMobileMenuOpen} aria-controls={mobileMenuId} onClick={() => setIsMobileMenuOpen((isOpen) => !isOpen)} className="rounded-sm bg-gray-100 p-2 text-gray-600 transition hover:text-gray-600/75">
                     <span className="sr-only">Toggle menu</span>
 
                     <svg
@@ -147,6 +152,16 @@ export function HeadersVariant3({
             </div>
           </div>
         </div>
+      <nav id={mobileMenuId} hidden={!isMobileMenuOpen} aria-label="Mobile" className="border-t border-gray-100 md:hidden">
+        <ul className="mx-auto max-w-7xl space-y-1 px-4 py-3 sm:px-6 lg:px-8">
+          <li><a className="block rounded-md px-3 py-2 text-sm font-medium text-gray-500 transition hover:bg-gray-100" href="#">About</a></li>
+          <li><a className="block rounded-md px-3 py-2 text-sm font-medium text-gray-500 transition hover:bg-gray-100" href="#">Careers</a></li>
+          <li><a className="block rounded-md px-3 py-2 text-sm font-medium text-gray-500 transition hover:bg-gray-100" href="#">History</a></li>
+          <li><a className="block rounded-md px-3 py-2 text-sm font-medium text-gray-500 transition hover:bg-gray-100" href="#">Services</a></li>
+          <li><a className="block rounded-md px-3 py-2 text-sm font-medium text-gray-500 transition hover:bg-gray-100" href="#">Projects</a></li>
+          <li><a className="block rounded-md px-3 py-2 text-sm font-medium text-gray-500 transition hover:bg-gray-100" href="#">Blog</a></li>
+        </ul>
+      </nav>
       </header>
     </>
   )

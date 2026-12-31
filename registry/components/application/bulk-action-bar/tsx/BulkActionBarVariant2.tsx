@@ -18,7 +18,7 @@ export type BulkActionBarVariant2Props = {
  * table's header row once one or more rows are selected — pairs with a data
  * table's checkbox column.
  */
-export function BulkActionBar({ count, actions, onClear }: BulkActionBarVariant2Props) {
+export function BulkActionBarVariant2({ count, actions, onClear }: BulkActionBarVariant2Props) {
   return (
     <div
       role="toolbar"
@@ -73,3 +73,6 @@ export function BulkActionBar({ count, actions, onClear }: BulkActionBarVariant2
     </div>
   )
 }
+
+/** @deprecated Use `BulkActionBarVariant2`. Kept so existing imports keep working. */
+export const BulkActionBar = BulkActionBarVariant2

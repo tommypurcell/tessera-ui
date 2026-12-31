@@ -18,7 +18,7 @@ export type ConsentChecklistVariant2DarkProps = {
  * Copy-and-own Tailwind component. Consent checklist with a select-all
  * control and per-item Required/Optional badges, adapted for dark surfaces.
  */
-export function ConsentChecklist({
+export function ConsentChecklistVariant2Dark({
   title,
   consents,
   onConsentChange,
@@ -81,3 +81,6 @@ export function ConsentChecklist({
     </form>
   )
 }
+
+/** @deprecated Use `ConsentChecklistVariant2Dark`. Kept so existing imports keep working. */
+export const ConsentChecklist = ConsentChecklistVariant2Dark

@@ -47,7 +47,7 @@ const options: { value: ThemeOption; label: string; icon: JSX.Element }[] = [
  * theme selector built as a real radio group; the selected option gets a
  * contrasting pill background while the others sit flush against the track.
  */
-export function ThemeToggleSwitch({ value, onChange, name = 'theme', className }: ThemeToggleSwitchVariant1DarkProps) {
+export function ThemeToggleSwitchVariant1Dark({ value, onChange, name = 'theme', className }: ThemeToggleSwitchVariant1DarkProps) {
   return (
     <fieldset className={`inline-flex rounded-lg bg-gray-800 p-1 ${className ?? ''}`} role="radiogroup" aria-label="Theme">
       <legend className="sr-only">Theme</legend>
@@ -76,3 +76,6 @@ export function ThemeToggleSwitch({ value, onChange, name = 'theme', className }
     </fieldset>
   )
 }
+
+/** @deprecated Use `ThemeToggleSwitchVariant1Dark`. Kept so existing imports keep working. */
+export const ThemeToggleSwitch = ThemeToggleSwitchVariant1Dark

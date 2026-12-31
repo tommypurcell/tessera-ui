@@ -16,7 +16,7 @@ export type SportsScoreboardVariant1Props = {
  * Copy-and-own Tailwind component. Dark-surface variant of the sports
  * scoreboard.
  */
-export function SportsScoreboard({ home, away, period, clock }: SportsScoreboardVariant1Props) {
+export function SportsScoreboardVariant1Dark({ home, away, period, clock }: SportsScoreboardVariant1Props) {
   const leader = home.score === away.score ? null : home.score > away.score ? 'home' : 'away'
 
   const renderTeam = (team: SportsTeam, side: 'home' | 'away') => (
@@ -48,3 +48,6 @@ export function SportsScoreboard({ home, away, period, clock }: SportsScoreboard
     </div>
   )
 }
+
+/** @deprecated Use `SportsScoreboardVariant1Dark`. Kept so existing imports keep working. */
+export const SportsScoreboard = SportsScoreboardVariant1Dark

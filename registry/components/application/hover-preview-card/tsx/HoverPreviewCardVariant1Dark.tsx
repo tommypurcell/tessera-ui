@@ -13,7 +13,7 @@ export type HoverPreviewCardVariant1DarkProps = {
  * preview popover (badge, title, description) above it on hover, using
  * CSS group-hover rather than JS-driven positioning.
  */
-export function HoverPreviewCardDark({ linkText, href, previewBadge, previewTitle, previewDescription, beforeText, afterText }: HoverPreviewCardVariant1DarkProps) {
+export function HoverPreviewCardVariant1Dark({ linkText, href, previewBadge, previewTitle, previewDescription, beforeText, afterText }: HoverPreviewCardVariant1DarkProps) {
   return (
     <p className="text-sm text-gray-300">
       {beforeText}
@@ -39,3 +39,6 @@ export function HoverPreviewCardDark({ linkText, href, previewBadge, previewTitl
     </p>
   )
 }
+
+/** @deprecated Use `HoverPreviewCardVariant1Dark`. Kept so existing imports keep working. */
+export const HoverPreviewCardDark = HoverPreviewCardVariant1Dark

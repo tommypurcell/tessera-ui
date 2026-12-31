@@ -24,7 +24,7 @@ const statusStyles: Record<ValidationStatus, { border: string; text: string; ico
  * pair to your own blur-triggered validation logic; the transition-opacity
  * class means the hint fades in cleanly when it mounts after a status change.
  */
-export function InlineValidationHint({
+export function InlineValidationHintVariant1({
   id,
   label,
   status,
@@ -67,3 +67,6 @@ export function InlineValidationHint({
     </div>
   )
 }
+
+/** @deprecated Use `InlineValidationHintVariant1`. Kept so existing imports keep working. */
+export const InlineValidationHint = InlineValidationHintVariant1

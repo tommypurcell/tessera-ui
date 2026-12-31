@@ -1,3 +1,5 @@
+'use client'
+
 import { cloneElement, isValidElement, useId, type ReactElement, type ReactNode } from 'react'
 
 export type FormRowVariant1Props = {
@@ -15,7 +17,7 @@ export type FormRowVariant1Props = {
  * form control via id/aria-describedby/aria-invalid — pass an input as `children` and the
  * accessibility plumbing is handled for you.
  */
-export function FormRow({ label, htmlFor, helpText, error, required, className, children }: FormRowVariant1Props) {
+export function FormRowVariant1({ label, htmlFor, helpText, error, required, className, children }: FormRowVariant1Props) {
   const generatedId = useId()
   const inputId = htmlFor ?? generatedId
   const helpId = helpText ? `${inputId}-help` : undefined
@@ -66,3 +68,6 @@ export function FormRow({ label, htmlFor, helpText, error, required, className, 
     </div>
   )
 }
+
+/** @deprecated Use `FormRowVariant1`. Kept so existing imports keep working. */
+export const FormRow = FormRowVariant1

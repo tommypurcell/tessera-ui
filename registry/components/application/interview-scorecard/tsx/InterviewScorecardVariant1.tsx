@@ -32,7 +32,7 @@ const recommendationLabel: Record<Recommendation, string> = {
  * Rating Scale, which is a single 0-10 satisfaction score, not a multi-
  * competency structured evaluation.
  */
-export function InterviewScorecard({
+export function InterviewScorecardVariant1({
   candidateName,
   roleName,
   competencies,
@@ -115,3 +115,6 @@ export function InterviewScorecard({
     </div>
   )
 }
+
+/** @deprecated Use `InterviewScorecardVariant1`. Kept so existing imports keep working. */
+export const InterviewScorecard = InterviewScorecardVariant1

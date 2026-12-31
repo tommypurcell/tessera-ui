@@ -20,7 +20,7 @@ function formatCount(n: number) {
  * adapted for dark surfaces — rank numbers and the post-count label are
  * derived from the real trends array and postCount.
  */
-export function HashtagTrendListDark({ title, trends }: HashtagTrendListVariant1DarkProps) {
+export function HashtagTrendListVariant1Dark({ title, trends }: HashtagTrendListVariant1DarkProps) {
   return (
     <div className="flex flex-col gap-2 rounded-lg border border-gray-800 bg-gray-900 p-4">
       {title ? <h2 className="px-2 text-sm font-medium text-gray-100">{title}</h2> : null}
@@ -42,3 +42,6 @@ export function HashtagTrendListDark({ title, trends }: HashtagTrendListVariant1
     </div>
   )
 }
+
+/** @deprecated Use `HashtagTrendListVariant1Dark`. Kept so existing imports keep working. */
+export const HashtagTrendListDark = HashtagTrendListVariant1Dark

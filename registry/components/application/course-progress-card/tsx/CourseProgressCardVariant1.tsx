@@ -15,7 +15,7 @@ const CIRCUMFERENCE = 2 * Math.PI * RADIUS
  * line, and a Continue learning CTA. Distinct from Goal Progress Card, which is
  * target-vs-actual pacing rather than a lesson-completion ring.
  */
-export function CourseProgressCard({ title, completedModules, totalModules, onContinue, className }: CourseProgressCardVariant1Props) {
+export function CourseProgressCardVariant1({ title, completedModules, totalModules, onContinue, className }: CourseProgressCardVariant1Props) {
   const percent = Math.round((completedModules / totalModules) * 100)
   const offset = CIRCUMFERENCE * (1 - percent / 100)
 
@@ -55,3 +55,6 @@ export function CourseProgressCard({ title, completedModules, totalModules, onCo
     </div>
   )
 }
+
+/** @deprecated Use `CourseProgressCardVariant1`. Kept so existing imports keep working. */
+export const CourseProgressCard = CourseProgressCardVariant1

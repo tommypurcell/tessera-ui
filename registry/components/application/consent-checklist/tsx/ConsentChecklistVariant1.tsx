@@ -21,7 +21,7 @@ export type ConsentChecklistVariant1Props = {
  * disables the submit button until every item is checked. Pass rich label
  * content (e.g. a link to the Terms of Service) via each item's label.
  */
-export function ConsentChecklist({
+export function ConsentChecklistVariant1({
   title,
   description,
   items,
@@ -74,3 +74,6 @@ export function ConsentChecklist({
     </form>
   )
 }
+
+/** @deprecated Use `ConsentChecklistVariant1`. Kept so existing imports keep working. */
+export const ConsentChecklist = ConsentChecklistVariant1

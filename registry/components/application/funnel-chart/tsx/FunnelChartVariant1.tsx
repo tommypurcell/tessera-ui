@@ -14,7 +14,7 @@ export type FunnelChartVariant1Props = {
  * and the drop-off percentage from the previous stage computed from real
  * data, not hand-written text.
  */
-export function FunnelChart({ title, stages }: FunnelChartVariant1Props) {
+export function FunnelChartVariant1({ title, stages }: FunnelChartVariant1Props) {
   const first = stages[0]?.value ?? 1
 
   return (
@@ -52,3 +52,6 @@ export function FunnelChart({ title, stages }: FunnelChartVariant1Props) {
     </div>
   )
 }
+
+/** @deprecated Use `FunnelChartVariant1`. Kept so existing imports keep working. */
+export const FunnelChart = FunnelChartVariant1

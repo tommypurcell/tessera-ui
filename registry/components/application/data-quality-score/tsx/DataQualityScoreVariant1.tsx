@@ -15,7 +15,7 @@ export type DataQualityScoreVariant1Props = {
  * summarizes pass/fail validation checks on a dataset rather than a lead's
  * fit/intent score.
  */
-export function DataQualityScore({ score, passingCount, totalCount, failingRules }: DataQualityScoreVariant1Props) {
+export function DataQualityScoreVariant1({ score, passingCount, totalCount, failingRules }: DataQualityScoreVariant1Props) {
   const offset = CIRCUMFERENCE * (1 - score / 100)
 
   return (
@@ -74,3 +74,6 @@ export function DataQualityScore({ score, passingCount, totalCount, failingRules
     </div>
   )
 }
+
+/** @deprecated Use `DataQualityScoreVariant1`. Kept so existing imports keep working. */
+export const DataQualityScore = DataQualityScoreVariant1

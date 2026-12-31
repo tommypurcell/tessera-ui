@@ -16,7 +16,7 @@ const columnClasses: Record<number, string> = {
  * Copy-and-own Tailwind component. Full-width band of 3-4 headline metrics
  * with labels, separated by dividers rather than individual card borders.
  */
-export function StatHighlightBand({ stats }: StatHighlightBandVariant1Props) {
+export function StatHighlightBandVariant1({ stats }: StatHighlightBandVariant1Props) {
   return (
     <div className="w-full max-w-3xl rounded-xl border border-gray-200 bg-white py-8">
       <dl className={`grid grid-cols-2 divide-y divide-gray-100 sm:divide-y-0 sm:divide-x ${columnClasses[stats.length] ?? 'sm:grid-cols-4'}`}>
@@ -30,3 +30,6 @@ export function StatHighlightBand({ stats }: StatHighlightBandVariant1Props) {
     </div>
   )
 }
+
+/** @deprecated Use `StatHighlightBandVariant1`. Kept so existing imports keep working. */
+export const StatHighlightBand = StatHighlightBandVariant1

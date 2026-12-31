@@ -17,7 +17,9 @@ export type NotificationEventRow = {
 }
 
 export type NotificationPreferencesGridVariant1DarkProps = Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'title'> & {
-  title: string
+  heading?: string
+  /** @deprecated Use `heading`. */
+  title?: string
   description: string
   channels: NotificationChannel[]
   rows: NotificationEventRow[]
@@ -29,9 +31,10 @@ export type NotificationPreferencesGridVariant1DarkProps = Omit<HTMLAttributes<H
  * Copy-and-own Tailwind component. Channel-by-event notification matrix
  * taking a real channels/rows contract — pass your own preference data instead of hand-editing markup.
  */
-export function NotificationPreferencesGridDark({
+export function NotificationPreferencesGridVariant1Dark({
   className,
-  title,
+  title: deprecatedTitle,
+  heading = deprecatedTitle,
   description,
   channels,
   rows,
@@ -42,7 +45,7 @@ export function NotificationPreferencesGridDark({
   return (
     <div className={`rounded-xl border border-gray-800 bg-gray-900 ${className ?? ''}`} {...props}>
       <div className="border-b border-gray-800 px-5 py-4">
-        <h3 className="text-sm font-semibold text-white">{title}</h3>
+        <h3 className="text-sm font-semibold text-white">{heading}</h3>
         <p className="mt-0.5 text-xs text-gray-500">{description}</p>
       </div>
 
@@ -88,3 +91,6 @@ export function NotificationPreferencesGridDark({
     </div>
   )
 }
+
+/** @deprecated Use `NotificationPreferencesGridVariant1Dark`. Kept so existing imports keep working. */
+export const NotificationPreferencesGridDark = NotificationPreferencesGridVariant1Dark

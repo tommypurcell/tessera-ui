@@ -11,7 +11,7 @@ export type XpProgressBarVariant2Props = {
  * moment right after a level-up event, distinct from the steady-state
  * progress bar in Variant 1.
  */
-export function XpProgressBar({ newLevel, overflowXp, xpToNextLevel }: XpProgressBarVariant2Props) {
+export function XpProgressBarVariant2({ newLevel, overflowXp, xpToNextLevel }: XpProgressBarVariant2Props) {
   const percent = Math.min(100, Math.round((overflowXp / xpToNextLevel) * 100))
 
   return (
@@ -55,3 +55,6 @@ export function XpProgressBar({ newLevel, overflowXp, xpToNextLevel }: XpProgres
     </div>
   )
 }
+
+/** @deprecated Use `XpProgressBarVariant2`. Kept so existing imports keep working. */
+export const XpProgressBar = XpProgressBarVariant2

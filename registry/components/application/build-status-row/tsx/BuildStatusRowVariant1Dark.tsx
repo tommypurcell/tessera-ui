@@ -27,7 +27,7 @@ const stageStyles: Record<BuildStageStatus, { className: string; path: string; s
  * surfaces — each stage pill's icon and color are derived from its real
  * `status`.
  */
-export function BuildStatusRowDark({ pipelineName, stages, duration }: BuildStatusRowVariant1DarkProps) {
+export function BuildStatusRowVariant1Dark({ pipelineName, stages, duration }: BuildStatusRowVariant1DarkProps) {
   return (
     <div className="flex flex-wrap items-center gap-3 rounded-md border border-gray-800 bg-gray-900 px-4 py-3 text-sm">
       <span className="shrink-0 font-medium text-gray-100">{pipelineName}</span>
@@ -65,3 +65,6 @@ export function BuildStatusRowDark({ pipelineName, stages, duration }: BuildStat
     </div>
   )
 }
+
+/** @deprecated Use `BuildStatusRowVariant1Dark`. Kept so existing imports keep working. */
+export const BuildStatusRowDark = BuildStatusRowVariant1Dark

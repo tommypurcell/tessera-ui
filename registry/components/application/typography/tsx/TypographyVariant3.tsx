@@ -10,7 +10,7 @@ export type TypographyVariant3Props = HTMLAttributes<HTMLDivElement> & {
  * Copy-and-own Tailwind component. Utility text sizes for confirmation
  * headings, form labels, and muted helper copy.
  */
-export function Typography({ className, large, label, muted, ...props }: TypographyVariant3Props) {
+export function TypographyVariant3({ className, large, label, muted, ...props }: TypographyVariant3Props) {
   return (
     <div className={`flex flex-col gap-3 ${className ?? ''}`} {...props}>
       <div className="text-lg font-semibold text-gray-900">{large}</div>
@@ -19,3 +19,6 @@ export function Typography({ className, large, label, muted, ...props }: Typogra
     </div>
   )
 }
+
+/** @deprecated Use `TypographyVariant3`. Kept so existing imports keep working. */
+export const Typography = TypographyVariant3

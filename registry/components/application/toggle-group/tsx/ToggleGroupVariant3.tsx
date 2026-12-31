@@ -21,7 +21,7 @@ export type ToggleGroupVariant3Props = Omit<HTMLAttributes<HTMLDivElement>, 'onC
  * (e.g. a Day/Week/Month view switcher) driven by a typed items array and a
  * controlled value.
  */
-export function ToggleGroup({
+export function ToggleGroupVariant3({
   className,
   label,
   items,
@@ -55,3 +55,6 @@ export function ToggleGroup({
     </div>
   )
 }
+
+/** @deprecated Use `ToggleGroupVariant3`. Kept so existing imports keep working. */
+export const ToggleGroup = ToggleGroupVariant3

@@ -33,7 +33,7 @@ const barColor: Record<GanttTask['color'], string> = {
  * an optional dependency arrow connects two tasks, and a vertical "today" line marks
  * the current date. Bar position/width are driven by column index math, not a canvas.
  */
-export function GanttBarChart({ columns, tasks, todayCol, className }: GanttBarChartVariant1Props) {
+export function GanttBarChartVariant1({ columns, tasks, todayCol, className }: GanttBarChartVariant1Props) {
   const colCount = columns.length
   const pct = (n: number) => `${(n / colCount) * 100}%`
 
@@ -106,3 +106,6 @@ export function GanttBarChart({ columns, tasks, todayCol, className }: GanttBarC
     </div>
   )
 }
+
+/** @deprecated Use `GanttBarChartVariant1`. Kept so existing imports keep working. */
+export const GanttBarChart = GanttBarChartVariant1

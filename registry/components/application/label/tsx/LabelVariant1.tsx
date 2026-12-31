@@ -14,7 +14,7 @@ export type LabelVariant1Props = LabelHTMLAttributes<HTMLLabelElement> & {
  * button slot for a tooltip trigger. Distinct from form-row: this is the label alone,
  * with no bundled control, help text, or error state.
  */
-export function Label({ children, required, optional, disabled, info, className, ...props }: LabelVariant1Props) {
+export function LabelVariant1({ children, required, optional, disabled, info, className, ...props }: LabelVariant1Props) {
   return (
     <span className={`flex items-center justify-between text-sm font-medium ${disabled ? 'text-gray-400' : 'text-gray-700'} ${className ?? ''}`}>
       <span className="flex items-center gap-1.5">
@@ -42,3 +42,6 @@ export function Label({ children, required, optional, disabled, info, className,
     </span>
   )
 }
+
+/** @deprecated Use `LabelVariant1`. Kept so existing imports keep working. */
+export const Label = LabelVariant1

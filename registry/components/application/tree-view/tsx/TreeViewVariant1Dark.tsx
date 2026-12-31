@@ -87,7 +87,7 @@ function TreeViewRowDark({
  * Copy-and-own Tailwind component. Hierarchical checkbox tree taking a real
  * recursive nodes contract — pass your own data instead of hand-editing markup.
  */
-export function TreeViewDark({ className, label, nodes, onToggleExpand, onToggleCheck, onSelect, ...props }: TreeViewVariant1DarkProps) {
+export function TreeViewVariant1Dark({ className, label, nodes, onToggleExpand, onToggleCheck, onSelect, ...props }: TreeViewVariant1DarkProps) {
   return (
     <div role="tree" aria-label={label} className={`rounded-xl border border-gray-800 bg-gray-900 p-2 text-sm ${className ?? ''}`} {...props}>
       {nodes.map((node) => (
@@ -96,3 +96,6 @@ export function TreeViewDark({ className, label, nodes, onToggleExpand, onToggle
     </div>
   )
 }
+
+/** @deprecated Use `TreeViewVariant1Dark`. Kept so existing imports keep working. */
+export const TreeViewDark = TreeViewVariant1Dark

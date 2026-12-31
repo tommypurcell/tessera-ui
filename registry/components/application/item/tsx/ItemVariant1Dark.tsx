@@ -19,7 +19,7 @@ export type ItemVariant1DarkProps = {
  * Copy-and-own Tailwind component (dark surface). Composable row: icon or avatar slot,
  * title/description text block, and a trailing action (link chevron, button, or checkbox).
  */
-export function Item({ icon, avatarSrc, title, description, action = { kind: 'none' }, className }: ItemVariant1DarkProps) {
+export function ItemVariant1Dark({ icon, avatarSrc, title, description, action = { kind: 'none' }, className }: ItemVariant1DarkProps) {
   const media = avatarSrc ? (
     <img src={avatarSrc} alt="" className="h-9 w-9 shrink-0 rounded-full object-cover" />
   ) : icon ? (
@@ -76,3 +76,6 @@ export function Item({ icon, avatarSrc, title, description, action = { kind: 'no
 
   return <div className={rowClassName}>{content}</div>
 }
+
+/** @deprecated Use `ItemVariant1Dark`. Kept so existing imports keep working. */
+export const Item = ItemVariant1Dark

@@ -18,7 +18,7 @@ export type SportsStandingsTableVariant1Props = {
  * which is a generic score-based ranked list with no win/loss record,
  * win percentage, or streak column.
  */
-export function SportsStandingsTable({ teams }: SportsStandingsTableVariant1Props) {
+export function SportsStandingsTableVariant1({ teams }: SportsStandingsTableVariant1Props) {
   return (
     <table className="w-full max-w-lg border-collapse overflow-hidden rounded-lg border border-gray-200 bg-white text-sm">
       <thead>
@@ -63,3 +63,6 @@ export function SportsStandingsTable({ teams }: SportsStandingsTableVariant1Prop
     </table>
   )
 }
+
+/** @deprecated Use `SportsStandingsTableVariant1`. Kept so existing imports keep working. */
+export const SportsStandingsTable = SportsStandingsTableVariant1

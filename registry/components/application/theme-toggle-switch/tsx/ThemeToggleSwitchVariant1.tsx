@@ -48,7 +48,7 @@ const options: { value: ThemeOption; label: string; icon: JSX.Element }[] = [
  * (transition-colors makes the pill feel animated) while the others sit flush
  * against the track. Distinct from the binary Toggles switch primitive.
  */
-export function ThemeToggleSwitch({ value, onChange, name = 'theme', className }: ThemeToggleSwitchVariant1Props) {
+export function ThemeToggleSwitchVariant1({ value, onChange, name = 'theme', className }: ThemeToggleSwitchVariant1Props) {
   return (
     <fieldset className={`inline-flex rounded-lg bg-gray-100 p-1 ${className ?? ''}`} role="radiogroup" aria-label="Theme">
       <legend className="sr-only">Theme</legend>
@@ -77,3 +77,6 @@ export function ThemeToggleSwitch({ value, onChange, name = 'theme', className }
     </fieldset>
   )
 }
+
+/** @deprecated Use `ThemeToggleSwitchVariant1`. Kept so existing imports keep working. */
+export const ThemeToggleSwitch = ThemeToggleSwitchVariant1

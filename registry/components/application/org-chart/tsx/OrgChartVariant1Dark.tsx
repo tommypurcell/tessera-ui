@@ -64,10 +64,13 @@ function Branch({ node }: { node: OrgChartNode }) {
  * dark surfaces — avatar-card nodes connected by CSS border lines that
  * follow the tree structure recursively.
  */
-export function OrgChartDark({ root }: OrgChartVariant1DarkProps) {
+export function OrgChartVariant1Dark({ root }: OrgChartVariant1DarkProps) {
   return (
     <div role="tree" aria-label="Organization chart" className="flex justify-center overflow-x-auto rounded-lg border border-gray-800 bg-gray-950 p-8">
       <Branch node={root} />
     </div>
   )
 }
+
+/** @deprecated Use `OrgChartVariant1Dark`. Kept so existing imports keep working. */
+export const OrgChartDark = OrgChartVariant1Dark

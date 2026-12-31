@@ -22,7 +22,7 @@ const HomeIcon = () => (
  * Copy-and-own Tailwind component. Truncated segmented breadcrumb path
  * adapted for dark surfaces.
  */
-export function BreadcrumbSegmentedPathTruncated({
+export function BreadcrumbSegmentedPathVariant2Dark({
   hiddenSegments,
   visibleSegment,
   currentLabel,
@@ -85,3 +85,6 @@ export function BreadcrumbSegmentedPathTruncated({
     </nav>
   )
 }
+
+/** @deprecated Use `BreadcrumbSegmentedPathVariant2Dark`. Kept so existing imports keep working. */
+export const BreadcrumbSegmentedPathTruncated = BreadcrumbSegmentedPathVariant2Dark

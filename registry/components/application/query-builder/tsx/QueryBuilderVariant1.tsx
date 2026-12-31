@@ -120,10 +120,13 @@ function QueryGroupView({
  * Copy-and-own Tailwind component. Nested AND/OR condition builder taking a
  * real recursive group/rule contract — pass your own query state and handlers.
  */
-export function QueryBuilder({ className, root, onCombinatorChange, onRemoveRule, onAddCondition, onAddGroup, ...props }: QueryBuilderVariant1Props) {
+export function QueryBuilderVariant1({ className, root, onCombinatorChange, onRemoveRule, onAddCondition, onAddGroup, ...props }: QueryBuilderVariant1Props) {
   return (
     <div className={`rounded-xl border border-gray-200 bg-white p-4 ${className ?? ''}`} {...props}>
       <QueryGroupView group={root} depth={0} onCombinatorChange={onCombinatorChange} onRemoveRule={onRemoveRule} onAddCondition={onAddCondition} onAddGroup={onAddGroup} />
     </div>
   )
 }
+
+/** @deprecated Use `QueryBuilderVariant1`. Kept so existing imports keep working. */
+export const QueryBuilder = QueryBuilderVariant1

@@ -21,7 +21,7 @@ export type FeatureFlagTableVariant1DarkProps = Omit<HTMLAttributes<HTMLDivEleme
  * Copy-and-own Tailwind component. Feature flag matrix taking a real
  * flags/environments contract — pass your own flag data instead of hand-editing markup.
  */
-export function FeatureFlagTableDark({ className, environments, rows, onToggle, ...props }: FeatureFlagTableVariant1DarkProps) {
+export function FeatureFlagTableVariant1Dark({ className, environments, rows, onToggle, ...props }: FeatureFlagTableVariant1DarkProps) {
   return (
     <div className={`relative overflow-x-auto rounded-xl border border-gray-800 ${className ?? ''}`} {...props}>
       <table className="min-w-full divide-y divide-gray-800">
@@ -73,3 +73,6 @@ export function FeatureFlagTableDark({ className, environments, rows, onToggle, 
     </div>
   )
 }
+
+/** @deprecated Use `FeatureFlagTableVariant1Dark`. Kept so existing imports keep working. */
+export const FeatureFlagTableDark = FeatureFlagTableVariant1Dark

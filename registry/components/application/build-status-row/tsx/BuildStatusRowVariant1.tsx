@@ -28,7 +28,7 @@ const stageStyles: Record<BuildStageStatus, { className: string; path: string; s
  * pill's icon and color are derived from its real `status`, so a stage
  * can never render with a mismatched icon.
  */
-export function BuildStatusRow({ pipelineName, stages, duration }: BuildStatusRowVariant1Props) {
+export function BuildStatusRowVariant1({ pipelineName, stages, duration }: BuildStatusRowVariant1Props) {
   return (
     <div className="flex flex-wrap items-center gap-3 rounded-md border border-gray-200 bg-white px-4 py-3 text-sm">
       <span className="shrink-0 font-medium text-gray-900">{pipelineName}</span>
@@ -66,3 +66,6 @@ export function BuildStatusRow({ pipelineName, stages, duration }: BuildStatusRo
     </div>
   )
 }
+
+/** @deprecated Use `BuildStatusRowVariant1`. Kept so existing imports keep working. */
+export const BuildStatusRow = BuildStatusRowVariant1

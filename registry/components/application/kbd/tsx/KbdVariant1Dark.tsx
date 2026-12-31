@@ -24,7 +24,7 @@ function Key({ children }: { children: ReactNode }) {
  * Copy-and-own Tailwind component (dark surface). A trigger button with an inline
  * shortcut hint, plus a list panel pairing action labels with their keyboard shortcut.
  */
-export function Kbd({ title = 'Keyboard shortcuts', shortcuts, trigger, className }: KbdVariant1DarkProps) {
+export function KbdVariant1Dark({ title = 'Keyboard shortcuts', shortcuts, trigger, className }: KbdVariant1DarkProps) {
   return (
     <div className={`flex flex-col gap-8 ${className ?? ''}`}>
       {trigger ? (
@@ -61,3 +61,6 @@ export function Kbd({ title = 'Keyboard shortcuts', shortcuts, trigger, classNam
     </div>
   )
 }
+
+/** @deprecated Use `KbdVariant1Dark`. Kept so existing imports keep working. */
+export const Kbd = KbdVariant1Dark

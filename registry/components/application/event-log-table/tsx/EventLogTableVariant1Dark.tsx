@@ -47,7 +47,7 @@ const typeStylesDark: Record<EventLogType, { badge: string; icon: ReactNode }> =
  * Copy-and-own Tailwind component. Timestamped event log table with an
  * expandable JSON payload row, taking a real rows contract — pass your own analytics data instead of hand-editing markup.
  */
-export function EventLogTableDark({ className, rows, onToggle, ...props }: EventLogTableVariant1DarkProps) {
+export function EventLogTableVariant1Dark({ className, rows, onToggle, ...props }: EventLogTableVariant1DarkProps) {
   return (
     <div className={`relative overflow-x-auto rounded-xl border border-gray-800 ${className ?? ''}`} {...props}>
       <table className="min-w-full divide-y divide-gray-800">
@@ -106,3 +106,6 @@ export function EventLogTableDark({ className, rows, onToggle, ...props }: Event
     </div>
   )
 }
+
+/** @deprecated Use `EventLogTableVariant1Dark`. Kept so existing imports keep working. */
+export const EventLogTableDark = EventLogTableVariant1Dark

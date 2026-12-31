@@ -19,7 +19,7 @@ const columnClasses: Record<NonNullable<MasonryGridVariant2DarkProps['columns']>
  * Copy-and-own Tailwind component. CSS-only card masonry adapted for dark
  * surfaces.
  */
-export function MasonryGrid({ cards, columns = 3 }: MasonryGridVariant2DarkProps) {
+export function MasonryGridVariant2Dark({ cards, columns = 3 }: MasonryGridVariant2DarkProps) {
   return (
     <div className={`gap-4 ${columnClasses[columns]}`}>
       {cards.map((card) => (
@@ -34,3 +34,6 @@ export function MasonryGrid({ cards, columns = 3 }: MasonryGridVariant2DarkProps
     </div>
   )
 }
+
+/** @deprecated Use `MasonryGridVariant2Dark`. Kept so existing imports keep working. */
+export const MasonryGrid = MasonryGridVariant2Dark

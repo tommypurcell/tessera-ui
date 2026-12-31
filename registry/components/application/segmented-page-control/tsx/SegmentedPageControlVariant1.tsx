@@ -10,7 +10,7 @@ export type SegmentedPageControlVariant1Props = {
  * carousels, with the active dot elongated into a pill. Each dot is a real
  * button so it can also serve as a direct jump-to-slide control.
  */
-export function SegmentedPageControl({ count, activeIndex, onChange, label = 'Slides' }: SegmentedPageControlVariant1Props) {
+export function SegmentedPageControlVariant1({ count, activeIndex, onChange, label = 'Slides' }: SegmentedPageControlVariant1Props) {
   return (
     <div role="tablist" aria-label={label} className="flex items-center gap-1.5">
       {Array.from({ length: count }, (_, index) => {
@@ -30,3 +30,6 @@ export function SegmentedPageControl({ count, activeIndex, onChange, label = 'Sl
     </div>
   )
 }
+
+/** @deprecated Use `SegmentedPageControlVariant1`. Kept so existing imports keep working. */
+export const SegmentedPageControl = SegmentedPageControlVariant1

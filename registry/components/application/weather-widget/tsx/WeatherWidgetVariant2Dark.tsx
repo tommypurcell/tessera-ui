@@ -19,7 +19,7 @@ export type WeatherWidgetVariant2DarkProps = {
  * 5-day forecast row, adapted for a dark page surface with a deeper
  * gradient and a subtle ring for separation.
  */
-export function WeatherWidget({ location, temperature, condition, icon, daily }: WeatherWidgetVariant2DarkProps) {
+export function WeatherWidgetVariant2Dark({ location, temperature, condition, icon, daily }: WeatherWidgetVariant2DarkProps) {
   return (
     <div className="w-80 rounded-xl bg-gradient-to-br from-sky-700 to-blue-900 p-5 text-white ring-1 ring-white/10">
       <div className="flex items-center justify-between">
@@ -47,3 +47,6 @@ export function WeatherWidget({ location, temperature, condition, icon, daily }:
     </div>
   )
 }
+
+/** @deprecated Use `WeatherWidgetVariant2Dark`. Kept so existing imports keep working. */
+export const WeatherWidget = WeatherWidgetVariant2Dark

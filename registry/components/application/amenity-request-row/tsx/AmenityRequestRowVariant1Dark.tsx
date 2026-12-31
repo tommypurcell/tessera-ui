@@ -24,7 +24,7 @@ const statusStyles: Record<AmenityRequestStatus, { label: string; className: str
  * Copy-and-own Tailwind component. Hotel amenity/service request list with
  * an icon, room and request label, elapsed time, and a status pill.
  */
-export function AmenityRequestRowDark({ requests }: AmenityRequestRowVariant1DarkProps) {
+export function AmenityRequestRowVariant1Dark({ requests }: AmenityRequestRowVariant1DarkProps) {
   return (
     <ul className="w-full max-w-md divide-y divide-gray-800 rounded-xl border border-gray-700 bg-gray-900 shadow-sm">
       {requests.map((request) => {
@@ -45,3 +45,6 @@ export function AmenityRequestRowDark({ requests }: AmenityRequestRowVariant1Dar
     </ul>
   )
 }
+
+/** @deprecated Use `AmenityRequestRowVariant1Dark`. Kept so existing imports keep working. */
+export const AmenityRequestRowDark = AmenityRequestRowVariant1Dark

@@ -45,7 +45,7 @@ function renderCellDark(value: FeatureCell) {
  * Copy-and-own Tailwind component. Plan comparison table taking real
  * plans/rows contracts — pass your own feature data instead of hand-editing markup.
  */
-export function FeatureComparisonMatrixDark({ className, plans, rows, ...props }: FeatureComparisonMatrixVariant1DarkProps) {
+export function FeatureComparisonMatrixVariant1Dark({ className, plans, rows, ...props }: FeatureComparisonMatrixVariant1DarkProps) {
   return (
     <div className={`overflow-hidden rounded-xl border border-gray-800 ${className ?? ''}`} {...props}>
       <div className="relative overflow-x-auto">
@@ -93,3 +93,6 @@ export function FeatureComparisonMatrixDark({ className, plans, rows, ...props }
     </div>
   )
 }
+
+/** @deprecated Use `FeatureComparisonMatrixVariant1Dark`. Kept so existing imports keep working. */
+export const FeatureComparisonMatrixDark = FeatureComparisonMatrixVariant1Dark

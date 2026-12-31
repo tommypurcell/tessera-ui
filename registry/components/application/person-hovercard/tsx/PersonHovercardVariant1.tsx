@@ -1,3 +1,5 @@
+'use client'
+
 import { useRef, useState, type ReactNode } from 'react'
 
 export type PersonHovercardVariant1Props = {
@@ -20,7 +22,7 @@ export type PersonHovercardVariant1Props = {
  * counts, a Follow action, and social links. Distinct from the generic Hover
  * Card, which previews arbitrary link/page content rather than a person profile.
  */
-export function PersonHovercard({
+export function PersonHovercardVariant1({
   trigger,
   avatarSrc,
   name,
@@ -92,3 +94,6 @@ export function PersonHovercard({
     </span>
   )
 }
+
+/** @deprecated Use `PersonHovercardVariant1`. Kept so existing imports keep working. */
+export const PersonHovercard = PersonHovercardVariant1

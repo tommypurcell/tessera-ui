@@ -21,7 +21,7 @@ const kindStyles: Record<WaterfallChartStep['kind'], string> = {
  * dark surfaces — running totals, bar positions, and connector math are
  * all computed from real step deltas.
  */
-export function WaterfallChartDark({ title, steps }: WaterfallChartVariant1DarkProps) {
+export function WaterfallChartVariant1Dark({ title, steps }: WaterfallChartVariant1DarkProps) {
   let running = 0
   const computed = steps.map((step) => {
     if (step.kind === 'total') {
@@ -61,3 +61,6 @@ export function WaterfallChartDark({ title, steps }: WaterfallChartVariant1DarkP
     </div>
   )
 }
+
+/** @deprecated Use `WaterfallChartVariant1Dark`. Kept so existing imports keep working. */
+export const WaterfallChartDark = WaterfallChartVariant1Dark

@@ -1,7 +1,7 @@
-export type SaveStatus = 'saving' | 'saved' | 'failed'
+export type SaveStatusVariant1 = 'saving' | 'saved' | 'failed'
 
 export type SaveStatusVariant1Props = {
-  status: SaveStatus
+  status: SaveStatusVariant1
   savingLabel?: string
   savedLabel?: string
   failedLabel?: string
@@ -13,7 +13,7 @@ export type SaveStatusVariant1Props = {
  * flows: a spinner while saving, a checkmark once saved, or an error with a retry
  * action on failure. Drive `status` from your own save-request state.
  */
-export function SaveStatus({
+export function SaveStatusVariant1({
   status,
   savingLabel = 'Saving…',
   savedLabel = 'Saved',
@@ -59,3 +59,6 @@ export function SaveStatus({
     </div>
   )
 }
+
+/** @deprecated Use `SaveStatusVariant1`. Kept so existing imports keep working. */
+export const SaveStatus = SaveStatusVariant1

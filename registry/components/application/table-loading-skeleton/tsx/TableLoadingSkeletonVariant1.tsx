@@ -9,7 +9,7 @@ export type TableLoadingSkeletonVariant1Props = {
  * match the real column layout, with the header kept intact and a real
  * table structure so the loading state doesn't shift layout on load.
  */
-export function TableLoadingSkeleton({ columns, rowWidths, rowCount = rowWidths.length }: TableLoadingSkeletonVariant1Props) {
+export function TableLoadingSkeletonVariant1({ columns, rowWidths, rowCount = rowWidths.length }: TableLoadingSkeletonVariant1Props) {
   return (
     <div className="relative overflow-x-auto rounded-xl border border-gray-200">
       <table className="min-w-full divide-y divide-gray-200" role="status" aria-label="Loading table data">
@@ -39,3 +39,6 @@ export function TableLoadingSkeleton({ columns, rowWidths, rowCount = rowWidths.
     </div>
   )
 }
+
+/** @deprecated Use `TableLoadingSkeletonVariant1`. Kept so existing imports keep working. */
+export const TableLoadingSkeleton = TableLoadingSkeletonVariant1

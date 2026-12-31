@@ -1,3 +1,5 @@
+'use client'
+
 import { useMemo, useRef, useState, type ChangeEvent, type KeyboardEvent } from 'react'
 
 export type MentionTextareaUser = {
@@ -26,7 +28,7 @@ const DEFAULT_USERS: MentionTextareaUser[] = [
  * Committed mentions are plain text tokens (no rich contenteditable), kept
  * deliberately simple and robust rather than doing caret-pixel positioning.
  */
-export function MentionTextarea({ label, users = DEFAULT_USERS, placeholder, onSubmit }: MentionTextareaVariant1Props) {
+export function MentionTextareaVariant1({ label, users = DEFAULT_USERS, placeholder, onSubmit }: MentionTextareaVariant1Props) {
   const [value, setValue] = useState('')
   const [mentionQuery, setMentionQuery] = useState<string | null>(null)
   const [triggerIndex, setTriggerIndex] = useState<number | null>(null)
@@ -126,3 +128,6 @@ export function MentionTextarea({ label, users = DEFAULT_USERS, placeholder, onS
     </div>
   )
 }
+
+/** @deprecated Use `MentionTextareaVariant1`. Kept so existing imports keep working. */
+export const MentionTextarea = MentionTextareaVariant1

@@ -1,3 +1,5 @@
+'use client'
+
 import { useState } from 'react'
 
 export type TransferFormAccount = {
@@ -16,7 +18,7 @@ export type TransferFormVariant1DarkProps = {
  * Copy-and-own Tailwind component. Transfer form with from/to account
  * selectors, an amount field, a Now/Schedule toggle, and a date input.
  */
-export function TransferFormDark({ fromAccounts, toAccounts, defaultAmount = '', defaultDate = '', onSubmit }: TransferFormVariant1DarkProps) {
+export function TransferFormVariant1Dark({ fromAccounts, toAccounts, defaultAmount = '', defaultDate = '', onSubmit }: TransferFormVariant1DarkProps) {
   const [from, setFrom] = useState(fromAccounts[0]?.label ?? '')
   const [to, setTo] = useState(toAccounts[0]?.label ?? '')
   const [amount, setAmount] = useState(defaultAmount)
@@ -115,3 +117,6 @@ export function TransferFormDark({ fromAccounts, toAccounts, defaultAmount = '',
     </form>
   )
 }
+
+/** @deprecated Use `TransferFormVariant1Dark`. Kept so existing imports keep working. */
+export const TransferFormDark = TransferFormVariant1Dark

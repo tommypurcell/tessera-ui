@@ -1,3 +1,5 @@
+'use client'
+
 import { useState } from 'react'
 
 export type FollowState = 'not-following' | 'following' | 'requested'
@@ -16,7 +18,7 @@ export type FollowButtonVariant1Props = {
  * accounts). Distinct from Wishlist Heart Toggle, which is a binary favorite
  * icon rather than a three-state social relationship control.
  */
-export function FollowButton({ state, onFollow, onUnfollow, className }: FollowButtonVariant1Props) {
+export function FollowButtonVariant1({ state, onFollow, onUnfollow, className }: FollowButtonVariant1Props) {
   const [hovering, setHovering] = useState(false)
 
   if (state === 'not-following') {
@@ -61,3 +63,6 @@ export function FollowButton({ state, onFollow, onUnfollow, className }: FollowB
     </button>
   )
 }
+
+/** @deprecated Use `FollowButtonVariant1`. Kept so existing imports keep working. */
+export const FollowButton = FollowButtonVariant1

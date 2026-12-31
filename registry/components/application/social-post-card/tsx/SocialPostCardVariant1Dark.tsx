@@ -1,3 +1,5 @@
+'use client'
+
 import { useState } from 'react'
 
 export type SocialPostCardVariant1DarkProps = {
@@ -20,7 +22,7 @@ function initials(name: string) {
  * Copy-and-own Tailwind component. Social post card adapted for dark
  * surfaces, with a real toggleable like action.
  */
-export function SocialPostCardDark({ authorName, timestamp, caption, likeCount, commentCount, liked = false }: SocialPostCardVariant1DarkProps) {
+export function SocialPostCardVariant1Dark({ authorName, timestamp, caption, likeCount, commentCount, liked = false }: SocialPostCardVariant1DarkProps) {
   const [isLiked, setIsLiked] = useState(liked)
   const displayedLikes = likeCount + (isLiked && !liked ? 1 : !isLiked && liked ? -1 : 0)
 
@@ -86,3 +88,6 @@ export function SocialPostCardDark({ authorName, timestamp, caption, likeCount, 
     </div>
   )
 }
+
+/** @deprecated Use `SocialPostCardVariant1Dark`. Kept so existing imports keep working. */
+export const SocialPostCardDark = SocialPostCardVariant1Dark

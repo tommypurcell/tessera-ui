@@ -15,7 +15,7 @@ export type ProgressToastGroupVariant1DarkProps = {
  * toasts adapted for dark surfaces — each toast's bar fill and "Done"
  * state are driven by the real `progressPct`/`isComplete` fields.
  */
-export function ProgressToastGroupDark({ tasks, onDismiss }: ProgressToastGroupVariant1DarkProps) {
+export function ProgressToastGroupVariant1Dark({ tasks, onDismiss }: ProgressToastGroupVariant1DarkProps) {
   if (tasks.length === 0) return null
 
   return (
@@ -50,3 +50,6 @@ export function ProgressToastGroupDark({ tasks, onDismiss }: ProgressToastGroupV
     </div>
   )
 }
+
+/** @deprecated Use `ProgressToastGroupVariant1Dark`. Kept so existing imports keep working. */
+export const ProgressToastGroupDark = ProgressToastGroupVariant1Dark

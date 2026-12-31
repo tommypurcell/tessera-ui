@@ -10,7 +10,7 @@ export type AlbumGridCardVariant1Props = {
  * horizontal food-photo card with price and rating rather than a square
  * media grid tile.
  */
-export function AlbumGridCard({ title, artist, coverGradient }: AlbumGridCardVariant1Props) {
+export function AlbumGridCardVariant1({ title, artist, coverGradient }: AlbumGridCardVariant1Props) {
   return (
     <div className="group flex w-40 flex-col gap-2">
       <div className={`relative aspect-square w-full overflow-hidden rounded-md ${coverGradient}`}>
@@ -33,3 +33,6 @@ export function AlbumGridCard({ title, artist, coverGradient }: AlbumGridCardVar
     </div>
   )
 }
+
+/** @deprecated Use `AlbumGridCardVariant1`. Kept so existing imports keep working. */
+export const AlbumGridCard = AlbumGridCardVariant1

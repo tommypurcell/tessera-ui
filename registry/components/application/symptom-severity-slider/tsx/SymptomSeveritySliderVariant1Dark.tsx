@@ -1,3 +1,5 @@
+'use client'
+
 import { useId } from 'react'
 
 export type SymptomSeveritySliderVariant1DarkProps = {
@@ -18,7 +20,7 @@ const descriptors = [
  * pain/symptom severity, with a live numeric readout and a derived descriptor
  * label (None/Mild/Moderate/Severe) that updates as the value changes.
  */
-export function SymptomSeveritySliderDark({ label = 'Pain level', value, onChange }: SymptomSeveritySliderVariant1DarkProps) {
+export function SymptomSeveritySliderVariant1Dark({ label = 'Pain level', value, onChange }: SymptomSeveritySliderVariant1DarkProps) {
   const inputId = useId()
   const descriptor = descriptors.find((candidate) => value <= candidate.max) ?? descriptors[descriptors.length - 1]
 
@@ -50,3 +52,6 @@ export function SymptomSeveritySliderDark({ label = 'Pain level', value, onChang
     </label>
   )
 }
+
+/** @deprecated Use `SymptomSeveritySliderVariant1Dark`. Kept so existing imports keep working. */
+export const SymptomSeveritySliderDark = SymptomSeveritySliderVariant1Dark

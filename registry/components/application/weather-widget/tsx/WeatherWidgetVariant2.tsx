@@ -19,7 +19,7 @@ export type WeatherWidgetVariant2Props = {
  * 5-day forecast row, for a bolder dashboard tile than the bordered
  * hourly-strip variant.
  */
-export function WeatherWidget({ location, temperature, condition, icon, daily }: WeatherWidgetVariant2Props) {
+export function WeatherWidgetVariant2({ location, temperature, condition, icon, daily }: WeatherWidgetVariant2Props) {
   return (
     <div className="w-80 rounded-xl bg-gradient-to-br from-sky-500 to-blue-600 p-5 text-white">
       <div className="flex items-center justify-between">
@@ -47,3 +47,6 @@ export function WeatherWidget({ location, temperature, condition, icon, daily }:
     </div>
   )
 }
+
+/** @deprecated Use `WeatherWidgetVariant2`. Kept so existing imports keep working. */
+export const WeatherWidget = WeatherWidgetVariant2

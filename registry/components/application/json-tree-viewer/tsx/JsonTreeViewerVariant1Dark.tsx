@@ -105,7 +105,7 @@ function JsonNodeDark({
  * Copy-and-own Tailwind component. Collapsible JSON explorer taking a real
  * data/expandedPaths contract — manage expansion state in your own store.
  */
-export function JsonTreeViewerDark({ className, fileName, data, expandedPaths, onToggleExpand, onExpandAll, onCollapseAll, ...props }: JsonTreeViewerVariant1DarkProps) {
+export function JsonTreeViewerVariant1Dark({ className, fileName, data, expandedPaths, onToggleExpand, onExpandAll, onCollapseAll, ...props }: JsonTreeViewerVariant1DarkProps) {
   return (
     <div className={`overflow-hidden rounded-xl border border-gray-800 bg-gray-900 ${className ?? ''}`} {...props}>
       <div className="flex items-center justify-between border-b border-gray-800 px-4 py-2.5">
@@ -128,3 +128,6 @@ export function JsonTreeViewerDark({ className, fileName, data, expandedPaths, o
     </div>
   )
 }
+
+/** @deprecated Use `JsonTreeViewerVariant1Dark`. Kept so existing imports keep working. */
+export const JsonTreeViewerDark = JsonTreeViewerVariant1Dark

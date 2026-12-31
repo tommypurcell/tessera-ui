@@ -16,7 +16,9 @@ export type DeliverySlot = {
 }
 
 export type DeliverySlotPickerVariant1Props = Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'title'> & {
-  title: string
+  heading?: string
+  /** @deprecated Use `heading`. */
+  title?: string
   slots: DeliverySlot[]
   onSelectSlot?: (slot: DeliverySlot) => void
 }
@@ -30,10 +32,10 @@ const badgeTone: Record<DeliverySlotBadge['tone'], string> = {
  * Copy-and-own Tailwind component. Delivery-window radio-card list taking a
  * real slots contract — pass your own scheduling/pricing data instead of hand-editing markup.
  */
-export function DeliverySlotPicker({ className, title, slots, onSelectSlot, ...props }: DeliverySlotPickerVariant1Props) {
+export function DeliverySlotPickerVariant1({ className, title: deprecatedTitle, heading = deprecatedTitle, slots, onSelectSlot, ...props }: DeliverySlotPickerVariant1Props) {
   return (
     <div className={`flex flex-col gap-2.5 ${className ?? ''}`} {...props}>
-      <h3 className="text-sm font-semibold text-gray-900">{title}</h3>
+      <h3 className="text-sm font-semibold text-gray-900">{heading}</h3>
 
       {slots.map((slot) => (
         <label
@@ -69,3 +71,6 @@ export function DeliverySlotPicker({ className, title, slots, onSelectSlot, ...p
     </div>
   )
 }
+
+/** @deprecated Use `DeliverySlotPickerVariant1`. Kept so existing imports keep working. */
+export const DeliverySlotPicker = DeliverySlotPickerVariant1

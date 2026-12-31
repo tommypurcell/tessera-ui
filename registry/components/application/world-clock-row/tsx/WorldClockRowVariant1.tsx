@@ -19,7 +19,7 @@ const moonIconPath =
  * offset, current time, and a sun/moon icon indicating day or night there.
  * Pass live-computed times and `isDaytime` from your own Intl/date logic.
  */
-export function WorldClockRow({ entries }: WorldClockRowVariant1Props) {
+export function WorldClockRowVariant1({ entries }: WorldClockRowVariant1Props) {
   return (
     <ul role="list" className="flex flex-col divide-y divide-gray-100 rounded-lg border border-gray-200 bg-white">
       {entries.map((entry) => (
@@ -47,3 +47,6 @@ export function WorldClockRow({ entries }: WorldClockRowVariant1Props) {
     </ul>
   )
 }
+
+/** @deprecated Use `WorldClockRowVariant1`. Kept so existing imports keep working. */
+export const WorldClockRow = WorldClockRowVariant1

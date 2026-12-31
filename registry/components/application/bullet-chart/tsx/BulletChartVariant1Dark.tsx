@@ -19,7 +19,7 @@ const bandShades = ['bg-gray-700', 'bg-gray-800', 'bg-gray-800/60']
  * dark surfaces — qualitative background bands, a value bar, and a target
  * marker, with every position computed as a percentage of `max`.
  */
-export function BulletChartDark({ label, value, target, max, bands }: BulletChartVariant1DarkProps) {
+export function BulletChartVariant1Dark({ label, value, target, max, bands }: BulletChartVariant1DarkProps) {
   const pct = (n: number) => `${Math.min(Math.max((n / max) * 100, 0), 100)}%`
 
   return (
@@ -70,3 +70,6 @@ export function BulletChartDark({ label, value, target, max, bands }: BulletChar
     </div>
   )
 }
+
+/** @deprecated Use `BulletChartVariant1Dark`. Kept so existing imports keep working. */
+export const BulletChartDark = BulletChartVariant1Dark

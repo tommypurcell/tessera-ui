@@ -9,7 +9,7 @@ export type XpProgressBarVariant2DarkProps = {
  * Copy-and-own Tailwind component. Level-up celebration state, adapted for
  * dark surfaces.
  */
-export function XpProgressBar({ newLevel, overflowXp, xpToNextLevel }: XpProgressBarVariant2DarkProps) {
+export function XpProgressBarVariant2Dark({ newLevel, overflowXp, xpToNextLevel }: XpProgressBarVariant2DarkProps) {
   const percent = Math.min(100, Math.round((overflowXp / xpToNextLevel) * 100))
 
   return (
@@ -53,3 +53,6 @@ export function XpProgressBar({ newLevel, overflowXp, xpToNextLevel }: XpProgres
     </div>
   )
 }
+
+/** @deprecated Use `XpProgressBarVariant2Dark`. Kept so existing imports keep working. */
+export const XpProgressBar = XpProgressBarVariant2Dark

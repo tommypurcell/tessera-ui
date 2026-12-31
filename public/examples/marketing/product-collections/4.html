@@ -20,6 +20,10 @@
 
         <div class="mt-8 block lg:hidden">
           <button
+            type="button"
+            aria-expanded="false"
+            aria-controls="filters-panel"
+            data-filters-button
             class="flex cursor-pointer items-center gap-2 border-b border-gray-400 pb-1 text-gray-900 transition hover:border-gray-600"
           >
             <span class="text-sm font-medium"> Filters & Sorting </span>
@@ -39,7 +43,7 @@
         </div>
 
         <div class="mt-4 lg:mt-8 lg:grid lg:grid-cols-4 lg:items-start lg:gap-8">
-          <div class="hidden space-y-4 lg:block">
+          <div id="filters-panel" class="hidden space-y-4 lg:block">
             <div>
               <label for="SortBy" class="block text-xs font-medium text-gray-700"> Sort By </label>
 
@@ -400,5 +404,15 @@
         </div>
       </div>
     </section>
+    <script>
+      const filtersButton = document.querySelector('[data-filters-button]')
+      const filtersPanel = document.getElementById('filters-panel')
+      filtersButton.addEventListener('click', () => {
+        const isOpening = filtersPanel.classList.contains('hidden')
+        filtersPanel.classList.toggle('hidden', !isOpening)
+        filtersPanel.classList.toggle('block', isOpening)
+        filtersButton.setAttribute('aria-expanded', String(isOpening))
+      })
+    </script>
   </body>
 </html>

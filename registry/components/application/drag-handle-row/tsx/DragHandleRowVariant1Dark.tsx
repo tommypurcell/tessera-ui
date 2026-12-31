@@ -26,7 +26,7 @@ const GripIcon = () => (
  * Copy-and-own Tailwind component. Reorderable list row adapted for dark
  * surfaces.
  */
-export function DragHandleRow({ items, dropIndicatorIndex }: DragHandleRowVariant1DarkProps) {
+export function DragHandleRowVariant1Dark({ items, dropIndicatorIndex }: DragHandleRowVariant1DarkProps) {
   return (
     <ul className="w-full max-w-sm rounded-xl border border-gray-800 bg-gray-900 p-2">
       {items.map((item, index) => (
@@ -49,3 +49,6 @@ export function DragHandleRow({ items, dropIndicatorIndex }: DragHandleRowVarian
     </ul>
   )
 }
+
+/** @deprecated Use `DragHandleRowVariant1Dark`. Kept so existing imports keep working. */
+export const DragHandleRow = DragHandleRowVariant1Dark

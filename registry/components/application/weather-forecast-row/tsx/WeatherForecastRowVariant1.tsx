@@ -22,7 +22,7 @@ const iconPaths: Record<DailyForecast['icon'], { path: string; className: string
  * weather-widget, which is a current-conditions tile with an hourly
  * strip and no multi-day forecast or precipitation data.
  */
-export function WeatherForecastRow({ forecast }: WeatherForecastRowVariant1Props) {
+export function WeatherForecastRowVariant1({ forecast }: WeatherForecastRowVariant1Props) {
   return (
     <div className="flex w-full max-w-2xl divide-x divide-gray-100 rounded-lg border border-gray-200 bg-white">
       {forecast.map((day) => {
@@ -42,3 +42,6 @@ export function WeatherForecastRow({ forecast }: WeatherForecastRowVariant1Props
     </div>
   )
 }
+
+/** @deprecated Use `WeatherForecastRowVariant1`. Kept so existing imports keep working. */
+export const WeatherForecastRow = WeatherForecastRowVariant1

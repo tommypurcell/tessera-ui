@@ -14,7 +14,7 @@ export type SchemaFieldListVariant1Props = {
  * Copy-and-own Tailwind component. Dark-surface variant of the database
  * schema field list.
  */
-export function SchemaFieldList({ tableName, fields }: SchemaFieldListVariant1Props) {
+export function SchemaFieldListVariant1Dark({ tableName, fields }: SchemaFieldListVariant1Props) {
   return (
     <div className="w-full max-w-md rounded-lg border border-gray-800 bg-gray-900">
       <div className="border-b border-gray-800 px-4 py-3">
@@ -41,3 +41,6 @@ export function SchemaFieldList({ tableName, fields }: SchemaFieldListVariant1Pr
     </div>
   )
 }
+
+/** @deprecated Use `SchemaFieldListVariant1Dark`. Kept so existing imports keep working. */
+export const SchemaFieldList = SchemaFieldListVariant1Dark

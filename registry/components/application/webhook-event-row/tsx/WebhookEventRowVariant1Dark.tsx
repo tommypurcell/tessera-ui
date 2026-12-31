@@ -25,7 +25,7 @@ const statusLabels: Record<WebhookDeliveryStatus, string> = {
  * for dark surfaces, with a Retry action that only renders for failed
  * deliveries.
  */
-export function WebhookEventRowDark({ eventName, timestamp, status, responseCode, onRetry }: WebhookEventRowVariant1DarkProps) {
+export function WebhookEventRowVariant1Dark({ eventName, timestamp, status, responseCode, onRetry }: WebhookEventRowVariant1DarkProps) {
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-md border border-gray-800 bg-gray-900 px-4 py-3 text-sm">
       <code className="shrink-0 rounded bg-gray-800 px-1.5 py-0.5 font-mono text-xs text-gray-300">{eventName}</code>
@@ -50,3 +50,6 @@ export function WebhookEventRowDark({ eventName, timestamp, status, responseCode
     </div>
   )
 }
+
+/** @deprecated Use `WebhookEventRowVariant1Dark`. Kept so existing imports keep working. */
+export const WebhookEventRowDark = WebhookEventRowVariant1Dark

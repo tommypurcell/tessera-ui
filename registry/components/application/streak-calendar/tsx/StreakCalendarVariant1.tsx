@@ -17,7 +17,7 @@ export type StreakCalendarVariant1Props = {
  * outlined highlight. Distinct from Heatmap Calendar, which shows month-long
  * intensity buckets rather than a short consecutive-day streak.
  */
-export function StreakCalendar({ streakCount, caption = "Keep it going — you're on fire!", days, className }: StreakCalendarVariant1Props) {
+export function StreakCalendarVariant1({ streakCount, caption = "Keep it going — you're on fire!", days, className }: StreakCalendarVariant1Props) {
   return (
     <div className={`w-full rounded-xl border border-gray-200 bg-white p-5 ${className ?? ''}`}>
       <div className="flex items-center gap-2">
@@ -70,3 +70,6 @@ export function StreakCalendar({ streakCount, caption = "Keep it going — you'r
     </div>
   )
 }
+
+/** @deprecated Use `StreakCalendarVariant1`. Kept so existing imports keep working. */
+export const StreakCalendar = StreakCalendarVariant1

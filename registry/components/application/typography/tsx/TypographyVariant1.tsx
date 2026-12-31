@@ -13,7 +13,7 @@ export type TypographyVariant1Props = HTMLAttributes<HTMLDivElement> & {
  * paragraph, using real heading elements so the scale contributes to the
  * page's document outline.
  */
-export function Typography({ className, h1, h2, h3, h4, lead, ...props }: TypographyVariant1Props) {
+export function TypographyVariant1({ className, h1, h2, h3, h4, lead, ...props }: TypographyVariant1Props) {
   return (
     <div className={`flex flex-col gap-4 ${className ?? ''}`} {...props}>
       <h1 className="text-4xl font-extrabold tracking-tight text-gray-900">{h1}</h1>
@@ -26,3 +26,6 @@ export function Typography({ className, h1, h2, h3, h4, lead, ...props }: Typogr
     </div>
   )
 }
+
+/** @deprecated Use `TypographyVariant1`. Kept so existing imports keep working. */
+export const Typography = TypographyVariant1

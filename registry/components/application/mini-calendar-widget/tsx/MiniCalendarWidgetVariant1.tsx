@@ -16,7 +16,7 @@ const WEEKDAY_LABELS = ['S', 'M', 'T', 'W', 'T', 'F', 'S']
  * full Calendar, this widget has no date-picking interaction; it's sized
  * to sit in a dashboard sidebar or summary card.
  */
-export function MiniCalendarWidget({ monthLabel, firstWeekday, daysInMonth, today, eventDays }: MiniCalendarWidgetVariant1Props) {
+export function MiniCalendarWidgetVariant1({ monthLabel, firstWeekday, daysInMonth, today, eventDays }: MiniCalendarWidgetVariant1Props) {
   const leadingBlanks = Array.from({ length: firstWeekday })
   const days = Array.from({ length: daysInMonth }, (_, i) => i + 1)
   const eventSet = new Set(eventDays)
@@ -59,3 +59,6 @@ export function MiniCalendarWidget({ monthLabel, firstWeekday, daysInMonth, toda
     </div>
   )
 }
+
+/** @deprecated Use `MiniCalendarWidgetVariant1`. Kept so existing imports keep working. */
+export const MiniCalendarWidget = MiniCalendarWidgetVariant1

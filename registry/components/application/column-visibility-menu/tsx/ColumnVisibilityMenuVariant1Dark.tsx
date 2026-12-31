@@ -1,3 +1,5 @@
+'use client'
+
 import { useEffect, useRef, useState } from 'react'
 
 export type ColumnConfig = {
@@ -20,7 +22,7 @@ export type ColumnVisibilityMenuVariant1DarkProps = {
  * opens a checklist of toggleable table columns with drag handles for reordering
  * and a locked, disabled row for required columns.
  */
-export function ColumnVisibilityMenu({ columns, onChange, onReorder, onReset, className }: ColumnVisibilityMenuVariant1DarkProps) {
+export function ColumnVisibilityMenuVariant1Dark({ columns, onChange, onReorder, onReset, className }: ColumnVisibilityMenuVariant1DarkProps) {
   const [open, setOpen] = useState(false)
   const [dragIndex, setDragIndex] = useState<number | null>(null)
   const rootRef = useRef<HTMLDivElement>(null)
@@ -112,3 +114,6 @@ export function ColumnVisibilityMenu({ columns, onChange, onReorder, onReset, cl
     </div>
   )
 }
+
+/** @deprecated Use `ColumnVisibilityMenuVariant1Dark`. Kept so existing imports keep working. */
+export const ColumnVisibilityMenu = ColumnVisibilityMenuVariant1Dark

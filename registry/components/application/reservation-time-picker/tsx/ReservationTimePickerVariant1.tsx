@@ -22,7 +22,7 @@ export type ReservationTimePickerVariant1Props = Omit<HTMLAttributes<HTMLDivElem
  * Copy-and-own Tailwind component. Reservation picker taking a real
  * party-size/date/time-chip contract — pass your own booking data instead of hand-editing markup.
  */
-export function ReservationTimePicker({
+export function ReservationTimePickerVariant1({
   className,
   partySize,
   formattedDate,
@@ -100,3 +100,6 @@ export function ReservationTimePicker({
     </div>
   )
 }
+
+/** @deprecated Use `ReservationTimePickerVariant1`. Kept so existing imports keep working. */
+export const ReservationTimePicker = ReservationTimePickerVariant1

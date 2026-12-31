@@ -8,7 +8,9 @@ export type ToolbarAction = {
 }
 
 export type ToolbarVariant1Props = Omit<HTMLAttributes<HTMLElement>, 'children'> & {
-  title: string
+  heading?: string
+  /** @deprecated Use `heading`. */
+  title?: string
   description?: string
   actions?: ToolbarAction[]
 }
@@ -22,14 +24,14 @@ const actionStyles: Record<NonNullable<ToolbarAction['variant']>, string> = {
  * Copy-and-own Tailwind component. Page/section header with a title, optional
  * description, and a row of typed actions — pass real handlers, not placeholder buttons.
  */
-export function Toolbar({ className, title, description, actions = [], ...props }: ToolbarVariant1Props) {
+export function ToolbarVariant1({ className, title: deprecatedTitle, heading = deprecatedTitle, description, actions = [], ...props }: ToolbarVariant1Props) {
   return (
     <div
       className={`flex flex-col gap-4 border-b border-gray-100 pb-4 sm:flex-row sm:items-center sm:justify-between ${className ?? ''}`}
       {...props}
     >
       <div>
-        <h2 className="text-lg font-semibold text-gray-900">{title}</h2>
+        <h2 className="text-lg font-semibold text-gray-900">{heading}</h2>
         {description ? <p className="mt-1 text-sm text-gray-500">{description}</p> : null}
       </div>
 
@@ -51,3 +53,6 @@ export function Toolbar({ className, title, description, actions = [], ...props 
     </div>
   )
 }
+
+/** @deprecated Use `ToolbarVariant1`. Kept so existing imports keep working. */
+export const Toolbar = ToolbarVariant1

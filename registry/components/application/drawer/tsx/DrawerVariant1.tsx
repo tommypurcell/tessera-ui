@@ -1,7 +1,9 @@
 import type { HTMLAttributes, ReactNode } from 'react'
 
 export type DrawerVariant1Props = Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'title'> & {
-  title: string
+  heading?: string
+  /** @deprecated Use `heading`. */
+  title?: string
   children: ReactNode
   cancelLabel?: string
   confirmLabel: string
@@ -14,9 +16,10 @@ export type DrawerVariant1Props = Omit<HTMLAttributes<HTMLDivElement>, 'children
  * Copy-and-own Tailwind component. Slide-in side panel taking a real
  * title/children/action-label contract — pass your own form fields as children.
  */
-export function Drawer({
+export function DrawerVariant1({
   className,
-  title,
+  title: deprecatedTitle,
+  heading = deprecatedTitle,
   children,
   cancelLabel = 'Cancel',
   confirmLabel,
@@ -35,7 +38,7 @@ export function Drawer({
     >
       <div className="flex items-center justify-between border-b border-gray-200 px-5 py-4">
         <h2 id="drawer-title" className="text-base font-semibold text-gray-900">
-          {title}
+          {heading}
         </h2>
         <button type="button" aria-label="Close drawer" onClick={onClose} className="rounded-md p-1.5 text-gray-400 hover:bg-gray-100 hover:text-gray-600">
           <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="size-5">
@@ -61,3 +64,6 @@ export function Drawer({
     </div>
   )
 }
+
+/** @deprecated Use `DrawerVariant1`. Kept so existing imports keep working. */
+export const Drawer = DrawerVariant1

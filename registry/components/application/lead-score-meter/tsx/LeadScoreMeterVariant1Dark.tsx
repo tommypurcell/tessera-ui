@@ -15,7 +15,7 @@ const bands = [
  * score. The badge label and color are derived from which band the score
  * falls into.
  */
-export function LeadScoreMeterDark({ score, label = 'Lead score' }: LeadScoreMeterVariant1DarkProps) {
+export function LeadScoreMeterVariant1Dark({ score, label = 'Lead score' }: LeadScoreMeterVariant1DarkProps) {
   const clamped = Math.max(0, Math.min(100, score))
   const band = bands.find((candidate) => clamped <= candidate.max) ?? bands[bands.length - 1]
 
@@ -50,3 +50,6 @@ export function LeadScoreMeterDark({ score, label = 'Lead score' }: LeadScoreMet
     </div>
   )
 }
+
+/** @deprecated Use `LeadScoreMeterVariant1Dark`. Kept so existing imports keep working. */
+export const LeadScoreMeterDark = LeadScoreMeterVariant1Dark

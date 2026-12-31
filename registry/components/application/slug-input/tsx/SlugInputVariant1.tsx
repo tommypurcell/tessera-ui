@@ -16,7 +16,7 @@ export type SlugInputVariant1Props = {
  * derive `slug` from `title` changes — this component only renders the
  * two fields and their relationship, not the slugify logic itself.
  */
-export function SlugInput({
+export function SlugInputVariant1({
   titleLabel,
   title,
   onTitleChange,
@@ -60,3 +60,6 @@ export function SlugInput({
     </div>
   )
 }
+
+/** @deprecated Use `SlugInputVariant1`. Kept so existing imports keep working. */
+export const SlugInput = SlugInputVariant1

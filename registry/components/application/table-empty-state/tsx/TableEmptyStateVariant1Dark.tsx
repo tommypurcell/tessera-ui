@@ -11,7 +11,7 @@ export type TableEmptyStateVariant1DarkProps = {
  * real table (header row intact, a single spanning row underneath) with an
  * illustration, message, and an add-first-row call to action.
  */
-export function TableEmptyStateDark({ columns, title, description, ctaLabel, onCreate }: TableEmptyStateVariant1DarkProps) {
+export function TableEmptyStateVariant1Dark({ columns, title, description, ctaLabel, onCreate }: TableEmptyStateVariant1DarkProps) {
   return (
     <div className="overflow-hidden rounded-xl border border-gray-700">
       <table className="min-w-full divide-y divide-gray-700">
@@ -49,3 +49,6 @@ export function TableEmptyStateDark({ columns, title, description, ctaLabel, onC
     </div>
   )
 }
+
+/** @deprecated Use `TableEmptyStateVariant1Dark`. Kept so existing imports keep working. */
+export const TableEmptyStateDark = TableEmptyStateVariant1Dark

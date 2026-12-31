@@ -21,7 +21,7 @@ function label(names: string[]) {
  * adapted for dark surfaces — the label pluralizes from a real `names`
  * array, and the bouncing dots use staggered CSS animation-delay.
  */
-export function TypingIndicatorDark({ names }: TypingIndicatorVariant1DarkProps) {
+export function TypingIndicatorVariant1Dark({ names }: TypingIndicatorVariant1DarkProps) {
   if (names.length === 0) return null
 
   return (
@@ -42,3 +42,6 @@ export function TypingIndicatorDark({ names }: TypingIndicatorVariant1DarkProps)
     </div>
   )
 }
+
+/** @deprecated Use `TypingIndicatorVariant1Dark`. Kept so existing imports keep working. */
+export const TypingIndicatorDark = TypingIndicatorVariant1Dark
