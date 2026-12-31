@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en" class="font-sans antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Live Complication Kit</title>
+    <link href="/component.css" rel="stylesheet" />
+    <script src="/component.js" defer></script>
+  </head>
+  <body class="mx-auto max-w-md bg-white p-4 sm:p-6">
+    <section data-tessera-root class="w-full rounded-[28px] border border-gray-200 bg-white p-4 shadow-[0_1px_2px_rgba(14,14,15,0.04),0_16px_40px_-24px_rgba(14,14,15,0.18)] sm:p-5" aria-label="Live readings">
+      <div class="flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <h2 class="text-[15px] font-semibold tracking-tight text-gray-950">Today</h2>
+          <p data-complication-updated class="truncate text-xs text-gray-500">Tap a ring for its next reading</p>
+        </div>
+        <button type="button" data-complication-sync class="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-xs font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 bg-gray-950 text-white hover:bg-gray-800 focus-visible:ring-violet-500 focus-visible:ring-offset-white">
+          <svg data-complication-sync-icon viewBox="0 0 20 20" fill="none" class="size-3.5" aria-hidden="true"><path d="M16.25 10a6.25 6.25 0 1 1-1.83-4.42" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"></path><path d="M16.5 3.25v3.5H13" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          Sync
+        </button>
+      </div>
+      <div data-complication-grid class="mt-4 grid grid-cols-3 gap-2 sm:gap-2.5" role="group" aria-label="Readings"></div>
+      <p data-complication-live class="sr-only" aria-live="polite"></p>
+    </section>
+
+    <script>
+      ;(function () {
+        "use strict";
+        const PALETTE = {
+            tileClass: "bg-gray-50 ring-1 ring-inset ring-gray-950/[0.04] focus-visible:ring-violet-500 focus-visible:ring-offset-white",
+            riderPlateClass: "bg-gray-50",
+            track: "rgba(14,14,15,0.075)",
+            tick: "rgba(14,14,15,0.2)",
+            tickStrong: "rgba(14,14,15,0.6)",
+            numberClass: "text-gray-950",
+            unitClass: "text-gray-500",
+            labelClass: "text-gray-500",
+            riderDot: "#ffffff",
+            glare: "rgba(124,58,237,0.08)",
+            isGlowing: false,
+            tones: {
+                violet: ["#c4b5fd", "#7c3aed"],
+                sky: ["#7dd3fc", "#0284c7"],
+                amber: ["#fcd34d", "#ea580c"],
+                indigo: ["#a5b4fc", "#4338ca"],
+                emerald: ["#6ee7b7", "#059669"],
+                rose: ["#fda4af", "#e11d48"],
+                teal: ["#5eead4", "#0f766e"],
+                slate: ["#a1a1a2", "#353536"],
+                spectrum: ["#22c55e", "#84cc16", "#eab308", "#f97316", "#ef4444", "#a855f7"],
+            },
+        };
+        const DEFAULT_COMPLICATIONS = [
+            { id: 'focus', label: 'Focus', unit: 'min', min: 0, max: 60, readings: [42, 51, 18, 60, 33], ringStyle: 'ring', tone: 'violet', rider: 'dot', format: 'integer' },
+            { id: 'uv', label: 'UV', unit: '', min: 0, max: 11, readings: [6, 8, 3, 10, 5], ringStyle: 'segments', tone: 'spectrum', rider: 'none', format: 'integer' },
+            { id: 'humidity', label: 'Humid', unit: '%', min: 0, max: 100, readings: [64, 71, 48, 82, 57], ringStyle: 'gauge', tone: 'sky', rider: 'drop', format: 'integer' },
+            { id: 'wind', label: 'Wind', unit: '°', min: 0, max: 360, readings: [45, 120, 300, 210, 15], ringStyle: 'compass', tone: 'teal', rider: 'arrow', format: 'degrees' },
+            { id: 'sunset', label: 'Sunset', unit: '', min: 0, max: 600, readings: [138, 96, 214, 47, 175], ringStyle: 'gauge', tone: 'amber', rider: 'sun', format: 'time' },
+            { id: 'sleep', label: 'Sleep', unit: 'h', min: 0, max: 9, readings: [7.4, 6.1, 8.3, 5.6, 7.9], ringStyle: 'ring', tone: 'indigo', rider: 'moon', format: 'decimal' },
+            { id: 'steps', label: 'Steps', unit: 'k', min: 0, max: 10, readings: [8.2, 9.6, 4.3, 10, 6.8], ringStyle: 'ring', tone: 'emerald', rider: 'dot', format: 'decimal' },
+            { id: 'commute', label: 'Arrives', unit: 'min', min: 0, max: 25, readings: [12, 7, 19, 3, 15], ringStyle: 'dotted', tone: 'slate', rider: 'chevron', format: 'integer', isFillInverted: true },
+            { id: 'heart', label: 'Heart', unit: '', min: 40, max: 180, readings: [68, 92, 74, 121, 63], ringStyle: 'gauge', tone: 'rose', rider: 'dot', format: 'integer' },
+        ];
+        const RING_RADIUS = 40;
+        const GAUGE_START_DEGREES = 135;
+        const GAUGE_SWEEP_DEGREES = 270;
+        const RING_START_DEGREES = -90;
+        const SEGMENT_COUNT = 11;
+        const SVG_NAMESPACE = 'http://www.w3.org/2000/svg';
+        const RIDER_GLYPHS = {
+            drop: '<path d="M12 3.5c-2.8 3.6-6 7.4-6 10.6a6 6 0 0 0 12 0c0-3.2-3.2-7-6-10.6Z" fill="currentColor"/>',
+            sun: '<circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g>',
+            moon: '<path d="M14.8 3.6a8.6 8.6 0 1 0 5.6 12.9A7.2 7.2 0 0 1 14.8 3.6Z" fill="currentColor"/>',
+            arrow: '<path d="M12 3 18.5 19 12 15.4 5.5 19Z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>',
+            chevron: '<path d="M8.5 5.5 15 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>',
+        };
+        const CARDINAL_LABELS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+        function pointOnRing(angleDegrees, radius = RING_RADIUS) {
+            const angleRadians = (angleDegrees * Math.PI) / 180;
+            return { x: 50 + radius * Math.cos(angleRadians), y: 50 + radius * Math.sin(angleRadians) };
+        }
+        function describeArc(startDegrees, endDegrees, radius = RING_RADIUS) {
+            const startPoint = pointOnRing(startDegrees, radius);
+            const endPoint = pointOnRing(endDegrees, radius);
+            const isLargeArc = endDegrees - startDegrees > 180 ? 1 : 0;
+            return `M ${startPoint.x.toFixed(3)} ${startPoint.y.toFixed(3)} A ${radius} ${radius} 0 ${isLargeArc} 1 ${endPoint.x.toFixed(3)} ${endPoint.y.toFixed(3)}`;
+        }
+        function readArcSpan(ringStyle) {
+            return ringStyle === 'gauge' || ringStyle === 'segments'
+                ? { startDegrees: GAUGE_START_DEGREES, sweepDegrees: GAUGE_SWEEP_DEGREES }
+                : { startDegrees: RING_START_DEGREES, sweepDegrees: 359.99 };
+        }
+        function formatReading(item, reading) {
+            if (item.format === 'decimal')
+                return reading.toFixed(1);
+            if (item.format === 'time') {
+                const totalMinutes = Math.max(0, Math.round(reading));
+                return `${Math.floor(totalMinutes / 60)}:${String(totalMinutes % 60).padStart(2, '0')}`;
+            }
+            return String(Math.round(reading));
+        }
+        function readCardinalLabel(headingDegrees) {
+            const normalizedHeading = ((headingDegrees % 360) + 360) % 360;
+            return CARDINAL_LABELS[Math.round(normalizedHeading / 45) % 8];
+        }
+        function readNormalizedFraction(item, reading) {
+            if (item.ringStyle === 'compass')
+                return reading / 360;
+            const clampedFraction = Math.min(1, Math.max(0, (reading - item.min) / (item.max - item.min || 1)));
+            return item.isFillInverted ? 1 - clampedFraction : clampedFraction;
+        }
+        function mount(root, options) {
+            const gridElement = root.querySelector('[data-complication-grid]');
+            const syncButton = root.querySelector('[data-complication-sync]');
+            const syncIcon = root.querySelector('[data-complication-sync-icon]');
+            const updatedDisplay = root.querySelector('[data-complication-updated]');
+            const liveRegion = root.querySelector('[data-complication-live]');
+            const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const instanceId = Math.random().toString(36).slice(2, 8);
+            let frameId = 0;
+            let lastFrameTime = 0;
+            let syncRotationDegrees = 0;
+            let syncRotationTarget = 0;
+            const timeoutIds = [];
+            const tileStates = [];
+            function buildDigits(tileState, previousText, nextText, isIncreasing) {
+                const paddedPrevious = previousText.padStart(nextText.length, '0').slice(-nextText.length);
+                tileState.digitsElement.textContent = '';
+                tileState.digitsElement.className = `flex leading-[1em] ${nextText.length >= 4 ? 'text-[17cqw]' : nextText.length === 3 ? 'text-[20cqw]' : 'text-[23cqw]'}`;
+                tileState.digitColumns = [];
+                const digitCount = nextText.replace(/\D/g, '').length;
+                let digitIndexFromLeft = 0;
+                for (let characterIndex = 0; characterIndex < nextText.length; characterIndex++) {
+                    const nextCharacter = nextText[characterIndex];
+                    if (!/\d/.test(nextCharacter)) {
+                        const staticCharacter = document.createElement('span');
+                        staticCharacter.className = 'inline-block px-[0.02em]';
+                        staticCharacter.textContent = nextCharacter;
+                        tileState.digitsElement.appendChild(staticCharacter);
+                        continue;
+                    }
+                    const windowElement = document.createElement('span');
+                    windowElement.className = 'relative inline-block h-[1em] overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,#000_16%,#000_84%,transparent)]';
+                    const stripElement = document.createElement('span');
+                    stripElement.className = 'flex flex-col will-change-transform';
+                    stripElement.setAttribute('aria-hidden', 'true');
+                    for (let stripIndex = 0; stripIndex < 20; stripIndex++) {
+                        const digitRow = document.createElement('span');
+                        digitRow.className = 'block h-[1em] leading-[1em]';
+                        digitRow.textContent = String(stripIndex % 10);
+                        stripElement.appendChild(digitRow);
+                    }
+                    windowElement.appendChild(stripElement);
+                    tileState.digitsElement.appendChild(windowElement);
+                    const previousDigit = /\d/.test(paddedPrevious[characterIndex]) ? Number(paddedPrevious[characterIndex]) : 0;
+                    const nextDigit = Number(nextCharacter);
+                    let startPosition = previousDigit;
+                    let targetPosition = nextDigit;
+                    if (previousDigit !== nextDigit) {
+                        if (isIncreasing)
+                            targetPosition = nextDigit + (nextDigit < previousDigit ? 10 : 0);
+                        else {
+                            startPosition = previousDigit + 10;
+                            targetPosition = nextDigit + (nextDigit <= previousDigit ? 10 : 0);
+                        }
+                    }
+                    const columnsFromRight = digitCount - 1 - digitIndexFromLeft;
+                    tileState.digitColumns.push({ stripElement, position: startPosition, velocity: 0, target: targetPosition, delaySeconds: columnsFromRight * 0.05 });
+                    stripElement.style.transform = `translateY(${-startPosition}em)`;
+                    digitIndexFromLeft++;
+                }
+            }
+            function buildTile(item, tileIndex) {
+                const tileElement = document.createElement('button');
+                tileElement.type = 'button';
+                tileElement.className = `group relative aspect-square w-full touch-manipulation overflow-hidden rounded-[22%] outline-none transition-transform duration-200 ease-out [container-type:inline-size] active:scale-[0.96] motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-offset-2 ${PALETTE.tileClass}`;
+                const gradientId = `complication-${instanceId}-${tileIndex}`;
+                const { startDegrees, sweepDegrees } = readArcSpan(item.ringStyle);
+                const toneColors = PALETTE.tones[item.tone] || PALETTE.tones.violet;
+                const svgElement = document.createElementNS(SVG_NAMESPACE, 'svg');
+                svgElement.setAttribute('viewBox', '0 0 100 100');
+                svgElement.setAttribute('class', 'absolute inset-[7%] size-[86%] overflow-visible');
+                svgElement.setAttribute('aria-hidden', 'true');
+                let svgMarkup = `<defs><linearGradient id="${gradientId}" x1="0" y1="${item.ringStyle === 'gauge' ? 0.5 : 0}" x2="1" y2="${item.ringStyle === 'gauge' ? 0.5 : 1}"><stop offset="0" stop-color="${toneColors[0]}"/><stop offset="1" stop-color="${toneColors[toneColors.length - 1]}"/></linearGradient></defs>`;
+                const segmentPaths = [];
+                let valuePath = null;
+                if (item.ringStyle === 'segments') {
+                    const segmentSweep = sweepDegrees / SEGMENT_COUNT;
+                    for (let segmentIndex = 0; segmentIndex < SEGMENT_COUNT; segmentIndex++) {
+                        const segmentStart = startDegrees + segmentIndex * segmentSweep + 3.2;
+                        const segmentEnd = startDegrees + (segmentIndex + 1) * segmentSweep - 3.2;
+                        svgMarkup += `<path d="${describeArc(segmentStart, segmentEnd)}" fill="none" stroke="${PALETTE.track}" stroke-width="8" stroke-linecap="round"/>`;
+                        svgMarkup += `<path data-segment d="${describeArc(segmentStart, segmentEnd)}" fill="none" stroke="${toneColors[Math.min(toneColors.length - 1, Math.floor((segmentIndex / SEGMENT_COUNT) * toneColors.length))]}" stroke-width="8" stroke-linecap="round" opacity="0"/>`;
+                    }
+                }
+                else if (item.ringStyle === 'compass') {
+                    for (let tickIndex = 0; tickIndex < 48; tickIndex++) {
+                        const tickAngle = tickIndex * 7.5 - 90;
+                        const isMajorTick = tickIndex % 12 === 0;
+                        const outerPoint = pointOnRing(tickAngle, 44);
+                        const innerPoint = pointOnRing(tickAngle, isMajorTick ? 35 : tickIndex % 6 === 0 ? 38 : 40);
+                        svgMarkup += `<line x1="${outerPoint.x.toFixed(2)}" y1="${outerPoint.y.toFixed(2)}" x2="${innerPoint.x.toFixed(2)}" y2="${innerPoint.y.toFixed(2)}" stroke="${isMajorTick ? PALETTE.tickStrong : PALETTE.tick}" stroke-width="${isMajorTick ? 2.4 : 1.4}" stroke-linecap="round"/>`;
+                    }
+                }
+                else {
+                    const arcPath = describeArc(startDegrees, startDegrees + sweepDegrees);
+                    const trackDash = item.ringStyle === 'dotted' ? ' stroke-dasharray="0 6.28"' : '';
+                    svgMarkup += `<path d="${arcPath}" fill="none" stroke="${PALETTE.track}" stroke-width="${item.ringStyle === 'dotted' ? 4.2 : 8}" stroke-linecap="round"${trackDash}/>`;
+                    svgMarkup += `<path data-value d="${arcPath}" pathLength="100" fill="none" stroke="url(#${gradientId})" stroke-width="8" stroke-linecap="round" stroke-dasharray="100 200" stroke-dashoffset="100"/>`;
+                }
+                svgElement.innerHTML = svgMarkup;
+                tileElement.appendChild(svgElement);
+                svgElement.querySelectorAll('[data-segment]').forEach((segmentPath) => segmentPaths.push(segmentPath));
+                valuePath = svgElement.querySelector('[data-value]');
+                if (valuePath && PALETTE.isGlowing)
+                    valuePath.style.filter = `drop-shadow(0 0 2.5px ${toneColors[toneColors.length - 1]}88)`;
+                let riderElement = null;
+                if (item.rider !== 'none') {
+                    riderElement = document.createElement('span');
+                    riderElement.setAttribute('aria-hidden', 'true');
+                    if (item.rider === 'dot') {
+                        riderElement.className = 'pointer-events-none absolute left-0 top-0 block size-[9%] rounded-full will-change-transform';
+                        riderElement.style.background = PALETTE.riderDot;
+                        riderElement.style.boxShadow = `0 0 0 2px ${toneColors[toneColors.length - 1]}, 0 1px 4px rgba(0,0,0,0.25)`;
+                    }
+                    else {
+                        riderElement.className = `pointer-events-none absolute left-0 top-0 grid size-[21%] place-items-center rounded-full will-change-transform ${PALETTE.riderPlateClass}`;
+                        riderElement.style.color = item.rider === 'arrow' ? toneColors[toneColors.length - 1] : toneColors[toneColors.length - 1];
+                        riderElement.innerHTML = `<svg viewBox="0 0 24 24" class="size-[78%]">${RIDER_GLYPHS[item.rider]}</svg>`;
+                    }
+                    tileElement.appendChild(riderElement);
+                }
+                const centerElement = document.createElement('span');
+                centerElement.className = 'pointer-events-none absolute inset-0 flex flex-col items-center justify-center';
+                const numberRow = document.createElement('span');
+                numberRow.className = `flex items-baseline font-semibold leading-none tracking-tight tabular-nums ${PALETTE.numberClass}`;
+                const digitsElement = document.createElement('span');
+                digitsElement.setAttribute('aria-hidden', 'true');
+                numberRow.appendChild(digitsElement);
+                if (item.unit) {
+                    const unitDisplay = document.createElement('span');
+                    unitDisplay.className = `ml-[0.12em] text-[9.5cqw] font-medium ${PALETTE.unitClass}`;
+                    unitDisplay.textContent = item.unit;
+                    numberRow.appendChild(unitDisplay);
+                }
+                const labelDisplay = document.createElement('span');
+                const isLabelInGap = item.ringStyle === 'gauge' || item.ringStyle === 'segments';
+                labelDisplay.className = `${isLabelInGap ? 'absolute bottom-[10%]' : 'mt-[5cqw]'} text-[8.5cqw] font-semibold uppercase tracking-[0.08em] ${PALETTE.labelClass}`;
+                centerElement.appendChild(numberRow);
+                centerElement.appendChild(labelDisplay);
+                tileElement.appendChild(centerElement);
+                const glareElement = document.createElement('span');
+                glareElement.className = 'pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300';
+                glareElement.setAttribute('aria-hidden', 'true');
+                tileElement.appendChild(glareElement);
+                const firstReading = item.readings[0] ?? item.min;
+                const tileState = {
+                    item,
+                    readingIndex: 0,
+                    fraction: readNormalizedFraction(item, firstReading),
+                    fractionVelocity: 0,
+                    targetFraction: readNormalizedFraction(item, firstReading),
+                    tileElement,
+                    valuePath,
+                    segmentPaths,
+                    riderElement,
+                    digitsElement,
+                    labelDisplay,
+                    digitColumns: [],
+                    glareElement,
+                };
+                const firstText = formatReading(item, firstReading);
+                buildDigits(tileState, firstText, firstText, true);
+                refreshTileLabels(tileState, firstReading);
+                drawTile(tileState);
+                tileElement.addEventListener('click', () => advanceTile(tileState, 0));
+                gridElement.appendChild(tileElement);
+                tileStates.push(tileState);
+            }
+            function refreshTileLabels(tileState, reading) {
+                const { item } = tileState;
+                const formattedReading = formatReading(item, reading);
+                tileState.labelDisplay.textContent = item.ringStyle === 'compass' ? readCardinalLabel(reading) : item.label;
+                const spokenLabel = item.ringStyle === 'compass' ? `${item.label} heading ${readCardinalLabel(reading)}` : item.label;
+                tileState.tileElement.setAttribute('aria-label', `${spokenLabel}: ${formattedReading}${item.unit ? ` ${item.unit}` : ''}. Press for the next reading.`);
+            }
+            function drawTile(tileState) {
+                const { item, fraction } = tileState;
+                const { startDegrees, sweepDegrees } = readArcSpan(item.ringStyle);
+                if (tileState.valuePath) {
+                    const visibleFraction = Math.max(0.0001, Math.min(1.08, fraction));
+                    tileState.valuePath.setAttribute('stroke-dashoffset', (100 - visibleFraction * 100).toFixed(2));
+                }
+                if (tileState.segmentPaths.length) {
+                    const litAmount = fraction * SEGMENT_COUNT;
+                    tileState.segmentPaths.forEach((segmentPath, segmentIndex) => {
+                        segmentPath.setAttribute('opacity', Math.max(0, Math.min(1, litAmount - segmentIndex)).toFixed(3));
+                    });
+                }
+                if (tileState.riderElement) {
+                    const riderAngle = item.ringStyle === 'compass' ? fraction * 360 - 90 : startDegrees + Math.min(1, Math.max(0, fraction)) * sweepDegrees;
+                    const riderPoint = pointOnRing(riderAngle, item.ringStyle === 'compass' ? 44 : RING_RADIUS);
+                    // The svg sits in the middle 86% of the tile, so map ring units to tile percentages.
+                    const leftPercent = 7 + riderPoint.x * 0.86;
+                    const topPercent = 7 + riderPoint.y * 0.86;
+                    let rotationDegrees = 0;
+                    if (item.rider === 'arrow')
+                        rotationDegrees = riderAngle + 90 + 180;
+                    if (item.rider === 'chevron')
+                        rotationDegrees = riderAngle + 90;
+                    tileState.riderElement.style.left = `${leftPercent.toFixed(3)}%`;
+                    tileState.riderElement.style.top = `${topPercent.toFixed(3)}%`;
+                    tileState.riderElement.style.transform = `translate(-50%, -50%) rotate(${rotationDegrees.toFixed(2)}deg)`;
+                }
+            }
+            function advanceTile(tileState, delaySeconds) {
+                const { item } = tileState;
+                if (item.readings.length < 2)
+                    return;
+                const previousReading = item.readings[tileState.readingIndex];
+                tileState.readingIndex = (tileState.readingIndex + 1) % item.readings.length;
+                const nextReading = item.readings[tileState.readingIndex];
+                let nextFraction = readNormalizedFraction(item, nextReading);
+                if (item.ringStyle === 'compass') {
+                    // Turn the short way round the dial.
+                    const turnFraction = ((((nextFraction - tileState.fraction) % 1) + 1.5) % 1) - 0.5;
+                    nextFraction = tileState.fraction + turnFraction;
+                }
+                const applyReading = () => {
+                    buildDigits(tileState, formatReading(item, previousReading), formatReading(item, nextReading), nextReading >= previousReading);
+                    refreshTileLabels(tileState, nextReading);
+                    tileState.targetFraction = nextFraction;
+                    if (isReducedMotion) {
+                        tileState.fraction = nextFraction;
+                        tileState.digitColumns.forEach((digitColumn) => {
+                            digitColumn.position = digitColumn.target % 10;
+                            digitColumn.stripElement.style.transform = `translateY(${-digitColumn.position}em)`;
+                        });
+                        drawTile(tileState);
+                        return;
+                    }
+                    // A small kick against the change so the arc winds up before it springs past its new value.
+                    tileState.fractionVelocity -= Math.sign(nextFraction - tileState.fraction) * 0.6;
+                    requestFrame();
+                };
+                if (delaySeconds > 0 && !isReducedMotion)
+                    timeoutIds.push(window.setTimeout(applyReading, delaySeconds * 1000));
+                else
+                    applyReading();
+            }
+            function runFrame(frameTime) {
+                frameId = 0;
+                const deltaSeconds = lastFrameTime ? Math.min(frameTime - lastFrameTime, 40) / 1000 : 0.016;
+                lastFrameTime = frameTime;
+                let isMoving = false;
+                for (const tileState of tileStates) {
+                    const fractionGap = tileState.targetFraction - tileState.fraction;
+                    if (Math.abs(fractionGap) > 0.0004 || Math.abs(tileState.fractionVelocity) > 0.0004) {
+                        // Underdamped spring: the arc overshoots a touch and settles.
+                        tileState.fractionVelocity += (fractionGap * 150 - tileState.fractionVelocity * 15) * deltaSeconds;
+                        tileState.fraction += tileState.fractionVelocity * deltaSeconds;
+                        isMoving = true;
+                    }
+                    else if (tileState.fraction !== tileState.targetFraction) {
+                        tileState.fraction = tileState.targetFraction;
+                        tileState.fractionVelocity = 0;
+                        if (tileState.item.ringStyle === 'compass') {
+                            tileState.fraction = ((tileState.fraction % 1) + 1) % 1;
+                            tileState.targetFraction = tileState.fraction;
+                        }
+                    }
+                    for (const digitColumn of tileState.digitColumns) {
+                        if (digitColumn.delaySeconds > 0) {
+                            digitColumn.delaySeconds -= deltaSeconds;
+                            isMoving = true;
+                            continue;
+                        }
+                        const digitGap = digitColumn.target - digitColumn.position;
+                        if (Math.abs(digitGap) > 0.002 || Math.abs(digitColumn.velocity) > 0.002) {
+                            digitColumn.velocity += (digitGap * 210 - digitColumn.velocity * 21) * deltaSeconds;
+                            digitColumn.position += digitColumn.velocity * deltaSeconds;
+                            isMoving = true;
+                        }
+                        else {
+                            digitColumn.position = digitColumn.target % 10;
+                            digitColumn.target = digitColumn.position;
+                            digitColumn.velocity = 0;
+                        }
+                        digitColumn.stripElement.style.transform = `translateY(${(-digitColumn.position).toFixed(4)}em)`;
+                    }
+                    drawTile(tileState);
+                }
+                const syncGap = syncRotationTarget - syncRotationDegrees;
+                if (Math.abs(syncGap) > 0.2) {
+                    syncRotationDegrees += syncGap * (1 - Math.exp(-deltaSeconds * 7));
+                    isMoving = true;
+                }
+                else
+                    syncRotationDegrees = syncRotationTarget;
+                syncIcon.style.transform = `rotate(${syncRotationDegrees.toFixed(2)}deg)`;
+                if (isMoving && !document.hidden)
+                    frameId = requestAnimationFrame(runFrame);
+                else
+                    lastFrameTime = 0;
+            }
+            function requestFrame() {
+                if (!frameId)
+                    frameId = requestAnimationFrame(runFrame);
+            }
+            const handleSyncClick = () => {
+                tileStates.forEach((tileState, tileIndex) => advanceTile(tileState, tileIndex * 0.06));
+                syncRotationTarget += 360;
+                if (isReducedMotion)
+                    syncRotationDegrees = syncRotationTarget;
+                updatedDisplay.textContent = 'Updated just now';
+                liveRegion.textContent = `Synced ${tileStates.length} readings.`;
+                requestFrame();
+            };
+            const handlePointerMove = (pointerEvent) => {
+                if (pointerEvent.pointerType === 'touch')
+                    return;
+                for (const tileState of tileStates) {
+                    const tileBounds = tileState.tileElement.getBoundingClientRect();
+                    const pointerXPercent = ((pointerEvent.clientX - tileBounds.left) / tileBounds.width) * 100;
+                    const pointerYPercent = ((pointerEvent.clientY - tileBounds.top) / tileBounds.height) * 100;
+                    const distanceToTile = Math.hypot(Math.max(0, Math.abs(pointerXPercent - 50) - 50), Math.max(0, Math.abs(pointerYPercent - 50) - 50));
+                    tileState.glareElement.style.background = `radial-gradient(circle at ${pointerXPercent.toFixed(1)}% ${pointerYPercent.toFixed(1)}%, ${PALETTE.glare}, transparent 62%)`;
+                    tileState.glareElement.style.opacity = distanceToTile < 40 ? (1 - distanceToTile / 40).toFixed(2) : '0';
+                }
+            };
+            const handlePointerLeave = () => {
+                for (const tileState of tileStates)
+                    tileState.glareElement.style.opacity = '0';
+            };
+            gridElement.textContent = '';
+            options.complications.forEach((item, tileIndex) => buildTile(item, tileIndex));
+            syncButton.addEventListener('click', handleSyncClick);
+            gridElement.addEventListener('pointermove', handlePointerMove);
+            gridElement.addEventListener('pointerleave', handlePointerLeave);
+            return () => {
+                cancelAnimationFrame(frameId);
+                timeoutIds.forEach((timeoutId) => window.clearTimeout(timeoutId));
+                syncButton.removeEventListener('click', handleSyncClick);
+                gridElement.removeEventListener('pointermove', handlePointerMove);
+                gridElement.removeEventListener('pointerleave', handlePointerLeave);
+                gridElement.textContent = '';
+            };
+        }
+
+        mount(document.querySelector('[data-tessera-root]'), { complications: DEFAULT_COMPLICATIONS })
+      })()
+    </script>
+  </body>
+</html>
