@@ -150,6 +150,45 @@ npx tessera-ui@latest theme apply --colors indigo  # also brand the indigo utili
 
 Confirming a theme upgrades `tessera-ui.json` to `schemaVersion: 2` with a `theme` block; v1 configs are still read.
 
+### Presets: a non-SaaS look in one command
+
+Out of the box every Tessera part speaks the same SaaS dialect: indigo accent, cool greys, a geometric sans, crisp corners. If the project has no brand of its own yet, start from a preset instead:
+
+```sh
+npx tessera-ui@latest theme preset                 # list the presets
+npx tessera-ui@latest theme preset warm --apply    # store it, write theme.css, load fonts, restyle parts
+```
+
+**`warm`** is for therapists, wellness and local services:
+
+| | Value |
+| --- | --- |
+| Headings (h1-h3) | Newsreader, a calm text serif (`--font-display`) |
+| Body | Source Sans 3, a humanist sans (`--font-sans`) |
+| Greys | Warm cream-to-charcoal scale, `#faf8f4` … `#151210`, replacing `gray-*` and `slate-*` |
+| Accent | Muted pine, `#2f6a5d` at 600 (a full 50-950 `brand` scale) |
+| White | `#fffdf9`, so `bg-white` cards sit softly on the cream |
+| Corners | Softer scale: `rounded-md` 0.625rem, `rounded-lg` 0.875rem, `rounded-2xl` 1.5rem |
+| Shadows | Wider and fainter, tinted with warm ink instead of black |
+
+Text pairs meet WCAG AA in light and dark: white on the 500-950 accent shades, the 300-400 accent shades as links on the dark greys, `gray-500` secondary text on white, `gray-50` and `gray-100`.
+
+How it works, so you know what it touches:
+
+- A preset is an ordinary token document, stored in `tessera-ui.json` like a scanned or imported theme (`"source": "preset:warm"`), and it goes through the same `eject` and `apply` steps. `--no-eject` only stores it.
+- Whole colour scales live in a `palette` token group. They become `--color-gray-50` … `--color-gray-950` in `theme.css`, which Tailwind v4 reads directly. Every `text-gray-*`/`bg-gray-*` class changes without editing any file, and the dark variants, which use the dark end of the same scales, get designed dark values rather than inverted ones.
+- `fontFamily.display` sets `--font-display`, and `theme.css` applies it to `h1`-`h3` in the base layer. A `font-*` class on a heading still wins.
+- `fontImports` lists the Google Fonts stylesheets. `theme eject` puts their `@import url(...)` lines at the very top of your global stylesheet, because CSS ignores an `@import` that comes after other rules. If no stylesheet is found, it prints the lines for you to add. A font token naming a face that never loads would fail silently.
+- `--apply` runs `theme apply --colors indigo`. With a `brand` scale, apply rewrites each shade to its counterpart (`bg-indigo-600` → `bg-[var(--color-brand-600,<indigo-600>)]`, `text-indigo-400` → `--color-brand-400`), so dark parts keep their contrast. Semantic colours (emerald, red, amber) are left alone. Pass `--colors indigo,blue` to choose the colours yourself.
+- When the theme sets the full radius scale, `apply` leaves `rounded-*` classes alone. Tailwind already reads `--radius-lg` and the others, and each size stays distinct.
+
+Two things to check afterwards:
+
+1. **Your own pages.** `apply` only touches the component directory. Run `npx tessera-ui@latest theme apply --colors indigo --directory src` to bring your own `indigo-*` classes along too (it is idempotent).
+2. **The warning about variables your stylesheet also declares.** A hand-written `@theme { --font-sans: …; --color-gray-50: … }` comes after the `theme.css` import, so its values win. The CLI lists them. Delete them to see the preset.
+
+A preset cannot reach colours a part hardcodes outside Tailwind's palette classes: hex values, inline `style` gradients, or canvas drawing. Some Pro parts have their own violet gradients and are not changed.
+
 ## Agent skill
 
 An agent-ready workflow for safe, non-interactive component discovery and installation is included at [`skills/tessera-ui/SKILL.md`](./skills/tessera-ui/SKILL.md). It ships in the npm package alongside the CLI.

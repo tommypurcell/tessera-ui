@@ -10,7 +10,13 @@ import { fileURLToPath } from 'node:url'
 
 import { scanProject } from '../scripts/theme/scan.mjs'
 import { findDesignDoc, importDesignDoc } from '../scripts/theme/import-design.mjs'
-import { renderThemeCss, linkThemeCss } from '../scripts/theme/eject.mjs'
+import {
+  renderThemeCss,
+  linkThemeCss,
+  linkFontImports,
+  findStylesheetOverrides,
+} from '../scripts/theme/eject.mjs'
+import { THEME_PRESETS, THEME_PRESET_NAMES, buildPresetTokens, findThemePreset } from '../scripts/theme/presets.mjs'
 import { applyThemeToDirectory } from '../scripts/theme/apply.mjs'
 import { mergeTokens, pruneTokens, flattenTokens } from '../scripts/theme/tokens.mjs'
 import {
@@ -61,7 +67,7 @@ function fail(message) {
 }
 
 // Flags that never take a value, so `add --swift liquid-tab-bar` keeps its piece name.
-const booleanFlags = new Set(['swift', 'ios', 'web', 'keep-main', 'github', 'dark'])
+const booleanFlags = new Set(['swift', 'ios', 'web', 'keep-main', 'github', 'dark', 'apply', 'no-eject'])
 
 function parseArgs(args) {
   const options = {}
@@ -969,13 +975,24 @@ function themeEject(options) {
   if (!config?.theme) {
     throw new Error('no active theme to eject. Confirm one with `tessera-ui theme confirm` first.')
   }
-  const rel = ejectThemeCss(cwd, config.theme, options)
+  writeAndLinkThemeCss(cwd, config.theme, options)
+}
+
+// Writes theme.css, imports it and the theme's fonts into the global stylesheet, and warns
+// about declarations there that would override the theme. Shared by `eject` and `preset`.
+function writeAndLinkThemeCss(cwd, theme, options, previousTheme = null) {
+  const rel = ejectThemeCss(cwd, theme, options)
   console.log(`Wrote ${rel}.`)
+  const fontImportUrls = Object.values(theme.tokens.fontImports ?? {})
 
   // Wire it into the app: without an import, the variables never load and nothing renders
   // differently. Auto-insert the import unless the user opted out with --no-link.
   if (options.link === false || options['no-link']) {
     console.log(`Import it in your global stylesheet: @import './${rel}';`)
+    if (fontImportUrls.length) {
+      console.log('Load its fonts at the very top of that stylesheet:')
+      fontImportUrls.forEach((fontImportUrl) => console.log(`  @import url('${fontImportUrl}');`))
+    }
     return
   }
   const link = linkThemeCss(cwd, options.out ?? themeCssFilename)
@@ -988,6 +1005,29 @@ function themeEject(options) {
       `Could not find a global stylesheet to import it. Add \`${link.importLine}\` to your Tailwind entry CSS manually.`,
     )
   }
+
+  // A font token naming a face that never loads falls back silently, so load it.
+  const fontLink = linkFontImports(
+    cwd,
+    fontImportUrls,
+    Object.values(previousTheme?.tokens?.fontImports ?? {}),
+  )
+  if (fontLink.status === 'added') {
+    console.log(`Loaded the theme's fonts at the top of ${fontLink.stylesheet}:`)
+    fontLink.importLines.forEach((importLine) => console.log(`  ${importLine}`))
+  } else if (fontLink.status === 'not-found') {
+    console.log('Load the theme\'s fonts at the very top of your global stylesheet:')
+    fontLink.importLines.forEach((importLine) => console.log(`  ${importLine}`))
+  }
+
+  const overrides = findStylesheetOverrides(cwd, renderThemeCss(theme.tokens))
+  if (overrides.variableNames.length) {
+    console.log(
+      `\nWarning: ${overrides.stylesheet} declares ${overrides.variableNames.length} variable(s) the theme also sets, ` +
+        'and its own values win because they come after the import. Remove them to see the theme:',
+    )
+    console.log(`  ${overrides.variableNames.join(', ')}`)
+  }
 }
 
 function themeApply(options) {
@@ -995,7 +1035,6 @@ function themeApply(options) {
   if (!config?.theme) {
     throw new Error('no active theme to apply. Confirm one with `tessera-ui theme confirm` first.')
   }
-  const componentDirectory = options.directory ?? config.componentDirectory ?? 'components/ui'
   const colors =
     typeof options.colors === 'string'
       ? options.colors
@@ -1003,6 +1042,11 @@ function themeApply(options) {
           .map((value) => value.trim())
           .filter(Boolean)
       : undefined
+  applyThemeAndReport(cwd, config, colors, options)
+}
+
+function applyThemeAndReport(cwd, config, colors, options, isThemeCssLinked = false) {
+  const componentDirectory = options.directory ?? config.componentDirectory ?? 'components/ui'
   const result = applyThemeToDirectory(cwd, componentDirectory, config.theme.tokens, {
     dryRun: Boolean(options['dry-run']),
     colors,
@@ -1045,8 +1089,99 @@ function themeApply(options) {
         '`--all-colors` (review the diff).',
     )
   }
-  if (!result.dryRun) {
+  if (!result.dryRun && !isThemeCssLinked) {
     console.log('Ensure theme.css is imported (run `tessera-ui theme eject`).')
+  }
+}
+
+function listThemePresets(options) {
+  if (options.json) {
+    return console.log(
+      JSON.stringify(
+        THEME_PRESET_NAMES.map((presetName) => ({
+          name: presetName,
+          label: THEME_PRESETS[presetName].label,
+          description: THEME_PRESETS[presetName].description,
+        })),
+        null,
+        2,
+      ),
+    )
+  }
+  console.log('Theme presets:')
+  for (const presetName of THEME_PRESET_NAMES) {
+    console.log(`  ${presetName.padEnd(8)} ${THEME_PRESETS[presetName].description}`)
+  }
+  console.log('\nUse one: tessera-ui theme preset <name> --apply')
+}
+
+// `theme preset <name>`: store a ready-made token document as the active theme, write
+// theme.css with its fonts, and (with --apply) point installed parts' accent classes at it.
+function themePreset(presetName, options) {
+  if (!presetName || presetName === 'list') {
+    return listThemePresets(options)
+  }
+  const themePreset = findThemePreset(presetName)
+  if (!themePreset) {
+    throw new Error(
+      `unknown theme preset '${presetName}'. Available: ${THEME_PRESET_NAMES.join(', ')}.`,
+    )
+  }
+  const { cwd, configPath, config } = projectContext(options)
+  const theme = {
+    source: `preset:${presetName}`,
+    confirmedAt: new Date().toISOString(),
+    tokens: buildPresetTokens(presetName),
+  }
+  const rel = updateConfigTheme(cwd, configPath, config, theme)
+  const updatedConfig = { ...(config ?? {}), schemaVersion: 2, theme }
+  const shouldEject = !options['no-eject']
+  const shouldApply = Boolean(options.apply)
+  const accentColors =
+    typeof options.colors === 'string'
+      ? options.colors
+          .split(',')
+          .map((value) => value.trim())
+          .filter(Boolean)
+      : themePreset.accentColorRoots
+
+  if (options.json) {
+    if (shouldEject) {
+      ejectThemeCss(cwd, theme, options)
+      if (!(options.link === false || options['no-link'])) {
+        linkThemeCss(cwd, options.out ?? themeCssFilename)
+        linkFontImports(
+          cwd,
+          Object.values(theme.tokens.fontImports ?? {}),
+          Object.values(config?.theme?.tokens?.fontImports ?? {}),
+        )
+      }
+    }
+    const applied = shouldApply
+      ? applyThemeToDirectory(
+          cwd,
+          options.directory ?? updatedConfig.componentDirectory ?? 'components/ui',
+          theme.tokens,
+          { dryRun: Boolean(options['dry-run']), colors: accentColors },
+        )
+      : null
+    return console.log(JSON.stringify({ preset: presetName, theme, applied }, null, 2))
+  }
+
+  console.log(`Stored the ${themePreset.label} preset as your theme → ${rel}.`)
+  if (shouldEject) {
+    writeAndLinkThemeCss(cwd, theme, options, config?.theme)
+  } else {
+    console.log('Run `tessera-ui theme eject` to write theme.css into your project.')
+  }
+  if (shouldApply) {
+    console.log('')
+    applyThemeAndReport(cwd, updatedConfig, accentColors, options, shouldEject)
+  } else {
+    console.log(
+      `\nNext: \`tessera-ui theme apply --colors ${themePreset.accentColorRoots.join(',')}\` points the ` +
+        'installed parts\' accent classes at the preset (or re-run with --apply).',
+    )
   }
 }
 
@@ -1065,9 +1200,11 @@ function commandTheme(subcommand, arg, options) {
       return themeEject(options)
     case 'apply':
       return themeApply(options)
+    case 'preset':
+      return themePreset(arg, options)
     default:
       throw new Error(
-        `unknown theme subcommand '${subcommand}'. Use scan|import|confirm|show|eject|apply.`,
+        `unknown theme subcommand '${subcommand}'. Use scan|import|confirm|show|eject|apply|preset.`,
       )
   }
 }
@@ -1263,6 +1400,7 @@ Commands:
                          show     Print the active/proposed theme
                          eject    Write theme.css (@theme + :root vars) into the project
                          apply    Rewrite installed components to read your theme's CSS vars
+                         preset   Use a ready-made look: \`theme preset warm --apply\` (no name lists them)
 
 Options:
   --swift              list/search/info/plan/add: SwiftUI pieces instead of web components
@@ -1285,6 +1423,8 @@ Options:
   --colors <list>      theme apply: comma-separated colors to brand (e.g. indigo,blue,rose-600)
   --all-colors         theme apply: variabilize every known palette color (review the diff)
   --force-scan         theme scan: scan even when a design.md is present
+  --apply              theme preset: also run theme apply with the preset's accent colors
+  --no-eject           theme preset: store the preset without writing theme.css
   --json               Print machine-readable output where supported
   --version            Print the installed CLI version`)
 }

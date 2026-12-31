@@ -80,3 +80,70 @@ export function linkThemeCss(cwd, themeCssPath) {
   fs.writeFileSync(stylesheet, updated)
   return { status: 'added', stylesheet: path.relative(cwd, stylesheet), importLine }
 }
+
+/**
+ * Put `@import url(...)` lines for the theme's font stylesheets at the very top of the global
+ * stylesheet. CSS ignores an @import that follows other rules, and theme.css is imported after
+ * Tailwind, so the font imports cannot live inside theme.css. Idempotent per URL, and removes
+ * imports listed in `previousFontImportUrls` (the theme being replaced) that are no longer used.
+ * @returns {{status:'added'|'present'|'not-found'|'none', stylesheet?:string, importLines:string[]}}
+ */
+export function linkFontImports(cwd, fontImportUrls, previousFontImportUrls = []) {
+  const importLines = fontImportUrls.map((fontImportUrl) => `@import url('${fontImportUrl}');`)
+  const stylesheet = findGlobalStylesheet(cwd)
+  if (!stylesheet) {
+    return { status: importLines.length ? 'not-found' : 'none', importLines }
+  }
+  // Drop font imports an earlier theme added that this theme no longer uses.
+  const staleFontImportUrls = previousFontImportUrls.filter(
+    (previousUrl) => !fontImportUrls.includes(previousUrl),
+  )
+  let source = fs.readFileSync(stylesheet, 'utf8')
+  if (staleFontImportUrls.length) {
+    source = source
+      .split('\n')
+      .filter((lineText) => !staleFontImportUrls.some((staleUrl) => lineText.includes(staleUrl)))
+      .join('\n')
+    fs.writeFileSync(stylesheet, source)
+  }
+  if (!importLines.length) {
+    return { status: 'none', importLines }
+  }
+  const missingImportLines = importLines.filter(
+    (importLine, importIndex) => !source.includes(fontImportUrls[importIndex]),
+  )
+  const stylesheetPath = path.relative(cwd, stylesheet)
+  if (!missingImportLines.length) {
+    return { status: 'present', stylesheet: stylesheetPath, importLines }
+  }
+  fs.writeFileSync(stylesheet, `${missingImportLines.join('\n')}\n${source}`)
+  return { status: 'added', stylesheet: stylesheetPath, importLines: missingImportLines }
+}
+
+/**
+ * Variables that theme.css sets but the global stylesheet also declares itself (for example a
+ * hand-written `@theme { --font-sans: …; --color-gray-50: … }`). Those declarations come after
+ * the theme.css import, so they silently win; the caller warns about them.
+ * @returns {{stylesheet:string|null, variableNames:string[]}}
+ */
+export function findStylesheetOverrides(cwd, themeCss) {
+  const stylesheet = findGlobalStylesheet(cwd)
+  if (!stylesheet) {
+    return { stylesheet: null, variableNames: [] }
+  }
+  const themeVariableNames = new Set(
+    [...themeCss.matchAll(/^\s*(--[a-z0-9-]+)\s*:/gim)].map(([, variableName]) => variableName),
+  )
+  const stylesheetSource = fs.readFileSync(stylesheet, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
+  const declaredVariableNames = new Set(
+    [...stylesheetSource.matchAll(/(?:^|[;{\s])(--[a-z0-9-]+)\s*:/gim)].map(
+      ([, variableName]) => variableName,
+    ),
+  )
+  return {
+    stylesheet: path.relative(cwd, stylesheet),
+    variableNames: [...themeVariableNames].filter((variableName) =>
+      declaredVariableNames.has(variableName),
+    ),
+  }
+}
