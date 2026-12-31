@@ -21,7 +21,7 @@ const neutralBodyBackgrounds = ['bg-white', 'bg-gray-50', 'bg-gray-100', 'bg-gra
 const stageStyle = `
 html { min-height: 100%; height: 100%; }
 html.tessera-stage--light { background: #fafafa radial-gradient(circle, #e4e4e7 1px, transparent 1.2px) 0 0 / 22px 22px; }
-html.tessera-stage--dark { background: #0a0a0b radial-gradient(circle, #232326 1px, transparent 1.2px) 0 0 / 22px 22px; }
+html.tessera-stage--dark { background: #0e0e0f radial-gradient(circle, #232326 1px, transparent 1.2px) 0 0 / 22px 22px; }
 body { min-height: 100%; box-sizing: border-box; align-items: center; align-content: center; }
 body.tessera-stage--transparent { background-color: transparent !important; }
 body:not([class*="flex"]):not([class*="grid"]) { display: grid; }
@@ -228,7 +228,7 @@ export default function ComponentPreview({
         </>
       )}
 
-      <div ref={stageReference} className={`${isOnlyVariant ? '' : 'mt-4 '}overflow-hidden rounded-2xl border border-gray-200 [&:fullscreen]:flex [&:fullscreen]:flex-col ${component.dark ? 'bg-[#0a0a0b]' : 'bg-[#fafafa]'}`}>
+      <div ref={stageReference} className={`${isOnlyVariant ? '' : 'mt-4 '}overflow-hidden rounded-2xl border border-gray-200 [&:fullscreen]:flex [&:fullscreen]:flex-col ${component.dark ? 'bg-[#0e0e0f]' : 'bg-[#fafafa]'}`}>
         <div className="flex items-center justify-between gap-2 border-b border-gray-200 bg-white px-2 py-1.5 dark:bg-[#111112]">
           <div role="tablist" aria-label="Preview or code" className="inline-flex gap-0.5">
             <button type="button" role="tab" aria-selected={isPreviewVisible} onClick={() => setIsPreviewVisible(true)} className={tabClass(isPreviewVisible)}>
@@ -293,7 +293,7 @@ export default function ComponentPreview({
           title={component.title}
           loading={component.index === 1 && !component.dark ? 'eager' : 'lazy'}
           onLoad={handlePreviewLoad}
-          className={`mx-auto block w-full transition-[max-width] duration-300 ${component.wrapper ?? ''} ${component.dark ? 'bg-[#0a0a0b]' : 'preview-frame--light bg-[#fafafa]'} [:fullscreen_&]:h-auto! [:fullscreen_&]:flex-1`}
+          className={`mx-auto block w-full transition-[max-width] duration-300 ${component.wrapper ?? ''} ${component.dark ? 'bg-[#0e0e0f]' : 'preview-frame--light bg-[#fafafa]'} [:fullscreen_&]:h-auto! [:fullscreen_&]:flex-1`}
           style={{
             maxWidth: previewWidth,
             ...(component.wrapper ? {} : { height: `${previewHeight}px` }),
