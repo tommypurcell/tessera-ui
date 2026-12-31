@@ -38,7 +38,7 @@ pnpm release:check       # everything, before a release
 ## Hard rules (always loaded)
 1. Never push to `main`. Work on a branch and open a PR.
 2. PR title: `<Feature|Bugfix|Update|Epic> - Description in sentence case`.
-3. Never hand-edit generated files: `public/registry/`, `public/registry.json`, `public/llms.txt`, `public/llms-full.txt`, `public/context/`, `public/agent-instructions.md`, `public/.well-known/`. Change the source and run `pnpm registry:build`.
+3. Never hand-edit generated files: `public/registry/`, `public/registry.json`, `public/llms.txt`, `public/llms-full.txt`, `public/context/`, `public/agent-instructions.md`, `public/.well-known/`. Change the source and run `pnpm registry:build`. Same for the shadcn registry: `public/r/` and the committed root `registry.json` come from `pnpm registry:shadcn`.
 4. A fact is typed in one place. Component facts live in its `registry.json`. The section list lives in `registry/sections.json`.
 5. Every `registry/components/**/registry.json` has a required `section` whose value is an id from `registry/sections.json`. `pnpm registry:validate` fails otherwise.
 6. `pnpm registry:build` makes the agent map from those files: `/llms.txt` (Layer 0, where to go by section), `/context/<section>.md` (Layer 1, one line per component), `/context/<section>/<component-id>.md` (Layer 2, full contract).

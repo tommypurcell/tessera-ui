@@ -111,6 +111,16 @@ export default function AgentMapPage() {
               'npx tessera-ui@latest add application-date-range-picker --yes',
             ].join('\n')}
           </pre>
+          <p className="mt-4 text-sm leading-6 text-gray-600">
+            Projects that use the shadcn CLI can add the free components from the shadcn registry at{' '}
+            <a href="/r/registry.json" className="font-medium text-gray-950 underline">
+              /r/registry.json
+            </a>
+            :
+          </p>
+          <pre className="mt-4 overflow-x-auto rounded-xl border border-gray-200 bg-gray-50 p-4 font-mono text-sm leading-6 text-gray-800">
+            {'npx shadcn@latest add https://www.tessera-ui.com/r/accordions.json'}
+          </pre>
         </section>
       </main>
     </>

@@ -65,6 +65,31 @@ The Swift files are copied into `<app folder>/Tessera/<Piece>/` and are yours to
 
 Pro components and Pro SwiftUI pieces install with the same command once you have run `npx tessera-ui login <token>`. The token is on the page you land on after checkout. See `docs/pro-tokens.md`.
 
+## Install with the shadcn CLI
+
+The free components are also a [shadcn registry](https://ui.shadcn.com/docs/registry), so any project set up with `shadcn init` can add them:
+
+```sh
+npx shadcn@latest add https://www.tessera-ui.com/r/accordions.json
+npx shadcn@latest add tommypurcell/tessera-ui/accordions      # straight from this GitHub repo
+```
+
+To use the short `@tessera/<name>` form, add the registry to `components.json` (not needed once `@tessera` is in the shadcn directory):
+
+```json
+{ "registries": { "@tessera": "https://www.tessera-ui.com/r/{name}.json" } }
+```
+
+```sh
+npx shadcn@latest add @tessera/accordions @tessera/accordions-dark
+```
+
+- Each component is one item: its first light variant. `<name>-dark` is the dark twin (it adds `dark:` utilities). Other variants: use `npx tessera-ui add` or copy them from the component page.
+- `<name>` is the component's folder slug. When several groups share a slug, `application` keeps the bare name and the others get their group in front: `buttons`, `marketing-buttons`, `neobrutalism-buttons` (order: application, marketing, building-blocks, templates, neobrutalism).
+- Files land in `components/tessera/<name>/`. Components that use the forms plugin also install `@tailwindcss/forms` and add `@plugin "@tailwindcss/forms"` to your CSS.
+- The index is `https://www.tessera-ui.com/r/registry.json`. Pro components are never in it.
+- `pnpm registry:shadcn` (part of `pnpm build`) writes `public/r/` and the root `registry.json` from `registry/components/`. Commit the root `registry.json` when it changes; `pnpm test:shadcn` fails when it is stale.
+
 ## React props and states
 
 Run `info <component-id> --json` to inspect the exact props supported by each variant. Prop metadata includes the TypeScript type, whether it is required, its default, a description, and an example.
