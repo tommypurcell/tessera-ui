@@ -519,6 +519,11 @@ async function buildInstallPlan(client, id, options) {
   if (isSourceWithheld) {
     return buildProInstallPlan(component, options, cwd, config)
   }
+  return buildOpenInstallPlan(component, options, cwd, config)
+}
+
+// The plan for a component whose source the registry publishes.
+async function buildOpenInstallPlan(component, options, cwd, config) {
   const variant = await chooseVariant(component, options.variant, options)
   const format =
     options.format ??
@@ -542,11 +547,42 @@ async function buildInstallPlan(client, id, options) {
   return { cwd, component, variant, files, dependencies: npmDependencies(component) }
 }
 
+// While Pro is in preview the site still publishes Pro source, though the npm package never
+// carries it. So before asking for a token, look for the piece on the site. Once Pro is on
+// sale the site stops publishing it and this finds nothing.
+const previewRegistryUrl = (process.env.TESSERA_UI_PREVIEW_URL ?? `${publicSiteUrl}/registry`).replace(/\/$/, '')
+
+async function fetchPreview(relativePath) {
+  const response = await fetch(`${previewRegistryUrl}/${relativePath}`, {
+    headers: { 'user-agent': `tessera-ui/${packageJson.version}` },
+  }).catch(() => null)
+  return response?.ok ? response : null
+}
+
+async function previewComponent(componentId) {
+  const response = await fetchPreview(`components/${encodeURIComponent(componentId)}.json`)
+  const component = response ? await response.json().catch(() => null) : null
+  return component?.files?.length ? componentWithScreenshots(component) : null
+}
+
+async function previewFile(relativePath) {
+  const response = await fetchPreview(relativePath)
+  if (!response) {
+    throw new Error(`could not download ${relativePath} from ${previewRegistryUrl}.`)
+  }
+  return Buffer.from(await response.arrayBuffer())
+}
+
 // A Pro component on sale: the registry lists where its source lives (variant.proSource) but
 // not the source. With a Pro token the files come from the Pro server instead.
 async function buildProInstallPlan(component, options, cwd, config) {
   if (!readProToken()) {
-    throw new Error(proRequiredMessage(component.title))
+    const preview = await previewComponent(component.id)
+    if (!preview) {
+      throw new Error(proRequiredMessage(component.title))
+    }
+    console.log(`${component.title} is a Pro piece, free while Tessera Pro is in preview.`)
+    return { ...(await buildOpenInstallPlan(preview, options, cwd, config)), fromPreview: true }
   }
   const variant = await chooseVariant(component, options.variant, options)
   const sourceFiles = (variant.proSource ?? []).filter((file) => file.format === 'tsx')
@@ -661,7 +697,9 @@ async function commandAdd(client, id, options) {
   for (const file of plan.files) {
     const content = file.sourceFile.proRepositoryPath
       ? await fetchProFile(plan.proApi, readProToken(), file.sourceFile.proRepositoryPath)
-      : await client.file(file.sourceFile.path)
+      : plan.fromPreview
+        ? await previewFile(file.sourceFile.path)
+        : await client.file(file.sourceFile.path)
     const actualHash = crypto.createHash('sha256').update(content).digest('hex')
     if (file.sourceFile.sha256 && actualHash !== file.sourceFile.sha256) {
       throw new Error(`checksum mismatch for ${file.sourceFile.path}`)
@@ -1127,10 +1165,13 @@ async function commandSwiftAdd(client, id, options) {
         throw new Error(`the registry is missing ${file.path} for ${slug}.`)
       }
       const proToken = readProToken()
-      if (!proToken) {
+      const preview = proToken ? null : await fetchPreview(`ios/${slug}/${path.basename(file.path)}`)
+      if (!proToken && !preview) {
         throw new Error(proRequiredMessage(piece.title))
       }
-      content = await fetchProFile(proApiUrl(options, config), proToken, `registry/ios/${slug}/${file.path}`)
+      content = proToken
+        ? await fetchProFile(proApiUrl(options, config), proToken, `registry/ios/${slug}/${file.path}`)
+        : Buffer.from(await preview.arrayBuffer())
     }
     if (plan.removesEntryPoint && file.path.endsWith('.swift')) {
       const source = content.toString('utf8')

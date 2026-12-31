@@ -653,7 +653,8 @@ function cliWith(environment) {
   return (args, cwd) =>
     runFile(process.execPath, [cliPath, ...args], {
       cwd,
-      env: { ...process.env, NO_COLOR: '1', TESSERA_PRO_TOKEN: '', ...environment },
+      // No preview registry by default, so a Pro piece without a token meets the paywall.
+      env: { ...process.env, NO_COLOR: '1', TESSERA_PRO_TOKEN: '', TESSERA_UI_PREVIEW_URL: 'http://127.0.0.1:9/none', ...environment },
     })
 }
 
@@ -847,4 +848,39 @@ test('add takes a short name, installs the light version by default and the dark
     assert.match(error.stderr, /unknown component 'no-such-component'/)
     return true
   })
+})
+
+test('while Pro is in preview a Pro piece installs from the site with no token', async () => {
+  const registry = lockedRegistry()
+  // The site during preview: the same manifest with its source, and the Swift file.
+  const previewComponent = JSON.parse(fs.readFileSync(path.join(registry, 'components', 'application-pro-card.json'), 'utf8'))
+  const previewFile = { format: 'tsx', path: 'files/application-pro-card/pro-card-1.tsx', variant: 'pro-card-1' }
+  previewComponent.files = [previewFile]
+  previewComponent.variants[0].files = [previewFile]
+  const site = http.createServer((request, response) => {
+    const body = {
+      '/registry/components/application-pro-card.json': JSON.stringify(previewComponent),
+      '/registry/files/application-pro-card/pro-card-1.tsx': proTsxSource,
+      '/registry/ios/liquid-tab-bar/LiquidTabBarApp.swift': swiftSource,
+    }[request.url]
+    response.writeHead(body ? 200 : 404).end(body ?? 'not found')
+  })
+  await new Promise((resolve) => site.listen(0, '127.0.0.1', resolve))
+  const run = cliWith({
+    TESSERA_UI_CONFIG_DIR: fs.mkdtempSync(path.join(os.tmpdir(), 'tessera-ui-config-')),
+    TESSERA_UI_PREVIEW_URL: `http://127.0.0.1:${site.address().port}/registry`,
+  })
+  try {
+    const webProject = fs.mkdtempSync(path.join(os.tmpdir(), 'tessera-ui-web-'))
+    fs.writeFileSync(path.join(webProject, 'package.json'), '{}')
+    const web = await run(['add', 'application-pro-card', '--yes', '--skip-deps', '--registry', registry], webProject)
+    assert.match(web.stdout, /Pro Card is a Pro piece, free while Tessera Pro is in preview/)
+    assert.equal(fs.readFileSync(path.join(webProject, 'components', 'ui', 'pro-card-1.tsx'), 'utf8'), proTsxSource)
+
+    const cwd = xcodeProject({ hasEntryPoint: false })
+    await run(['add', '--swift', 'liquid-tab-bar', '--yes', '--registry', registry], cwd)
+    assert.equal(fs.readFileSync(path.join(cwd, 'Demo', 'Tessera', 'LiquidTabBar', 'LiquidTabBarApp.swift'), 'utf8'), swiftSource)
+  } finally {
+    site.close()
+  }
 })

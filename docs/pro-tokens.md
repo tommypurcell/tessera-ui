@@ -12,6 +12,10 @@ everyone else is stopped.
 Without a token, `add` on a Pro piece prints the pricing link and writes nothing. Free pieces
 never need a token.
 
+## While Pro is in preview
+
+The npm package never carries Pro source, but until a live Stripe link is set the site still publishes it ("Pro is free while in preview"). So without a token the CLI first looks for the piece on the site (`https://www.tessera-ui.com/registry`, or `TESSERA_UI_PREVIEW_URL`) and installs it from there with the line "<Title> is a Pro piece, free while Tessera Pro is in preview." Once Pro is on sale the site stops publishing the source, the lookup finds nothing, and the paywall message shows.
+
 ## How it works
 
 ```
