@@ -12,13 +12,16 @@
 - Agent skill: `skills/tessera-ui/SKILL.md`, shipped in the npm package (`files` in `package.json`).
 
 ## Build order (`pnpm build`)
-`registry:validate`, `props:verify`, `props:typecheck`, `registry:build`, `registry:ios`, `screenshots:verify`, then `next build`.
+`registry:validate`, `props:verify`, `props:typecheck`, `registry:build`, `registry:shadcn`, `registry:ios`, `screenshots:verify`, then `next build`.
+
+## shadcn registry (`pnpm registry:shadcn`)
+`scripts/build-shadcn-registry.mjs` turns every component with tier free into shadcn items: `public/r/<name>.json` (source inline) and the index `public/r/registry.json` (no content). It also writes the same index to the repo root `registry.json`, which is committed so `npx shadcn add tommypurcell/tessera-ui/<name>` works. Item rules (one light item plus `<name>-dark`, slug collisions) are in the script header and README ("Install with the shadcn CLI"). `pnpm test:shadcn` checks the schema shape, that no Pro item is emitted, and that the root file is up to date.
 
 ## Hand-written
 MDX pages, example HTML, `registry.json`, `tsx/`, `registry/ios/**`, `src/lib/featured.js`, `public/screenshots/` (made by a script, committed), `public/llms-ios.txt` (made by `registry:ios`, not in `.gitignore`).
 
 ## Generated, gitignored (never edit)
-`public/registry/`, `public/registry.json`, `public/llms.txt`, `public/llms-full.txt`, `public/context/`, `public/agent-instructions.md`, `public/.well-known/`. All come from `scripts/build-agent-registry.mjs` (`pnpm registry:build`). `public/registry/ios*` comes from `scripts/build-ios-registry.mjs`.
+`public/registry/`, `public/registry.json`, `public/llms.txt`, `public/llms-full.txt`, `public/context/`, `public/agent-instructions.md`, `public/.well-known/`. All come from `scripts/build-agent-registry.mjs` (`pnpm registry:build`). `public/registry/ios*` comes from `scripts/build-ios-registry.mjs`. `public/r/` comes from `scripts/build-shadcn-registry.mjs`, which also writes the committed root `registry.json` (generated too: never edit it by hand).
 
 ## Section system (the agent map)
 - `registry/sections.json`: the one place that defines the 21 agent-facing sections (actions, form-inputs, charts, ai-and-agents, navigation, overlays, feedback, commerce, marketing, layout, and so on). Each has `id`, `title`, and `goHereWhen`. Order there is the order agents see.

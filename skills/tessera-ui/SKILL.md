@@ -246,6 +246,22 @@ Then:
 4. Report the installed path, variant, dependencies, verification results, and any remaining
    integration work.
 
+## Projects that use the shadcn CLI
+
+If the project has a `components.json` from `shadcn init`, free components can also be added with
+the shadcn CLI. Each component is one item (its first light variant); `<name>-dark` is the dark
+twin. Names are the folder slug; a slug shared by several groups is `application`'s, and the others
+are `<group>-<slug>` (`neobrutalism-buttons`). Files land in `components/tessera/<name>/`.
+
+```sh
+npx shadcn@latest add https://www.tessera-ui.com/r/accordions.json
+# or, after adding "@tessera": "https://www.tessera-ui.com/r/{name}.json" under "registries" in components.json:
+npx shadcn@latest add @tessera/accordions-dark
+```
+
+The item list is at `https://www.tessera-ui.com/r/registry.json`. Use `npx tessera-ui` when the
+user needs another variant, a Pro component, or the HTML format.
+
 ## SwiftUI / iOS (preview)
 
 For an iOS or SwiftUI project, read `/llms-ios.txt` (or `/registry/ios.json` and
